@@ -547,6 +547,11 @@ def _pair(a, b):
     return (a, b)
 
 
+@op("also", [], "{0} followed by {1}", 6)       # answers with more than two parts. Only the search that takes an answer apart puts one together
+def _also(t, x):
+    return (*t, x)
+
+
 @op("lookup", [(((L, ("tup", "a", "b")), "a"), "b")], "what {0} gives for {1}", 6)
 def _lookup(pairs, key):
     for a, b in pairs:

@@ -10,7 +10,7 @@ from os.path import commonprefix
 from time import monotonic
 
 from . import constrain, steps
-from .language import FAULTS, attempt, bits
+from .language import FAULTS, attempt, bits, substitute
 from .search import Solution, arithmetic, agree, past
 from .solve import shares, tactic
 from .values import weight
@@ -790,6 +790,50 @@ def restate(solver, node, deadline):
             yield Solution(wrap(s.expr), price + s.bits, s.how)
 
 
+@tactic("part_by_part", lambda g: isinstance(g.kind, tuple) and g.kind[0] == "tup" and len(g.kind) > 2,
+        "work out the parts of the result one after the other, the later ones with the help of the earlier")
+def part_by_part(solver, node, deadline):
+    goal, rules = node.goal, node.memory.setdefault("parts", {})          # part -> its rule in the quantities of the goal
+    count = len(goal.kind) - 1
+    while len(rules) < count:
+        for (part, names, sub), seconds in shares(solver, _parts(node, rules, solver.library), deadline):
+            found = solver.solve(sub, seconds)
+            if found:
+                best = min(found, key=lambda s: s.bits)
+                rules[part] = best.within(lambda e: substitute(e, {n: rules[k].expr for n, k in names.items()}))
+                break
+        else:
+            return
+
+    def whole(chosen):
+        out = ("pair", chosen[0], chosen[1])
+        for part in range(2, count):
+            out = ("also", out, chosen[part])
+        return out
+
+    exact, price = {k: s.expr for k, s in rules.items()}, sum(s.bits for s in rules.values()) + 8 + 6 * (count - 2)
+    yield Solution(whole(exact), price, also=[Solution(whole({**exact, k: o.expr}), price + o.bits - s.bits) for k, s in rules.items() for o in s.also])
+
+
+def _parts(node, rules, library):
+    """The goals for the parts without a rule: from what the request says and, once some parts are known, from those as well."""
+    goal, held, out = node.goal, node.memory.setdefault("goals of parts", {}), []
+    for solved in ({}, rules) if rules else ({},):
+        names = dict(zip(fresh(goal, *(f"part {k + 1} " for k in solved)), solved))
+        for part in range(len(goal.kind) - 1):
+            key = part, tuple(solved)
+            if part in rules:
+                continue
+            if key not in held:
+                columns = dict(goal.columns)
+                for name, k in names.items():       # requests without an answer have these parts too, as far as their rules go
+                    rest = [attempt(solved[k].expr, goal.env(r), library) for r in range(goal.known, goal.size)]
+                    columns[name] = [y[k] for y in goal.out] + [v if ok else goal.out[0][k] for ok, v in rest]
+                held[key] = goal.part(columns, [y[part] for y in goal.out], goal.kind[part + 1], tuple(names), [goal.kind[k + 1] for k in names.values()])
+            out.append((part, names, held[key]))
+    return sorted(out, key=lambda t: -len(t[1]))
+
+
 @tactic("undo", lambda g: g.kind in ("int", "dec"), "one simple operation away from something reachable")
 def undo(solver, node, deadline):
     goal = node.goal
@@ -961,7 +1005,8 @@ def _partly(solver, node, expr, seconds):
     order = rows + list(range(goal.known, goal.size))
     when = goal.part({n: [goal.columns[n][r] for r in order] for n in goal.names}, [labels[r] for r in rows], "bool")
     for s in solver.solve(when, 0.45 * seconds):
-        yield Solution(("choose", s.expr, expr, best.expr), bits(expr) + best.bits + s.bits + 6, (*best.how, *s.how))
+        made = s.within(lambda e: ("choose", e, expr, best.expr), bits(expr) + best.bits + 6)
+        yield Solution(made.expr, made.bits, (*best.how, *s.how), also=[*made.also, *best.within(lambda e: ("choose", s.expr, expr, e), bits(expr) + s.bits + 6).also])
 
 
 # ---------------------------------------------------------------- knowledge held as entries
@@ -1081,4 +1126,4 @@ def follow_steps(solver, node, deadline):
     yield from steps.study(solver, node, deadline)
 
 
-from . import inherited, precedent  # noqa: E402,F401  (the learning mechanisms EIC already had, and rules that worked elsewhere)
+from . import inherited, precedent, scales  # noqa: E402,F401  (the learning mechanisms EIC already had, and rules that worked elsewhere)

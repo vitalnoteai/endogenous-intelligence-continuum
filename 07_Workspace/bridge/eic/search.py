@@ -172,10 +172,15 @@ def agree(a, b):
 
 
 class Solution:
-    __slots__ = ("expr", "bits", "how", "rate")
+    __slots__ = ("expr", "bits", "how", "rate", "also")
 
-    def __init__(self, expr, size, how=(), rate=1.0):
-        self.expr, self.bits, self.how, self.rate = expr, size, tuple(how), rate
+    def __init__(self, expr, size, how=(), rate=1.0, also=()):
+        """also: the same rule with other constants, where the examples leave a range for them."""
+        self.expr, self.bits, self.how, self.rate, self.also = expr, size, tuple(how), rate, tuple(also)
+
+    def within(self, make, price=0.0):
+        """A larger rule that has this one as a part, with whatever this one leaves open."""
+        return Solution(make(self.expr), price + self.bits, self.how, self.rate, [Solution(make(s.expr), price + s.bits, self.how) for s in self.also])
 
     def __repr__(self):
         return f"<{self.bits:.0f} bits {self.expr}>"

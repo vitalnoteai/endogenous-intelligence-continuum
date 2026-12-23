@@ -12,6 +12,7 @@ from bridge.eic.practice import Composer, invent_column, problem
 from bridge.eic.values import near
 
 KINDS = ("int", "str", "dec")
+ANY = {"also": [((("tup", "int", "str"), "dec"), None), ((("tup", "str", "int", "int"), "str"), None)]}        # operations that no search puts together by kind
 
 
 def value(kind, rng):
@@ -47,7 +48,8 @@ class Interpreters(unittest.TestCase):
             defined, turn = 0, -1
             while turn < 260 or defined < 20 and turn < 5000:
                 turn += 1
-                args, _ = op.forms[turn % len(op.forms)]
+                forms = op.forms or ANY[name]
+                args, _ = forms[turn % len(forms)]
                 small = rng.choice(["int", "str"])
                 bound = {"a": small, "b": rng.choice(KINDS), "c": "int", "num": rng.choice(["int", "dec"]), "ord": rng.choice(KINDS)}
                 given = [value(build(a, bound), rng) for a in args]

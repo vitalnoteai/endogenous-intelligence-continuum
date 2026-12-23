@@ -1057,7 +1057,7 @@ class Mind:
         if not agreed:
             strange, how = max(0.5, strange), [*how, "my second interpreter did not reach the same result, which it did in every test"]
         if used is not None and used < ENOUGH and not fallible:
-            strange, how = max(0.5 if used else 1.0, strange), [*how, f"it turns on a part of the method that {'only one example' if used else 'no example'} has put to use"]
+            strange, how = max(0.5 if used else 1.0, strange), [*how, f"it turns on a part of the method that {'hardly any' if used else 'no'} example has put to use"]
         x = None if fallible else trust.facts(size, c["evidence"], c["surprise"], c["anew"], not agreed, strange)
         names = {n: f"[{tag}]" if tag else n for n, _, _, tag in facts}
         method = "The commonest answer so far, whatever the request says." if blind else describe(unpack(program), names, self.library()[0])[:1200]

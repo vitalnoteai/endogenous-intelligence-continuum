@@ -368,7 +368,7 @@ PLAIN = {
     "letter": lambda s: bool(s) and all(c.isalpha() for c in s), "digit": lambda s: bool(s) and all(c.isdigit() for c in s),
     "whole": lambda s: _guard(s.strip().lstrip("+-").isdigit() and len(s) <= DIGITS, lambda: int(s)), "written": lambda n: format(n) if type(n) is int else str(n),
     "worked_out": lambda s: _integral(_calculate(s)), "worked_out_exactly": lambda s: Decimal(_calculate(s)),
-    "one": lambda t: t[0], "two": lambda t: t[1], "three": lambda t: t[2], "pair": lambda a, b: (a, b),
+    "one": lambda t: t[0], "two": lambda t: t[1], "three": lambda t: t[2], "pair": lambda a, b: (a, b), "also": lambda t, x: t + (x,),
     "lookup": lambda pairs, k: next(b for a, b in pairs if a == k),
     "turn": lambda rows: _guard(len({len(r) for r in rows}) < 2, lambda: tuple(tuple(r[i] for r in rows) for i in range(len(rows[0]) if rows else 0))),
     "around": lambda g, r, c: tuple(_positions(g, r, c, 8, False)), "beside4": lambda g, r, c: tuple(_positions(g, r, c, 4, False)),

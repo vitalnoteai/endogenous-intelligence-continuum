@@ -86,8 +86,7 @@ def investigate(task):
                 break
             solutions = solver.solve(goal, min(left, piece / 3 ** i), want=1)
             if solutions:
-                extra = solver.solve(goal, min(max(0.0, left), 0.25), want=3)
-                found = [(i, s.expr, s.bits, s.how, s.rate) for s in (extra or solutions)]
+                found = [(i, s.expr, s.bits, s.how, s.rate) for s in rivals(solver, goal, solutions, start + seconds - monotonic())]
                 break
         if all(solver.node(g).done for g in goals):
             break
@@ -105,6 +104,12 @@ def investigate(task):
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
             "goals": len(solver.nodes), "seconds": min(seconds, monotonic() - start) if cut else seconds, "cut": cut, "worked": solver.worked,
             "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
+
+
+def rivals(solver, goal, solutions, left):
+    """The other rules that explain everything. The less a rule saves over simply listing the results, the more others may do as well, and the longer it is worth looking."""
+    doubt = min(1.0, max(0.0, 1 - (goal.evidence() - min(s.bits for s in solutions)) / 20))
+    return solver.solve(goal, min(max(0.25, left), 0.25 + 2 * doubt), want=len(solutions) + 2 + round(6 * doubt)) or solutions
 
 
 def practise(task):

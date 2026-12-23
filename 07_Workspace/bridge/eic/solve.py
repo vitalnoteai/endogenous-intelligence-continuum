@@ -195,7 +195,9 @@ class Solver:
     def accept(self, node, solution, name):
         """Keep a proposal only if it reproduces every known row, and says nothing that is known to be wrong."""
         goal = node.goal
-        if solution.expr in node.refused or any(s.expr == solution.expr for s in node.solutions):
+        if solution.expr in node.refused:
+            return False
+        if self.known(node, solution, name):
             return False
         if set(free(solution.expr)) - set(goal.names):
             return False
@@ -215,17 +217,33 @@ class Solver:
         if self.depth <= 1 and solution.bits > 24 and node.memory.get("trimming", 0.0) < 0.5 + 0.1 * node.time:
             began, short = monotonic(), trimmed(goal, solution.expr, self.library)
             node.memory["trimming"] = node.memory.get("trimming", 0.0) + monotonic() - began
-            solution = Solution(short, solution.bits * bits(short) / bits(solution.expr), solution.how, solution.rate)
-            if any(s.expr == short for s in node.solutions):
+            # It costs what is left of its price. A price far below what the rule takes to write says how little is known of its constants, and nothing about its parts.
+            size = max(solution.bits * bits(short) / bits(solution.expr), min(solution.bits, 0.85 * bits(short)))
+            solution = Solution(short, size, solution.how, solution.rate, solution.also)
+            if self.known(node, solution, name):
                 return False
         if solution.bits > goal.evidence() + (14 if self.depth > 1 else 0):
             node.guesses.append(solution)           # more program than evidence: a conjecture, not a finding
             return False
         solution.how = (name, *solution.how)
         node.solutions.append(solution)
+        self.beside(node, solution, name)
         if len(solution.expr) > 1 and solution.expr[0] not in ("var", "const"):
             self.proved.append((goal.kind, solution.expr))
         return True
+
+    def known(self, node, solution, name):
+        """Is this rule there already? Then the cheaper of the two ways to it sets its price."""
+        same = next((s for s in node.solutions if s.expr == solution.expr), None)
+        if same and solution.bits < same.bits:
+            same.bits = solution.bits
+            self.beside(node, solution, name)
+        return same is not None
+
+    def beside(self, node, solution, name):
+        """The same rule with other constants, for as long as the examples leave a range for them."""
+        for other in solution.also if self.depth <= 1 else ():
+            self.accept(node, other, name)
 
     def lawful(self, node, solution, name, size=16):
         """Several finished tables may follow the learned laws. The method stands if the known ones all do."""

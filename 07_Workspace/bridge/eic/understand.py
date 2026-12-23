@@ -8,7 +8,7 @@ import hashlib
 import re
 from collections import Counter
 from decimal import Decimal
-from math import log
+from math import log, log2
 from time import monotonic
 
 from . import reading as R
@@ -17,6 +17,7 @@ from .search import Goal
 from .values import near, plain, unpack, word
 
 CONSTANTS = (("int", 0, 3), ("int", 1, 3), ("int", 2, 4))
+ALONE = re.compile(r"(?<![\w.])\d{1,9}(?:\.\d{1,6})?(?!\w|\.\d)")
 
 
 # ---------------------------------------------------------------- structures as data
@@ -172,6 +173,14 @@ def carried(program, old, new, texts, most=40):
 
 # ---------------------------------------------------------------- goals
 
+def stated(meaning, most=6):
+    """The numbers that every request of this kind mentions ("is it above 0.9?") are likelier to matter than any others."""
+    found = dict.fromkeys(text for phrase in meaning.wording() for text in ALONE.findall(phrase))
+    named = {(kind, value) for kind, value, _ in CONSTANTS}
+    values = [v for v in dict.fromkeys(("dec", Decimal(t)) if "." in t else ("int", int(t)) for t in found) if v not in named]
+    return tuple((*v, 5 + log2(len(values))) for v in values) if len(values) <= most else ()
+
+
 def goals(meaning, examples, waiting=(), must=None):
     """[(answer form, goal)], likeliest answer form first.
 
@@ -189,14 +198,14 @@ def goals(meaning, examples, waiting=(), must=None):
     names, kinds = [n for n, *_ in rows[0][0]], {n: k for n, k, *_ in rows[0][0]}
     columns = {n: [f[i][2] for f, _ in rows] + [f[i][2] for f in asked] for i, n in enumerate(names)}
     costs = {n: 7 for n, _, _, tag in rows[0][0] if tag.endswith("as written")}
-    out = []
+    out, constants = [], (*CONSTANTS, *stated(meaning))
     for form in R.answers([a for _, a in rows], like=meaning.node)[:3]:
         try:
             wanted = [form.parse(R.plainly(a)) for _, a in rows]
         except (R.Mismatch, ValueError, ArithmeticError):
             continue
         wrong = {len(rows) + i: tuple(v for v in (_parsed(form, a) for a in must[q]) if v is not None) for i, (q, _) in enumerate(open_) if q in must}
-        out.append((form, Goal(names, kinds, columns, wanted, form.kind, CONSTANTS, costs=costs, must=wrong)))
+        out.append((form, Goal(names, kinds, columns, wanted, form.kind, constants, costs=costs, must=wrong)))
     return out
 
 
