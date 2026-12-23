@@ -27,6 +27,7 @@ EDGES = STATED + SUPPOSED
 EFFECT = {
     "recognise": {"memory": 1.0, "perception": 0.4}, "read": {"perception": 1.0, "memory": 0.3}, "attempt": {"reasoning": 1.0, "knowledge": 0.4},
     "explore": {"reasoning": 0.8, "knowledge": 0.4, "causal model": 0.2}, "qualify": {"verification": 1.0, "governance": 0.4},
+    "audit": {"verification": 1.0, "evidence": 0.4},
     "deliver": {"action delivery": 1.0, "environment": 0.3}, "ask": {"evidence": 1.0, "environment": 0.4}, "use skill": {"coordination": 1.0, "action delivery": 0.4},
     "practise": {"learning": 1.0, "reasoning": 0.1}, "tune": {"meta-learning": 1.0, "learning": 0.3}, "compress": {"knowledge": 0.6, "memory": 0.3},
     "recheck": {"recovery": 1.0, "verification": 0.3}, "rest": {"resources": 0.5},

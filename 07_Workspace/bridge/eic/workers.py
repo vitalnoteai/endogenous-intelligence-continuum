@@ -112,7 +112,8 @@ def practise(task):
 
 def fit(task):
     from .policy import Policy
-    return Policy().fit([(f, u, t, w) for f, u, t, w in task["lessons"]]).state()
+    prior = Policy.load(task["prior"]) if task.get("prior") else None
+    return Policy().fit([(f, u, t, w) for f, u, t, w in task["lessons"]], prior=prior).state()
 
 
 def trial(task):

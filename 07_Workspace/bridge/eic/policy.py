@@ -47,18 +47,22 @@ class Policy:
 
     # -------------------------------------------------- learning
 
-    def fit(self, examples, steps=220, decay=2.0):
-        """examples: [(features, operations used, tactic that solved it or None, weight)]."""
+    def fit(self, examples, steps=220, decay=2.0, prior=None, hold=6.0):
+        """examples: [(features, operations used, tactic that solved it or None, weight)].
+
+        With a prior, judgement moves away from it only as far as the new lessons justify.
+        """
         examples = [e for e in examples if e[0]]
         if not examples:
-            return self
+            return prior or self
         counts = {}
         for f, _, _, _ in examples:
             for x in f:
                 counts[x] = counts.get(x, 0) + 1
-        self.features = {x: i for i, x in enumerate(sorted(x for x, c in counts.items() if c >= 3))}
-        self.ops = sorted({o for _, used, _, _ in examples for o in used})
-        self.names = sorted({t for _, _, t, _ in examples if t})
+        before = prior if prior is not None and len(prior.ops) else None
+        self.features = {x: i for i, x in enumerate(sorted({x for x, c in counts.items() if c >= 3} | set(before.features if before else ())))}
+        self.ops = sorted({o for _, used, _, _ in examples for o in used} | set(before.ops if before else ()))
+        self.names = sorted({t for _, _, t, _ in examples if t} | set(before.names if before else ()))
         x = np.zeros((len(examples), len(self.features) + 1), dtype=np.float32)
         x[:, -1] = 1
         y = np.zeros((len(examples), len(self.ops)), dtype=np.float32)
@@ -71,28 +75,57 @@ class Policy:
             for o in used:
                 y[r, place[o]] = 1
         self.base = (w @ y + 0.5) / (w.sum() + 1)
-        self.op_weights = self._train(x, y, w, steps, decay, softmax=False)
+        known = before._carried(self) if before else (None, None)
+        if before:
+            past = min(before.seen, 4000)
+            old = np.full(len(self.ops), 0.5 / (past + 1))
+            old[[place[o] for o in before.ops]] = before.base
+            self.base = (old * past + self.base * w.sum()) / (past + w.sum())
+        self.op_weights = self._train(x, y, w, steps, decay, False, known[0], hold)
         solved = [r for r, e in enumerate(examples) if e[2]]
         if solved and len(self.names) > 1:
             t = np.zeros((len(solved), len(self.names)), dtype=np.float32)
             where = {n: i for i, n in enumerate(self.names)}
             for i, r in enumerate(solved):
                 t[i, where[examples[r][2]]] = 1
-            self.tactic_weights = self._train(x[solved], t, w[solved], steps, decay, softmax=True)
-        self.seen = len(examples)
+            self.tactic_weights = self._train(x[solved], t, w[solved], steps, decay, True, known[1], hold)
+        elif before:
+            self.tactic_weights = known[1][0]
+        self.seen = len(examples) + (before.seen if before else 0)
         return self
 
+    def _carried(self, new):
+        """This judgement's weights laid out for another set of features, operations and tactics, with a mark on those it knew."""
+        out = []
+        for weights, mine, theirs in ((self.op_weights, self.ops, new.ops), (self.tactic_weights, self.names, new.names)):
+            if not len(weights):
+                out.append(None)
+                continue
+            moved, held = np.zeros((len(new.features) + 1, len(theirs)), dtype=np.float32), np.zeros((len(new.features) + 1, len(theirs)), dtype=bool)
+            moved[-1] = weights[-1].min() - 1           # something never seen before starts out less likely than anything known
+            rows = [new.features[f] for f in self.features] + [-1]
+            columns = [theirs.index(name) for name in mine]
+            moved[np.ix_(rows, columns)] = weights[[*self.features.values(), -1]]
+            held[np.ix_(rows, columns)] = True
+            out.append((moved, held))
+        return [o and (o[0], o[1]) for o in out]
+
     @staticmethod
-    def _train(x, y, w, steps, decay, softmax):
-        """Penalised logistic regression by accelerated gradient descent."""
+    def _train(x, y, w, steps, decay, softmax, known=None, hold=0.0):
+        """Penalised logistic regression by accelerated gradient descent, pulled toward what was known before."""
         n = w.sum()
         base = np.clip((w @ y + 0.5) / (n + 1), 1e-4, 1 - 1e-4)
         weights = np.zeros((x.shape[1], y.shape[1]), dtype=np.float32)
         weights[-1] = np.log(base) if softmax else np.log(base / (1 - base))
-        speed = np.zeros_like(weights)
-        rate = 4.0 / max(1.0, float((x ** 2).sum(axis=1).max()))
-        penalty = np.full((x.shape[1], 1), decay / n, dtype=np.float32)
+        penalty = np.full(weights.shape, decay / n, dtype=np.float32)
         penalty[-1] = 0
+        if known is not None:
+            weights = known[0].copy()
+            penalty[known[1]] = hold / n
+        origin = weights.copy() if known is not None else np.zeros_like(weights)
+        speed = np.zeros_like(weights)
+        # The steepest the slope can change bounds the step; a softmax bends twice as fast as a sigmoid.
+        rate = 1.0 / (max(1.0, float((x ** 2).sum(axis=1).max())) * (0.5 if softmax else 0.25) + float(penalty.max()))
         for step in range(steps):
             ahead = weights + 0.9 * speed
             z = x @ ahead
@@ -102,7 +135,7 @@ class Policy:
                 p /= p.sum(axis=1, keepdims=True)
             else:
                 p = _sigmoid(z)
-            slope = x.T @ ((p - y) * w[:, None]) / n + penalty * ahead
+            slope = x.T @ ((p - y) * w[:, None]) / n + penalty * (ahead - origin)
             speed = 0.9 * speed - rate * slope
             weights = weights + speed
         return weights

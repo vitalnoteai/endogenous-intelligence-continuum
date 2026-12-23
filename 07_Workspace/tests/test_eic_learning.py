@@ -3,16 +3,23 @@
 Every problem here is invented by the test. The rule is hidden from the solver, and a found rule only
 counts if it is right on new cases and if the second interpreter gives the same results.
 """
+import gzip
+import json
 import math
+import os
 import random
 import unittest
 from decimal import Decimal as D
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from bridge.eic import learning, practice, second, steps, tactics, trust  # noqa: F401  (tactics registers itself)
 from bridge.eic.language import attempt
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
 from bridge.eic.solve import TACTICS, Solver
+from bridge.eic.state import State
 from bridge.eic.values import near
 
 
@@ -164,6 +171,37 @@ class Judgement(unittest.TestCase):
         a, b = [random.Random(6).randint(1, 40) for _ in range(20)], [random.Random(7).randint(1, 40) for _ in range(20)]
         goal = Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [x * y - x for x, y in zip(a, b)], "int", (("int", 1, 3), ("int", 2, 4)))
         self.assertTrue(Solver(policy=Policy().fit(lies)).solve(goal, 10))
+
+    def test_new_lessons_revise_a_prior_instead_of_replacing_it(self):
+        """A large body of earlier experience should survive a few contrary lessons and yield to many."""
+        looks, other = ["want:int", "sign"], ["want:int", "other"]
+        prior = Policy().fit([(looks, ["add"], "calculate", 1.0), (other, ["mul"], "undo", 1.0)] * 400)
+        contrary = [(looks, ["mul"], "undo", 1.0)]
+        share = lambda p: p.tactics(looks, ["calculate", "undo"])["calculate"]
+        few, many, alone = (Policy().fit(contrary * n, prior=q) for n, q in ((5, prior), (900, prior), (5, None)))
+        self.assertGreater(share(few), 0.5 * share(prior))
+        self.assertLess(share(many), 0.5 * share(few))
+        self.assertLess(few.prices(other)["mul"], few.prices(other)["add"])         # what the new lessons say nothing about is kept
+        self.assertIn("other", few.features)
+        self.assertNotIn("other", alone.features)
+
+    def test_a_new_project_inherits_judgement_and_no_requests(self):
+        with TemporaryDirectory() as home:
+            seed = Path(home) / "seed.json.gz"
+            body = Policy().fit([(["want:int"], ["add"], "calculate", 1.0), (["want:str"], ["join"], "compose", 1.0)] * 20).state()
+            seed.write_bytes(gzip.compress(json.dumps({"policy": body, "trust": [-0.5, 0.4, 0.7, -0.8, -0.5], "about": {"lessons": 40}}).encode()))
+            with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": str(seed)}):
+                state = State("inherits")
+                self.assertTrue(state.endow())
+                self.assertFalse(state.endow())                                     # once only
+                self.assertEqual(state.policy()["body"]["ops"], ["add", "join"])
+                self.assertEqual((state.count("request"), state.count("evidence"), state.count("capability")), (0, 0, 0))
+                state.close()
+            with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": str(Path(home) / "none")}):
+                state = State("starts blank")
+                self.assertFalse(state.endow())
+                self.assertIsNone(state.policy())
+                state.close()
 
     def test_every_tactic_can_be_reached(self):
         self.assertGreaterEqual(len(TACTICS), 20)

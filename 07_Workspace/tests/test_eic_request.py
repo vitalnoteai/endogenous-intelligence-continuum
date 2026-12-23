@@ -8,11 +8,16 @@ import random
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
-from bridge.eic.mind import Mind
-from bridge.eic.workers import Crew
+from fastapi.testclient import TestClient
+
 from bridge import registry
+from bridge.eic import pathway
+from bridge.eic.mind import Brief, Mind
+from bridge.eic.workers import Crew, apply
+from bridge.server import app
 
 
 def dose(rng, rule, low=2, high=60):
@@ -85,6 +90,54 @@ class Asking(unittest.TestCase):
         self.assertEqual(seen, "90")
         self.assertEqual(self.mind.ask("Blend 9 parts of brine with 11 parts of syrup and give the reading.", wait=20)["answer"], "20")
 
+    def test_later_examples_withdraw_a_method_they_contradict(self):
+        """Nobody reports a wrong answer here. The new examples alone must be enough."""
+        rule = lambda a, b: min(a + b, 90)
+        view = self.mind.ask(dose(self.rng, rule, high=30)[0], self.shown(rule, 14, high=30), wait=40)
+        first = self.mind.state.get("request", view["id"])["capability"]
+        self.assertFalse(self.mind.behind(self.mind.state.get("capability", first)))
+        view = self.mind.ask("Blend 70 parts of brine with 66 parts of syrup and give the reading.", self.shown(rule, 12, low=40, high=80), wait=40)
+        self.assertEqual((view["status"], view["answer"]), ("delivered", "90"), view["question"])
+        held = self.mind.state.get("capability", first)
+        self.assertEqual(held["status"], "withdrawn")
+        self.assertIn("newer examples", held["note"])
+
+    def test_evidence_that_arrives_during_a_test_is_still_answered_for(self):
+        """A verdict reached on yesterday's evidence may not put a method into service today."""
+        rule = lambda a, b: a + b
+        view = self.mind.ask(dose(self.rng, rule)[0], self.shown(rule), wait=40)
+        self.assertEqual(view["status"], "delivered", view["question"])
+        self.mind.stopping.set()
+        self.mind.awaken()
+        self.mind.thread.join(10)
+        state, c = self.mind.state, self.mind.state.get("request", view["id"])["capability"]
+        kid, before = state.get("capability", c)["kind"], Brief(state, state.get("kind", state.get("capability", c)["kind"]))
+        state.set("capability", c, status="candidate")
+        work = next(w for w in self.mind.testing() if w.subject == kid)
+        self.mind.learn_examples(kid, [("Blend 50 parts of brine with 50 parts of syrup and give the reading.", "7")], "worked example")
+        self.assertNotEqual(before.stamp, Brief.mark(state, kid))
+        work.finish(apply(work.task))                                               # the verdict comes in after the evidence did
+        held = state.get("capability", c)
+        self.assertEqual(held["status"], "qualified")
+        self.assertTrue(self.mind.behind(held))
+        self.assertEqual(self.mind.ready(), [])                                     # so nothing is answered with it yet
+        audit = next(w for w in self.mind.auditing() if w.subject == c)
+        audit.finish(apply(audit.task))
+        self.assertEqual(state.get("capability", c)["status"], "withdrawn")
+        self.assertTrue(all(r["status"] != "delivered" for r in state.find("request", "kind=?", (kid,))))
+
+    def test_a_corrected_example_counts_as_news(self):
+        """Replacing an answer leaves as many examples as before, and must still be noticed."""
+        state = self.mind.state
+        kid = state.add("kind", title="t", words=[], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, [("q1", "1"), ("q2", "2"), ("q3", "3")], "worked example", withheld=False)
+        before = Brief.mark(state, kid)
+        self.mind.learn_examples(kid, [("q2", "5")], "outcome", withheld=False)
+        after = Brief.mark(state, kid)
+        self.assertEqual(before[1:], after[1:])
+        self.assertNotEqual(before, after)
+        self.assertEqual(dict(Brief(state, state.get("kind", kid)).train)["q2"], "5")
+
     def test_names_the_fact_it_was_never_told(self):
         worth = {"ruma": 3, "teko": 8, "lifa": 5, "bono": 11, "sidi": 2}
         def case(names):
@@ -125,6 +178,51 @@ class Asking(unittest.TestCase):
 
 class Door(unittest.TestCase):
     """The same door for the page, HTTP clients and models: one registry entry."""
+
+    def test_a_whole_exchange_over_http_survives_a_restart(self):
+        rng, rule = random.Random(3), lambda a, b: abs(a - b) + 4
+        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_WORKERS": "3", "EIC_STUDY_SECONDS": "0"}):
+            pathway.close()
+            client = TestClient(app, base_url="http://localhost")
+            def send(**body):
+                reply = client.post("/api/skills/eic.request", json={"project": "exchange", "wait_seconds": 30, **body})
+                self.assertEqual(reply.status_code, 200, reply.text)
+                return reply.json()["result"]["data"]
+            try:
+                text, right = dose(rng, rule)
+                asked = send(request=text)
+                self.assertEqual((asked["status"], asked["answer"]), ("waiting", None))
+                self.assertTrue(asked["question"])
+                shown = [{"request": q, "answer": a} for q, a in dict(dose(rng, rule) for _ in range(16)).items()]
+                told = send(regarding=asked["id"], examples=shown)
+                self.assertEqual((told["id"], told["status"], told["answer"], told["verified"]), (asked["id"], "delivered", right, True), told["question"])
+                self.assertEqual(send(regarding=asked["id"], outcome={"correct": True})["status"], "confirmed")
+                pathway.close()                                                     # the process ends and another takes over
+                text, right = dose(rng, rule)
+                self.assertEqual(send(request=text)["answer"], right)
+                seen = client.post("/api/skills/eic.state", json={"project": "exchange"}).json()["result"]["data"]
+                self.assertEqual(seen["capabilities"]["qualified"], 1)
+                self.assertEqual(len(seen["functions"]), 17)
+            finally:
+                pathway.close()
+
+    def test_a_person_can_settle_for_the_best_guess(self):
+        """Too few examples to be sure of anything. Asked to answer anyway, it does, and says how unsure it is."""
+        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_WORKERS": "3", "EIC_STUDY_SECONDS": "0"}):
+            pathway.close()
+            client = TestClient(app, base_url="http://localhost")
+            send = lambda **body: client.post("/api/skills/eic.request", json={"project": "guess", "wait_seconds": 20, **body}).json()["result"]["data"]
+            try:
+                view = send(request="Does the lamp say yes for 7?", examples=[{"request": f"Does the lamp say yes for {n}?", "answer": a} for n, a in ((3, "yes"), (12, "no"), (5, "yes"), (20, "no"))])
+                self.assertIsNone(view["answer"])
+                self.assertTrue(view["question"])
+                view = send(regarding=view["id"], settle=True)
+                self.assertEqual(view["status"], "delivered")
+                self.assertIn(view["answer"], ("yes", "no"))
+                self.assertLess(view["confidence"], 0.9)
+                self.assertFalse(view["verified"])
+            finally:
+                pathway.close()
 
     def test_the_entry_checks_what_it_is_given(self):
         for bad in ({}, {"request": "  "}, {"regarding": "nope"}, {"request": "Add 1 and 2", "regarding": "0" * 32}, {"request": "x", "outcome": {"correct": True}}):

@@ -5,16 +5,20 @@ person means, what they need, what is true, what must change and how success wil
 other rows (examples, capabilities, operations, judgement, questions, attempts, events) exist to
 move some request from open to delivered, or to keep the system able to do so.
 """
+import gzip
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 
 from ..continuum.journal import directory
 from .values import pack, unpack
 
+SEED = Path(__file__).with_name("seed.json.gz")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS request(
   id TEXT PRIMARY KEY, seq INTEGER, created TEXT, text TEXT, kind TEXT, status TEXT,
@@ -26,7 +30,7 @@ CREATE TABLE IF NOT EXISTS evidence(
 CREATE TABLE IF NOT EXISTS capability(
   id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, status TEXT, program TEXT, form TEXT, reading TEXT, how TEXT,
   bits REAL, evidence REAL, passed INTEGER, tested INTEGER, right REAL DEFAULT 0, wrong REAL DEFAULT 0, open REAL DEFAULT 0, surprise REAL DEFAULT 0,
-  anew INTEGER DEFAULT 0, disagreed INTEGER DEFAULT 0, rivals TEXT, record TEXT, note TEXT);
+  anew INTEGER DEFAULT 0, disagreed INTEGER DEFAULT 0, rivals TEXT, record TEXT, note TEXT, seen INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS operation(name TEXT PRIMARY KEY, created TEXT, form TEXT, body TEXT, phrase TEXT, uses INTEGER, status TEXT);
 CREATE TABLE IF NOT EXISTS policy(version INTEGER PRIMARY KEY, created TEXT, body TEXT, status TEXT, report TEXT);
 CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT, tactic TEXT, weight REAL, source TEXT);
@@ -35,7 +39,7 @@ CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TE
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
 CREATE TABLE IF NOT EXISTS memo(key TEXT PRIMARY KEY, body TEXT);
 CREATE INDEX IF NOT EXISTS request_kind ON request(kind, status);
-CREATE INDEX IF NOT EXISTS evidence_kind ON evidence(kind, valid);
+CREATE INDEX IF NOT EXISTS evidence_order ON evidence(kind, valid, seq);
 CREATE INDEX IF NOT EXISTS capability_kind ON capability(kind, status);
 """
 JSON = {"meaning", "need", "truth", "change", "success", "basis", "outcome", "words", "gap", "program", "form", "reading", "how", "report", "looks",
@@ -57,7 +61,32 @@ class State:
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=NORMAL")
         self.db.executescript(SCHEMA)
+        if "seen" not in {r["name"] for r in self.db.execute("PRAGMA table_info(capability)")}:       # a state begun before methods were audited
+            self.db.execute("ALTER TABLE capability ADD COLUMN seen INTEGER DEFAULT 0")
         self.depth = 0
+
+    def endow(self, path=None):
+        """Start a new project from what EIC has learned about learning itself.
+
+        Judgement about where effort pays, trust in evidence, time estimates, named parts and proved
+        methods come along. No request, example or answer does. All of it stays open to revision.
+        """
+        path = Path(path or os.environ.get("EIC_SEED") or SEED)
+        if self.memo("endowed") is not None or self.count("policy") or not path.is_file():
+            return False
+        held = json.loads(gzip.decompress(path.read_bytes()))
+        with self.together():
+            if held.get("policy"):
+                self.add("policy", version=1, created=now(), body=held["policy"], status="active", report={"source": "seed", **(held.get("about") or {})})
+            for key in ("trust", "hazard", "field"):
+                if held.get(key):
+                    self.memo(key, held[key])
+            for row in held.get("operations", ()):
+                names = ",".join(row)
+                self.db.execute(f"INSERT OR IGNORE INTO operation({names}) VALUES({','.join('?' * len(row))})", list(row.values()))
+            self.memo("inherited", held.get("precedents") or [])
+            self.memo("endowed", {"at": now(), **(held.get("about") or {})})
+        return True
 
     # -------------------------------------------------- plain storage
 
