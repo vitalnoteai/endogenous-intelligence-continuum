@@ -179,32 +179,59 @@ def shelf():
     return [(p, a) for p, a in _shelf.items() if a is not None and p.parent == folder]
 
 
+def names(text):
+    """Runs of capitalised words in a text, the longest first: they are what most pages are called after."""
+    runs = re.findall(r"(?:[A-Z][\w.'’-]*|\d{4})(?:\s+(?:of|the|de|van|von|and|&|[A-Z][\w.'’-]*|\d+))*", re.sub(r"(^|[.?!:]\s+)(?:The|A|An|In|On|At|Who|What|Which|When|Where|Why|How|Is|Are|Was|Were|Did|Do|Does|Name|Find|Give|Tell)\b", r"\1", text))
+    runs = [re.sub(r"\s+(?:of|the|de|van|von|and|&)$", "", r.strip()) for r in runs]
+    return sorted({r for r in runs if len(r) > 2 and not r.isdigit()}, key=lambda r: -len(r))
+
+
+def trials(query, wanted):
+    """Ever simpler ways to put a search, for books that only list pages holding every word."""
+    words = query.split()
+    out = [query, *[" ".join(words[:n]) for n in (4, 3, 2) if len(words) > n]]
+    called = names(f"{query}. {wanted}")[:4]
+    out += [" ".join(called[:2]), *called] if called else []
+    return list(dict.fromkeys(t for t in out if t))
+
+
 def library(query, wanted, most):
-    """Pages whose title or text fits the search words, from every book here."""
+    """Pages whose title or text fits the search words, from every book here. Of all pages found, those that say most about what is wanted."""
     from libzim.search import Query, Searcher
     from libzim.suggestion import SuggestionSearcher
-    out, titles = [], set()
+    out, titles, asked = [], set(), f"{query} {wanted}"
     with _reading:
         for path, book in shelf():
-            found, mine = [], 0
-            for look in (lambda: SuggestionSearcher(book).suggest(query).get_results(0, 1), lambda: Searcher(book).search(Query().set_query(query)).get_results(0, most)):
-                try:
-                    found += [getattr(hit, "path", hit) for hit in look()]
-                except RuntimeError:
-                    pass
-            for where in dict.fromkeys(found):
+            found, dated = [], re.search(r"(\d{4}-\d{2})", path.stem)
+            for trial in trials(query, wanted):
+                for look, n in ((lambda: SuggestionSearcher(book).suggest(trial), 1), (lambda: Searcher(book).search(Query().set_query(trial)), 3)):
+                    try:
+                        found += [getattr(hit, "path", hit) for hit in look().get_results(0, n)]
+                    except RuntimeError:
+                        pass
+                if len(dict.fromkeys(found)) >= 8:
+                    break
+            for where in list(dict.fromkeys(found))[:10]:
                 item = book.get_entry_by_path(where).get_item()
-                if item.title in titles or "html" not in item.mimetype or mine >= most:
+                if item.title in titles or "html" not in item.mimetype:
                     continue
                 titles.add(item.title)
                 page = _Text()
                 page.feed(bytes(item.content).decode("utf-8", "replace"))
                 page.flush()
                 if page.out:
-                    dated, mine = re.search(r"(\d{4}-\d{2})", path.stem), mine + 1
-                    out.append({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else "", "text": best(page.out, f"{query} {wanted}", 1400)})
-    asked = set(tokens(f"{query} {wanted}"))
-    return sorted(out, key=lambda p: -len(asked & set(tokens(p["title"] + " " + p["text"]))))[:most]
+                    out.append(({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else ""}, page.out))
+    ranked = weigh([[f"{about['title']}. {p}" for p in parts] for about, parts in out], asked)
+    return [{**out[i][0], "text": best(out[i][1], asked, 1100)} for i in ranked[:most]]
+
+
+def weigh(pages, wanted):
+    """The order of pages by their best paragraphs: rare words of what is wanted count most."""
+    asked, docs = set(tokens(keys(wanted, 40))), [[Counter(tokens(p)) for p in page] for page in pages]
+    n, seen = sum(map(len, docs)) or 1, Counter(w for page in docs for d in page for w in d.keys() & asked)
+    worth = {w: log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) for w in asked}
+    score = [max((sum(worth[w] for w in asked & d.keys()) for d in page), default=0.0) for page in docs]
+    return sorted(range(len(pages)), key=lambda i: -score[i])
 
 
 def places():
@@ -226,6 +253,26 @@ def look(place, query, wanted="", most=3):
     except (KeyError, ValueError, TypeError, ET.ParseError):
         raise Unreachable(f"The {place} sent something I could not read") from None
     return [{**f, "title": html.unescape(f["title"]), "place": place, "searched": query} for f in found]
+
+
+def sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"(\[])|\n", text) if len(s.strip()) > 20]
+
+
+def carrying(finding, answer, passages, named=-1):
+    """[(number of the passage, sentence)] that carry a finding, word for word as they stand there, best first and at most two. [] if no source says it.
+
+    Every rare word and every number of the answer has to stand in the passage, and most of the finding's words with it.
+    """
+    wanted, must = set(tokens(keys(finding, 60))), set(tokens(keys(answer, 20))) or set(tokens(answer))
+    order = [named, *(i for i in range(len(passages)) if i != named)] if 0 <= named < len(passages) else range(len(passages))
+    for i in order:
+        words = set(tokens(passages[i]["title"] + " " + passages[i]["text"]))
+        if not wanted or len(wanted & words) < 0.6 * len(wanted) or must and len(answer) > 2 and not must <= words | set(tokens(finding)) or must and len(answer) > 2 and not must & words:
+            continue
+        ranked = sorted(sentences(passages[i]["text"]), key=lambda s: -len((wanted | must) & set(tokens(s))) - (bool(must) and must <= set(tokens(s))))
+        return [(i, s[:400]) for s in ranked[:2] if len((wanted | must) & set(tokens(s))) >= 2] or [(i, s[:400]) for s in ranked[:1]]
+    return []
 
 
 def plain(text):

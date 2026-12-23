@@ -107,4 +107,4 @@ for folder in ("live", "brand", "preview"):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8714, access_log=False, proxy_headers=False)
+    uvicorn.run(app, host="127.0.0.1", port=8714, access_log=False, proxy_headers=False, timeout_graceful_shutdown=2)

@@ -34,7 +34,42 @@ function tag(item) {
   if (v.basis?.standing === 'told') return `<span class="tag good">${icon('CircleCheck', 14)}You gave this answer</span>`;
   if (v.status === 'recheck' || v.basis?.standing === 'withdrawn') return `<span class="tag warn">${icon('CircleAlert', 14)}In doubt · ${percent(v.confidence)} sure</span>`;
   if (v.verified) return `<span class="tag good">${icon('BadgeCheck', 14)}Tested method · ${percent(v.confidence)} sure</span>`;
+  if (v.basis?.standing === 'thought out') return `<span class="tag ${v.confidence >= 0.8 ? 'good' : 'warn'}">${icon(v.confidence >= 0.8 ? 'CircleCheck' : 'CircleAlert', 14)}${percent(v.confidence)} sure</span>`;
   return `<span class="tag warn">${icon('CircleAlert', 14)}${v.basis?.standing === 'guess' ? 'Only a guess' : 'Provisional'} · ${percent(v.confidence)} sure</span>`;
+}
+
+// Answers come as text with simple marks. Everything is escaped before any mark is turned into a tag.
+function written(text) {
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(?=\S)([^*]+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*(?=\S)([^*\n]+?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
+  return String(text).split(/^```[^\n]*\n([\s\S]*?)^```[^\n]*$/m).map((part, i) => {
+    if (i % 2) return `<pre class="code">${esc(part.replace(/\n$/, ''))}</pre>`;
+    let out = '', list = '';
+    const close = () => { if (list) out += `</${list}>`; list = ''; };
+    for (const line of part.split('\n')) {
+      const item = line.match(/^\s*(?:([-*•])|(\d+)[.)])\s+(.*)$/), head = line.match(/^#{1,6}\s+(.*)$/);
+      if (item) {
+        const kind = item[1] ? 'ul' : 'ol';
+        if (list !== kind) { close(); out += kind === 'ol' ? `<ol start="${item[2]}">` : '<ul>'; list = kind; }
+        out += `<li>${inline(item[3])}</li>`;
+      } else {
+        close();
+        if (head) out += `<h4>${inline(head[1])}</h4>`;
+        else if (line.trim()) out += `<p>${inline(line)}</p>`;
+      }
+    }
+    close();
+    return out;
+  }).join('');
+}
+
+// What EIC has done for a request so far, one line for each step, in the order in which it happened.
+const DID = { understanding: 'Understood', 'look up': 'Looked up', compute: 'Wrote and ran a program', tool: 'Used a tool it made', skill: 'Used a skill', draft: 'Wrote an answer', opinion: 'Worked it out again, step by step', check: 'Checked the answer', measure: 'Measured the answer', gap: 'Found what is missing' };
+function trail(v) {
+  const said = (s) => {
+    const about = s.how === 'check' || s.how === 'measure' ? (s.status === 'passed' ? 'It holds.' : (s.faults || []).join(' ')) : s.how === 'draft' ? s.result || '' : [s.what, s.result && s.how !== 'understanding' ? '→ ' + s.result : s.status === 'nothing' ? '→ nothing found' : s.status === 'failed' ? '→ it did not work' : ''].filter(Boolean).join(' ');
+    return `<li class="${['failed', 'nothing', 'refuted'].includes(s.status) ? 'missed' : ''}"><b>${DID[s.how] || esc(capital(s.how))}</b> <span>${esc(about.length > 260 ? about.slice(0, 260) + '…' : about)}</span></li>`;
+  };
+  return (v.steps || []).length ? `<ol class="trail">${v.steps.map(said).join('')}</ol>` : '';
 }
 
 function editor(id, rows) {
@@ -51,14 +86,15 @@ function reply(item, open) {
   const v = item.view;
   if (item.error) return `<p role="alert" class="amber">${esc(item.error)}</p>`;
   if (!v || v.status === 'open')
-    return `<p class="line mint working">${icon('Loader')}<span>${esc(v?.change?.missing && v.change.missing !== 'Nothing: a tested method already exists.' ? 'Working it out. ' + v.change.missing : 'Reading your request…')}</span></p>${open && item.id ? `<div class="row">${btn('stop', 'Stop', 'X', 'stroke tiny')}</div>` : ''}`;
+    return `${v && open ? trail(v) : ''}<p class="line mint working">${icon('Loader')}<span>${esc(v?.doing?.length ? capital([...new Set(v.doing)].join(', and ')) + '…' : v?.change?.missing && v.change.missing !== 'Nothing: a tested method already exists.' ? 'Working it out. ' + v.change.missing : 'Reading your request…')}</span></p>${open && item.id ? `<div class="row">${btn('stop', 'Stop', 'X', 'stroke tiny')}</div>` : ''}`;
   if (v.status === 'stopped') return `<p>Stopped. EIC keeps what it learned here.</p>${open ? `<div class="row">${btn('goOn', 'Keep looking', '', 'stroke')}</div>` : ''}`;
   if (v.status === 'waiting') {
     const fits = skills.find((s) => s.name === v.wanted?.skill), broken = v.gap?.includes('fault');
     return `<p>${esc(v.question)}</p>` + (open ? editor('teach', talk.rows) + `<div class="row">${btn('teach', 'Teach EIC', 'Send', 'primary')}${v.guess ? btn('settle', 'Answer with the best guess', '', 'stroke') : ''}${broken || v.truth?.['examples known'] >= 4 ? btn('goOn', broken ? 'Try again' : 'Keep looking', '', 'stroke') : ''}${fits ? btn('choose', 'Open ' + fits.title, 'Plug', 'stroke', fits.name) : ''}${btn('stop', 'Stop', '', 'stroke')}</div>` : '');
   }
   const long = v.answer.length > 90 || v.answer.includes('\n');
-  let out = `<div class="said ${long ? 'long' : ''}">${esc(v.answer) || '<i>(an empty answer)</i>'}</div><div class="row marks">${tag(item)}</div>`;
+  const thought = v.basis?.standing === 'thought out';
+  let out = `<div class="said ${long ? 'long' : ''}${thought ? ' written' : ''}">${(thought ? written(v.answer) : esc(v.answer)) || '<i>(an empty answer)</i>'}</div><div class="row marks">${tag(item)}${thought ? `<span class="hint">${esc(v.basis.method)}</span>` : ''}</div>`;
   if (v.note && v.status !== 'confirmed') out += `<p class="hint">${esc(v.note)}</p>`;
   if (open && ['delivered', 'recheck'].includes(v.status))
     out += talk.wrong === item.id
@@ -75,7 +111,7 @@ function conversation() {
       <div class="reply">${reply(item, i === talk.at)}</div></article>`,
     )
     .join('');
-  return log || `<div class="welcome"><h1>What do you need?</h1><p>Write it in your own words, with the facts it depends on. If EIC has a tested method it answers at once. If it does not, it tells you what is missing, learns it from a few examples and comes back to your request.</p></div>`;
+  return log || `<div class="welcome"><h1>What do you need?</h1><p>Write it in your own words. EIC works out what you need, goes several ways to an answer, checks it before you see it, and shows what it rests on. Tell it when it is wrong, and it finds out why.</p></div>`;
 }
 
 function converse() {
@@ -144,13 +180,14 @@ async function follow(item) {
     const open = item.view.status === 'open';
     if (!open) await new Promise((next) => setTimeout(next, 3000));
     if (item.turn !== turn) return;
-    const view = await about(item, { wait_seconds: open ? 5 : 0 });
+    const view = await about(item, { wait_seconds: open ? 1 : 0 });
+    if (open && view.status === 'open') await new Promise((next) => setTimeout(next, 300));
     if (item.turn !== turn) return;
     item.view = view;
     if (JSON.stringify(view) === last) continue;
     last = JSON.stringify(view);
     if (item === here()) keepRows();
-    redraw(!['open', 'waiting'].includes(view.status) && item === here());
+    redraw(item === here());
   }
 }
 
@@ -181,7 +218,7 @@ function ask(event) {
   el('say').value = '';
   el('ahead').open = false;
   redraw(true);
-  act(item, () => send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), wait_seconds: 1, within_seconds: 90 }));
+  act(item, () => send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), wait_seconds: 1, within_seconds: 300 }));
 }
 
 function keepRows() {
@@ -325,6 +362,7 @@ function requestPanel() {
   const v = here()?.view;
   if (!v?.meaning) return '<p class="hint">What EIC understands about a request appears here: the facts it read, what it lacks, how it will judge success, and the method it used.</p>';
   const m = v.meaning, facts_ = m.facts || [], b = v.basis || {};
+  if (m.asks) return understoodPanel(v, m, b);
   return (
     block('What you mean', `<p>${esc(m.kind)}</p><p class="hint">Recognised as: ${esc(m.recognised)}</p>`) +
     block('What is true', (facts_.length ? table(facts_.map((f) => ({ fact: f.what, type: f.type, value: f.value }))) : '<p class="hint">The facts are read once there are a few examples to compare.</p>') +
@@ -335,6 +373,25 @@ function requestPanel() {
     block('Method', b.standing === 'told' || b.standing === 'guess' ? `<p>${esc(b.method)}</p>` : b.method ? `<p class="equation">${esc(b.method)}</p><dl class="pairsOf"><dt>Checks it had never seen</dt><dd>${b['examples passed']} of ${b['examples withheld']} passed</dd>
       <dt>Second interpreter</dt><dd>${b['second interpreter agrees'] ? 'Reached the same answer' : 'Did not confirm the answer'}</dd>
       <dt>Your reports so far</dt><dd>${b['right so far']} right, ${b['wrong so far']} wrong</dd></dl>` : b.skill ? `<p>Used the skill ${esc(b.skill)}.</p>` : '')
+  );
+}
+
+const points = (things) => (things?.length ? '<ul>' + things.map((t) => `<li>${esc(capital(t))}</li>`).join('') + '</ul>' : '');
+const link = (s) => { const at = String(s).search(/https?:\/\/\S+$/); return at < 0 ? esc(s) : `<a href="${esc(s.slice(at))}" target="_blank" rel="noopener noreferrer">${esc(s.slice(0, at).trim() || s.slice(at))}</a>`; };
+
+function understoodPanel(v, m, b) {
+  const truth = v.truth || {}, programs = (v.steps || []).filter((s) => s.program), quotes = (v.steps || []).flatMap((s) => s.quotes || []);
+  return (
+    block('What you mean', `<p>${esc(m.asks)}</p>`) +
+    block('What you need', [m.purpose, v.need?.result && 'As: ' + v.need.result].filter(Boolean).map((t) => `<p>${esc(capital(t))}</p>`).join('')) +
+    block('What is true', points(truth.facts) + ((truth.found || []).length ? '<ul>' + truth.found.map((f) => `<li>${esc(f.what)} <span class="hint">${f.from.split('; ').map(link).join('; ')}</span></li>`).join('') + '</ul>' : '') || '<p class="hint">Nothing beyond the request itself.</p>') +
+    block('What must change', v.change ? `<p>${esc(v.change.missing)}</p>` : '') +
+    block('What a right answer must fulfil', points(v.success?.criteria) + (v.success?.['judged by'] ? `<p class="hint">Judged by ${esc(v.success['judged by'].join('; '))}</p>` : '')) +
+    block('What the answer rests on', b.method ? `<p>${esc(b.method)}</p>` + ((b.lines || []).length ? table(b.lines.map((l) => ({ way: capital(l.ground), result: l.result, agrees: l.for ? 'yes' : 'no' }))) : '') : '') +
+    block('Sources', (b.sources || []).some((s) => /https?:/.test(s)) ? '<ul>' + b.sources.map((s) => `<li>${link(s)}</li>`).join('') + '</ul>' + quotes.map((q) => `<blockquote>${esc(q.words)}</blockquote>`).join('') : '') +
+    block('Words it searched for', b.searched?.length ? `<p class="hint">${esc(b.searched.join(' · '))}</p>` : '') +
+    block('Programs it wrote', programs.map((s) => `<details><summary>${esc(s.what || 'Program')}</summary><pre class="code">${esc(s.program)}</pre></details>`).join('')) +
+    block('Every step', trail(v))
   );
 }
 

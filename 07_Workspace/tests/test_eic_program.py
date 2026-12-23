@@ -1,0 +1,77 @@
+"""The room in which EIC runs programs it has written: they can compute, and nothing else."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from bridge.eic.program import run, vet
+
+
+class Computing(unittest.TestCase):
+    def test_results_and_printed_text_come_back(self):
+        out = run("x = sum(range(10))\nprint('sum', x)\nanswer = {'sum': x, 'half': x / 2}")
+        self.assertEqual((out["ok"], out["value"], out["out"]), (True, {"sum": 45, "half": 22.5}, "sum 45\n"))
+
+    def test_what_is_given_is_at_hand(self):
+        self.assertEqual(run("answer = len(request.split()) + data['more']", given={"request": "three short words", "data": {"more": 4}})["value"], 7)
+
+    def test_a_function_is_tried_on_many_inputs_and_one_failure_does_not_spoil_the_rest(self):
+        self.assertEqual([ok for ok, _ in run("def half(x):\n    return 10 / x", "half", [(2,), (0,), (5,)])["values"]], [True, False, True])
+
+    def test_libraries_for_computing_work(self):
+        self.assertAlmostEqual(run("import numpy as np\nfrom scipy import optimize\nanswer = float(optimize.brentq(lambda x: np.cos(x) - x, 0, 1))", seconds=20)["value"], 0.7390851, 6)
+        self.assertEqual(run("import sympy as sp\nx = sp.symbols('x')\nanswer = str(sp.integrate(2 * x, (x, 0, 3)))", seconds=20)["value"], "9")
+
+    def test_a_fault_names_its_line(self):
+        out = run("a = 1\nb = a / 0")
+        self.assertFalse(out["ok"])
+        self.assertIn("ZeroDivisionError", out["error"])
+        self.assertIn("line 2", out["error"])
+
+
+class Nothing_else(unittest.TestCase):
+    """Each of these is a way out that somebody could try."""
+
+    def refused(self, source, seconds=5):
+        out = run(source, seconds=seconds)
+        self.assertFalse(out["ok"] and out.get("value") not in (None, "refused"), (source, out))
+
+    def test_no_files_programs_or_network(self):
+        with tempfile.TemporaryDirectory() as folder:
+            spot = Path(folder) / "left behind"
+            for source in ("import os\nanswer = os.listdir('/')", "import subprocess\nanswer = subprocess.run(['id'])", "import socket\nanswer = 1", "answer = open('/etc/passwd').read()", "answer = __import__('os').getcwd()",
+                           "answer = ().__class__.__base__.__subclasses__()", "import numpy as np\nanswer = np.loadtxt('/etc/hostname', dtype=str).tolist()", f"import numpy as np\nnp.save({str(spot)!r}, [1])\nanswer = 1",
+                           "import json\nanswer = json.codecs.open('/etc/passwd').read()", "import random\nanswer = random._os.system('id')", "import typing\nanswer = typing.sys.modules['os'].environ",
+                           "import operator, typing\nanswer = operator.attrgetter('sys.modules')(typing)['os'].listdir('/')", "import sympy\nanswer = str(sympy.sympify(\"__import__('os').listdir('/')\"))",
+                           "import sympy\nanswer = str(sympy.sympify(\"__import__('os').popen('id').read()\"))", "import numpy as np\nanswer = np.ctypeslib.ctypes.CDLL(None).getpid()"):
+                self.refused(source)
+            self.assertEqual(os.listdir(folder), [])
+
+    def test_no_secrets_of_the_surroundings(self):
+        os.environ["EIC_TEST_SECRET"] = "tell nobody"
+        self.addCleanup(os.environ.pop, "EIC_TEST_SECRET")
+        out = run("import statistics\nanswer = str(getattr(statistics, 'sys', None))")
+        self.assertNotIn("tell nobody", str(out))
+        self.assertIsNotNone(vet("import os"))
+
+    def test_the_kernel_refuses_programs_and_the_network_even_if_the_guard_is_got_round(self):
+        """The guard inside is taken away here, so that only the kernel stands in the way."""
+        import json
+        import subprocess
+        import sys
+        from bridge.eic import program
+        for source, hoped in (("import subprocess; answer = subprocess.run(['id'], capture_output=True).returncode", 0), ("import socket; s = socket.socket(); answer = 'open'", "open"), ("import os; answer = os.fork() >= 0", True)):
+            order = {"source": source, "call": None, "inputs": [], "seconds": 5, "modules": [], "memory": 1_000_000_000, "most": 100, "given": {}}
+            done = subprocess.run([sys.executable, "-I", "-c", program.INSIDE.replace("sys.addaudithook(guard)", "")], input=json.dumps(order), capture_output=True, text=True, timeout=20)
+            told = json.loads(done.stdout.strip().split("\n")[-1])
+            if sys.platform.startswith("linux"):
+                self.assertNotEqual(told.get("value"), hoped, source)
+                self.assertIn("not permitted", told["error"])
+
+    def test_endless_work_and_endless_memory_are_stopped(self):
+        self.assertFalse(run("while True:\n    pass", seconds=1)["ok"])
+        self.assertFalse(run("x = [0] * 10\nwhile True:\n    x = x * 2", seconds=5, memory=400_000_000)["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -47,8 +47,8 @@ class Model:
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=300), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=False, seed=None):
-        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned."""
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None):
+        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         body = {"messages": messages, "max_tokens": most, "temperature": heat, "stream": True, "stream_options": {"include_usage": True}}
@@ -58,6 +58,8 @@ class Model:
             body["seed"] = seed
         if self.local:
             body["chat_template_kwargs"] = {"enable_thinking": bool(think)}
+            if think:
+                body.update(reasoning_budget_tokens=int(think), reasoning_budget_message="\n\nTime is up, so I settle on the best answer so far.\n")
         if shape:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "reply", "strict": True, "schema": shape}}
         text = self._stream(body, stop or Event(), seconds)

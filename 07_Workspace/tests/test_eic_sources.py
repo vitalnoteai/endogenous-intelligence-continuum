@@ -1,0 +1,166 @@
+"""Looking things up: what leaves the machine, what counts as said by a source, and reading the library on the machine."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from bridge.eic import model as M, sources as Q, thoughts as T
+
+try:
+    from libzim.writer import Creator, Hint, Item, StringProvider
+except ImportError:
+    Creator = Item = None
+
+
+class Discretion(unittest.TestCase):
+    def test_nothing_that_points_to_a_person_is_searched_for(self):
+        said = Q.discreet("anna.berg@example.org called +49 151 2345 6789 about https://example.org/x and her chest pain")
+        for trace in ("@", "2345", "http"):
+            self.assertNotIn(trace, said)
+        self.assertIn("chest pain", said)
+
+    def test_only_a_few_words_go_out(self):
+        self.assertLessEqual(len(Q.keys("please find out what the recommended loading dose of aspirin for adults with a suspected heart attack is according to guidelines").split()), 7)
+
+    def test_the_request_itself_never_leaves(self):
+        """Every address that is called is recorded, and the request's own sentence is in none of them."""
+        request, called = "My mother Erika Musterfrau, 71, has had chest pain since noon and takes warfarin", []
+
+        def get(url, **params):
+            called.append(url + str(params))
+            raise Q.Unreachable("not in this test")
+
+        class Voice:
+            def say(self, *_, **__):
+                return {}
+        with patch.object(Q, "get", get):
+            out = T.look_up(Voice(), {"text": request, "need": {}, "meaning": {}}, {"asks": "what to do about chest pain"}, "chest pain warfarin", ["encyclopedia", "medical literature"], __import__("threading").Event())
+        self.assertTrue(called)
+        self.assertFalse(out["found"])
+        for address in called:
+            for private in ("Erika", "Musterfrau", "mother", "71", "noon"):
+                self.assertNotIn(private, address)
+
+    def test_the_way_out_can_be_closed(self):
+        with patch.dict(os.environ, {"EIC_LOOKUP": "none"}):
+            self.assertEqual(Q.places(), [])
+        with patch.dict(os.environ, {"EIC_LOOKUP": "library", "EIC_LIBRARY": "/nowhere"}):
+            self.assertEqual(Q.places(), [])
+
+
+class Evidence(unittest.TestCase):
+    PAGES = [{"title": "Liao dynasty", "text": "The Liao dynasty was an imperial dynasty of China.\nIt existed between 916 and 1125 and was founded by Abaoji."}, {"title": "Song dynasty", "text": "The Song dynasty ruled from 960 to 1279."}]
+
+    def test_a_finding_counts_only_with_the_passage_that_carries_it(self):
+        self.assertEqual(Q.carrying("The Liao dynasty was founded by Abaoji.", "Abaoji", self.PAGES, 0)[0], (0, "It existed between 916 and 1125 and was founded by Abaoji."))
+        self.assertEqual(Q.carrying("The Song dynasty ruled from 960.", "960", self.PAGES, 0)[0][0], 1)         # the wrong source was named, and the right one is found
+
+    def test_what_no_source_says_is_not_evidence(self):
+        self.assertEqual(Q.carrying("The Liao dynasty was founded by Temujin.", "Temujin", self.PAGES, 0), [])
+        self.assertEqual(Q.carrying("Penicillin was discovered by Fleming in 1928.", "1928", self.PAGES, 0), [])
+
+    def test_every_passage_shown_stands_in_its_source(self):
+        for i, words in Q.carrying("The Liao dynasty existed between 916 and 1125.", "1125", self.PAGES):
+            self.assertIn(words, self.PAGES[i]["text"])
+
+    def test_names_lead_the_search(self):
+        self.assertIn("Kurt Vonnegut", Q.trials("crater named vonnegut mercury", "What was the crater on Mercury named after Kurt Vonnegut called before?"))
+
+
+@unittest.skipIf(Creator is None, "libzim is not installed")
+class Library(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class Page(Item):
+            def __init__(self, title, body):
+                super().__init__()
+                self.title, self.body = title, body
+
+            def get_path(self):
+                return self.title.replace(" ", "_")
+
+            def get_title(self):
+                return self.title
+
+            def get_mimetype(self):
+                return "text/html"
+
+            def get_contentprovider(self):
+                return StringProvider(f"<html><head><title>{self.title}</title></head><body><h1>{self.title}</h1>{self.body}</body></html>")
+
+            def get_hints(self):
+                return {Hint.FRONT_ARTICLE: True}
+        cls.folder = tempfile.TemporaryDirectory()
+        with Creator(Path(cls.folder.name) / "small_2026-05.zim").config_indexing(True, "eng") as book:
+            book.add_item(Page("Aconcagua", "<p>Aconcagua is a mountain in Argentina.</p><h2>Height</h2><p>At 6961 metres it is the highest mountain in the Western Hemisphere.</p><script>alert('no')</script>"))
+            book.add_item(Page("Mont Blanc", "<p>Mont Blanc is the highest mountain in the Alps, at 4806 metres.</p>"))
+            for name, value in (("Title", "Small"), ("Language", "eng"), ("Description", "A test"), ("Creator", "test"), ("Publisher", "test"), ("Date", "2026-05-01"), ("Name", "small")):
+                book.add_metadata(name, value)
+
+    @classmethod
+    def tearDownClass(cls):
+        Q._shelf.clear()
+        cls.folder.cleanup()
+
+    def test_the_page_that_says_most_comes_first_and_without_the_machinery(self):
+        with patch.dict(os.environ, {"EIC_LIBRARY": self.folder.name}):
+            self.assertIn("library", Q.places())
+            found = Q.look("library", "highest mountain Western Hemisphere", "Which mountain is the highest in the Western Hemisphere?")
+        self.assertEqual((found[0]["title"], found[0]["date"], found[0]["place"]), ("Aconcagua", "2026-05", "library"))
+        self.assertIn("6961 metres", found[0]["text"])
+        self.assertNotIn("alert", found[0]["text"])
+
+
+class Speaking(unittest.TestCase):
+    """The connection to the language model."""
+
+    def test_a_reply_is_read_even_with_words_around_it(self):
+        self.assertEqual(M.loads('Here it is: {"a": [1, 2]} as asked.'), {"a": [1, 2]})
+        with self.assertRaises(M.Silent):
+            M.loads("nothing")
+
+    def test_it_can_be_switched_off(self):
+        with patch.dict(os.environ, {"EIC_MODEL_URL": "none"}):
+            self.assertIsNone(M.found())
+
+    def test_words_arrive_and_can_be_cut_off(self):
+        import json
+        import threading
+        import time
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        asked = []
+
+        class Server(BaseHTTPRequestHandler):
+            def do_POST(self):
+                asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                try:
+                    for word in ["Hello", " world"] if len(asked) == 1 else ["on and on "] * 400:
+                        self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {'content': word}}]})}\n\n".encode())
+                        self.wfile.flush()
+                        time.sleep(0.01)
+                    self.wfile.write(b"data: [DONE]\n\n")
+                except OSError:
+                    pass
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        model = M.Model(f"http://127.0.0.1:{server.server_port}/v1")
+        self.assertEqual(model.say("Say hello.", think=50), "Hello world")
+        self.assertEqual((asked[0]["reasoning_budget_tokens"], asked[0]["chat_template_kwargs"]), (50, {"enable_thinking": True}))
+        stop, began = threading.Event(), time.monotonic()
+        threading.Timer(0.2, stop.set).start()
+        with self.assertRaises(M.Cut):
+            model.say("Go on for ever.", stop=stop)
+        self.assertLess(time.monotonic() - began, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

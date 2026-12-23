@@ -119,7 +119,7 @@ def finish(view):
     limits = list(basis.get("limitations", []))
     if view["status"] in ("delivered", "recheck"):
         limits += [view["note"]] if view["note"] else []
-        if not basis.get("skill") and basis.get("standing") not in ("told", "guess", "thought out"):
+        if not basis.get("skill") and basis.get("standing") not in ("told", "guess", "thought out", "tested program"):
             limits.append("The method was worked out from examples. It is right for cases like them, and can be wrong for a case they never showed.")
     said = words(view)
     return Result(summary=said if len(said) <= 8000 else said[:7900] + "… (full answer in data)", data=view, sources=basis.get("sources", ["Project memory"]), limitations=limits)

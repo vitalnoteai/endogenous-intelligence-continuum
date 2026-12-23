@@ -1,7 +1,8 @@
 """A sealed room in which EIC runs programs it has written.
 
 A program can compute and nothing else: no files, no network, no other programs, and only so much time and memory. It is
-looked over before it runs, runs in a process of its own, and that process refuses everything else once more by itself.
+looked over before it runs, and runs in a process of its own. That process refuses whatever is not known to be harmless, and
+on Linux the kernel is told to refuse it other programs and the network as well.
 """
 import ast
 import json
@@ -14,6 +15,7 @@ MODULES = frozenset("abc array base64 binascii bisect calendar cmath collections
 BARRED = frozenset("open exec eval compile input breakpoint help exit quit globals locals vars getattr setattr delattr memoryview __import__ __builtins__ __loader__ __spec__".split())
 SPARED = frozenset("__init__ __name__ __main__ __repr__ __str__ __eq__ __lt__ __le__ __gt__ __ge__ __hash__ __len__ __iter__ __next__ __getitem__ __setitem__ __contains__ __call__ __add__ __sub__ "
                    "__mul__ __truediv__ __floordiv__ __mod__ __neg__ __abs__ __post_init__ __enter__ __exit__ __slots__ __radd__ __rmul__ _replace _asdict _fields _make __bool__".split())
+WAYS_OUT = frozenset("sys os io builtins importlib ctypes ctypeslib posix nt subprocess shutil pickle marshal codecs pathlib inspect gc threading multiprocessing socket runpy pkgutil modules environ f2py attrgetter methodcaller get_type_hints".split())
 MOST = 20000                        # letters of output kept
 
 INSIDE = r'''
@@ -29,15 +31,35 @@ except (ImportError, ValueError, OSError):
     pass
 sys.setrecursionlimit(20000)
 real, told, roots = sys.stdout, io.StringIO(), tuple({sys.prefix, sys.base_prefix, sys.exec_prefix, *[p for p in sys.path if p], "/usr/share/zoneinfo"})
+HARMLESS = frozenset("import compile exec builtins.id marshal.loads marshal.load array.__new__ object.__getattr__ object.__setattr__ object.__delattr__ sys._getframe sys._getframemodulename function.__new__ time.sleep "
+                     "sys.excepthook sys.unraisablehook gc.get_objects gc.get_referents gc.get_referrers ctypes.addressof cpython.PyInterpreterState_New".split())
 def guard(event, args):
-    if event == "open":
-        path, mode = args[0], args[1]
-        if isinstance(path, int) or (mode is None or not set(str(mode)) & set("wax+")) and isinstance(path, (str, bytes)) and (path if isinstance(path, str) else path.decode("utf-8", "replace")).startswith(roots):
+    if event in HARMLESS:
+        return
+    if event in ("open", "os.listdir", "os.scandir"):       # libraries read their own files as they go
+        path, mode, flags = (*args, None, 0, 0)[:3] if event == "open" else (args[0], None, 0)
+        path = path.decode("utf-8", "replace") if isinstance(path, bytes) else path
+        if not (mode and set(str(mode)) & set("wax+")) and not (isinstance(flags, int) and flags & 0o3103) and isinstance(path, str) and ".." not in path and path.startswith(roots):
             return
         raise PermissionError("programs may not use files")
-    if event.split(".")[0] in ("socket", "subprocess", "shutil", "ftplib", "smtplib", "winreg", "webbrowser", "pty", "sqlite3", "urllib", "http", "tempfile", "glob", "signal", "imaplib", "poplib", "nntplib", "telnetlib", "resource", "syslog", "fcntl", "msvcrt", "mmap") or event.startswith(
-            ("os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.fork", "os.kill", "os.putenv", "os.unsetenv", "os.remove", "os.rename", "os.rmdir", "os.mkdir", "os.link", "os.symlink", "os.chmod", "os.chown", "os.truncate", "os.startfile", "os.utime", "os.setxattr", "sys.setprofile", "sys.settrace", "code.__new__")):
-        raise PermissionError("programs may only compute")
+    raise PermissionError("programs may only compute")
+def seal():
+    """On Linux the kernel refuses this process other programs and the network, whatever happens in here."""
+    import ctypes, platform, struct
+    calls = {"x86_64": (0xC000003E, (41, 42, 43, 49, 50, 53, 56, 57, 58, 59, 62, 101, 200, 234, 288, 310, 311, 322, 425, 434, 435)),
+             "aarch64": (0xC00000B7, (117, 129, 130, 131, 198, 199, 200, 201, 202, 203, 220, 221, 242, 270, 271, 281, 425, 434, 435))}.get(platform.machine())
+    if not sys.platform.startswith("linux") or not calls:
+        return
+    kind, barred = calls
+    steps = [(0x20, 0, 0, 4), (0x15, 0, len(barred) + 3, kind), (0x20, 0, 0, 0), (0x35, len(barred) + 1, 0, 0x40000000)]
+    steps += [(0x15, len(barred) - i, 0, n) for i, n in enumerate(barred)] + [(0x06, 0, 0, 0x7FFF0000), (0x06, 0, 0, 0x00050001)]
+    body = ctypes.create_string_buffer(b"".join(struct.pack("HBBI", *s) for s in steps))
+    class Filter(ctypes.Structure):
+        _fields_ = [("len", ctypes.c_ushort), ("filter", ctypes.c_void_p)]
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.prctl.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_void_p, ctypes.c_ulong, ctypes.c_ulong]
+    libc.prctl(38, 1, None, 0, 0)
+    libc.prctl(22, 2, ctypes.cast(ctypes.pointer(Filter(len(steps), ctypes.addressof(body))), ctypes.c_void_p), 0, 0)
 def plain(v, deep=0):
     if v is None or isinstance(v, (bool, int, str)):
         return v
@@ -58,6 +80,10 @@ for name in order["modules"]:                   # libraries set themselves up be
         __import__(name)
     except ImportError:
         pass
+try:
+    seal()
+except Exception:                               # where the kernel cannot help, the guard below still stands
+    pass
 sys.addaudithook(guard)
 sys.stdout = told
 try:
@@ -96,8 +122,10 @@ def vet(source):
     for node in ast.walk(tree):
         names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
         for name in names:
-            if name.split(".")[0] not in MODULES:
+            if name.split(".")[0] not in MODULES or WAYS_OUT & set(name.split(".")):
                 return f"The module {name or '(relative)'} is not available. Available: {', '.join(sorted(MODULES))}."
+        if isinstance(node, ast.ImportFrom) and any(a.name in WAYS_OUT for a in node.names) or isinstance(node, ast.Attribute) and node.attr in WAYS_OUT and isinstance(node.value, (ast.Name, ast.Attribute)) and (node.value.id if isinstance(node.value, ast.Name) else node.value.attr) != "self":
+            return f"{next((a.name for a in node.names if a.name in WAYS_OUT), '') if isinstance(node, ast.ImportFrom) else node.attr} is not available in here. A program can only compute."
         if isinstance(node, ast.Name) and node.id in BARRED:
             return f"{node.id} is not available in here. Put the data into the program itself."
         if isinstance(node, ast.Attribute) and node.attr.startswith("_") and node.attr not in SPARED:

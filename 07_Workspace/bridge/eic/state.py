@@ -49,9 +49,16 @@ CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT
 CREATE TABLE IF NOT EXISTS trial(seq INTEGER PRIMARY KEY, facts TEXT, right INTEGER, request TEXT, method TEXT);
 CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, request TEXT, gap TEXT, text TEXT, body TEXT, status TEXT);
 CREATE TABLE IF NOT EXISTS finding(
-  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, request TEXT, how TEXT, what TEXT, step INTEGER, status TEXT, answer TEXT, body TEXT, sure REAL);
+  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, request TEXT, way TEXT, what TEXT, step INTEGER, status TEXT, answer TEXT, body TEXT, sure REAL);
+CREATE TABLE IF NOT EXISTS tool(
+  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, name TEXT, about TEXT, source TEXT, status TEXT, passed INTEGER DEFAULT 0, tested INTEGER DEFAULT 0, made INTEGER DEFAULT 0,
+  right INTEGER DEFAULT 0, wrong INTEGER DEFAULT 0, uses INTEGER DEFAULT 0, words TEXT, body TEXT);
+CREATE TABLE IF NOT EXISTS insight(
+  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, request TEXT, work TEXT, words TEXT, text TEXT, status TEXT, right INTEGER DEFAULT 0, wrong INTEGER DEFAULT 0, body TEXT);
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
 CREATE TABLE IF NOT EXISTS memo(key TEXT PRIMARY KEY, body TEXT);
+CREATE INDEX IF NOT EXISTS tool_kind ON tool(kind, status);
+CREATE INDEX IF NOT EXISTS insight_status ON insight(status);
 CREATE INDEX IF NOT EXISTS finding_request ON finding(request, seq);
 CREATE INDEX IF NOT EXISTS request_kind ON request(kind, status);
 CREATE INDEX IF NOT EXISTS request_status ON request(status, deadline);
@@ -157,7 +164,7 @@ class State:
 
     def add(self, table, **row):
         with self.lock:
-            if table in ("request", "kind", "evidence", "capability", "question", "finding"):
+            if table in ("request", "kind", "evidence", "capability", "question", "finding", "tool", "insight"):
                 row.setdefault("id", uuid4().hex)
                 row["seq"] = self.db.execute(f"SELECT coalesce(max(seq),0)+1 FROM {table}").fetchone()[0]
                 row.setdefault("created", now())

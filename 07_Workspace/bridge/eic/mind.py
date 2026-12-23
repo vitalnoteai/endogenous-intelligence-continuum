@@ -135,7 +135,7 @@ class Mind:
         within: how long the person is prepared to wait in all, when that is longer than this call.
         """
         rid = self.state.add("request", text=text, status="open", deadline=time() + max(within or wait, 5),
-                             need={"examples": [[q, a] for q, a in examples], "data": data, "public": public})
+                             need={"examples": [[q, a] for q, a in examples], "data": data, "public": public, "within": within})
         self.awaken()
         return self.follow(rid, wait)
 
@@ -151,7 +151,7 @@ class Mind:
                 held, added = (request["need"] or {}).get("examples") or [], len(examples)
                 self.state.amend("request", rid, "need", examples=held + [[q, a] for q, a in examples])
             self.state.event("examples received", rid, observed={"added": added})
-            self.reopen(rid, within or wait)
+            self.reopen(rid, wait, within)
         return self.follow(rid, wait)
 
     def settle_for(self, rid, wait=20.0, within=None):
@@ -159,7 +159,7 @@ class Mind:
         self._request(rid)
         with self.state.together():
             self.state.amend("request", rid, "need", settle=time())
-            self.reopen(rid, within or wait)
+            self.reopen(rid, wait, within)
         return self.follow(rid, wait)
 
     def supply(self, rid, data, public=False, wait=20.0, within=None):
@@ -168,7 +168,7 @@ class Mind:
         with self.state.together():
             self.state.amend("request", rid, "need", data=data, public=public)
             self.state.amend("request", rid, "basis", drop=("skills tried", "skill faults"))
-            self.reopen(rid, within or wait, answered=True)
+            self.reopen(rid, wait, within, answered=True)
         return self.follow(rid, wait)
 
     def stop(self, rid):
@@ -187,9 +187,11 @@ class Mind:
         self.awaken()
         return self.view(rid)
 
-    def reopen(self, rid, wait, answered=False):
-        """Go on with a request. answered: even if it has an answer, since what it asks for has changed."""
+    def reopen(self, rid, wait, within=None, answered=False):
+        """Go on with a request. within: when an answer is due. answered: even if it has an answer, since what it asks for has changed."""
         self.faults.pop(rid, None)
+        self.state.amend("request", rid, "need", within=within)
+        wait = within or wait
         with self.state.together():
             status = self._request(rid)["status"]
             if status in ("open", "waiting", "stopped"):
@@ -222,12 +224,15 @@ class Mind:
                 self.learn_examples(kid, [(request["text"], given)], "outcome")
             if basis.get("skill"):
                 mechanisms.remember(self.state, basis["skill"], request["text"], bool(correct))
+            if basis.get("standing") in ("thought out", "tested program"):
+                self.thinking.experience.judged(request, bool(correct), answer)
             self.state.event("outcome", rid, {"confidence": request["confidence"]}, {"correct": bool(correct)})
             if not correct and cid:
                 self.contradicted(self.state.get("capability", cid), request)
             if not correct and answer is None:              # the request is still without its answer
                 self.state.set("request", rid, status="open", deadline=time() + 20, answer=None, outcome=None, confidence=None, note=None,
                                basis={k: basis[k] for k in ("skills tried", "skill faults") if k in basis})
+                self.thinking.refuted(rid, given, basis.get("result"))
         self.learn_trust()
         self.awaken()
         return self.view(rid)
@@ -254,7 +259,7 @@ class Mind:
             if request["kind"]:
                 self.state.set("kind", request["kind"], spent=0.0)
                 self.faults.pop(request["kind"], None)
-            self.reopen(rid, within)
+            self.reopen(rid, wait, within)
             request = self._request(rid)
         if request["status"] == "open" and (request["deadline"] or 0) < time() + wait:
             self.state.set("request", rid, deadline=time() + wait)      # someone is waiting for it again
@@ -270,7 +275,7 @@ class Mind:
         r = self._request(rid)
         questions = self.state.find("question", "request=? AND status='open'", (rid,))
         q = questions[-1] if questions else None
-        basis = {k: v for k, v in (r["basis"] or {}).items() if k not in ("silent", "evidence facts", "skills tried", "guess")}
+        basis = {k: v for k, v in (r["basis"] or {}).items() if k not in ("silent", "evidence facts", "skills tried", "guess", "rules tried")}
         sure, note = r["confidence"], r["note"]
         if r["status"] == "recheck":
             behind = self.state.get("capability", r["capability"])
@@ -279,7 +284,7 @@ class Mind:
                     "In doubt. The rule behind this answer was later found to be wrong in another case. The answer will be worked out again as soon as there is a better rule.")
         doing = [self.telling(w) for w in list(self.running.values()) if w.subject == rid]
         return {"id": rid, "status": r["status"], "answer": r["answer"], "steps": self.thinking.story(rid), "doing": doing, "confidence": sure, "basis": basis or None, "outcome": r["outcome"],
-                "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle", "turn", "again")}, "truth": r["truth"],
+                "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle", "turn", "again", "lessons", "measurable")}, "truth": r["truth"],
                 "change": r["change"], "success": r["success"], "question": q["text"] if q else None, "gap": q["gap"] if q else None,
                 "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": note,
                 "verified": self.proven(r)}
@@ -287,6 +292,9 @@ class Mind:
     def proven(self, r):
         """May this answer be called tested? Only if its method passed every test, stands to this day, and nothing known speaks against the answer."""
         basis, c = r["basis"] or {}, self.state.get("capability", r["capability"]) if r["capability"] else None
+        if basis.get("standing") == "tested program":
+            tool = self.state.get("tool", basis["tool"])
+            return bool(tool and tool["status"] == "qualified" and r["status"] in ("delivered", "confirmed") and (r["confidence"] or 0) >= TESTED)
         return bool(c and r["answer"] is not None and r["status"] in ("delivered", "confirmed") and c["status"] in ("qualified", "replaced")
                     and basis.get("standing") == "qualified" and basis.get("second interpreter agrees") and not basis.get("rival answers")
                     and not basis.get("beyond") and (r["confidence"] or 0) >= TESTED)
@@ -1619,13 +1627,13 @@ class Mind:
         for r in self.each(self.queue("AND kind IS NOT NULL")):
             kid, brief = r["kind"], self.brief(r["kind"])
             c = self.ability(kid)
-            if brief.known < 2 and self.thinking.covers(r):
+            leaving = 0 < (r["deadline"] or 0) - time() < PARTING   # nobody's wait should end without a word about what is missing
+            if self.thinking.covers(r) and (brief.known < 3 or not leaving):
                 continue                        # EIC can still find out for itself
             gap = self.lacking(r, c) if c and not self.silence(r, c) else None
             if gap:
                 yield Work("ask", r["id"], lambda _, r=r, gap=gap: self.pose(r, gap), worth=1.0, chance=0.9)
                 continue
-            leaving = 0 < (r["deadline"] or 0) - time() < PARTING   # nobody's wait should end without a word about what is missing
             broken = not self.able(kid) or c and not self.able(c["id"])
             if (len(brief.train) >= 2 and brief.goals is None and not broken or self.state.count("capability", "kind=? AND status='candidate'", (kid,)) and not broken
                     or c and not self.silence(r, c) and self.facts(r, c["reading"]) is not None and not broken or self.busy("use skill", r["id"]) or any(True for _ in self.skills_for(r))):
@@ -2001,5 +2009,7 @@ class Mind:
                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
                 "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
-                "check": "checking the answer against what you want", "reconsider": "finding another way"}
+                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake",
+                "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
+                "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "use tool": "using a tool it made earlier", "make tool": "making a tool from what worked"}
         return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")
