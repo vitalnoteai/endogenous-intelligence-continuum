@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 1009" width="670" height="1009" font-family="system-ui, sans-serif" role="img">
+<title>Share of new requests answered correctly, 53 kinds, 5 of them never asked</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="12.0" y="24.0" text-anchor="start" fill="#191919" font-size="14" font-weight="600">Share of new requests answered correctly, 53 kinds, 5 of them never asked</text>
+<circle cx="17" cy="43" r="6" fill="#257de0"/>
+<text x="26.0" y="47.0" text-anchor="start" fill="#666666" font-size="11">EIC</text>
+<circle cx="67" cy="43" r="3.2" fill="#f47230"/>
+<text x="76.0" y="47.0" text-anchor="start" fill="#666666" font-size="11">better of two simple guesses: copy the most similar example, or give the commonest answer</text>
+<line x1="210.0" x2="210.0" y1="68" y2="981" stroke="#e4e4e4"/>
+<text x="210.0" y="997.0" text-anchor="middle" fill="#666666" font-size="11">0%</text>
+<line x1="315.0" x2="315.0" y1="68" y2="981" stroke="#e4e4e4"/>
+<text x="315.0" y="997.0" text-anchor="middle" fill="#666666" font-size="11">25%</text>
+<line x1="420.0" x2="420.0" y1="68" y2="981" stroke="#e4e4e4"/>
+<text x="420.0" y="997.0" text-anchor="middle" fill="#666666" font-size="11">50%</text>
+<line x1="525.0" x2="525.0" y1="68" y2="981" stroke="#e4e4e4"/>
+<text x="525.0" y="997.0" text-anchor="middle" fill="#666666" font-size="11">75%</text>
+<line x1="630.0" x2="630.0" y1="68" y2="981" stroke="#e4e4e4"/>
+<text x="630.0" y="997.0" text-anchor="middle" fill="#666666" font-size="11">100%</text>
+<text x="198.0" y="86.5" text-anchor="end" fill="#191919" font-size="11">chain sum</text>
+<line x1="210.0" x2="630.0" y1="82.5" y2="82.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="630.0" cy="82.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="82.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="103.5" text-anchor="end" fill="#191919" font-size="11">decimal arithmetic</text>
+<line x1="210.0" x2="630.0" y1="99.5" y2="99.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="630.0" cy="99.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="99.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="120.5" text-anchor="end" fill="#191919" font-size="11">products</text>
+<line x1="210.0" x2="630.0" y1="116.5" y2="116.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="630.0" cy="116.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="116.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="137.5" text-anchor="end" fill="#191919" font-size="11">word sorting</text>
+<line x1="210.0" x2="630.0" y1="133.5" y2="133.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="630.0" cy="133.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="133.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="154.5" text-anchor="end" fill="#191919" font-size="11">gcd</text>
+<line x1="315.0" x2="630.0" y1="150.5" y2="150.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="630.0" cy="150.5" r="6" fill="#257de0"/>
+<circle cx="315.0" cy="150.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="171.5" text-anchor="end" fill="#191919" font-size="11">letter counting</text>
+<line x1="357.0" x2="630.0" y1="167.5" y2="167.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="630.0" cy="167.5" r="6" fill="#257de0"/>
+<circle cx="357.0" cy="167.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="188.5" text-anchor="end" fill="#191919" font-size="11">ransom note</text>
+<line x1="399.0" x2="441.0" y1="184.5" y2="184.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="441.0" cy="184.5" r="6" fill="#257de0"/>
+<circle cx="399.0" cy="184.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="205.5" text-anchor="end" fill="#191919" font-size="11">isomorphic strings</text>
+<line x1="420.0" x2="420.0" y1="201.5" y2="201.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="420.0" cy="201.5" r="6" fill="#257de0"/>
+<circle cx="420.0" cy="201.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="222.5" text-anchor="end" fill="#191919" font-size="11">self reference</text>
+<line x1="420.0" x2="420.0" y1="218.5" y2="218.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="420.0" cy="218.5" r="6" fill="#257de0"/>
+<circle cx="420.0" cy="218.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="239.5" text-anchor="end" fill="#191919" font-size="11">circuit logic</text>
+<line x1="378.0" x2="399.0" y1="235.5" y2="235.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="399.0" cy="235.5" r="6" fill="#257de0"/>
+<circle cx="378.0" cy="235.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="256.5" text-anchor="end" fill="#191919" font-size="11">rotten oranges</text>
+<line x1="399.0" x2="399.0" y1="252.5" y2="252.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="399.0" cy="252.5" r="6" fill="#257de0"/>
+<circle cx="399.0" cy="252.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="273.5" text-anchor="end" fill="#191919" font-size="11">maze</text>
+<line x1="378.0" x2="378.0" y1="269.5" y2="269.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="378.0" cy="269.5" r="6" fill="#257de0"/>
+<circle cx="378.0" cy="269.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="290.5" text-anchor="end" fill="#191919" font-size="11">count bits</text>
+<line x1="315.0" x2="315.0" y1="286.5" y2="286.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="315.0" cy="286.5" r="6" fill="#257de0"/>
+<circle cx="315.0" cy="286.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="307.5" text-anchor="end" fill="#191919" font-size="11">polynomial equations</text>
+<line x1="315.0" x2="315.0" y1="303.5" y2="303.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="315.0" cy="303.5" r="6" fill="#257de0"/>
+<circle cx="315.0" cy="303.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="324.5" text-anchor="end" fill="#191919" font-size="11">zebra puzzles</text>
+<line x1="294.0" x2="378.0" y1="320.5" y2="320.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="294.0" cy="320.5" r="6" fill="#257de0"/>
+<circle cx="378.0" cy="320.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="341.5" text-anchor="end" fill="#191919" font-size="11">coin flip</text>
+<line x1="231.0" x2="273.0" y1="337.5" y2="337.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="273.0" cy="337.5" r="6" fill="#257de0"/>
+<circle cx="231.0" cy="337.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="358.5" text-anchor="end" fill="#191919" font-size="11">shortest path</text>
+<line x1="273.0" x2="273.0" y1="354.5" y2="354.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="273.0" cy="354.5" r="6" fill="#257de0"/>
+<circle cx="273.0" cy="354.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="375.5" text-anchor="end" fill="#191919" font-size="11">rectangle count</text>
+<line x1="273.0" x2="294.0" y1="371.5" y2="371.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="273.0" cy="371.5" r="6" fill="#257de0"/>
+<circle cx="294.0" cy="371.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="392.5" text-anchor="end" fill="#191919" font-size="11">simple equations</text>
+<line x1="210.0" x2="252.0" y1="388.5" y2="388.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="252.0" cy="388.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="388.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="409.5" text-anchor="end" fill="#191919" font-size="11">ab</text>
+<line x1="210.0" x2="210.0" y1="405.5" y2="405.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="405.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="405.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="426.5" text-anchor="end" fill="#191919" font-size="11">advanced geometry</text>
+<line x1="210.0" x2="210.0" y1="422.5" y2="422.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="422.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="422.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="443.5" text-anchor="end" fill="#191919" font-size="11">arc 1d</text>
+<line x1="210.0" x2="210.0" y1="439.5" y2="439.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="439.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="439.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="460.5" text-anchor="end" fill="#191919" font-size="11">bf</text>
+<line x1="210.0" x2="210.0" y1="456.5" y2="456.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="456.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="456.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="477.5" text-anchor="end" fill="#191919" font-size="11">binary matrix</text>
+<line x1="210.0" x2="210.0" y1="473.5" y2="473.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="473.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="473.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="494.5" text-anchor="end" fill="#191919" font-size="11">caesar cipher</text>
+<line x1="210.0" x2="210.0" y1="490.5" y2="490.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="490.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="490.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="511.5" text-anchor="end" fill="#191919" font-size="11">complex arithmetic</text>
+<line x1="210.0" x2="210.0" y1="507.5" y2="507.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="507.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="507.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="528.5" text-anchor="end" fill="#191919" font-size="11">count primes</text>
+<line x1="210.0" x2="210.0" y1="524.5" y2="524.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="524.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="524.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="545.5" text-anchor="end" fill="#191919" font-size="11">countdown</text>
+<line x1="210.0" x2="210.0" y1="541.5" y2="541.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="541.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="541.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="562.5" text-anchor="end" fill="#191919" font-size="11">cryptarithm</text>
+<line x1="210.0" x2="210.0" y1="558.5" y2="558.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="558.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="558.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="579.5" text-anchor="end" fill="#191919" font-size="11">dice</text>
+<line x1="210.0" x2="210.0" y1="575.5" y2="575.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="575.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="575.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="596.5" text-anchor="end" fill="#191919" font-size="11">figlet font</text>
+<line x1="210.0" x2="210.0" y1="592.5" y2="592.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="592.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="592.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="613.5" text-anchor="end" fill="#191919" font-size="11">fraction simplification</text>
+<line x1="210.0" x2="210.0" y1="609.5" y2="609.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="609.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="609.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="630.5" text-anchor="end" fill="#191919" font-size="11">group anagrams</text>
+<line x1="210.0" x2="210.0" y1="626.5" y2="626.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="626.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="626.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="647.5" text-anchor="end" fill="#191919" font-size="11">gsm symbolic</text>
+<line x1="210.0" x2="210.0" y1="643.5" y2="643.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="643.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="643.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="664.5" text-anchor="end" fill="#191919" font-size="11">kakurasu</text>
+<line x1="210.0" x2="210.0" y1="660.5" y2="660.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="660.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="660.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="681.5" text-anchor="end" fill="#191919" font-size="11">knights knaves</text>
+<line x1="210.0" x2="210.0" y1="677.5" y2="677.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="677.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="677.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="698.5" text-anchor="end" fill="#191919" font-size="11">modulo grid</text>
+<line x1="210.0" x2="210.0" y1="694.5" y2="694.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="694.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="694.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="715.5" text-anchor="end" fill="#191919" font-size="11">palindrome generation</text>
+<line x1="210.0" x2="210.0" y1="711.5" y2="711.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="711.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="711.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="732.5" text-anchor="end" fill="#191919" font-size="11">polynomial multiplication</text>
+<line x1="210.0" x2="210.0" y1="728.5" y2="728.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="728.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="728.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="749.5" text-anchor="end" fill="#191919" font-size="11">rearc</text>
+<line x1="210.0" x2="210.0" y1="745.5" y2="745.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="745.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="745.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="766.5" text-anchor="end" fill="#191919" font-size="11">simple geometry</text>
+<line x1="210.0" x2="210.0" y1="762.5" y2="762.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="762.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="762.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="783.5" text-anchor="end" fill="#191919" font-size="11">simple integration</text>
+<line x1="210.0" x2="210.0" y1="779.5" y2="779.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="779.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="779.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="800.5" text-anchor="end" fill="#191919" font-size="11">survo</text>
+<line x1="210.0" x2="210.0" y1="796.5" y2="796.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="796.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="796.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="817.5" text-anchor="end" fill="#191919" font-size="11">tower of hanoi</text>
+<line x1="210.0" x2="210.0" y1="813.5" y2="813.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="813.5" r="6" fill="#257de0"/>
+<circle cx="210.0" cy="813.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="834.5" text-anchor="end" fill="#191919" font-size="11">calendar arithmetic</text>
+<line x1="210.0" x2="231.0" y1="830.5" y2="830.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="830.5" r="6" fill="#257de0"/>
+<circle cx="231.0" cy="830.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="851.5" text-anchor="end" fill="#191919" font-size="11">emoji mystery</text>
+<line x1="210.0" x2="231.0" y1="847.5" y2="847.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="847.5" r="6" fill="#257de0"/>
+<circle cx="231.0" cy="847.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="868.5" text-anchor="end" fill="#191919" font-size="11">sentence reordering</text>
+<line x1="210.0" x2="252.0" y1="864.5" y2="864.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="864.5" r="6" fill="#257de0"/>
+<circle cx="252.0" cy="864.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="885.5" text-anchor="end" fill="#191919" font-size="11">puzzle24</text>
+<line x1="210.0" x2="630.0" y1="881.5" y2="881.5" stroke="#e4e4e4" stroke-width="2"/>
+<circle cx="210.0" cy="881.5" r="6" fill="#257de0"/>
+<circle cx="630.0" cy="881.5" r="3.2" fill="#f47230"/>
+<text x="198.0" y="902.5" text-anchor="end" fill="#191919" font-size="11">boxnet</text>
+<text x="219.0" y="902.5" text-anchor="start" fill="#666666" font-size="11">never asked</text>
+<text x="198.0" y="919.5" text-anchor="end" fill="#191919" font-size="11">graph color</text>
+<text x="219.0" y="919.5" text-anchor="start" fill="#666666" font-size="11">never asked</text>
+<text x="198.0" y="936.5" text-anchor="end" fill="#191919" font-size="11">propositional logic</text>
+<text x="219.0" y="936.5" text-anchor="start" fill="#666666" font-size="11">never asked</text>
+<text x="198.0" y="953.5" text-anchor="end" fill="#191919" font-size="11">rubiks cube</text>
+<text x="219.0" y="953.5" text-anchor="start" fill="#666666" font-size="11">never asked</text>
+<text x="198.0" y="970.5" text-anchor="end" fill="#191919" font-size="11">rush hour</text>
+<text x="219.0" y="970.5" text-anchor="start" fill="#666666" font-size="11">never asked</text>
+</svg>

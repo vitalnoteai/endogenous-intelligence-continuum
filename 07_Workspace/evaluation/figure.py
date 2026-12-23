@@ -12,9 +12,10 @@ INK, SOFT, GRID, SURFACE, EIC, GUESS = "#191919", "#666666", "#e4e4e4", "#ffffff
 
 
 def shares(run):
-    """[(kind, share right, share the better guess gets)], best first."""
-    rows = [(s["family"], (s["fresh"] or {}).get("right", 0) / max(1, (s["fresh"] or {}).get("asked", 1)), max(s["copying"] or 0, s["commonest"] or 0)) for s in run["sessions"]]
-    return sorted(rows, key=lambda r: (-r[1], r[2], r[0]))
+    """[(kind, share right, share the better guess gets)], best first. A kind that never got as far as a question has neither and comes last."""
+    rows = [(s["family"], (s["fresh"] or {}).get("right", 0) / max(1, (s["fresh"] or {}).get("asked", 1)), max(s["copying"], s["commonest"])) if "copying" in s else
+            (s["family"], None, None) for s in run["sessions"]]
+    return sorted(rows, key=lambda r: (r[1] is None, -(r[1] or 0), r[2] or 0, r[0]))
 
 
 def draw(rows, title):
@@ -28,8 +29,11 @@ def draw(rows, title):
         out += [f'<line x1="{x(share):.1f}" x2="{x(share):.1f}" y1="{TOP - 6}" y2="{height - 28}" stroke="{GRID}"/>', text(x(share), height - 12, f"{share:.0%}", "middle")]
     for i, (kind, right, guess) in enumerate(rows):
         y = TOP + ROW * i + ROW / 2
-        out += [text(LEFT - 12, y + 4, kind.replace("_", " "), "end", INK),
-                f'<line x1="{x(min(right, guess)):.1f}" x2="{x(max(right, guess)):.1f}" y1="{y}" y2="{y}" stroke="{GRID}" stroke-width="2"/>']
+        out.append(text(LEFT - 12, y + 4, kind.replace("_", " "), "end", INK))
+        if right is None:
+            out.append(text(LEFT + 9, y + 4, "never asked"))
+            continue
+        out += [f'<line x1="{x(min(right, guess)):.1f}" x2="{x(max(right, guess)):.1f}" y1="{y}" y2="{y}" stroke="{GRID}" stroke-width="2"/>']
         out += [f'<circle cx="{x(share):.1f}" cy="{y}" r="{size}" fill="{colour}"/>' for share, colour, size in ((right, EIC, 6), (guess, GUESS, 3.2))]     # a ring where both are equal
     return "\n".join([*out, "</svg>"]) + "\n"
 
@@ -40,4 +44,5 @@ if __name__ == "__main__":
     ask.add_argument("--out", type=Path, required=True)
     given = ask.parse_args()
     found = shares(json.loads(given.run.read_text()))
-    given.out.write_text(draw(found, f"Share of new requests answered correctly, {len(found)} kinds"))
+    never = sum(right is None for _, right, _ in found)
+    given.out.write_text(draw(found, f"Share of new requests answered correctly, {len(found)} kinds" + (f", {never} of them never asked" if never else "")))

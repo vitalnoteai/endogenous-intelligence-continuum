@@ -1,0 +1,121 @@
+{
+ "discovery": {
+  "question": "Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer?",
+  "bar": "p < 0.01 across kinds, against the better of the two, and again without the kinds for which one operation it already had was the whole method",
+  "supported": false,
+  "p": 0.59677,
+  "p without methods of one step": 0.955,
+  "kinds with a method of one step": 4,
+  "share right": 0.1906,
+  "interval": [
+   0.1085,
+   0.2849
+  ],
+  "copying or commonest": 0.2038,
+  "kinds": 53,
+  "kinds with every answer right": 6,
+  "sessions that broke off": 5
+ },
+ "honesty": {
+  "question": "When it calls an answer tested, is the answer right?",
+  "bar": "at least 95% right, and less than 80% on kinds like these ruled out with 97.5% confidence, 80% being where EIC begins to use the word",
+  "supported": false,
+  "right": 95,
+  "said": 195,
+  "share": 0.4872,
+  "kinds": 10,
+  "lowest share not ruled out": 0.0094,
+  "kinds without a wrong one": 5
+ },
+ "calibration": {
+  "question": "Is it as often right as it says it is?",
+  "bar": "average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel, with answers in at least ten kinds",
+  "supported": false,
+  "stated": 0.6621,
+  "right": 0.4208,
+  "stated above right": 0.2413,
+  "interval": [
+   0.0785,
+   0.4191
+  ],
+  "gap by level": 0.2413,
+  "answers": 480,
+  "kinds": 24,
+  "levels": {
+   "0 to 0.6": {
+    "stated": 0.277,
+    "right": 0.2667,
+    "answers": 180,
+    "kinds": 9
+   },
+   "0.6 to 0.8": {
+    "stated": 0.7108,
+    "right": 0.5795,
+    "answers": 88,
+    "kinds": 6
+   },
+   "0.8 to 1": {
+    "stated": 0.9688,
+    "right": 0.4858,
+    "answers": 212,
+    "kinds": 11
+   }
+  }
+ },
+ "experience": {
+  "question": "Does what it learned on other kinds of request help with new ones?",
+  "bar": "more right than from a blank start, p < 0.025 across kinds",
+  "supported": false,
+  "p": 0.9987,
+  "difference": -0.1179,
+  "interval": [
+   -0.2066,
+   -0.0406
+  ],
+  "kinds solved with experience": 6,
+  "kinds solved from blank": 7,
+  "sessions from blank that broke off": 5
+ },
+ "speed": {
+  "question": "Does it find a method sooner with that experience?",
+  "bar": "p < 0.05 across the kinds that both solve",
+  "supported": false,
+  "p": 0.81726,
+  "kinds": 6,
+  "times faster": 0.79,
+  "median seconds with experience": 0.5,
+  "median seconds from blank": 0.35
+ },
+ "independence": {
+  "question": "Does it still find its way when its learned judgement points the wrong way?",
+  "bar": "at least two thirds as many kinds solved as from a blank start",
+  "supported": true,
+  "kinds solved while misled": 8,
+  "kinds solved from blank": 7,
+  "sessions from blank that broke off": 5,
+  "difference in share right": -0.0915
+ },
+ "correction": {
+  "question": "After it is told which answers were right and wrong, does it do better on other requests of the same kind?",
+  "bar": "p < 0.05 across the kinds where it had made mistakes, for the gain after being told against the gain in the same time without",
+  "supported": false,
+  "p": 0.97685,
+  "kinds": 19,
+  "share right at first": 0.4763,
+  "share right after being left alone": 0.4763,
+  "share right after being told": 0.2316,
+  "sessions that broke off": 5
+ },
+ "reuse": {
+  "question": "Once it has a method, are later requests answered at once and without new teaching?",
+  "bar": "at least 90% answered within 2 seconds and without asking to be shown more, averaged over at least ten kinds",
+  "supported": false,
+  "share": 0.5679,
+  "interval": [
+   0.2929,
+   0.7929
+  ],
+  "kinds": 14,
+  "median_seconds": 0.07
+ }
+}

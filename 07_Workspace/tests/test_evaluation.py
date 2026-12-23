@@ -370,6 +370,15 @@ class Analysis(unittest.TestCase):
         said = ["".join(e.itertext()) for e in drawn.iter() if e.tag.endswith("text")]
         self.assertTrue({"well known", "half known", "beyond it", "Three <kinds>"} <= set(said), said)
 
+    def test_a_kind_that_was_never_asked_gets_no_dot(self):
+        """The first held-out run had five of them. Drawn as nothing right, they would have looked like questions EIC got wrong."""
+        never = {k: v for k, v in kind("unasked", 0, error="IndexError").items() if k not in ("copying", "commonest")} | {"fresh": None}
+        rows = figure.shares({"sessions": [never, kind("well_known", 20), kind("beyond_it", 0)]})
+        self.assertEqual(rows, [("well_known", 1.0, 0.0), ("beyond_it", 0.0, 0.0), ("unasked", None, None)])
+        drawn = fromstring(figure.draw(rows, "Three kinds"))
+        self.assertEqual(sum(e.tag.endswith("circle") for e in drawn.iter()), 2 + 2 * 2)       # two in the legend, two for each kind that was asked
+        self.assertEqual(sum("".join(e.itertext()) == "never asked" for e in drawn.iter() if e.tag.endswith("text")), 1)
+
     def test_what_the_other_run_lost_is_no_gain(self):
         """Fifteen sessions of the blank run broke off. They counted as nothing right, and experience seemed to have helped in every one of them."""
         trained = [kind(str(i), 20 if i < 20 else 0, first=9.0) for i in range(40)]
