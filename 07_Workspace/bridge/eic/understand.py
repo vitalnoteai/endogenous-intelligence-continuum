@@ -1,0 +1,172 @@
+"""Turning wording into a goal, and a result back into the wording the person uses.
+
+A kind of request is whatever can be read by one structure. Its goal has a row for every worked
+example and, unlabelled, for every request still waiting. Some examples are set aside before any
+search and are used only to test what the search found.
+"""
+import hashlib
+import re
+from collections import Counter
+from math import log
+
+from . import reading as R
+from .language import attempt
+from .search import Goal
+from .values import near, plain, unpack, word
+
+CONSTANTS = (("int", 0, 3), ("int", 1, 3), ("int", 2, 4))
+
+
+# ---------------------------------------------------------------- structures as data
+
+def freeze(node):
+    name = type(node).__name__
+    if name == "Record":
+        return ["Record", [p if isinstance(p, str) else freeze(p) for p in node.parts]]
+    if name == "Sequence":
+        return ["Sequence", node.sep, freeze(node.item), node.arity]
+    if name == "Either":
+        return ["Either", [freeze(f) for f in node.forms]]
+    if name == "Notation":
+        return ["Notation", node.kind, node.style, freeze(node.leaf) if node.leaf else None]
+    if name in ("Whole", "Real"):
+        return [name, node.form]
+    if name == "Flag":
+        return ["Flag", node.yes, node.no]
+    return [name, node.text] if name == "Fixed" else [name]
+
+
+def thaw(data):
+    name = data[0]
+    if name == "Record":
+        return R.Record([p if isinstance(p, str) else thaw(p) for p in data[1]])
+    if name == "Sequence":
+        return R.Sequence(data[1], thaw(data[2]), data[3])
+    if name == "Either":
+        return R.Either([thaw(f) for f in data[1]])
+    if name == "Notation":
+        return R.Notation(unpack(data[1]), unpack(data[2]), thaw(data[3]) if data[3] else None)
+    return {"Whole": R.Whole, "Real": R.Real, "Flag": R.Flag, "Fixed": R.Fixed}.get(name, lambda *a: R.Text())(*data[1:])
+
+
+class Meaning(R.Reading):
+    """A stored reading: same structure, same variable names, without the texts it came from."""
+
+    def __init__(self, node, keep):
+        self.node, self.keep, self.sample = node, [(i, k) for i, k in keep], []
+
+    @classmethod
+    def learn(cls, texts):
+        found = R.Reading(texts)
+        found.columns(texts[:1])
+        return cls(found.node, found.keep)
+
+    def state(self):
+        return {"node": freeze(self.node), "keep": [[i, k] for i, k in self.keep]}
+
+    @classmethod
+    def load(cls, state):
+        return cls(thaw(state["node"]), [(i, unpack(k)) for i, k in state["keep"]])
+
+    def facts(self, text):
+        """Typed quantities stated by one request: [(name, kind, value, label)], or None if it does not fit."""
+        try:
+            return [(n, k, c[0], tag) for n, k, c, tag in self.columns([text])]
+        except (R.Mismatch, ValueError, ArithmeticError, TypeError):
+            return None
+
+
+# ---------------------------------------------------------------- wording
+
+DULL = set("a an and are as at be by can do does for from given has have how i if in is it its of on or that the then there these they this to was what "
+           "when where which will with you your".split())
+
+
+def words(text):
+    return [w for w in re.findall(r"[a-z]{2,}", text.lower()) if w not in DULL]
+
+
+def likeness(text, vocabulary, spread):
+    """Share of a request's telling words that a known kind also uses."""
+    own = set(words(text))
+    if not own:
+        return 0.0
+    price = {w: log(1 + 8 / (1 + spread.get(w, 0))) for w in own | set(vocabulary)}
+    both = sum(price[w] for w in own & set(vocabulary))
+    return both / max(sum(price[w] for w in own), 1e-9) * min(1.0, 2 * both / max(sum(price[w] for w in vocabulary), 1e-9))
+
+
+def aside(questions):
+    """The quarter of a batch that no search will see. Fixed by content, so a retry cannot reshuffle it."""
+    if len(questions) == 1:
+        return {q for q in questions if _mark(q) % 4 == 0}
+    return set(sorted(questions, key=_mark)[:min(12, round(len(questions) / 4))])
+
+
+def _mark(question):
+    return int(hashlib.sha256(("aside" + question).encode()).hexdigest(), 16)
+
+
+# ---------------------------------------------------------------- goals
+
+def goals(meaning, examples, waiting=()):
+    """[(answer form, goal)], likeliest answer form first."""
+    rows = [(meaning.facts(q), a) for q, a in examples]
+    rows = [(f, a) for f, a in rows if f is not None]
+    if len(rows) < 2:
+        return []
+    asked = [f for f in (meaning.facts(q) for q in waiting[:12]) if f is not None]
+    names, kinds = [n for n, *_ in rows[0][0]], {n: k for n, k, *_ in rows[0][0]}
+    columns = {n: [f[i][2] for f, _ in rows] + [f[i][2] for f in asked] for i, n in enumerate(names)}
+    costs = {n: 7 for n, _, _, tag in rows[0][0] if tag.endswith("as written")}
+    out = []
+    for form in R.answers([a for _, a in rows], like=meaning.node)[:3]:
+        try:
+            wanted = [form.parse(a) for _, a in rows]
+        except (R.Mismatch, ValueError, ArithmeticError):
+            continue
+        out.append((form, Goal(names, kinds, columns, wanted, form.kind, CONSTANTS, costs=costs)))
+    return out
+
+
+def fitted(form, goal, program, answers, library=None):
+    """Choose the number style that makes computed values print as the examples do."""
+    R.tune(form, [attempt(program, goal.env(r), library, 400000)[1] for r in range(goal.known)], list(answers)[:goal.known])
+    return form
+
+
+def wording(form, value):
+    try:
+        return form.show(value)
+    except (ValueError, TypeError, ArithmeticError, StopIteration, IndexError, KeyError):
+        return None
+
+
+def matches(form, given, value):
+    """Does a computed value say the same as a given answer?"""
+    shown = wording(form, value)
+    if shown is not None and shown.strip() == given.strip():
+        return True
+    try:
+        return near(form.parse(given.strip()), value)
+    except (R.Mismatch, ValueError, TypeError, ArithmeticError):
+        return False
+
+
+def telling(facts):
+    """The facts of a request in plain terms."""
+    out = []
+    for name, kind, value, tag in facts or ():
+        if not tag.endswith("as written"):
+            shown = str(plain(value))
+            out.append({"name": name, "what": tag or word(kind), "type": word(kind), "value": shown[:240] + ("…" if len(shown) > 240 else "")})
+    return out
+
+
+def title(text):
+    line = next((l.strip() for l in text.strip().split("\n") if l.strip()), "request")
+    return line[:90] + ("…" if len(line) > 90 else "")
+
+
+def tally(texts):
+    return Counter(w for t in texts for w in set(words(t)))

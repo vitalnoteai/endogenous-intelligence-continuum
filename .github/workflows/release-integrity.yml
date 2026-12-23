@@ -1,4 +1,4 @@
-name: Release integrity
+name: Evidence integrity
 on:
   push:
   pull_request:
@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify FILE_MANIFEST.json and SHA256SUMS.txt against the checkout
+      - name: Check archived evidence against its inventory
         run: python3 04_Reproduction/verify_release.py

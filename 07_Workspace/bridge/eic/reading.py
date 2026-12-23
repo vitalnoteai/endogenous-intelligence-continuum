@@ -1,0 +1,1246 @@
+"""Work out the structure of text from the text itself.
+
+Given several strings of one kind, `infer` returns the shortest description it can find: fixed
+wording, numbers, lists, tables, records and repeated sentence forms. The same description reads a
+new request into typed values and writes an answer back in the format the examples use. Nothing
+here knows what any request is about.
+"""
+import re
+from collections import Counter
+from decimal import Decimal, InvalidOperation
+from functools import lru_cache
+from math import log2
+from time import monotonic
+
+from .values import coerce, fill, known, near, unify
+
+NUMBER = r"0[xb][0-9a-fA-F]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:[eE][+-]?\d+)?|\d+(?:[eE][+-]?\d+)?"
+TOKEN = re.compile(rf"(?<![\w)\]])[-+](?:{NUMBER})(?![\w])|(?:{NUMBER})(?![^\W\d_])|[^\W\d_]+|\d+|[^\S\n]+|\n|[^\w\s]|_")
+WHOLE = re.compile(rf"[-+]?(?:{NUMBER})\Z")
+RUN = re.compile(r"[^\w]+")
+OPEN = {"[": "]", "(": ")", "{": "}"}
+
+
+MARK = "\u00a7"
+LABEL = re.compile(r"(^|\n|[^\W\d_]+[ ]?)(\d+)(?=[.):])", re.M)
+
+
+class Mismatch(ValueError):
+    """A string does not follow the inferred structure."""
+
+
+def relabel(text):
+    """Replace running labels such as 'Input 1:', 'Input 2:' by one mark so repeats look alike."""
+    runs = {}
+    for m in LABEL.finditer(text):
+        after = text[m.end():m.end() + 1]
+        if after == "." and text[m.end() + 1:m.end() + 2].isdigit():
+            continue
+        head = m.group(1).strip("\n") if m.group(1).strip() else "\n" if m.start(2) == 0 or text[m.start(2) - 1] == "\n" else None
+        if head is not None:
+            runs.setdefault((head, after), []).append((m.start(2), m.end(2), int(m.group(2))))
+    cuts = []
+    for spots in runs.values():
+        first = spots[0][2]
+        if len(spots) >= 2 and first in (0, 1) and [n for _, _, n in spots] == list(range(first, first + len(spots))):
+            cuts += [(a, b) for a, b, _ in spots]
+    for a, b in sorted(cuts, reverse=True):
+        text = text[:a] + MARK + text[b:]
+    return text
+
+
+# ---------------------------------------------------------------- bracket notation
+
+def literal(text, start=0):
+    """Parse nested bracket notation. Returns (value, type, end) or raises Mismatch."""
+    size = len(text)
+
+    def space(i):
+        while i < size and text[i].isspace():
+            i += 1
+        return i
+
+    def item(i):
+        i = space(i)
+        if i >= size:
+            raise Mismatch("open bracket")
+        c = text[i]
+        if c in OPEN:
+            return group(i)
+        if c in "'\"":
+            j = i + 1
+            while j < size and text[j] != c:
+                j += 2 if text[j] == "\\" else 1
+            if j >= size:
+                raise Mismatch("open quote")
+            return text[i + 1:j].replace("\\" + c, c), "str", j + 1
+        m = re.compile(r"[-+]?(?:\d+\.\d*(?:[eE][+-]?\d+)?|\.\d+|\d+(?:[eE][+-]?\d+)?)(?![\w.])").match(text, i)
+        if m:
+            raw = m.group()
+            return (int(raw), "int", m.end()) if re.fullmatch(r"[-+]?\d+", raw) else (Decimal(raw), "dec", m.end())
+        m = re.compile(r"(True|False|true|false)\b").match(text, i)
+        if m:
+            return m.group().lower() == "true", "bool", m.end()
+        m = re.compile(r"[^\W\d_]\w*(?=\s*[,\]])").match(text, i)
+        if m:
+            return m.group(), "str", m.end()
+        raise Mismatch("not bracket notation")
+
+    def group(i):
+        opening, closing = text[i], OPEN[text[i]]
+        i = space(i + 1)
+        values, kinds, bare, commas = [], [], 0, 0
+        while True:
+            if i >= size:
+                raise Mismatch("open bracket")
+            if text[i] == closing:
+                i += 1
+                break
+            quoted = text[i] in "'\"[({"
+            value, kind, i = item(i)
+            i = space(i)
+            if opening == "{" and i < size and text[i] == ":":
+                second, inner, i = item(i + 1)
+                i = space(i)
+                value, kind = (value, second), ("tup", kind, inner)
+            bare += kind == "str" and not quoted
+            values.append(value)
+            kinds.append(kind)
+            if i < size and text[i] == ",":
+                commas += 1
+                i = space(i + 1)
+        if bare and (opening != "[" or commas < 1):
+            raise Mismatch("words in brackets")
+        if opening == "(":
+            if len(values) < 2:
+                raise Mismatch("plain parentheses")
+            return tuple(values), ("tup", *kinds), i
+        inner = None
+        for k in kinds:
+            try:
+                inner = unify(inner, k)
+            except TypeError:
+                if opening == "{":
+                    return tuple(values), ("tup", *kinds), i
+                if all(isinstance(x, tuple) and x[0] == "tup" for x in kinds):
+                    raise Mismatch("uneven records")
+                return tuple(values), ("tup", *kinds), i
+        return tuple(values), ("list", inner), i
+
+    if start >= size or text[start] not in OPEN:
+        raise Mismatch("no bracket")
+    return group(start)
+
+
+def write(value, kind, style):
+    sep, quote, rows = style
+    if isinstance(kind, tuple):
+        inner = kind[1:] if kind[0] == "tup" else [kind[1]] * len(value)
+        parts = [write(v, k, style) for v, k in zip(value, inner)]
+        nested = rows and kind[0] == "list" and isinstance(kind[1], tuple)
+        joined = (sep.rstrip() + rows if nested else sep).join(parts)
+        if kind[0] == "tup":
+            return "(" + joined + ("," if len(parts) == 1 else "") + ")"
+        return "[" + joined + "]"
+    if kind == "str":
+        return quote + str(value) + quote
+    return str(value)
+
+
+STYLES = [(s, q, r) for s in (", ", ",", " ") for q in ("'", '"', "") for r in ("", "\n ", "\n")]
+
+
+# ---------------------------------------------------------------- tokens and alignment
+
+@lru_cache(maxsize=20000)
+def tokens(text):
+    """Split into words, numbers, spaces and marks, keeping bracket notation whole."""
+    out, i = [], 0
+    while i < len(text):
+        if text[i] in OPEN:
+            try:
+                value, _, end = literal(text, i)
+                if value != () or text[i] == "[":
+                    out.append(text[i:end])
+                    i = end
+                    continue
+            except Mismatch:
+                pass
+        m = TOKEN.match(text, i)
+        if not m:
+            out.append(text[i])
+            i += 1
+            continue
+        out.append(m.group())
+        i = m.end()
+    return tuple(out)
+
+
+def wordy(token):
+    return token.isalpha()
+
+
+def loose(token):
+    """Tokens that are more likely data than wording when they sit at the edge of a phrase."""
+    return token[-1:].isdigit() or token == "_" or (token[:1] in OPEN and len(token) > 1)
+
+
+def strong(token):
+    return token == "\n" or token in ":?=/|" or (len(token) > 1 and token.isalpha())
+
+
+def skeleton(seqs, by_phrase=True):
+    """Wording shared by every sequence, in order, with the varying stretches between."""
+    count, parts = len(seqs), []
+
+    def shared(positions):
+        first = seqs[0][positions[0]]
+        return all(seqs[k][p] == first for k, p in enumerate(positions))
+
+    def chain(spans, eligible):
+        tallies = [Counter(seqs[k][lo:hi]) for k, (lo, hi) in enumerate(spans)]
+        unique = [t for t, c in tallies[0].items() if c == 1 and eligible(t) and all(x[t] == 1 for x in tallies[1:])]
+        if not unique:
+            return []
+        place = [{seqs[k][i]: i for i in range(lo, hi)} for k, (lo, hi) in enumerate(spans)]
+        points = sorted([tuple(p[t] for p in place) for t in unique])[:400]
+        best, back = [1] * len(points), [-1] * len(points)
+        for j in range(len(points)):
+            for i in range(j):
+                if best[i] >= best[j] and all(a < b for a, b in zip(points[i], points[j])):
+                    best[j], back[j] = best[i] + 1, i
+        j, out = max(range(len(points)), key=lambda k: best[k]), []
+        while j >= 0:
+            out.append(points[j])
+            j = back[j]
+        return out[::-1]
+
+    def emit_const(lo, hi):
+        if hi > lo:
+            text = "".join(seqs[0][lo:hi])
+            if parts and parts[-1][0] == "const":
+                parts[-1] = ("const", parts[-1][1] + text)
+            else:
+                parts.append(("const", text))
+
+    def emit_slot(spans):
+        if any(hi > lo for lo, hi in spans):
+            parts.append(("slot", spans))
+
+    def phrases(spans, size):
+        """Unique short phrases, for wording whose single words repeat elsewhere."""
+        tables = []
+        for k, (lo, hi) in enumerate(spans):
+            seen = {}
+            for i in range(lo, hi - size + 1):
+                key = tuple(seqs[k][i:i + size])
+                seen[key] = None if key in seen else i
+            tables.append(seen)
+        points = [tuple(t[key] for t in tables) for key, i in tables[0].items()
+                  if i is not None and any(map(wordy, key)) and all(t.get(key) is not None for t in tables[1:])]
+        points.sort()
+        out = []
+        for point in points:
+            if not out or all(a < b for a, b in zip(out[-1], point)):
+                out.append(point)
+        return out
+
+    def walk(spans):
+        if any(lo == hi for lo, hi in spans):
+            emit_slot(spans)
+            return
+        need = 3 if count == 2 else 2 if count == 3 else 1
+
+        def grow(points, width=1):
+            kept = []
+            for point in points:
+                if kept and any(x < y for x, y in zip(point, kept[-1][1])):
+                    continue
+                a, b = list(point), [p + width for p in point]
+                floor = kept[-1][1] if kept else [lo for lo, _ in spans]
+                while all(x > f for x, f in zip(a, floor)) and shared([x - 1 for x in a]):
+                    a = [x - 1 for x in a]
+                while all(y < hi for y, (_, hi) in zip(b, spans)) and shared(b):
+                    b = [y + 1 for y in b]
+                body = seqs[0][a[0]:b[0]]
+                if sum(map(wordy, body)) >= need or sum(not t.isspace() for t in body) > need:
+                    kept.append((a, b))
+            return kept
+
+        kept = grow(chain(spans, wordy))
+        for size in (2, 3):
+            if by_phrase and not kept:
+                kept = grow(phrases(spans, size), size)
+        if not kept:
+            marks = chain(spans, lambda t: not t.isalnum() and not t.isspace() and len(t) == 1) if count > 2 else []
+            if not marks:
+                emit_slot(spans)
+                return
+            kept = [(list(p), [x + 1 for x in p]) for p in marks]
+        cursor = [lo for lo, _ in spans]
+        for a, b in kept:
+            if any(x < c for x, c in zip(a, cursor)):
+                continue
+            # Loose numbers and blanks next to a phrase belong to the neighbouring data.
+            lead, tail = list(a), list(b)
+            solid = [i for i in range(a[0], b[0]) if strong(seqs[0][i]) or wordy(seqs[0][i])]
+            if solid:
+                if any(x > c for x, c in zip(a, cursor)):
+                    skip = 0
+                    while a[0] + skip < solid[0] and loose(seqs[0][a[0] + skip]):
+                        skip += 1
+                    lead = [x + skip for x in a]
+                segment = seqs[0][solid[-1] + 1:b[0]]
+                stray = next((i for i, t in enumerate(segment) if loose(t)), None)
+                if stray is not None and any(y < hi for y, (_, hi) in zip(b, spans)):
+                    tail = [y - (len(segment) - stray) for y in b]
+            if any(lo < x for lo, x in zip(cursor, lead)):
+                gap = list(zip(cursor, lead))
+                emit_slot(gap) if gap == list(spans) else walk(gap)
+            emit_const(lead[0], tail[0])
+            cursor = tail
+        rest = [(c, hi) for c, (_, hi) in zip(cursor, spans)]
+        if any(hi > lo for lo, hi in rest):
+            emit_slot(rest) if rest == list(spans) else walk(rest)
+
+    spans = [(0, len(s)) for s in seqs]
+    shortest = min(len(s) for s in seqs)
+    p = 0
+    while p < shortest and shared([p] * count):
+        p += 1
+    whole = all(p == len(s) for s in seqs)
+    if p and not whole:
+        good = [i for i in range(p) if strong(seqs[0][i]) or wordy(seqs[0][i])]
+        if good:
+            segment = seqs[0][good[-1] + 1:p]
+            stray = next((i for i, t in enumerate(segment) if loose(t)), None)
+            p = good[-1] + 1 + (stray if stray is not None else len(segment))
+        else:
+            p = 0 if any(t[-1:].isdigit() or t in "_[(" for t in seqs[0][:p]) else p
+    q = 0
+    while q < shortest - p and shared([len(s) - 1 - q for s in seqs]):
+        q += 1
+    if q:
+        base = len(seqs[0]) - q
+        good = [i for i in range(base, len(seqs[0])) if strong(seqs[0][i]) or wordy(seqs[0][i]) or seqs[0][i] in ".!\"'`;"]
+        q = len(seqs[0]) - good[0] if good else 0
+        if q and not seqs[0][len(seqs[0]) - q:][0].isspace():
+            while q < shortest - p and (seqs[0][len(seqs[0]) - q - 1].isspace() or seqs[0][len(seqs[0]) - q - 1] in ",;:") and shared([len(s) - q - 1 for s in seqs]):
+                q += 1
+    emit_const(0, p)
+    middle = [(p, len(s) - q) for s in seqs]
+    if any(hi > lo for lo, hi in middle):
+        walk(middle)
+    emit_const(len(seqs[0]) - q, len(seqs[0]))
+    return parts
+
+
+def settle(parts):
+    """Give unbalanced brackets at the edge of the wording back to the data beside them."""
+    parts = [[k, v] for k, v in parts]
+    for i in range(len(parts)):
+        if parts[i][0] != "slot":
+            continue
+        before = parts[i - 1][1] if i and parts[i - 1][0] == "const" else ""
+        after = parts[i + 1][1] if i + 1 < len(parts) and parts[i + 1][0] == "const" else ""
+        opened = re.search(r"[(\[{]*\Z", before).group()
+        closed = re.match(r"[)\]}]*", after).group()
+        waiting = max(0, sum(c in "([{" for c in before) - sum(c in ")]}" for c in before))
+        if len(opened) > len(closed) or len(closed) > waiting:
+            if opened:
+                parts[i - 1][1] = before[:len(before) - len(opened)]
+            if closed:
+                parts[i + 1][1] = after[len(closed):]
+    return [(k, v) for k, v in parts if v != ""]
+
+
+# ---------------------------------------------------------------- structures
+
+def cost(text):
+    return sum(4.7 if c.isalpha() else 3.4 if c.isdigit() else 5.5 for c in text)
+
+
+class Node:
+    size = 4.0
+    kind = "str"
+    pattern = r".*?"
+
+    def bits(self, strings):
+        return sum(2 + cost(s) for s in strings)
+
+    def show(self, value):
+        return str(value)
+
+
+class Text(Node):
+    name = "text"
+
+    def parse(self, s):
+        return s
+
+    def bits(self, strings):
+        """A field drawn from few words costs a choice, not a spelling."""
+        distinct = set(strings)
+        figures = 4 * sum(any(c.isdigit() for c in s) for s in strings)       # a number left as text is unexplained
+        spelled = figures + sum(2 + cost(s) for s in strings)
+        if len(distinct) > 0.85 * len(strings) or max(map(len, distinct), default=0) > 24 or max(len(s.split()) for s in distinct) > 3:
+            return spelled
+        return min(spelled, figures + sum(3 + cost(s) for s in distinct) + len(strings) * log2(len(distinct) + 0.5))
+
+
+class Fixed(Node):
+    name = "fixed"
+    kind = ("tup",)
+
+    def __init__(self, text):
+        self.text, self.size = text, 4 + cost(text)
+
+    def parse(self, s):
+        if s != self.text:
+            raise Mismatch("different wording")
+        return ()
+
+    def show(self, value):
+        return self.text
+
+    def bits(self, strings):
+        return 0.0
+
+
+class Whole(Node):
+    pattern = r"[-+]?[\dA-Fa-fxb,]+?"
+    name, kind, size = "whole", "int", 3.0
+
+    def __init__(self, form="plain"):
+        self.form = form
+
+    def parse(self, s):
+        try:
+            if self.form in ("hex", "bin"):
+                return int(s, 0)
+            if self.form == "comma":
+                return int(s.replace(",", ""))
+            if not re.fullmatch(r"[-+]?\d+", s):
+                raise ValueError
+            return int(s)
+        except ValueError:
+            raise Mismatch("not a whole number") from None
+
+    def show(self, value):
+        if isinstance(value, Decimal):
+            value = int(value) if value == int(value) else value
+        if self.form == "hex":
+            return hex(value)
+        if self.form == "bin":
+            return bin(value)
+        if self.form == "comma":
+            return f"{value:,}"
+        if self.form.startswith("pad"):
+            return str(value).zfill(int(self.form[3:]))
+        return str(value)
+
+    def bits(self, strings):
+        return sum(1 + 3.33 * len(s) for s in strings)
+
+
+class Real(Node):
+    pattern = r"[-+]?[\d.,]+(?:[eE][-+]?\d+)?"
+    name, kind, size = "real", "dec", 4.0
+
+    def __init__(self, form="given"):
+        self.form = form
+
+    def parse(self, s):
+        try:
+            return Decimal(s.replace(",", ""))
+        except InvalidOperation:
+            raise Mismatch("not a number") from None
+
+    def show(self, value):
+        value = Decimal(value)
+        if self.form.startswith("fix"):
+            return str(value.quantize(Decimal(1).scaleb(-int(self.form[3:]))))
+        if self.form == "float":
+            return str(float(value))
+        if self.form == "short":
+            text = format(value.normalize(), "f")
+            return text
+        if self.form.startswith("sig"):
+            return f"{value:.{int(self.form[3:])}e}"
+        if self.form == "whole":
+            return str(int(value)) if value == int(value) else format(value.normalize(), "f")
+        return str(value)
+
+    def forms(self):
+        return ["given", "short", "float", "whole", *(f"fix{k}" for k in range(7)), *(f"sig{k}" for k in range(1, 6))]
+
+    def bits(self, strings):
+        return sum(2 + 3.33 * len(s) for s in strings)
+
+
+class Flag(Node):
+    name, kind, size = "flag", "bool", 6.0
+
+    def __init__(self, yes, no):
+        self.yes, self.no = yes, no
+
+    def parse(self, s):
+        if s not in (self.yes, self.no):
+            raise Mismatch("neither stated outcome")
+        return s == self.yes
+
+    def show(self, value):
+        return self.yes if value else self.no
+
+    def bits(self, strings):
+        return float(len(strings))
+
+
+class Notation(Node):
+    """Bracket notation such as [1, 2] or [(0, 1), (2, 3)]."""
+    name = "notation"
+
+    def __init__(self, kind, style, leaf=None):
+        self.kind, self.style, self.leaf, self.size = kind, style, leaf, 10.0
+
+    def parse(self, s):
+        value, kind, end = literal(s, 0)
+        if s[end:].strip():
+            raise Mismatch("text after brackets")
+        if self.leaf:
+            value = self._leaves(value, kind, self.leaf.parse)
+            kind = _swap(kind, self.leaf.kind)
+        try:
+            joined = unify(kind, self.kind)
+        except TypeError:
+            raise Mismatch("different notation") from None
+        if fill(joined) != fill(self.kind):
+            raise Mismatch("different notation")
+        return coerce(value, self.kind) if known(self.kind) else value
+
+    @staticmethod
+    def _leaves(value, kind, f):
+        if isinstance(kind, tuple):
+            inner = kind[1:] if kind[0] == "tup" else [kind[1]] * len(value)
+            return tuple(Notation._leaves(v, k, f) for v, k in zip(value, inner))
+        return f(value) if kind == "str" else value
+
+    def show(self, value):
+        if self.leaf:
+            return write(self._show_leaves(value, self.kind), _swap(self.kind, "str"), self.style)
+        return write(value, self.kind, self.style)
+
+    def _show_leaves(self, value, kind):
+        if isinstance(kind, tuple):
+            inner = kind[1:] if kind[0] == "tup" else [kind[1]] * len(value)
+            return tuple(self._show_leaves(v, k) for v, k in zip(value, inner))
+        return self.leaf.show(value)
+
+    def bits(self, strings):
+        return sum(2 + 0.55 * cost(s) for s in strings)
+
+
+def _swap(kind, leaf):
+    if isinstance(kind, tuple):
+        return (kind[0], *(_swap(k, leaf) for k in kind[1:]))
+    return leaf if kind is not None else None
+
+
+class Record(Node):
+    """Fixed wording with varying fields between."""
+    name = "record"
+
+    def __init__(self, parts):
+        self.parts = parts
+        self.fields = [p for p in parts if not isinstance(p, str)]
+        self.single = len(self.fields) == 1
+        self.kind = self.fields[0].kind if self.single else ("tup", *(f.kind for f in self.fields))
+        self.size = 6 + sum(4 + cost(p) if isinstance(p, str) else p.size for p in parts)
+        pattern = "".join(re.escape(p) if isinstance(p, str) else rf"\s*({p.pattern})\s*" if p.pattern != Node.pattern else "(.*?)" for p in parts)
+        self.regex = re.compile(r"\s*" * (not isinstance(parts[0], str)) + pattern + r"\s*\Z", re.S)
+
+    def split(self, s):
+        m = self.regex.match(s)
+        if not m:
+            raise Mismatch("different wording")
+        return m.groups()
+
+    def parse(self, s):
+        out = tuple(f.parse(clean(f, g)) for f, g in zip(self.fields, self.split(s)))
+        return out[0] if self.single else out
+
+    def show(self, value):
+        items = iter((value,) if self.single else value)
+        return "".join(p if isinstance(p, str) else p.show(next(items)) for p in self.parts)
+
+
+def divide(s, sep):
+    """Split on a separator. A separator that starts with a line break and a word labels every item."""
+    if s == "":
+        return []
+    if sep == "":
+        return list(s)
+    if sep == " ":
+        return s.split(" ") if "\n" in s else s.split()
+    if sep[:1] == "\n" and sep[1:2].isalpha():
+        parts = re.split(r"\n+" + re.escape(sep[1:]), "\n" + s)
+        return parts if parts[0].strip() else parts[1:]
+    return s.split(sep)
+
+
+class Sequence(Node):
+    """Items of one form divided by a separator."""
+    name = "sequence"
+
+    def __init__(self, sep, item, arity=None):
+        self.sep, self.item, self.arity = sep, item, arity
+        self.kind = ("list", item.kind)
+        self.size = 5 + cost(sep) + item.size
+
+    def cut(self, s):
+        return divide(s, self.sep)
+
+    def parse(self, s):
+        return tuple(self.item.parse(clean(self.item, x)) for x in self.cut(s))
+
+    def show(self, value):
+        return self.sep.join(self.item.show(v) for v in value)
+
+
+class Either(Node):
+    """Several recurring forms. A value is (form number, field values)."""
+    name = "either"
+
+    def __init__(self, forms):
+        self.forms = forms
+        self.kind = ("either", *(f.kind for f in forms))
+        self.size = 4 + sum(f.size for f in forms)
+
+    def parse(self, s):
+        for i, f in enumerate(self.forms):
+            try:
+                return (i, f.parse(s))
+            except Mismatch:
+                pass
+        raise Mismatch("unfamiliar sentence")
+
+    def show(self, value):
+        return self.forms[value[0]].show(value[1])
+
+
+# ---------------------------------------------------------------- inference
+
+def scalar(strings):
+    """Whole or decimal numbers in one consistent written form."""
+    if not all(WHOLE.fullmatch(s) for s in strings):
+        return None
+    if all(re.fullmatch(r"[-+]?\d+", s) for s in strings):
+        if all(str(int(s)) == s for s in strings):
+            return Whole()
+        widths = {len(s) for s in strings}
+        if len(widths) == 1 and not any(s[0] in "+-" for s in strings):
+            return Whole(f"pad{widths.pop()}")
+        return None
+    for form, mark in (("hex", "0x"), ("bin", "0b")):
+        if all(s.lstrip("+-").startswith(mark) for s in strings):
+            return Whole(form)
+    if any(s.lstrip("+-")[:2] in ("0x", "0b") for s in strings):
+        return None
+    if all(re.fullmatch(r"[-+]?[\d,]+", s) for s in strings):
+        return Whole("comma")
+    return Real()
+
+
+def bracketed(strings):
+    """One bracket notation covering every string, with number-like text read as numbers."""
+    kind, values = None, []
+    for s in strings:
+        try:
+            value, one, end = literal(s, 0)
+            if s[end:].strip():
+                return None
+            kind = unify(kind, one)
+        except (Mismatch, TypeError):
+            return None
+        values.append((value, one))
+    leaf, leaves = None, []
+    for value, one in values:
+        Notation._leaves(value, one, leaves.append)
+    if leaves and _only(kind, "str"):
+        leaf = scalar(leaves)
+        if leaf:
+            kind = _swap(kind, leaf.kind)
+    for style in STYLES:
+        node = Notation(kind, style, leaf)
+        try:
+            if all(node.show(node.parse(s)) == s for s in strings):
+                return node
+        except (Mismatch, ValueError, TypeError):
+            pass
+    return Notation(kind, STYLES[0], leaf)
+
+
+def _only(kind, leaf):
+    if isinstance(kind, tuple):
+        return all(_only(k, leaf) for k in kind[1:])
+    return kind in (leaf, None)
+
+
+def separators(strings):
+    """Marks and line labels that divide these strings, most widespread first."""
+    present, total = Counter(), Counter()
+    broken = any("\n" in s for s in strings)
+    for s in strings:
+        if broken:
+            for text, times in Counter(re.findall(r"\n([^\W\d_]+(?: ?\u00a7)?[:.)]? ?)", "\n" + s)).items():
+                if times >= 2 and (MARK in text or ":" in text):
+                    present["\n" + text] += 1
+                    total["\n" + text] += times
+            present["\n"] += 1
+            present["\n\n"] += "\n\n" in s
+        runs = set(RUN.findall(s))
+        for r in {x for r in runs for x in (r, r.rstrip("-+([{'\"$"))} - {""}:
+            present[r] += 1
+            total[r] += s.count(r)
+    floor = max(1, 0.4 * len(strings))
+    ranked = [r for r, c in present.items() if c >= floor and (len(r) <= 6 or r[1:2].isalpha())
+              and not (broken and not r.strip(" "))]
+    labels = [r for r in ranked if r[:1] == "\n" and r[1:2].isalpha()]
+    ranked = [r for r in ranked if r in labels or not any(r.strip() and r in lab for lab in labels) or r[:1] == "\n"]
+    ranked.sort(key=lambda r: (not r[1:2].isalpha(), "\n\n" not in r, "\n" not in r, -present[r], -len(r), -total[r]))
+    size = len(strings[0])
+    if 3 <= size <= 60 and len(strings) >= 3 and not broken and all(len(s) == size for s in strings) \
+            and len(set("".join(strings))) <= 12 and any(not c.isalnum() for s in strings for c in s):
+        ranked = ranked[:6] + [""]
+    return ranked[:7]
+
+
+def groups_of(strings):
+    """Group sentences by shared wording."""
+    distinct = list(dict.fromkeys(strings))
+    if not 4 <= len(distinct) <= 240 or max(map(len, distinct)) > 300:
+        return None
+    groups = []
+    for s in distinct:
+        words = [t for t in tokens(s) if wordy(t)]
+        if not words:
+            return None
+        best, score = None, 0.5
+        for g in groups:
+            ratio = _lcs(words, g[0][1]) / max(len(words), len(g[0][1]))
+            if ratio >= score:
+                best, score = g, ratio + 1e-9
+        if best is not None:
+            best.append((s, words))
+        elif len(groups) >= 16:
+            return None
+        else:
+            groups.append([(s, words)])
+    return [[s for s, _ in g] for g in groups]
+
+
+def _lcs(a, b):
+    row = [0] * (len(b) + 1)
+    for x in a:
+        last = 0
+        for j, y in enumerate(b):
+            last, row[j + 1] = row[j + 1], last + 1 if x == y else max(row[j + 1], row[j])
+    return row[-1]
+
+
+def clean(node, text):
+    return text if isinstance(node, Text) else text.strip()
+
+
+def measure(node, strings):
+    """Bits needed for the strings once the structure is known."""
+    if not strings:
+        return 0.0
+    if isinstance(node, Record):
+        columns = zip(*(node.split(s) for s in strings))
+        return sum(measure(f, tuple(clean(f, c) for c in col)) for f, col in zip(node.fields, columns))
+    if isinstance(node, Sequence):
+        split = [node.cut(s) for s in strings]
+        pooled = tuple(clean(node.item, p) for x in split for p in x)
+        return measure(node.item, pooled) + (3 if node.arity else sum(1 + 1.5 * log2(len(x) + 1) for x in split))
+    if isinstance(node, Either):
+        piles = [[] for _ in node.forms]
+        for s in strings:
+            piles[node.parse(s)[0]].append(s)
+        return len(strings) * log2(len(node.forms)) + sum(measure(f, tuple(p)) for f, p in zip(node.forms, piles))
+    for s in strings:
+        node.parse(s)
+    return node.bits(strings)
+
+
+class Inference:
+    """One bounded search for the shortest description of a set of strings."""
+
+    def __init__(self, seconds=2.0):
+        self.deadline, self.memo = monotonic() + seconds, {}
+
+    def best(self, strings, depth=0):
+        key = (strings, depth > 0)
+        if key not in self.memo:
+            self.memo[key] = Text()     # a repeated question inside its own answer gets the plain reading
+            self.memo[key] = self._best(strings, depth)
+        return self.memo[key]
+
+    def price(self, node, strings):
+        try:
+            return node.size + measure(node, strings)
+        except Mismatch:
+            return float("inf")
+
+    def _best(self, strings, depth):
+        first, distinct = strings[0], tuple(dict.fromkeys(strings))
+        node = scalar(distinct)
+        if node and (depth or len(distinct) > 1):
+            return node
+        if len(distinct) == 1:
+            return Fixed(first)
+        if first[:1] in OPEN:
+            node = bracketed(strings)
+            if node:
+                return node
+        options = [Text()]
+        if depth < 7 and monotonic() < self.deadline and max(map(len, distinct)) > 1:
+            record = self.record(distinct, depth)
+            if record and not depth and sum(wordy(t) for p in record.parts if isinstance(p, str) for t in tokens(p)) >= 2:
+                return record       # wording every request shares, in order, settles the outer form
+            options += [n for n in (record, *self.sequences(strings, depth)) if n]
+            ranked = sorted(options, key=lambda n: self.price(n, strings))
+            if isinstance(ranked[0], (Text, Record)) or len(distinct) <= 80 and max(map(len, distinct)) <= 60:
+                options.append(self.either(distinct, depth))
+        options = [n for n in options if n]
+        return min(options, key=lambda n: self.price(n, strings))
+
+    def record(self, distinct, depth):
+        """Fixed wording around varying fields."""
+        sample = distinct[:32]
+        seqs = [tokens(s) for s in sample]
+        if sum(map(len, seqs)) > 60000:
+            return None
+        best, made = None, set()
+        for by_phrase in (False, True):
+            parts = settle(skeleton(seqs, by_phrase))
+            if {k for k, _ in parts} != {"const", "slot"}:
+                continue
+            key = tuple(body if k == "const" else None for k, body in parts)
+            if key in made:
+                continue
+            made.add(key)
+            shell = self.returned(Record([body if k == "const" else Text() for k, body in parts]), distinct)
+            node = self.filled(shell, distinct, depth)
+            if node and (best is None or self.price(node, distinct) < self.price(best, distinct)):
+                best = node
+        shaped = self.shaped(distinct, depth) if depth else None
+        if shaped and (best is None or self.price(shaped, distinct) < self.price(best, distinct)):
+            best = shaped
+        return best
+
+    @staticmethod
+    def returned(shell, strings):
+        """A heading that recurs inside the data after it belongs to the data: it opens the first repeat."""
+        try:
+            columns = list(zip(*(shell.split(s) for s in strings)))
+        except Mismatch:
+            return shell
+        parts, index = list(shell.parts), 0
+        for i, p in enumerate(parts):
+            if isinstance(p, str):
+                continue
+            column = columns[index]
+            index += 1
+            before = parts[i - 1] if i and isinstance(parts[i - 1], str) else ""
+            starts = [m.end() for m in re.finditer(r"\n", before)] or []
+            for at in [a for a in starts if before[a:].strip()]:
+                head = before[at:]
+                if sum("\n" + head.rstrip() in c for c in column) >= 0.6 * len(column):
+                    parts[i - 1] = before[:at]
+                    break
+        parts = [p for p in parts if p != ""]
+        return Record(parts)
+
+    def shaped(self, distinct, depth):
+        """Numbers and words in the same arrangement, such as '15 dogs' or 'add 2'."""
+        plan, cuts = None, []
+        for s in distinct:
+            if len(s) > 200:
+                return None
+            pieces, last = [], None
+            for t in tokens(s):
+                kind = "n" if WHOLE.fullmatch(t) else "w"
+                if kind == "w" and last == "w":
+                    pieces[-1] += t
+                else:
+                    pieces.append(t)
+                last = kind
+            shape = tuple("n" if WHOLE.fullmatch(p) else "w" for p in pieces)
+            if plan is None:
+                plan = shape
+            if shape != plan or "n" not in plan or "w" not in plan or len(plan) > 9:
+                return None
+            cuts.append(pieces)
+        parts = []
+        for kind, column in zip(plan, zip(*cuts)):
+            if kind == "n":
+                node = scalar(tuple(column))
+                if node is None:
+                    return None
+                parts.append(column[0] if len(set(column)) == 1 and len(column) > 2 else node)
+                continue
+            if len(set(column)) == 1:
+                parts.append(column[0])
+                continue
+            lead = {re.match(r"\W*", c).group() for c in column}
+            tail = {re.search(r"\W*\Z", c).group() for c in column}
+            lead, tail = lead.pop() if len(lead) == 1 else "", tail.pop() if len(tail) == 1 else ""
+            inner = tuple(c[len(lead):len(c) - len(tail) or None] for c in column)
+            if any(not c for c in inner):
+                return None
+            parts += [p for p in (lead, self.best(inner, depth + 1), tail) if p != ""]
+        joined = []
+        for p in parts:
+            if joined and isinstance(p, str) and isinstance(joined[-1], str):
+                joined[-1] += p
+            else:
+                joined.append(p.text if isinstance(p, Fixed) else p)
+        if not any(not isinstance(p, str) for p in joined):
+            return None
+        return Record(joined)
+
+    def filled(self, shell, strings, depth):
+        try:
+            columns = list(zip(*(shell.split(s) for s in strings)))
+        except Mismatch:
+            return None
+        fields = iter([Fixed(col[0]) if len(set(col)) == 1 and len(strings) > 1 else self.best(tuple(c.strip() for c in col), depth + 1)
+                       for col in columns])
+        merged = []
+        for p in shell.parts:
+            p = p if isinstance(p, str) else next(fields)
+            p = p.text if isinstance(p, Fixed) else p
+            if merged and isinstance(p, str) and isinstance(merged[-1], str):
+                merged[-1] += p
+            else:
+                merged.append(p)
+        return Record(merged) if any(not isinstance(p, str) for p in merged) else None
+
+    def sequences(self, strings, depth):
+        """Repeated items, or a fixed number of differing fields, between separators."""
+        labelled = False
+        for sep in separators(strings):
+            label = sep[:1] == "\n" and sep[1:2].isalpha()
+            if labelled and not label:
+                return                  # labelled blocks: weaker boundaries inside them are not this level's concern
+            try:
+                split = [divide(s, sep) for s in strings]
+            except Mismatch:
+                continue
+            count = sum(map(len, split))
+            if count <= len(strings) or count > 5000:
+                continue
+            arity = len(split[0]) if len({len(x) for x in split}) == 1 else None
+            pooled = tuple(p.strip() for x in split for p in x)
+            made = Sequence(sep, self.best(pooled, depth + 1), arity)
+            labelled = labelled or label and not isinstance(made.item, Text)
+            if sep == " ":
+                made.size += 6 * sum(p[-1:] in ".;:!?," and len(p) > 1 for p in pooled)
+            yield made
+            if arity and 2 <= arity <= 8 and len(strings) > 1:
+                parts = [p for i in range(arity) for p in ((sep, Text()) if i else (Text(),))]
+                if sep:
+                    yield self.filled(Record(parts), strings, depth)
+
+    def either(self, distinct, depth):
+        """Several recurring sentence forms."""
+        groups = groups_of(distinct)
+        if not groups or not 1 < len(groups) <= max(2, len(distinct) // 2):
+            return None
+        forms = []
+        for g in groups:
+            form = self.best(tuple(g), depth + 1)
+            forms.append(form if isinstance(form, (Record, Fixed)) else Record([form]))
+        return Either(forms)
+
+
+def tidy(text):
+    return relabel(text.strip())
+
+
+def infer(strings, seconds=3.0):
+    """Shortest structure found for strings of one kind.
+
+    Works on a small varied sample, then adds any text the result fails to read and tries again.
+    """
+    texts = tuple(dict.fromkeys(tidy(s) for s in strings))
+    order = sorted(texts, key=len)
+    chosen = dict.fromkeys(order[:6] + order[:: max(1, len(order) // 6)][:6])
+    end = monotonic() + seconds
+    while True:
+        node = Inference(max(0.3, end - monotonic())).best(tuple(chosen))
+        missed = [t for t in order if not reads(node, t)]
+        if not missed or monotonic() > end or len(chosen) == len(texts):
+            break
+        chosen.update(dict.fromkeys(missed[:: max(1, len(missed) // 4)][:4]))
+    if missed:
+        whole = Inference(max(0.3, end - monotonic())).best(texts)
+        node = whole if sum(reads(whole, t) for t in texts) > len(texts) - len(missed) else node
+    return node
+
+
+def reads(node, text):
+    try:
+        node.parse(text)
+        return True
+    except (Mismatch, ValueError, ArithmeticError):
+        return False
+
+
+def layouts(node):
+    """Every list or notation found inside a structure."""
+    out = [node] if isinstance(node, (Sequence, Notation)) else []
+    if isinstance(node, Record):
+        out += [n for f in node.fields for n in layouts(f)]
+    elif isinstance(node, Sequence):
+        out += layouts(node.item)
+    elif isinstance(node, Either):
+        out += [n for f in node.forms for n in layouts(f)]
+    return out
+
+
+def answers(strings, seconds=1.0, like=None):
+    """Structures able to reproduce every answer exactly, best first."""
+    strings = tuple(strings)
+    distinct = sorted(set(strings))
+    out = []
+    if like is not None and not scalar(tuple(distinct)):
+        out += layouts(like)
+    if len(distinct) == 2 and not all(WHOLE.fullmatch(s) for s in distinct):
+        yes = next((s for s in distinct if s.strip().lower() in ("true", "yes", "valid", "on", "possible", "t", "y")), distinct[1])
+        out.append(Flag(yes, next(s for s in distinct if s != yes)))
+    if len(distinct) > 1 or scalar(tuple(distinct)):
+        search = Inference(seconds)
+        out.append(search.best(strings, 1))
+        if isinstance(out[-1], Record):         # shared items may be coincidence: also offer the plain list
+            lists = [n for n in search.sequences(strings, 1) if isinstance(n, Sequence)]
+            out += sorted(lists, key=lambda n: search.price(n, strings))[:2]
+    out.append(Text())
+    kept, kinds = [], set()
+    for n in out:
+        key = (type(n).__name__, repr(n.kind), getattr(n, "sep", None))
+        if key not in kinds and exact(n, strings):
+            kinds.add(key)
+            kept.append(n)
+    return kept
+
+
+def exact(node, strings):
+    try:
+        if isinstance(node, Real):
+            return all(near(node.parse(s), node.parse(node.show(node.parse(s)))) for s in strings)
+        return all(node.show(node.parse(s)) == s for s in strings)
+    except (Mismatch, ValueError, TypeError, StopIteration):
+        return False
+
+
+def tune(node, values, strings):
+    """Choose the number format under which computed values print as the examples do."""
+    reals = _reals(node)
+    if not reals:
+        return all(_safe(node, v) == s for v, s in zip(values, strings))
+    for form in reals[0].forms():
+        for r in reals:
+            r.form = form
+        if all(_safe(node, v) == s for v, s in zip(values, strings)):
+            return True
+    for r in reals:
+        r.form = "given"
+    return False
+
+
+def _safe(node, value):
+    try:
+        return node.show(value)
+    except (ValueError, TypeError, ArithmeticError, StopIteration, IndexError):
+        return None
+
+
+def _reals(node):
+    if isinstance(node, Real):
+        return [node]
+    if isinstance(node, Record):
+        return [r for f in node.fields for r in _reals(f)]
+    if isinstance(node, Sequence):
+        return _reals(node.item)
+    if isinstance(node, Notation) and node.leaf:
+        return _reals(node.leaf)
+    return []
+
+
+# ---------------------------------------------------------------- variables
+
+def label(before):
+    """A readable name for a field, from the wording just before it."""
+    words = re.findall(r"[^\W\d_]+", before.split("\n")[-1] or before)
+    return " ".join(words[-3:]).lower() if words else ""
+
+
+def usable(kind):
+    if isinstance(kind, tuple):
+        return kind[0] in ("list", "tup") and kind != ("tup",) and all(k is None or usable(k) for k in kind[1:])
+    return kind in ("int", "dec", "bool", "str")
+
+
+def flatten(node, values, hint=""):
+    """Typed columns found in parsed values: [(type, column, label)]."""
+    out = []
+    if isinstance(node, Fixed):
+        return out
+    if isinstance(node, Record):
+        before, index = "", 0
+        for part in node.parts:
+            if isinstance(part, str):
+                before = part
+            else:
+                out += flatten(part, values if node.single else [v[index] for v in values], label(before) or hint)
+                index += 1
+        return out
+    if isinstance(node, Sequence):
+        item, rows = node.item, values
+        if isinstance(item, Either):
+            out.append((("list", "int"), [tuple(v[0] for v in row) for row in rows], (hint + " forms").strip()))
+            for i, form in enumerate(item.forms):
+                picked = [tuple(v[1] for v in row if v[0] == i) for row in rows]
+                tag = " ".join(label(p) for p in getattr(form, "parts", []) if isinstance(p, str)).strip() or hint
+                out += _table(form, picked, tag)
+            return out
+        out += _table(item, rows, hint or "items")
+        if node.arity and node.arity <= 3 and out:
+            kind, column, _ = out[0]
+            for j in range(node.arity):
+                out.append((kind[1], [row[j] for row in column], f"{hint or 'item'} {j + 1}"))
+        return out
+    if isinstance(node, Either):
+        out.append(("int", [v[0] for v in values], (hint + " form").strip()))
+        kinds = {f.kind for f in node.forms}
+        if len(kinds) == 1 and len(next(iter(kinds))) > 1:
+            for j, k in enumerate(next(iter(kinds))[1:]):
+                if usable(k):
+                    out.append((fill(k), [v[1][j] for v in values], f"{hint} part {j + 1}".strip()))
+        return out
+    kind = fill(node.kind)
+    if usable(kind):
+        out.append((kind, list(values), hint))
+    if isinstance(kind, tuple) and kind[0] == "tup" and len(kind) > 1:
+        for j, k in enumerate(kind[1:]):
+            if usable(k):
+                out.append((k, [v[j] for v in values], f"{hint} part {j + 1}".strip()))
+    return out
+
+
+def trim(value, kind):
+    if kind == "str":
+        return value.strip() or value
+    if kind == ("list", "str") and any(len(v) > 1 for v in value):
+        return tuple(v.strip() for v in value)
+    return value
+
+
+def _table(item, rows, hint):
+    """Columns for rows of like items."""
+    while isinstance(item, Record) and item.single:
+        item = item.fields[0]
+    kind, out = item.kind, []
+    if usable(kind):
+        out.append((fill(("list", kind)), rows, hint))
+    if isinstance(item, Record):
+        before, j = "", 0
+        for part in item.parts:
+            if isinstance(part, str):
+                before = part
+                continue
+            if usable(part.kind):
+                out.append((fill(("list", part.kind)), [tuple(v[j] for v in row) for row in rows], f"{hint}: {label(before) or f'part {j + 1}'}"))
+            j += 1
+    return out
+
+
+class Reading:
+    """A reusable way of turning one kind of request into typed variables."""
+
+    def __init__(self, texts, seconds=2.0):
+        self.node = infer(texts, seconds)
+        if isinstance(self.node, Fixed):
+            self.node = Record([Text()])
+        self.keep = None
+        self.sample = list(texts)
+
+    def raw(self, texts):
+        """The varying stretches as written, for notation other mechanisms may understand."""
+        if not isinstance(self.node, Record):
+            return [("str", [t.strip() for t in texts], "whole text")]
+        out, before = [], ""
+        columns = iter(zip(*(self.node.split(tidy(t)) for t in texts)))
+        for part in self.node.parts:
+            if isinstance(part, str):
+                before = part
+                continue
+            column = [c.strip() for c in next(columns)]
+            if not isinstance(part, (Text, Whole, Real)) and max(map(len, column)) <= 4000:
+                out.append(("str", column, (label(before) + " as written").strip()))
+        return out
+
+    def found(self, texts):
+        values = [self.node.parse(tidy(t)) for t in texts]
+        return flatten(self.node, values) + self.raw(texts)
+
+    def columns(self, texts):
+        """[(name, type, column, label)] for these texts. Raises Mismatch if one does not fit.
+
+        Which quantities are kept, and their names, are settled once on the texts first read.
+        """
+        if self.keep is None:
+            self.keep, seen = [], set()
+            for i, (kind, column, _) in enumerate(self.found(self.sample)):
+                key = (kind, tuple(column))
+                if known(kind) and key not in seen:
+                    seen.add(key)
+                    self.keep.append((i, kind))
+        found = self.found(texts)
+        return [(f"v{n + 1}", kind, [trim(coerce(v, kind), kind) for v in found[i][1]], found[i][2]) for n, (i, kind) in enumerate(self.keep)]
+
+    def wording(self):
+        return wording(self.node)
+
+    def outline(self):
+        return outline(self.node)
+
+
+def wording(node):
+    """Every fixed phrase in a structure, for constants and for matching new requests."""
+    if isinstance(node, Fixed):
+        return [node.text]
+    if isinstance(node, Record):
+        return [t for p in node.parts for t in ([p] if isinstance(p, str) else wording(p))]
+    if isinstance(node, Sequence):
+        return wording(node.item)
+    if isinstance(node, Either):
+        return [t for f in node.forms for t in wording(f)]
+    return []
+
+
+def outline(node):
+    """Short human description of a structure."""
+    if isinstance(node, Record):
+        return "".join(p if isinstance(p, str) else "{" + outline(p) + "}" for p in node.parts)
+    if isinstance(node, Sequence):
+        return f"list of {outline(node.item)} split by {node.sep!r}"
+    if isinstance(node, Either):
+        return " or ".join(outline(f) for f in node.forms)
+    if isinstance(node, Fixed):
+        return repr(node.text)
+    if isinstance(node, Notation):
+        return f"notation {node.kind}"
+    return node.name

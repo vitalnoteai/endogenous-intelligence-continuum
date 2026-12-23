@@ -1,0 +1,122 @@
+"""The one door into EIC, for people, HTTP clients and other models alike.
+
+Say what you want. If the system does not know how, it says what is missing. Show it, and it goes
+back to work on the same request. When the answer is wrong, say so, and it learns from that.
+"""
+import atexit
+import os
+from threading import Lock
+
+from pydantic import Field, JsonValue, model_validator
+
+from ..contracts import Inputs, Result, Skill
+from .mind import Mind
+from .workers import Crew
+
+_minds, _crew, _lock = {}, [], Lock()
+
+
+def mind(project):
+    """The controller of one project, started on first use and kept for the life of the process."""
+    with _lock:
+        if project not in _minds:
+            if not _crew:
+                _crew.append(Crew(int(os.environ.get("EIC_WORKERS", 0)) or None))
+            _minds[project] = Mind(project, crew=_crew[0], idle=float(os.environ.get("EIC_STUDY_SECONDS", 600)))
+        return _minds[project]
+
+
+def close():
+    with _lock:
+        for m in _minds.values():
+            m.close()
+        for c in _crew:
+            c.close()
+        _minds.clear()
+        _crew.clear()
+
+
+atexit.register(close)
+
+
+class Example(Inputs):
+    request: str = Field(min_length=1, max_length=60000, description="A request of the same kind.")
+    answer: str = Field(min_length=1, max_length=60000, description="Its right answer, written the way you want answers written.")
+
+
+class Outcome(Inputs):
+    correct: bool = Field(description="Was the delivered answer right?")
+    answer: str | None = Field(default=None, max_length=60000, description="The right answer, when the delivered one was wrong and you know it.")
+
+
+PROJECT = Field(default="local", pattern=r"^[A-Za-z0-9_-]{1,48}$", title="Project", description="Requests in one project share memory, methods and evidence.")
+
+
+class Request(Inputs):
+    project: str = PROJECT
+    request: str | None = Field(default=None, max_length=60000, title="What do you need?", description="Write the request in your own words, with whatever facts it depends on.")
+    examples: list[Example] = Field(default_factory=list, max_length=400, description="Worked examples of the same kind of request, if you have any.")
+    data: dict[str, JsonValue] | None = Field(default=None, description="Structured data the request refers to.")
+    regarding: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$", title="Earlier request", description="The id of an earlier request, to look at it again, answer its question or report what happened.")
+    outcome: Outcome | None = Field(default=None, description="What really happened with the answer to the earlier request.")
+    wait_seconds: float = Field(default=20, ge=0, le=300, description="How long to wait before returning. Work continues afterwards either way.")
+    public_sources: bool = Field(default=False, description="Allow this request to be sent to public data services when one fits.")
+
+    @model_validator(mode="after")
+    def complete(self):
+        if not self.regarding and not (self.request and self.request.strip()):
+            raise ValueError("Write a request, or name an earlier one.")
+        if self.regarding and self.request:
+            raise ValueError("Send either a new request or a reply about an earlier one.")
+        if self.outcome and not self.regarding:
+            raise ValueError("An outcome belongs to an earlier request.")
+        return self
+
+
+def words(view):
+    """What to say first."""
+    if view["status"] in ("delivered", "confirmed", "refuted", "recheck") and view["answer"] is not None:
+        return view["answer"] if view["answer"].strip() else "(an empty answer)"
+    if view["question"]:
+        return view["question"]
+    return "I am still working on this. Ask again with this request's id, or wait longer."
+
+
+def request(args):
+    m = mind(args.project)
+    examples = [(e.request, e.answer) for e in args.examples]
+    if args.regarding:
+        if args.outcome:
+            view = m.report(args.regarding, args.outcome.correct, args.outcome.answer)
+        if examples:
+            view = m.teach(args.regarding, examples, args.wait_seconds)
+        elif not args.outcome:
+            view = m.follow(args.regarding, args.wait_seconds)
+    else:
+        view = m.ask(args.request, examples, args.wait_seconds, args.data, args.public_sources)
+    basis = view["basis"] or {}
+    limits = list(basis.get("limitations", []))
+    if view["status"] == "delivered" and not basis.get("skill"):
+        limits += [view["note"]] if view["note"] else []
+        limits.append("The method was worked out from examples. It is right for cases like them, and can be wrong for a case they never showed.")
+    said = words(view)
+    return Result(summary=said if len(said) <= 8000 else said[:7900] + "… (full answer in data)", data=view, sources=basis.get("sources", ["Project memory"]), limitations=limits)
+
+
+class Look(Inputs):
+    project: str = PROJECT
+
+
+def look(args):
+    view = mind(args.project).overview()
+    ready, asked = view["capabilities"]["qualified"], sum(view["requests"].values())
+    return Result(summary=f"{asked} requests so far. {ready} kinds of request can be answered with a tested method, using {len(view['shared parts'])} shared parts.",
+                  data=view, sources=["Project memory"])
+
+
+SKILLS = (
+    Skill("eic.request", "Ask EIC", "Say what you need. EIC answers with a method it has tested, uses another skill that fits, or works out what it is missing, learns it and returns to your request.",
+          ["Chat", "Discover", "Invent", "Automate"], Request, request, persistent=True),
+    Skill("eic.state", "Look inside EIC", "See what the system knows, what it is working on, how well its forecasts hold and which methods it has built.",
+          ["Chat", "Validate"], Look, look, persistent=True, read_only=True),
+)

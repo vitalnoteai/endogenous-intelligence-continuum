@@ -1,0 +1,301 @@
+"""Separate processes that do the heavy thinking.
+
+Each worker holds its own memory ceiling and time limit, so a runaway search costs one attempt and
+never the system. Workers keep unfinished investigations and continue them when asked again.
+Messages are pickled over private pipes between processes this program starts itself.
+"""
+import os
+import pickle
+import random
+import struct
+import subprocess
+import sys
+from collections import OrderedDict
+from concurrent.futures import Future
+from pathlib import Path
+from queue import Queue
+from threading import Lock, Thread
+from time import monotonic
+
+MEMORY = 1_800_000_000
+HOME = Path(__file__).resolve().parents[2]
+
+
+# ---------------------------------------------------------------- inside a worker
+
+KEPT = OrderedDict()        # unfinished investigations by key
+JUDGES = OrderedDict()      # judgement by version
+
+
+def judge(task):
+    from . import policy, reflect
+    version = task.get("version")
+    if version not in JUDGES:
+        JUDGES[version] = policy.Policy.load(task.get("policy"))
+        while len(JUDGES) > 3:
+            JUDGES.popitem(last=False)
+    reflect.POLICY[0] = JUDGES[version]
+    return JUDGES[version]
+
+
+def investigate(task):
+    """Spend a slice of effort on the possible forms of one goal."""
+    from . import practice, reflect, tactics
+    from .solve import Solver
+    key, explore = task["key"], task.get("explore", False)
+    judgement = judge(task)
+    solver = KEPT.get(key)
+    if solver is None:
+        solver = KEPT[key] = Solver(policy=None if explore else judgement, library=task["library"], signatures=task["signatures"],
+                                    words=task["words"], floor=1.0 if explore else 0.25)
+        solver.passes = 0
+        while len(KEPT) > 6:
+            KEPT.popitem(last=False)
+    KEPT.move_to_end(key)
+    reflect.SECONDS[0] = 1.2
+    start, seconds = monotonic(), task["seconds"]
+    found, guesses, piece = [], [], max(0.2, seconds / 6)
+    goals = task["goals"]
+    while monotonic() - start < seconds and not found:
+        for i, goal in enumerate(goals):
+            left = seconds - (monotonic() - start)
+            if left <= 0:
+                break
+            solutions = solver.solve(goal, min(left, piece / 3 ** i), want=1)
+            if solutions:
+                extra = solver.solve(goal, min(max(0.0, left), 0.25), want=3)
+                found = [(i, s.expr, s.bits, s.how, s.rate, s.open) for s in (extra or solutions)]
+                break
+        if all(solver.node(g).done for g in goals):
+            break
+        piece *= 2
+    for i, goal in enumerate(goals):
+        node = solver.node(goal)
+        guesses += [(i, s.expr, s.bits, s.how, s.rate, s.open) for s in sorted(node.guesses, key=lambda s: (-s.rate, s.bits))[:2]]
+    solver.passes += 1
+    lead = solver.node(goals[0])
+    return {"found": found, "guesses": guesses, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
+            "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
+            "goals": len(solver.nodes)}
+
+
+def practise(task):
+    """Set problems, solve them, and return what was learned about where effort pays."""
+    from . import practice, tactics
+    from .solve import Solver
+    judgement, rng = judge(task), random.Random(task["seed"])
+    looks = {}
+    composer = practice.Composer(rng, library=task["library"], signatures=task["signatures"])
+    end, out, tried, solved = monotonic() + task["seconds"], [], 0, 0
+    out += practice.examples(rng, composer, 10 ** 9, task["memory"], 0.35 * task["seconds"])
+    while monotonic() < end:
+        made = practice.problem(rng, composer, task["memory"])
+        if not made:
+            continue
+        goal, program = made
+        program = practice.shortest(goal, program)
+        if program[0] == "var" or practice.count_nodes(program) < 4:
+            continue
+        solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"])
+        tried, solved = tried + 1, solved + bool(solver.solve(goal, 0.5))
+        out += practice.lessons(solver)
+    return {"lessons": out, "tried": tried, "solved": solved}
+
+
+def fit(task):
+    from .policy import Policy
+    return Policy().fit([(f, u, t, w) for f, u, t, w in task["lessons"]]).state()
+
+
+def trial(task):
+    """Time a judgement on known goals. Both sides of a comparison get the same goals and the same clock."""
+    from . import tactics
+    from .solve import Solver
+    judgement, out = judge(task), []
+    for goal, spoken in task["goals"]:
+        solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"], words=spoken)
+        start = monotonic()
+        solved = solver.solve(goal, task["seconds"])
+        out.append((bool(solved), monotonic() - start))
+    return out
+
+
+def apply(task):
+    """Run a program on cases under both interpreters."""
+    from . import second
+    from .language import attempt
+    out = []
+    for env in task["cases"]:
+        ok, value = attempt(task["program"], env, task["library"])
+        try:
+            other = second.run(task["program"], env, task["library"])
+            agreed = ok and other == value
+        except Exception as error:      # any failure of the second route is a failure to confirm
+            other, agreed = repr(error)[:200], False
+        out.append((ok, value, agreed))
+    return out
+
+
+def read(task):
+    from .understand import Meaning
+    return Meaning.learn(task["texts"]).state()
+
+
+def compress(task):
+    from .learning import compress as shorten
+    return shorten(task["programs"], task["library"], task["signatures"])
+
+
+def native(task):
+    """Run one of the project's registered skills away from the controller."""
+    from .. import registry
+    return registry.execute(task["skill"], task["arguments"], allow_public=task.get("public", False))
+
+
+JOBS = {f.__name__: f for f in (investigate, practise, fit, trial, apply, read, compress, native)}
+
+
+def _send(pipe, value):
+    body = pickle.dumps(value, protocol=5)
+    pipe.write(struct.pack("<Q", len(body)) + body)
+    pipe.flush()
+
+
+def _receive(pipe):
+    head = pipe.read(8)
+    if len(head) < 8:
+        raise EOFError
+    size, = struct.unpack("<Q", head)
+    body = pipe.read(size)
+    if len(body) < size:
+        raise EOFError
+    return pickle.loads(body)
+
+
+def serve():
+    outgoing, incoming = os.fdopen(os.dup(1), "wb"), sys.stdin.buffer
+    sys.stdout = sys.stderr
+    os.dup2(2, 1)
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY))
+    except (ImportError, ValueError, OSError):
+        pass
+    sys.setrecursionlimit(3000)
+    while True:
+        try:
+            task = _receive(incoming)
+        except (EOFError, OSError):
+            return
+        try:
+            reply = ("done", JOBS[task["do"]](task))
+        except MemoryError:
+            KEPT.clear()
+            reply = ("failed", "memory ceiling reached")
+        except Exception as error:      # reported to the controller, which records it against the attempt
+            import traceback
+            reply = ("failed", f"{type(error).__name__}: {error} | {traceback.format_exc()[-600:]}")
+        try:
+            _send(outgoing, reply)
+        except (OSError, pickle.PicklingError) as error:
+            _send(outgoing, ("failed", repr(error)))
+
+
+# ---------------------------------------------------------------- the controller's side
+
+class Worker:
+    def __init__(self, index):
+        self.index, self.queue, self.busy, self.keys, self.restarts = index, Queue(), False, OrderedDict(), 0
+        self.process, self.closed = None, False
+        self.thread = Thread(target=self._run, daemon=True, name=f"eic-worker-{index}")
+        self.thread.start()
+
+    def _start(self):
+        env = dict(os.environ, PYTHONPATH=str(HOME), OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
+        self.process = subprocess.Popen([sys.executable, "-B", "-m", "bridge.eic.workers"], cwd=HOME, env=env,
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def _run(self):
+        while True:
+            item = self.queue.get()
+            if item is None:
+                return
+            task, future, limit = item
+            try:
+                if self.closed:
+                    raise EOFError
+                if self.process is None or self.process.poll() is not None:
+                    self._start()
+                process = self.process
+                Thread(target=self._watch, args=(process, future, limit), daemon=True).start()
+                _send(process.stdin, task)
+                status, value = _receive(process.stdout)
+                outcome = value if status == "done" else RuntimeError(value)
+            except (EOFError, OSError, ValueError, pickle.UnpicklingError):
+                self.restarts += not self.closed
+                self._stop()
+                outcome = RuntimeError("worker stopped")
+            self.busy = False
+            future.set_exception(outcome) if isinstance(outcome, Exception) else future.set_result(outcome)
+
+    def _watch(self, process, future, limit):
+        """Stop a worker that ignores its time limit."""
+        from concurrent.futures import TimeoutError, wait
+        if not wait([future], timeout=limit).done and process is self.process:
+            process.kill()
+
+    def _stop(self):
+        process, self.process = self.process, None
+        if process is None:
+            return
+        try:
+            process.kill()
+            process.wait(timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        for pipe in (process.stdin, process.stdout):
+            try:
+                pipe.close()
+            except (OSError, ValueError):
+                pass
+
+
+class Crew:
+    """A few workers. Repeated work on one subject returns to the worker that remembers it."""
+
+    def __init__(self, size=None):
+        self.size = size or max(2, min(8, os.cpu_count() or 2))
+        self.workers, self.lock = [Worker(i) for i in range(self.size)], Lock()
+
+    def idle(self, short=False):
+        """Free workers. The first is kept for short work, so an answer never queues behind an investigation."""
+        return [w for w in (self.workers if short else self.workers[1:]) if not w.busy]
+
+    def submit(self, task, key=None, limit=None, short=False):
+        """Start a task on a free worker. Returns a future, or None when all are busy."""
+        with self.lock:
+            free = self.idle(short)
+            if not free:
+                return None
+            worker = next((w for w in free if key is not None and key in w.keys), free[0])
+            if key is not None:
+                worker.keys[key] = True
+                while len(worker.keys) > 6:
+                    worker.keys.popitem(last=False)
+            worker.busy = True
+        future = Future()
+        worker.queue.put((task, future, limit or 3 * task.get("seconds", 10) + 30))
+        return future
+
+    def restarts(self):
+        return sum(w.restarts for w in self.workers)
+
+    def close(self):
+        for w in self.workers:
+            w.closed = True
+            w.queue.put(None)
+            w._stop()
+
+
+if __name__ == "__main__":
+    serve()

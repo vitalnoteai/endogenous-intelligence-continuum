@@ -9,6 +9,7 @@ from uuid import uuid4
 from pydantic import ValidationError
 
 from . import artifacts, continuum, local, media, public, research, workflow
+from .eic import pathway
 from .contracts import Result, Skill
 
 
@@ -22,7 +23,7 @@ def register(*modules) -> dict[str, Skill]:
     return registered
 
 
-SKILLS = register(public, local, artifacts, media, continuum, research, workflow)
+SKILLS = register(pathway, public, local, artifacts, media, continuum, research, workflow)
 
 
 def catalog():

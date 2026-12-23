@@ -12,7 +12,7 @@ from bridge.continuum.invention.learner import apply_model, examples, fit, metho
 from bridge.continuum.invention.terms import PROGRAMS
 from bridge.kit.engine import need
 
-DEVELOPMENT = Path(__file__).with_name("development.json.gz")
+DEVELOPMENT = Path(__file__).resolve().parents[2] / "bridge/continuum/invention/cases.json.gz"
 SHA = "4a95d5e1dd0cafab23cc16c7a38ccb097f4b8f52b886739ae75172d28f757a62"
 
 

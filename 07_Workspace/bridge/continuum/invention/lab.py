@@ -3,13 +3,13 @@ from collections import Counter
 from contextlib import closing
 import gzip
 import json
+from pathlib import Path
 import re
 
 from pydantic import Field
 
 from ...contracts import Result, Skill
 from ...kit.engine import need, digest
-from ...research import _read
 from .. import control
 from ..decisions import ID
 from ..journal import Journal
@@ -19,7 +19,7 @@ from .learner import apply_model, examples, fit
 from .reference_interpreter import predict as reference
 from .terms import PROGRAMS, context
 
-SOURCE = "07_Workspace/verification/examiners/development.json.gz"
+CASES = Path(__file__).with_name("cases.json.gz")
 
 
 class Research(Project):
@@ -148,7 +148,7 @@ def study(journal, rows, args):
 
 def research(args):
     rows = (parse_object(args.examples).get("rows") if args.examples else
-            json.loads(gzip.decompress(_read(SOURCE))))
+            json.loads(gzip.decompress(CASES.read_bytes())))
     with closing(Journal(args.project)) as journal:
         report = study(journal, rows, args)
     result = report["results"]
