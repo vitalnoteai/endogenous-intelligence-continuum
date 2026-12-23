@@ -116,7 +116,7 @@ def compose(solver, node, deadline):
             return
 
 
-@tactic("calculate", lambda g: g.kind in ("int", "bool") and len(g.view[0]) >= 2, "search arithmetic and conditions", makes="add sub mul quot rem same less both some no")
+@tactic("calculate", lambda g: g.kind in ("int", "bool") and len(g.view[0]) >= 2, "search arithmetic and conditions")
 def calculate(solver, node, deadline):
     round_ = node.rounds.get("calculate", 0)
     bank = solver.bank(node, deadline, 11 + min(8, round_))
@@ -203,7 +203,7 @@ def inner_bank(solver, goal, bank, values, kind, deadline, top, room=600):
     return small, (name, index), cases
 
 
-@tactic("lift", lambda g: any(is_seq(k) for k in g.kinds.values()), "apply small functions to every item and gather the results", makes="count_if every any most least sum_of spot")
+@tactic("lift", lambda g: any(is_seq(k) for k in g.kinds.values()), "apply small functions to every item and gather the results")
 def lift(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -286,7 +286,7 @@ def ranges(solver, node, bank, deadline):
             yield p + 6, tuple(tuple(range(v)) for v in values), ("upto", expr), ("list", "int")
 
 
-@tactic("each", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "work out every item of the result separately", makes="map")
+@tactic("each", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "work out every item of the result separately")
 def each(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 11)
@@ -329,7 +329,7 @@ def _resemblance(values, target):
     return same / total if total else 0
 
 
-@tactic("select", lambda g: is_seq(g.kind), "keep some of the items", makes="keep")
+@tactic("select", lambda g: is_seq(g.kind), "keep some of the items")
 def select(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 10)
@@ -363,7 +363,7 @@ def select(solver, node, deadline):
             yield Solution(("keep", ("fn", (name, index), s.expr), expr), price + 4 + s.bits, s.how)
 
 
-@tactic("arrange", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "put items in order of some property", makes="order")
+@tactic("arrange", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "put items in order of some property")
 def arrange(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 10)
@@ -400,7 +400,7 @@ def arrange(solver, node, deadline):
                     return
 
 
-@tactic("choose_item", lambda g: any(is_seq(k) for k in g.kinds.values()), "the result is one of the items, or part of one", makes="pick")
+@tactic("choose_item", lambda g: any(is_seq(k) for k in g.kinds.values()), "the result is one of the items, or part of one")
 def choose_item(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -439,7 +439,7 @@ def choose_item(solver, node, deadline):
 # ---------------------------------------------------------------- results found by trying numbers
 
 @tactic("seek_number", lambda g: g.kind == "int" and len(set(g.out)) > 1 and all(0 <= y <= 200000 for y in g.out),
-        "the first or last whole number with some property", makes="seek seek_down")
+        "the first or last whole number with some property")
 def seek_number(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -529,7 +529,7 @@ def in_turn(node, name, items, first, deadline):
         yield item, first + 2 * min(9, visits[item[2]] - 1)
 
 
-@tactic("grow_list", lambda g: is_list(g.kind) and any(len(y) > 1 for y in g.out), "each item follows from the items before it", makes="grow")
+@tactic("grow_list", lambda g: is_list(g.kind) and any(len(y) > 1 for y in g.out), "each item follows from the items before it")
 def grow_list(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 6)
@@ -549,7 +549,7 @@ def grow_list(solver, node, deadline):
                 yield Solution(("grow", ("fn", (done, index), a.expr), ("fn", (done, index), b.expr)), 8 + a.bits + b.bits, (*a.how, *b.how))
 
 
-@tactic("peel_off", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "take a piece, shrink the problem, repeat", makes="peel")
+@tactic("peel_off", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "take a piece, shrink the problem, repeat")
 def peel_off(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 5)
@@ -610,7 +610,7 @@ def _peels(head, rest, state, value, wanted, library):
     return False
 
 
-@tactic("accumulate", lambda g: any(is_seq(k) for k in g.kinds.values()), "carry a running result through the items", makes="fold")
+@tactic("accumulate", lambda g: any(is_seq(k) for k in g.kinds.values()), "carry a running result through the items")
 def accumulate(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 7)
@@ -653,7 +653,7 @@ def _gives(expr, env, wanted, library, steps=20000):
     return ok and agree(value, wanted)
 
 
-@tactic("repeat_step", lambda g: g.kind in g.kinds.values(), "apply one change again and again", makes="times settle")
+@tactic("repeat_step", lambda g: g.kind in g.kinds.values(), "apply one change again and again")
 def repeat_step(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -809,7 +809,7 @@ def _plain(v):
     return v.normalize() if v else Decimal(0)
 
 
-@tactic("by_cases", lambda g: g.known >= 4 and len(set(g.out)) > 1, "different rules for different situations", makes="choose")
+@tactic("by_cases", lambda g: g.known >= 4 and len(set(g.out)) > 1, "different rules for different situations")
 def by_cases(solver, node, deadline):
     goal, turn = node.goal, node.rounds.get("by_cases", 0)
     bank = solver.bank(node, monotonic() + 0.4 * max(0.0, deadline - monotonic()), min(40, 12 + 2 * turn))

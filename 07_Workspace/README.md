@@ -29,7 +29,7 @@ One [controller](bridge/eic/mind.py) runs continuously on that state. On every p
 | [precedent](bridge/eic/precedent.py), [learning](bridge/eic/learning.py) | Reuses earlier methods, repairs one part of a method that nearly works, and names pieces that several methods share |
 | [inherited](bridge/eic/inherited.py), [mechanisms](bridge/eic/mechanisms.py) | Puts EIC's earlier learners and skills to work inside the same search |
 | [second](bridge/eic/second.py), [cover](bridge/eic/cover.py), [trust](bridge/eic/trust.py) | Runs every method through a second, separately written interpreter, notes which parts of it the examples have put to use, and learns from outcomes how much to believe it |
-| [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Learns where searching pays, from real work and from problems EIC sets itself |
+| [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Learns where searching pays: what each operation is good for, from solved requests and problems EIC sets itself, and which approach to try first, from solved requests only |
 | [field](bridge/eic/field.py) | Seventeen functions and their dependencies. A shortage in one weakens those that rely on it, and shifts what is worth doing next |
 
 When a request sounds like something one of the individual skills does, EIC uses that skill if you gave it the data, and otherwise tells you what the skill needs. A service outside this computer is only contacted if you allow it for that request.

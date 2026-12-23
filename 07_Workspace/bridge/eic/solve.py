@@ -9,23 +9,22 @@ from time import monotonic
 
 from .constrain import core, lawful
 from .language import FAULTS, _wording, attempt, bits, free
+from .policy import FLOOR
 from .search import Bank, Shelf, Solution, _bulk, agree, past, trimmed
 
-FLOOR = 0.25            # share of effort that ignores what has been learned
 TACTICS = {}
 
 
 class Tactic:
-    __slots__ = ("name", "applies", "run", "text", "makes")
+    __slots__ = ("name", "applies", "run", "text")
 
-    def __init__(self, name, applies, run, text, makes):
-        self.name, self.applies, self.run, self.text, self.makes = name, applies, run, text, makes
+    def __init__(self, name, applies, run, text):
+        self.name, self.applies, self.run, self.text = name, applies, run, text
 
 
-def tactic(name, applies=lambda goal: True, text="", makes=""):
-    """makes: the outermost operations of the programs this tactic builds."""
+def tactic(name, applies=lambda goal: True, text=""):
     def add(run):
-        TACTICS[name] = Tactic(name, applies, run, text or (run.__doc__ or name).strip().split("\n")[0], frozenset(makes.split()))
+        TACTICS[name] = Tactic(name, applies, run, text or (run.__doc__ or name).strip().split("\n")[0])
         return run
     return add
 
@@ -162,11 +161,7 @@ class Solver:
         goal, open_ = node.goal, []
         if "shares" not in node.memory:
             names = [n for n, t in TACTICS.items() if (self.only is None or n in self.only) and t.applies(goal)]
-            learned = self.policy.tactics(looks(goal), names, self.words) if self.policy else {}
-            size = max(1, len(names))
-            total = sum(learned.get(n, 0.0) for n in names) or 1.0
-            node.memory["shares"] = {n: (1 - self.floor) * learned.get(n, 1.0 if not learned else 0.0) / (total if learned else size)
-                                     + self.floor / size for n in names}
+            node.memory["shares"] = self.policy.tactics(looks(goal), names, self.floor) if self.policy else {n: 1 / len(names) for n in names}
         if not node.spent and "compose" in node.memory["shares"]:
             return "compose", 0.03                 # one quick look for something short, whatever judgement says
         if "adapt" not in node.spent and "adapt" in node.memory["shares"] and (self.proved or self.precedents or self.own):

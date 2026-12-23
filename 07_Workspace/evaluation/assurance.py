@@ -30,7 +30,7 @@ WRONG, SHOWN, DOUBT, LEARNED, CLOCK = (f"test_eic_evidence.{part}.test_" for par
 # The brief, in its own words. Names ending in "." stand for every test that starts that way; names after "?" are measured questions.
 REQUIREMENTS = [
     ("Every request must enter a shared, persistent state that establishes what the user means, what they need, what is currently true, what must change, and how success will be determined",
-     [ASK + "the_state_says_what_is_meant_needed_true_to_change_and_how_success_is_judged", STATE + "a_request_outlives_the_process", STATE + "changes_made_together",
+     [ASK + "the_state_says_what_is_meant_needed_true_to_change_and_how_success_is_judged", "test_eic_learning.Wording.test_", STATE + "a_request_outlives_the_process", STATE + "changes_made_together",
       DOOR + "a_whole_exchange_over_http_survives_a_restart", SHOWN + "nothing_is_lost_or_undone"]),
     ("A continuous controller that can dynamically access, combine and coordinate every available mechanism",
      [JUDGE + "every_tactic_can_be_reached", SKILLS + "data_that_fits_a_skill", SKILLS + "every_skill_is_the_first_choice", SKILLS + "a_skill_that_fails", FIELD, ASK + "people_waiting_now", ASK + "a_person_waiting", SHOWN + "whoever_waits", CLOCK]),
@@ -41,8 +41,8 @@ REQUIREMENTS = [
     ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", TESTING + "an_example_that_arrives_after_the_search", ASK + "a_corrected_example_counts_as_news", SHOWN]),
     ("Previous experiences inform subsequent requests", [DRAFT + "a_proved_rule_is_adapted", JUDGE + "a_new_project_inherits", "?reuse", "?experience", "?speed"]),
     ("Every mechanism can contribute whenever relevant", [WAYS, JUDGE + "every_tactic_can_be_reached", SKILLS + "every_skill_is_the_first_choice"]),
-    ("Intelligence develops through learning, experimentation and discovery", [ASK + "a_rule_that_differs_from_request_to_request", JUDGE + "learned_judgement_moves_effort", JUDGE + "self_set_problems_are_sound", "?discovery", "?experience"]),
-    ("Independent exploration remains available when learned strategies fail", [JUDGE + "poisoned_judgement", JUDGE + "a_tactic_is_given_up_only", "?independence"]),
+    ("Intelligence develops through learning, experimentation and discovery", [ASK + "a_rule_that_differs_from_request_to_request", JUDGE + "learned_judgement_moves_effort", JUDGE + "practice_teaches_what", JUDGE + "every_kind_of_request_teaches", JUDGE + "self_set_problems_are_sound", "test_eic_evidence.Study.test_", "?discovery", "?experience"]),
+    ("Independent exploration remains available when learned strategies fail", [JUDGE + "poisoned_judgement", JUDGE + "an_inherited_choice_of_approach_that_misleads", JUDGE + "a_tactic_is_given_up_only", "?independence"]),
     ("Successful discoveries become reusable capabilities after qualification", ["test_eic_learning.Library.test_", DRAFT + "a_proved_rule_is_adapted", "?reuse"]),
     ("Failed predictions and outcomes drive corrective learning", [DRAFT + "a_rule_that_came_close", "test_eic_evidence.Drafts.test_", ASK + "a_wrong_answer_costs", ASK + "a_rule_that_is_usually_right", "test_eic_evidence.Weak.test_", WRONG, TRUST, LEARNED, "?correction"]),
     ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", TESTING + "an_answer_the_laws_leave_open", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", DOUBT, WRONG + "an_answer_reported_wrong", "?honesty", "?calibration"]),

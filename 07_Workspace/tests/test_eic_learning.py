@@ -21,7 +21,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from bridge.eic import constrain, learning, practice, precedent, search, second, tactics, trust, understand as U, workers
-from bridge.eic.language import attempt, free
+from bridge.eic.language import OPS, attempt, free
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
 from bridge.eic.solve import TACTICS, Solver, Tactic
@@ -354,18 +354,91 @@ class Wording(unittest.TestCase):
         meaning = U.Meaning.learn(texts)
         self.assertEqual([len(next(v for _, k, v, _ in meaning.facts(t) if k == ("list", "int"))) for t in texts], [5 if i == 17 else 2 for i in range(30)])
 
+    def test_lists_are_read_the_way_people_write_them(self):
+        """The unit after the last item and the word before the first belong to the list, although they touch the sentence around it."""
+        rng = random.Random(4)
+        num, some = lambda: rng.randint(1, 99), lambda f, lo=2: [f() for _ in range(rng.randint(lo, 5))]
+        pair = lambda: (rng.choice(("Ana", "Ben", "Cleo", "Dan", "Eva", "Finn")), num())
+        ending = lambda items, last=" and ": items[0] if len(items) == 1 else " and ".join(items) if len(items) == 2 else ", ".join(items[:-1]) + last + items[-1]
+        ways = {
+            "a unit after each": (lambda x: f"Doses given: {', '.join(f'{v} mg' for v in x)}. Total?", num, 2),
+            "a word before each": (lambda x: f"Respiratory rates. {'; '.join(f'bed {a}: {b}' for a, b in x)}. Who is fastest?", lambda: (num(), num()), 2),
+            "a word before and a unit after": (lambda x: f"So far: {', '.join(f'drug {n} {v} mg' for n, v in x)}. Total?", pair, 2),
+            "two values each": (lambda x: f"Vitals: {'; '.join(f'HR {a}, RR {b}' for a, b in x)}. Mean?", lambda: (num(), num()), 2),
+            "lines": (lambda x: "Patients:\n" + "\n".join(f"- {n}, {v} years" for n, v in x) + "\nWho is the oldest?", pair, 2),
+            "a sentence each": (lambda x: " ".join(f"{n} weighs {v} kg." for n, v in x) + " Who is the heaviest?", pair, 2),
+            "numbers inside a line": (lambda x: f"Steps: {' '.join(f'{i + 1}) {n} {v}' for i, (n, v) in enumerate(x))}. Who is last?", pair, 2),
+            "one word between": (lambda x: f"Wound size {' x '.join(map(str, x))} cm. Longest side?", num, 2),
+            "and before the last": (lambda x: f"Readings {ending([str(v) for v in x])}. Highest?", num, 2),
+            "one or more": (lambda x: f"Beds {ending([str(v) for v in x])} are free. How many?", num, 1),
+            "a comma before and": (lambda x: f"Beds {ending([str(v) for v in x], ', and ')} are free. How many?", num, 1),
+        }
+        for name, (write, item, fewest) in ways.items():
+            with self.subTest(name):
+                held = [tuple(some(item, fewest)) for _ in range(40)]
+                meaning = U.Meaning.learn([write(x) for x in held[:24]])
+                self.assertEqual([x for x in held if x not in [v for _, _, v, _ in meaning.facts(write(x)) or ()]], [])
+
+    def test_numbers_are_read_whole(self):
+        for text, parts in (("T:35.9C", "T : 35.9 C"), ("12.50mg", "12.50 mg"), ("1,200.50kg", "1,200.50 kg"), ("-35.9C", "-35.9 C"), ("v1.2.3", "v 1.2 . 3"), ("x-5mg", "x - 5 mg"), ("5-3", "5 - 3"), ("1,2,3", "1 , 2 , 3"), ("12:30", "12 : 30"), ("at 5.", "at 5 ."), ("0x1F", "0x1F")):
+            self.assertEqual([t for t in U.R.tokens(text) if t.strip()], parts.split(), text)
+        rng = random.Random(4)
+        temperatures = [D(rng.randint(350, 409)) / 10 for _ in range(24)]
+        meaning = U.Meaning.learn([f"T:{t}C. Fever?" for t in temperatures])
+        self.assertEqual([meaning.facts(f"T:{t}C. Fever?")[0][2] for t in temperatures], temperatures)
+        shares = [tuple(rng.randint(80, 100) for _ in range(rng.randint(2, 5))) for _ in range(24)]
+        write = lambda x: "Sats " + ", ".join(f"{v}%" for v in x) + ". Lowest?"
+        meaning = U.Meaning.learn([write(x) for x in shares])
+        self.assertEqual([meaning.facts(write(x))[0][2] for x in shares], shares)
+
+    def test_two_things_joined_by_a_word_are_a_pair_and_no_list(self):
+        """In "2 into 7, 5 into 16" each number has its own place, and every method that learns from pairs depends on it."""
+        rng = random.Random(4)
+        held = [tuple((rng.randint(1, 40), rng.randint(1, 900)) for _ in range(rng.choice((4, 5, 6)))) for _ in range(24)]
+        for word in ("into", "x", "is"):
+            write = lambda x: f"This gauge turns {', '.join(f'{a} {word} {b}' for a, b in x)}. And {x[0][0]}?"
+            meaning = U.Meaning.learn([write(x) for x in held])
+            facts = [{(repr(kind), v) for _, kind, v, _ in meaning.facts(write(x))} for x in held]
+            self.assertTrue(all((repr(("list", ("tup", "int", "int"))), x) in f and (repr(("list", "int")), tuple(b for _, b in x)) in f for x, f in zip(held, facts)), word)
+
+    def test_what_is_no_list_is_not_taken_for_one(self):
+        rng = random.Random(3)
+        for write, kinds in ((lambda a, b, c: f"Scores (eyes {a}) (verbal {b}) (motor {c}). Total?", (4, 5, 6)), (lambda a, b, c: f"From {a}:{b + 10} to {a + 1}:{c + 20}. How long?", (2, 40, 30)),
+                             (lambda a, b, c: f"Bed {a}. Pain is {b}. Dose {c}. Too much?", (3, 9, 50))):
+            held = [tuple(rng.randint(1, top) for top in kinds) for _ in range(24)]
+            meaning = U.Meaning.learn([write(*x) for x in held])
+            numbers = [int(n) for n in U.R.re.findall(r"\d+", write(*held[0]))]
+            self.assertEqual([v for _, k, v, _ in meaning.facts(write(*held[0])) if k == "int"], numbers)
+        sort = lambda x, by: f"Sort {', '.join(map(str, x))} by {by}. Result?"                              # the 2 in "sort 5, 3, 9 by 2" stays apart as well
+        held = [([rng.randint(1, 99) for _ in range(rng.randint(2, 5))], rng.randint(1, 9)) for _ in range(24)]
+        facts = [v for _, _, v, _ in U.Meaning.learn([sort(*x) for x in held]).facts(sort((5, 3, 9), 2))]
+        self.assertTrue({(5, 3, 9), 2, (5, 3, 9, 2)} <= set(facts))
+
+    def test_answers_are_written_as_lists_the_way_people_write_them(self):
+        rng = random.Random(2)
+        for last in (" and ", ", and "):
+            held = [tuple(rng.randint(1, 40) for _ in range(rng.randint(1, 5))) for _ in range(24)]
+            write = lambda x: str(x[0]) if len(x) == 1 else " and ".join(map(str, x)) if len(x) == 2 else ", ".join(map(str, x[:-1])) + last + str(x[-1])
+            form = next(f for f in U.R.answers([write(x) for x in held]) if f.kind == ("list", "int"))
+            form = U.thaw(json.loads(json.dumps(U.freeze(form))))                                           # as it is after it was stored
+            self.assertEqual([form.parse(write(x)) for x in held], held)
+            self.assertEqual([U.wording(form, x) for x in ((7,), (7, 12), (7, 12, 3))], [write(x) for x in ((7,), (7, 12), (7, 12, 3))])
+
     def test_text_that_fits_nothing_is_set_aside(self):
         meaning = U.Meaning.learn(["Blend 3 parts.", "Blend 14 parts.", "Blend 5 parts.", "Blend 60 parts."])
         self.assertEqual([v for _, _, v, _ in meaning.facts("Blend 8 parts.")], [8])
         self.assertIsNone(meaning.facts("Is it raining?"))
 
 
+WAYS = ["calculate", "compose", "lift", "undo", "by_cases"]
+
+
 class Judgement(unittest.TestCase):
     def test_learned_judgement_moves_effort_without_ruling_anything_out(self):
         rng = random.Random(5)
-        lessons = [(["want:int", "sign"], ["add"], "calculate", 1.0) if rng.random() < 0.9 else (["want:int", "sign"], ["mul"], "undo", 1.0) for _ in range(200)]
-        lessons += [(["want:int", "other"], ["mul"], "undo", 1.0) for _ in range(200)]
-        policy = Policy().fit(lessons)
+        lessons = [(["want:int", "sign"], ["add"], "calculate", f"sum {i}") if rng.random() < 0.9 else (["want:int", "sign"], ["mul"], "undo", f"sum {i}") for i in range(40)]
+        lessons += [(["want:int", "other"], ["mul"], "undo", f"product {i}") for i in range(40)]
+        policy = Policy().fit(lessons, WAYS)
         self.assertLess(policy.prices(["want:int", "sign"])["add"], policy.prices(["want:int", "other"])["add"])
         shares = policy.tactics(["want:int", "sign"], ["calculate", "undo", "lift"])
         self.assertGreater(shares["calculate"], shares["undo"])
@@ -375,35 +448,77 @@ class Judgement(unittest.TestCase):
 
     def test_poisoned_judgement_delays_but_does_not_defeat_the_search(self):
         """Judgement trained on lies still leaves a share of effort that ignores it."""
-        lies = [([f, "want:int", "depth:0", "have:int", "int from int"], ["spell"], "arrange", 5.0) for f in ("small", "large", "middling") for _ in range(100)]
-        lies += [(["want:str"], ["add"], "calculate", 5.0) for _ in range(50)]
+        lies = [([f, "want:int", "depth:0", "have:int", "int from int"], ["spell"], "arrange", f"{f} {i}") for f in ("small", "large", "middling") for i in range(20)]
+        lies += [(["want:str"], ["add"], "calculate", f"text {i}") for i in range(20)]
         a, b = [random.Random(6).randint(1, 40) for _ in range(20)], [random.Random(7).randint(1, 40) for _ in range(20)]
         goal = Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [x * y - x for x, y in zip(a, b)], "int", (("int", 1, 3), ("int", 2, 4)))
-        self.assertTrue(Solver(policy=Policy().fit(lies)).solve(goal, 10))
+        judgement = Policy().fit(lies, list(TACTICS))
+        self.assertGreater(judgement.tactics(["want:int", "small"], list(TACTICS))["arrange"], 5 / len(TACTICS))
+        self.assertTrue(Solver(policy=judgement).solve(goal, 10))
 
     def test_new_lessons_revise_a_prior_instead_of_replacing_it(self):
         """A large body of earlier experience should survive a few contrary lessons and yield to many."""
         looks, other = ["want:int", "sign"], ["want:int", "other"]
-        prior = Policy().fit([(looks, ["add"], "calculate", 1.0), (other, ["mul"], "undo", 1.0)] * 400)
-        contrary = [(looks, ["mul"], "undo", 1.0)]
-        share = lambda p: p.tactics(looks, ["calculate", "undo"])["calculate"]
-        few, many, alone = (Policy().fit(contrary * n, prior=q) for n, q in ((5, prior), (900, prior), (5, None)))
-        self.assertGreater(share(few), 0.5 * share(prior))
-        self.assertLess(share(many), 0.5 * share(few))
+        kinds = lambda looks, used, worked, n: [(looks, [used], worked, f"{looks} {i}") for i in range(n)]
+        prior = Policy().fit(kinds(looks, "add", "calculate", 30) + kinds(other, "mul", "undo", 30), WAYS)
+        share = lambda p: p.tactics(looks, WAYS)["calculate"]
+        few, many, alone = (Policy().fit(kinds(looks, "mul", "undo", n), WAYS, q) for n, q in ((1, prior), (60, prior), (3, None)))
+        self.assertGreater(share(prior), 2 / len(WAYS))
+        self.assertGreater(share(few), 0.8 * share(prior))
+        self.assertLess(share(many), 0.6 * share(prior))
         self.assertLess(few.prices(other)["mul"], few.prices(other)["add"])         # what the new lessons say nothing about is kept
-        self.assertIn("other", few.features)
-        self.assertNotIn("other", alone.features)
+        self.assertIn("other", few.operations.features)
+        self.assertNotIn("other", alone.operations.features)
+
+    def test_practice_teaches_what_operations_are_for_and_not_which_approach_to_take(self):
+        """How often each approach is needed in problems EIC made up is an accident of how it made them."""
+        policy = Policy().fit([(["want:int", "sign"], ["add"], "lift", None), (["want:str", "other"], ["join"], "lift", None)] * 200, WAYS)
+        self.assertLess(policy.prices(["want:int", "sign"])["add"], policy.prices(["want:str", "other"])["add"])
+        self.assertEqual(set(policy.tactics(["want:int", "sign"], WAYS).values()), {1 / len(WAYS)})
+
+    def test_every_kind_of_request_teaches_as_much_as_any_other(self):
+        """One long investigation leaves dozens of lessons, a quick one leaves one."""
+        looks = ["want:int", "sign"]
+        lessons = [(looks, ["add"], "undo", "a long one")] * 60 + [(looks, ["mul"], "calculate", f"quick {i}") for i in range(6)]
+        policy = Policy().fit(lessons, WAYS)
+        shares, usual = policy.tactics(looks, WAYS), dict(zip(policy.operations.names, policy.operations.base))
+        self.assertGreater(shares["calculate"], 1.5 * shares["undo"])
+        self.assertGreater(usual["mul"], 3 * usual["add"])
+
+    def test_a_choice_of_approach_is_trusted_once_it_foresees_kinds_it_was_not_shown(self):
+        looks, ways, learned = [["want:int", "sign"], ["want:str", "other"]], list(TACTICS), lambda rows: Policy().fit(rows, list(TACTICS)).report["from"] == "requests solved here"
+        lawful = [(looks[i % 2], ["add"], ("calculate", "undo")[i % 2], f"kind {i}") for i in range(12)]
+        self.assertEqual([learned(rows) for rows in (lawful, lawful[:1], [])], [True, False, False])
+        chance = [[(rng.choice(looks), ["add"], rng.choice(ways), f"kind {i}") for i in range(12)] for rng in map(random.Random, range(12))]
+        self.assertLessEqual(sum(map(learned, chance)), 2)
+
+    def test_an_inherited_choice_of_approach_that_misleads_is_dropped(self):
+        """What a project starts from is only a claim. Its own requests can refute it, and then it goes."""
+        looks = [["want:int", "sign"], ["want:str", "other"]]
+        lessons = lambda ways: [(looks[i % 2], ["add"], ways[i % 2], f"kind {i}") for i in range(16)]
+        true, false = (Policy().fit(lessons(ways), WAYS) for ways in (("calculate", "undo"), ("lift", "compose")))
+        met = lessons(("calculate", "undo"))[:6]
+        self.assertEqual(Policy().fit(met, WAYS, false).report["from"], "requests solved here")
+        self.assertIn("inherited", Policy().fit(met, WAYS, true).report["from"])
+
+    def test_judgement_kept_by_an_earlier_version_is_still_read(self):
+        old = {"features": ["want:int"], "ops": ["add", "mul"], "tactics": ["calculate", "undo"], "seen": 9, "base": [0.5, 0.5], "op_weights": [[2.0, -2.0], [0.0, 0.0]],
+               "tactic_weights": [[1.0, -1.0], [0.0, 0.0]]}
+        policy = Policy.load(old)
+        self.assertLess(policy.prices(["want:int"])["add"], OPS["add"].bits)
+        self.assertEqual(set(policy.tactics(["want:int"], WAYS).values()), {1 / len(WAYS)})      # it took its approaches from practice
+        self.assertEqual(Policy.load(policy.state()).state(), policy.state())
 
     def test_a_new_project_inherits_judgement_and_no_requests(self):
         with TemporaryDirectory() as home:
             seed = Path(home) / "seed.json.gz"
-            body = Policy().fit([(["want:int"], ["add"], "calculate", 1.0), (["want:str"], ["join"], "compose", 1.0)] * 20).state()
+            body = Policy().fit([(["want:int"], ["add"], None, None), (["want:str"], ["join"], None, None)] * 20).state()
             seed.write_bytes(gzip.compress(json.dumps({"policy": body, "trust": [-0.5, 0.4, 0.7, -0.8, -0.5], "about": {"lessons": 40}}).encode()))
             with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": str(seed)}):
                 state = State("inherits")
                 self.assertTrue(state.endow())
                 self.assertFalse(state.endow())                                     # once only
-                self.assertEqual(state.policy()["body"]["ops"], ["add", "join"])
+                self.assertEqual(state.policy()["body"]["operations"]["names"], ["add", "join"])
                 self.assertEqual((state.count("request"), state.count("evidence"), state.count("capability")), (0, 0, 0))
                 state.close()
             with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": "none"}):
@@ -430,7 +545,7 @@ class Judgement(unittest.TestCase):
         def silent(solver, node, deadline):
             return ()
 
-        with patch.dict(TACTICS, {f.__name__: Tactic(f.__name__, lambda g: True, f, "", frozenset()) for f in (patient, brief, silent)}):
+        with patch.dict(TACTICS, {f.__name__: Tactic(f.__name__, lambda g: True, f, "") for f in (patient, brief, silent)}):
             for name in ("patient", "brief"):
                 solver = Solver(only={name})
                 for _ in range(20):

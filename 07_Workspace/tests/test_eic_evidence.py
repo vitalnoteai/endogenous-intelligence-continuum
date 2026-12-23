@@ -6,6 +6,7 @@ that tried to make EIC say more than it knew.
 
 Run from 07_Workspace with python -m unittest discover -s tests -p test_eic_evidence.py.
 """
+import json
 import os
 import random
 import threading
@@ -782,6 +783,62 @@ class Experience(ByHand):
             self.addCleanup(state.close)
             with self.assertRaises(FileNotFoundError):
                 state.endow()
+
+
+class Study(ByHand):
+    """What EIC does for itself while nobody waits."""
+
+    def setUp(self):
+        super().setUp()
+        self.mind.idle = 600
+
+    def learn(self, count, kind=None):
+        self.mind.take_lessons([(["want:int", "sign"], ["add"], "calculate")] * count, kind)
+
+    def plan(self):
+        return {w.action: w for w in self.mind.improving()}
+
+    def judged(self, before, after, moved=True):
+        """Take a new judgement in, with these results of the old and the new prices on the same goals."""
+        asked = []
+        self.mind.crew.submit = lambda task, *_, **__: asked.append((task, Future())) or asked[-1][1]
+        made = {"policy": {"operations": "new", "approaches": "learned"}, "present": {"operations": "old", "approaches": "learned"}, "approaches": {"kinds": 3}, "moved": moved, "goals": [None] * 12}
+        self.mind.fitted_policy(made)
+        self.assertEqual([task["policy"]["approaches"] for task, _ in asked], ["learned", "learned"])        # examined before, so the same on both sides
+        for (_, future), solved in zip(asked, (before, after)):
+            self.mind.running.pop(future).finish([(i < solved, 0.1) for i in range(12)])
+        return {r["status"]: r["body"]["operations"] for r in self.state.find("policy", order="version")}
+
+    def test_practice_ends_once_more_of_it_adds_nothing(self):
+        """An idle machine rests. A request solved meanwhile is still learned from, and a new part is worth practising with."""
+        with patch("bridge.eic.mind.PRACTICE", 700):
+            self.learn(500)
+            self.assertEqual(set(self.plan()), {"practise"})
+            self.learn(300)
+            plan = self.plan()
+            self.assertEqual((set(plan), len(plan["tune"].task["lessons"]), self.state.count("lesson")), ({"tune"}, 700, 700))
+            self.judged(8, 9)
+            self.assertEqual(self.plan(), {})
+            self.learn(1, "a kind of request")
+            tune = self.plan()["tune"]
+            self.assertEqual((len(tune.task["lessons"]), tune.task["lessons"][-1][3]), (701, "a kind of request"))
+            self.judged(9, 9)
+            self.mind.compressed([("part1", ("x",), ("add", ("var", "x"), ("const", 1)), 9.0, 2, (("int",), "int"))])
+            self.assertEqual(set(self.plan()), {"practise"})
+
+    def test_prices_are_adopted_only_when_they_win(self):
+        self.assertEqual(self.judged(8, 7), {"active": "old"})                              # the choice of approach is new all the same
+        self.assertEqual(self.judged(8, 7, moved=False), {"active": "old", "rejected": "new"})
+        self.assertEqual(self.judged(8, 9), {"previous": "old", "rejected": "new", "active": "new"})
+        self.assertEqual(self.state.policy()["report"]["solved after"], 9)
+
+    def test_a_refit_gives_both_sides_the_same_new_choice_of_approach(self):
+        lessons = [(json.dumps(["want:int", f"sign {i % 2}"]), json.dumps(["add"]), ("calculate", "undo")[i % 2], f"kind {i}") for i in range(12)]
+        task = {"lessons": lessons, "seed": 1, "exam": 2, "library": {}, "signatures": {}, "memory": []}
+        first = JOBS["fit"](task)
+        self.assertEqual((first["moved"], first["approaches"]["from"], first["present"]["operations"]["names"]), (True, "requests solved here", []))
+        again = JOBS["fit"]({**task, "policy": first["policy"]})
+        self.assertEqual((again["moved"], again["present"]), (False, first["policy"]))
 
 
 if __name__ == "__main__":

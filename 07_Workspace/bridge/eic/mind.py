@@ -36,6 +36,7 @@ FALLIBLE = 0.75                     # the same, for a method already known to be
 TESTED = 0.8                        # an answer is called tested only when its method passed every test and EIC is at least this sure of it
 SLOW = 0.5                          # seconds the controller may take over one step of its own. Whatever takes longer belongs with a worker
 GRACE = 4.0                         # seconds a waiting person gives the search for something better than a fallible method
+PRACTICE = 8000                     # lessons from practice worth having. Judgement gains nothing measurable from more, so EIC then rests until it has new parts
 AWAITED = 0.3                       # seconds that work someone waits for may stand in line before a search pauses for it
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
 DONE = ("delivered", "confirmed", "refuted", "recheck")
@@ -90,7 +91,8 @@ class Mind:
         self.wake, self.heard = Condition(), 0      # heard: how often there was news. Never touch the state while holding wake: whoever brings news may hold the state
         self.briefs, self.scopes, self.told, self.rng, self.idle, self.met = {}, {}, OrderedDict(), random.Random(seed), idle, {}
         self.stopping, self.thread, self.active_at, self.cycles = Event(), None, monotonic(), 0
-        self.fresh = {"lessons": 0, "programs": 0, "failed": 0.0}
+        self.fresh = {"lessons": 0, "solved": 0, "programs": 0, "failed": 0.0}
+        self.practice = min(PRACTICE, self.state.count("lesson", "kind IS NULL"))      # lessons from practice with the shared parts there are now
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
         self.at, self.faults = None, {}             # what is in hand, and what has failed: {thing: (times, set aside until)}
         self.slowest = {}                           # the longest each kind of step has held everyone up
@@ -1118,7 +1120,7 @@ class Mind:
         brief.passes[action] += 1
         self.state.memo(f"findings:{kid}", {"partial": out["partial"], "effort": out["effort"], "goals": out["goals"], "done": out["done"], "action": action,
                                            "guesses": len(out["guesses"]), "lacking": out["lacking"]})
-        self.take_lessons(out["lessons"], "solved work", 4.0, self.state.get("kind", kid))
+        self.take_lessons(out["lessons"], kid)
         if out["found"]:
             self.propose(brief, out["found"], "candidate")
             return True
@@ -1144,12 +1146,15 @@ class Mind:
                            bits=size, evidence=brief.goals[i][1].evidence(), passed=0, tested=0, anew=int(expr[0] == "like_these"), seen=brief.latest,
                            note=f"rate {rate:.2f}" if rate < 1 else None)
 
-    def take_lessons(self, lessons, source, weight, kind=None):
-        for looks, used, tactic, w in lessons:
-            if kind is not None:
-                looks = list(looks) + [f"says:{x}" for x in (kind["words"] or [])[:40]]
-            self.state.add("lesson", looks=looks, used=used, tactic=tactic, weight=w * weight, source=source)
+    def take_lessons(self, lessons, kind=None):
+        """What solving has taught, on one kind of request or in practice."""
+        for looks, used, tactic in lessons:
+            self.state.add("lesson", looks=looks, used=used, tactic=tactic, kind=kind)
         self.fresh["lessons"] += len(lessons)
+        if kind is None:
+            self.practice += len(lessons)
+        elif lessons:
+            self.fresh["solved"] += 1
 
     # ================================================== testing
 
@@ -1666,14 +1671,13 @@ class Mind:
         if self.fresh["programs"] >= 2 and not self.busy("compress", "library"):
             programs = [(c["kind"], unpack(c["program"])) for c in self.state.find("capability", "status='qualified'")]
             yield Work("compress", "library", self.compressed, {"do": "compress", "programs": programs, "seconds": 5, **base}, 1.0, 0.05)
-        if self.fresh["lessons"] >= 600 and not any(w.action == "tune" for w in self.running.values()):
-            rows = self.state.find("lesson", order="seq DESC", limit=16000)
-            lessons = [(r["looks"], r["used"], r["tactic"], r["weight"]) for r in rows]
+        rehearsed = self.practice >= PRACTICE
+        if (self.fresh["lessons"] >= 600 or rehearsed and self.fresh["solved"]) and not any(w.action == "tune" for w in self.running.values()):
             first = self.state.policy(1)
             prior = first["body"] if first and (first["report"] or {}).get("source") == "seed" else None
-            yield Work("tune", "fit", self.fitted_policy, {"do": "fit", "lessons": lessons, "prior": prior, "seconds": 30, "exam": 24, "seed": self.rng.randrange(10 ** 9),
-                                                           "memory": self.remembered(), **base}, 6.0, 0.3)
-        if sum(w.action == "practise" for w in self.running.values()) < max(1, self.crew.size - 1):
+            yield Work("tune", "fit", self.fitted_policy, {"do": "fit", "lessons": self.state.lessons(PRACTICE), "prior": prior, "seconds": 30, "exam": 24,
+                                                           "seed": self.rng.randrange(10 ** 9), "memory": self.remembered(), **base}, 6.0, 0.3)
+        if not rehearsed and sum(w.action == "practise" for w in self.running.values()) < max(1, self.crew.size - 1):
             seed = self.rng.randrange(10 ** 9)
             yield Work("practise", f"set {seed}", self.practised, {"do": "practise", "seed": seed, "seconds": 3, "memory": self.remembered(), **base}, 3.0, 0.05)
 
@@ -1689,16 +1693,18 @@ class Mind:
         return self.rng.sample(out, min(12, len(out)))
 
     def practised(self, out):
-        self.take_lessons(out["lessons"], "practice", 1.0)
+        self.take_lessons(out["lessons"])
         return out["solved"] >= 0.5 * max(1, out["tried"])
 
     def fitted_policy(self, made):
-        """A new judgement is adopted only if it beats the present one on the same goals and clock."""
-        self.fresh["lessons"], body = 0, made["policy"]
-        policy, base, goals = self.state.policy(), self.base(), self.solved() + made["goals"]
-        version = self.state.count("policy") + 1
-        old = {"do": "trial", "goals": goals, "seconds": 0.6, **base}
-        new = {**old, "policy": body, "version": f"{self.name}:{version}"}
+        """A new judgement of what operations are worth is adopted only if it beats the present one on the same goals and clock.
+
+        Which approach to try has been examined already, on kinds of request it was not learned from, so both sides use it.
+        """
+        self.fresh["lessons"] = self.fresh["solved"] = 0
+        policy, goals, version = self.state.policy(), self.solved() + made["goals"], self.state.count("policy") + 1
+        old = {"do": "trial", "goals": goals, "seconds": 0.6, **self.base(), "policy": made["present"], "version": f"{self.name}:{version}:present"}
+        new = {**old, "policy": made["policy"], "version": f"{self.name}:{version}"}
         box = {}
 
         def compare(which, out):
@@ -1713,11 +1719,12 @@ class Mind:
             faster = sum(x[1] for x in b) / max(1e-9, sum(x[1] for x in a))
             gate = recovery(policy["version"] if policy else 0, len(goals) >= 10)
             adopted = (better > 0 or better == 0 and faster < 0.97) and gate["open"]
-            report = {"goals": len(goals), "solved before": sum(x[0] for x in a), "solved after": sum(x[0] for x in b), "time ratio": round(faster, 3)}
+            report = {"goals": len(goals), "solved before": sum(x[0] for x in a), "solved after": sum(x[0] for x in b), "time ratio": round(faster, 3), "approaches": made["approaches"]}
+            changed = adopted or made["moved"]
             with self.state.together():
-                if adopted and policy:
+                if changed and policy:
                     self.state.set("policy", policy["version"], status="previous")
-                self.state.add("policy", version=version, created=None, body=body, status="active" if adopted else "rejected", report=report)
+                self.state.add("policy", version=version, created=None, body=made["policy" if adopted or not changed else "present"], status="active" if changed else "rejected", report=report)
             self.state.event("judgement", str(version), observed={"adopted": adopted, **report})
             return adopted
 
@@ -1750,6 +1757,7 @@ class Mind:
                            phrase=describe(body)[:300], uses=uses, status="active")
             self.state.event("part named", name, observed={"what": describe(body)[:300], "bits saved": round(gain, 1), "uses": uses})
         self.lib = None
+        self.practice = 0 if parts else self.practice           # new parts are worth practising with
         return bool(parts)
 
     # ================================================== looking inside

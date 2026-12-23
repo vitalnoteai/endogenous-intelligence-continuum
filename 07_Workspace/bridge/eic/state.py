@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS capability(
   anew INTEGER DEFAULT 0, disagreed INTEGER DEFAULT 0, rivals TEXT, record TEXT, note TEXT, seen INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS operation(name TEXT PRIMARY KEY, created TEXT, form TEXT, body TEXT, phrase TEXT, uses INTEGER, status TEXT);
 CREATE TABLE IF NOT EXISTS policy(version INTEGER PRIMARY KEY, created TEXT, body TEXT, status TEXT, report TEXT);
-CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT, tactic TEXT, weight REAL, source TEXT);
+CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT, tactic TEXT, kind TEXT);     -- kind: NULL for practice
 CREATE TABLE IF NOT EXISTS trial(seq INTEGER PRIMARY KEY, facts TEXT, right INTEGER, request TEXT, method TEXT);
 CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, request TEXT, gap TEXT, text TEXT, body TEXT, status TEXT);
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
@@ -192,6 +192,13 @@ class State:
                             (now(), action, subject, self._out("forecast", forecast), self._out("observed", observed), seconds))
             # The log is a working memory of the controller, kept to a useful length.
             self.db.execute("DELETE FROM event WHERE seq <= (SELECT max(seq) FROM event) - 20000")
+
+    def lessons(self, practice, work=4000):
+        """What solving has taught, as stored: the latest from practice, and from requests. Older practice is forgotten."""
+        with self.lock:
+            self.db.execute("DELETE FROM lesson WHERE kind IS NULL AND seq <= (SELECT seq FROM lesson WHERE kind IS NULL ORDER BY seq DESC LIMIT 1 OFFSET ?)", (practice,))
+            return [tuple(r) for side in ("kind IS NULL", f"kind IS NOT NULL ORDER BY seq DESC LIMIT {int(work)}")
+                    for r in self.db.execute(f"SELECT looks, used, tactic, kind FROM lesson WHERE {side}")]
 
     # -------------------------------------------------- shared vocabulary
 

@@ -163,10 +163,10 @@ class Runner(unittest.TestCase):
 class Seeds(unittest.TestCase):
     def test_a_misled_start_differs_from_a_blank_one_in_its_judgement_only(self):
         """Trust, time estimates or named parts from training would help it, and hide how much a wrong judgement costs."""
-        held = {"policy": {"op_weights": [[1.0, -2.0], [3.0]], "tactic_weights": [[0.5]]}, "trust": [1], "hazard": {"attempt|2": [1, 2, 3, 4]}, "field": {"updates": 5},
+        held = {"policy": {"operations": {"names": ["add"], "weights": [[1.0, -2.0], [3.0]]}, "approaches": {"names": ["lift"], "weights": [[0.5]]}}, "trust": [1], "hazard": {"attempt|2": [1, 2, 3, 4]}, "field": {"updates": 5},
                 "operations": [{"name": "part"}], "precedents": [{"program": ["add"]}], "about": {"outcomes seen": 3}}
         turned = seeds.mislead(held)
-        self.assertEqual(turned["policy"], {"op_weights": [[-1.0, 2.0], [3.0]], "tactic_weights": [[-0.5]]})
+        self.assertEqual(turned["policy"], {"operations": {"names": ["add"], "weights": [[-1.0, 2.0], [3.0]]}, "approaches": {"names": ["lift"], "weights": [[-0.5]]}})
         self.assertFalse(any(turned[k] for k in ("trust", "hazard", "field", "operations", "precedents")))
 
     def test_two_seeds_never_share_a_name_and_one_never_has_two(self):

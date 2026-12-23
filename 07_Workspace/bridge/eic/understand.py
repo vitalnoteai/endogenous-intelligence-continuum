@@ -26,7 +26,7 @@ def freeze(node):
     if name == "Record":
         return ["Record", [p if isinstance(p, str) else freeze(p) for p in node.parts]]
     if name == "Sequence":
-        return ["Sequence", node.sep, freeze(node.item), node.arity]
+        return ["Sequence", node.sep, freeze(node.item), node.arity, node.last]
     if name == "Either":
         return ["Either", [freeze(f) for f in node.forms]]
     if name == "Notation":
@@ -43,7 +43,7 @@ def thaw(data):
     if name == "Record":
         return R.Record([p if isinstance(p, str) else thaw(p) for p in data[1]])
     if name == "Sequence":
-        return R.Sequence(data[1], thaw(data[2]), data[3])
+        return R.Sequence(data[1], thaw(data[2]), data[3], last=data[4] if len(data) > 4 else None)
     if name == "Either":
         return R.Either([thaw(f) for f in data[1]])
     if name == "Notation":

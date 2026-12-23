@@ -9,9 +9,9 @@ from itertools import accumulate
 from decimal import Decimal
 from time import monotonic
 
-from .language import FAULTS, FNS, OPS, attempt, bits, build, children, count_nodes, free, match, operations
+from .language import FAULTS, FNS, OPS, attempt, bits, build, count_nodes, free, match, operations
 from .search import Bank, Goal, past
-from .solve import TACTICS, looks
+from .solve import looks
 from .values import coerce, fill, typeof, unify
 
 A, B = "a", "b"
@@ -431,30 +431,9 @@ def lessons(solver):
     for node in solver.nodes.values():
         best = node.best()
         if best and node.goal.known >= 3 and best.expr[0] not in ("var", "const"):
-            quick = best.how and best.how[0] == "compose" and bits(best.expr) <= 15
-            out.append((sorted(looks(node.goal)), sorted(set(operations(best.expr))), best.how[0] if best.how and not quick else None, 1.0))
+            quick = best.how and best.how[0] == "compose" and bits(best.expr) <= 15        # every goal gets one quick look for something this short
+            out.append((sorted(looks(node.goal)), sorted(set(operations(best.expr))), best.how[0] if best.how and not quick else None))
     return out
-
-
-ARITHMETIC = {"add", "sub", "mul", "quot", "rem", "same", "less", "both", "some", "no"}
-
-
-def maker(goal, expr):
-    """The tactic that builds programs of this form, or None when several could."""
-    if bits(expr) <= 15:
-        return None                 # every goal gets one quick look for programs this short
-    used, inner = set(operations(expr)), [e for e in nodes(expr) if e[0] == "fn"]
-    if not inner:
-        return "calculate" if goal.kind in ("int", "bool") and used <= ARITHMETIC else "by_cases" if expr[0] == "choose" else "compose"
-    if expr[0] in FNS and all(bits(f[2]) <= 11 for f in inner):
-        return "lift"
-    return next((n for n, t in TACTICS.items() if expr[0] in t.makes and n not in ("lift", "calculate")), None)
-
-
-def nodes(expr):
-    yield expr
-    for k in children(expr):
-        yield from nodes(k)
 
 
 def parts(goal, expr, library, limit=120):
@@ -499,7 +478,7 @@ def kind_of(values):
 
 def debrief(goal, expr, library=None, depth=0):
     """What every level of a known program called for, whether or not a search would have found it."""
-    out = [(sorted(looks(goal)), sorted(set(operations(expr))), maker(goal, expr), 1.0)]
+    out = [(sorted(looks(goal)), sorted(set(operations(expr))), None)]
     if depth < 3 and expr[0] not in ("var", "const"):
         for inner, answer in parts(goal, expr, library):
             out += debrief(inner, answer, library, depth + 1)

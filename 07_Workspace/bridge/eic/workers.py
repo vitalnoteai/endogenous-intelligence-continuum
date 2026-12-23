@@ -6,6 +6,7 @@ listen while they work, so they can be told to wrap up and report what they have
 Messages are pickled over private pipes between processes this program starts itself.
 """
 import gc
+import json
 import os
 import pickle
 import random
@@ -66,7 +67,7 @@ def investigate(task):
     solver = KEPT.get(key)
     if solver is None:
         solver = KEPT[key] = Solver(policy=None if explore else judgement, library=task["library"], signatures=task["signatures"],
-                                    words=task["words"], floor=1.0 if explore else 0.25, precedents=() if explore else task.get("precedents", ()), own=() if explore else task.get("own", ()))
+                                    words=task["words"], precedents=() if explore else task.get("precedents", ()), own=() if explore else task.get("own", ()))
         solver.passes = 0
     KEPT.move_to_end(key)
     relieve(6)
@@ -134,16 +135,19 @@ def practise(task):
 
 def fit(task):
     """A new judgement from what was learned, and freshly set goals to compare it on, which neither side has trained on."""
-    from . import practice
+    from . import practice, tactics
     from .policy import Policy
-    prior = Policy.load(task["prior"]) if task.get("prior") else None
-    body, rng = Policy().fit([(f, u, t, w) for f, u, t, w in task["lessons"]], prior=prior).state(), random.Random(task["seed"])
+    from .solve import TACTICS
+    lessons = [(json.loads(looks), json.loads(used), tactic, kind) for looks, used, tactic, kind in task["lessons"]]
+    held, rng = Policy.load(task.get("policy")), random.Random(task["seed"])
+    judgement = Policy().fit(lessons, list(TACTICS), Policy.load(task["prior"]) if task.get("prior") else None)
     composer, goals, end = practice.Composer(rng, library=task["library"], signatures=task["signatures"]), [], monotonic() + 4
     while len(goals) < task["exam"] and monotonic() < end:
         made = practice.problem(rng, composer, task["memory"])
         if made and practice.count_nodes(practice.shortest(*made)) >= 5:
             goals.append((made[0], []))
-    return {"policy": body, "goals": goals}
+    return {"policy": judgement.state(), "present": Policy(held.operations, judgement.approaches).state(), "approaches": judgement.report,
+            "moved": judgement.approaches.state() != held.approaches.state(), "goals": goals}
 
 
 def trial(task):

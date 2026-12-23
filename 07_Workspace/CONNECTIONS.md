@@ -15,7 +15,7 @@ Set-Location 07_Workspace
 
 On a new machine, use Python 3.13 or later and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements.txt`, then `python -B -m bridge.server`. The experiments that run the 30 original simulators ([autonomous research](NATIVE.md), [language expansion](EVOLUTION.md) and [procedure transfer](RESEARCH_LOOP.md)) also need `requirements-native.txt` and the registered ZIP. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
 
-Project memory is kept in the folder named by `EIC_STATE_DIR`, or in `~/.eic/continuum`. `EIC_WORKERS` sets how many processes may think at once. `EIC_STUDY_SECONDS` sets how long EIC keeps practising and improving after the last request (600 seconds unless you change it).
+Project memory is kept in the folder named by `EIC_STATE_DIR`, or in `~/.eic/continuum`. `EIC_WORKERS` sets how many processes may think at once. `EIC_STUDY_SECONDS` sets how long EIC may keep practising and improving after the last request (600 seconds unless you change it). It rests earlier once more practice adds nothing.
 
 ## Ask EIC
 

@@ -10,12 +10,14 @@ from collections import Counter
 from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 from math import log2
+from os.path import commonprefix
 from time import monotonic
 
 from .values import coerce, fill, known, near, unify
 
 NUMBER = r"0[xb][0-9a-fA-F]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:[eE][+-]?\d+)?|\d{1,4000}(?!\d)(?:[eE][+-]?\d+)?"       # anything longer is text
-TOKEN = re.compile(rf"(?<![\w)\]])[-+](?:{NUMBER})(?![\w])|(?:{NUMBER})(?![^\W\d_])|[^\W\d_]+|\d+|[^\S\n]+|\n|[^\w\s]|_")
+TOKEN = re.compile(rf"(?<![\w)\]])[-+](?:{NUMBER})(?!\w|\.\d)|(?:{NUMBER})(?![^\W_]|\.\d|,\d{{3}}(?!\d))|[^\W\d_]+"
+                   r"|(?:(?<![\w)\]])[-+])?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?|[^\S\n]+|\n|[^\w\s]|_")         # the last kind of number has a letter or another point right behind it
 POINT = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 WHOLE = re.compile(rf"[-+]?(?:{NUMBER})\Z")
 RUN = re.compile(r"[^\w]+")
@@ -34,15 +36,18 @@ class Mismatch(ValueError):
 
 def relabel(text):
     """Replace running labels such as 'Input 1:', 'Input 2:' by one mark so repeats look alike."""
-    runs = {}
+    runs, opened, seen = {}, 0, 0
     for m in LABEL.finditer(text):
         after = text[m.end():m.end() + 1]
+        opened, seen = max(0, opened + text.count("(", seen, m.start()) - text.count(")", seen, m.start())), m.start()
         if after == "." and text[m.end() + 1:m.end() + 2].isdigit() or len(m.group()) > 9:
             continue
         end = begin = m.start() - (text[m.start() - 1:m.start()] == " ")        # the word before the number, if one stands there
         while begin and LETTER.match(text, begin - 1):
             begin -= 1
         head = text[begin:m.start()] if begin < end else "\n" if m.start() == 0 or text[m.start() - 1] == "\n" else None
+        if after == ")" and not opened and text[max(0, m.start() - 1):m.start()].isspace():
+            head = "\n"            # it closes no bracket, so all it can do is number an item, whatever stands before it
         if head is not None:
             runs.setdefault((head, after), []).append((m.start(), m.end(), int(m.group())))
     cuts = []
@@ -350,7 +355,9 @@ def settle(parts):
         after = parts[i + 1][1] if i + 1 < len(parts) and parts[i + 1][0] == "const" else ""
         opened = re.search(r"[(\[{]*\Z", before).group()
         closed = re.match(r"[)\]}]*", after).group()
-        waiting = max(0, sum(c in "([{" for c in before) - sum(c in ")]}" for c in before))
+        waiting = 0
+        for c in before:
+            waiting = waiting + 1 if c in "([{" else max(0, waiting - 1) if c in ")]}" else waiting
         if len(opened) > len(closed) or len(closed) > waiting:
             if opened:
                 parts[i - 1][1] = before[:len(before) - len(opened)]
@@ -622,15 +629,24 @@ class Sequence(Node):
 
     arity: how many there are in every text of the kind, if that is settled. usual: how many there were
     in the few texts a structure is being sought on, which only says what it costs to state their number.
+    last: what stands before the last item, if that differs, as in "3, 7 and 12".
     """
     name = "sequence"
 
-    def __init__(self, sep, item, arity=None, usual=None):
-        self.sep, self.item, self.arity, self.usual = sep, item, arity, usual
+    def __init__(self, sep, item, arity=None, usual=None, last=None):
+        self.sep, self.item, self.arity, self.usual, self.last = sep, item, arity, usual, last
         self.kind = ("list", item.kind)
-        self.size = 5 + cost(sep) + item.size
+        self.size = 5 + cost(sep) + item.size + (cost(last) if last else 0)
+
+    def closing(self, items):
+        """What joins the last of so many items to the others. Two are joined without the comma that three may have before the word."""
+        return self.sep if not self.last else self.last if items > 2 else self.last.replace(",", "", 1)
 
     def cut(self, s):
+        for mark in dict.fromkeys((self.last, self.closing(2))) if self.last else ():
+            others, found, end = s.rpartition(mark)
+            if found and others and end:
+                return [*divide(others, self.sep), end]
         return divide(s, self.sep)
 
     def parse(self, s):
@@ -640,7 +656,8 @@ class Sequence(Node):
         return tuple(self.item.parse(clean(self.item, x)) for x in pieces)
 
     def show(self, value):
-        return self.sep.join(self.item.show(v) for v in value)
+        items = [self.item.show(v) for v in value]
+        return self.sep.join(items) if len(items) < 2 else self.sep.join(items[:-1]) + self.closing(len(items)) + items[-1]
 
 
 class Either(Node):
@@ -726,6 +743,7 @@ def separators(strings):
     """Marks and line labels that divide these strings, most widespread first."""
     present, total = Counter(), Counter()
     broken = any("\n" in s for s in strings)
+    closes = re.search(r"[^\w\s]*\Z", commonprefix([s[::-1] for s in strings])[::-1]).group()      # marks that end every text, like the % in "94%, 88%", are part of the items
     for s in strings:
         if broken:
             for text, times in Counter(re.findall(r"\n([^\W\d_]+(?: ?\u00a7)?[:.)]? ?)", "\n" + s)).items():
@@ -735,7 +753,7 @@ def separators(strings):
             present["\n"] += 1
             present["\n\n"] += "\n\n" in s
         runs = set(RUN.findall(s)) | ({" "} if " " in s.strip() else set())       # a space divides, whatever stands beside it
-        for r in {x for r in runs for x in (r, r.rstrip("-+([{'\"$"))} - {""}:
+        for r in {x for r in runs for x in (r, r.rstrip("-+([{'\"$"), r.removeprefix(closes))} - {""}:
             present[r] += 1
             total[r] += s.count(r)
     floor = max(1, 0.4 * len(strings))
@@ -749,6 +767,50 @@ def separators(strings):
             and len(set("".join(strings))) <= 12 and any(not c.isalnum() for s in strings for c in s):
         ranked = ranked[:6] + [""]
     return ranked[:7]
+
+
+def widened(strings, sep):
+    """A separator with the words that stand beside it every time, as in "5 mg, 10 mg, 3".
+
+    The same words before the first item or after the last one were taken for wording around the list. If
+    the texts begin or end with them, they belong to the items, and the separator stays as it is.
+    """
+    split = [divide(s, sep) for s in strings]
+    if not sep.strip(" "):
+        # One word stands between all the others, as in "3 x 4 x 5". Where it always joins the same few, as in "5 into 30", each has its own place.
+        between, sizes = {w for x in split for w in x[1::2]} if sep else (), {len(x) for x in split}
+        word, few = " ".join(between), len(sizes) == 1 and max(sizes) < 2 * PLACES
+        return f" {word} " if len(between) == 1 and wordy(word) and not few and all(len(x) % 2 and word not in x[::2] for x in split) and sum(map(len, split)) > 6 else sep
+    before, after = [tokens(p) for x in split for p in x[:-1]], [tokens(p) for x in split for p in x[1:]]
+    if len(before) < 3 or not all(before) or not all(after):
+        return sep
+
+    def shared(pieces, step):
+        """How many words and marks at one end are the same in every piece. A number is always data."""
+        n, size = 0, min(map(len, pieces))
+        while n < size and not loose(at := pieces[0][-1 - n if step < 0 else n]) and all(p[-1 - n if step < 0 else n] == at for p in pieces):
+            n += 1
+        return n
+    left, right = shared(before, -1), shared(after, 1)
+    lead, tail = "".join(before[0][len(before[0]) - left:]), "".join(after[0][:right])
+    lead = "" if not any(map(wordy, tokens(lead))) or any(s.endswith(lead.strip()) for s in strings) else lead
+    tail = "" if not any(map(wordy, tokens(tail))) or any(s.startswith(tail.strip()) for s in strings) else tail
+    wide = lead + sep + tail
+    return wide if wide != sep and [len(divide(s, wide)) for s in strings] == [len(x) for x in split] and all(p.strip() for s in strings for p in divide(s, wide)) else sep
+
+
+def finals(strings, sep):
+    """What stands before the last item where the others are divided by this separator: the word in "3, 7 and 12"."""
+    split = [divide(s, sep) for s in strings]
+    ends = [tokens(x[-1]) for x in split if len(x) > 1]
+    if len(set(ends)) < 3 or not sep.strip() or "\n" in sep:
+        return None
+    for lead in (1, 0):         # behind the separator itself, or in its place
+        words = [{t for i, t in enumerate(e) if wordy(t) and (i == 0 if lead else 0 < i < len(e) - 1 and e[i - 1] == e[i + 1] == " ")} for e in ends]
+        for word in set.intersection(*words):
+            if not any(word in tokens(p) for x in split for p in x[:-1]) and all(e.count(word) == 1 for e in ends):
+                return sep.rstrip() * lead + f" {word} "
+    return None
 
 
 def groups_of(strings):
@@ -976,6 +1038,7 @@ class Inference:
             if labelled and not label:
                 return                  # labelled blocks: weaker boundaries inside them are not this level's concern
             try:
+                sep = sep if label else widened(strings, sep)
                 split = [divide(s, sep) for s in strings]
             except Mismatch:
                 continue
@@ -989,6 +1052,10 @@ class Inference:
             if sep == " ":
                 made.size += 6 * sum(p[-1:] in ".;:!?," and len(p) > 1 for p in pooled)
             yield made
+            last = finals(strings, sep)
+            if last:
+                parts = [Sequence(sep, Text(), last=last).cut(s) for s in strings]
+                yield Sequence(sep, self.best(tuple(p.strip() for x in parts for p in x), depth + 1), usual=len(parts[0]) if len({len(x) for x in parts}) == 1 else None, last=last)
             if arity and 2 <= arity <= 8 and len(strings) > 1:
                 parts = [p for i in range(arity) for p in ((sep, Text()) if i else (Text(),))]
                 if sep:
@@ -1093,7 +1160,7 @@ def answers(strings, seconds=1.0, like=None):
     out.append(Text())
     kept, kinds = [], set()
     for n in out:
-        key = (type(n).__name__, repr(n.kind), getattr(n, "sep", None))
+        key = (type(n).__name__, repr(n.kind), getattr(n, "sep", None), getattr(n, "last", None))
         if key not in kinds and exact(n, strings):
             kinds.add(key)
             kept.append(n)
@@ -1103,7 +1170,7 @@ def answers(strings, seconds=1.0, like=None):
 def unfixed(node):
     """The same structure without fixed lengths. In an answer every item means the same, however many there are."""
     if isinstance(node, Sequence):
-        return Sequence(node.sep, unfixed(node.item))
+        return Sequence(node.sep, unfixed(node.item), last=node.last)
     if isinstance(node, Record):
         return Record([p if isinstance(p, str) else unfixed(p) for p in node.parts])
     return Either([unfixed(f) for f in node.forms]) if isinstance(node, Either) else node
@@ -1179,13 +1246,17 @@ def flatten(node, values, hint="", empty=blank):
     if isinstance(node, Fixed):
         return out
     if isinstance(node, Record):
-        before, index = "", 0
+        before, index, listed = "", 0, None
         for part in node.parts:
             if isinstance(part, str):
                 before = part
-            else:
-                out += flatten(part, values if node.single else [v[index] for v in values], label(before) or hint, empty)
-                index += 1
+                continue
+            column = values if node.single else [v[index] for v in values]
+            out += flatten(part, column, label(before) or hint, empty)
+            if listed and part.kind == listed[0].item.kind and sum(map(wordy, tokens(before))) <= 1 + sum(map(wordy, tokens(listed[0].sep))):
+                out += _table(part, [(*some, one) for some, one in zip(listed[1], column)], f"all {listed[2]}")       # "87, 80 and 23": the last item, with the list it may belong to
+            listed = (part, column, label(before) or hint or "items") if isinstance(part, Sequence) and not isinstance(part.item, Either) else None
+            index += 1
         return out
     if isinstance(node, Sequence):
         item, rows = node.item, values
@@ -1261,7 +1332,7 @@ def settled(node, values):
     """The same structure, with the number of items in a list fixed wherever it never varied in all these values."""
     if isinstance(node, Sequence):
         sizes = {len(v) for v in values}
-        return Sequence(node.sep, settled(node.item, [x for v in values for x in v]), sizes.pop() if len(sizes) == 1 else None)
+        return Sequence(node.sep, settled(node.item, [x for v in values for x in v]), sizes.pop() if len(sizes) == 1 else None, last=node.last)
     if isinstance(node, Record):
         columns = iter([values] if node.single else [[v[i] for v in values] for i in range(len(node.fields))])
         return Record([p if isinstance(p, str) else settled(p, next(columns)) for p in node.parts])
@@ -1371,7 +1442,7 @@ def outline(node):
     if isinstance(node, Record):
         return "".join(p if isinstance(p, str) else "{" + outline(p) + "}" for p in node.parts)
     if isinstance(node, Sequence):
-        return f"list of {outline(node.item)} split by {node.sep!r}"
+        return f"list of {outline(node.item)} split by {node.sep!r}" + (f" and at last {node.last!r}" if node.last else "")
     if isinstance(node, Either):
         return " or ".join(outline(f) for f in node.forms)
     if isinstance(node, Fixed):
