@@ -11,12 +11,17 @@ from decimal import Decimal as D
 from math import exp
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from time import time
+from unittest.mock import Mock, patch
 
-from bridge.eic import trust
+from bridge.eic import constrain, trust, understand as U
 from bridge.eic.field import EDGES, FUNCTIONS, STATED, SUPPOSED, Field
+from bridge.eic.mind import Mind
+from bridge.eic.solve import Solver
+from bridge.eic.tactics import fill_blanks
 from bridge.eic.state import State
 from bridge.eic.values import pack, unpack
+from bridge.eic.workers import JOBS, apply
 
 
 class Shared(unittest.TestCase):
@@ -74,6 +79,88 @@ class Source(unittest.TestCase):
                 names = [n.name for n in scope.body if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and not any(isinstance(d, ast.Attribute) for d in n.decorator_list)]
                 twice += [f"{path.relative_to(root)}: {n}" for n in set(names) if names.count(n) > 1]
         self.assertEqual(twice, [])
+
+
+class Remembering(unittest.TestCase):
+    def test_a_request_is_read_once_under_one_way_of_reading(self):
+        """Every waiting request is looked at on every pass. Reading each one again each time would slow everyone down."""
+        texts = [f"Load {a} crates on {b} carts." for a, b in ((3, 4), (12, 5), (7, 60), (18, 2))]
+        reading = U.Meaning.learn(texts).state()
+        with TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_STATE_DIR": home}):
+            mind = Mind("reading", crew=Mock(size=2), idle=0)
+            self.addCleanup(mind.close)
+            request = {"id": "r1", "text": "Load 9 crates on 8 carts.", "meaning": None}
+            with patch.object(U.Meaning, "facts", autospec=True, side_effect=U.Meaning.facts) as read:
+                first = mind.facts(request, reading)
+                self.assertEqual([v for _, k, v, _ in first if k == "int"], [9, 8])
+                self.assertEqual((mind.facts(request, reading), read.call_count), (first, 1))
+                mind.facts(request, U.Meaning.learn(texts + ["Load 1 crates on 1 carts."]).state() | {"shape": []})
+                mind.facts({**request, "id": "r2"}, reading)
+                self.assertEqual(read.call_count, 3)                    # another way of reading, and another request
+
+
+class Testing(unittest.TestCase):
+    """The controller without workers: every step is taken by hand, so nothing depends on timing."""
+
+    def open(self, text, examples):
+        home = TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "/nowhere"})
+        held.start()
+        self.addCleanup(held.stop)
+        mind = Mind("testing", crew=Mock(size=2), idle=0)
+        self.addCleanup(mind.close)
+        self.request = mind.state.add("request", text=text, status="open", need={}, basis={}, deadline=time() + 600)
+        mind.recognise(mind.state.get("request", self.request))
+        kid = mind.state.get("request", self.request)["kind"]
+        mind.learn_examples(kid, examples, "worked example")
+        for work in mind.reading():
+            work.finish(JOBS[work.task["do"]](work.task))
+        return mind, kid, mind.brief(kid)
+
+    def carry_out(self, proposals, subject):
+        work = next(w for w in proposals if w.subject == subject)
+        work.finish(apply(work.task))
+
+    def test_an_example_that_arrives_after_the_search_can_refute_what_it_found(self):
+        say = "Blend {} parts of brine with {} parts of syrup and give the reading.".format
+        rng = random.Random(4)
+        pairs = [(rng.randint(2, 60), rng.randint(2, 60)) for _ in range(16)]
+        for news, standing in ((), "qualified"), ([(say(50, 50), "7")], "fallible"):
+            mind, kid, brief = self.open(say(3, 4), [(say(a, b), str(a + b)) for a, b in pairs])
+            goal = brief.goals[0][1]
+            a, b = (("var", n) for n in goal.names if goal.kinds[n] == "int")
+            mind.propose(brief, [(0, ("add", a, b), 12.0, ("compose",), 1.0)], "candidate")
+            mind.learn_examples(kid, news, "worked example", withheld=False)
+            self.carry_out(mind.testing(), kid)
+            found = mind.state.find("capability", "kind=?", (kid,))[-1]
+            self.assertEqual((found["status"], found["passed"], found["tested"]), (standing, 4, 4))
+
+    def test_an_answer_the_laws_leave_open_is_not_called_tested(self):
+        """One guard in every row and column. Two free rows can be filled in two ways, one free row in only one."""
+        rng = random.Random(8)
+        def case(gone):
+            full = [["G" if c == k else "." for c in range(5)] for k in rng.sample(range(5), 5)]
+            hide = set(rng.sample(range(5), gone))
+            text = lambda rows: "\n".join(" ".join(r) for r in rows)
+            return "Post the missing guards on this plan:\n" + text([["."] * 5 if i in hide else r for i, r in enumerate(full)]), text(full)
+        mind, kid, brief = self.open(case(1)[0], [case(rng.choice((1, 1, 2))) for _ in range(24)])
+        goal = brief.goals[0][1]
+        solver = Solver(only={fill_blanks.__name__})
+        found = min(solver.solve(goal, 5), key=lambda s: s.bits)
+        self.assertEqual({law[:2] for law in constrain.core(found.expr)[1][2]} & {("row", "exactly"), ("column", "exactly")}, {("row", "exactly"), ("column", "exactly")})
+        mind.propose(brief, [(0, found.expr, found.bits, found.how, found.rate)], "candidate")
+        self.carry_out(mind.testing(), kid)
+        method = mind.ability(kid)
+        self.assertEqual(method["passed"], method["tested"])
+        self.assertLess(method["tested"], len(brief.test))              # those it could only guess prove nothing
+        for gone, sure in ((1, True), (2, False)):
+            rid = mind.state.add("request", text=case(gone)[0], status="open", need={"settle": True}, basis={}, deadline=time() + 600)
+            mind.recognise(mind.state.get("request", rid))
+            self.carry_out(mind.delivering(), rid)
+            view = mind.view(rid)
+            self.assertEqual((view["status"], view["verified"]), ("delivered", sure), view)
+            self.assertEqual("more than one answer" in (view["note"] or ""), not sure)
 
 
 class Trust(unittest.TestCase):

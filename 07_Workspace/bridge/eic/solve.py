@@ -7,7 +7,7 @@ goal, or restate it as smaller goals that every tactic can work on in turn.
 from collections import Counter
 from time import monotonic
 
-from .constrain import obeys
+from .constrain import core, lawful
 from .language import FAULTS, _wording, attempt, free
 from .search import Bank, Goal, Shelf, Solution, _bulk, agree
 
@@ -203,7 +203,7 @@ class Solver:
             return False
         if solution.expr[0] == "like_these":
             return self.sample(node, solution, name)
-        if solution.expr[0] == "complete":
+        if core(solution.expr):
             return self.lawful(node, solution, name)
         ok, row = goal.holds(solution.expr, self.library)
         if not ok:
@@ -222,16 +222,13 @@ class Solver:
         return True
 
     def lawful(self, node, solution, name, size=16):
-        """Several finished tables may obey the learned rules. Any of them counts if the known ones do too."""
-        goal, other, tried = node.goal, 0, 0
+        """Several finished tables may follow the learned laws. The method stands if the known ones all do."""
+        goal = node.goal
         for r in range(min(size, goal.known)):
-            ok, given = attempt(solution.expr[2], goal.env(r), self.library)
-            fine, value = attempt(solution.expr, goal.env(r), self.library)
-            if not ok or not fine or not obeys(solution.expr[1], given, goal.out[r]):
+            env = goal.env(r)
+            if not attempt(solution.expr, env, self.library)[0] or not lawful(solution.expr, env, goal.out[r], self.library):
                 return False
-            tried += 1
-            other += value != goal.out[r]
-        solution.how, solution.open = (name,), other / max(1, tried)
+        solution.how = (name,)
         node.solutions.append(solution)
         return True
 

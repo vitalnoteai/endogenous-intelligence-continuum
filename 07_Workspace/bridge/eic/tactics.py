@@ -1036,7 +1036,8 @@ def fill_blanks(solver, node, deadline):
                     continue
                 finished = [tuple(tuple(map(str, row)) for row in f) for f in finished]
                 wrap = lambda e: ("map", ("fn", ("q", "j"), ("map", ("fn", ("c", "k"), ("whole", ("var", "c"))), ("var", "q"))), e)
-            payload = constrain.learn(given, finished)
+            asked = [v for ok, v in (attempt(expr, goal.env(r), solver.library) for r in range(goal.known, goal.size)) if ok]
+            payload = constrain.learn(given, finished, asked)
             if payload is None:
                 continue
             made = ("complete", payload, expr)

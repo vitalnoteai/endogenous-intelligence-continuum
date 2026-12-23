@@ -12,7 +12,7 @@ This is the protocol for the held-out test. It was committed before any held-out
 2. When EIC asks to be shown something, it shows as many worked examples as EIC asked for, up to 24.
 3. It waits until EIC answers, or takes the best guess when its patience runs out.
 4. It asks 20 new questions of the same kind, with no further help.
-5. If any were wrong, it says which, gives the right answers, waits, and asks 20 more that EIC has not seen.
+5. If any were wrong, it asks 20 others and keeps the result to itself. Then it goes back to the first 20, says which were wrong and what was right, waits, and asks the 20 others again.
 
 Three conditions run on the same questions with the same code and settings. They differ only in what EIC starts with.
 
@@ -24,7 +24,7 @@ Three conditions run on the same questions with the same code and settings. They
 
 ## Seven questions and their pass marks
 
-A kind of request is the unit of evidence, because twenty answers from one method are one finding. [analyse.py](analyse.py) works out every answer.
+A kind of request is the unit of evidence, because twenty answers from one method are one finding. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not.
 
 | Question | Pass mark |
 | --- | --- |

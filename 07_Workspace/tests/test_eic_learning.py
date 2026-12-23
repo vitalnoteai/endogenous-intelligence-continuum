@@ -19,7 +19,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bridge.eic import learning, practice, search, second, steps, tactics, trust, understand as U, workers
+from bridge.eic import constrain, learning, practice, search, second, steps, tactics, trust, understand as U, workers
 from bridge.eic.language import attempt
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
@@ -106,6 +106,85 @@ class Mechanisms(unittest.TestCase):
         ok, missing = attempt(found, {"s": (3, 1, 2), "p": "twist\nfold twice"})
         self.assertFalse(ok)
         self.assertIn("fold twice", missing)
+
+
+class Laws(unittest.TestCase):
+    """Tables to be finished: what the finished ones have in common is all there is to go by."""
+
+    @classmethod
+    def setUpClass(cls):
+        def posts(n, placed=()):
+            """Every way to post one guard per row and column so that no two stand on one diagonal."""
+            if len(placed) == n:
+                yield tuple(tuple("G" if c == k else "." for c in range(n)) for k in placed)
+            for c in range(n):
+                if all(c != k and abs(c - k) != len(placed) - i for i, k in enumerate(placed)):
+                    yield from posts(n, (*placed, c))
+        cls.posts = list(posts(8))
+
+    def cases(self, rng, count, hide=(1, 6)):
+        out = []
+        for _ in range(count):
+            full, gone = rng.choice(self.posts), set(rng.sample(range(8), rng.randint(*hide)))
+            out.append((tuple(tuple("." if r in gone else x for x in row) for r, row in enumerate(full)), full))
+        return out
+
+    def test_a_table_is_finished_under_laws_nobody_stated(self):
+        rng = random.Random(6)
+        def square():
+            base, a, b, names = [[(i * 2 + i // 2 + j) % 4 for j in range(4)] for i in range(4)], rng.sample([0, 1], 2), rng.sample([0, 1], 2), rng.sample("1234", 4)
+            rows = [2 * x + y for x in a for y in rng.sample([0, 1], 2)]
+            columns = [2 * x + y for x in b for y in rng.sample([0, 1], 2)]
+            full = tuple(tuple(names[base[r][c]] for c in columns) for r in rows)
+            gone = set(rng.sample(range(16), 6))
+            return tuple(tuple("_" if 4 * r + c in gone else x for c, x in enumerate(row)) for r, row in enumerate(full)), full
+        shown, unseen = [square() for _ in range(10)], [square() for _ in range(20)]
+        learned = constrain.learn(*zip(*shown))
+        self.assertEqual({law for law in learned[2]}, {(where, "differ") for where in ("row", "column", "block 2 by 2")})
+        for given, full in unseen:
+            made = constrain.run(learned, (given,))
+            self.assertEqual(made, constrain.second(learned, (given,)))
+            self.assertTrue(constrain.obeys(learned, given, made))
+            if len(constrain.ways(learned, given)) == 1:
+                self.assertEqual(made, full)
+
+    def test_where_the_laws_leave_a_choice_what_else_was_common_decides(self):
+        """Seven examples do not prove every rule. What always held is still the better guess, and both routes make the same one."""
+        rng, right, plain, open_, asked = random.Random(3), 0, 0, 0, 0
+        for _ in range(6):
+            learned = constrain.learn(*zip(*self.cases(rng, 7)))
+            for given, _ in self.cases(rng, 12):
+                try:
+                    ways = constrain.ways(learned, given)
+                except ValueError:
+                    continue
+                made, asked, open_ = constrain.run(learned, (given,)), asked + 1, open_ + (len(ways) > 1)
+                self.assertEqual(made, constrain.second(learned, (given,)))
+                right, plain = right + (made in self.posts), plain + (ways[0] in self.posts)
+                self.assertEqual(constrain.several(("complete", learned, ("var", "t")), {"t": given}), len(ways) > 1)
+        self.assertGreater(open_, 10)
+        self.assertGreater(right, plain)
+        self.assertGreater(right, 0.85 * asked)
+
+    def test_a_law_that_leaves_a_request_without_any_answer_is_dropped(self):
+        rng, cases = random.Random(2), []
+        while len(cases) < 14:                      # as it happens, every one of these has a guard in one corner
+            given, full = self.cases(rng, 1)[0]
+            if full[0][0] == "G":
+                cases.append((given, full))
+        given, finished = zip(*cases)
+        corner = [law for law in constrain.learn(given, finished)[2] if law[0] == "main diagonal" and law[1] == "exactly"]
+        self.assertTrue(corner)
+        odd = next(g for g, f in self.cases(rng, 200, (1, 1)) if sum(f[i][i] == "G" for i in range(8)) == 0)
+        self.assertRaises(ValueError, constrain.run, constrain.learn(given, finished), (odd,))
+        learned = constrain.learn(given, finished, [odd])
+        self.assertIn(constrain.run(learned, (odd,)), self.posts)
+
+    def test_a_law_already_broken_by_what_was_given_has_no_answer(self):
+        learned = constrain.learn(*zip(*self.cases(random.Random(1), 20)))
+        twice = tuple(tuple("G" if (r, c) in ((0, 0), (0, 5)) else "." for c in range(8)) for r in range(8))
+        self.assertRaises(ValueError, constrain.run, learned, (twice,))
+        self.assertRaises(ValueError, constrain.second, learned, (twice,))
 
 
 class Precedent(unittest.TestCase):

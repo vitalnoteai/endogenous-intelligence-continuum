@@ -9,7 +9,7 @@ pass the gates, and is then compared with what actually happened. The comparison
 import random
 import re
 import traceback
-from collections import Counter
+from collections import Counter, OrderedDict
 from math import exp, log2
 from threading import Condition, Event, RLock, Thread
 from time import monotonic, time
@@ -17,6 +17,7 @@ from uuid import uuid4
 
 from ..kit.engine import digest
 from . import mechanisms, trust, understand as U
+from .constrain import lawful
 from .field import Field, recovery, service, stability
 from .language import attempt, describe, free
 from .learning import signature
@@ -29,6 +30,7 @@ STAGES = (4, 10, 25, 60, 150)       # worker-seconds already spent, for the lear
 LIKE = 0.6                          # likeness of wording needed to treat a request as a known kind
 SURE = 0.6                          # below this, evidence is worth more than an early answer
 FALLIBLE = 0.75                     # the same, for a method already known to be wrong sometimes
+TESTED = 0.8                        # an answer is called tested only when its method passed every test and EIC is at least this sure of it
 GRACE = 4.0                         # seconds a waiting person gives the search for something better than a fallible method
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
 DONE = ("delivered", "confirmed", "refuted", "recheck")
@@ -77,7 +79,7 @@ class Mind:
         held = self.state.memo("trust") or []
         self.weights = [*held, *trust.START[len(held):]]
         self.running, self.lock, self.wake = {}, RLock(), Condition()
-        self.briefs, self.scopes, self.rng, self.idle, self.met = {}, {}, random.Random(seed), idle, {}
+        self.briefs, self.scopes, self.told, self.rng, self.idle, self.met = {}, {}, OrderedDict(), random.Random(seed), idle, {}
         self.stopping, self.thread, self.active_at, self.cycles = Event(), None, monotonic(), 0
         self.fresh = {"lessons": 0, "programs": 0, "failed": 0.0}
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
@@ -209,7 +211,7 @@ class Mind:
                 "change": r["change"], "success": r["success"], "question": q["text"] if q else None, "gap": q["gap"] if q else None,
                 "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": r["note"],
                 "verified": bool(r["answer"] is not None and capability and basis.get("standing") == "qualified" and capability["status"] in ("qualified", "replaced")
-                                 and not basis.get("rival answers") and not basis.get("beyond"))}
+                                 and not basis.get("rival answers") and not basis.get("beyond") and (r["confidence"] or 0) >= TESTED)}
 
     def queue(self, extra="", limit=32):
         """Open requests in the order they deserve attention: people waiting now, soonest deadline first, then the newest."""
@@ -527,8 +529,13 @@ class Mind:
 
     def facts(self, request, reading):
         """The facts of a request under a given reading, or as they were bound when it was worded differently."""
-        found = U.Meaning.load(reading).facts(request["text"])
-        bound = (request["meaning"] or {}).get("bound")
+        key = request["id"], repr(reading)
+        if key not in self.told:                    # every waiting request is looked at on every pass
+            self.told[key] = U.Meaning.load(reading).facts(request["text"])
+            while len(self.told) > 1000:
+                self.told.popitem(last=False)
+        self.told.move_to_end(key)
+        found, bound = self.told[key], (request["meaning"] or {}).get("bound")
         return found if found is not None or not bound else [(n, unpack(k), unpack(v), tag) for n, k, v, tag in bound]
 
     def scope(self, c):
@@ -540,11 +547,13 @@ class Mind:
             held = self.scopes[c["id"]] = (stamp, trust.scope([r for r in rows if r is not None]))
         return held[1]
 
-    def beyond(self, request, c, facts):
-        """How far a request lies outside what a method was tested on, and in what way."""
+    def beyond(self, request, c, facts, others=False):
+        """How far a request lies outside what a method was tested on, and in what way. others: more than one answer is possible."""
         if (request["meaning"] or {}).get("bound"):
-            return 0.5, ["your wording was new, so the facts were taken in the order you gave them"]
-        return trust.beyond(self.scope(c), facts)
+            far, how = 0.5, ["your wording was new, so the facts were taken in the order you gave them"]
+        else:
+            far, how = trust.beyond(self.scope(c), facts)
+        return (max(0.5, far), [*how, "what the examples have in common leaves more than one answer here"]) if others else (far, how)
 
     @staticmethod
     def caution(how):
@@ -712,7 +721,7 @@ class Mind:
     def deliver(self, request, c, facts, out):
         form, basis = U.thaw(c["form"]), dict(request["basis"] or {})
         settle = (request["need"] or {}).get("settle")
-        ok, value, agreed = out[0][0]
+        ok, value, agreed, others = out[0][0]
         shown = U.wording(form, value) if ok else None
         if shown is None and isinstance(value, dict) and not settle:        # the rule stands, one fact is missing
             basis["refused"] = basis.get("refused", []) + [c["id"]]         # this request waits for a version that knows it
@@ -729,7 +738,7 @@ class Mind:
                 self.state.set("capability", c["id"], tested=c["tested"] + 1)
                 self.demote(c, f"gave no result for a new request: {str(value)[:160]}", doubt=False)
             return False
-        fallible, (strange, how) = c["status"] == "fallible", self.beyond(request, c, facts)
+        fallible, (strange, how) = c["status"] == "fallible", self.beyond(request, c, facts, others)
         x = None if fallible else trust.facts(c["bits"], c["evidence"], c["surprise"], c["anew"], not agreed, strange)
         sure = self.confidence(c, x, strange)
         voices = [(shown, c["bits"], 1.0)]
@@ -748,14 +757,14 @@ class Mind:
             self.pose(request, self.unsure(c, all_, sure, how))
             return True
         notes = []
-        if c["open"]:
-            notes.append("More than one answer can follow the rules. This is one of them.")
         if all_[1:]:
             notes.append(f"Another rule that also fits every example would answer {all_[1][:80]!r}.")
         if fallible:
             notes.append("Not always right: this method got {:.0f} of {:.0f} known cases right. I am still looking for a better one.".format(*self.record_of(c)))
         elif c["status"] != "qualified":
             notes.append("Provisional: this method has not yet passed enough independent checks.")
+        elif sure < TESTED and not how and not all_[1:]:
+            notes.append(f"The method passed {'its only test' if c['tested'] == 1 else f'all {c['tested']} of its tests'}, which is still little evidence.")
         notes += self.caution(how)
         self.state.set("request", request["id"], answer=answer, status="delivered", capability=c["id"], basis=basis, note=" ".join(notes) or None,
                        confidence=sure, change={"missing": "Nothing. The answer is ready to be judged."})
@@ -858,13 +867,13 @@ class Mind:
         """Enter methods that explain every example as candidates to be tested."""
         library = self.library()[0]
         held = {repr(unpack(c["program"])) for c in self.state.find("capability", "kind=? AND status IN ('candidate','rejected')", (brief.kind,))}
-        for i, expr, size, how, rate, open_ in found:
+        for i, expr, size, how, rate in found:
             if repr(expr) in held:
                 continue
             form, goal = brief.goals[i]
             U.fitted(form, goal, expr, [a for _, a in brief.train], library)
             self.state.add("capability", kind=brief.kind, status=status, program=expr, form=U.freeze(form), reading=brief.reading, how=list(how),
-                           bits=size, evidence=goal.evidence(), passed=0, tested=0, open=open_, anew=int(expr[0] == "like_these"), seen=brief.latest,
+                           bits=size, evidence=goal.evidence(), passed=0, tested=0, anew=int(expr[0] == "like_these"), seen=brief.latest,
                            note=f"rate {rate:.2f}" if rate < 1 else None)
 
     def take_lessons(self, lessons, source, weight, kind=None):
@@ -900,14 +909,14 @@ class Mind:
         kid, seen, passed_all, old = brief.kind, [a for _, a in brief.train], [], self.ability(brief.kind)
         for c, results in zip(candidates, out):
             form, program = U.thaw(c["form"]), unpack(c["program"])
-            passed = tested = agree = right = 0
+            passed = tested = agree = right = wrong = 0
             surprised = 0.0
-            for (_, facts, answer, withheld), (ok, value, same) in zip(rows, results):
-                if isinstance(value, dict):         # it says what it was never told, which is neither right nor wrong
-                    agree += 1
+            for (_, facts, answer, withheld), (ok, value, same, _) in zip(rows, results):
+                agree += same or isinstance(value, dict)
+                fine = self.verdict(program, form, facts, answer, ok, value)
+                if fine is None:
                     continue
-                fine = ok and (U.matches(form, answer, value) or self.lawful(program, facts, answer, form))
-                agree, right = agree + same, right + fine
+                right, wrong = right + fine, wrong + (not fine)         # examples that came after the search count as well
                 if withheld:
                     tested, passed = tested + 1, passed + fine
                     surprised += trust.surprise(answer, seen) if fine else 0.0
@@ -915,7 +924,7 @@ class Mind:
             if c["how"] == ["approximation"]:       # made to explain most cases, so every case counts, and explaining all of them would be news
                 passed, tested = right, len(rows)
             c.update(passed=passed, tested=tested, surprise=round(surprised, 2), disagreed=int(not whole), steady=agree >= 0.9 * len(rows))
-            fits = passed == tested and whole if not c["anew"] else passed >= 0.4 * max(1, tested) and not (old and old["status"] == "fallible" and self.rate(old) > self.rate(c))
+            fits = passed == tested and not wrong and whole if not c["anew"] else passed >= 0.4 * max(1, tested) and not (old and old["status"] == "fallible" and self.rate(old) > self.rate(c))
             if fits:
                 passed_all.append(c)
             self.state.set("capability", c["id"], passed=passed, tested=tested, surprise=c["surprise"], disagreed=c["disagreed"], status="replaced" if fits else "rejected")
@@ -939,7 +948,7 @@ class Mind:
                 self.state.set("capability", leader["id"], status=standing, rivals=rivals, seen=brief.latest)
                 self.flag(kid, "improve", standing == "provisional" and not leader["anew"])
                 self.fresh["programs"] += 1
-                for (q, _, _, withheld), (_, value, _) in zip(rows, results_of):
+                for (q, _, _, withheld), (_, value, *_) in zip(rows, results_of):
                     if withheld and isinstance(value, dict):        # facts the rule lacks are taught by the examples that hold them
                         self.state.db.execute("UPDATE evidence SET withheld=0 WHERE kind=? AND question=?", (kid, q))
                         self.flag(kid, "improve")
@@ -948,7 +957,7 @@ class Mind:
             else:
                 standing = self.make_do(kid, candidates, old, brief.latest)
                 # Unseen cases that exposed a wrong rule become material for the next search.
-                for (q, _, _, withheld), (ok, value, _) in list(zip(rows, out[0]))[:12] if out and candidates[0]["how"] != ["approximation"] else ():
+                for (q, _, _, withheld), (ok, value, *_) in list(zip(rows, out[0]))[:12] if out and candidates[0]["how"] != ["approximation"] else ():
                     form, answer = U.thaw(candidates[0]["form"]), next(a for r, _, a, _ in rows if r == q)
                     if withheld and not (ok and U.matches(form, answer, value)):
                         self.state.db.execute("UPDATE evidence SET withheld=0 WHERE kind=? AND question=?", (kid, q))
@@ -992,8 +1001,7 @@ class Mind:
         verdicts = []
         for program, results in zip([c["program"], *(p for p, _ in c["rivals"] or [])], out):
             program = unpack(program)
-            verdicts.append([None if isinstance(value, dict) else ok and (U.matches(form, r["answer"], value) or self.lawful(program, facts, r["answer"], form))
-                             for (r, facts), (ok, value, _) in zip(rows, results)])
+            verdicts.append([self.verdict(program, form, facts, r["answer"], ok, value) for (r, facts), (ok, value, *_) in zip(rows, results)])
         mine, now = verdicts[0], self.state.get("capability", c["id"])
         if now["status"] not in SERVING:
             return False                                            # withdrawn or replaced while this ran
@@ -1017,14 +1025,18 @@ class Mind:
         gap = [g for g in (kind["gap"] or []) if g != mark]
         self.state.set("kind", kid, gap=gap + [mark] if on else gap)
 
-    @staticmethod
-    def lawful(program, facts, answer, form):
-        if program[0] != "complete":
-            return False
-        from .constrain import obeys
-        ok, given = attempt(program[2], {n: v for n, _, v, _ in facts})
+    def verdict(self, program, form, facts, answer, ok, value):
+        """Was a method right about a known case? None if that cannot be said.
+
+        It cannot when the method names a fact it was never told, or when the known answer follows every law
+        the method rests on just as well as the one it would have given.
+        """
+        if isinstance(value, dict):
+            return None
+        if ok and U.matches(form, answer, value):
+            return True
         try:
-            return ok and obeys(program[1], given, form.parse(answer))
+            return None if ok and lawful(program, {n: v for n, _, v, _ in facts}, form.parse(answer), self.library()[0]) else False
         except (ValueError, U.R.Mismatch):
             return False
 
@@ -1212,7 +1224,7 @@ class Mind:
             self.state.set("capability", c["id"], status=standing, rivals=[], note=why)
             for program, size in c["rivals"] or []:
                 self.state.add("capability", kind=c["kind"], status="candidate", program=program, form=c["form"], reading=c["reading"],
-                               how=c["how"], bits=size, evidence=c["evidence"], passed=0, tested=0, open=c["open"], anew=0, seen=0)
+                               how=c["how"], bits=size, evidence=c["evidence"], passed=0, tested=0, anew=0, seen=0)
         self.flag(c["kind"], "improve")
         self.state.event(standing, c["id"], observed={"why": why, "record": self.record_of(c)})
         if c["status"] == "fallible":
@@ -1241,10 +1253,10 @@ class Mind:
             yield Work("recheck", r["id"], lambda out, r=r, c=c, facts=facts: self.rechecked(r, c, facts, out), task, 0.3, 0.8, 0.9, short=True)
 
     def rechecked(self, request, c, facts, out):
-        ok, value, agreed = out[0][0]
+        ok, value, agreed, others = out[0][0]
         shown = U.wording(U.thaw(c["form"]), value) if ok else None
         changed = shown is not None and shown != request["answer"]
-        strange, how = self.beyond(request, c, facts)
+        strange, how = self.beyond(request, c, facts, others)
         x = trust.facts(c["bits"], c["evidence"], c["surprise"], c["anew"], not agreed, strange)
         basis = {**(request["basis"] or {}), "beyond": how, "method": describe(unpack(c["program"]), {}, self.library()[0])[:1200], "found by": c["how"], "examples passed": c["passed"],
                  "examples withheld": c["tested"], "second interpreter agrees": agreed, "standing": c["status"], "rival answers": [], "evidence facts": x}

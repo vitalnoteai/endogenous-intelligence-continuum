@@ -205,7 +205,7 @@ class Asking(Session):
         form, goal = U.goals(reading, shown, [])[0]
         names = {n: ("var", v) for n, v in zip("ab", [n for n in goal.names if goal.kinds[n] == "int"])}
         body = substitute(program, names)
-        cid = state.add("capability", kind=kid, status=status, program=body, form=U.freeze(form), reading=reading.state(), how=["compose"], bits=20, evidence=120, open=0, anew=0,
+        cid = state.add("capability", kind=kid, status=status, program=body, form=U.freeze(form), reading=reading.state(), how=["compose"], bits=20, evidence=120, anew=0,
                         surprise=20, rivals=[], seen=Brief.mark(state, kid)[0], **{"passed": 6, "tested": 6, **record})
         return kid, cid
 
@@ -242,7 +242,7 @@ class Asking(Session):
         # A better rule takes over, and whatever the fallible one answered is worked out again.
         better = substitute(("lesser", ("add", ("var", "a"), ("var", "b")), ("const", 90)), {n: v for n, v in zip("ab", unpack(held["program"])[1:])})
         state.add("capability", kind=kid, status="candidate", program=better, form=held["form"], reading=held["reading"], how=["repair"], bits=30, evidence=130, passed=0, tested=0,
-                  open=0, anew=0, seen=0)
+                  anew=0, seen=0)
         self.turn("testing")
         self.assertEqual(state.get("capability", cid)["status"], "replaced")
         self.assertEqual(state.get("request", third)["status"], "recheck")

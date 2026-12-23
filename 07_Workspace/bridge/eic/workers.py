@@ -80,17 +80,17 @@ def investigate(task):
             solutions = solver.solve(goal, min(left, piece / 3 ** i), want=1)
             if solutions:
                 extra = solver.solve(goal, min(max(0.0, left), 0.25), want=3)
-                found = [(i, s.expr, s.bits, s.how, s.rate, s.open) for s in (extra or solutions)]
+                found = [(i, s.expr, s.bits, s.how, s.rate) for s in (extra or solutions)]
                 break
         if all(solver.node(g).done for g in goals):
             break
         piece *= 2
     for i, goal in enumerate(goals):
         node = solver.node(goal)
-        guesses += [(i, s.expr, s.bits, s.how, s.rate, s.open) for s in sorted(node.guesses, key=lambda s: (-s.rate, s.bits))[:2]]
+        guesses += [(i, s.expr, s.bits, s.how, s.rate) for s in sorted(node.guesses, key=lambda s: (-s.rate, s.bits))[:2]]
     solver.passes += 1
     lead = solver.node(goals[0])
-    nearly = [] if found else [(i, expr, size, how, share, 0.0) for i, goal in enumerate(goals[:2]) for expr, size, how, share in precedent.closest(solver, goal)]
+    nearly = [] if found else [(i, expr, size, how, share) for i, goal in enumerate(goals[:2]) for expr, size, how, share in precedent.closest(solver, goal)]
     return {"found": found, "guesses": guesses, "nearly": nearly, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
             "goals": len(solver.nodes), "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
@@ -147,11 +147,11 @@ def trial(task):
 
 
 def apply(task):
-    """Run programs on cases under both interpreters: for each program, (worked, value, second route agreed) per case.
+    """Run programs on cases under both interpreters: for each program, (worked, value, second route agreed, others possible) per case.
 
     A rule that rests on a fact it was never given returns {"lacking": that fact} in place of a value.
     """
-    from . import second
+    from . import constrain, second
     from .language import FAULTS, Lacking, evaluate
     judge(task)
     out = []
@@ -168,7 +168,7 @@ def apply(task):
                 agreed = ok and second.run(program, env, task["library"]) == value
             except Exception:       # any failure of the second route is a failure to confirm
                 agreed = False
-            rows.append((ok, value, agreed))
+            rows.append((ok, value, agreed, ok and constrain.several(program, env, task["library"])))
         out.append(rows)
     return out
 

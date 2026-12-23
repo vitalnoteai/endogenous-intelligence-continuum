@@ -30,7 +30,8 @@ async function conversation(page) {
   await page.waitForSelector('.said', { timeout: 60000 });
   check((await page.textContent('.said')).includes('36'), 'the same request is finished once the method is learned');
   await page.click('[data-action=right]'); await page.waitForTimeout(500);
-  await page.reload(); await page.waitForSelector('#say');
+  await page.reload(); await page.waitForSelector('.said', { timeout: 20000 });
+  check((await page.textContent('.said')).includes('36'), 'the conversation is still there after a reload');
   const before = await page.locator('.said').count();
   await page.fill('#say', ask(14, 35)); await page.keyboard.press('Enter');
   await page.waitForFunction(n => document.querySelectorAll('.said').length > n, before, { timeout: 30000 });
@@ -61,6 +62,10 @@ async function skill(page, name, width) {
   const root = path.resolve(__dirname, '..');
   const server = spawn(process.env.PYTHON || 'python3', ['-m', 'uvicorn', 'bridge.server:app', '--port', String(port), '--log-level', 'warning'],
     { cwd: root, env: { ...process.env, EIC_STATE_DIR: mkdtempSync(path.join(tmpdir(), 'eic-browser-')) }, stdio: ['ignore', 'inherit', 'inherit'] });
+  // However this ends, the server must not go on working by itself.
+  process.on('exit', () => server.kill());
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(1));
+  process.stdout.on('error', () => process.exit(1));
   let browser;
   try {
     for (let i = 0; ; i++) {

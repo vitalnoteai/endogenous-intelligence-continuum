@@ -22,7 +22,7 @@ sys.path.insert(0, str(HOME))
 ASK, SKILLS, DOOR, FAULTS = (f"test_eic_request.{part}.test_" for part in ("Asking", "Skills", "Door", "Faults"))
 STATE, TRUST, FIELD = "test_eic_state.Shared.test_", "test_eic_state.Trust.test_", "test_eic_state.Functions.test_"
 WAYS, DRAFT, JUDGE = "test_eic_learning.Mechanisms.test_", "test_eic_learning.Precedent.test_", "test_eic_learning.Judgement.test_"
-SECOND = "test_eic_interpreters.Interpreters.test_"
+SECOND, JUDGED, TESTING = "test_eic_interpreters.Interpreters.test_", "test_evaluation.", "test_eic_state.Testing.test_"
 
 # The brief, in its own words. Names ending in "." stand for every test that starts that way; names after "?" are measured questions.
 REQUIREMENTS = [
@@ -35,14 +35,14 @@ REQUIREMENTS = [
      [ASK + "each_kind_of_gap_is_called_what_it_is", ASK + "names_the_fact_it_was_never_told", ASK + "a_request_laid_out_like_no_example", SKILLS + "plain_words", ASK + "no_wait_ends"]),
     ("Investigate, experiment, construct alternatives, independently verify them, apply the successful discovery and resume the original request",
      [ASK + "learns_from_examples_and_returns_to_the_same_request", SECOND, DRAFT + "a_misleading_precedent_is_never_accepted", "?honesty"]),
-    ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", ASK + "a_corrected_example_counts_as_news"]),
+    ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", TESTING + "an_example_that_arrives_after_the_search", ASK + "a_corrected_example_counts_as_news"]),
     ("Previous experiences inform subsequent requests", [DRAFT + "a_proved_rule_is_adapted", JUDGE + "a_new_project_inherits", "?reuse", "?experience"]),
     ("Every mechanism can contribute whenever relevant", [WAYS, JUDGE + "every_tactic_can_be_reached", SKILLS + "every_skill_is_the_first_choice"]),
     ("Intelligence develops through learning, experimentation and discovery", [JUDGE + "learned_judgement_moves_effort", JUDGE + "self_set_problems_are_sound", "?discovery", "?experience"]),
     ("Independent exploration remains available when learned strategies fail", [JUDGE + "poisoned_judgement", "?independence"]),
     ("Successful discoveries become reusable capabilities after qualification", ["test_eic_learning.Library.test_", DRAFT + "a_proved_rule_is_adapted", "?reuse"]),
     ("Failed predictions and outcomes drive corrective learning", [ASK + "a_wrong_answer_costs", ASK + "a_rule_that_is_usually_right", ASK + "a_rule_no_better_than_guessing", TRUST, "?correction"]),
-    ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", "?honesty", "?calibration"]),
+    ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", TESTING + "an_answer_the_laws_leave_open", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", "?honesty", "?calibration"]),
     ("The entire system trains together and undergoes independent evaluation through the ordinary user pathway", ["!trained_together", "?discovery"]),
     ("Do not hardcode solutions, anticipated reasoning sequences, benchmark answers or permanent intelligence strategies", ["!nothing_about_the_benchmark_in_the_code", JUDGE + "new_lessons_revise", JUDGE + "poisoned_judgement"]),
     ("Discover how to accomplish things its engineers never explicitly taught it", ["?discovery", "?honesty"]),
@@ -68,7 +68,7 @@ STANDARDS = {
         ("3.2.15 Configuration management", "Git history and the release inventory", ["!release_inventory"], ""),
         ("3.2.16 Technical data management", "One SQLite state per project, local to the machine", [STATE], ""),
         ("3.2.17 Technical assessment", "Results of the held-out runs, kept with their settings", ["!results_kept"], ""),
-        ("3.2.18 Decision analysis", "Seven questions with pass marks fixed beforehand", ["!protocol_committed", "!results_kept"], ""),
+        ("3.2.18 Decision analysis", "Seven questions with pass marks fixed beforehand", ["!protocol_committed", "!results_kept", JUDGED + "Analysis.test_"], ""),
     ]),
     "ISO/IEC 25059:2023, quality characteristics specific to AI systems": (GAP_ISO + "The list follows [iso25000.com](https://iso25000.com/index.php/en/iso-25000-standards/iso-25059) and "
         "[arc42](https://quality.arc42.org/standards/iso-25059), which disagree on where intervenability belongs.", [
@@ -84,12 +84,12 @@ STANDARDS = {
         "[SI RMF 2.0](https://www.nist.gov/itl/ai-risk-management-framework), on 9 December 2026. This table uses version 1.0.", [
         ("GOVERN 1.4 and 1.5", "Transparent procedures, reviewed again", ["#requirements"], "Reviewed only by the project itself."),
         ("MAP 1.1 and 2.1", "Purpose, users and methods are written down", ["!design_described"], ""),
-        ("MAP 2.2", "Limits of the system's knowledge are stated with every answer", [ASK + "says_so_when_it_cannot", ASK + "names_the_fact_it_was_never_told", ASK + "a_method_claims_no_more_than_it_was_tested_on", "?calibration"], ""),
+        ("MAP 2.2", "Limits of the system's knowledge are stated with every answer", [ASK + "says_so_when_it_cannot", ASK + "names_the_fact_it_was_never_told", ASK + "a_method_claims_no_more_than_it_was_tested_on", TESTING + "an_answer_the_laws_leave_open", "?calibration"], ""),
         ("MAP 2.3", "The test design was fixed before the test", ["!protocol_committed"], ""),
         ("MAP 3.5", "A person confirms or corrects each answer", [ASK + "a_wrong_answer_costs", DOOR + "a_person_can_settle"], ""),
         ("MEASURE 1.3", "Tasks and scoring come from an outside package", ["!results_kept"], "Nobody outside the project has assessed EIC."),
         ("MEASURE 2.1 and 2.3", "Test sets, metrics and tools are documented; the test uses the ordinary entry", ["!protocol_committed", "!results_kept"], ""),
-        ("MEASURE 2.4 and MANAGE 4.1", "Each method's record is kept and checked while in service", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test"], ""),
+        ("MEASURE 2.4 and MANAGE 4.1", "Each method's record is kept and checked while in service", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", TESTING + "an_example_that_arrives_after_the_search"], ""),
         ("MEASURE 2.5", "Valid and reliable beyond the conditions it was built in, and says when a request leaves them", ["?discovery", "?honesty", TRUST + "a_method_is_doubted_where_its_examples_never_went"], "Shown for text puzzles only."),
         ("MEASURE 2.6", "Fails safely: says what is missing, never calls an untested answer tested, and one fault stops nothing else", [ASK + "says_so_when_it_cannot", ASK + "a_rule_that_explains_most_cases", FAULTS, "?honesty"], ""),
         ("MEASURE 2.7", "Security and resilience", [DOOR + "only_the_local_page", "test_eic_learning.Memory.test_", SKILLS + "a_skill_that_fails"], "No outside security review."),
@@ -97,6 +97,7 @@ STANDARDS = {
         ("MEASURE 2.10", "Everything stays on the machine unless the person allows a request to go out", [DOOR + "outside_services_need_consent", JUDGE + "a_new_project_inherits"], ""),
         ("MEASURE 2.11", "Fairness and harmful bias", [], "Not assessed. EIC learns whatever rule its examples follow, including an unfair one."),
         ("MEASURE 2.12", "Environmental impact", [], "Not measured. Training and tests ran on four processor cores without a graphics card."),
+        ("MEASURE 2.13", "The evaluation itself is tested on stand-ins whose ability is known", [JUDGED + "Runner.test_", JUDGED + "Analysis.test_"], ""),
         ("MEASURE 3.3", "People can report problems and see them acted on", [ASK + "a_wrong_answer_costs", SKILLS + "a_refuted_skill_answer"], ""),
         ("MEASURE 4.3", "Improvement and decline are measured from reported outcomes", [TRUST, "?correction"], ""),
         ("MANAGE 1.1", "Go or no-go: does it achieve its purpose?", ["?discovery", "?honesty", "?calibration"], ""),
@@ -142,7 +143,8 @@ def trained_together():
 
 
 def nothing_about_the_benchmark_in_the_code():
-    """No kind of request used for testing is named in EIC's code, and no operation or tactic is called after one."""
+    """No kind of request used for testing is named in EIC's code, and no operation or tactic is called after one.
+    Names of up to three letters, such as gcd, are ordinary words in code and are only looked for among operations and tactics."""
     from bridge.eic.language import FNS, OPS
     from bridge.eic.solve import TACTICS
     kinds = [k for part in json.loads((HERE / "split.json").read_text()).values() if isinstance(part, list) for k in part]

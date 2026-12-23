@@ -735,7 +735,7 @@ def separators(strings):
                     total["\n" + text] += times
             present["\n"] += 1
             present["\n\n"] += "\n\n" in s
-        runs = set(RUN.findall(s))
+        runs = set(RUN.findall(s)) | ({" "} if " " in s.strip() else set())       # a space divides, whatever stands beside it
         for r in {x for r in runs for x in (r, r.rstrip("-+([{'\"$"))} - {""}:
             present[r] += 1
             total[r] += s.count(r)

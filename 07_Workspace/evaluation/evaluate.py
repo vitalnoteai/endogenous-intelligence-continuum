@@ -60,7 +60,7 @@ def nearest(question, shown):
 
 def session(family, a):
     began = time.time()
-    out = {"family": family, "examples": 0, "questions": [], "delivered": False, "first": None, "fresh": None, "after": None, "error": None}
+    out = {"family": family, "examples": 0, "questions": [], "delivered": False, "first": None, "fresh": None, "before": None, "after": None, "error": None}
     try:
         data, rows = tasks(family, 1 + a.examples + 2 * a.fresh + 12, a.seed)
         fresh, again = rows[1 + a.examples:1 + a.examples + a.fresh], rows[1 + a.examples + a.fresh:1 + a.examples + 2 * a.fresh]
@@ -115,7 +115,10 @@ def session(family, a):
             out["method"] = str((view["basis"] or {}).get("method", (view["basis"] or {}).get("skill")))[:400]
             out["fresh"] = score(fresh)
             if again and a.outcomes and out["fresh"]["right"] < len(fresh):
-                learn = score(fresh, tell=True)     # the same requests again, now saying what was right
+                # The yardstick is a second set of requests, asked before and after. Comparing with the first set would
+                # flatter EIC: it is only here because some of those went wrong, and bad luck does not repeat itself.
+                out["before"] = score(again)
+                learn = score(fresh, tell=True)     # the first requests once more, now saying what was right
                 time.sleep(a.reflect)
                 out["after"] = {**score(again), "told": learn["asked"]}
     except Exception as error:
@@ -123,7 +126,7 @@ def session(family, a):
     out["total"] = round(time.time() - began, 1)
     f = out["fresh"] or {"right": 0, "asked": a.fresh}
     line = f"{family:28} {f['right']:>2}/{f['asked']:<2} {'verified   ' if out.get('verified') else 'provisional' if out['delivered'] else '-          '} ex {out['examples']:>2} {out.get('seconds', 0):>6}s  copy {out.get('copying', 0):.2f}"
-    line += f"  after {out['after']['right']}/{out['after']['asked']}" if out["after"] else ""
+    line += f"  told, then {out['before']['right']} -> {out['after']['right']} of {out['after']['asked']}" if out["after"] else ""
     print(line, "|", (out.get("method") or out["error"] or (out["questions"][-1]["text"] if out["questions"] else ""))[:a.show], flush=True)
     return out
 

@@ -34,6 +34,10 @@ One [controller](bridge/eic/mind.py) runs continuously on that state. On every p
 
 When a request sounds like something one of the individual skills does, EIC uses that skill if you gave it the data, and otherwise tells you what the skill needs. A service outside this computer is only contacted if you allow it for that request.
 
+A method is only called tested for requests like the ones it was tested on. If yours holds something none of the examples had, such as a longer list or a unit nobody mentioned, EIC says what is new, lowers its confidence and leaves the word tested out. The same holds when the examples leave room for more than one answer, or when so few of them were kept aside that EIC is less than 80% sure. If it cannot read your request at all, it asks about the part it cannot place and spends no time searching for a rule it already has.
+
+You can stop the work on any request, or tell EIC how much longer to look. What it learned on the way is kept.
+
 When an answer turns out wrong, say so. The method loses its standing, every answer that rested on it goes back for checking, its closest rivals are examined next, and the corrected case becomes evidence. If the method is still clearly better than guessing, it may go on answering under the label fallible, with its real error rate, until something better passes the tests.
 
 ## Measuring it

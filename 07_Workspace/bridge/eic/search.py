@@ -156,10 +156,10 @@ def agree(a, b):
 
 
 class Solution:
-    __slots__ = ("expr", "bits", "how", "rate", "open")
+    __slots__ = ("expr", "bits", "how", "rate")
 
     def __init__(self, expr, size, how=(), rate=1.0):
-        self.expr, self.bits, self.how, self.rate, self.open = expr, size, tuple(how), rate, 0.0
+        self.expr, self.bits, self.how, self.rate = expr, size, tuple(how), rate
 
     def __repr__(self):
         return f"<{self.bits:.0f} bits {self.expr}>"
