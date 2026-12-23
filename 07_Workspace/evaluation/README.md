@@ -11,7 +11,7 @@ This is the protocol for the held-out test. It was committed before any held-out
 1. It asks one question of a kind EIC has never met.
 2. When EIC asks to be shown something, it shows as many worked examples as EIC asked for, up to 24.
 3. It waits until EIC answers, or takes the best guess when its patience runs out.
-4. It asks 20 new questions of the same kind, with no further help.
+4. It asks 20 new questions of the same kind, with no further help. It does so even if the first question was never answered, and stops after two of them if EIC has nothing for those either.
 5. If any were wrong, it leaves EIC alone for half a minute, so that work still under way can end, and asks 20 others. Then it leaves EIC alone for as long again and repeats those 20. What changed between the two came from time and a second look.
 6. It says of each of the first 20 answers whether it was right, and what was right where it was not. It does so for every kind, because a person who only ever complains teaches the wrong lesson.
 7. If any were wrong, it leaves EIC alone for half a minute once more and asks the 20 others a third time. EIC never hears how it did on those.

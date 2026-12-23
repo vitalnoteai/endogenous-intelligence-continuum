@@ -99,6 +99,23 @@ class Runner(unittest.TestCase):
         self.assertFalse(half["pushed"])
         self.assertTrue(run(Stand(1.0, needs=99))["pushed"])
 
+    def test_one_request_it_cannot_answer_does_not_cost_it_the_others(self):
+        """It has a method, but not for the request it was first asked. The new ones are asked all the same. If it has nothing for them either, two are enough to know."""
+        class Stumped(Stand):
+            silent = 1
+
+            def view(self, rid, **more):
+                if "answer" in more and list(self.asked).index(rid) < self.silent:
+                    more = {"status": "waiting", "question": "I find nothing that fits yours."}
+                return super().view(rid, **more)
+        stand = Stumped(1.0)
+        once = run(stand)
+        self.assertEqual((once["delivered"], once["fresh"]["right"], once["fresh"]["asked"], once["told"]), (False, 20, 20, 20))
+        stand = Stumped(1.0)
+        stand.silent = 99
+        never = run(stand)
+        self.assertEqual((never["delivered"], never["fresh"], never["told"], len(stand.asked)), (False, None, 0, 3))
+
     def test_what_is_still_to_be_judged_is_never_given_away(self):
         stand = Stand(0.4, 0.9)
         result = run(stand)

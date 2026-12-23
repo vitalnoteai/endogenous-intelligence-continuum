@@ -105,8 +105,8 @@ def session(family, a, project=None):
         out["start"] = standing(a.url, project)
         pool, ids, began = examples, [], time.time()
 
-        def score(batch, keep=None):
-            """Ask each question once, and let nothing slip about the answers."""
+        def score(batch, keep=None, patience=0):
+            """Ask each question once, and let nothing slip about the answers. patience: end with None if so many go unanswered at the start."""
             answers = []
             for row in batch:
                 start = time.time()
@@ -118,6 +118,8 @@ def session(family, a, project=None):
                 answers.append([int(fine), v["confidence"] if v["answer"] is not None else None, int(bool(v["verified"])), round(time.time() - start, 2), int(again)])
                 if keep is not None and v["answer"] is not None:
                     keep.append((v["id"], fine, str(row["answer"])))
+                if len(answers) == patience and all(r[1] is None for r in answers):
+                    return None
             return {"right": sum(r[0] for r in answers), "asked": len(batch), "answers": answers}
 
         view = post(a.url, {"project": project, "request": opening["question"], "wait_seconds": a.quick}, a.quick + 60)
@@ -143,7 +145,9 @@ def session(family, a, project=None):
             out["delivered"], out["first"] = True, bool(right(data, opening, view["answer"]))
             out["verified"], out["confidence"] = view["verified"], view["confidence"]
             out["method"] = str((view["basis"] or {}).get("method", (view["basis"] or {}).get("skill")))[:400]
-            out["fresh"] = score(fresh, ids)
+        # The opening request may be the one its method cannot handle. The others are asked all the same, unless it turns out to have nothing for them either.
+        out["fresh"] = score(fresh, ids, patience=0 if out["delivered"] else 2)
+        if out["fresh"]:
             faulty = a.outcomes and second and out["fresh"]["right"] < len(fresh)
             if faulty:
                 # The yardstick is a second set of requests, never spoken about. It is asked three times: after a run-in in which
