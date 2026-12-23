@@ -39,7 +39,7 @@ class Session(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.home = tempfile.TemporaryDirectory()
-        cls.held = patch.dict(os.environ, {"EIC_STATE_DIR": cls.home.name, "EIC_SEED": "none"})     # what experience adds is measured elsewhere
+        cls.held = patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": cls.home.name, "EIC_SEED": "none"})     # what experience adds is measured elsewhere
         cls.held.start()
         cls.crew = Crew(3)
 
@@ -538,7 +538,7 @@ class Door(unittest.TestCase):
 
     def test_a_whole_exchange_over_http_survives_a_restart(self):
         rng, rule = random.Random(3), lambda a, b: abs(a - b) + 4
-        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_WORKERS": "3", "EIC_STUDY_SECONDS": "0"}):
+        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_WORKERS": "3", "EIC_STUDY_SECONDS": "0"}):
             pathway.close()
             client = TestClient(app, base_url="http://localhost")
             def send(**body):
@@ -565,7 +565,7 @@ class Door(unittest.TestCase):
 
     def test_a_person_can_settle_for_the_best_guess(self):
         """Too few examples to be sure of anything. Asked to answer anyway, it does, and says how unsure it is."""
-        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_WORKERS": "3", "EIC_STUDY_SECONDS": "0"}):
+        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_WORKERS": "3", "EIC_STUDY_SECONDS": "0"}):
             pathway.close()
             client = TestClient(app, base_url="http://localhost")
             send = lambda **body: client.post("/api/skills/eic.request", json={"project": "guess", "wait_seconds": 20, **body}).json()["result"]["data"]

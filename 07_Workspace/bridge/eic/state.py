@@ -48,8 +48,11 @@ CREATE TABLE IF NOT EXISTS policy(version INTEGER PRIMARY KEY, created TEXT, bod
 CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT, tactic TEXT, kind TEXT);     -- kind: NULL for practice
 CREATE TABLE IF NOT EXISTS trial(seq INTEGER PRIMARY KEY, facts TEXT, right INTEGER, request TEXT, method TEXT);
 CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, request TEXT, gap TEXT, text TEXT, body TEXT, status TEXT);
+CREATE TABLE IF NOT EXISTS finding(
+  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, request TEXT, how TEXT, what TEXT, step INTEGER, status TEXT, answer TEXT, body TEXT, sure REAL);
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
 CREATE TABLE IF NOT EXISTS memo(key TEXT PRIMARY KEY, body TEXT);
+CREATE INDEX IF NOT EXISTS finding_request ON finding(request, seq);
 CREATE INDEX IF NOT EXISTS request_kind ON request(kind, status);
 CREATE INDEX IF NOT EXISTS request_status ON request(status, deadline);
 CREATE INDEX IF NOT EXISTS evidence_order ON evidence(kind, valid, seq);
@@ -154,7 +157,7 @@ class State:
 
     def add(self, table, **row):
         with self.lock:
-            if table in ("request", "kind", "evidence", "capability", "question"):
+            if table in ("request", "kind", "evidence", "capability", "question", "finding"):
                 row.setdefault("id", uuid4().hex)
                 row["seq"] = self.db.execute(f"SELECT coalesce(max(seq),0)+1 FROM {table}").fetchone()[0]
                 row.setdefault("created", now())

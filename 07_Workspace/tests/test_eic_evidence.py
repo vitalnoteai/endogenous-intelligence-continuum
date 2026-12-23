@@ -39,7 +39,7 @@ class ByHand(unittest.TestCase):
     def setUp(self):
         home = TemporaryDirectory()
         self.addCleanup(home.cleanup)
-        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "none", "EIC_STUDY_SECONDS": "0"})
+        held = patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home.name, "EIC_SEED": "none", "EIC_STUDY_SECONDS": "0"})
         held.start()
         self.addCleanup(held.stop)
         self.mind = self.open()
@@ -955,7 +955,7 @@ class Experience(ByHand):
         self.assertGreater(trust.chance(self.mind.weights, x), 0.6)
 
     def test_a_misspelt_seed_is_an_error_and_not_a_blank_start(self):
-        with patch.dict(os.environ, {"EIC_SEED": "sead.json.gz"}):
+        with patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_SEED": "sead.json.gz"}):
             state = State("another")
             self.addCleanup(state.close)
             with self.assertRaises(FileNotFoundError):

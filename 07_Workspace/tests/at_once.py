@@ -93,7 +93,7 @@ class Office(unittest.TestCase):
     def setUp(self):
         home = TemporaryDirectory()
         self.addCleanup(home.cleanup)
-        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "none", "EIC_STUDY_SECONDS": "0"})
+        held = patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home.name, "EIC_SEED": "none", "EIC_STUDY_SECONDS": "0"})
         held.start()
         self.addCleanup(held.stop)
         self.start("office")

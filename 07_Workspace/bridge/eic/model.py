@@ -1,0 +1,143 @@
+"""The language model inside EIC, with which it understands plain language and gets ideas.
+
+It is one mechanism among others. What it says is a proposal and never a result by itself: other means check it before it
+counts. Any server with the common chat interface will do. EIC looks for one on this machine, so nothing leaves it unless
+EIC_MODEL_URL names a server elsewhere.
+"""
+import json
+import os
+import re
+from threading import BoundedSemaphore, Event, Lock
+from time import monotonic
+
+import httpx
+
+OFF = "none"                        # EIC_MODEL_URL=none: work without a language model on purpose
+HERE = ("http://127.0.0.1:8820/v1", "http://127.0.0.1:8080/v1", "http://127.0.0.1:11434/v1", "http://127.0.0.1:1234/v1")     # where such servers usually listen
+AGAIN = 20.0                        # seconds before looking for a model again when none was found
+
+
+class Silent(RuntimeError):
+    """The model cannot be reached or gave no usable reply."""
+
+
+class Cut(RuntimeError):
+    """What was being said is no longer needed."""
+
+
+def loads(text):
+    """The JSON object in a reply, also when something stands around it."""
+    try:
+        return json.loads(text)
+    except ValueError:
+        start = text.find("{")
+        while start >= 0:
+            try:
+                return json.JSONDecoder().raw_decode(text[start:])[0]
+            except ValueError:
+                start = text.find("{", start + 1)
+    raise Silent("The model's reply could not be read.")
+
+
+class Model:
+    def __init__(self, url, name="", key="", slots=2):
+        self.url, self.name, self.key, self.slots = url.rstrip("/"), name, key, max(1, slots)
+        self.local = bool(re.match(r"https?://(127\.0\.0\.1|localhost|\[::1\])[:/]", self.url + "/"))
+        self.room, self.lock = BoundedSemaphore(self.slots), Lock()
+        self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
+        self.http = httpx.Client(timeout=httpx.Timeout(20, read=300), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
+
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=False, seed=None):
+        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned."""
+        if isinstance(messages, str):
+            messages = [{"role": "user", "content": messages}]
+        body = {"messages": messages, "max_tokens": most, "temperature": heat, "stream": True, "stream_options": {"include_usage": True}}
+        if self.name:
+            body["model"] = self.name
+        if seed is not None:
+            body["seed"] = seed
+        if self.local:
+            body["chat_template_kwargs"] = {"enable_thinking": bool(think)}
+        if shape:
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "reply", "strict": True, "schema": shape}}
+        text = self._stream(body, stop or Event(), seconds)
+        return loads(text) if shape else text.strip()
+
+    def _stream(self, body, stop, seconds):
+        while not self.room.acquire(timeout=0.2):
+            if stop.is_set():
+                raise Cut("no longer needed")
+        began, parts, usage = monotonic(), [], {}
+        try:
+            with self.http.stream("POST", f"{self.url}/chat/completions", json=body) as reply:
+                if reply.status_code != 200:
+                    raise Silent(f"The model's server answered {reply.status_code}: {reply.read()[:300].decode('utf-8', 'replace')}")
+                for line in reply.iter_lines():
+                    if stop.is_set():
+                        raise Cut("no longer needed")
+                    if monotonic() - began > seconds:
+                        raise Silent("The model took too long.")
+                    if not line.startswith("data:") or line[5:].strip() == "[DONE]":
+                        continue
+                    piece = json.loads(line[5:])
+                    if piece.get("error"):
+                        raise Silent(str(piece["error"])[:300])
+                    usage = piece.get("usage") or usage
+                    for choice in piece.get("choices") or ():
+                        parts.append((choice.get("delta") or {}).get("content") or "")
+        except (httpx.HTTPError, json.JSONDecodeError) as error:
+            raise Silent(f"The model could not be reached: {type(error).__name__}") from None
+        finally:
+            self.room.release()
+            with self.lock:
+                self.spent["calls"] += 1
+                self.spent["read"] += usage.get("prompt_tokens") or 0
+                self.spent["written"] += usage.get("completion_tokens") or 0
+                self.spent["seconds"] += monotonic() - began
+        text = "".join(parts)
+        if not text.strip():
+            raise Silent("The model gave an empty reply.")
+        return text
+
+    def about(self):
+        return {"name": self.name or "unnamed", "on this machine": self.local, **{k: round(v, 1) for k, v in self.spent.items()}}
+
+
+def reach(url, name="", key=""):
+    """The model behind an address, or None."""
+    here = bool(re.match(r"https?://(127\.0\.0\.1|localhost)", url))
+    try:
+        with httpx.Client(timeout=2.0 if here else 10.0, headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not here) as http:
+            listed = http.get(f"{url.rstrip('/')}/models")
+            if listed.status_code != 200:
+                return None
+            names = [m.get("id") for m in listed.json().get("data") or () if m.get("id")]
+            slots = 2
+            if here:
+                props = http.get(re.sub(r"/v1/?$", "", url) + "/props")
+                slots = props.json().get("total_slots", 2) if props.status_code == 200 else 2
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return None
+    return Model(url, name or (names[0] if names else ""), key, min(4, slots)) if names or name else None
+
+
+_held, _lock = {"model": None, "looked": -AGAIN}, Lock()
+
+
+def found():
+    """The model EIC works with, or None. Looked for again from time to time, since it may be started later."""
+    url = os.environ.get("EIC_MODEL_URL", "").strip()
+    if url.lower() == OFF:
+        return None
+    with _lock:
+        if _held["model"] is None and monotonic() - _held["looked"] >= AGAIN:
+            name, key = os.environ.get("EIC_MODEL_NAME", ""), os.environ.get("EIC_MODEL_KEY", "")
+            _held["model"] = next((m for m in (reach(u, name, key) for u in ((url,) if url else HERE)) if m), None)
+            _held["looked"] = monotonic()
+        return _held["model"]
+
+
+def forget():
+    """Look for a model afresh at the next opportunity."""
+    with _lock:
+        _held.update(model=None, looked=-AGAIN)

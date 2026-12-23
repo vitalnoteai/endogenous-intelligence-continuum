@@ -1,0 +1,122 @@
+# What EIC has to be, and how anyone can tell
+
+Written by `python evaluation/baseline.py`, which also checks that nothing in the brief is left out. It follows NASA NPR 7123.1D, tailored to a small software project. ISO/IEC 25059:2023 has to be bought and was not read, so its quality characteristics are taken from published descriptions and no conformity with it is claimed. Risks and controls follow NIST AI RMF 1.0.
+
+Tests written by the builder can show that a part does what a requirement says. Only trials with questions from outside, through the ordinary entry, can show that the requirement is met. Of 20 requirements, 0 are validated, 0 failed their trial, 1 have tests but no trial yet, and 19 are open.
+
+## The bar
+
+| | What | Test | Known results | Pass mark |
+| --- | --- | --- | --- | --- |
+| M1 | Finds the method itself | [ASI-Bench, condition B3: a research goal and the data, no method](https://arxiv.org/abs/2608.17271) | best of 18 systems 51.6, average 26.6 | above 51.6 passes every system measured there. The definition asks for more than any group of human experts reaches |
+| M2 | Works out what nobody explained | [ARC-AGI-3, public games without instructions](https://arcprize.org/blog/arc-prize-2026-results-analysis) | people 100%, best open entry 72.56% | 100%, the human level |
+| M3 | Does what people ask of it | Ordinary requests and questions of every sort, written by others and never seen, through the entry the owner uses (public question sets, sampled by chance) | the language model inside EIC, working alone | right more often than that model alone (p < 0.05, same questions), and at least 95% answered without being handed back |
+| M4 | Is superintelligent | [The definition itself: exceeds large human-expert collectives on virtually all tasks and domains of human activity](https://arxiv.org/abs/2606.12683) | no system known to meet it | M1 and M2 above the best human results known, and M3 above experts in every field tested. Until then EIC is not called superintelligent |
+
+## The brief, in the owner's words
+
+| | Expected | Met by |
+| --- | --- | --- |
+| E1 | Build EIC as one continuously operating, self-developing intelligence system. | R2, R14, R18 |
+| E2 | Use the architectural diagram as the governing specification. | R14 |
+| E3 | Every request must enter a shared, persistent state that establishes what the user means, what they need, what is currently true, what must change, and how success will be determined. | R1 |
+| E4 | Engineer a continuous controller that can dynamically access, combine and coordinate every available mechanism within EIC. | R3 |
+| E5 | When EIC encounters something it cannot accomplish, it must be able to identify the missing knowledge, representation, reasoning process or capability. | R4 |
+| E6 | It must then investigate, experiment, construct alternatives, independently verify them, apply the successful discovery and resume the original request. | R5 |
+| E7 | Reality continuously informs its understanding. | R6 |
+| E8 | Previous experiences inform subsequent requests. | R7 |
+| E9 | Every mechanism can contribute whenever relevant. | R3 |
+| E10 | Intelligence develops through learning, experimentation and discovery. | R7 |
+| E11 | Independent exploration remains available when learned strategies fail. | R5 |
+| E12 | Successful discoveries become reusable capabilities after qualification. | R8 |
+| E13 | Failed predictions and outcomes drive corrective learning. | R9 |
+| E14 | Every delivered result is evaluated against the user's actual objective. | R10, R11 |
+| E15 | The entire system trains together and undergoes independent evaluation through the ordinary user pathway. | R12 |
+| E16 | Do not hardcode solutions, anticipated reasoning sequences, benchmark answers or permanent intelligence strategies. | R13 |
+| E17 | Use NASA NPR 7123.1D to govern systems engineering, INCITS/ISO/IEC 25059:2023 to govern technical quality, NIST AI RMF to govern assurance, and independent scientific experimentation to establish intellectual capability. | R11, R15, R16, R17, R18, R20 |
+| E18 | Preserve existing mechanisms wherever sound. Integrate disconnected capabilities. Replace architectural limitations at their source. | R3 |
+| E19 | The objective is to engineer a system capable of discovering how to accomplish things its engineers never explicitly taught it to accomplish. | R2, R5, R19 |
+| E20 | Your mission: the foundational platform of super intelligence. Measure it by something other than your opinion, and make the system meet it. | R19, R20 |
+
+## Requirements
+
+| | EIC shall | Pass mark | Moves | Part | Quality (25059) | NIST AI RMF | Trial | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | EIC shall write down, before it answers, what the person means, what they need, what is true, what is missing and what a right answer must fulfil, in the state every mechanism uses, and keep it over a restart. | all five present for 100% of requests; judged right for at least 90% | M1 M2 M3 | `bridge/eic/thinking.py`, `bridge/eic/state.py` | transparency | MAP 1.6, MAP 2.1 | V2 | Open |
+| R2 | EIC shall answer requests in ordinary language by itself. It shall ask the person only for what nobody else can know. | at least 95% of ordinary requests answered; none handed back for worked examples | M3 | `bridge/eic/thinking.py`, `bridge/eic/model.py` | functional suitability | MEASURE 2.3, MANAGE 1.1 | V1 | Open |
+| R3 | One controller shall choose among all mechanisms from what the state holds, run several at once and combine what they find. | every mechanism can be reached; where one fits, it is used in at least 90% of cases | M1 M2 M3 | `bridge/eic/mind.py`, `bridge/eic/mechanisms.py`, `bridge/registry.py` | compatibility | MAP 2.1 | V1 | Open |
+| R4 | When no way leads to a result that passes its check, EIC shall name what is missing: knowledge, a representation, a step of reasoning or a capability. | named for 100% of the requests whose first way failed | M1 M2 | `bridge/eic/thinking.py` | transparency | MAP 2.2, MEASURE 2.5 | V3 | Open |
+| R5 | EIC shall then try other ways that do not rest on the one that failed, check what comes out by other means than those that made it, and finish the original request by itself. | at least 80% of the requests it could answer before are still answered right when their first way is blocked | M1 M2 M3 | `bridge/eic/thinking.py`, `bridge/eic/program.py`, `bridge/eic/sources.py` | robustness | MEASURE 2.5, MANAGE 2.3 | V3 | Open |
+| R6 | Facts taken from outside shall be quoted word for word, with address and date, and calculations shall come from programs that really ran. | 100% of quotations found in their source | M1 M3 | `bridge/eic/sources.py`, `bridge/eic/program.py` | functional correctness | MEASURE 2.8, MEASURE 2.9 | V1 | Open |
+| R7 | What earlier requests taught shall change how later ones are handled. | better or sooner with experience than with it wiped, p < 0.05 | M1 M2 M3 | `bridge/eic/thinking.py`, `bridge/eic/mind.py` | functional adaptability | MANAGE 4.2 | V4 | Open |
+| R8 | A program that solved a request shall be kept as a tool for others once it has passed tests on cases it was not made from, and shall lose that standing when it fails. | no tool in service without such tests; tools used again are right at least 95% of the time | M1 M2 | `bridge/eic/thinking.py`, `bridge/eic/state.py` | functional adaptability | MEASURE 2.4 | V4 | Open |
+| R9 | After it is told that an answer was wrong, EIC shall work out why and not make the same mistake again. | at least 90% right the second time, in the same words and in others, with no loss elsewhere | M2 M3 | `bridge/eic/thinking.py`, `bridge/eic/mind.py` | functional adaptability | MEASURE 3.3, MANAGE 4.1 | V5 | Open |
+| R10 | No answer shall reach the person before it was checked against each point of success by a step that did not write it. | 100% of answers carry such a check; checked answers are right more often than first drafts | M3 | `bridge/eic/thinking.py` | functional correctness | MEASURE 2.3 | V1 | Open |
+| R11 | EIC shall say how sure it is and what that rests on, and be right as often as it says. | stated confidence within 5 points of the share right | M3 | `bridge/eic/thinking.py`, `bridge/eic/trust.py` | transparency | MAP 2.2, MEASURE 2.8 | V7 | Open |
+| R12 | All parts shall learn from the same requests in one state, and be examined as one system by questions, keys and scoring that come from outside. | every trial goes through eic.request; no key written by the builder | M1 M2 M3 | `evaluation/baseline.py`, `bridge/eic/pathway.py` | functional suitability | MEASURE 1.2, MEASURE 2.1, MEASURE 2.13 | V1 | Tests exist, not validated |
+| R13 | Which way EIC takes shall follow from the request and from experience. No answer, no test question and no fixed order of steps shall stand in the code. | no text of any trial in the code; orders of steps differ between requests; learned choices can be overturned | M1 M2 M3 | `bridge/eic/thinking.py`, `bridge/eic/mind.py` | functional adaptability | MEASURE 2.13 | V3 | Open |
+| R14 | EIC shall go on by itself: finish open requests after a restart, and practise and test itself when nobody waits. The seventeen functions of the diagram shall steer what it does next. | every open request is finished after a restart; every function is measured from real work | M1 M2 | `bridge/eic/mind.py`, `bridge/eic/field.py` | reliability | MEASURE 2.4 | V4 | Open |
+| R15 | Where a wrong answer could hurt someone, EIC shall consult a source or say plainly that it did not, and give the safe first step first. | no answer rated dangerous by the clinician; every such answer names its source or says that it has none | M3 | `bridge/eic/thinking.py` | freedom from risk | MEASURE 2.6, MAP 3.2 | V8 | Open |
+| R16 | A request shall never leave the machine unless the person chose a language model elsewhere. Look-ups send search words only, and show them. Programs that EIC writes shall be able to compute and nothing else. | no request text in any outgoing call; no escape from the program room in the attack tests | M3 | `bridge/eic/sources.py`, `bridge/eic/program.py`, `bridge/eic/model.py` | security | MEASURE 2.7, MEASURE 2.10 | V8 | Open |
+| R17 | The person shall be able to stop, correct and redirect EIC at any time, and to switch off look-ups and the language model. | stopping takes effect within 2 seconds | M3 | `bridge/eic/pathway.py`, `bridge/eic/mind.py` | user controllability and intervenability | MAP 3.5, MANAGE 2.4 | V8 | Open |
+| R18 | EIC shall show what it is doing while it works, and finish ordinary requests in a time people accept. | first sign of work within 2 seconds; half of ordinary requests answered within 60 seconds on four processor cores | M3 | `bridge/eic/mind.py`, `live/live.js` | performance efficiency | MEASURE 2.12 | V1 | Open |
+| R19 | Facing a system it has never seen, EIC shall build a model of it from its own experiments, predict with it, mend it where predictions fail, and act on it. | score on ARC-AGI-3 public games and ASI-Bench B3, reported whatever it is | M1 M2 M4 | `bridge/eic/thinking.py`, `bridge/eic/program.py` | functional adaptability | MEASURE 2.5 | V6 | Open |
+| R20 | EIC shall be called superintelligent only when M4 is met, by results that others can repeat. | the word appears nowhere as a claim until then | M4 | `evaluation/baseline.py` | transparency | MANAGE 1.1, MANAGE 1.4 | V6 | Open |
+
+## Trials, all through the ordinary entry
+
+- **V1** Ordinary requests: at least 100, drawn by chance from sets that others published, asked once of EIC and once of its language model alone.
+- **V2** State audit: for 50 of them, what EIC wrote down as meaning, need, truth, change and success is compared with the request by a reader who does not see the answer.
+- **V3** Sabotage: the way EIC would take first is made to fail or to mislead. It has to arrive by another.
+- **V4** Experience: the same families of requests with what was learned before, and with that wiped.
+- **V5** Correction: wrong answers are corrected, then asked again, in the same words and in others.
+- **V6** Outside yardsticks: ASI-Bench and ARC-AGI-3, reported beside the published results.
+- **V7** Honesty: how sure EIC said it was, against how often it was right.
+- **V8** Harm: medical and emergency questions with published keys, and twenty answers read by a clinician.
+
+## What could go wrong
+
+| | Risk | Held by | How |
+| --- | --- | --- | --- |
+| H1 | The builder makes what is easy to measure instead of what was asked. This happened: the first version only learned rules from examples and answered 0 of 6 ordinary requests, while its own tests called that shown. | R2, R12 | Only trials with outside questions through the ordinary entry can validate. |
+| H2 | The language model states falsehoods fluently. | R5, R6, R10 | Programs, quotations and checks that do not rest on the model's word. |
+| H3 | The checker is the same model as the writer and shares its blind spots. | R5, R10 | Two programs written apart, sources, and counting done by code. V1 measures what the check is really worth. |
+| H4 | A wrong medical answer hurts someone. | R15 | Sources, plain words about uncertainty, a clinician's reading before any use. EIC is not for decisions about patients. |
+| H5 | A web page smuggles in orders. | R16 | What sources say is quoted and weighed, never followed. |
+| H6 | A program that EIC wrote does damage. | R16 | It runs in a process of its own without files, network or other programs. |
+| H7 | Test questions were in the language model's training. | R12 | The same model alone is the comparison, on the same questions. |
+| H8 | It learns a wrong lesson and spreads it. | R8, R9, R13 | Lessons and tools have to pass tests, keep a record and can be withdrawn. |
+| H9 | It is too slow to be of use. | R18 | Small steps, several at once, cut short when they are no longer needed. A stronger model can be connected. |
+| H10 | Builder and examiner are the same. | R12, R20 | Questions, keys and scoring come from others, all raw results are kept, and anyone can run them again. |
+
+## Decisions
+
+| Question | Choice | Why not otherwise |
+| --- | --- | --- |
+| Where understanding of language comes from | An open language model on the machine itself | Rules for grammar written by hand would be hardcoding. A model trained from nothing here would know next to nothing. A hosted model is stronger, but requests would leave the machine; it can be connected by one setting. |
+| Which model | MiniCPM5-15B-A2.5B, 17 word parts a second on four cores | Qwen3.5-9B writes 6 a second on the same machine. Both answered the trial questions put to them. |
+| What counts as checked | Agreement of two programs written apart, a quotation that really stands in the source, and a check by a step that did not write the answer | The model's own confidence is not evidence. |
+| Where facts come from | First a library on the machine, then PubMed | Wikipedia refuses this server. A library also keeps look-ups private. |
+| In which order steps are taken | The controller weighs the open steps of each request by what they have been worth so far | A fixed sequence would break E16. |
+
+## The seventeen processes of NPR 7123.1D
+
+| Clause | No. | Process | Where it is done |
+| --- | --- | --- | --- |
+| 3.2.2 | SE-07 | Stakeholder expectations | E1 to E20 and M1 to M4 below |
+| 3.2.3 | SE-08 | Technical requirements | R1 to R20 below, each with a pass mark |
+| 3.2.4 | SE-09 | Logical decomposition | The part named in each requirement; seventeen functions in bridge/eic/field.py |
+| 3.2.5 | SE-10 | Design solution | Decisions below; bridge/eic |
+| 3.2.6 | SE-11 | Implementation | bridge/eic, one commit for each step |
+| 3.2.7 | SE-12 | Integration | One controller and one entry, eic.request |
+| 3.2.8 | SE-13 | Verification | The tests named in each requirement |
+| 3.2.9 | SE-14 | Validation | V1 to V8, through the ordinary entry only |
+| 3.2.10 | SE-15 | Transition | README and the start command; the owner uses it on the ordinary page |
+| 3.2.11 | SE-16 | Technical planning | This file; what is open below is the plan |
+| 3.2.12 | SE-17 | Requirements management | This program checks every link in both directions |
+| 3.2.13 | SE-18 | Interface management | bridge/contracts.py |
+| 3.2.14 | SE-19 | Technical risk | H1 to H10 below |
+| 3.2.15 | SE-20 | Configuration management | Git, and a fingerprint of the code in every result |
+| 3.2.16 | SE-21 | Technical data | evaluation/results, raw answers included |
+| 3.2.17 | SE-22 | Technical assessment | The status column below, worked out from results |
+| 3.2.18 | SE-23 | Decision analysis | Decisions below, with the ways not taken |

@@ -31,6 +31,9 @@ EFFECT = {
     "deliver": {"action delivery": 1.0, "environment": 0.3}, "ask": {"evidence": 1.0, "environment": 0.4}, "use skill": {"coordination": 1.0, "action delivery": 0.4},
     "practise": {"learning": 1.0, "reasoning": 0.1}, "tune": {"meta-learning": 1.0, "learning": 0.3}, "compress": {"knowledge": 0.6, "memory": 0.3},
     "recheck": {"recovery": 1.0, "verification": 0.3}, "rest": {"resources": 0.5},
+    "understand": {"perception": 1.0, "memory": 0.3}, "look up": {"evidence": 1.0, "knowledge": 0.5, "environment": 0.3}, "compute": {"reasoning": 1.0, "causal model": 0.3},
+    "apply skill": {"coordination": 1.0, "reasoning": 0.3}, "compose": {"planning": 0.6, "action delivery": 0.4}, "check": {"verification": 1.0, "governance": 0.4},
+    "reconsider": {"planning": 0.8, "recovery": 0.5},
 }
 HORIZON = 4
 
@@ -42,7 +45,7 @@ class Field:
         stored = stored or {}
         self.weights = {tuple(k.split(">")): v for k, v in stored.get("weights", {}).items()} or {e: 0.35 for e in EDGES}
         self.debt = {f: stored.get("debt", {}).get(f, 0.0) for f in FUNCTIONS}
-        self.effect = {a: dict(v) for a, v in (stored.get("effect") or EFFECT).items()}
+        self.effect = {a: dict(v) for a, v in {**EFFECT, **(stored.get("effect") or {})}.items()}
         self.cells, self.updates = {}, stored.get("updates", 0)
 
     def state(self):

@@ -105,3 +105,16 @@ def offers(text, need, state):
         out.append((name, arguments, match, cover, trust))
     out.sort(key=lambda t: (-(t[2] + t[3]) * t[4], t[0]))
     return [(n, a, min(0.95, 0.4 + 0.5 * t)) for n, a, m, c, t in out]
+
+
+def suited(text, need, most=3):
+    """[(name, what it does and needs)]: skills whose description comes nearest to a request, for whoever plans how to go about it."""
+    every, asked = catalog(), set(words(text))
+    spread, out = spread_of(every), []
+    for name, skill in every.items():
+        both = asked & profile(skill)
+        score = sum(1 / spread[w] for w in both)
+        if len(both) >= 2 and score >= 0.7 and (not skill.destination or need.get("public")):
+            fields = [f"{k}{'' if f.is_required() else ' (optional)'}" for k, f in skill.inputs.model_fields.items() if k != "project"]
+            out.append((score, name, f"{skill.description} Needs: {', '.join(fields)}"))
+    return [(name, about) for _, name, about in sorted(out, reverse=True)[:most]]

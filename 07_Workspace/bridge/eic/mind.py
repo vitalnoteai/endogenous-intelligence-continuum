@@ -25,8 +25,10 @@ from .cover import ENOUGH, LATE, forked
 from .field import Field, recovery, service, stability
 from .language import bits, describe, free, steps_in
 from .margins import bounds, numbers
+from .model import Cut, Silent
 from .precedent import FAINT
 from .state import CODE, NOTHING, State
+from .thinking import Thinking
 from .values import pack, unpack
 from .workers import Crew
 
@@ -49,9 +51,10 @@ SERVING = ("qualified", "provisional", "fallible")      # standings in which a m
 
 class Work:
     """One proposed action."""
-    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again")
+    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again", "voice", "stop")
 
-    def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None):
+    def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None, voice=None):
+        self.voice, self.stop = voice, Event()                      # what is said to the language model, beside the workers, and how it is cut short
         self.action, self.subject, self.finish, self.made = action, subject, finish, task      # task: the order for a worker, or what makes it once there is a worker
         self.seconds, self.worth, self.chance, self.short, self.key, self.stage = seconds, worth, chance, short, key, stage
         self.before, self.started, self.value = None, 0.0, 0.0
@@ -121,6 +124,7 @@ class Mind:
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
         self.at, self.faults = None, {}             # what is in hand, and what has failed: {thing: (times, set aside until)}
         self.slowest, self.gains = {}, {}           # the longest each kind of step has held everyone up; what each kind does for the whole, worked out once a pass
+        self.thinking = Thinking(self)
         self.stuck = None                           # since when work that someone waits for has found every worker busy
 
     # ================================================== the person's side
@@ -273,8 +277,9 @@ class Mind:
             sure = min(sure or 1.0, round(self.rate(behind), 3))
             note = ("A shorter rule that explains every known case has taken the place of the one behind this answer. It is being worked out again." if behind["status"] == "replaced" else
                     "In doubt. The rule behind this answer was later found to be wrong in another case. The answer will be worked out again as soon as there is a better rule.")
-        return {"id": rid, "status": r["status"], "answer": r["answer"], "confidence": sure, "basis": basis or None, "outcome": r["outcome"],
-                "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle")}, "truth": r["truth"],
+        doing = [self.telling(w) for w in list(self.running.values()) if w.subject == rid]
+        return {"id": rid, "status": r["status"], "answer": r["answer"], "steps": self.thinking.story(rid), "doing": doing, "confidence": sure, "basis": basis or None, "outcome": r["outcome"],
+                "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle", "turn", "again")}, "truth": r["truth"],
                 "change": r["change"], "success": r["success"], "question": q["text"] if q else None, "gap": q["gap"] if q else None,
                 "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": note,
                 "verified": self.proven(r)}
@@ -343,6 +348,9 @@ class Mind:
         self._notify()
         if self.thread:
             self.thread.join(timeout=5)
+        for w in list(self.running.values()):
+            w.stop.set()
+        self.thinking.close()
         if self.crew and self.shared:
             self.crew.leave(self.owner)
         elif self.crew:
@@ -412,7 +420,7 @@ class Mind:
             self.lap(f"conclude {work.action}", since)
         self.at = "snapshot"
         margins, options = self.snapshot() if self.able(self.at) else self.measured[1], []
-        for propose in (self.recognising, self.reading, self.auditing, self.delivering, self.testing, self.using_skills, self.investigating,
+        for propose in (self.recognising, self.reading, self.auditing, self.delivering, self.testing, self.using_skills, self.thinking.proposals, self.investigating,
                         self.asking, self.rechecking, self.improving):
             self.at, since = propose.__name__, monotonic()
             if self.able(self.at):
@@ -426,6 +434,13 @@ class Mind:
         while queue:
             _, i, w = heappop(queue)
             w.before, w.started, self.at = margins, monotonic(), w.subject
+            if w.voice:
+                if sum(v.voice is not None for v in self.running.values()) < self.thinking.slots():
+                    future = self.thinking.submit(w)
+                    self.running[future] = w
+                    future.add_done_callback(lambda _: self._notify())
+                    began += 1
+                continue
             if w.made is None:
                 self.settle(w, w.finish(None))
                 self.lap(w.action, w.started)
@@ -516,11 +531,17 @@ class Mind:
                 left, brief = self.left(w.subject), self.briefs.get(w.subject)
                 w.over = (brief is not None and brief.search is not w.brief or self.settling(w.subject, time() - (monotonic() - w.started))
                           or 0 < left < PARTING + 1 and monotonic() - w.started > 1)
-            if w.over:
+            if w.over and w.voice:
+                w.stop.set()
+                w.told = True
+            elif w.over:
                 w.told = self.crew.hasten(future)
 
     def conclude(self, work, future):
         error = future.exception()
+        if isinstance(error, Cut):
+            self.settle(work, None)
+            return
         if error is not None:
             self.state.event("worker fault", f"{work.action} {work.subject}", observed={"error": str(error)[:900]})
             self.fresh["failed"] += 1
@@ -529,6 +550,8 @@ class Mind:
                 self.findings(work.subject, fault=str(error).strip().split("\n")[-1][:200])
             elif work.action == "use skill":
                 self.skill_failed(work.subject, work.stage, str(error).split(" | ")[0])
+            elif isinstance(error, Silent):
+                self.thinking.silent(work, error)
             else:
                 self.set_aside(work.subject, str(error).split(" | ")[0][:200])
             self.settle(work, False)
@@ -623,7 +646,7 @@ class Mind:
         closed = set()
         if self.crew:
             self.crew.press(self.owner, bool(waiting))
-        if waiting or self.yielding():
+        if waiting or self.yielding() or any(w.voice for w in self.running.values()):
             closed |= {"practise", "tune", "compress"}          # people first, whichever project they are asking in
             for w in self.running.values():
                 w.over |= w.action in ("practise", "tune") or not waiting and w.brief is not None
@@ -873,9 +896,9 @@ class Mind:
         """Write down, in the shared state, what this request needs and how success will be judged."""
         with self.state.together():
             r = self._request(rid)
-            if r["status"] not in ("open", "waiting"):
-                return
             brief, ability = self.brief(r["kind"]), self.ability(r["kind"])
+            if r["status"] not in ("open", "waiting") or "asks" in (r["meaning"] or {}) or not ability and brief.known < 2 and self.thinking.covers(r):
+                return                          # it is understood in another way
             form = brief.goals[0][0] if brief.goals else U.thaw(ability["form"]) if ability else None
             change = ("Nothing: a tested method already exists." if ability and ability["status"] == "qualified" else
                       "The present method is wrong in some cases. A better one is being looked for." if ability and ability["status"] == "fallible" and not self.blind(ability) else
@@ -1596,6 +1619,8 @@ class Mind:
         for r in self.each(self.queue("AND kind IS NOT NULL")):
             kid, brief = r["kind"], self.brief(r["kind"])
             c = self.ability(kid)
+            if brief.known < 2 and self.thinking.covers(r):
+                continue                        # EIC can still find out for itself
             gap = self.lacking(r, c) if c and not self.silence(r, c) else None
             if gap:
                 yield Work("ask", r["id"], lambda _, r=r, gap=gap: self.pose(r, gap), worth=1.0, chance=0.9)
@@ -1974,5 +1999,7 @@ class Mind:
         done = {"attempt": "looking for a method", "explore": "exploring without its learned habits", "read": "reading requests", "qualify": "testing methods",
                 "audit": "checking a method against new evidence",
                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
-                "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill"}
+                "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
+                "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
+                "check": "checking the answer against what you want", "reconsider": "finding another way"}
         return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")

@@ -648,14 +648,14 @@ class Judgement(unittest.TestCase):
             seed = Path(home) / "seed.json.gz"
             body = Policy().fit([(["want:int"], ["add"], None, None), (["want:str"], ["join"], None, None)] * 20).state()
             seed.write_bytes(gzip.compress(json.dumps({"policy": body, "trust": [-0.5, 0.4, 0.7, -0.8, -0.5], "about": {"lessons": 40}}).encode()))
-            with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": str(seed)}):
+            with patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_SEED": str(seed)}):
                 state = State("inherits")
                 self.assertTrue(state.endow())
                 self.assertFalse(state.endow())                                     # once only
                 self.assertEqual(state.policy()["body"]["operations"]["names"], ["add", "join"])
                 self.assertEqual((state.count("request"), state.count("evidence"), state.count("capability")), (0, 0, 0))
                 state.close()
-            with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": "none"}):
+            with patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_SEED": "none"}):
                 state = State("starts blank")
                 self.assertFalse(state.endow())
                 self.assertIsNone(state.policy())

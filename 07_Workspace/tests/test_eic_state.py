@@ -29,7 +29,7 @@ class Shared(unittest.TestCase):
     def setUp(self):
         self.home = TemporaryDirectory()
         self.addCleanup(self.home.cleanup)
-        held = patch.dict(os.environ, {"EIC_STATE_DIR": self.home.name, "EIC_SEED": "none"})
+        held = patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": self.home.name, "EIC_SEED": "none"})
         held.start()
         self.addCleanup(held.stop)
         self.state = State("one")
@@ -102,7 +102,7 @@ class Remembering(unittest.TestCase):
         """Every waiting request is looked at on every pass. Reading each one again each time would slow everyone down."""
         texts = [f"Load {a} crates on {b} carts." for a, b in ((3, 4), (12, 5), (7, 60), (18, 2))]
         reading = U.Meaning.learn(texts).state()
-        with TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_STATE_DIR": home}):
+        with TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home}):
             mind = Mind("reading", crew=Mock(size=2), idle=0)
             self.addCleanup(mind.close)
             request = {"id": "r1", "text": "Load 9 crates on 8 carts.", "meaning": None}
@@ -121,7 +121,7 @@ class Testing(unittest.TestCase):
     def open(self, text, examples):
         home = TemporaryDirectory()
         self.addCleanup(home.cleanup)
-        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "none"})
+        held = patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home.name, "EIC_SEED": "none"})
         held.start()
         self.addCleanup(held.stop)
         mind = Mind("testing", crew=Mock(size=2), idle=0)
