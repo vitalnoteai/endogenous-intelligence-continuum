@@ -25,7 +25,7 @@ ASK, SKILLS, DOOR, FAULTS = (f"test_eic_request.{part}.test_" for part in ("Aski
 STATE, TRUST, FIELD = "test_eic_state.Shared.test_", "test_eic_state.Trust.test_", "test_eic_state.Functions.test_"
 WAYS, DRAFT, JUDGE = "test_eic_learning.Mechanisms.test_", "test_eic_learning.Precedent.test_", "test_eic_learning.Judgement.test_"
 SECOND, JUDGED, TESTING = "test_eic_interpreters.Interpreters.test_", "test_evaluation.", "test_eic_state.Testing.test_"
-WRONG, SHOWN, DOUBT, LEARNED = (f"test_eic_evidence.{part}.test_" for part in ("Wrong", "Examples", "Doubt", "Experience"))
+WRONG, SHOWN, DOUBT, LEARNED, CLOCK = (f"test_eic_evidence.{part}.test_" for part in ("Wrong", "Examples", "Doubt", "Experience", "Time"))
 
 # The brief, in its own words. Names ending in "." stand for every test that starts that way; names after "?" are measured questions.
 REQUIREMENTS = [
@@ -33,18 +33,18 @@ REQUIREMENTS = [
      [ASK + "the_state_says_what_is_meant_needed_true_to_change_and_how_success_is_judged", STATE + "a_request_outlives_the_process", STATE + "changes_made_together",
       DOOR + "a_whole_exchange_over_http_survives_a_restart", SHOWN + "nothing_is_lost_or_undone"]),
     ("A continuous controller that can dynamically access, combine and coordinate every available mechanism",
-     [JUDGE + "every_tactic_can_be_reached", SKILLS + "data_that_fits_a_skill", SKILLS + "every_skill_is_the_first_choice", SKILLS + "a_skill_that_fails", FIELD, ASK + "people_waiting_now", ASK + "a_person_waiting", SHOWN + "whoever_waits"]),
+     [JUDGE + "every_tactic_can_be_reached", SKILLS + "data_that_fits_a_skill", SKILLS + "every_skill_is_the_first_choice", SKILLS + "a_skill_that_fails", FIELD, ASK + "people_waiting_now", ASK + "a_person_waiting", SHOWN + "whoever_waits", CLOCK]),
     ("Identify the missing knowledge, representation, reasoning process or capability",
      [ASK + "each_kind_of_gap_is_called_what_it_is", ASK + "names_the_fact_it_was_never_told", ASK + "a_request_laid_out_like_no_example", SKILLS + "plain_words", ASK + "no_wait_ends"]),
     ("Investigate, experiment, construct alternatives, independently verify them, apply the successful discovery and resume the original request",
-     [ASK + "learns_from_examples_and_returns_to_the_same_request", SECOND, DRAFT + "a_misleading_precedent_is_never_accepted", "?honesty"]),
+     [ASK + "learns_from_examples_and_returns_to_the_same_request", SECOND, DRAFT + "a_misleading_precedent_is_never_accepted", CLOCK + "passes_grow", CLOCK + "searching_on_outdated_evidence", "?honesty"]),
     ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", TESTING + "an_example_that_arrives_after_the_search", ASK + "a_corrected_example_counts_as_news", SHOWN]),
     ("Previous experiences inform subsequent requests", [DRAFT + "a_proved_rule_is_adapted", JUDGE + "a_new_project_inherits", "?reuse", "?experience", "?speed"]),
     ("Every mechanism can contribute whenever relevant", [WAYS, JUDGE + "every_tactic_can_be_reached", SKILLS + "every_skill_is_the_first_choice"]),
     ("Intelligence develops through learning, experimentation and discovery", [JUDGE + "learned_judgement_moves_effort", JUDGE + "self_set_problems_are_sound", "?discovery", "?experience"]),
     ("Independent exploration remains available when learned strategies fail", [JUDGE + "poisoned_judgement", "?independence"]),
     ("Successful discoveries become reusable capabilities after qualification", ["test_eic_learning.Library.test_", DRAFT + "a_proved_rule_is_adapted", "?reuse"]),
-    ("Failed predictions and outcomes drive corrective learning", [ASK + "a_wrong_answer_costs", ASK + "a_rule_that_is_usually_right", ASK + "a_rule_no_better_than_guessing", WRONG, TRUST, LEARNED, "?correction"]),
+    ("Failed predictions and outcomes drive corrective learning", [DRAFT + "a_rule_that_came_close", "test_eic_evidence.Drafts.test_", ASK + "a_wrong_answer_costs", ASK + "a_rule_that_is_usually_right", ASK + "a_rule_no_better_than_guessing", WRONG, TRUST, LEARNED, "?correction"]),
     ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", TESTING + "an_answer_the_laws_leave_open", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", DOUBT, WRONG + "an_answer_reported_wrong", "?honesty", "?calibration"]),
     ("The entire system trains together and undergoes independent evaluation through the ordinary user pathway", ["!trained_together", "?discovery"]),
     ("Do not hardcode solutions, anticipated reasoning sequences, benchmark answers or permanent intelligence strategies", ["!nothing_about_the_benchmark_in_the_code", JUDGE + "new_lessons_revise", JUDGE + "poisoned_judgement"]),
@@ -80,7 +80,7 @@ STANDARDS = {
         ("Robustness", "Uneven typing, layouts never met, contradictory examples, broken parts, misleading experience", ["test_eic_learning.Wording.test_", ASK + "a_request_laid_out_like_no_example", SHOWN, FAULTS, JUDGE + "poisoned_judgement", "?independence"], ""),
         ("Transparency", "Every answer shows its method, evidence, rivals and record", [ASK + "the_state_says", ASK + "a_rule_that_is_usually_right", "?calibration"], ""),
         ("User controllability", "The person can settle, correct, supply data or refuse outside sources", [DOOR + "a_person_can_settle", SKILLS + "a_refuted_skill_answer", SKILLS + "plain_words"], ""),
-        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives", ASK + "a_person_can_stop_a_request"], ""),
+        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives", ASK + "a_person_can_stop_a_request", CLOCK + "what_there_is_so_far"], ""),
         ("Societal and ethical risk mitigation", "Runs on one machine; outside services need the person's consent for each request", [DOOR + "outside_services_need_consent"], "No study of effects on people has been made."),
     ]),
     "NIST AI RMF 1.0, the subcategories this work touches": ("[Core text](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). NIST published a draft successor, "

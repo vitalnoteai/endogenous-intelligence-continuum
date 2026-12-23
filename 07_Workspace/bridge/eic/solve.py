@@ -74,11 +74,12 @@ def resume(node, name, start, deadline):
 class Solver:
     """One bounded investigation. Everything it learns about the goals it met is kept in `log`."""
 
-    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, precedents=()):
+    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, precedents=(), own=()):
         self.policy, self.library, self.signatures = policy, library or {}, signatures or {}
         self.words, self.floor, self.only = tuple(words), floor, only
         self.nodes, self.shelf, self.log, self.faults = {}, Shelf(), [], []
         self.precedents, self.proved = tuple(precedents), []       # rules from earlier kinds of request, and those found in this one
+        self.own = tuple(own)                                      # (kind of result, rule) that came close for this very kind of request
         self.depth = 0
 
     def close(self):
@@ -165,7 +166,7 @@ class Solver:
                                      + self.floor / size for n in names}
         if not node.rounds and "compose" in node.memory["shares"]:
             return "compose", 0.03                 # one quick look for something short, whatever judgement says
-        if "adapt" not in node.rounds and "adapt" in node.memory["shares"] and (self.proved or self.precedents):
+        if "adapt" not in node.rounds and "adapt" in node.memory["shares"] and (self.proved or self.precedents or self.own):
             return "adapt", 0.05                   # and one at whether something already known nearly fits
         for name, share in node.memory["shares"].items():
             if name in node.closed:

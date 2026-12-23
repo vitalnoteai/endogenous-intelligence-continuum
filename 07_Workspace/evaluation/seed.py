@@ -52,6 +52,8 @@ def seed(path):
 
 def mislead(held):
     policy = held["policy"]
+    if not policy:
+        raise SystemExit("This seed holds no learned judgement, so there is nothing to turn around. Let the project study longer first.")
     turned = {**policy, "op_weights": [[-w for w in row] for row in policy["op_weights"][:-1]] + policy["op_weights"][-1:], "tactic_weights": [[-w for w in row] for row in policy["tactic_weights"]]}
     return {"policy": turned, "trust": None, "hazard": None, "field": None, "operations": [], "precedents": [], "about": {"misled on purpose": True}}
 

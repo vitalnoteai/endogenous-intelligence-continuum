@@ -57,6 +57,28 @@ python -m venv /tmp/evaluation && /tmp/evaluation/bin/pip install reasoning-gym=
 /tmp/evaluation/bin/python evaluation/evaluate.py --split development --url http://127.0.0.1:8714 --out result.json
 ```
 
+The three held-out runs use the runner's own settings: 60 seconds for a first answer, 8 for each later one, half a minute left alone, two conversations at a time, questions from seed 2024. Each has a server and an empty state directory to itself, and the servers run one after the other. For the trained run, for example:
+
+```bash
+EIC_STATE_DIR=/tmp/trained python -B -m bridge.server
+```
+
+```bash
+/tmp/evaluation/bin/python evaluation/evaluate.py --split held_out --outcomes --out evaluation/results/trained.json
+```
+
+The blank server starts with `EIC_SEED=none`, and the misled one with `EIC_SEED` naming the file this makes:
+
+```bash
+python evaluation/seed.py bridge/eic/seed.json.gz --mislead --out misled.json.gz
+```
+
+Then the results are worked out:
+
+```bash
+python evaluation/analyse.py evaluation/results --out evaluation/results/analysis.json
+```
+
 ```bash
 python evaluation/assurance.py
 ```

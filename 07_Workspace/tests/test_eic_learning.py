@@ -19,8 +19,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bridge.eic import constrain, learning, practice, search, second, tactics, trust, understand as U, workers
-from bridge.eic.language import attempt
+from bridge.eic import constrain, learning, practice, precedent, search, second, tactics, trust, understand as U, workers
+from bridge.eic.language import attempt, free
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
 from bridge.eic.solve import TACTICS, Solver
@@ -227,6 +227,26 @@ class Precedent(unittest.TestCase):
         self.assertTrue(found, solver.faults)
         self.assertTrue(goal.holds(min(found, key=lambda s: s.bits).expr)[0])
 
+    def test_a_rule_that_came_close_is_put_right_where_it_fails(self):
+        """The old rule holds for thirty cases. Six later ones speak against it, too late to be among the few that drafts are tried on."""
+        rng = random.Random(14)
+        rows = [("".join(rng.choice("abcdefgh") for _ in range(rng.randint(4, 9))), rng.randint(1, 3) if i < 30 else rng.randint(5, 8)) for i in range(36)]
+        rule = lambda s, k: s[::-1][:3] + "-" + str(k * (9 if k > 4 else 7))
+        goal = Goal(("s", "k"), {"s": "str", "k": "int"}, {"s": [a for a, _ in rows], "k": [b for _, b in rows]}, [rule(a, b) for a, b in rows], "str",
+                    (("int", 0, 3), ("int", 1, 3), ("int", 2, 4)))
+        amount = ("mul", ("var", "k"), ("const", 7))
+        old = ("join", ("join", ("take", ("reverse", ("var", "s")), ("const", 3)), ("const", "-")), ("written", amount))
+        self.assertEqual(sum(precedent.marks(goal, old, range(36), {})), 30)
+        solver = Solver(own=[("str", old), ("int", amount)])
+        node, desk = solver.node(goal), precedent.Desk(goal)
+        precedent.gather(solver, node, desk)
+        self.assertEqual([d[2] for d in desk.drafts], [old])                                # a rule for another kind of result is no use here
+        self.assertEqual((len(desk.rows), sum(r >= 30 for r in desk.rows)), (12, 6))
+        self.assertIn("mostly explained", goal.looks)
+        found = solver.solve(goal, 20)
+        self.assertTrue(found, solver.faults)
+        self.assertEqual([attempt(found[0].expr, {"s": s, "k": k}) for s, k in (("hgfedc", 6), ("abcd", 2))], [(True, "cde-54"), (True, "dcb-14")])
+
     def test_splitting_by_situation_keeps_only_new_cases_that_belong(self):
         """A new case whose amount is blank must not erase rules for cases where it is stated."""
         rows = {"n": [8, 9, 12, 20, 30, 7, 5, 9], "d": [2, 3, 4, 5, 6, 0, 0, 0], "f": [0, 0, 0, 0, 0, 1, 1, 1]}
@@ -420,6 +440,24 @@ class Memory(unittest.TestCase):
             nodes = [weakref.ref(n.bank) for n in solver.nodes.values() if n.bank]
             solver.close()
             self.assertEqual([r for r in (*spaces, *nodes) if r() is not None], [])
+        finally:
+            gc.enable()
+
+    def test_running_programs_leaves_nothing_for_the_garbage_collector(self):
+        """Programs run tens of thousands of times a second. A circle left behind by each cost a quarter of every search, and more the longer a worker lived."""
+        inner = ("fn", ("x", "i"), ("add", ("mul", ("var", "x"), ("var", "a")), ("var", "i")))
+        program = ("choose", ("less", ("const", 2), ("count", ("var", "q"))), ("total", ("map", inner, ("var", "q"))), ("worked_out", ("const", "(1+2)*3")))
+        self.assertEqual(attempt(program, {"q": (1, 2, 3), "a": 2}), (True, 15))
+        self.assertEqual(attempt(program, {"q": (1,), "a": 2}), (True, 9))
+        gc.collect()
+        gc.disable()
+        try:
+            for _ in range(200):
+                attempt(program, {"q": (1, 2, 3), "a": 2})
+                attempt(program, {"q": (1,), "a": 2})
+                attempt(("quot", ("var", "a"), ("const", 0)), {"a": 2})
+                free(program)
+            self.assertLess(gc.collect(), 20)
         finally:
             gc.enable()
 

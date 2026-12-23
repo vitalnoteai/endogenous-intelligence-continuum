@@ -499,6 +499,21 @@ class Time(ByHand):
         self.turn("testing", "delivering")
         self.assertEqual(self.mind.view(rid)["answer"], "4.0")
 
+class Drafts(ByHand):
+    """What is wrong with a rule that came close is often one part of it."""
+
+    def test_the_next_search_starts_from_the_rule_that_failed(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), status="withdrawn")
+        self.asked(kid, SAY(61, 62))
+        self.turn("reading")
+        draft = ("int", substitute(SUM, self.names))
+        own = {w.task["explore"]: w.task["own"] for w in self.mind.investigating()}
+        self.assertEqual(own, {False: [draft], True: []})       # the independent search goes its own way
+        for status, expected in (("fallible", [draft]), ("rejected", [draft]), ("replaced", []), ("candidate", [])):
+            self.state.set("capability", c, status=status)
+            self.assertEqual(self.mind.drafts(self.mind.brief(kid)), expected, status)
+
+
 class Experience(ByHand):
     """What outcomes teach about how far evidence can be trusted."""
 

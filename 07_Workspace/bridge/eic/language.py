@@ -462,63 +462,62 @@ def arithmetic(text):
             i += 1
         else:
             raise Undefined("not arithmetic")
-    rank = {"|": 1, "&": 2, "<<": 3, ">>": 3, "+": 4, "-": 4, "*": 5, "/": 5, "//": 5, "%": 5, "**": 7, "^": 7}
-    at = 0
-
-    def take(level):
-        nonlocal at
-        if at >= len(marks):
-            raise Undefined("incomplete expression")
-        m = marks[at]
-        at += 1
-        if m == "(":
-            left = take(0)
-            if at >= len(marks) or marks[at] != ")":
-                raise Undefined("open parenthesis")
-            at += 1
-        elif m in ("-", "+") and isinstance(m, str):
-            left = take(6)
-            left = -left if m == "-" else left
-        elif isinstance(m, str):
-            raise Undefined("not arithmetic")
-        else:
-            left = m
-        while at < len(marks) and isinstance(marks[at], str) and rank.get(marks[at], -1) >= max(level, 1):
-            sign = marks[at]
-            at += 1
-            right = take(rank[sign] if rank[sign] == 7 else rank[sign] + 1)
-            left = apply(sign, left, right)
-        return left
-
-    def apply(sign, a, b):
-        if sign == "+":
-            return number(a + b)
-        if sign == "-":
-            return number(a - b)
-        if sign == "*":
-            return number(a * b)
-        if sign == "/":
-            if isinstance(a, int) and isinstance(b, int) and b and a % b == 0:
-                return a // b
-            return MATH.divide(Decimal(a), Decimal(b))
-        if sign == "//":
-            return a // b
-        if sign == "%":
-            return a % b
-        if sign in ("**", "^"):
-            return _pow(a if isinstance(b, int) and b >= 0 else Decimal(a), int(b))
-        if sign == "<<":
-            if b > 200:
-                raise Undefined("shift out of range")
-            return a << b
-        if sign == ">>":
-            return a >> b
-        return a & b if sign == "&" else a | b
-
-    value = take(0)
-    if at != len(marks):
+    marks.reverse()
+    value = _term(marks, 0)
+    if marks:
         raise Undefined("extra marks")
     return value
+
+
+RANK = {"|": 1, "&": 2, "<<": 3, ">>": 3, "+": 4, "-": 4, "*": 5, "/": 5, "//": 5, "%": 5, "**": 7, "^": 7}
+
+
+def _term(marks, level):
+    """Take marks off the end of a reversed list for as long as they bind at least as tightly as the level."""
+    if not marks:
+        raise Undefined("incomplete expression")
+    m = marks.pop()
+    if m == "(":
+        left = _term(marks, 0)
+        if not marks or marks.pop() != ")":
+            raise Undefined("open parenthesis")
+    elif m in ("-", "+") and isinstance(m, str):
+        left = _term(marks, 6)
+        left = -left if m == "-" else left
+    elif isinstance(m, str):
+        raise Undefined("not arithmetic")
+    else:
+        left = m
+    while marks and isinstance(marks[-1], str) and RANK.get(marks[-1], -1) >= max(level, 1):
+        sign = marks.pop()
+        left = _signed(sign, left, _term(marks, RANK[sign] if RANK[sign] == 7 else RANK[sign] + 1))
+    return left
+
+
+def _signed(sign, a, b):
+    if sign == "+":
+        return number(a + b)
+    if sign == "-":
+        return number(a - b)
+    if sign == "*":
+        return number(a * b)
+    if sign == "/":
+        if isinstance(a, int) and isinstance(b, int) and b and a % b == 0:
+            return a // b
+        return MATH.divide(Decimal(a), Decimal(b))
+    if sign == "//":
+        return a // b
+    if sign == "%":
+        return a % b
+    if sign in ("**", "^"):
+        return _pow(a if isinstance(b, int) and b >= 0 else Decimal(a), int(b))
+    if sign == "<<":
+        if b > 200:
+            raise Undefined("shift out of range")
+        return a << b
+    if sign == ">>":
+        return a >> b
+    return a & b if sign == "&" else a | b
 
 
 # ---------------------------------------------------------------- records, tables, relations
@@ -878,58 +877,58 @@ class Steps:
     def __init__(self, left):
         self.left = left
 
-    def use(self):
-        self.left -= 1
-        if self.left < 0:
-            raise Undefined("evaluation limit")
-
 
 SPECIAL = {}     # operations supplied by mechanisms: name -> run(args values, library) for ('name', payload, *args)
 
 
 def evaluate(expr, env, library=None, steps=None):
     """Value of an expression. Raises an exception when it has none."""
-    steps = steps or Steps(4_000_000)
-    library = library or {}
+    return _value(expr, env, library or {}, steps or Steps(4_000_000))
 
-    def go(e, env):
-        head = e[0]
-        if head == "var":
-            return env[e[1]]
-        if head == "const":
-            return e[1]
-        steps.use()
-        if head in OPS:
-            f = OPS[head]
-            if head == "choose":
-                return go(e[2] if go(e[1], env) else e[3], env)
-            if head == "both":
-                return go(e[1], env) and go(e[2], env)
-            if head == "some":
-                return go(e[1], env) or go(e[2], env)
-            return f.run(*[go(a, env) for a in e[1:]])
-        if head in FNS:
-            return FNS[head].run(*[close(a, env) if a[0] == "fn" else go(a, env) for a in e[1:]])
-        if head == "table":
-            key = go(e[2], env)
-            for a, b in e[1]:
-                if a == key and type(a) is type(key):
-                    return b
-            raise Lacking(f"no entry for {key!r}", str(key))
-        if head in SPECIAL:
-            return SPECIAL[head](e[1], [go(a, env) for a in e[2:]], library)
-        if head in library:
-            names, body = library[head]
-            return go(body, dict(zip(names, [go(a, env) for a in e[1:]])))
-        raise Undefined(f"unknown operation {head}")
 
-    def close(fn, env):
-        names, body = fn[1], fn[2]
-        if len(names) == 1:
-            return lambda x, i=0: go(body, {**env, names[0]: x})
-        return lambda x, i=0: go(body, {**env, names[0]: x, names[1]: i})
+# The next two hand on everything they need. As functions inside `evaluate` they would hold each other and leave a
+# circle behind at every evaluation, which only the garbage collector can clear: a quarter of the time of every search.
 
-    return go(expr, env)
+def _value(e, env, library, steps):
+    head = e[0]
+    if head == "var":
+        return env[e[1]]
+    if head == "const":
+        return e[1]
+    steps.left -= 1
+    if steps.left < 0:
+        raise Undefined("evaluation limit")
+    f = OPS.get(head)
+    if f is not None:
+        if head == "choose":
+            return _value(e[2] if _value(e[1], env, library, steps) else e[3], env, library, steps)
+        if head == "both":
+            return _value(e[1], env, library, steps) and _value(e[2], env, library, steps)
+        if head == "some":
+            return _value(e[1], env, library, steps) or _value(e[2], env, library, steps)
+        return f.run(*[_value(a, env, library, steps) for a in e[1:]])
+    f = FNS.get(head)
+    if f is not None:
+        return f.run(*[_function(a, env, library, steps) if a[0] == "fn" else _value(a, env, library, steps) for a in e[1:]])
+    if head == "table":
+        key = _value(e[2], env, library, steps)
+        for a, b in e[1]:
+            if a == key and type(a) is type(key):
+                return b
+        raise Lacking(f"no entry for {key!r}", str(key))
+    if head in SPECIAL:
+        return SPECIAL[head](e[1], [_value(a, env, library, steps) for a in e[2:]], library)
+    if head in library:
+        names, body = library[head]
+        return _value(body, dict(zip(names, [_value(a, env, library, steps) for a in e[1:]])), library, steps)
+    raise Undefined(f"unknown operation {head}")
+
+
+def _function(fn, env, library, steps):
+    names, body = fn[1], fn[2]
+    if len(names) == 1:
+        return lambda x, i=0: _value(body, {**env, names[0]: x}, library, steps)
+    return lambda x, i=0: _value(body, {**env, names[0]: x, names[1]: i}, library, steps)
 
 
 FAULTS = (ValueError, TypeError, IndexError, KeyError, ZeroDivisionError, OverflowError, AttributeError,
@@ -1006,21 +1005,23 @@ def result_type(name, kinds):
 def free(expr, bound=frozenset()):
     """Variables an expression needs from outside, in order of first use."""
     out = []
-
-    def go(e, bound):
-        if e[0] == "var":
-            if e[1] not in bound and e[1] not in out:
-                out.append(e[1])
-        elif e[0] == "fn":
-            go(e[2], bound | set(e[1]))
-        elif e[0] != "const":
-            for a in e[1:]:
-                if isinstance(a, tuple) and a and isinstance(a[0], str) and e[0] != "table":
-                    go(a, bound)
-                elif e[0] == "table" and a is not e[1]:
-                    go(a, bound)
-    go(expr, frozenset(bound))
+    _free(expr, frozenset(bound), out)
     return out
+
+
+def _free(e, bound, out):
+    if e[0] == "var":
+        if e[1] not in bound and e[1] not in out:
+            out.append(e[1])
+    elif e[0] == "fn":
+        _free(e[2], bound | set(e[1]), out)
+    elif e[0] != "const":
+        for a in e[1:]:
+            if e[0] == "table":
+                if a is not e[1]:
+                    _free(a, bound, out)
+            elif isinstance(a, tuple) and a and isinstance(a[0], str):
+                _free(a, bound, out)
 
 
 def children(e):

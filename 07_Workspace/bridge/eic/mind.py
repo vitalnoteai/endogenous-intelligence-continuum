@@ -1044,7 +1044,7 @@ class Mind:
                 key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{brief.stamp}"
                 task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "forms": [U.freeze(f) for f, _ in brief.goals],
                         "answers": [a for _, a in brief.train], "seconds": seconds, "explore": explore, "words": words,
-                        "precedents": [] if explore else self.precedents(kid, kind["words"]), **base}
+                        "precedents": [] if explore else self.precedents(kid, kind["words"]), "own": [] if explore else self.drafts(brief), **base}
                 proposed += 1
                 yield Work(action, kid, lambda out, b=brief, a=action: self.investigated(b, a, out), task, seconds,
                            1.0 if left else 0.1, key=key, stage=stage, brief=brief)
@@ -1566,6 +1566,12 @@ class Mind:
         mine = set(spoken or ())
         near = sorted((p for p in self.proofs[1] if p[0] != kid), key=lambda p: -len(p[1] & mine) / (1 + len(p[1] | mine)))
         return [p[2] for p in near[:most]]
+
+    def drafts(self, brief, most=6):
+        """Rules that came close for this very kind of request, best record first. What is wrong with them is often one part."""
+        held = [c for c in self.state.find("capability", "kind=? AND status IN ('fallible','withdrawn','rejected') AND NOT anew", (brief.kind,), "seq DESC", 40) if c["reading"] == brief.reading]
+        held.sort(key=lambda c: (c["status"] != "fallible", -self.rate(c)))
+        return [(U.thaw(c["form"]).kind, unpack(c["program"])) for c in held[:most]]
 
     def restless(self):
         """Is self-directed work allowed right now?"""

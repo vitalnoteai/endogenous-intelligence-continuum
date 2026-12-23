@@ -147,10 +147,17 @@ def marks(goal, expr, rows, library):
 
 
 def gather(solver, node, desk):
-    """Collect drafts: near misses on this goal, rules found for sister goals, then methods proved earlier."""
-    goal, fresh = node.goal, []
+    """Collect drafts: rules that came close before, near misses on this goal, rules found for sister goals, then methods proved earlier."""
+    goal, fresh, names = node.goal, [], set(node.goal.names)
+    if not desk.read:
+        fresh += [e for kind, e in solver.own if kind == goal.kind and e[0] not in SPECIAL and set(free(e)) <= names]
+        if fresh:
+            right = [marks(goal, e, range(goal.known), solver.library) for e in fresh[:3]]
+            against = [r for r in range(goal.known) if r not in desk.rows and not all(m[r] for m in right)]
+            if against:                                         # whatever speaks against them has to be in view
+                desk.rows = sorted({*desk.rows[:12 - min(6, len(against))], *against[:6]})
+            solver.lead(node, max(map(sum, right)) / goal.known)
     fresh += [e for _, e in node.memory.get("nearly", ())]
-    names = set(goal.names)
     sisters, desk.taken = solver.proved[desk.taken:], len(solver.proved)
     fresh += [e for kind, e in reversed(sisters[-30:]) if kind == goal.kind and set(free(e)) <= names]
     if not desk.read:

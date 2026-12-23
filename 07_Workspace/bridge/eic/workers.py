@@ -66,7 +66,7 @@ def investigate(task):
     solver = KEPT.get(key)
     if solver is None:
         solver = KEPT[key] = Solver(policy=None if explore else judgement, library=task["library"], signatures=task["signatures"],
-                                    words=task["words"], floor=1.0 if explore else 0.25, precedents=() if explore else task.get("precedents", ()))
+                                    words=task["words"], floor=1.0 if explore else 0.25, precedents=() if explore else task.get("precedents", ()), own=() if explore else task.get("own", ()))
         solver.passes = 0
     KEPT.move_to_end(key)
     relieve(6)
