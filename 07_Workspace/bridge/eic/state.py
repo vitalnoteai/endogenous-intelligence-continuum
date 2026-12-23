@@ -44,7 +44,6 @@ CREATE INDEX IF NOT EXISTS capability_kind ON capability(kind, status);
 """
 JSON = {"meaning", "need", "truth", "change", "success", "basis", "outcome", "words", "gap", "program", "form", "reading", "how", "report", "looks",
         "used", "body", "forecast", "observed", "rivals", "facts"}
-OPEN = ("open", "waiting")
 
 
 def now():

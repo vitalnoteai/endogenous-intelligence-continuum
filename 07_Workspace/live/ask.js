@@ -49,10 +49,11 @@ function reply(item, open) {
   const v = item.view;
   if (item.error) return `<p role="alert" class="amber">${esc(item.error)}</p>`;
   if (!v || v.status === 'open')
-    return `<p class="line mint working">${icon('Loader')}<span>${esc(v?.change?.missing && v.change.missing !== 'Nothing: a tested method already exists.' ? 'Working it out. ' + v.change.missing : 'Reading your request…')}</span></p>`;
+    return `<p class="line mint working">${icon('Loader')}<span>${esc(v?.change?.missing && v.change.missing !== 'Nothing: a tested method already exists.' ? 'Working it out. ' + v.change.missing : 'Reading your request…')}</span></p>${open && item.id ? `<div class="row">${btn('stop', 'Stop', 'X', 'stroke tiny')}</div>` : ''}`;
+  if (v.status === 'stopped') return `<p>Stopped. EIC keeps what it learned here.</p>${open ? `<div class="row">${btn('goOn', 'Keep looking', '', 'stroke')}</div>` : ''}`;
   if (v.status === 'waiting') {
     const fits = skills.find((s) => s.name === v.wanted?.skill), broken = v.gap?.includes('fault');
-    return `<p>${esc(v.question)}</p>` + (open ? editor('teach', talk.rows) + `<div class="row">${btn('teach', 'Teach EIC', 'Send', 'primary')}${v.guess ? btn('settle', 'Answer with the best guess', '', 'stroke') : ''}${broken || v.truth?.['examples known'] >= 4 ? btn('goOn', broken ? 'Try again' : 'Keep looking', '', 'stroke') : ''}${fits ? btn('choose', 'Open ' + fits.title, 'Plug', 'stroke', fits.name) : ''}</div>` : '');
+    return `<p>${esc(v.question)}</p>` + (open ? editor('teach', talk.rows) + `<div class="row">${btn('teach', 'Teach EIC', 'Send', 'primary')}${v.guess ? btn('settle', 'Answer with the best guess', '', 'stroke') : ''}${broken || v.truth?.['examples known'] >= 4 ? btn('goOn', broken ? 'Try again' : 'Keep looking', '', 'stroke') : ''}${fits ? btn('choose', 'Open ' + fits.title, 'Plug', 'stroke', fits.name) : ''}${btn('stop', 'Stop', '', 'stroke')}</div>` : '');
   }
   const long = v.answer.length > 90 || v.answer.includes('\n');
   let out = `<div class="said ${long ? 'long' : ''}">${esc(v.answer) || '<i>(an empty answer)</i>'}</div><div class="row marks">${tag(item)}</div>`;
@@ -279,6 +280,9 @@ function askAction(action, value, control) {
       item.view = { ...item.view, status: 'open', change: { missing: 'Going on with the search.' } };
       redraw();
       act(item, () => about(item, { wait_seconds: 1, within_seconds: 90 }));
+      return true;
+    case 'stop':
+      act(item, () => about(item, { stop: true }));
       return true;
     case 'wrong':
       talk.wrong = item.id;

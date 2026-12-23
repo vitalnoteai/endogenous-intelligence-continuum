@@ -10,7 +10,8 @@
 - Reading a request takes time in proportion to its length, whatever it contains. Uneven spacing no longer hides the numbers in it.
 - Skills answer requests in plain words. If one fits but lacks its data, EIC asks for the missing fields by name, and takes them in the same conversation. A skill that reaches an outside service needs permission from the person and from whoever opened the connection.
 - After a first answer or question you can tell EIC to keep looking, for as long as you choose (`within_seconds`).
-- All investigations in one worker share one memory allowance, so many open questions can no longer exhaust it.
+- You can stop work on one request (`stop`, or the button), and take it up again later. What it taught is kept.
+- Workers get a share of the memory the machine really has. All investigations in one worker share one allowance, which gives way when the process feels real shortage and grows back afterwards. What is dropped is freed at once, and running out costs one attempt instead of the worker and everything it had in hand. One way of building lists no longer writes out every beginning of a long answer (730 MB before, 11 MB now).
 - Remove `07_Workspace/verification/` (1,829 files, 100 MB). Of its 266 scripts, 112 could not start without arguments nobody recorded, 64 failed, and the 90 that finished mostly compared stored results with themselves. They could not notice a fault in the running system, and several forbade any improvement by requiring identical bytes. What the skills had learned there now lives in a few small files under `bridge/continuum/learned/`, with samples under `bridge/continuum/samples/`. Tests that exercised the product were kept and rewritten to check behaviour. Commit `bd7b90e` still holds the folder in full.
 - Replace nine browser scripts with one, `tests/browser.js`, which runs the current page.
 - Mark the earlier planning documents as history. The system no longer reads or follows them.

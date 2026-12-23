@@ -3,19 +3,23 @@
 Every problem here is invented by the test. The rule is hidden from the solver, and a found rule only
 counts if it is right on new cases and if the second interpreter gives the same results.
 """
+import gc
 import gzip
 import json
 import math
 import os
+import pickle
 import random
 import time
+import tracemalloc
 import unittest
+import weakref
 from decimal import Decimal as D
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bridge.eic import learning, practice, search, second, steps, tactics, trust, understand as U  # noqa: F401  (tactics registers itself)
+from bridge.eic import learning, practice, search, second, steps, tactics, trust, understand as U, workers
 from bridge.eic.language import attempt
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
@@ -310,7 +314,7 @@ class Memory(unittest.TestCase):
         return Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [rule(x, y) for x, y in zip(a, b)], "int", (("int", 1, 3), ("int", 2, 4)))
 
     def test_unfinished_work_shares_one_allowance_and_goes_on_after_losing_its_place(self):
-        with patch.object(search, "ROOM", 1):
+        with patch.multiple(search.Shelf, full=1, room=1):
             first, rule = Solver(), self.goal(1, lambda x, y: x * y - x + 2)
             first.bank(first.node(rule), 1e18, 6)
             begun = first.node(rule).bank.space
@@ -321,6 +325,75 @@ class Memory(unittest.TestCase):
             self.assertEqual(sum(len(s.shelf.held) for s in (first, *others)), 4)       # the four used last
             self.assertIsNone(first.node(rule).bank.space)
             self.assertTrue(first.solve(rule, 10))                                      # what was dropped is explored again
+
+    def test_dropped_work_is_freed_at_once(self):
+        """Half-finished steps point back at what they work on. Left to the garbage collector, they pile up until the worker dies."""
+        gc.disable()
+        try:
+            with patch.multiple(search.Shelf, full=1, room=1):
+                solver, spaces = Solver(), []
+                for i in range(6):
+                    goal = self.goal(i, lambda x, y: x * y - x + 2)
+                    solver.bank(solver.node(goal), 0, 9)                                # no time at all: it stops halfway
+                    spaces.append(weakref.ref(solver.node(goal).bank.space))
+                self.assertEqual(sum(s() is not None for s in spaces), 4)
+            solver.solve(self.goal(7, lambda x, y: x * y - x + 2), 0.3)
+            nodes = [weakref.ref(n.bank) for n in solver.nodes.values() if n.bank]
+            solver.close()
+            self.assertEqual([r for r in (*spaces, *nodes) if r() is not None], [])
+        finally:
+            gc.enable()
+
+    def test_the_allowance_follows_the_room_there_really_is(self):
+        felt = iter([0, 1, 1, 1, 2, 5, 5])
+        with patch.multiple(search.Shelf, full=100.0, room=100.0, short=0, pressure=classmethod(lambda cls: next(felt))):
+            rooms = []
+            for _ in range(7):
+                search.Shelf.trim()
+                rooms.append(search.Shelf.room)
+        self.assertEqual(rooms[0], 100)
+        self.assertLess(rooms[1], rooms[0])                 # less than there was: give way
+        self.assertGreater(rooms[3], rooms[1])              # no worse than before: grow back
+        self.assertLess(rooms[4], rooms[3])
+        self.assertLessEqual(rooms[6], rooms[5])            # all but gone: go on giving way
+        self.assertGreaterEqual(rooms[6], 5)
+
+    def test_running_out_of_memory_costs_the_attempt_and_not_the_worker(self):
+        def greedy(task):
+            raise MemoryError
+        kept = Solver()
+        with patch.dict(workers.JOBS, {"greedy": greedy, "fine": lambda task: task["value"]}), patch.dict(workers.KEPT, {"earlier": kept}):
+            kept.solve(self.goal(3, lambda x, y: x + y), 1)
+            self.assertEqual(pickle.loads(workers.perform({"do": "greedy"})), ("failed", "memory ceiling reached"))
+            self.assertEqual((len(workers.KEPT), len(kept.nodes)), (0, 0))
+            self.assertEqual(pickle.loads(workers.perform({"do": "fine", "value": 7})), ("done", 7))
+            self.assertIn("KeyError", pickle.loads(workers.perform({"do": "fine"}))[1])
+
+    def test_workers_share_what_the_machine_has(self):
+        for total, cores, size in ((8e9, 8, 3), (16e9, 4, 4), (64e9, 16, 8), (2e9, 4, 2)):
+            with self.subTest(total=total, cores=cores), patch.object(workers, "available", lambda: 0.6 * total), patch.object(workers.os, "cpu_count", lambda: cores):
+                crew = workers.Crew()
+                try:
+                    self.assertEqual(crew.size, size)
+                    self.assertTrue(workers.LEAST <= crew.memory <= 3e9)
+                    self.assertTrue(crew.memory == workers.LEAST or crew.size * crew.memory <= 0.6 * total + 1)
+                finally:
+                    crew.close()
+
+    def test_what_came_before_an_item_is_written_out_only_when_looked_at(self):
+        """An answer of some thousand items has millions of items in its beginnings."""
+        items = tuple(range(3000))
+        tracemalloc.start()
+        try:
+            goal = Goal(("n",), {"n": "int"}, {"n": list(range(1, 13))}, [items] * 12, ("list", "int"))
+            solver = Solver(only=("grow_list",))
+            solver.solve(goal, 0.5)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+            solver.close()
+        self.assertLess(peak, 150e6)
+        self.assertEqual([tactics.Before("abc", 4)[j] for j in range(4)], [("abc"[:j], j) for j in range(4)])
 
 
 class Library(unittest.TestCase):

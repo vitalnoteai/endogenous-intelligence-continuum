@@ -60,6 +60,7 @@ class Request(Inputs):
     regarding: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$", title="Earlier request", description="The id of an earlier request, to look at it again, answer its question or report what happened.")
     outcome: Outcome | None = Field(default=None, description="What really happened with the answer to the earlier request.")
     settle: bool = Field(default=False, description="Answer the earlier request with the best method so far, even if it is not yet well supported.")
+    stop: bool = Field(default=False, description="Stop working on the earlier request. What it taught is kept, and you can take it up again later.")
     wait_seconds: float = Field(default=20, ge=0, le=300, description="How long to wait before returning. Work continues afterwards either way.")
     within_seconds: float | None = Field(default=None, ge=0, le=3600, description="How long you are prepared to wait in all, if that is longer than this call. EIC answers or says what is missing before then. "
                                                                               "Sent about an earlier request with nothing else, it asks EIC to go on looking for that long.")
@@ -73,6 +74,8 @@ class Request(Inputs):
             raise ValueError("Send either a new request or a reply about an earlier one.")
         if self.outcome and not self.regarding:
             raise ValueError("An outcome belongs to an earlier request.")
+        if self.stop and (not self.regarding or self.examples or self.outcome or self.settle or self.data is not None):
+            raise ValueError("Stopping concerns an earlier request, and nothing else can be sent with it.")
         return self
 
 
@@ -82,6 +85,8 @@ def words(view):
         return view["answer"] if view["answer"].strip() else "(an empty answer)"
     if view["question"]:
         return view["question"]
+    if view["status"] == "stopped":
+        return "Stopped. Nothing more is being done for this request. What it taught me is kept."
     return "I am still working on this. Ask again with this request's id, or wait longer."
 
 
@@ -89,6 +94,8 @@ def request(args):
     m = mind(args.project)
     examples, times = [(e.request, e.answer) for e in args.examples], {"wait": args.wait_seconds, "within": args.within_seconds}
     if args.regarding:
+        if args.stop:
+            return finish(m.stop(args.regarding))
         if args.outcome:
             view = m.report(args.regarding, args.outcome.correct, args.outcome.answer)
         if examples:
@@ -101,6 +108,10 @@ def request(args):
             view = m.follow(args.regarding, **times)
     else:
         view = m.ask(args.request, examples, data=args.data, public=args.public_sources, **times)
+    return finish(view)
+
+
+def finish(view):
     basis = view["basis"] or {}
     limits = list(basis.get("limitations", []))
     if view["status"] == "delivered" and not basis.get("skill"):

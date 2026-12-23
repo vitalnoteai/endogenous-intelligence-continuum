@@ -39,6 +39,10 @@ async function conversation(page) {
   await page.click('.turn.now [data-action=choose]', { timeout: 20000 });
   check((await page.textContent('#thread h1')).includes('Bar chart'), 'plain words lead to the skill that fits');
   await page.click('[data-action=ask]'); await page.waitForSelector('#say');
+  await page.fill('#say', 'How many lanterns does a crew of 7 need by night 12?'); await page.keyboard.press('Enter');
+  await page.click('.turn.now [data-action=stop]', { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelector('.turn.now .reply')?.textContent.startsWith('Stopped'), null, { timeout: 10000 });
+  check(true, 'work on a request ends when the person says stop');
 }
 
 async function skill(page, name, width) {

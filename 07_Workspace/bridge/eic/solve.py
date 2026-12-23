@@ -85,6 +85,14 @@ class Solver:
         self.precedents, self.proved = tuple(precedents), []       # rules from earlier kinds of request, and those found in this one
         self.depth = 0
 
+    def close(self):
+        """Let go of everything at once. Paused work and what it works on hold on to each other, and would linger."""
+        for node in self.nodes.values():
+            node.memory.clear()
+            node.bank = None
+        self.nodes.clear()
+        self.shelf.clear()
+
     # -------------------------------------------------- shared services for tactics
 
     def node(self, goal):
@@ -104,9 +112,9 @@ class Solver:
             node.bank.grow(deadline, top)
         return node.bank
 
-    def explore(self, goal, judged, cap=250000, leaves=()):
+    def explore(self, goal, judged, cap=250000):
         """What can be made from a goal's quantities, priced by how `judged` looks. Work already done on the same quantities is reused."""
-        return Bank(goal, self.prices(judged), self.library, leaves, cap, self.signatures, self.shelf)
+        return Bank(goal, self.prices(judged), self.library, cap, self.signatures, self.shelf)
 
     def check(self):
         if self.stop and self.stop():

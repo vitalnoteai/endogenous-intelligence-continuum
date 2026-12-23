@@ -21,7 +21,8 @@ from .values import near, typeof, weight
 
 LONG = 1500
 MASS = 8_000_000        # stored items in one space
-ROOM = 80_000_000       # stored items in one process, about 800 megabytes
+ROOM = 80_000_000       # stored items in one process, at about ITEM bytes each
+ITEM = 12
 
 
 LEAST = 10              # rows a search always looks at, however much each one says
@@ -195,7 +196,7 @@ class Space:
     It knows nothing of any goal, so every goal asked about the same quantities can draw on it.
     """
 
-    def __init__(self, names, kinds, columns, consts, costs, prices, library, signatures, leaves=(), cap=250000):
+    def __init__(self, names, kinds, columns, consts, costs, prices, library, signatures, cap=250000):
         self.prices, self.library, self.signatures = prices, library, signatures
         self.levels, self.seen, self.level, self.total, self.cap = {}, {}, 0, 0, cap
         self.tried, self.plan, self.mass, self.users, self.used = 0, None, 0, [], 0
@@ -205,8 +206,12 @@ class Space:
             self.add(kinds[n], costs.get(n, 2 if len(names) < 6 else 3), column, ("var", n))
         for kind, value, price in consts:
             self.add(kind, price, (value,) * width, ("const", value))
-        for kind, price, values, expr in leaves:
-            self.add(kind, price, values, expr)
+
+    def release(self):
+        """Take this space away from everyone who draws on it. They explore again if they still need to."""
+        for bank in self.users:
+            bank.space = None
+        self.users, self.work = [], None        # paused work points back here, and would keep all of this alive
 
     def add(self, kind, price, values, expr):
         seen = self.seen.get(kind)
@@ -376,9 +381,14 @@ class Shelf:
     """Explored spaces kept for reuse within one investigation.
 
     All investigations in a process share one allowance. What has gone unused longest is dropped first,
-    whichever investigation it belongs to, and is explored again if anyone still needs it.
+    whichever investigation it belongs to, and is explored again if anyone still needs it. The allowance
+    rests on an estimate, so it follows the room there really is: down at once whenever that has shrunk,
+    and slowly back up. What has shrunk counts, not what is left, because memory once given up stays with
+    the process and is used again.
     """
     every, clock = WeakSet(), count()
+    full = room = ROOM
+    spare = short = 0   # bytes that should stay free in this process, 0 where nothing limits it; and how far below that it is
 
     def __init__(self):
         self.held = {}
@@ -392,31 +402,40 @@ class Shelf:
         self.trim()
         return space
 
-    @staticmethod
-    def trim(most=400):
-        spaces = [(s.used, s.mass, shelf, key) for shelf in list(Shelf.every) for key, s in shelf.held.items()]
+    @classmethod
+    def pressure(cls):
+        """0 when the spare memory can be had, 1 when only half of it can, and so on to 5. It is asked for and given straight back."""
+        for level in range(5):
+            try:
+                bytes(cls.spare >> level)       # unlike bytearray, this does not touch what it asks for
+                return level
+            except MemoryError:
+                pass
+        return 5
+
+    @classmethod
+    def trim(cls, most=400):
+        spaces = [(s.used, s.mass, shelf, key) for shelf in list(cls.every) for key, s in shelf.held.items()]
         mass, number = sum(s[1] for s in spaces), len(spaces)
-        if mass <= ROOM and number <= most:
+        before, cls.short = cls.short, cls.pressure()
+        cls.room = max(0.05 * cls.full, 0.7 * min(mass, cls.room)) if cls.short > before or cls.short == 5 else min(cls.full, 1.01 * cls.room)
+        if mass <= cls.room and number <= most:
             return
         for _, size, shelf, key in sorted(spaces, key=lambda s: s[0])[:-4]:
-            old = shelf.held.pop(key)
-            for bank in old.users:
-                bank.space = None
-            old.users = []
+            shelf.held.pop(key).release()
             mass, number = mass - size, number - 1
-            if mass <= 0.9 * ROOM and number <= 0.9 * most:
+            if mass <= 0.9 * cls.room and number <= 0.9 * most:
                 return
 
     def clear(self):
-        for space in self.held.values():
-            space.users = []
-        self.held.clear()
+        while self.held:
+            self.held.popitem()[1].release()
 
 
 class Bank:
     """What one goal can draw on: a space of behaviours, and those in it that give the wanted result."""
 
-    def __init__(self, goal, prices=None, library=None, leaves=(), cap=250000, signatures=None, shelf=None):
+    def __init__(self, goal, prices=None, library=None, cap=250000, signatures=None, shelf=None):
         self.goal, self.shelf = goal, shelf
         chosen, rest = goal.view
         self.rows = [*chosen, *rest]
@@ -425,17 +444,17 @@ class Bank:
         self.target = () if self.free else tuple(goal.out[i] for i in chosen)
         self.approx = _has_decimal(goal.kind)
         self.hits, self.read = [], {}
-        self.made = (prices or {}, library or {}, tuple(leaves), cap, signatures or {})
+        self.made = (prices or {}, library or {}, cap, signatures or {})
         self.space = None
         self.open()
 
     def open(self):
         """Find or start the space for these quantities."""
         if self.space is None:
-            goal, (prices, library, leaves, cap, signatures) = self.goal, self.made
+            goal, (prices, library, cap, signatures) = self.goal, self.made
             columns = tuple(tuple(goal.columns[n][i] for i in self.rows) for n in goal.names)
-            make = lambda: Space(goal.names, goal.kinds, columns, goal.consts, goal.costs, prices, library, signatures, leaves, cap)
-            if self.shelf is None or leaves:
+            make = lambda: Space(goal.names, goal.kinds, columns, goal.consts, goal.costs, prices, library, signatures, cap)
+            if self.shelf is None:
                 self.space = make()
             else:
                 key = (goal.names, tuple(goal.kinds[n] for n in goal.names), columns, goal.consts, tuple(sorted(goal.costs.items())), goal.kind, cap)

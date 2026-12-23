@@ -77,7 +77,7 @@ STANDARDS = {
         ("Robustness", "Uneven typing, layouts never met, broken parts, misleading experience", ["test_eic_learning.Wording.test_", ASK + "a_request_laid_out_like_no_example", FAULTS, JUDGE + "poisoned_judgement", "?independence"], ""),
         ("Transparency", "Every answer shows its method, evidence, rivals and record", [ASK + "the_state_says", ASK + "a_rule_that_is_usually_right", "?calibration"], ""),
         ("User controllability", "The person can settle, correct, supply data or refuse outside sources", [DOOR + "a_person_can_settle", SKILLS + "a_refuted_skill_answer", SKILLS + "plain_words"], ""),
-        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives"], "There is no button that halts one investigation. Stopping the program halts them all."),
+        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives", ASK + "a_person_can_stop_a_request"], ""),
         ("Societal and ethical risk mitigation", "Runs on one machine; outside services need the person's consent for each request", [DOOR + "outside_services_need_consent"], "No study of effects on people has been made."),
     ]),
     "NIST AI RMF 1.0, the subcategories this work touches": ("[Core text](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). NIST published a draft successor, "

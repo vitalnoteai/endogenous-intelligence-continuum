@@ -126,10 +126,23 @@ class Mind:
         self.reopen(request, within or wait)
         return self.follow(rid, wait)
 
+    def stop(self, rid):
+        """The person has changed their mind. Nothing more is done for this request, and what it taught is kept."""
+        request = self._request(rid)
+        if request["status"] in ("open", "waiting"):
+            with self.state.together():
+                self.state.set("request", rid, status="stopped", deadline=0, change={"missing": "Nothing more is being done, as you asked."})
+                self.state.db.execute("UPDATE question SET status='withdrawn' WHERE request=? AND status='open'", (rid,))
+                self.state.event("stopped", rid)
+            self.awaken()
+        elif request["status"] != "stopped":
+            raise ValueError("There is nothing to stop. This request has been answered.")
+        return self.view(rid)
+
     def reopen(self, request, wait):
         self.faults.pop(request["id"], None)
         with self.state.together():
-            if request["status"] in ("open", "waiting"):
+            if request["status"] in ("open", "waiting", "stopped"):
                 self.state.set("request", request["id"], status="open", deadline=time() + max(wait, 5))
             self.state.db.execute("UPDATE question SET status='answered' WHERE request=? AND status='open'", (request["id"],))
         self.awaken()
@@ -172,7 +185,7 @@ class Mind:
         """Wait for something worth telling the person. With a time of its own, a request that waits for an answer is worked on again."""
         self.start()
         end, request = monotonic() + wait, self._request(rid)
-        if within and request["status"] == "waiting":
+        if within and request["status"] in ("waiting", "stopped"):
             if request["kind"]:
                 self.state.set("kind", request["kind"], spent=0.0)
                 self.faults.pop(request["kind"], None)
@@ -358,6 +371,8 @@ class Mind:
                 self.skill_failed(work.subject, work.stage, str(error).split(" | ")[0])
             self.settle(work, False)
             return
+        if work.action in ("deliver", "use skill") and self._request(work.subject)["status"] == "stopped":
+            return                              # the person stopped it while this ran
         self.settle(work, work.finish(future.result()))
 
     def settle(self, work, success):
@@ -1126,6 +1141,8 @@ class Mind:
         return []
 
     def pose(self, request, gap):
+        if self._request(request["id"])["status"] == "stopped":
+            return False
         wanted = max(2, min(40, gap.get("wanted", {}).get("examples", 6))) if gap["type"] != "fault" else 0
         about = " that include it" if len(gap.get("wanted", {}).get("about") or ()) == 1 else " that include them" if gap.get("wanted", {}).get("about") else ""
         text = gap["detail"] if not wanted else gap["detail"] + f" Please show me about {wanted} {'worked' if self.brief(request['kind']).known < 4 else 'more worked'} examples{about}: the request and its right answer."
@@ -1402,7 +1419,7 @@ class Mind:
     def overview(self):
         s = self.state
         policy = s.policy() or {}
-        return {"requests": {k: s.count("request", "status=?", (k,)) for k in ("open", "waiting", "delivered", "confirmed", "refuted", "recheck")},
+        return {"requests": {k: s.count("request", "status=?", (k,)) for k in ("open", "waiting", "delivered", "confirmed", "refuted", "recheck", "stopped")},
                 "kinds": s.count("kind"), "examples": s.count("evidence", "valid=1"),
                 "capabilities": {k: s.count("capability", "status=?", (k,)) for k in ("qualified", "provisional", "fallible", "withdrawn", "rejected", "replaced")},
                 "shared parts": [{"name": o["name"], "what": o["phrase"], "uses": o["uses"]} for o in s.find("operation", "status='active'", order="created")],

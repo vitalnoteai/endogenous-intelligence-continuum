@@ -418,6 +418,26 @@ class Asking(Session):
         self.mind.gates()
         self.assertTrue(list(scholar.improving()))          # and it goes on as soon as nobody waits
 
+    def test_a_person_can_stop_a_request_and_take_it_up_again(self):
+        """Stopping ends the work on it. What it taught is kept, and later examples bring it back to life."""
+        state, unknown = self.mind.state, lambda a, b: self.rng.randint(0, 10 ** 6)
+        view = self.mind.ask(dose(self.rng, unknown)[0], self.shown(unknown), wait=2)
+        self.assertIn(view["status"], ("open", "waiting"))
+        self.assertEqual((self.mind.stop(view["id"])["status"], self.mind.stop(view["id"])["question"]), ("stopped", None))
+        for _ in range(100):                                    # work already under way may finish, and must not bring the request back
+            if not self.mind.running:
+                break
+            time.sleep(0.2)
+        self.assertEqual((self.mind.unsolved(), dict(self.mind.running)), ([], {}))
+        self.assertEqual(state.get("request", view["id"])["status"], "stopped")
+        self.assertEqual(len(state.examples(state.get("request", view["id"])["kind"])), 16)
+        again = self.mind.follow(view["id"], 1, within=5)
+        self.assertIn(again["status"], ("open", "waiting"))
+        load = lambda a, b: (f"Stack crates of {a} and {b} kilos. What is the load?", str(a + b))
+        done = self.mind.ask(load(31, 8)[0], [load(self.rng.randint(2, 60), self.rng.randint(2, 60)) for _ in range(12)], wait=40)
+        self.assertEqual(done["answer"], "39")
+        self.assertRaises(ValueError, self.mind.stop, done["id"])       # answered, so there is nothing to stop
+
     def test_says_so_when_it_cannot_and_keeps_the_request(self):
         noise = [(f"What came of drum {i}?", str(self.rng.randint(0, 10 ** 6))) for i in self.rng.sample(range(1000), 12)]
         view = self.mind.ask("What came of drum 5000?", noise, wait=3)
@@ -527,7 +547,8 @@ class Door(unittest.TestCase):
                 pathway.close()
 
     def test_the_entry_checks_what_it_is_given(self):
-        for bad in ({}, {"request": "  "}, {"regarding": "nope"}, {"request": "Add 1 and 2", "regarding": "0" * 32}, {"request": "x", "outcome": {"correct": True}}):
+        for bad in ({}, {"request": "  "}, {"regarding": "nope"}, {"request": "Add 1 and 2", "regarding": "0" * 32}, {"request": "x", "outcome": {"correct": True}},
+                    {"request": "x", "stop": True}, {"regarding": "0" * 32, "stop": True, "settle": True}):
             with self.subTest(bad=bad), self.assertRaises(Exception) as caught:
                 registry.execute("eic.request", bad)
             self.assertNotIsInstance(caught.exception, (AttributeError, TypeError, KeyError))

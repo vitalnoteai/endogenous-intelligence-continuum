@@ -37,6 +37,19 @@ def fresh(goal, *stems):
     return tuple(f"{s}{level or ''}" for s in stems)
 
 
+class Before:
+    """What stood before each of the first `count` places of a sequence, written out only where it is looked at."""
+
+    def __init__(self, items, count):
+        self.items, self.count = items, count
+
+    def __len__(self):
+        return self.count
+
+    def __getitem__(self, j):
+        return self.items[:j], j
+
+
 def spread(goal, bank, groups, names, kinds, outs, kind, limit=360):
     """A goal with one row per item of each case.
 
@@ -45,9 +58,9 @@ def spread(goal, bank, groups, names, kinds, outs, kind, limit=360):
     """
     known, unknown = [], []
     for r, items in enumerate(groups):
-        for j, values in enumerate(items):
+        for j in range(len(items)):
             y = outs[r][j] if r < bank.m and outs[r] is not None else None
-            (known if y is not None else unknown).append((bank.rows[r], values, y))
+            (known if y is not None else unknown).append((r, j, y))
     if not known:
         return None
     if len(known) > limit:
@@ -59,12 +72,12 @@ def spread(goal, bank, groups, names, kinds, outs, kind, limit=360):
         known = keep + [rest[int(i * len(rest) / room)] for i in range(min(room, len(rest)))]
     unknown = unknown[:: max(1, len(unknown) // 24)][:24]
     rows, seen = [], set()
-    for row in known:
-        key = (row[0], row[1])
+    for r, j, y in known:
+        key = (bank.rows[r], groups[r][j])
         if key not in seen:
             seen.add(key)
-            rows.append(row)
-    rows += unknown
+            rows.append((*key, y))
+    rows += [(bank.rows[r], groups[r][j], y) for r, j, y in unknown]
     columns = {n: [values[i] for _, values, _ in rows] for i, n in enumerate(names)}
     for n in goal.names:
         columns[n] = [goal.columns[n][r] for r, _, _ in rows]
@@ -522,9 +535,8 @@ def grow_list(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 6)
     done, index = fresh(goal, "d", "i")
-    groups = [[(ys[:j], j) for j in range(len(ys))] for ys in bank.target]
-    item = spread(goal, bank, groups, (done, index), (goal.kind, "int"), [tuple(ys) for ys in bank.target], goal.kind[1])
-    halt = spread(goal, bank, [[(ys[:j], j) for j in range(len(ys) + 1)] for ys in bank.target], (done, index), (goal.kind, "int"),
+    item = spread(goal, bank, [Before(ys, len(ys)) for ys in bank.target], (done, index), (goal.kind, "int"), [tuple(ys) for ys in bank.target], goal.kind[1])
+    halt = spread(goal, bank, [Before(ys, len(ys) + 1) for ys in bank.target], (done, index), (goal.kind, "int"),
                   [tuple(j == len(ys) for j in range(len(ys) + 1)) for ys in bank.target], "bool")
     if item is None or halt is None:
         return

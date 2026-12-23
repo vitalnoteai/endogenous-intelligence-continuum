@@ -4,6 +4,7 @@ Each worker holds its own memory ceiling and time limit, so a runaway search cos
 never the system. Workers keep unfinished investigations and continue them when asked again.
 Messages are pickled over private pipes between processes this program starts itself.
 """
+import gc
 import os
 import pickle
 import random
@@ -12,13 +13,29 @@ import subprocess
 import sys
 from collections import OrderedDict
 from concurrent.futures import Future
+from contextlib import closing
 from pathlib import Path
 from queue import Queue
 from threading import Lock, Thread
 from time import monotonic
 
-MEMORY = 1_800_000_000
+LEAST = 1_500_000_000       # bytes a worker needs to be of use
 HOME = Path(__file__).resolve().parents[2]
+
+
+def available():
+    """Bytes this machine, or the container it runs in, can give to all workers together. The rest is left to everything else."""
+    have = []
+    try:
+        have.append(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"))
+    except (AttributeError, ValueError, OSError):
+        have.append(8 * 10 ** 9)
+    for limit in ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"):
+        try:
+            have.append(int(Path(limit).read_text()))
+        except (OSError, ValueError):
+            pass
+    return 0.6 * min(have)
 
 
 # ---------------------------------------------------------------- inside a worker
@@ -49,9 +66,8 @@ def investigate(task):
         solver = KEPT[key] = Solver(policy=None if explore else judgement, library=task["library"], signatures=task["signatures"],
                                     words=task["words"], floor=1.0 if explore else 0.25, precedents=() if explore else task.get("precedents", ()))
         solver.passes = 0
-        while len(KEPT) > 6:
-            KEPT.popitem(last=False)[1].shelf.clear()
     KEPT.move_to_end(key)
+    relieve(6)
     reflect.SECONDS[0] = 1.2
     start, seconds = monotonic(), task["seconds"]
     found, guesses, piece = [], [], max(0.2, seconds / 6)
@@ -94,9 +110,9 @@ def practise(task):
             made = practice.varied(rng, composer)
             if made:
                 goal, seconds, only = made
-                solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"], only=only)
-                tried, solved = tried + 1, solved + bool(solver.solve(goal, seconds))
-                out += practice.lessons(solver)
+                with closing(Solver(policy=judgement, library=task["library"], signatures=task["signatures"], only=only)) as solver:
+                    tried, solved = tried + 1, solved + bool(solver.solve(goal, seconds))
+                    out += practice.lessons(solver)
             continue
         made = practice.problem(rng, composer, task["memory"])
         if not made:
@@ -105,9 +121,9 @@ def practise(task):
         program = practice.shortest(goal, program)
         if program[0] == "var" or practice.count_nodes(program) < 4:
             continue
-        solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"])
-        tried, solved = tried + 1, solved + bool(solver.solve(goal, 0.5))
-        out += practice.lessons(solver)
+        with closing(Solver(policy=judgement, library=task["library"], signatures=task["signatures"])) as solver:
+            tried, solved = tried + 1, solved + bool(solver.solve(goal, 0.5))
+            out += practice.lessons(solver)
     return {"lessons": out, "tried": tried, "solved": solved}
 
 
@@ -123,10 +139,10 @@ def trial(task):
     from .solve import Solver
     judgement, out = judge(task), []
     for goal, spoken in task["goals"]:
-        solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"], words=spoken)
-        start = monotonic()
-        solved = solver.solve(goal, task["seconds"])
-        out.append((bool(solved), monotonic() - start))
+        with closing(Solver(policy=judgement, library=task["library"], signatures=task["signatures"], words=spoken)) as solver:
+            start = monotonic()
+            solved = solver.solve(goal, task["seconds"])
+            out.append((bool(solved), monotonic() - start))
     return out
 
 
@@ -196,8 +212,33 @@ def native(task):
 JOBS = {f.__name__: f for f in (investigate, practise, fit, trial, apply, read, compress, native)}
 
 
-def _send(pipe, value):
-    body = pickle.dumps(value, protocol=5)
+def relieve(most):
+    """Give up the unfinished work that has waited longest while there is too much of it, or while memory is all but gone
+    after the shelf has given all it can."""
+    from .search import Shelf
+    while len(KEPT) > most or len(KEPT) > 1 and Shelf.room <= 0.05 * Shelf.full and Shelf.pressure() == 5:
+        KEPT.popitem(last=False)[1].close()
+
+
+def perform(task):
+    """One job and its packed reply. Running out of memory costs the attempt and the unfinished work kept here, never the worker."""
+    try:
+        try:
+            return pickle.dumps(("done", JOBS[task["do"]](task)), protocol=5)
+        except MemoryError:
+            raise
+        except Exception as error:      # reported to the controller, which records it against the attempt
+            import traceback
+            return pickle.dumps(("failed", f"{type(error).__name__}: {error} | {traceback.format_exc()[-600:]}"), protocol=5)
+    except MemoryError:
+        pass                            # only once this handler ends is everything the failed work held let go
+    while KEPT:
+        KEPT.popitem()[1].close()
+    gc.collect()
+    return pickle.dumps(("failed", "memory ceiling reached"), protocol=5)
+
+
+def _send(pipe, body):
     pipe.write(struct.pack("<Q", len(body)) + body)
     pipe.flush()
 
@@ -213,15 +254,18 @@ def _receive(pipe):
     return pickle.loads(body)
 
 
-def serve():
+def serve(memory):
+    from .search import ITEM, Shelf
     outgoing, incoming = os.fdopen(os.dup(1), "wb"), sys.stdin.buffer
     sys.stdout = sys.stderr
     os.dup2(2, 1)
     try:
         import resource
-        resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY))
+        resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+        Shelf.spare = memory // 8
     except (ImportError, ValueError, OSError):
         pass
+    Shelf.full = Shelf.room = (memory - LEAST // 2) // ITEM
     sys.setrecursionlimit(3000)
     while True:
         try:
@@ -229,17 +273,7 @@ def serve():
         except (EOFError, OSError):
             return
         try:
-            reply = ("done", JOBS[task["do"]](task))
-        except MemoryError:
-            KEPT.clear()
-            reply = ("failed", "memory ceiling reached")
-        except Exception as error:      # reported to the controller, which records it against the attempt
-            import traceback
-            reply = ("failed", f"{type(error).__name__}: {error} | {traceback.format_exc()[-600:]}")
-        try:
-            _send(outgoing, reply)
-        except (pickle.PicklingError, TypeError, AttributeError) as error:
-            _send(outgoing, ("failed", repr(error)))
+            _send(outgoing, perform(task))
         except OSError:                 # the controller has gone; so must this worker
             os._exit(0)
 
@@ -247,15 +281,15 @@ def serve():
 # ---------------------------------------------------------------- the controller's side
 
 class Worker:
-    def __init__(self, index):
-        self.index, self.queue, self.busy, self.keys, self.restarts = index, Queue(), False, OrderedDict(), 0
+    def __init__(self, index, memory):
+        self.index, self.memory, self.queue, self.busy, self.keys, self.restarts = index, memory, Queue(), False, OrderedDict(), 0
         self.process, self.closed = None, False
         self.thread = Thread(target=self._run, daemon=True, name=f"eic-worker-{index}")
         self.thread.start()
 
     def _start(self):
         env = dict(os.environ, PYTHONPATH=str(HOME), OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
-        self.process = subprocess.Popen([sys.executable, "-B", "-m", "bridge.eic.workers"], cwd=HOME, env=env,
+        self.process = subprocess.Popen([sys.executable, "-B", "-m", "bridge.eic.workers", str(self.memory)], cwd=HOME, env=env,
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
     def _run(self):
@@ -271,7 +305,7 @@ class Worker:
                     self._start()
                 process = self.process
                 Thread(target=self._watch, args=(process, future, limit), daemon=True).start()
-                _send(process.stdin, task)
+                _send(process.stdin, pickle.dumps(task, protocol=5))
                 status, value = _receive(process.stdout)
                 outcome = value if status == "done" else RuntimeError(value)
             except (EOFError, OSError, ValueError, pickle.UnpicklingError):
@@ -307,8 +341,10 @@ class Crew:
     """A few workers. Repeated work on one subject returns to the worker that remembers it."""
 
     def __init__(self, size=None):
-        self.size = size or max(2, min(8, os.cpu_count() or 2))
-        self.workers, self.lock, self.pressed = [Worker(i) for i in range(self.size)], Lock(), {}
+        room = available()
+        self.size = size or max(2, min(8, os.cpu_count() or 2, int(room // LEAST)))
+        self.memory = int(min(3 * 10 ** 9, max(LEAST, room / self.size)))
+        self.workers, self.lock, self.pressed = [Worker(i, self.memory) for i in range(self.size)], Lock(), {}
 
     def idle(self, short=False):
         """Free workers. The first is kept for short work, so an answer never queues behind an investigation."""
@@ -353,4 +389,4 @@ class Crew:
 
 
 if __name__ == "__main__":
-    serve()
+    serve(int(sys.argv[1]))

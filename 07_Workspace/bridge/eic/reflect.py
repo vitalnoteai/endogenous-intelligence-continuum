@@ -5,6 +5,7 @@ then differs from request to request, so the answer is a small investigation of 
 same solver under a tight limit and remembered by its content.
 """
 from collections import OrderedDict
+from contextlib import closing
 from time import monotonic
 
 from .values import fill, known, typeof, unify
@@ -63,14 +64,12 @@ def investigate(pairs, query, library=None):
     if isinstance(given, tuple) and given[0] == "list":
         columns["k"], kinds["k"] = [len(a) for a in columns["q"]], "int"
     goal = Goal(tuple(columns), kinds, columns, [b for _, b in pairs], wanted, (("int", 0, 3), ("int", 1, 3), ("int", 2, 4)))
-    solver = Solver(policy=POLICY[0], library=library or {})
     INSIDE[0] += 1
     try:
-        end, found = monotonic() + SECONDS[0], []
-        found = solver.solve(goal, SECONDS[0])
+        with closing(Solver(policy=POLICY[0], library=library or {})) as solver:
+            best = min(solver.solve(goal, SECONDS[0]), key=lambda s: s.bits, default=None)
     finally:
         INSIDE[0] -= 1
-    best = min(found, key=lambda s: s.bits) if found else None
     if best is None:
         return None
     ok, value = attempt(best.expr, goal.env(goal.known), library)
