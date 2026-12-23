@@ -11,7 +11,7 @@ from time import monotonic
 from . import constrain, steps
 from .language import FAULTS, attempt, bits
 from .search import Solution, arithmetic, agree, past
-from .solve import resume, shares, tactic
+from .solve import shares, tactic
 from .values import weight
 
 INTS = ((0, 3), (1, 3), (2, 4))
@@ -1048,11 +1048,10 @@ def fill_blanks(solver, node, deadline):
                                       for k in g.kinds.values()) or any(k == ("list", g.kind) for k in g.kinds.values()),
         "learn the rule from the examples inside the request itself")
 def own_examples(solver, node, deadline):
-    goal = node.goal
     if solver.depth > 1:
         node.closed.add("own_examples")
         return
-    yield from resume(node, "own_examples", lambda: pairings(goal), deadline)
+    yield from pairings(node.goal)          # proposed anew each time, because judging them may take more than one turn
 
 
 def pairings(goal):

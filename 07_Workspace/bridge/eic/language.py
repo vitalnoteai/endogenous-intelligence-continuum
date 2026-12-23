@@ -937,7 +937,7 @@ FAULTS = (ValueError, TypeError, IndexError, KeyError, ZeroDivisionError, Overfl
 
 def reason(error):
     """Why a program has no value for some case, in words a person can use."""
-    if isinstance(error, Undefined):
+    if isinstance(error, (Undefined, reflect.NoRule)):
         return str(error)
     if isinstance(error, (ZeroDivisionError, DivisionByZero)):
         return "it would have to divide by zero"

@@ -36,6 +36,7 @@ FALLIBLE = 0.75                     # the same, for a method already known to be
 TESTED = 0.8                        # an answer is called tested only when its method passed every test and EIC is at least this sure of it
 SLOW = 0.5                          # seconds the controller may take over one step of its own. Whatever takes longer belongs with a worker
 GRACE = 4.0                         # seconds a waiting person gives the search for something better than a fallible method
+AWAITED = 0.3                       # seconds that work someone waits for may stand in line before a search pauses for it
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
 DONE = ("delivered", "confirmed", "refuted", "recheck")
 
@@ -93,6 +94,7 @@ class Mind:
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
         self.at, self.faults = None, {}             # what is in hand, and what has failed: {thing: (times, set aside until)}
         self.slowest = {}                           # the longest each kind of step has held everyone up
+        self.stuck = None                           # since when work that someone waits for has found every worker busy
 
     # ================================================== the person's side
 
@@ -391,9 +393,12 @@ class Mind:
         for w in options:
             w.chance = w.chance if w.chance is not None else self.chance(w)
             w.value = w.chance * w.worth / max(w.seconds, 0.05) + 0.02 * max(0.0, self.field.benefit(w.action))
-        began = 0
+        began, stuck = 0, None
         for w in sorted(options, key=lambda w: -w.value):
-            if w.action in closed or (w.task is not None and not self.crew.idle(w.short)):
+            if w.action in closed:
+                continue
+            if w.task is not None and not self.crew.idle(w.short):
+                stuck = stuck or (w if self.awaited(w) else None)
                 continue
             w.before, w.started, self.at = margins, monotonic(), w.subject
             if w.task is None:
@@ -408,6 +413,7 @@ class Mind:
                 began += 1
         self.at = "hasten"
         if self.able(self.at):
+            self.make_way(stuck)
             self.hasten()
         if self.cycles % 300 == 0:
             self.remember()
@@ -419,6 +425,26 @@ class Mind:
         self.slowest[step] = max(took, self.slowest.get(step, 0.0))
         if took > SLOW:
             self.state.event("slow step", step, observed={"seconds": round(took, 2)})
+
+    def awaited(self, w):
+        """Is this a step that someone is waiting for, and a small one beside a search?"""
+        if w.action not in ("deliver", "audit", "qualify", "read"):
+            return False
+        thing = self.state.get("request", w.subject) or self.state.get("capability", w.subject)
+        return self.left(thing["kind"] if thing else w.subject) > 0
+
+    def make_way(self, stuck):
+        """An answer that could be worked out at once must not wait until a worker has finished searching. The longest search pauses, and goes on later where it was."""
+        if not stuck:
+            self.stuck = None
+        elif self.stuck is None:
+            self.stuck = monotonic()
+        elif monotonic() - self.stuck > AWAITED:
+            searches = [w for w in self.running.values() if w.brief and not w.over]
+            if searches:
+                longest = min(searches, key=lambda w: w.started)
+                longest.over, self.stuck = True, None
+                self.state.event("pause", longest.subject, observed={"for": f"{stuck.action} {stuck.subject}", "after seconds": round(monotonic() - longest.started, 1)})
 
     def hasten(self):
         """Investigations in progress wrap up when events have overtaken them, or when someone wants to hear what they have so far."""
@@ -567,14 +593,14 @@ class Mind:
         """Find the kind a request belongs to, or start a new one."""
         text, best = request["text"], None
         examples = (request["need"] or {}).get("examples") or []
-        kinds = self.state.find("kind", order="seq DESC")
+        kinds, bare = self.state.find("kind", order="seq DESC"), not U.words(text)          # with nothing but figures and signs in it, only the layout can tell
         for k in kinds:
             if k["reading"]:
                 meaning = U.Meaning.load(k["reading"])
                 facts = meaning.facts(text)
                 fixed = sum(map(len, meaning.wording())) if facts is not None else 0
-                if fixed >= 8 and (best is None or fixed > best[2]):
-                    best = (k, "same wording", fixed, facts)
+                if (fixed >= 8 or bare and facts is not None and not k["words"]) and (best is None or fixed > best[2]):
+                    best = (k, "same layout" if bare else "same wording", fixed, facts)
         bound = None
         if best is None and kinds:
             spread = Counter(w for k in kinds for w in set(k["words"] or []))
@@ -836,7 +862,7 @@ class Mind:
             if r["kind"] not in able:
                 able[r["kind"]] = self.ability(r["kind"])
             c = able[r["kind"]]
-            if c and not self.silence(r, c) and not self.behind(c) and (c["status"] != "fallible" or self.searched(r, c)):
+            if c and not self.silence(r, c) and (c["anew"] or not self.behind(c)) and (c["status"] != "fallible" or self.searched(r, c)):
                 facts = self.facts(r, c["reading"])
                 if facts is not None:
                     out.append((r, c, facts))
@@ -895,7 +921,7 @@ class Mind:
         """
         with self.state.together():
             request, now = self._request(request["id"]), self.state.get("capability", c["id"])
-            if request["status"] not in ("open", "waiting", "recheck") or (now["status"], self.version(now)) != (c["status"], self.version(c)) or self.behind(now):
+            if request["status"] not in ("open", "waiting", "recheck") or (now["status"], self.version(now)) != (c["status"], self.version(c)) or self.behind(now) and not now["anew"]:
                 return False                    # stopped or answered meanwhile, or the method no longer stands as it did
             again, settle = request["status"] == "recheck", (request["need"] or {}).get("settle")
             missing, said = out[0][0][1], self.weigh(request, now, facts, out)
@@ -1137,16 +1163,18 @@ class Mind:
             reading, brief, old = candidates[0]["reading"], self.brief(kid), self.ability(kid)
             if old and self.behind(old) and self.able(old["id"]):
                 continue                                            # the method in service answers for what is new first
-            meaning, candidates = U.Meaning.load(reading), [c for c in candidates if c["reading"] == reading][:6]
+            candidates = sorted((c for c in candidates if c["reading"] == reading), key=lambda c: c["anew"])
+            slow = candidates[0]["anew"]                            # it learns afresh for every case, so it is tested by itself, away from the worker kept for answers
+            meaning, candidates = U.Meaning.load(reading), [c for c in candidates if c["anew"] == slow][:6]
             since = min(c["seen"] or 0 for c in candidates)         # the search answered for everything up to here
-            beside = old is not None and not old["anew"] and (old["reading"] == reading or self.blind(old))         # it stands the same test
+            beside = not slow and old is not None and not old["anew"] and (old["reading"] == reading or self.blind(old))        # it stands the same test
             every = beside or any(c["how"] == ["approximation"] for c in candidates)
-            shown = [(q, a) for i, (q, a) in enumerate(brief.train) if i < 12 or every or brief.entered[q] > since][-90:]
+            shown = [] if slow else [(q, a) for i, (q, a) in enumerate(brief.train) if i < 12 or every or brief.entered[q] > since][-90:]
             rows = [(q, a, "withheld") for q, a in brief.test] + [(q, a, "denied") for q, a in brief.denied] + [(q, a, "shown") for q, a in shown]
             rows = [(q, facts, a, how) for q, a, how in rows if (facts := meaning.facts(q)) is not None]
             candidates = [old] * beside + candidates
             task = {"do": "apply", "programs": [unpack(c["program"]) for c in candidates], "cases": [{n: v for n, _, v, _ in f} for _, f, _, _ in rows], "seconds": 40, **self.base()}
-            yield Work("qualify", kid, lambda out, b=brief, cs=candidates, rows=rows: self.judged(b, cs, rows, out), task, 0.5, 2.0, 0.8, short=True)
+            yield Work("qualify", kid, lambda out, b=brief, cs=candidates, rows=rows: self.judged(b, cs, rows, out), task, 1.0 * len(rows) if slow else 0.5, 2.0, 0.8, short=not slow)
 
     def judged(self, brief, candidates, rows, out):
         """Turn test results into a standing. The survivor that says most in the fewest words leads, and the others stay as its rivals.
@@ -1166,7 +1194,7 @@ class Mind:
                 continue
             c.update(record)
             c["fits"] = c["passed"] == c["tested"] and not c["misses"] and not c["disagreed"] if not c["anew"] else (
-                c["passed"] >= 0.4 * max(1, c["tested"]) and not (old and old["status"] == "fallible" and self.rate(old) > self.rate(c)))
+                c["passed"] >= 0.4 * max(1, c["tested"]) and not self.outdone(c, old))
             self.state.set("capability", c["id"], **record, status="replaced" if c["fits"] else "rejected", seen=brief.latest)
             new += [c] * c["fits"]
         if mine and mine["misses"] and old["status"] != "fallible":
@@ -1183,6 +1211,10 @@ class Mind:
         self.state.event("verdict", kid, {"candidates": len(candidates) - bool(mine)},
                          {"standing": standing, **({k: leader[k] for k in ("passed", "tested", "surprise")} if leader else {}), "rivals": max(0, len(new) - 1)})
         return bool(new)
+
+    def outdone(self, c, old):
+        """A method that learns afresh for every case gives way to any that explains them all, and to whatever has been right more often."""
+        return old is not None and (old["status"] != "fallible" and not old["anew"] or self.rate(old) > self.rate(c))
 
     def examine(self, c, rows, results, seen):
         """How one method did on every case it has to explain, and on those that no search had seen."""
@@ -1279,10 +1311,14 @@ class Mind:
             rows = self.state.find("evidence", "kind=? AND valid=1 AND seq>?", (c["kind"], c["seen"] or 0)) + self.state.denied(c["kind"], c["seen"] or 0)
             rows = [(r, meaning.facts(r["question"])) for r in rows]
             read = [(r, f) for r, f in rows if f is not None]
+            strange = len(rows) - len(read)
+            if c["anew"]:                       # new cases cannot contradict it, only add to its record, and what was reported about its answers is there already
+                read = [(r, f) for r, f in read if r["source"] != "outcome"][-8:]
+            slow = c["anew"] and read
             task = {"do": "apply", "programs": [unpack(c["program"])] + [unpack(p) for p, _ in c["rivals"] or []],
                     "cases": [{n: v for n, _, v, _ in f} for _, f in read], "seconds": 40, **self.base()}
-            yield Work("audit", c["id"], lambda out, c=c, read=read, latest=latest, strange=len(rows) - len(read): self.audited(c, read, strange, latest, out),
-                       task, 0.2, 3.5, 0.95, short=True)
+            yield Work("audit", c["id"], lambda out, c=c, read=read, latest=latest, strange=strange: self.audited(c, read, strange, latest, out),
+                       task, 1.0 * len(read) if slow else 0.2, 3.5, 0.95, short=not slow)
 
     def audited(self, c, rows, strange, latest, out):
         """New evidence supports a method, shows a fact it lacks, or proves it wrong. Rivals that no longer fit are dropped."""
@@ -1422,6 +1458,9 @@ class Mind:
         silence, wrong = c and self.silence(request, c), {a.strip() for q, a in brief.denied if q == request["text"]}
         if wrong and c:
             return {"type": "knowledge", "detail": self.exception(c, wrong), "wanted": {"examples": 4, "similar": True}}
+        if silence and c["anew"]:
+            return {"type": "knowledge", "detail": f"Each request of this kind shows cases of its own, and I learn its rule from them. With yours that did not work: {silence['why']}. "
+                                                   "If you can, ask again with more cases in the request.", "wanted": {"inside": True}}
         if silence and not silence["fact"] and c["status"] != "fallible":
             return {"type": "knowledge", "detail": f"My method for this kind of request is right in every known case, but it has no result for yours: {silence['why']}. "
                                                    "If yours has a right answer as it stands, my rule is not the whole story.", "wanted": {"examples": 4, "similar": True}}
@@ -1465,7 +1504,7 @@ class Mind:
     def pose(self, request, gap):
         """Tell the person what is missing, unless they have stopped the request or it has been answered meanwhile."""
         need = gap.get("wanted") or {}
-        wanted = max(2, min(40, need.get("examples", 6))) if gap["type"] != "fault" else 0
+        wanted = max(2, min(40, need.get("examples", 6))) if gap["type"] != "fault" and not need.get("inside") else 0
         about = " like this one" if need.get("similar") else " that include it" if len(need.get("about") or ()) == 1 else " that include them" if need.get("about") else ""
         with self.state.together():
             if self._request(request["id"])["status"] not in ("open", "waiting"):

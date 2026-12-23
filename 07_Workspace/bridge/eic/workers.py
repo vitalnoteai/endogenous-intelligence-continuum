@@ -169,29 +169,33 @@ def apply(task):
     one that has no result says why. Where the time ran out, `worked` is None. The last is only worked out
     when known cases are given, and None if it cannot be said.
     """
-    from . import constrain, cover, second
+    from . import constrain, cover, reflect, second
     from .language import FAULTS, Lacking, evaluate, reason
     judge(task)
-    out, known, library, end = [], task.get("known"), task["library"], monotonic() + task["seconds"]
-    for program in task["programs"]:
-        rows = []
-        for env in task["cases"]:
-            if monotonic() > end:
-                rows.append((None, "it takes too long to work out", False, False, None))
-                continue
-            try:
-                ok, value = True, evaluate(program, env, library)
-            except Lacking as gap:
-                ok, value = False, {"lacking": gap.about}
-            except FAULTS as error:
-                ok, value = False, reason(error)
-            try:
-                agreed = ok and second.run(program, env, library) == value
-            except Exception:       # any failure of the second route is a failure to confirm
-                agreed = False
-            rows.append((ok, value, agreed, ok and constrain.several(program, env, library), cover.support(program, env, known, library) if ok and known else None))
-        out.append(rows)
-    return out
+    reflect.SECONDS[0] = 1.5
+    known, library, until, programs = task.get("known"), task["library"], monotonic() + task["seconds"], task["programs"]
+
+    def run(program, env):
+        try:
+            ok, value = True, evaluate(program, env, library)
+        except Lacking as gap:
+            ok, value = False, {"lacking": gap.about}
+        except FAULTS as error:
+            ok, value = False, reason(error)
+        try:
+            agreed = ok and second.run(program, env, library) == value
+        except Exception:       # any failure of the second route is a failure to confirm
+            agreed = False
+        return ok, value, agreed, ok and constrain.several(program, env, library), cover.support(program, env, known, library) if ok and known else None
+
+    out = [[None] * len(task["cases"]) for _ in programs]
+    for shares in (len(programs), 1):           # each has its share of the time first, so a slow one cannot use up that of the others
+        for n, program in enumerate(programs):
+            end = monotonic() + (until - monotonic()) / max(1, shares - n)
+            for i, env in enumerate(task["cases"]):
+                if out[n][i] is None and monotonic() < end:
+                    out[n][i] = run(program, env)
+    return [[row or (None, "it takes too long to work out", False, False, None) for row in rows] for rows in out]
 
 
 def read(task):

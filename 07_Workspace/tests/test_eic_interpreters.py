@@ -3,8 +3,9 @@ import random
 import string
 import unittest
 from decimal import Decimal
+from unittest.mock import patch
 
-from bridge.eic import second
+from bridge.eic import reflect, second
 from bridge.eic.language import FAULTS, OPS, attempt, build
 from bridge.eic.practice import Composer, invent_column, problem
 from bridge.eic.values import near
@@ -84,6 +85,18 @@ class Interpreters(unittest.TestCase):
                 if ok:
                     self.assertTrue(near(first, second.run(expr, env)) or first == second.run(expr, env), expr)
             seen += 1
+
+    def test_a_rule_learned_inside_a_request_gets_a_second_opinion(self):
+        """The first interpreter keeps what it found. The second must run the rule itself instead of repeating that."""
+        rule, env = ("like_these", (), ("var", "p"), ("var", "q")), {"p": tuple((a, 2 * a + 1) for a in range(2, 9)), "q": 20}
+        with patch.dict(reflect.MEMORY, clear=True):
+            self.assertEqual(attempt(rule, env), (True, 41))
+            self.assertEqual(second.run(rule, env, {}), 41)
+            (key, (_, program, spare)), = reflect.MEMORY.items()
+            for value, kept in ((999, program), (41, ("add", ("var", "q"), ("const", 21)))):          # a wrong result, and a rule that does not explain the pairs
+                reflect.MEMORY[key] = (value, kept, spare)
+                with self.assertRaises(second.Fault):
+                    second.run(rule, env, {})
 
     def test_columns_for_practice_have_the_kind_they_claim(self):
         rng = random.Random(2)

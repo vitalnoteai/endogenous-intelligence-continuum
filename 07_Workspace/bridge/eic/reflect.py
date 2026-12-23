@@ -35,19 +35,22 @@ def like_these(payload, args, library=None):
     if key in MEMORY:
         answer = MEMORY[key]
         if answer is None:
-            raise NoRule("no rule found in the given examples")
+            raise NoRule("I find no rule in the cases it shows")
         return answer[0]
+    from .search import ENOUGH
     answer = investigate(pairs, query, library)
-    MEMORY[key] = answer
+    if answer is not None or not ENOUGH[0]:         # a search that was called off has not shown that there is no rule
+        MEMORY[key] = answer
     while len(MEMORY) > 4000:
         MEMORY.popitem(last=False)
     if answer is None:
-        raise NoRule("no rule found in the given examples")
+        raise NoRule("I find no rule in the cases it shows")
     return answer[0]
 
 
 def investigate(pairs, query, library=None):
     """(result, program, spare evidence in bits), or None when nothing earns belief."""
+    from . import tactics  # noqa: F401  (a worker that has only given answers so far knows no way of searching yet)
     from .language import attempt
     from .search import Goal
     from .solve import Solver
@@ -73,6 +76,12 @@ def investigate(pairs, query, library=None):
         return None
     ok, value = attempt(best.expr, goal.env(goal.known), library)
     return (value, best.expr, goal.evidence() - best.bits) if ok else None
+
+
+def confirm(pairs, query, value, run):
+    """Does the rule behind an answer reproduce every given pair, and the answer itself, when another interpreter runs it?"""
+    rule = MEMORY[repr((pairs, query))][1]
+    return all(run(rule, {"q": a, "k": len(a) if isinstance(a, (tuple, str)) else 0}) == b for a, b in (*pairs, (query, value)))
 
 
 like_these.bits = lambda payload: 10

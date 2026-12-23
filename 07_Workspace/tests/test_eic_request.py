@@ -122,6 +122,39 @@ class Faults(Session):
 
 
 class Asking(Session):
+    def test_a_rule_that_differs_from_request_to_request_is_learned_inside_each(self):
+        """No single rule fits all of these. Each request shows a few cases of its own, so learning is a step of the answer."""
+        def machine():
+            a, b, kind = self.rng.randint(2, 9), self.rng.randint(1, 20), self.rng.randrange(3)
+            rule = (lambda x: a * x + b, lambda x: x * x + b, lambda x: 7 * b - a * x)[kind]
+            *cases, x = self.rng.sample(range(2, 40), 6)
+            return f"This gauge turns {', '.join(f'{c} into {rule(c)}' for c in cases)}. What will it make of {x}?", str(rule(x))
+
+        (text, right), examples = machine(), [machine() for _ in range(14)]
+        first = self.mind.ask(text, examples, wait=40)
+        self.assertEqual((first["status"], first["answer"]), ("delivered", right), first["question"])
+        self.assertFalse(first["verified"])                 # each rule rests on five cases only, and the answer says so
+        later = [machine() for _ in range(6)]
+        self.assertEqual([self.mind.ask(text, wait=20)["answer"] for text, _ in later], [right for _, right in later])
+        riddle = self.mind.ask("This gauge turns 2 into 90817, 5 into 14, 9 into 70221, 11 into 3 and 12 into 4666. What will it make of 20?".replace(" and 12", ", 12"), wait=8)
+        self.assertEqual((riddle["status"], riddle["gap"]), ("waiting", ["knowledge"]))
+        self.assertIn("I find no rule in the cases it shows. If you can, ask again with more cases in the request.", riddle["question"])
+
+    def test_requests_without_any_words_are_known_by_their_layout(self):
+        def series():
+            a, b = self.rng.randint(1, 30), self.rng.randint(2, 9)
+            return ", ".join(str(a + b * i) for i in range(5)) + ", ?", str(a + 5 * b)
+
+        (text, right), examples = series(), [series() for _ in range(12)]
+        first = self.mind.ask(text, examples, wait=40)
+        self.assertEqual((first["status"], first["answer"]), ("delivered", right), first["question"])
+        later = [series() for _ in range(4)]
+        for text, right in later:
+            view = self.mind.ask(text, wait=20)
+            self.assertEqual((view["answer"], view["meaning"]["recognised"]), (right, "same layout"))
+        other = self.mind.ask("12 / 4 * 7 = ?", wait=1)
+        self.assertEqual(other["meaning"]["recognised"], "new kind of request")
+
     def test_learns_from_examples_and_returns_to_the_same_request(self):
         rule = lambda a, b: 3 * a + b
         text, right = dose(self.rng, rule)

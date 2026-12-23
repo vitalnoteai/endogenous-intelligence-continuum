@@ -336,15 +336,11 @@ from . import constrain, reflect, steps  # noqa: E402
 
 
 def _like_these(payload, args, library=None):
-    """Confirm an in-request rule: it must reproduce every given pair under this interpreter too."""
+    """Confirm an in-request rule: under this interpreter too it must reproduce every given pair, and the answer."""
     pairs, query = args
-    found = reflect.investigate(pairs, query, library) if repr((pairs, query)) not in reflect.MEMORY else None
     value = reflect.like_these(payload, args, library)
-    if found:
-        for a, b in pairs:
-            env = {"q": a, "k": len(a) if isinstance(a, (tuple, str)) else 0}
-            if run(found[1], env, library) != b:
-                raise Fault("rule not confirmed")
+    if not reflect.confirm(pairs, query, value, lambda rule, env: run(rule, env, library)):
+        raise Fault("rule not confirmed")
     return value
 
 

@@ -238,22 +238,23 @@ class Solver:
         return True
 
     def sample(self, node, solution, name, size=8):
-        """Methods that learn anew for each case are judged by how often they are right."""
-        goal, right = node.goal, 0
-        rows = [int(i * goal.known / min(size, goal.known)) for i in range(min(size, goal.known))]
-        for n, r in enumerate(rows):
-            if past(node.memory.get("until", 1e18)):
-                rows = rows[:n]
+        """Methods that learn anew for each case are judged by how often they are right. What one turn leaves open, the next takes up."""
+        goal, held = node.goal, node.memory.setdefault("sampled", {}).setdefault(solution.expr, [])
+        rows, before = [int(i * goal.known / min(size, goal.known)) for i in range(min(size, goal.known))], len(held)
+        for r in rows[before:]:
+            if past(node.memory.get("until", 1e18)) or len(held) >= 4 and not any(held):
                 break
             ok, value = attempt(solution.expr, goal.env(r), self.library)
-            right += ok and agree(value, goal.out[r])
-            if n >= 3 and right == 0:
-                return False
-        solution.how, solution.rate = (name,), right / max(1, len(rows))
-        if solution.rate >= 0.5 and len(rows) >= 4:
+            right = bool(ok and agree(value, goal.out[r]))
+            if right or not past(1e18):                 # whoever is called off in the middle has not failed
+                held.append(right)
+        if len(held) == before:
+            return False
+        solution.how, solution.rate = (name,), sum(held) / len(held)
+        if solution.rate >= 0.5 and len(held) >= 4:
             node.solutions.append(solution)
             return True
-        node.guesses.append(solution)
+        node.guesses[:] = [g for g in node.guesses if g.expr != solution.expr] + [solution] * any(held)
         return False
 
 

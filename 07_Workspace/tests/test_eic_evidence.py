@@ -15,9 +15,9 @@ from concurrent.futures import Future
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-from bridge.eic import cover, pathway, second, trust, understand as U
+from bridge.eic import cover, pathway, reflect, search, second, trust, understand as U
 from bridge.eic.language import attempt, substitute
-from bridge.eic.mind import TESTED, Brief, Mind
+from bridge.eic.mind import AWAITED, TESTED, Brief, Mind
 from bridge.eic.state import State
 from bridge.eic.values import pack, unpack
 from bridge.eic.workers import JOBS, Crew
@@ -486,6 +486,99 @@ class Time(ByHand):
             self.mind.settle_for(rid, wait=0)
             slow.finish(self.result(guesses=[(0, rule, 12.0, ("reflect",), 0.3, slow.task["forms"][0])], cut=True))
         self.assertEqual([c["program"] for c in self.state.find("capability", "kind=? AND status='candidate'", (kid,))], [pack(rule)])
+
+    def test_an_answer_that_can_be_given_now_does_not_wait_until_a_search_has_ended(self):
+        """One slow test held the worker kept for answers, the others were searching, and a finished answer reached nobody."""
+        self.waiting()
+        search, told, future = next(iter(self.mind.investigating())), [], Future()
+        search.started, self.mind.running[future] = time.monotonic() - 2, search
+        self.mind.crew.idle.return_value, self.mind.crew.hasten = [], lambda f: told.append(f) or True       # every worker is busy
+
+        def later():
+            self.mind.cycle()
+            time.sleep(AWAITED + 0.05)
+            self.mind.cycle()
+            return told
+
+        self.assertEqual(later(), [])                           # more searching is no reason to interrupt a search
+        kid, _ = self.method(SUM, self.shown(lambda a, b: a + b))
+        rid = self.asked(kid, SAY(3, 4), deadline=time.time() - 1)
+        self.assertEqual(later(), [])                           # nor is an answer that nobody waits for any more
+        self.state.set("request", rid, deadline=time.time() + 20)
+        self.mind.cycle()
+        self.assertEqual(told, [])                              # most work ends in a moment
+        self.assertEqual(later(), [future])
+        pause, = self.state.find("event", "action='pause'")
+        self.assertEqual((pause["subject"], pause["observed"]["for"]), (search.subject, f"deliver {rid}"))
+
+    def test_a_slow_method_leaves_the_others_their_share_of_the_time(self):
+        slow, quick = ("like_these", (), ("var", "p"), ("var", "q")), ("add", ("var", "q"), ("const", 1))
+        cases = [{"p": tuple((a, random.Random(a * 31 + i).randrange(10 ** 6)) for a in range(2, 12)), "q": 20 + i} for i in range(6)]
+        out = JOBS["apply"]({"programs": [slow, quick], "cases": cases, "library": {}, "seconds": 2.5, "policy": None, "version": "none"})
+        self.assertEqual([row[:3] for row in out[1]], [(True, 21 + i, True) for i in range(6)])
+        self.assertEqual((out[0][0][0], out[0][-1][0]), (False, None))         # it found nothing in the first, and never came to the last
+
+    def test_a_method_that_learns_afresh_is_tested_apart_and_gives_way_to_a_rule(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), status="provisional")
+        self.mind.learn_examples(kid, self.shown(lambda a, b: a + b, count=20, seed=2), "worked example")
+        self.turn("auditing")
+        self.state.set("capability", c, status="fallible")          # only a kind with something left to find is read
+        self.asked(kid, SAY(61, 62))
+        self.turn("reading")
+        self.state.set("capability", c, status="provisional")
+        brief = self.mind.brief(kid)
+        self.assertTrue(brief.test)
+        form, afresh = U.freeze(brief.goals[0][0]), ("like_these", (), *self.names.values())
+        self.mind.propose(brief, [(0, afresh, 24.0, ("own_examples",), 1.0, form), (0, substitute(CAPPED, self.names), 30.0, ("compose",), 1.0, form)], "candidate")
+        first = next(iter(self.mind.testing()))
+        self.assertEqual((first.short, len(first.task["programs"])), (True, 2))                     # the exact rules, old and new, side by side
+        first.finish(JOBS["apply"](first.task))
+        second_ = next(iter(self.mind.testing()))
+        self.assertEqual((second_.short, second_.task["programs"], len(second_.task["cases"])), (False, [afresh], len(brief.test)))      # away from the worker kept for answers
+        right = lambda: [[(True, int(a), True, False, None) for _, a in brief.test]]
+        second_.finish(right())
+        self.assertEqual([t["status"] for t in self.state.find("capability", "kind=? AND anew=1", (kid,))], ["rejected"])      # however often it was right
+        self.assertEqual(self.mind.ability(kid)["id"], c)
+        self.state.set("capability", c, status="withdrawn")
+        again = self.state.find("capability", "kind=? AND anew=1", (kid,))[0]["id"]
+        self.state.set("capability", again, status="candidate")
+        next(w for w in self.mind.testing() if not w.short).finish(right())
+        self.assertEqual(self.mind.ability(kid)["id"], again)                                       # with nothing better it serves
+
+    def test_new_cases_do_not_hold_up_a_method_that_learns_afresh(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), status="provisional", passed=3, tested=4)
+        self.state.set("capability", c, program=("like_these", (), *self.names.values()), anew=1)
+        rid = self.asked(kid, SAY(3, 4))
+        self.mind.learn_examples(kid, self.shown(lambda a, b: a + b, count=14, seed=2), "worked example")
+        audit, = self.mind.auditing()
+        self.assertEqual((audit.short, len(audit.task["cases"])), (False, 8))
+        answer, = self.mind.delivering()                        # an exact rule would first have to stand up to the new cases
+        self.assertEqual(answer.subject, rid)
+        self.assertTrue(answer.finish([[(True, 7, True, False, None)]]))
+        audit.finish([[(True, 1, True, False, None)] * 8])      # all wrong, and still only a record
+        now = self.state.get("capability", c)
+        self.assertEqual((now["status"], now["passed"], now["tested"]), ("provisional", 3, 12))
+        late = self.asked(kid, SAY(5, 6))
+        self.state.set("request", late, status="delivered", answer="12", capability=c, confidence=0.5, basis={"standing": "provisional"})
+        self.mind.report(late, False, "11")
+        for audit in self.mind.auditing():
+            self.assertEqual((audit.short, audit.task["cases"]), (True, []))    # what was reported counts by itself
+
+    def test_a_worker_that_has_only_given_answers_can_learn_inside_one(self):
+        """The worker kept for answers never searches, so it had not loaded any way of searching, and every such method failed there."""
+        crew = Crew(2)
+        self.addCleanup(crew.close)
+        task = {"do": "apply", "programs": [("like_these", (), ("var", "p"), ("var", "q"))], "cases": [{"p": tuple((a, 2 * a + 1) for a in range(2, 9)), "q": 20}],
+                "library": {}, "seconds": 10, "policy": None, "version": "none"}
+        self.assertEqual(crew.submit(task, short=True).result(timeout=30)[0][0][:3], (True, 41, True))
+
+    def test_a_search_inside_a_case_that_was_called_off_has_shown_nothing(self):
+        pairs = tuple((a, 3 * a - 1) for a in range(4, 13))
+        with patch.dict(reflect.MEMORY, clear=True), patch.object(search, "ENOUGH", [True]):
+            with self.assertRaises(reflect.NoRule):
+                reflect.like_these((), (pairs, 40))
+            search.ENOUGH[0] = False
+            self.assertEqual(reflect.like_these((), (pairs, 40)), 119)
 
     def test_the_way_answers_are_written_comes_from_the_worker(self):
         say = "Halve {} metres of rope.".format
