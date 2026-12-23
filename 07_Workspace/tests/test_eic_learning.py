@@ -14,6 +14,7 @@ import time
 import tracemalloc
 import unittest
 import weakref
+from contextlib import closing
 from decimal import Decimal as D
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -106,6 +107,27 @@ class Mechanisms(unittest.TestCase):
         ok, missing = attempt(found, {"s": (3, 1, 2), "p": "twist\nfold twice"})
         self.assertFalse(ok)
         self.assertIn("fold twice", missing)
+
+
+    def test_a_step_is_called_unknown_only_where_there_are_steps(self):
+        """Any list can be taken for a list of steps. EIC says so only once it has understood at least one of them in several cases."""
+        rng, starts, plans, out = random.Random(6), [], [], []
+        for n in range(30):
+            state = tuple(rng.randint(0, 20) for _ in range(6))
+            lines = ["twist"] if n < 8 else ["twist", "muddle"] if n % 2 else ["muddle"]
+            starts.append(state)
+            plans.append(tuple(lines))
+            for name in lines:
+                state = tuple(reversed(state)) if name == "twist" else tuple(rng.sample(state, 6))
+            out.append(state)
+        words = lambda: "".join(rng.choice("abdeinorst") for _ in range(4))
+        ladder = [words() for _ in range(30)]
+        for columns, wanted, named in (((starts, plans), out, ["muddle"]), ((ladder, [tuple(rng.sample(ladder[:9], rng.randint(1, 3))) for _ in ladder]), [words() for _ in ladder], [])):
+            kinds = {"s": "str" if isinstance(columns[0][0], str) else ("list", "int"), "p": ("list", "str")}
+            with closing(Solver(only=("follow_steps", "compose", "each", "arrange", "lift"))) as solver:
+                goal = Goal(("s", "p"), kinds, dict(zip("sp", map(list, columns))), wanted, kinds["s"])
+                self.assertEqual(solver.solve(goal, 1.5), [])
+                self.assertEqual(solver.node(goal).memory.get("unknown steps") or [], named)
 
 
 class Laws(unittest.TestCase):

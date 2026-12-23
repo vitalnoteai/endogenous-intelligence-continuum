@@ -205,7 +205,8 @@ def study(solver, node, deadline):
             stuck += 1
             if s.tries[key] % 2 == 0:
                 s.doubt([r for r, _, _ in ready[key] if s.soft(r, key)], right)
-        node.memory["unknown steps"] = sorted(s.kinds - set(s.known))
+        if s is options[0]:             # any list can be taken for a list of steps, so nothing is said before one of them has held in several cases
+            node.memory["unknown steps"] = sorted(s.kinds - set(s.known)) if any(n > 1 for k, n in s.support.items() if k in s.known) else []
         if s.kinds <= set(s.known) and not s.survey(solver.library)[1]:
             payload = tuple(sorted((k, e[0]) for k, e in s.known.items()))
             yield search.Solution(("carry_out", payload, ("var", s.start), s.steps), carry_out.bits(payload) + 6)

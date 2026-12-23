@@ -35,7 +35,7 @@ REQUIREMENTS = [
     ("A continuous controller that can dynamically access, combine and coordinate every available mechanism",
      [JUDGE + "every_tactic_can_be_reached", SKILLS + "data_that_fits_a_skill", SKILLS + "every_skill_is_the_first_choice", SKILLS + "a_skill_that_fails", FIELD, ASK + "people_waiting_now", ASK + "a_person_waiting", SHOWN + "whoever_waits", CLOCK]),
     ("Identify the missing knowledge, representation, reasoning process or capability",
-     [ASK + "each_kind_of_gap_is_called_what_it_is", ASK + "requests_without_any_words", ASK + "names_the_fact_it_was_never_told", ASK + "a_request_laid_out_like_no_example", SKILLS + "plain_words", ASK + "no_wait_ends"]),
+     [ASK + "each_kind_of_gap_is_called_what_it_is", ASK + "requests_without_any_words", WAYS + "a_step_is_called_unknown_only", ASK + "names_the_fact_it_was_never_told", ASK + "a_request_laid_out_like_no_example", SKILLS + "plain_words", ASK + "no_wait_ends"]),
     ("Investigate, experiment, construct alternatives, independently verify them, apply the successful discovery and resume the original request",
      [ASK + "learns_from_examples_and_returns_to_the_same_request", SECOND, DRAFT + "a_misleading_precedent_is_never_accepted", DRAFT + "a_found_rule_keeps_only", CLOCK + "passes_grow", CLOCK + "searching_on_outdated_evidence", "?honesty"]),
     ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", TESTING + "an_example_that_arrives_after_the_search", ASK + "a_corrected_example_counts_as_news", SHOWN]),
