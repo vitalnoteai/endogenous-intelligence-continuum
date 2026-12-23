@@ -7,7 +7,6 @@ Open [the local workspace](../CONNECTIONS.md), choose **Translate the continuum*
 * **Try readings** applies the saved policy to a new input. Change `queue` to `verify`. An unrecognized value withholds the choice. The interpreter rebuilds the saved model and checks the version and result before using the policy.
 * **Edit profile** starts from the actual JSON used for that decision. Leave only `"total": 0` in `costs` to make the two worlds indistinguishable. Change both worker capacities to 1 to see the different failure when all information is available but resources are insufficient.
 * **Equations and source records** opens the equations. Select a class ID and run the lookup. Another way is to enter an exact identifier in **Inspect a source ID**, for example `BCSO:0065`, `BCSOR:047`, `A20` or `P009`.
-* **Check all 30 domains** prepares the P8 receipt check. Run it to calculate a shared budget for the existing three campaigns. Use **Project memory** to revisit earlier results.
 
 ## Write a profile
 

@@ -18,7 +18,7 @@ from bridge.eic import pathway, understand as U
 from bridge.eic.language import substitute
 from bridge.eic.mind import Brief, Mind
 from bridge.eic.values import unpack
-from bridge.eic.workers import Crew, apply
+from bridge.eic.workers import JOBS, Crew, apply
 from bridge.server import app
 
 
@@ -110,7 +110,7 @@ class Asking(unittest.TestCase):
         """Do what these functions of the controller propose now, one after another, in this process."""
         for name in proposers:
             for w in list(getattr(self.mind, name)()):
-                w.finish(apply(w.task) if w.task else None)
+                w.finish(JOBS[w.task["do"]](w.task) if w.task else None)
 
     def test_a_rule_that_is_usually_right_keeps_serving_and_says_how_often_it_is_wrong(self):
         kid, cid = self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b, 12, high=30))
@@ -241,6 +241,18 @@ class Asking(unittest.TestCase):
         for text, deadline in (("abandoned long ago", now - 900), ("abandoned lately", now - 60), ("waiting a while", now + 30), ("waiting briefly", now + 5)):
             state.add("request", text=text, status="open", deadline=deadline)
         self.assertEqual([r["text"] for r in self.mind.queue()], ["waiting briefly", "waiting a while", "abandoned lately", "abandoned long ago"])
+
+    def test_no_wait_ends_without_a_word_about_what_is_missing(self):
+        state = self.mind.state
+        kid = state.add("kind", title="t", words=[], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, [(f"What came of drum {i}?", str(self.rng.randint(0, 10 ** 6))) for i in range(1, 9)], "worked example", withheld=False)
+        now = time.time()
+        early, late = (state.add("request", text=f"What came of drum {n}?", kind=kid, status="open", deadline=now + left, need={}, meaning={}) for n, left in ((50, 30), (60, 2)))
+        self.turn("reading")
+        self.assertEqual([w.subject for w in self.mind.asking()], [late])
+        self.turn("asking")
+        self.assertTrue(self.mind.view(late)["question"])
+        self.assertEqual(state.get("request", early)["status"], "open")
 
     def test_a_person_waiting_in_one_project_pauses_study_in_the_others(self):
         scholar = Mind(uuid4().hex[:12], crew=self.crew, idle=60)

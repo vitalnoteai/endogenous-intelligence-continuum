@@ -18,8 +18,6 @@
 
 **Two relation types lack examples in the authored graph.** BCSOR:047 (produced observed response) and BCSOR:119 (explained by) have executable checks with test inputs. No new ontology edges were asserted. The 29 external parent labels remain external.
 
-The older [engineering plan check](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/plan/check_plan.py) counts references in that design document. It has a different denominator. Its reported 66 classes, 22 relationships, 48 constraints and 10 predicates are not measurements of earlier runtime capability.
-
 ## One shared service across all 28 modules
 
 The [editable profile](service.json) binds 50 equations to 36 classes across the 28 modules. It represents a service under compensation. The active queue consumes one worker and another worker must remain protected. Both candidate routes cost the same amount of capacity. The visible total of one cannot tell the two queues apart. EIC identifies a queue reading costing 2 as sufficient. Inspection costing 7 is unnecessary.
@@ -48,39 +46,20 @@ The compiler agreed with enumeration on **192 of 192** classifications, feasible
 
 These are developer-generated workloads and independent algorithms, with reproducible seeds. They are not blind external trials or evidence that a method improved through practice. The model, permitted equations, costs, measurement candidates, possible worlds and action alternatives were specified by engineers.
 
-## Recalculation on all 30 archived EIC domains
-
-The [P8 receipts](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/p8/RESULTS.md) contain 34,560 jobs from three campaigns. The original, parent and child agreed on the native outcome, action setting, forecast and artifact in every job. The translator posed a new question. If the 30 domains shared one credit pool and workloads with the same group number ran together, how many credits would cover the worst of the 128 groups in each campaign?
-
-| Campaign | Original | Parent | Child |
-| --- | ---: | ---: | ---: |
-| 1 | 2,077.734375 | 2,077.734375 | 1,759.453125 |
-| 2 | 2,077.734375 | 1,759.453125 | 1,441.1875 |
-| 3 | 2,077.734375 | 1,441.1875 | 1,122.9375 |
-
-For each of the nine budgets, dropping even 1/128 credit failed replay in all 128 groups. The third child uses **45.95% fewer credits** under this hypothetical accounting arrangement. That saving belongs to the previously trained methods. No new P8 training or P11 comparison occurred. Credits measure the registered measurement and setup allowance. They do not measure runtime, money or general intelligence.
-
 ## Claim boundary
 
 The class questions implement selected mathematical properties. The ledger keeps each original mathematical clause, proposed realization, limitations and falsifier available for comparison. The property chosen for a given class can be challenged or replaced. A nonconstant test is insufficient to prove that the selected property captures the entire source meaning. The current system still depends on explicit evidence for the natural-language obligations. No additional physical, biological or cognitive mechanism received independent target validation in this run.
 
-The interpreter operates in the existing local workspace and uses its journal. It has no authority to revise the evaluator or promote a successor. It has not demonstrated invention of its own grounding laws, sustained autonomous improvement on unfamiliar environments or broadly superhuman performance. [P11 remains open](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/p11/RESULTS.md).
+The interpreter operates in the existing local workspace and uses its journal. It has no authority to revise the evaluator or promote a successor. It has not demonstrated invention of its own grounding laws, sustained autonomous improvement on unfamiliar environments or broadly superhuman performance.
 
 ## Reproduce from the repository root
 
-~~~powershell
+```bash
 python -IB 07_Workspace/translator/proof.py
+```
+
+```bash
 python -IB 07_Workspace/translator/audit.py
-python -IB 07_Workspace/verification/plan/check_plan.py
-python -B 04_Reproduction/verify_release.py
-~~~
+```
 
-The first two commands require only the Python standard library and the checkout. They recompute the ledger and evidence and compare bytes to the committed results. Use the [workspace environment](../CONNECTIONS.md) for the application regressions.
-
-~~~powershell
-Set-Location 07_Workspace
-python -B -X utf8 -m unittest discover -s tests -v
-python -B -X utf8 tests/phases_browser.py
-~~~
-
-The browser check drives the workspace at 1,360 and 390 pixels. It inspects a class, runs a policy, checks new readings, reopens the original, removes information, and runs the retrospective calculation.
+Both need only the Python standard library and the checkout. They recompute the ledger and the measurements and compare them with the committed results. The behaviour of the translator in the workspace is covered by `tests/test_translator.py`.

@@ -39,21 +39,3 @@ For two cohorts let p and q be their observed fractions in development and use. 
 The machine-readable profile gives each equation and all its inputs. Each of the 28 modules has a separate perturbation. For the application to pass the integration test every perturbation must change an intermediate result in the associated module and remove a previously feasible action in the joined problem. The perturbations live only in the verifier. They are local witnesses, with no extrapolation to the unbound laws of other classes or to humans.
 
 This model is for offline engineering. A true result means feasibility under supplied assumptions. No account action, deployment, care decision or modification of a running learner follows from a graph leaf.
-
-## A global budget question for the recorded EIC campaigns
-
-Take the three [P8 service campaigns](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/p8/RESULTS.md). The counterfactual here is an accounting change. Place the 30 domain workloads with the same group number under one shared measurement budget, without pooling domain-specific outcomes. There are 128 groups. For domain d, group g and method a, let q be the submitted query count at each of its three sites, and f the registered preparation cost. Charge a setup per site. Preserve the separate output units and compare them only within a site. In 128ths of a credit, the group demand is
-
-$$
-D_{dga}=f_{da}+128\sum_{s=1}^{3}(1+q_{dgsa}).
-$$
-
-No domain's task performance may fall to pay for another domain's gain. Require exact agreement of the native outcome, setting, artifact and forecast across methods, with no reported violations. Use no score labels as inputs to the budget calculation.
-
-Assume all services can draw from one lot, with no carry-over between groups. Before seeing g, the smallest budget covering every registered group is
-
-$$
-B_a=\max_g\sum_d D_{dga}.
-$$
-
-Necessity follows by taking the maximizing group and summing its 30 demands. Sufficiency follows by assigning those demands directly. Test both statements through the actual translator by offering capacities B and B−1, retaining no group identifier or measurements, and replaying all 128 groups. For each method confirm the per-domain totals against the separate archived report after calculating them. The original single-batch design charge is 33 credits. Parent and child charges follow the previous and current cumulative preparation logs. This verifies a new joint accounting result on pre-existing observations. It does not rerun or train the learner. Simultaneity, the common pool and the single-tick delivery window are explicit hypothetical assumptions.

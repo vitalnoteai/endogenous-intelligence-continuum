@@ -907,7 +907,7 @@ class Mind:
         return limit
 
     def asking(self):
-        """Evidence: say exactly what is missing, once further search is unlikely to pay."""
+        """Evidence: say exactly what is missing, once further search is unlikely to pay or the person is about to stop waiting."""
         for r in self.queue("AND kind IS NOT NULL"):
             kid, brief = r["kind"], self.brief(r["kind"])
             c = self.ability(kid)
@@ -917,7 +917,8 @@ class Mind:
             kind = self.state.get("kind", kid)
             spent, waiting = kind["spent"] or 0.0, r["deadline"] > time()
             patience = self.patience(brief.known) * (3 if (r["need"] or {}).get("settle") else 1)
-            if brief.known >= 4 and spent < patience and (waiting or self.restless()):
+            leaving = 0 < r["deadline"] - time() < 2.5              # nobody's wait should end without a word about what is missing
+            if brief.known >= 4 and spent < patience and not leaving and (waiting or self.restless()):
                 continue
             yield Work("ask", r["id"], lambda _, r=r, k=kind, b=brief: self.pose(r, self.diagnose(r, k, b)), worth=1.0, chance=0.9)
 
