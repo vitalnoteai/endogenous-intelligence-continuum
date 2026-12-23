@@ -1153,11 +1153,21 @@ def flatten(node, values, hint=""):
         return out
     if isinstance(node, Either):
         out.append(("int", [v[0] for v in values], (hint + " form").strip()))
-        kinds = {f.kind for f in node.forms}
-        if len(kinds) == 1 and len(next(iter(kinds))) > 1:
-            for j, k in enumerate(next(iter(kinds))[1:]):
-                if usable(k):
-                    out.append((fill(k), [v[1][j] for v in values], f"{hint} part {j + 1}".strip()))
+        # What each form holds is offered too. The nth quantity of a kind shares one column across forms,
+        # blank where a form has none; the form number says which reading applies.
+        slots, order = {}, []
+        for i, form in enumerate(node.forms):
+            nth = Counter()
+            for kind, column, tag in flatten(form, [v[1] for v in values if v[0] == i], hint):
+                key = (kind, nth[kind])
+                nth[kind] += 1
+                if key not in slots:
+                    slots[key] = ({}, tag)
+                    order.append(key)
+                slots[key][0][i] = iter(column)
+        for key in order:
+            held, tag = slots[key]
+            out.append((key[0], [next(held[v[0]]) if v[0] in held else blank(key[0]) for v in values], tag or hint))
         return out
     kind = fill(node.kind)
     if usable(kind):
@@ -1167,6 +1177,13 @@ def flatten(node, values, hint=""):
             if usable(k):
                 out.append((k, [v[j] for v in values], f"{hint} part {j + 1}".strip()))
     return out
+
+
+def blank(kind):
+    """The value standing for "not stated" in each kind."""
+    if isinstance(kind, tuple):
+        return tuple(blank(k) for k in kind[1:]) if kind[0] == "tup" else ()
+    return {"int": 0, "dec": Decimal(0), "str": "", "bool": False}.get(kind, "")
 
 
 def trim(value, kind):

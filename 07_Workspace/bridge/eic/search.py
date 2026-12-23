@@ -1,12 +1,14 @@
 """Goals and the two exhaustive searches every other mechanism draws on.
 
 A goal is a table: one row per example, one column per known quantity, and the wanted result for the
-rows where it is known. `Bank` builds expressions from short to long and keeps one per distinct
-behaviour. `Numeric` does the same for arithmetic and conditions with arrays, far faster.
+rows where it is known. `Space` builds expressions from short to long and keeps one per distinct
+behaviour; `Bank` finds the ones that meet a goal. `Numeric` does the same for arithmetic and conditions with arrays, far faster.
 """
 import hashlib
-from collections import Counter
+from collections import Counter, OrderedDict
 from decimal import Decimal
+from functools import lru_cache
+from itertools import islice
 from math import log2
 from time import monotonic
 
@@ -17,6 +19,9 @@ from .values import near, typeof, weight
 
 LONG = 1500
 MASS = 8_000_000        # stored items per bank; keeps one investigation within a few hundred megabytes
+
+
+LEAST = 10              # rows a search always looks at, however much each one says
 
 
 class Goal:
@@ -36,7 +41,7 @@ class Goal:
         """How many rows to search on. Fewer when each one is large or says much, since every operation runs on every row."""
         if self.known <= 6:
             return 44
-        telling = 44 if self.kind == "bool" or not self.out else max(16, min(44, 160 * self.known / max(1.0, self.evidence())))
+        telling = 44 if self.kind == "bool" or not self.out else max(LEAST, min(44, 160 * self.known / max(1.0, self.evidence())))
         sample = range(0, self.known, max(1, self.known // 6))
         size = sum(_bulk(self.columns[n][r]) for n in self.names if self.costs.get(n, 2) < 7 for r in sample) / len(sample)
         return int(max(6, min(telling, room / max(1, size))))
@@ -158,23 +163,44 @@ class Solution:
 
 # ---------------------------------------------------------------- expressions by increasing length
 
-class Bank:
-    """Distinct behaviours reachable from a goal's columns, cheapest expression first."""
+@lru_cache(20000)
+def uses(forms, kinds):
+    """Every way an operation can be applied to quantities of these kinds: (argument kinds, result kind)."""
+    out = []
+    for args, result in forms:
+        partial = [((), {})]
+        for n, p in enumerate(args):
+            if n and any(b for _, b in partial):
+                partial = [(ks + (k,), b2) for ks, b in partial for k in kinds if (b2 := match(p, k, b)) is not None]
+            else:                               # nothing settled yet, so what fits this place does not depend on the others
+                partial = [(ks + (k,), b2) for ks, _ in partial for k, b2 in fitting(p, kinds)]
+        for ks, bound in partial:
+            made = build(result, bound)
+            if _depth(made) <= 3:
+                out.append((ks, made))
+    return out
 
-    def __init__(self, goal, prices=None, library=None, leaves=(), cap=250000):
-        self.goal, self.prices, self.library = goal, prices or {}, library or {}
-        chosen, rest = goal.view
-        self.rows = [*chosen, *rest]
-        self.free = not goal.out                     # exploring without a wanted result
-        self.m = 0 if self.free else len(chosen)
-        self.target = () if self.free else tuple(goal.out[i] for i in chosen)
-        self.approx = _has_decimal(goal.kind)
+
+@lru_cache(20000)
+def fitting(pattern, kinds):
+    return [(k, bound) for k in kinds if (bound := match(pattern, k, {})) is not None]
+
+
+class Space:
+    """Distinct behaviours reachable from a set of quantities, cheapest expression first.
+
+    It knows nothing of any goal, so every goal asked about the same quantities can draw on it.
+    """
+
+    def __init__(self, names, kinds, columns, consts, costs, prices, library, signatures, leaves=(), cap=250000):
+        self.prices, self.library, self.signatures = prices, library, signatures
         self.levels, self.seen, self.level, self.total, self.cap = {}, {}, 0, 0, cap
-        self.hits, self.tried, self.plan, self.mass = [], 0, None, 0
-        for n in goal.names:
-            self.add(goal.kinds[n], goal.costs.get(n, 2 if len(goal.names) < 6 else 3), tuple(goal.columns[n][i] for i in self.rows), ("var", n))
-        for kind, value, price in goal.consts:
-            self.add(kind, price, (value,) * len(self.rows), ("const", value))
+        self.tried, self.plan, self.mass, self.users = 0, None, 0, []
+        width = len(columns[0]) if columns else 1
+        for n, column in zip(names, columns):
+            self.add(kinds[n], costs.get(n, 2 if len(names) < 6 else 3), column, ("var", n))
+        for kind, value, price in consts:
+            self.add(kind, price, (value,) * width, ("const", value))
         for kind, price, values, expr in leaves:
             self.add(kind, price, values, expr)
 
@@ -192,46 +218,21 @@ class Bank:
             self.cap = 0
         self.levels[kind].setdefault(int(price), []).append((values, expr))
         self.total += 1
-        if not self.free and (kind == self.goal.kind or self.approx):
-            head = values[:self.m]
-            if head == self.target or (self.approx and all(map(near, head, self.target))):
-                self.hits.append((price, expr))
         return True
-
-    def entries(self, kind=None, limit=None, top=None):
-        """(price, values, expr) from cheap to dear."""
-        out = []
-        for k in ([kind] if kind is not None else list(self.levels)):
-            for price, items in self.levels.get(k, {}).items():
-                if top is None or price <= top:
-                    out += [(price, v, e) for v, e in items]
-        out.sort(key=lambda t: t[0])
-        return out[:limit]
-
-    def kinds_like(self, head):
-        return [k for k in self.levels if isinstance(k, tuple) and k[0] == head]
 
     def _forms(self):
         """Operations applicable to the kinds present, with their argument kinds."""
-        kinds, plan = list(self.levels), []
-        names = [n for n in OPS if n != "choose"] + [n for n in self.library if n in self.signatures()]
-        for name in names:
-            price = max(1, round(self.prices.get(name, OPS[name].bits if name in OPS else 5)))
-            if price >= 60:
-                continue
-            forms = OPS[name].forms if name in OPS else [self.signatures()[name]]
-            for args, out in forms:
-                partial = [((), {})]
-                for p in args:
-                    partial = [(ks + (k,), b2) for ks, b in partial for k in kinds if (b2 := match(p, k, b)) is not None]
-                for ks, bound in partial:
-                    result = build(out, bound)
-                    if _depth(result) <= 3:
-                        plan.append((name, price, ks, result))
+        kinds, plan = tuple(sorted(self.levels, key=repr)), []
+        for name in OPS:
+            if name != "choose":
+                price = max(1, round(self.prices.get(name, OPS[name].bits)))
+                if price < 60:
+                    plan += [(name, price, ks, result) for ks, result in uses(tuple(OPS[name].forms), kinds)]
+        for name in self.library:
+            if name in self.signatures:
+                price = max(1, round(self.prices.get(name, 5)))
+                plan += [(name, price, ks, result) for ks, result in uses((self.signatures[name],), kinds)]
         return plan
-
-    def signatures(self):
-        return getattr(self, "_signatures", {})
 
     def runner(self, name):
         if name in OPS:
@@ -320,6 +321,107 @@ class Bank:
                                 return False
         self.tried += count
         return True
+
+
+class Shelf:
+    """Explored spaces kept for reuse within one investigation, least recently used dropped first."""
+
+    def __init__(self, room=24_000_000, most=60):
+        self.held, self.room, self.most = OrderedDict(), room, most
+
+    def take(self, key, make):
+        space = self.held.get(key)
+        if space is None:
+            space = self.held[key] = make()
+        else:
+            self.held.move_to_end(key)
+        while len(self.held) > self.most or len(self.held) > 4 and sum(s.mass for s in self.held.values()) > self.room:
+            _, old = self.held.popitem(last=False)
+            for bank in old.users:
+                bank.space = None           # it is explored again if anyone still needs it
+            old.users = []
+        return space
+
+
+class Bank:
+    """What one goal can draw on: a space of behaviours, and those in it that give the wanted result."""
+
+    def __init__(self, goal, prices=None, library=None, leaves=(), cap=250000, signatures=None, shelf=None):
+        self.goal, self.shelf = goal, shelf
+        chosen, rest = goal.view
+        self.rows = [*chosen, *rest]
+        self.free = not goal.out                     # exploring without a wanted result
+        self.m = 0 if self.free else len(chosen)
+        self.target = () if self.free else tuple(goal.out[i] for i in chosen)
+        self.approx = _has_decimal(goal.kind)
+        self.hits, self.read = [], {}
+        self.made = (prices or {}, library or {}, tuple(leaves), cap, signatures or {})
+        self.space = None
+        self.open()
+
+    def open(self):
+        """Find or start the space for these quantities."""
+        if self.space is None:
+            goal, (prices, library, leaves, cap, signatures) = self.goal, self.made
+            columns = tuple(tuple(goal.columns[n][i] for i in self.rows) for n in goal.names)
+            make = lambda: Space(goal.names, goal.kinds, columns, goal.consts, goal.costs, prices, library, signatures, leaves, cap)
+            if self.shelf is None or leaves:
+                self.space = make()
+            else:
+                key = (goal.names, tuple(goal.kinds[n] for n in goal.names), columns, goal.consts, tuple(sorted(goal.costs.items())), goal.kind, cap)
+                self.space = self.shelf.take(key, make)
+                self.space.users.append(self)
+            self.read = {}
+            self.compare()
+        return self.space
+
+    prices = property(lambda self: self.open().prices)
+    levels = property(lambda self: self.open().levels)
+    level = property(lambda self: self.open().level)
+    total = property(lambda self: self.open().total)
+    tried = property(lambda self: self.open().tried)
+    full = property(lambda self: self.open().full)
+
+    def grow(self, deadline, top=26):
+        done = self.open().grow(deadline, top)
+        self.compare()
+        return done
+
+    def add(self, kind, price, values, expr):
+        """Enter something found by other means, for this goal and every other that shares its quantities."""
+        added = self.open().add(kind, price, values, expr)
+        if added and not self.free and (kind == self.goal.kind or self.approx):
+            self.compare()
+        return added
+
+    def compare(self):
+        """Look through whatever has been added to the space since the last look."""
+        if self.free:
+            return
+        m, target, first, new = self.m, self.target, self.target[0], []
+        for kind in (list(self.space.levels) if self.approx else [self.goal.kind]):
+            for price, items in self.space.levels.get(kind, {}).items():
+                done = self.read.get((kind, price), 0)
+                if done == len(items):
+                    continue
+                self.read[kind, price] = len(items)
+                for values, expr in islice(items, done, None):
+                    if values[0] == first and values[:m] == target or self.approx and all(map(near, values[:m], target)):
+                        new.append((price, expr))
+        self.hits += sorted((h for h in new if h not in self.hits), key=lambda h: h[0])
+
+    def entries(self, kind=None, limit=None, top=None):
+        """(price, values, expr) from cheap to dear."""
+        out, levels = [], self.levels
+        for k in ([kind] if kind is not None else list(levels)):
+            for price, items in levels.get(k, {}).items():
+                if top is None or price <= top:
+                    out += [(price, v, e) for v, e in items]
+        out.sort(key=lambda t: t[0])
+        return out[:limit]
+
+    def kinds_like(self, head):
+        return [k for k in self.levels if isinstance(k, tuple) and k[0] == head]
 
 
 def _bulk(v):

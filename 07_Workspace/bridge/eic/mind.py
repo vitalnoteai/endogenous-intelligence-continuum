@@ -71,7 +71,7 @@ class Mind:
         self.briefs, self.rng, self.idle = {}, random.Random(seed), idle
         self.stopping, self.thread, self.active_at, self.cycles = Event(), None, monotonic(), 0
         self.fresh = {"lessons": 0, "programs": 0, "failed": 0.0}
-        self.lib, self.measured, self.last_gates, self.closed = None, (0.0, {}), None, False
+        self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
         for r in self.state.find("request", "status='open'"):
             self.state.set("request", r["id"], deadline=0)          # work interrupted by a restart is picked up again
 
@@ -625,7 +625,8 @@ class Mind:
                 seconds = SLICES[min(passes[action], len(SLICES) - 1)]
                 words = [w for w in (kind["words"] or []) if len(w) > 2][:60]
                 key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{brief.stamp}"
-                task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "seconds": seconds, "explore": explore, "words": words, **base}
+                task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "seconds": seconds, "explore": explore, "words": words,
+                        "precedents": [] if explore else self.precedents(kid, kind["words"]), **base}
                 yield Work(action, kid, lambda out, b=brief, a=action, s=seconds: self.investigated(b, a, s, out), task, seconds,
                            1.0 if pressing else 0.1, key=key, stage=stage)
 
@@ -952,6 +953,20 @@ class Mind:
         if self.lib is None or self.lib[0] != count:
             self.lib = (count, *self.state.library())
         return self.lib[1], self.lib[2]
+
+    def precedents(self, kid, spoken, most=24):
+        """Methods proved on other kinds of request, those with the most similar wording first, as drafts for this one."""
+        count = self.state.count("capability", "status='qualified'")
+        if self.proofs is None or self.proofs[0] != count:
+            words = {k["id"]: set(k["words"] or ()) for k in self.state.find("kind")}
+            held = {}
+            for c in self.state.find("capability", "status='qualified' AND reading IS NOT NULL"):
+                kinds = {n: k for n, k, _ in U.Meaning.load(c["reading"]).shape or ()}
+                held[c["kind"]] = (c["kind"], words.get(c["kind"], set()), (kinds, U.thaw(c["form"]).kind, unpack(c["program"])))
+            self.proofs = (count, list(held.values()))
+        mine = set(spoken or ())
+        near = sorted((p for p in self.proofs[1] if p[0] != kid), key=lambda p: -len(p[1] & mine) / (1 + len(p[1] | mine)))
+        return [p[2] for p in near[:most]]
 
     def restless(self):
         """Is self-directed work allowed right now?"""

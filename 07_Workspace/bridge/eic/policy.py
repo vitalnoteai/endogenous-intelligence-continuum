@@ -5,6 +5,9 @@ appear in its answer, which sets the price of using it. The other estimates whic
 to solve it, which sets the tactic's share of effort. Both start uninformed, learn only from solved
 work and self-set practice, and can only shift effort: nothing is ever ruled out.
 """
+from collections import Counter
+from math import log2
+
 import numpy as np
 
 from .language import FNS, OPS, phrase_words
@@ -12,14 +15,22 @@ from .language import FNS, OPS, phrase_words
 SPAN = 5.0              # the most bits learning may add to an operation's own price
 
 
-HINT = 1.5              # bits saved when the request's wording names what an operation does
+HINT = 4.0              # the most bits saved when the request's wording names what an operation does
 PHRASES = phrase_words()
+SHARED = Counter(w for own in PHRASES.values() for w in own)
 
 
 def hinted(words):
-    """Operations whose plain description shares words with the request."""
-    stems = {w[:6].lower() for w in words}
-    return {name for name, own in PHRASES.items() if own & stems}
+    """Operations whose plain description shares words with the request, and the bits that saves.
+
+    A word that describes few operations says much about which one is meant; "number" says nothing.
+    """
+    stems, out = {w[:6].lower() for w in words}, {}
+    for name, own in PHRASES.items():
+        saved = max((log2(len(PHRASES) / SHARED[w]) - 2 for w in own & stems), default=0)
+        if saved > 0:
+            out[name] = min(HINT, saved)
+    return out
 
 
 def _sigmoid(z):
@@ -109,17 +120,17 @@ class Policy:
 
     def prices(self, features, words=()):
         """Price of each operation, in bits, for a goal that looks like this."""
-        hints = hinted(words) if words else ()
+        hints = hinted(words) if words else {}
         if not len(self.ops):
-            return {n: max(1.5, (OPS[n].bits if n in OPS else FNS[n].bits) - HINT) for n in hints}
+            return {n: max(1.5, (OPS[n].bits if n in OPS else FNS[n].bits) - saved) for n, saved in hints.items()}
         p = _sigmoid(self.vector(set(features) | {f"says:{w}" for w in words}) @ self.op_weights)
         out = {}
         for name, likely, usual in zip(self.ops, p, self.base):
             own = OPS[name].bits if name in OPS else FNS[name].bits if name in FNS else 5
             shift = float(np.log2(max(usual, 1e-3) / max(float(likely), 1e-4)))
             out[name] = max(1.5, own + max(-SPAN, min(SPAN, shift)))
-        for n in hints:
-            out[n] = max(1.5, out.get(n, OPS[n].bits if n in OPS else FNS[n].bits) - HINT)
+        for n, saved in hints.items():
+            out[n] = max(1.5, out.get(n, OPS[n].bits if n in OPS else FNS[n].bits) - saved)
         return out
 
     def tactics(self, features, names, words=()):

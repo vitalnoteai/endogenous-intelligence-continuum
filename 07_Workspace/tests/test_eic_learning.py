@@ -96,6 +96,54 @@ class Mechanisms(unittest.TestCase):
         self.assertIn("fold twice", missing)
 
 
+class Precedent(unittest.TestCase):
+    """Rules that worked elsewhere are drafts: useful when right, harmless when wrong."""
+
+    def goal(self, rule, size=24):
+        rng = random.Random(11)
+        rows = [("".join(rng.choice("abcdefgh") for _ in range(rng.randint(3, 9))), rng.randint(1, 7)) for _ in range(size)]
+        return Goal(("s", "k"), {"s": "str", "k": "int"}, {"s": [a for a, _ in rows], "k": [b for _, b in rows]}, [rule(a, b) for a, b in rows], "str",
+                    (("int", 0, 3), ("int", 1, 3), ("int", 2, 4)))
+
+    def test_a_proved_rule_is_adapted_by_changing_one_part(self):
+        """Known elsewhere: take the first k and reverse. Needed here: leave out the first k and reverse."""
+        proved = ({"v1": "int", "v2": "str"}, "str", ("reverse", ("take", ("var", "v2"), ("var", "v1"))))
+        goal = self.goal(lambda s, k: s[k:][::-1])
+        found = Solver(only={"adapt"}, precedents=[proved]).solve(goal, 5)
+        self.assertTrue(found)
+        for r in range(goal.known):
+            self.assertEqual(attempt(found[0].expr, goal.env(r)), (True, goal.out[r]))
+
+    def test_a_misleading_precedent_is_never_accepted(self):
+        proved = ({"v1": "int", "v2": "str"}, "str", ("reverse", ("take", ("var", "v2"), ("var", "v1"))))
+        rng = random.Random(12)
+        goal = self.goal(lambda s, k: "".join(rng.choice("xyz") for _ in range(8)))
+        self.assertEqual(Solver(only={"adapt", "repair"}, precedents=[proved]).solve(goal, 1.5), [])
+
+    def test_the_faulty_part_is_found_and_what_decides_it_is_learned(self):
+        """Repeat s k times, except that form 1 leaves k blank and means 12, and form 2 means 3."""
+        rng, rows, out = random.Random(13), {"s": [], "k": [], "f": []}, []
+        for _ in range(40):
+            s, k, f = "".join(rng.choice("pqrs") for _ in range(rng.randint(2, 5))), rng.randint(1, 9), rng.choice((0, 0, 0, 1, 2))
+            for name, value in zip("skf", (s, 0 if f else k, f)):
+                rows[name].append(value)
+            out.append((s * 12)[:{0: k, 1: 12, 2: 3}[f]])
+        goal = Goal(("s", "k", "f"), {"s": "str", "k": "int", "f": "int"}, rows, out, "str", (("int", 0, 3), ("int", 1, 3), ("int", 2, 4)))
+        nearly = ("take", ("repeat", ("var", "s"), ("const", 12)), ("var", "k"))
+        solver = Solver(only={"repair", "by_cases", "compose"})
+        solver.node(goal).memory["nearly"] = [(0.6, nearly)]
+        found = solver.solve(goal, 8)
+        self.assertTrue(found, solver.faults)
+        self.assertTrue(goal.holds(min(found, key=lambda s: s.bits).expr)[0])
+
+    def test_splitting_by_situation_keeps_only_new_cases_that_belong(self):
+        """A new case whose amount is blank must not erase rules for cases where it is stated."""
+        rows = {"n": [8, 9, 12, 20, 30, 7, 5, 9], "d": [2, 3, 4, 5, 6, 0, 0, 0], "f": [0, 0, 0, 0, 0, 1, 1, 1]}
+        goal = Goal(("n", "d", "f"), {n: "int" for n in "ndf"}, rows, [4, 3, 3, 4, 5, 7], "int")
+        part = tactics._restricted(goal, tactics.usual(goal))
+        self.assertEqual((part.known, part.size), (5, 5))
+
+
 class Judgement(unittest.TestCase):
     def test_learned_judgement_moves_effort_without_ruling_anything_out(self):
         rng = random.Random(5)
@@ -119,7 +167,7 @@ class Judgement(unittest.TestCase):
 
     def test_every_tactic_can_be_reached(self):
         self.assertGreaterEqual(len(TACTICS), 20)
-        for name in ("measured_formula", "scalar_law", "state_machine", "relations", "near_misses", "follow_steps", "own_examples"):
+        for name in ("measured_formula", "scalar_law", "state_machine", "relations", "near_misses", "follow_steps", "own_examples", "adapt", "repair"):
             self.assertIn(name, TACTICS)
 
     def test_self_set_problems_are_sound(self):

@@ -47,7 +47,7 @@ def investigate(task):
     solver = KEPT.get(key)
     if solver is None:
         solver = KEPT[key] = Solver(policy=None if explore else judgement, library=task["library"], signatures=task["signatures"],
-                                    words=task["words"], floor=1.0 if explore else 0.25)
+                                    words=task["words"], floor=1.0 if explore else 0.25, precedents=() if explore else task.get("precedents", ()))
         solver.passes = 0
         while len(KEPT) > 6:
             KEPT.popitem(last=False)
@@ -92,8 +92,9 @@ def practise(task):
         if rng.random() < 0.2:
             made = practice.varied(rng, composer)
             if made:
-                solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"])
-                tried, solved = tried + 1, solved + bool(solver.solve(*made))
+                goal, seconds, only = made
+                solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"], only=only)
+                tried, solved = tried + 1, solved + bool(solver.solve(goal, seconds))
                 out += practice.lessons(solver)
             continue
         made = practice.problem(rng, composer, task["memory"])

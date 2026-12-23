@@ -365,16 +365,36 @@ def cases(rng, composer):
     return table([which, column, number], ["str", kind, "int"], [v for _, v in made], kind) if all(ok for ok, _ in made) else None
 
 
-SPECIAL = (instructed, carried, measured, looked_up, cellwise, remembered, linked, shown, cases)      # one for each way of knowing that random programs rarely need
+def excepted(rng, composer):
+    """One rule for nearly everything, except that in a few situations one of its amounts is something else."""
+    kind, size = rng.choice(("int", "str", "bool", ("list", "int"))), 32
+    kinds = {"x": rng.choice(("int", "str", ("list", "int"))), "k": "int", "f": "int"}
+    rule = next((r for r in (composer.make(kind, {"x": kinds["x"], "k": "int"}, rng.choice((2, 2, 3))) for _ in range(25))
+                 if r is not None and set(free(r)) == {"x", "k"}), None)
+    if rule is None:
+        return None
+    column, amounts = invent_column(kinds["x"], size, rng), [rng.randint(2, 12) for _ in range(size)]
+    odd = {f: rng.randint(1, 20) for f in range(1, rng.randint(2, 4))}
+    form = [rng.choice(list(odd)) if rng.random() < 0.3 else 0 for _ in range(size)]
+    blank = rng.random() < 0.6                      # the odd amount may be left out, as when a word stands for it
+    shown_ = [0 if f and blank else k for f, k in zip(form, amounts)]
+    made = [attempt(rule, {"x": x, "k": odd.get(f, k)}, composer.library, 5000) for x, k, f in zip(column, amounts, form)]
+    return table([column, shown_, form], [kinds["x"], "int", "int"], [v for _, v in made], kind) if all(ok for ok, _ in made) else None
+
+
+SPECIAL = (instructed, carried, measured, looked_up, cellwise, remembered, linked, shown, cases, excepted)      # one for each way of knowing that random programs rarely need
+
+
+BENCH = {excepted: {"compose", "calculate", "by_cases", "adapt", "repair", "recall_entry"}}        # fewer tools while a new one is being learned
 
 
 def varied(rng, composer):
-    """(goal, seconds worth spending) from one of the forms above."""
+    """(goal, seconds worth spending, tactics allowed or None for all) from one of the forms above."""
     for _ in range(6):
         form = rng.choice(SPECIAL)
         goal = form(rng, composer)
         if goal:
-            return goal, 2.0 if form in (instructed, shown, cellwise, cases) else 1.0
+            return goal, 2.0 if form in (instructed, shown, cellwise, cases, excepted) else 1.0, BENCH.get(form) if rng.random() < 0.5 else None
     return None
 
 

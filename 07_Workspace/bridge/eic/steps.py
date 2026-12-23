@@ -225,8 +225,7 @@ def meaning(solver, study, key, cases, seconds):
         made = sorted(solver.solve(inner, seconds, want=want), key=lambda s: s.bits) + solver.node(inner).guesses[:12]
         return [e for e in dict.fromkeys(s.expr for s in made) if fine(e)]
     # Only cases where understood steps follow: try meanings one by one and look at where they lead.
-    bank = search.Bank(goal.part(table(cases), (), None, names, kinds, (list(range(min(6, len(cases)))), [])), solver.prices(goal), solver.library, cap=20000)
-    bank._signatures = solver.signatures
+    bank = solver.explore(goal.part(table(cases), (), None, names, kinds, (list(range(min(6, len(cases)))), [])), goal, 20000)
     top, seen, found = 4, 0, []
     while monotonic() < end and top < 26 and not bank.full and len(found) < 4:
         top += 2

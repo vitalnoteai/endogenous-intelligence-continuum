@@ -8,6 +8,7 @@ An expression is ('var', name), ('const', value), ('fn', (names...), body) or (o
 """
 import re
 from decimal import Decimal, DivisionByZero, InvalidOperation
+from functools import lru_cache
 from itertools import accumulate, islice
 
 from .values import MATH, fill, known, unify, word
@@ -591,6 +592,7 @@ def _near(g, r, c, size, wrap):
 
 
 @op("regions", [(((L, LA),), (L, (L, ("tup", I, I))))], "the connected regions of equal cells in {0}", 8)
+@lru_cache(4096)
 def _regions(g):
     seen, out = set(), []
     for r, row in enumerate(g):
@@ -621,6 +623,7 @@ def _cells(g, spots):
 
 
 @op("links", [(((L, ("tup", "a", "a")),), (L, ("tup", "a", "a")))], "every pair connected through {0}", 7)
+@lru_cache(4096)
 def _links(pairs):
     out = {}
     for a, b in pairs:

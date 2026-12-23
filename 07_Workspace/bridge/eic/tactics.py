@@ -186,8 +186,7 @@ def inner_bank(solver, goal, bank, values, kind, deadline, top, room=600):
     for n in goal.names:
         columns[n] = [goal.columns[n][bank.rows[r]] for r, _, _ in rows]
     inner = goal.part(columns, (), None, (name, index), (item_kind(kind), "int"), (list(range(len(rows))), []))
-    small = Bank(inner, solver.prices(goal), solver.library, cap=20000)
-    small._signatures = solver.signatures
+    small = solver.explore(inner, goal, 20000)
     small.grow(deadline, top)
     return small, (name, index), cases
 
@@ -540,8 +539,7 @@ def peel_off(solver, node, deadline):
             return
         columns = {state: values}
         inner = goal.part(columns, (), None, (state,), (kind,), (list(range(len(values))), []))
-        small = Bank(inner, solver.prices(goal), solver.library, cap=30000)
-        small._signatures = solver.signatures
+        small = solver.explore(inner, goal, 30000)
         small.grow(monotonic() + 0.5 * max(0.0, deadline - monotonic()), level)
         heads = [(p, v, e) for p, v, e in small.entries(goal.kind, 3000)
                  if all(len(h) and len(h) <= len(y) and y[:len(h)] == h for h, y in zip(v, bank.target)) and any(len(h) < len(y) for h, y in zip(v, bank.target))]
@@ -614,8 +612,7 @@ def accumulate(solver, node, deadline):
         for n in extra:
             columns[n] = [goal.columns[n][bank.rows[j % len(bank.rows)]] for _, _, j in rows]
         probe = goal.part(columns, (), None, (held, name), (goal.kind, inner), (list(range(len(rows))), []))
-        small = Bank(probe, solver.prices(goal), solver.library, cap=12000)
-        small._signatures = solver.signatures
+        small = solver.explore(probe, goal, 12000)
         small.grow(monotonic() + 0.4 * max(0.0, deadline - monotonic()), level)
         for p, _, body in small.entries(goal.kind, 6000):
             if monotonic() > deadline:
@@ -649,8 +646,7 @@ def repeat_step(solver, node, deadline):
         if expr[0] == "const":
             continue
         inner = goal.part({state: values}, (), None, (state,), (goal.kind,), (list(range(len(values))), []))
-        small = Bank(inner, solver.prices(goal), solver.library, cap=20000)
-        small._signatures = solver.signatures
+        small = solver.explore(inner, goal, 20000)
         small.grow(monotonic() + 0.5 * max(0.0, deadline - monotonic()), level)
         for p, _, body in small.entries(goal.kind, 3000):
             if monotonic() > deadline:
@@ -800,8 +796,8 @@ def _plain(v):
 
 @tactic("by_cases", lambda g: g.known >= 4 and len(set(g.out)) > 1, "different rules for different situations", makes="choose")
 def by_cases(solver, node, deadline):
-    goal = node.goal
-    bank = solver.bank(node, deadline, 12)
+    goal, turn = node.goal, node.rounds.get("by_cases", 0)
+    bank = solver.bank(node, monotonic() + 0.4 * max(0.0, deadline - monotonic()), min(40, 12 + 2 * turn))
     plans = []
     # Situations named outright by some known quantity.
     for kind in ("str", "bool", "int"):
@@ -816,13 +812,28 @@ def by_cases(solver, node, deadline):
         if any(marks[:bank.m]) and not all(marks[:bank.m]) and marks not in bare:
             bare[marks] = (p + 9, "named", ("same", ("count", expr), ("const", 0)), (True, False))
     plans += sorted(bare.values(), key=lambda t: t[0])[:3]
-    # Rules that already work in some situations.
-    tally = []
-    for p, values, expr in bank.entries(goal.kind, 6000):
-        hits = tuple(agree(v, y) for v, y in zip(values, bank.target))
-        if 0.25 * bank.m <= sum(hits) < bank.m:
-            tally.append((p - 24 * sum(hits) / bank.m, hits, expr, p))
+    # The usual situation first; what remains can often be met by changing one part of its rule.
+    common = usual(goal)
+    if common:
+        plans.append((12, "usual", None, common))
+    # Rules that already work in some situations. Each depth of the bank is looked through once.
+    tally, looked = node.memory.setdefault("tally", []), node.memory.setdefault("looked", set())
+    if node.memory.get("tally of") is not bank:
+        tally.clear(), looked.clear()
+        node.memory["tally of"] = bank
+    for price in sorted(p for p in bank.levels.get(goal.kind, ()) if p not in looked and p <= bank.level):
+        if monotonic() > deadline:
+            break
+        looked.add(price)
+        for values, expr in bank.levels[goal.kind][price]:
+            hits = tuple(agree(v, y) for v, y in zip(values, bank.target))
+            if 0.25 * bank.m <= sum(hits) < bank.m:
+                tally.append((price - 24 * sum(hits) / bank.m, hits, expr, price))
     tally.sort(key=lambda t: t[0])
+    del tally[400:]
+    if tally:
+        node.memory["nearly"] = [n for n in node.memory.get("nearly", ()) if n[0] > 0.5][:3] + [(sum(t[1]) / bank.m, t[2]) for t in tally[:8]]
+        solver.lead(node, max(share for share, _ in node.memory["nearly"]))
     node.partial = max([node.partial, *(sum(t[1]) / bank.m for t in tally[:1])])
     seen = set()
     for _, hits, expr, p in tally:
@@ -835,14 +846,37 @@ def by_cases(solver, node, deadline):
     for (price, form, expr, extra), seconds in shares(solver, plans[:7], deadline, 0.05, lambda item: None):
         if form == "named":
             yield from _named(solver, node, expr, extra, seconds)
+        elif form == "usual":
+            for s in solver.solve(_restricted(goal, extra), 0.7 * seconds)[:1]:
+                yield s
+                if "usual" not in node.memory:              # a rule that explains most cases is the best lead there is
+                    node.memory["usual"] = True
+                    share = sum(r < goal.known for r in extra) / goal.known
+                    node.memory["nearly"] = [(share, s.expr), *node.memory.get("nearly", ())]
+                    solver.lead(node, share)
+                    return
+                yield from _partly(solver, node, s.expr, 0.6 * seconds)
         else:
             yield from _partly(solver, node, expr, seconds)
 
 
+def usual(goal):
+    """The cases that look most alike: each quantity with few values has its commonest one."""
+    rows, n = range(goal.size), goal.known
+    for name in goal.names:
+        if goal.kinds[name] in ("int", "bool", "str"):
+            column = goal.columns[name]
+            counts = Counter(column[:n])
+            top, size = counts.most_common(1)[0]
+            if 2 <= len(counts) <= 6 and size >= 0.5 * n:
+                rows = [r for r in rows if column[r] == top]
+    return rows if max(3, 0.3 * n) <= sum(r < n for r in rows) < n else None
+
+
 def _restricted(goal, rows):
-    rows = list(rows)
-    known = [r for r in rows if r < goal.known]
-    rest = [r for r in range(goal.known, goal.size)]
+    """The goal on some of its cases. New cases come along only if they are named, since what is
+    undefined for a case from another situation says nothing about this one."""
+    known, rest = [r for r in rows if r < goal.known], [r for r in rows if r >= goal.known]
     order = known + rest
     return goal.part({n: [goal.columns[n][r] for r in order] for n in goal.names}, [goal.out[r] for r in known], goal.kind)
 
@@ -857,7 +891,7 @@ def _named(solver, node, expr, values, seconds):
     if len({v for v in column}) > 6:
         return
     for value in dict.fromkeys(column[:goal.known]):
-        rows = [r for r in range(goal.known) if column[r] == value and type(column[r]) is type(value)]
+        rows = [r for r in range(goal.size) if column[r] == value and type(column[r]) is type(value)]
         sub = _restricted(goal, rows)
         found = solver.solve(sub, seconds / max(2, len(values)))
         if not found:
@@ -1021,4 +1055,4 @@ def follow_steps(solver, node, deadline):
     yield from steps.study(solver, node, deadline)
 
 
-from . import inherited  # noqa: E402,F401  (the learning mechanisms EIC already had)
+from . import inherited, precedent  # noqa: E402,F401  (the learning mechanisms EIC already had, and rules that worked elsewhere)

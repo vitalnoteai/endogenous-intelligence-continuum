@@ -4,12 +4,12 @@ No order of tactics is written down. Each has a probability of helping, learned 
 mixed with a fixed share of plain chance, and receives effort in proportion. Any tactic may answer a
 goal, or restate it as smaller goals that every tactic can work on in turn.
 """
-from collections import Counter, OrderedDict
+from collections import Counter
 from time import monotonic
 
 from .constrain import obeys
 from .language import FAULTS, _wording, attempt, free
-from .search import Bank, Goal, Solution, _bulk, agree
+from .search import Bank, Goal, Shelf, Solution, _bulk, agree
 
 FLOOR = 0.25            # share of effort that ignores what has been learned
 TACTICS = {}
@@ -62,10 +62,11 @@ class Stopped(Exception):
 class Solver:
     """One bounded investigation. Everything it learns about the goals it met is kept in `log`."""
 
-    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, stop=None):
+    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, stop=None, precedents=()):
         self.policy, self.library, self.signatures = policy, library or {}, signatures or {}
         self.words, self.floor, self.only, self.stop = tuple(words), floor, only, stop
-        self.nodes, self.banks, self.log, self.faults = {}, OrderedDict(), [], []
+        self.nodes, self.shelf, self.log, self.faults = {}, Shelf(), [], []
+        self.precedents, self.proved = tuple(precedents), []       # rules from earlier kinds of request, and those found in this one
         self.depth = 0
 
     # -------------------------------------------------- shared services for tactics
@@ -82,17 +83,14 @@ class Solver:
     def bank(self, node, deadline, top=13):
         """The goal's bank, grown at least to a modest depth."""
         if node.bank is None:
-            node.bank = Bank(node.goal, self.prices(node.goal), self.library)
-            node.bank._signatures = self.signatures
-            self.banks[node.goal.digest] = node
-            while len(self.banks) > 40 or len(self.banks) > 4 and sum(n.bank.mass for n in self.banks.values() if n.bank) > 24_000_000:
-                _, old = self.banks.popitem(last=False)
-                old.bank = None
-        else:
-            self.banks.move_to_end(node.goal.digest, last=True) if node.goal.digest in self.banks else None
+            node.bank = self.explore(node.goal, node.goal)
         if node.bank.level < top:
             node.bank.grow(deadline, top)
         return node.bank
+
+    def explore(self, goal, judged, cap=250000, leaves=()):
+        """What can be made from a goal's quantities, priced by how `judged` looks. Work already done on the same quantities is reused."""
+        return Bank(goal, self.prices(judged), self.library, leaves, cap, self.signatures, self.shelf)
 
     def check(self):
         if self.stop and self.stop():
@@ -152,6 +150,8 @@ class Solver:
                                      + self.floor / size for n in names}
         if not node.rounds and "compose" in node.memory["shares"]:
             return "compose", 0.03                 # one quick look for something short, whatever judgement says
+        if "adapt" not in node.rounds and "adapt" in node.memory["shares"] and (self.proved or self.precedents):
+            return "adapt", 0.05                   # and one at whether something already known nearly fits
         for name, share in node.memory["shares"].items():
             if name in node.closed:
                 continue
@@ -161,6 +161,14 @@ class Solver:
             return None
         _, name, portion = min(open_)
         return name, portion
+
+    def lead(self, node, share):
+        """Some rule already explains this share of the cases: part of what the goal looks like from now on."""
+        mark = "mostly explained" if share >= 0.7 else "half explained" if share >= 0.45 else None
+        if mark and mark not in looks(node.goal):
+            node.goal.looks = {x for x in looks(node.goal) if x != "half explained"} | {mark}
+            node.memory.pop("shares", None)
+        node.closed -= {"adapt", "repair"}
 
     def accept(self, node, solution, name):
         """Keep a proposal only if it reproduces every known row."""
@@ -185,8 +193,9 @@ class Solver:
             return False
         solution.how = (name, *solution.how)
         node.solutions.append(solution)
+        if len(solution.expr) > 1 and solution.expr[0] not in ("var", "const"):
+            self.proved.append((goal.kind, solution.expr))
         return True
-
 
     def lawful(self, node, solution, name, size=16):
         """Several finished tables may obey the learned rules. Any of them counts if the known ones do too."""
