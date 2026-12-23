@@ -9,10 +9,10 @@ from decimal import Decimal
 from time import monotonic
 
 from . import constrain, steps
-from .language import FAULTS, FNS, Steps, attempt, bits, evaluate
-from .search import Bank, Goal, Solution, arithmetic, agree
+from .language import FAULTS, attempt, bits
+from .search import Solution, arithmetic, agree
 from .solve import resume, shares, tactic
-from .values import near, typeof, unify, weight
+from .values import weight
 
 INTS = ((0, 3), (1, 3), (2, 4))
 
@@ -64,7 +64,6 @@ def spread(goal, bank, groups, names, kinds, outs, kind, limit=360):
     if not known:
         return None
     if len(known) > limit:
-        step = len(known) / limit
         rare = Counter(y for _, _, y in known)
         keep = [k for k in known if rare[k[2]] <= 12][:limit // 2]
         rest = [k for k in known if rare[k[2]] > 12]
@@ -340,7 +339,7 @@ def select(solver, node, deadline):
             break
         labels = []
         for xs, ys in zip(values, bank.target):
-            marks, j = [], 0
+            marks = []
             have, want = Counter(xs), Counter(ys)
             for x in xs:
                 if want[x] == 0:
@@ -349,7 +348,6 @@ def select(solver, node, deadline):
                     marks.append(True)
                 else:
                     marks.append(None)
-            kept = [x for x in xs if want[x]]
             it = iter(xs)
             if not all(any(x == y for x in it) for y in ys):
                 break
@@ -969,7 +967,6 @@ def recall_entry(solver, node, deadline):
             if expr[0] == "const":
                 continue
             entries, uses, ok = {}, Counter(), True
-            column = []
             for r in range(goal.known):
                 fine, key = attempt(expr, goal.env(r), solver.library)
                 if not fine or (key in entries and entries[key] != goal.out[r]):

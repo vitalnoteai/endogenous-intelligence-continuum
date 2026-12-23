@@ -8,11 +8,12 @@ estimates, named parts, and proved methods as drafts. Left behind: every request
 and any method that holds learned facts.
 
 --mislead turns a trained judgement against itself: what experience favours is put last and what it
-disfavours first, and no earlier method is passed on. It exists only to test whether EIC still finds
-its way when what it learned is wrong.
+disfavours first. Nothing else is passed on, so a misled start differs from a blank one in that alone.
+It exists only to test whether EIC still finds its way when what it learned is wrong.
 """
 import argparse
 import gzip
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -52,7 +53,16 @@ def seed(path):
 def mislead(held):
     policy = held["policy"]
     turned = {**policy, "op_weights": [[-w for w in row] for row in policy["op_weights"][:-1]] + policy["op_weights"][-1:], "tactic_weights": [[-w for w in row] for row in policy["tactic_weights"]]}
-    return {**held, "policy": turned, "precedents": [], "about": {**held["about"], "misled on purpose": True}}
+    return {"policy": turned, "trust": None, "hazard": None, "field": None, "operations": [], "precedents": [], "about": {"misled on purpose": True}}
+
+
+def packed(held):
+    return json.dumps(held, separators=(",", ":"), sort_keys=True).encode()
+
+
+def name(path):
+    """What a project that started from this seed says it started from."""
+    return hashlib.sha256(gzip.decompress(Path(path).read_bytes())).hexdigest()
 
 
 if __name__ == "__main__":
@@ -65,5 +75,5 @@ if __name__ == "__main__":
         held = mislead(json.loads(gzip.decompress(a.state.read_bytes())))
     else:
         held = seed(a.state if a.state.is_file() else next(iter(sorted(a.state.rglob("state.sqlite3")))))
-    a.out.write_bytes(gzip.compress(json.dumps(held, separators=(",", ":"), sort_keys=True).encode(), 9, mtime=0))
-    print(json.dumps({**held["about"], "drafts kept": len(held["precedents"]), "parts": len(held["operations"]), "bytes": a.out.stat().st_size}, indent=1))
+    a.out.write_bytes(gzip.compress(packed(held), 9, mtime=0))
+    print(json.dumps({**held["about"], "drafts kept": len(held["precedents"]), "parts": len(held["operations"]), "bytes": a.out.stat().st_size, "name": name(a.out)}, indent=1))

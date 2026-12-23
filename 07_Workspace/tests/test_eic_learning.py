@@ -19,7 +19,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bridge.eic import constrain, learning, practice, search, second, steps, tactics, trust, understand as U, workers
+from bridge.eic import constrain, learning, practice, search, second, tactics, trust, understand as U, workers
 from bridge.eic.language import attempt
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
@@ -340,7 +340,7 @@ class Judgement(unittest.TestCase):
                 self.assertEqual(state.policy()["body"]["ops"], ["add", "join"])
                 self.assertEqual((state.count("request"), state.count("evidence"), state.count("capability")), (0, 0, 0))
                 state.close()
-            with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": str(Path(home) / "none")}):
+            with patch.dict(os.environ, {"EIC_STATE_DIR": home, "EIC_SEED": "none"}):
                 state = State("starts blank")
                 self.assertFalse(state.endow())
                 self.assertIsNone(state.policy())
@@ -374,8 +374,8 @@ class Trust(unittest.TestCase):
         thin, thick = trust.facts(30, 32, 3), trust.facts(20, 200, 20)
         self.assertGreater(trust.chance(trust.START, thick), trust.chance(trust.START, thin))
         learned = trust.refit([(thin, 0)] * 30 + [(thick, 1)] * 30)
-        self.assertLess(trust.chance(learned, thin), trust.chance(trust.START, thin))
-        self.assertGreater(trust.chance(learned, thick), trust.chance(trust.START, thick))
+        self.assertLess(trust.chance(learned, thin), 0.5 * trust.chance(trust.START, thin))
+        self.assertGreater(trust.chance(learned, thick), 0.95)
 
     def test_rival_methods_share_belief(self):
         best, share, everyone = trust.blend([("8", 20, 1.0), ("9", 20, 1.0)])

@@ -238,13 +238,13 @@ class Asking(Session):
         view = self.mind.view(third)
         self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "11", False))
         self.assertAlmostEqual(view["confidence"], 7 / 9, places=2)
-        self.assertIn("6 of 7", view["note"])
+        self.assertIn("6 of the 7 cases right", view["note"])
         # A better rule takes over, and whatever the fallible one answered is worked out again.
         better = substitute(("lesser", ("add", ("var", "a"), ("var", "b")), ("const", 90)), {n: v for n, v in zip("ab", unpack(held["program"])[1:])})
         state.add("capability", kind=kid, status="candidate", program=better, form=held["form"], reading=held["reading"], how=["repair"], bits=30, evidence=130, passed=0, tested=0,
                   anew=0, seen=0)
         self.turn("testing")
-        self.assertEqual(state.get("capability", cid)["status"], "replaced")
+        self.assertEqual(state.get("capability", cid)["status"], "withdrawn")           # known to be wrong, so nothing it said may count as tested
         self.assertEqual(state.get("request", third)["status"], "recheck")
         self.turn("rechecking")
         self.assertEqual([state.get("request", r)["status"] for r in (early, third)], ["delivered", "delivered"])
@@ -266,10 +266,12 @@ class Asking(Session):
         view = self.mind.ask(text, shown, wait=60)
         self.assertEqual(view["status"], "waiting", view["answer"])
         self.assertEqual(view["guess"], right)
-        self.assertRegex(view["question"], r"got 14 of 20 known cases right")
+        c = self.mind.ability(self.mind.state.get("request", view["id"])["kind"])
+        self.assertRegex(view["question"], fr"got {c['passed']} of the {c['tested']} cases right that it was tested on")
+        self.assertLess(c["tested"], 20)                                            # those the search was given prove nothing
         view = self.mind.settle_for(view["id"], wait=30)
         self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", right, False))
-        self.assertAlmostEqual(view["confidence"], 15 / 22, places=2)
+        self.assertAlmostEqual(view["confidence"], (c["passed"] + 1) / (c["tested"] + 2), places=2)
 
     def test_a_request_laid_out_like_no_example_is_read_afresh_and_nothing_in_it_is_ignored(self):
         def tally(count):

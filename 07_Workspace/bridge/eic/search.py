@@ -6,7 +6,6 @@ behaviour; `Bank` finds the ones that meet a goal. `Numeric` does the same for a
 """
 import hashlib
 from collections import Counter
-from decimal import Decimal
 from functools import lru_cache
 from heapq import heappop, heappush
 from itertools import count, islice
@@ -16,8 +15,8 @@ from weakref import WeakSet
 
 import numpy as np
 
-from .language import FAULTS, FNS, OPS, Steps, Undefined, attempt, bits, build, evaluate, match
-from .values import near, typeof, weight
+from .language import FAULTS, OPS, Steps, attempt, build, evaluate, match
+from .values import near, weight
 
 LONG = 1500
 MASS = 8_000_000        # stored items in one space
@@ -31,8 +30,9 @@ LEAST = 10              # rows a search always looks at, however much each one s
 class Goal:
     """What is known, and what is wanted, for a set of comparable cases."""
 
-    def __init__(self, names, kinds, columns, out, kind, consts=(), depth=0, view=None, costs=None):
-        self.names, self.kinds, self.costs = tuple(names), dict(kinds), dict(costs or {})
+    def __init__(self, names, kinds, columns, out, kind, consts=(), depth=0, view=None, costs=None, must=None):
+        """must: {row without a known answer: answers known to be wrong there}, for rows that need some other answer."""
+        self.names, self.kinds, self.costs, self.must = tuple(names), dict(kinds), dict(costs or {}), dict(must or {})
         self.columns = {n: tuple(columns[n]) for n in self.names}
         self.out, self.kind = tuple(out), kind
         self.size = len(next(iter(self.columns.values()))) if self.names else len(self.out)
@@ -79,7 +79,7 @@ class Goal:
     @property
     def digest(self):
         if self._digest is None:
-            body = repr((self.names, sorted(self.kinds.items()), [self.columns[n] for n in self.names], self.out, self.kind))
+            body = repr((self.names, sorted(self.kinds.items()), [self.columns[n] for n in self.names], self.out, self.kind, *([self.must] if self.must else ())))
             self._digest = hashlib.sha256(body.encode()).hexdigest()[:24]
         return self._digest
 
@@ -109,6 +109,14 @@ class Goal:
                 return False, r
         return True, None
 
+    def answers(self, expr, library=None, steps=400000):
+        """Does the program have an answer that is not known to be wrong wherever one must be found?"""
+        for r, wrong in self.must.items():
+            ok, value = attempt(expr, self.env(r), library, steps)
+            if not ok or any(agree(value, w) for w in wrong):
+                return False
+        return True
+
     def predict(self, expr, library=None, steps=400000):
         out = []
         for r in range(self.known, self.size):
@@ -121,7 +129,7 @@ class Goal:
         chosen, rest = self.view
         if row in chosen or len(chosen) > 120:
             return None
-        return Goal(self.names, self.kinds, self.columns, self.out, self.kind, self.consts, self.depth, (sorted([*chosen, row]), rest), self.costs)
+        return Goal(self.names, self.kinds, self.columns, self.out, self.kind, self.consts, self.depth, (sorted([*chosen, row]), rest), self.costs, self.must)
 
     def part(self, columns, out, kind=None, names=(), kinds=(), view=None):
         """A smaller goal that arises from this one, with extra quantities if named."""
@@ -606,7 +614,6 @@ class Numeric:
 
     def _fill(self, price, deadline, cap):
         ints, bools = self.pools["int"], self.pools["bool"]
-        final = self.wants
         for code in range(1, len(CODES)):
             name = CODES[code]
             budget = price - self.price[name]
@@ -814,7 +821,7 @@ def arithmetic(leaves, target, known, wants, deadline, prices=None, top=22, cap=
     if not leaves or any(abs(y) > CEILING for y in target):
         return [], None
     n = Numeric(leaves, target, known, wants, prices)
-    out, step = list(n.found), 0
+    out = list(n.found)
     for level in range(4, top + 1):
         done = n.run(deadline, level, cap)
         out = list(n.found)

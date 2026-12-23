@@ -6,8 +6,7 @@ whole collection of programs becomes shorter once the part itself is paid for.
 """
 from collections import Counter
 
-from .language import (FNS, OPS, attempt, bits, children, count_nodes, describe, free, operations, result_type, substitute,
-                       with_children)
+from .language import attempt, bits, children, count_nodes, free, with_children
 
 
 def subtrees(expr):

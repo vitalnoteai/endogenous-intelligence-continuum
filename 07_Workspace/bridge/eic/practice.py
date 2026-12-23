@@ -202,7 +202,6 @@ def problem(rng, composer, memory=(), size=16):
         return None
     if want == "bool" and min(out.count(True), out.count(False)) < 3:
         return None
-    used = free(expr)
     return Goal(list(kinds), kinds, columns, out, want, (("int", 0, 3), ("int", 1, 3), ("int", 2, 4))), expr
 
 

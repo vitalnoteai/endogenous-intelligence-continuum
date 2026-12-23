@@ -28,7 +28,7 @@ class Shared(unittest.TestCase):
     def setUp(self):
         self.home = TemporaryDirectory()
         self.addCleanup(self.home.cleanup)
-        held = patch.dict(os.environ, {"EIC_STATE_DIR": self.home.name, "EIC_SEED": "/nowhere"})
+        held = patch.dict(os.environ, {"EIC_STATE_DIR": self.home.name, "EIC_SEED": "none"})
         held.start()
         self.addCleanup(held.stop)
         self.state = State("one")
@@ -105,7 +105,7 @@ class Testing(unittest.TestCase):
     def open(self, text, examples):
         home = TemporaryDirectory()
         self.addCleanup(home.cleanup)
-        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "/nowhere"})
+        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "none"})
         held.start()
         self.addCleanup(held.stop)
         mind = Mind("testing", crew=Mock(size=2), idle=0)
@@ -120,7 +120,7 @@ class Testing(unittest.TestCase):
 
     def carry_out(self, proposals, subject):
         work = next(w for w in proposals if w.subject == subject)
-        work.finish(apply(work.task))
+        return work.finish(apply(work.task) if work.task else None)
 
     def test_an_example_that_arrives_after_the_search_can_refute_what_it_found(self):
         say = "Blend {} parts of brine with {} parts of syrup and give the reading.".format
@@ -144,7 +144,9 @@ class Testing(unittest.TestCase):
             hide = set(rng.sample(range(5), gone))
             text = lambda rows: "\n".join(" ".join(r) for r in rows)
             return "Post the missing guards on this plan:\n" + text([["."] * 5 if i in hide else r for i, r in enumerate(full)]), text(full)
-        mind, kid, brief = self.open(case(1)[0], [case(rng.choice((1, 1, 2))) for _ in range(24)])
+        shown = [case(rng.choice((1, 1, 2))) for _ in range(24)]
+        new = lambda gone: next(q for q, _ in iter(lambda: case(gone), None) if q not in dict(shown))
+        mind, kid, brief = self.open(new(1), shown)
         goal = brief.goals[0][1]
         solver = Solver(only={fill_blanks.__name__})
         found = min(solver.solve(goal, 5), key=lambda s: s.bits)
@@ -155,7 +157,7 @@ class Testing(unittest.TestCase):
         self.assertEqual(method["passed"], method["tested"])
         self.assertLess(method["tested"], len(brief.test))              # those it could only guess prove nothing
         for gone, sure in ((1, True), (2, False)):
-            rid = mind.state.add("request", text=case(gone)[0], status="open", need={"settle": True}, basis={}, deadline=time() + 600)
+            rid = mind.state.add("request", text=new(gone), status="open", need={"settle": True}, basis={}, deadline=time() + 600)
             mind.recognise(mind.state.get("request", rid))
             self.carry_out(mind.delivering(), rid)
             view = mind.view(rid)
@@ -176,11 +178,11 @@ class Trust(unittest.TestCase):
         self.assertLess(trust.score(rows, learned), 0.8 * trust.score(rows, trust.START))
 
     def test_one_miss_among_several_hits_lowers_belief_and_repeated_misses_end_it(self):
-        """The controller first refits after five outcomes."""
+        """The controller first refits after five methods have been judged."""
         x = trust.facts(20, 100, 18)
         before, once, often = trust.chance(trust.START, x), trust.chance(trust.refit([(x, 1)] * 4 + [(x, 0)]), x), trust.chance(trust.refit([(x, 0)] * 60), x)
         self.assertTrue(0.6 < once < before)
-        self.assertLess(often, 0.1)
+        self.assertLess(often, 0.12)
         self.assertAlmostEqual(trust.chance(trust.refit([(x, 1)] * 190 + [(x, 0)] * 10), x), 0.95, delta=0.01)
 
     def test_a_method_is_doubted_where_its_examples_never_went(self):
@@ -188,7 +190,10 @@ class Trust(unittest.TestCase):
         scope = trust.scope([n(i, "brine" if i % 2 else "whey") for i in range(12)])
         level = lambda told: trust.beyond(scope, told)[0]
         self.assertEqual(level(n(5, "whey")), 0)
-        self.assertEqual(level(n(777, "brine")), 0)                                 # every example had another number, so a new one is no news
+        self.assertEqual(level(n(27, "brine")), 0)                                  # every example had another number, so a new one is no news
+        self.assertEqual(level(n(777, "brine")), 0.5)                               # unless it is of quite another size
+        self.assertEqual(level(n(-3, "brine")), 0)                                  # they went down to 0, so nothing speaks for a limit there
+        self.assertIn("777 for “blend”, and the examples go from 0 to 11", trust.beyond(scope, n(777, "brine"))[1][0])
         self.assertEqual(level(n(5, "tar")), 0.5)                                   # two names kept coming back, and this is neither
         self.assertEqual(level(n(5, "whey", "and 5 parts of brine")), 1.0)          # a quantity where there never was one
         self.assertEqual(level(n(5, "whey", "please")), 0.5)

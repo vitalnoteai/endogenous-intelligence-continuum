@@ -83,7 +83,7 @@ class Field:
     def report(self):
         out = []
         for f, c in self.cells.items():
-            able, demand = c["capacity"] * c["integrity"] + c["support"], c["baseline"] + c["demand"] + 0.3 * c["debt"]
+            demand = c["baseline"] + c["demand"] + 0.3 * c["debt"]
             margin = c.get("margin", 0.0)
             out.append({"name": f, "demand": round(demand, 2), "able": round((margin + 1) * max(0.04, demand), 2), "load": round(1 / max(0.05, margin + 1), 3),
                         "margin": round(margin, 3), "debt": round(c["debt"], 2)})

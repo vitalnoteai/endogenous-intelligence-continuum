@@ -14,7 +14,7 @@ from time import monotonic
 
 from .values import coerce, fill, known, near, unify
 
-NUMBER = r"0[xb][0-9a-fA-F]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:[eE][+-]?\d+)?|\d+(?:[eE][+-]?\d+)?"
+NUMBER = r"0[xb][0-9a-fA-F]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:[eE][+-]?\d+)?|\d{1,4000}(?!\d)(?:[eE][+-]?\d+)?"       # anything longer is text
 TOKEN = re.compile(rf"(?<![\w)\]])[-+](?:{NUMBER})(?![\w])|(?:{NUMBER})(?![^\W\d_])|[^\W\d_]+|\d+|[^\S\n]+|\n|[^\w\s]|_")
 POINT = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 WHOLE = re.compile(rf"[-+]?(?:{NUMBER})\Z")
@@ -80,7 +80,7 @@ def literal(text, start=0):
             if j >= size:
                 raise Mismatch("open quote")
             return text[i + 1:j].replace("\\" + c, c), "str", j + 1
-        m = re.compile(r"[-+]?(?:\d+\.\d*(?:[eE][+-]?\d+)?|\.\d+|\d+(?:[eE][+-]?\d+)?)(?![\w.])").match(text, i)
+        m = re.compile(r"[-+]?(?:\d+\.\d*(?:[eE][+-]?\d+)?|\.\d+|\d{1,4000}(?:[eE][+-]?\d+)?)(?![\w.])").match(text, i)
         if m:
             raw = m.group()
             return (int(raw), "int", m.end()) if re.fullmatch(r"[-+]?\d+", raw) else (Decimal(raw), "dec", m.end())
@@ -309,7 +309,6 @@ def skeleton(seqs, by_phrase=True):
         if any(hi > lo for lo, hi in rest):
             emit_slot(rest) if rest == list(spans) else walk(rest)
 
-    spans = [(0, len(s)) for s in seqs]
     shortest = min(len(s) for s in seqs)
     p = 0
     while p < shortest and shared([p] * count):

@@ -9,9 +9,8 @@ An expression is ('var', name), ('const', value), ('fn', (names...), body) or (o
 import re
 from decimal import Decimal, DivisionByZero, InvalidOperation
 from functools import lru_cache
-from itertools import accumulate, islice
 
-from .values import MATH, fill, known, unify, word
+from .values import MATH
 
 BIG = 10 ** 30
 WIDE = 20000
@@ -935,6 +934,19 @@ def evaluate(expr, env, library=None, steps=None):
 
 FAULTS = (ValueError, TypeError, IndexError, KeyError, ZeroDivisionError, OverflowError, AttributeError,
           ArithmeticError, DivisionByZero, InvalidOperation, RecursionError, StopIteration, MemoryError)
+
+
+def reason(error):
+    """Why a program has no value for some case, in words a person can use."""
+    if isinstance(error, Undefined):
+        return str(error)
+    if isinstance(error, (ZeroDivisionError, DivisionByZero)):
+        return "it would have to divide by zero"
+    if isinstance(error, (OverflowError, RecursionError, MemoryError)):
+        return "the calculation grows too large"
+    if isinstance(error, IndexError):
+        return "it needs an item that is not there"
+    return "a step of it cannot be carried out on this"
 
 
 def attempt(expr, env, library=None, steps=None):

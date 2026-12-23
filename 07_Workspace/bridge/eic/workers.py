@@ -101,7 +101,6 @@ def practise(task):
     from . import practice, tactics
     from .solve import Solver
     judgement, rng = judge(task), random.Random(task["seed"])
-    looks = {}
     composer = practice.Composer(rng, library=task["library"], signatures=task["signatures"])
     end, out, tried, solved = monotonic() + task["seconds"], [], 0, 0
     out += practice.examples(rng, composer, 10 ** 9, task["memory"], 0.35 * task["seconds"])
@@ -147,28 +146,34 @@ def trial(task):
 
 
 def apply(task):
-    """Run programs on cases under both interpreters: for each program, (worked, value, second route agreed, others possible) per case.
+    """Run programs on cases under both interpreters. For each program and case:
+    (worked, value, second route agreed, others possible, known cases that used the same parts of the program).
 
-    A rule that rests on a fact it was never given returns {"lacking": that fact} in place of a value.
+    A rule that rests on a fact it was never given returns {"lacking": that fact} in place of a value, and
+    one that has no result says why. Where the time ran out, `worked` is None. The last is only worked out
+    when known cases are given, and None if it cannot be said.
     """
-    from . import constrain, second
-    from .language import FAULTS, Lacking, evaluate
+    from . import constrain, cover, second
+    from .language import FAULTS, Lacking, evaluate, reason
     judge(task)
-    out = []
+    out, known, library, end = [], task.get("known"), task["library"], monotonic() + task["seconds"]
     for program in task["programs"]:
         rows = []
         for env in task["cases"]:
+            if monotonic() > end:
+                rows.append((None, "it takes too long to work out", False, False, None))
+                continue
             try:
-                ok, value = True, evaluate(program, env, task["library"])
+                ok, value = True, evaluate(program, env, library)
             except Lacking as gap:
                 ok, value = False, {"lacking": gap.about}
             except FAULTS as error:
-                ok, value = False, str(error) or type(error).__name__
+                ok, value = False, reason(error)
             try:
-                agreed = ok and second.run(program, env, task["library"]) == value
+                agreed = ok and second.run(program, env, library) == value
             except Exception:       # any failure of the second route is a failure to confirm
                 agreed = False
-            rows.append((ok, value, agreed, ok and constrain.several(program, env, task["library"])))
+            rows.append((ok, value, agreed, ok and constrain.several(program, env, library), cover.support(program, env, known, library) if ok and known else None))
         out.append(rows)
     return out
 
@@ -194,7 +199,7 @@ def read(task):
             if U.widens(wider, known, shown, text, needs):
                 used = wider
                 break
-    goals = U.goals(used, task["examples"], task["others"]) if len(task["examples"]) >= 2 else []
+    goals = U.goals(used, task["examples"], task["others"], task.get("must")) if len(task["examples"]) >= 2 else []
     return {"own": {**own.state(), "from": held.get("from", 1)}, "reading": used.state(), "goals": [(U.freeze(form), goal) for form, goal in goals]}
 
 
@@ -317,7 +322,7 @@ class Worker:
 
     def _watch(self, process, future, limit):
         """Stop a worker that ignores its time limit."""
-        from concurrent.futures import TimeoutError, wait
+        from concurrent.futures import wait
         if not wait([future], timeout=limit).done and process is self.process:
             process.kill()
 

@@ -1,0 +1,430 @@
+"""What the controller makes of evidence that arrives late, twice, in part, or against it.
+
+The controller runs without its own thread and without workers here. Every step is taken by hand, so the order in which
+things happen is the order written down, and nothing depends on timing. Most of these cases come from an independent review
+that tried to make EIC say more than it knew.
+
+Run from 07_Workspace with python -m unittest discover -s tests -p test_eic_evidence.py.
+"""
+import os
+import random
+import threading
+import time
+import unittest
+from concurrent.futures import Future
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
+
+from bridge.eic import cover, pathway, second, trust, understand as U
+from bridge.eic.language import substitute
+from bridge.eic.mind import TESTED, Brief, Mind
+from bridge.eic.state import State
+from bridge.eic.values import pack
+from bridge.eic.workers import JOBS
+
+SAY = "Blend {} parts of brine with {} parts of syrup and give the reading.".format
+A, B = ("var", "a"), ("var", "b")
+SUM = ("add", A, B)
+CAPPED = ("lesser", SUM, ("const", 90))
+
+
+class Quiet(Mind):
+    def start(self):
+        """No thread. The test takes the steps."""
+
+
+class ByHand(unittest.TestCase):
+    def setUp(self):
+        home = TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "none", "EIC_STUDY_SECONDS": "0"})
+        held.start()
+        self.addCleanup(held.stop)
+        self.mind = self.open()
+        self.state = self.mind.state
+
+    def open(self):
+        crew = Mock(size=2)
+        crew.idle.return_value, crew.wanted.return_value, crew.restarts.return_value = [1], False, 0
+        mind = Quiet("evidence", crew=crew)
+        self.addCleanup(mind.close)
+        return mind
+
+    def turn(self, *proposers):
+        for name in proposers:
+            for w in list(getattr(self.mind, name)()):
+                w.finish(JOBS[w.task["do"]](w.task) if w.task else None)
+
+    @staticmethod
+    def shown(rule, count=12, high=30, say=SAY, seed=1):
+        rng, out = random.Random(seed), {}
+        while len(out) < count:
+            a, b = rng.randint(2, high), rng.randint(2, high)
+            out[say(a, b)] = str(rule(a, b))
+        return list(out.items())
+
+    def method(self, program, examples, status="qualified", kid=None, **record):
+        """Enter a method by hand. a and b stand for the first and the second number in the request."""
+        if kid is None:
+            kid = self.state.add("kind", title="by hand", words=sorted(U.tally([q for q, _ in examples])), gap=[], spent=0.0)
+            self.mind.learn_examples(kid, examples, "worked example", withheld=False)
+            self.state.set("kind", kid, reading={**U.Meaning.learn([q for q, _ in examples]).state(), "from": len(examples)})
+        reading = U.Meaning.learn([q for q, _ in examples])
+        form, goal = U.goals(reading, examples, [])[0]
+        self.names = {n: ("var", v) for n, v in zip("ab", [n for n in goal.names if goal.kinds[n] == "int"])}
+        rivals = [[pack(substitute(p, self.names)), size] for p, size in record.pop("rivals", [])]
+        return kid, self.state.add("capability", kind=kid, status=status, program=substitute(program, self.names), form=U.freeze(form), reading=reading.state(), rivals=rivals,
+                                   **{"how": ["compose"], "bits": 20, "evidence": 120, "anew": 0, "surprise": 20, "seen": Brief.mark(self.state, kid)[0], "passed": 6, "tested": 6, **record})
+
+    def asked(self, kid, text, **more):
+        return self.state.add("request", text=text, kind=kid, status="open", **{"need": {}, "meaning": {}, "deadline": time.time() + 30, **more})
+
+    def served(self, kid, text, **more):
+        rid = self.asked(kid, text, **more)
+        self.turn("delivering")
+        return rid
+
+
+class Wrong(ByHand):
+    """Reality says an answer was wrong."""
+
+    def setUp(self):
+        super().setUp()
+        self.examples = self.shown(lambda a, b: a + b)
+        self.kid, self.cid = self.method(SUM, self.examples)
+
+    def better(self, program=CAPPED, **record):
+        cid = self.method(program, self.examples, kid=self.kid, **{"bits": 30, "evidence": 130, **record})[1]
+        self.state.set("capability", self.cid, status="replaced")
+        return cid
+
+    def test_an_answer_reported_wrong_is_never_called_tested_again(self):
+        early, late = self.served(self.kid, SAY(3, 4)), self.served(self.kid, SAY(80, 45))
+        self.assertTrue(self.mind.view(early)["verified"])
+        self.mind.report(late, False, "90")
+        doubt = self.mind.view(early)
+        self.assertEqual((doubt["status"], doubt["answer"], doubt["verified"]), ("recheck", "7", False))
+        self.assertIn("In doubt", doubt["note"])
+        self.assertLess(doubt["confidence"], TESTED)
+        self.better(status="candidate", passed=0, tested=0, seen=0, surprise=0)
+        self.turn("testing")
+        self.assertNotIn(self.state.get("capability", self.cid)["status"], ("qualified", "provisional"))
+        view = self.mind.view(late)
+        self.assertEqual((view["status"], view["verified"]), ("refuted", False))
+        self.assertIn("My answer was wrong. You told me the right one: 90", pathway.finish(view).summary)
+
+    def test_an_answer_known_to_be_wrong_is_not_given_again(self):
+        """The person only knows that it is wrong. EIC says that much, asks for the right one, and does not make a rule of a single "no"."""
+        rid = self.served(self.kid, SAY(80, 45))
+        self.assertEqual(self.mind.view(rid)["answer"], "125")
+        self.mind.report(rid, False)
+        self.assertEqual((self.mind.view(rid)["status"], self.mind.view(rid)["answer"]), ("open", None))
+        self.assertEqual([(e["question"], e["answer"]) for e in self.state.denied(self.kid)], [(SAY(80, 45), "125")])
+        # A rule that is the old one with a special case for this very request explains everything known, and nothing else speaks for the special case.
+        contrived = ("choose", ("less", ("const", 100), SUM), ("const", 7), SUM)
+        self.method(contrived, self.examples, kid=self.kid, status="candidate", passed=0, tested=0, seen=0, surprise=0, bits=45)
+        self.turn("reading", "auditing", "testing", "delivering", "asking")
+        view = self.mind.view(rid)
+        self.assertEqual(view["status"], "waiting", view)
+        self.assertRegex(view["question"], "'125' is wrong here, but not what is right")
+        self.mind.settle_for(rid, wait=0)
+        self.turn("delivering")
+        guess = self.mind.view(rid)
+        self.assertEqual((guess["status"], guess["answer"], guess["verified"]), ("delivered", "7", False))
+        self.assertLess(guess["confidence"], 0.6)
+        self.assertFalse(self.mind.view(self.served(self.kid, SAY(70, 66), need={"settle": True}))["verified"])
+
+    def test_an_answer_worked_out_by_a_rule_that_fell_meanwhile_is_not_delivered(self):
+        first, then = self.served(self.kid, SAY(80, 45)), self.asked(self.kid, SAY(70, 66))
+        work = next(w for w in self.mind.delivering() if w.subject == then)
+        out = JOBS["apply"](work.task)                          # a worker has the answer
+        self.mind.report(first, False, "90")                    # and then the rule turns out to be wrong
+        work.finish(out)
+        self.assertEqual((self.mind.view(then)["status"], self.mind.view(then)["answer"]), ("open", None))
+
+    def test_an_answer_in_doubt_stays_in_doubt_if_the_better_rule_says_nothing_about_it(self):
+        rid, late = self.served(self.kid, SAY(12, 0)), self.served(self.kid, SAY(80, 45))
+        self.mind.report(late, False, "1")
+        self.better(("quot", ("mul", A, ("const", 60)), B))     # it has no value where b is 0
+        self.turn("rechecking")
+        view = self.mind.view(rid)
+        self.assertEqual((view["answer"], view["verified"]), ("12", False))
+        self.assertIn("In doubt", view["note"])
+        self.assertLess(view["confidence"], TESTED)
+
+    def test_every_answer_in_doubt_gets_its_turn(self):
+        """Six that nothing can be done about must not keep a seventh from being worked out again."""
+        for i in range(6):
+            self.served(self.kid, SAY(3, 4 + i))
+        self.mind.report(self.served(self.kid, SAY(80, 45)), False, "90")
+        say = "Rent for {} days at {} crowns a day, please.".format
+        examples = self.shown(lambda a, b: a * b, say=say, seed=3)
+        kid, cid = self.method(("mul", A, B), examples)
+        mine = self.served(kid, say(5, 6))
+        self.mind.report(self.served(kid, say(29, 28)), False, "800")
+        self.assertEqual(len(self.state.find("request", "status='recheck'")), 7)
+        self.method(("lesser", ("mul", A, B), ("const", 800)), examples, kid=kid, bits=30, evidence=130)
+        self.state.set("capability", cid, status="replaced")
+        self.turn("rechecking")
+        view = self.mind.view(mine)
+        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "30", True))
+
+    def test_what_a_person_reports_outranks_a_check_under_way(self):
+        """Both answers are being worked out again when the people who got them say what happened."""
+        good, bad, late = (self.served(self.kid, SAY(a, b)) for a, b in ((3, 4), (60, 50), (80, 45)))
+        self.mind.report(late, False, "90")
+        self.better()
+        works = list(self.mind.rechecking())
+        self.assertEqual({w.subject for w in works}, {good, bad})
+        self.mind.report(good, True)
+        self.mind.report(bad, False, "91")
+        for w in works:
+            w.finish(JOBS["apply"](w.task))
+        self.assertEqual([(v["status"], v["answer"], v["outcome"]["correct"]) for v in map(self.mind.view, (good, bad))], [("confirmed", "7", True), ("refuted", "110", False)])
+
+    def test_one_outcome_counts_once_and_the_last_word_replaces_it(self):
+        rid = self.served(self.kid, SAY(3, 4))
+        record = lambda: tuple(self.state.get("capability", self.cid)[k] for k in ("right", "wrong"))
+        for _ in range(10):
+            self.mind.report(rid, True)
+        self.assertEqual((record(), self.state.count("trial")), ((1, 0), 1))
+        self.mind.report(rid, False, "9")
+        self.assertEqual((record(), self.state.count("trial")), ((0, 1), 1))
+        self.assertEqual([(e["answer"], e["valid"]) for e in self.state.find("evidence", "question=?", (SAY(3, 4),))], [("7", 0), ("9", 1)])
+
+    def test_the_list_of_requests_says_the_same_as_each_request(self):
+        """A rival that fits as well disagrees. Neither place may call the answer tested."""
+        self.state.set("capability", self.cid, rivals=[[pack(substitute(("mul", A, B), self.names)), 20]])
+        rid = self.served(self.kid, SAY(80, 45), need={"settle": True})
+        listed = next(r for r in self.mind.recent() if r["id"] == rid)
+        self.assertEqual((self.mind.view(rid)["verified"], listed["verified"]), (False, False))
+        self.assertEqual(listed["confidence"], self.mind.view(rid)["confidence"])
+
+
+class Examples(ByHand):
+    """What people show, however it arrives."""
+
+    def test_the_latest_word_on_a_request_counts(self):
+        good = self.shown(lambda a, b: a + b)
+        question, right = good[0]
+        rid = self.mind.ask(SAY(5, 6), [(question, "999"), *good[1:]], wait=0)["id"]
+        self.turn("recognising")
+        record = lambda: [(e["answer"], e["valid"]) for e in self.state.find("evidence", "question=?", (question,))]
+        self.assertEqual(record(), [("999", 1)])
+        self.mind.teach(rid, [(question, right)], wait=0)
+        self.assertEqual(record(), [("999", 0), (right, 1)])
+        self.mind.teach(rid, [(question, "998"), (question, right)], wait=0)        # both in one message
+        self.assertEqual(record(), [("999", 0), (right, 1)])
+
+    def test_the_right_rule_returns_when_the_example_against_it_is_corrected(self):
+        examples = self.shown(lambda a, b: a + b, 16)
+        kid, cid = self.method(SUM, examples, status="candidate", passed=0, tested=0, seen=0, surprise=0)
+        brief = self.mind.brief(kid)
+        question, right = examples[5]
+        self.mind.learn_examples(kid, [(question, "3")], "worked example")
+        self.assertIsNot(self.mind.brief(kid), brief)
+        self.turn("testing")
+        self.assertNotIn(self.state.get("capability", cid)["status"], ("qualified", "provisional"))
+        self.mind.learn_examples(kid, [(question, right)], "outcome")
+        self.assertEqual(self.state.get("capability", cid)["status"], "candidate")
+        self.turn("testing")
+        self.assertIn(self.state.get("capability", cid)["status"], ("qualified", "provisional"))
+
+    def test_repeating_an_example_adds_no_evidence(self):
+        five = self.shown(lambda a, b: a + b, 5)
+        self.mind.ask(SAY(5, 6), five * 8, wait=0)
+        self.turn("recognising")
+        self.assertEqual(self.state.count("evidence"), 5)
+        self.assertEqual(self.state.count("evidence", "withheld=1"), len(U.aside([q for q, _ in five])))
+
+    def test_examples_are_kept_when_something_fails_while_their_kind_is_worked_out(self):
+        rid = self.mind.ask(SAY(5, 6), self.shown(lambda a, b: a + b), wait=0)["id"]
+        with patch.object(U, "aside", side_effect=MemoryError("once")), self.assertRaises(MemoryError):
+            self.turn("recognising")
+        self.turn("recognising")
+        self.assertTrue(self.state.get("request", rid)["kind"])
+        self.assertEqual(self.state.count("evidence"), 12)
+
+    def test_a_kind_buried_under_many_others_is_read_when_its_examples_come(self):
+        say = "Convert {} gallons at {} degrees for the ledger.".format
+        old = self.mind.ask(say(5, 9), wait=0)["id"]
+        self.turn("recognising")
+        rng = random.Random(4)
+        for i in range(45):
+            word = "".join(rng.choice("bcdfghjklmnpqrstvwz") + rng.choice("aeiou") for _ in range(4))
+            self.mind.ask(f"{word}{i} {word[::-1]}{i} quota zeta{i} {i + 3}", wait=0)
+        while self.state.count("request", "kind IS NULL"):
+            self.turn("recognising")
+        self.mind.teach(old, self.shown(lambda a, b: a * 4 + b, 16, say=say), wait=0)
+        self.turn("reading")
+        self.assertTrue(self.state.get("kind", self.state.get("request", old)["kind"])["reading"])
+
+    def test_nothing_is_lost_or_undone_when_two_threads_meet(self):
+        """Examples that arrive while the controller works out what the request is, and a stop while it words a question."""
+        examples = self.shown(lambda a, b: a + b)
+        def meet(work, person, delay):
+            person = threading.Thread(target=lambda: (time.sleep(delay), person_does()))
+            person.start()
+            work.finish(None)
+            person.join()
+        for i in range(24):
+            with self.subTest(i):
+                self.mind = self.open()
+                self.state = self.mind.state
+                self.state.db.execute("DELETE FROM evidence")
+                rid = self.mind.ask(SAY(5, 6 + i), wait=0)["id"]
+                person_does = lambda: self.mind.teach(rid, examples, wait=0)
+                meet(next(w for w in self.mind.recognising() if w.subject == rid), person_does, (i % 8) * 0.0005)
+                self.turn("recognising")
+                self.assertEqual(self.state.count("evidence"), 12)
+                other = self.mind.ask(f"Weigh {i} sacks of barley and note it.", wait=0)["id"]
+                self.turn("recognising")
+                person_does = lambda: self.mind.stop(other)
+                meet(next(w for w in self.mind.asking() if w.subject == other), person_does, (i % 8) * 0.0005)
+                self.assertEqual(self.mind.view(other)["status"], "stopped")
+
+    def test_whoever_waits_for_an_answer_never_holds_up_whoever_brings_news(self):
+        """News is brought while the shared state is being changed. If a person who waits held the bell while looking at the state, both would stand still."""
+        rid = self.mind.ask(SAY(5, 6), wait=0)["id"]
+        waits = threading.Thread(target=self.mind.follow, args=(rid, 1.0))
+        waits.start()
+        time.sleep(0.05)
+        with self.state.together():
+            time.sleep(0.4)                                     # by now the one who waits wants to look
+            rings = threading.Thread(target=self.mind.awaken, daemon=True)
+            rings.start()
+            rings.join(3)
+            held = rings.is_alive()
+        waits.join()
+        self.assertFalse(held)
+
+    def test_opening_a_project_a_second_time_leaves_those_who_wait_alone(self):
+        rid = self.mind.ask(SAY(5, 6), self.shown(lambda a, b: a + b), wait=0, within=600)["id"]
+        self.turn("recognising")
+        before = self.state.get("request", rid)["deadline"]
+        self.open()
+        self.assertEqual(self.state.get("request", rid)["deadline"], before)
+        self.assertGreater(before, time.time() + 500)
+
+    def test_a_number_too_long_to_calculate_with_is_read_as_text(self):
+        huge = "7" * 5000
+        examples = self.shown(lambda a, b: a + b)
+        kid, _ = self.method(SUM, examples)
+        self.mind.learn_examples(kid, [(SAY(3, 5), huge)], "worked example", withheld=False)
+        self.turn("reading")                                    # one such answer among the examples stops nothing
+        self.assertEqual(self.state.count("event", "action IN ('fault','worker fault')"), 0)
+        reading = U.Meaning.learn([q for q, _ in examples])
+        self.assertEqual([k for _, k, v, _ in reading.facts(SAY(4, 5)) if k == "int"], ["int", "int"])
+        self.assertIsNone(reading.facts(SAY(huge, 5)))          # it does not fit where a number belongs, and that is what the person hears
+        rid = self.asked(kid, SAY(huge, 5))
+        self.turn("reading", "asking")
+        self.assertRegex(self.mind.view(rid)["question"], "needs a whole number for “blend”, and your request says '777")
+
+    def test_other_data_for_an_answered_request_has_it_done_again(self):
+        kid, _ = self.method(SUM, self.shown(lambda a, b: a + b))
+        rid = self.served(kid, SAY(5, 6), need={"data": {"csv_text": "day,units\nMon,4"}})
+        self.assertEqual(self.mind.view(rid)["status"], "delivered")
+        view = self.mind.supply(rid, {"csv_text": "day,units\nTue,9"}, wait=0)
+        self.assertEqual((view["status"], view["answer"], view["need"]["data"]["csv_text"]), ("open", None, "day,units\nTue,9"))
+
+
+class Doubt(ByHand):
+    """Reasons to be less sure of an answer than of its method."""
+
+    def test_two_rules_that_explain_everything_and_disagree(self):
+        examples = self.shown(lambda a, b: a + b)
+        kid, _ = self.method(SUM, examples, rivals=[(("mul", A, B), 20)])
+        self.turn("reading")
+        waiting = self.mind.view(self.served(kid, SAY(6, 5)))
+        self.assertEqual(waiting["status"], "waiting")
+        self.assertEqual(set(waiting["wanted"]["choices"]), {"11", "30"})
+        settled = self.mind.view(self.served(kid, SAY(6, 5), need={"settle": True}))
+        self.assertFalse(settled["verified"])
+        self.assertLess(settled["confidence"], 0.6)
+        self.assertRegex(settled["note"], "Another rule that also fits every example would answer '(11|30)'")
+
+    def test_the_second_interpreter_reaches_another_result(self):
+        kid, _ = self.method(SUM, self.shown(lambda a, b: a + b))
+        with patch.object(second, "run", return_value=-1):
+            view = self.mind.view(self.served(kid, SAY(6, 5)))
+        self.assertEqual((view["answer"], view["verified"]), ("11", False))
+        self.assertIn("second interpreter did not reach the same result", view["note"])
+        self.assertLess(view["confidence"], self.mind.view(self.served(kid, SAY(6, 7)))["confidence"])
+
+    def test_the_part_of_a_rule_that_this_case_turns_on_was_never_tested(self):
+        """All examples stay below the ceiling. The first answer that the ceiling decides is not one the tests speak for."""
+        examples = self.shown(lambda a, b: a + b)
+        kid, _ = self.method(CAPPED, examples)
+        plain = self.mind.view(self.served(kid, SAY(6, 5)))
+        self.assertEqual((plain["answer"], plain["verified"]), ("11", True), plain["note"])
+        above = self.mind.view(self.served(kid, SAY(70, 45), need={"settle": True}))
+        self.assertEqual((above["answer"], above["verified"]), ("90", False))
+        self.assertIn("turns on a part of the method that no example has put to use", above["note"])
+        for a, b, used in ((6, 5, 2), (70, 45, 0)):
+            env = lambda x, y: {"a": x, "b": y}
+            known = [(env(2 + i, 9), None) for i in range(12)]
+            self.assertEqual(cover.support(CAPPED, env(a, b), [e for e, _ in known], {}), used)
+
+    def test_a_worker_that_keeps_failing_is_not_kept_from_the_person(self):
+        kid, _ = self.method(SUM, self.shown(lambda a, b: a + b))
+        rid, tried = self.asked(kid, SAY(6, 5)), []
+
+        def submit(task, key=None, limit=None, short=False):
+            future = Future()
+            tried.append(task["do"])
+            future.set_exception(TimeoutError("this took too long"))
+            return future
+        self.mind.crew.submit = submit
+        for _ in range(20):
+            self.mind.cycle()
+        view = self.mind.view(rid)
+        self.assertEqual((view["status"], view["gap"]), ("waiting", ["fault"]))
+        self.assertIn("this took too long", view["question"])
+        self.assertLess(tried.count("apply"), 4)                # and it is not tried on every pass
+
+    def test_a_request_with_no_result_is_told_so_and_the_rule_stands(self):
+        say = "Share {} coins among {} heirs, how many does each get?".format
+        rng = random.Random(2)
+        examples = [(say(a, b), str(a // b)) for a, b in {(rng.randint(20, 400), rng.randint(2, 19)) for _ in range(20)}]
+        kid, cid = self.method(("quot", A, B), examples)
+        rid = self.served(kid, say(100, 0))
+        self.turn("reading", "asking")
+        view = self.mind.view(rid)
+        self.assertNotEqual(view["status"], "delivered")
+        self.assertEqual(self.state.get("capability", cid)["status"], "qualified")
+        fine = self.mind.view(self.served(kid, say(90, 7)))
+        self.assertEqual((fine["answer"], fine["verified"]), ("12", True))
+
+
+class Experience(ByHand):
+    """What outcomes teach about how far evidence can be trusted."""
+
+    def test_a_method_is_one_finding_however_often_it_served(self):
+        near, far = trust.facts(20, 100, 18), trust.facts(20, 100, 18, strange=1.0)
+        found = trust.findings([("m1", near, 1)] * 30 + [("m1", far, 0)] * 5 + [("m2", near, 0)])
+        self.assertEqual(sorted((round(right, 2), round(weight, 2)) for _, right, weight in found), [(0.0, 1.0), (0.0, 1.0), (1.0, 1.0)])
+
+    def test_the_guesses_give_way_once_enough_methods_were_judged(self):
+        """One rule that fails twelve times says a lot about that rule and little about evidence in general."""
+        x = trust.facts(20, 100, 18)
+        for i in range(12):
+            self.state.add("trial", facts=x, right=0, request=f"r{i}", method="m0")
+        before = list(self.mind.weights)
+        self.mind.learn_trust()
+        self.assertEqual(self.mind.weights, before)
+        for m in range(1, trust.FEW):
+            self.state.add("trial", facts=x, right=1, request=f"s{m}", method=f"m{m}")
+        self.mind.learn_trust()
+        self.assertNotEqual(self.mind.weights, before)
+        self.assertGreater(trust.chance(self.mind.weights, x), 0.6)
+
+    def test_a_misspelt_seed_is_an_error_and_not_a_blank_start(self):
+        with patch.dict(os.environ, {"EIC_SEED": "sead.json.gz"}):
+            state = State("another")
+            self.addCleanup(state.close)
+            with self.assertRaises(FileNotFoundError):
+                state.endow()
+
+
+if __name__ == "__main__":
+    unittest.main()

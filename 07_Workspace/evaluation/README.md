@@ -12,35 +12,38 @@ This is the protocol for the held-out test. It was committed before any held-out
 2. When EIC asks to be shown something, it shows as many worked examples as EIC asked for, up to 24.
 3. It waits until EIC answers, or takes the best guess when its patience runs out.
 4. It asks 20 new questions of the same kind, with no further help.
-5. If any were wrong, it asks 20 others and keeps the result to itself. Then it goes back to the first 20, says which were wrong and what was right, waits, and asks the 20 others again.
+5. If any were wrong, it asks 20 others, leaves EIC alone for half a minute, and asks those 20 again. What changed between the two came from time and a second look.
+6. It says of each of the first 20 answers whether it was right, and what was right where it was not. It does so for every kind, because a person who only ever complains teaches the wrong lesson.
+7. If any were wrong, it leaves EIC alone for as long as before and asks the 20 others a third time. EIC never hears how it did on those.
 
-Three conditions run on the same questions with the same code and settings. They differ only in what EIC starts with.
+Three conditions run on the same questions with the same code and settings. They differ only in what EIC starts with. Each result file holds the name of the experience EIC says it started from, and that it had met no request before.
 
 | Condition | What EIC starts with |
 | --- | --- |
 | trained | What it learned on the 52 development kinds, as shipped in `bridge/eic/seed.json.gz` |
 | blank | Nothing learned |
-| misled | The trained judgement turned against itself: what experience favours is put last, and no earlier method is passed on |
+| misled | Nothing but the trained judgement turned against itself: what experience favours is put last |
 
-## Seven questions and their pass marks
+## Eight questions and their pass marks
 
-A kind of request is the unit of evidence, because twenty answers from one method are one finding. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not.
+A kind of request is the unit of evidence, because twenty answers from one method are one finding. A session that breaks off counts as nothing right. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not. They include stand-ins that look able and are not: one that always gives the commonest answer, one that ignores every correction and only needs time, one that is overconfident in half the kinds and too modest in the rest.
 
 | Question | Pass mark |
 | --- | --- |
-| Does it learn kinds of request it was never prepared for, beyond copying the most similar example? | p < 0.01 across kinds (trained) |
+| Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer? | p < 0.01 across kinds, against the better of the two (trained) |
 | When it calls an answer tested, is the answer right? | At least 95% right, and the low end of the 95% interval at least 90% (trained) |
-| Is it as often right as it says it is? | Average stated confidence within 5 points of the share right (trained) |
+| Is it as often right as it says it is? | Average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel (trained) |
 | Does what it learned on other kinds help with new ones? | More right than from a blank start, 95% interval above zero |
+| Does it find a method sooner with that experience? | p < 0.05 across the kinds that both solve |
 | Does it still find its way when its learned judgement points the wrong way? | At least two thirds as many kinds solved as from a blank start |
-| After it is told which answers were wrong, does it do better on new requests of the same kind? | p < 0.05 across the kinds where it had made mistakes (trained) |
-| Once it has a method, are later requests answered at once and without new teaching? | Median under 2 seconds (trained) |
+| After it is told which answers were right and wrong, does it do better on other requests of the same kind? | p < 0.05 across the kinds where it had made mistakes, for the gain after being told against the gain in the same time without (trained) |
+| Once it has a method, are later requests answered at once and without new teaching? | At least 90% answered within 2 seconds and without asking to be shown more, over every kind it answered without being pushed (trained) |
 
-A question that misses its mark is reported as missed. Nothing is run twice to get a better number, and nothing in EIC is changed because of what the held-out kinds show.
+A question that misses its mark is reported as missed. Nothing is run twice to get a better number, and nothing in EIC is changed because of what the held-out kinds show. The runner refuses to repeat a kind: if it is cut off, the kinds in progress count as failed and it goes on with the rest.
 
 ## What this can and cannot show
 
-The puzzles have answers that can be checked, which real requests often do not. Many kinds are out of reach by design, for example those that need the vocabulary of English, or that accept any valid plan while the examples show only one. The person who wrote this runner also built EIC, and saw the names of the held-out kinds, though none of their questions. Operations were chosen for being elementary, never because of a name on that list. Nobody outside the project has assessed EIC yet.
+Zero mistakes in a few kinds proves little about the next kind. If fifteen kinds in a row are free of wrong answers, one kind in six could still hold some. The puzzles have answers that can be checked, which real requests often do not. Many kinds are out of reach by design, for example those that need the vocabulary of English, or that accept any valid plan while the examples show only one. The person who wrote this runner also built EIC, and saw the names of the held-out kinds, though none of their questions. Operations were chosen for being elementary, never because of a name on that list. Nobody outside the project has assessed EIC yet.
 
 ## Running it
 

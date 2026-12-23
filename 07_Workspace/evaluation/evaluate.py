@@ -1,10 +1,13 @@
 """Independent evaluation of EIC through the entry every user has.
 
 This program never imports EIC. It starts sessions over HTTP exactly as a person would: ask, answer
-the question EIC comes back with, receive an answer, say whether it was right, then ask new things
-of the same kind. Tasks and scoring come from reasoning-gym, which knows nothing of EIC.
+the question EIC comes back with, receive an answer, ask new things of the same kind, and say which
+answers were right. Tasks and scoring come from reasoning-gym, which knows nothing of EIC.
 
     python evaluate.py --split development --url http://127.0.0.1:8714 --out result.json
+
+The result file is written after every session. Started again with the same file, the program goes on
+with the kinds it had not begun. One that was cut off is not repeated and counts as nothing right.
 """
 import argparse
 import json
@@ -17,17 +20,19 @@ import urllib.request
 import warnings
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from threading import Lock
 
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
+COLUMNS = ["right", "confidence", "called tested", "seconds", "asked to be shown more"]     # one row per answer. No confidence: EIC gave no answer, or no estimate
 make = Lock()
 
 
-def post(url, body, timeout):
+def post(url, body, timeout, skill="eic.request"):
     data = json.dumps(body).encode()
-    call = urllib.request.Request(url + "/api/skills/eic.request", data, {"Content-Type": "application/json", "Content-Length": str(len(data))})
+    call = urllib.request.Request(f"{url}/api/skills/{skill}", data, {"Content-Type": "application/json", "Content-Length": str(len(data))})
     try:
         with urllib.request.urlopen(call, timeout=timeout) as reply:
             return json.load(reply)["result"]["data"]
@@ -60,74 +65,81 @@ def nearest(question, shown):
 
 def session(family, a):
     began = time.time()
-    out = {"family": family, "examples": 0, "questions": [], "delivered": False, "first": None, "fresh": None, "before": None, "after": None, "error": None}
+    out = {"family": family, "examples": 0, "questions": [], "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0, "error": None}
     try:
         data, rows = tasks(family, 1 + a.examples + 2 * a.fresh + 12, a.seed)
-        fresh, again = rows[1 + a.examples:1 + a.examples + a.fresh], rows[1 + a.examples + a.fresh:1 + a.examples + 2 * a.fresh]
+        fresh, second = rows[1 + a.examples:1 + a.examples + a.fresh], rows[1 + a.examples + a.fresh:1 + a.examples + 2 * a.fresh]
         if len(fresh) < 5:                      # families with few distinct tasks
             cut = max(1, (len(rows) - 1) * 2 // 3)
-            rows, fresh, again = rows[:1 + cut], rows[1 + cut:1 + cut + a.fresh], []
-        pool = rows[1:1 + a.examples]
+            rows, fresh, second = rows[:1 + cut], rows[1 + cut:1 + cut + a.fresh], []
+        pool, ids = rows[1:1 + a.examples], []
         right = lambda row, answer: answer is not None and float(data.score_answer(answer, row)) >= 0.99
 
-        def score(batch, tell=False):
-            good, sure, seconds, notes = 0, [], [], []
+        def score(batch, keep=None):
+            """Ask each question once, and let nothing slip about the answers."""
+            answers = []
             for row in batch:
                 start = time.time()
                 v = post(a.url, {"project": a.project, "request": row["question"], "wait_seconds": a.quick}, a.quick + 60)
-                if v["question"] and v["guess"] is not None:        # nothing more to show it, so take its best guess
+                again = bool(v["question"])
+                if again and v["guess"] is not None:            # there is nothing more to show it, so take its best guess
                     v = post(a.url, {"project": a.project, "regarding": v["id"], "settle": True, "wait_seconds": a.quick}, a.quick + 60)
-                seconds.append(time.time() - start)
                 fine = right(row, v["answer"])
-                good += fine
-                if v["answer"] is not None:
-                    sure.append([v["confidence"], bool(fine), v["verified"]])
-                    if tell:
-                        post(a.url, {"project": a.project, "regarding": v["id"], "wait_seconds": 0,
-                                     "outcome": {"correct": bool(fine), "answer": None if fine else str(row["answer"])}}, 60)
-                elif len(notes) < 2:
-                    notes.append(f"{v['status']} {v['gap']}")
-            return {"right": good, "asked": len(batch), "answered": len(sure), "sure": sure, "seconds": round(sorted(seconds)[len(seconds) // 2], 2) if seconds else 0, "notes": notes}
+                answers.append([int(fine), v["confidence"] if v["answer"] is not None else None, int(bool(v["verified"])), round(time.time() - start, 2), int(again)])
+                if keep is not None and v["answer"] is not None:
+                    keep.append((v["id"], fine, str(row["answer"])))
+            return {"right": sum(r[0] for r in answers), "asked": len(batch), "answers": answers}
 
         view = post(a.url, {"project": a.project, "request": rows[0]["question"], "wait_seconds": a.quick}, a.quick + 60)
-        end, settled = time.time() + a.seconds, False
+        end = time.time() + a.seconds
         while view["status"] != "delivered" and time.time() < end:
             if view["question"]:
                 wanted = max(2, int((view["wanted"] or {}).get("examples") or 6))
                 give, pool = pool[:wanted], pool[wanted:]
                 out["questions"].append({"gap": view["gap"], "asked for": wanted, "given": len(give), "after": round(time.time() - began, 1), "text": view["question"][:260]})
                 if not give:
-                    settled, view = True, post(a.url, {"project": a.project, "regarding": view["id"], "settle": True, "wait_seconds": min(30, max(5, end - time.time()))}, 90)
                     break
                 out["examples"] += len(give)
                 view = post(a.url, {"project": a.project, "regarding": view["id"], "examples": [{"request": r["question"], "answer": str(r["answer"])} for r in give],
                                     "wait_seconds": min(60, max(1, end - time.time()))}, 120)
             else:
                 view = post(a.url, {"project": a.project, "regarding": view["id"], "wait_seconds": min(30, max(1, end - time.time()))}, 90)
-        if view["status"] != "delivered" and not settled:       # out of time: take the best it has
-            view = post(a.url, {"project": a.project, "regarding": view["id"], "settle": True, "wait_seconds": a.quick}, 90)
+        if view["status"] != "delivered":       # out of time or examples: take the best it has
+            out["pushed"] = True
+            view = post(a.url, {"project": a.project, "regarding": view["id"], "settle": True, "wait_seconds": min(30, max(a.quick, end - time.time()))}, 90)
         out["seconds"] = round(time.time() - began, 1)
         shown = rows[1:1 + out["examples"]]
+        usual = Counter(str(r["answer"]) for r in shown).most_common(1)
         out["copying"] = sum(right(r, str(nearest(r["question"], shown))) for r in fresh) / len(fresh) if shown else 0.0
+        out["commonest"] = sum(right(r, usual[0][0]) for r in fresh) / len(fresh) if shown else 0.0
         if view["status"] == "delivered":
-            out["delivered"], out["first"] = True, right(rows[0], view["answer"])
+            out["delivered"], out["first"] = True, bool(right(rows[0], view["answer"]))
             out["verified"], out["confidence"] = view["verified"], view["confidence"]
             out["method"] = str((view["basis"] or {}).get("method", (view["basis"] or {}).get("skill")))[:400]
-            out["fresh"] = score(fresh)
-            if again and a.outcomes and out["fresh"]["right"] < len(fresh):
-                # The yardstick is a second set of requests, asked before and after. Comparing with the first set would
-                # flatter EIC: it is only here because some of those went wrong, and bad luck does not repeat itself.
-                out["before"] = score(again)
-                learn = score(fresh, tell=True)     # the first requests once more, now saying what was right
+            out["fresh"] = score(fresh, ids)
+            faulty = a.outcomes and second and out["fresh"]["right"] < len(fresh)
+            if faulty:
+                # The yardstick is a second set of requests, never spoken about. It is asked three times: at first, after EIC
+                # was left alone for a while, and after it was told about the first set and left alone for just as long.
+                # Whatever time and a second look do by themselves shows between the first two.
+                out["before"] = score(second)
                 time.sleep(a.reflect)
-                out["after"] = {**score(again), "told": learn["asked"]}
+                out["alone"] = score(second)
+            if a.outcomes:                      # people say what was right as well as what was wrong
+                for rid, fine, answer in ids:
+                    post(a.url, {"project": a.project, "regarding": rid, "wait_seconds": 0, "outcome": {"correct": bool(fine), "answer": None if fine else answer}}, 60)
+                    out["told"] += 1
+            if faulty:
+                time.sleep(a.reflect)
+                out["after"] = score(second)
     except Exception as error:
         out["error"] = f"{type(error).__name__}: {error}"[:300]
     out["total"] = round(time.time() - began, 1)
     f = out["fresh"] or {"right": 0, "asked": a.fresh}
-    line = f"{family:28} {f['right']:>2}/{f['asked']:<2} {'verified   ' if out.get('verified') else 'provisional' if out['delivered'] else '-          '} ex {out['examples']:>2} {out.get('seconds', 0):>6}s  copy {out.get('copying', 0):.2f}"
-    line += f"  told, then {out['before']['right']} -> {out['after']['right']} of {out['after']['asked']}" if out["after"] else ""
-    print(line, "|", (out.get("method") or out["error"] or (out["questions"][-1]["text"] if out["questions"] else ""))[:a.show], flush=True)
+    line = f"{family:28} {f['right']:>2}/{f['asked']:<2} {'verified   ' if out.get('verified') else 'provisional' if out['delivered'] else '-          '} ex {out['examples']:>2} {out.get('seconds', 0):>6}s"
+    line += f"  copy {max(out.get('copying', 0), out.get('commonest', 0)):.2f}"
+    line += f"  {out['before']['right']}, alone {out['alone']['right']}, told {out['after']['right']} of {out['after']['asked']}" if out["after"] else ""
+    print(line, "|", " ".join((out.get("method") or out["error"] or (out["questions"][-1]["text"] if out["questions"] else ""))[:a.show].split()), flush=True)
     return out
 
 
@@ -135,6 +147,67 @@ def commit():
     """The commit this workspace is at, and whether it has been changed since."""
     ask = lambda *words: subprocess.run(["git", "-C", str(HERE.parent), *words], capture_output=True, text=True).stdout.strip()
     return ask("rev-parse", "HEAD") + (" with changes" if ask("status", "--porcelain", "--", ".") else "")
+
+
+def gym():
+    try:
+        return version("reasoning-gym")
+    except PackageNotFoundError:
+        return None
+
+
+def summary(rows, minutes):
+    """What a reader wants to know first. The questions with pass marks are answered by analyse.py."""
+    asked = [r["fresh"] for r in rows if r["fresh"]]
+    answers = [x for f in asked for x in f["answers"] if x[1] is not None]
+    said = lambda v: [x for x in answers if x[2] == v]
+    mean = lambda values: round(sum(values) / len(rows), 4) if rows else None
+    return {"kinds": len(rows), "every fresh request right": sum(f["right"] == f["asked"] for f in asked), "mean share right": mean((r["fresh"]["right"] / r["fresh"]["asked"]) if r["fresh"] else 0 for r in rows),
+            "copying the nearest example": mean(r.get("copying", 0) for r in rows), "giving the commonest answer": mean(r.get("commonest", 0) for r in rows),
+            "answers called tested": [sum(x[0] for x in said(1)), len(said(1))], "other answers": [sum(x[0] for x in said(0)), len(said(0))],
+            "minutes": round(minutes, 1), "errors": [r["family"] for r in rows if r["error"]]}
+
+
+class Record:
+    """The result file. It is complete up to the last session at any moment."""
+
+    def __init__(self, path, settings, start):
+        self.path, self.lock, self.began = Path(path) if path else None, Lock(), time.time()
+        self.held = {"settings": settings, "start": start, "columns": COLUMNS, "summary": None, "begun": [], "sessions": []}
+        if self.path and self.path.exists():
+            held = json.loads(self.path.read_text())
+            if held["summary"]:
+                raise SystemExit(f"{path} is finished. Nothing is run twice.")
+            if held["settings"] != settings:
+                raise SystemExit(f"{path} was begun with other settings.")
+            self.held = {**held, "cut off": held.get("cut off", 0) + 1}
+            done = {s["family"] for s in held["sessions"]}
+            self.held["sessions"] += [{"family": f, "examples": 0, "questions": [], "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0,
+                                       "error": "the evaluation was cut off"} for f in held["begun"] if f not in done]
+        self.save()
+
+    def begin(self, family):
+        with self.lock:
+            self.held["begun"].append(family)
+            self.save()
+
+    def add(self, row):
+        with self.lock:
+            self.held["sessions"].append(row)
+            self.save()
+
+    def finish(self):
+        self.held["summary"] = summary(self.held["sessions"], (time.time() - self.began) / 60)
+        self.save()
+        return self.held["summary"]
+
+    def save(self):
+        if self.path:
+            line = lambda v: json.dumps(v, ensure_ascii=False)
+            body = ",\n".join(f" {line(k)}: " + (line(v) if k != "sessions" else "[\n" + ",\n".join("  " + line(s) for s in v) + "\n ]") for k, v in self.held.items())
+            draft = self.path.with_suffix(".part")
+            draft.write_text("{\n" + body + "\n}\n", encoding="utf-8")
+            draft.replace(self.path)
 
 
 def main():
@@ -147,10 +220,10 @@ def main():
     p.add_argument("--fresh", type=int, default=20)
     p.add_argument("--seconds", type=float, default=60, help="how long a session waits for a first answer")
     p.add_argument("--quick", type=float, default=8, help="how long to wait for each later answer")
-    p.add_argument("--reflect", type=float, default=30, help="how long to leave it alone with reported outcomes before testing again")
+    p.add_argument("--reflect", type=float, default=30, help="how long to leave it alone before the second set of questions is asked again")
     p.add_argument("--together", type=int, default=2, help="sessions in progress at once")
     p.add_argument("--seed", type=int, default=2024)
-    p.add_argument("--outcomes", action="store_true", help="after the clean test, report outcomes and test again on new requests")
+    p.add_argument("--outcomes", action="store_true", help="after the clean test, report every outcome, and see whether that helps where there were mistakes")
     p.add_argument("--show", type=int, default=120)
     p.add_argument("--commit", default=commit(), help="the code the server runs. Read from git when it is not given")
     p.add_argument("--out")
@@ -158,21 +231,17 @@ def main():
     split = json.loads((HERE / "split.json").read_text())
     families = a.families or split[a.split]
     random.Random(a.seed).shuffle(families)
-    began = time.time()
+    inside = post(a.url, {"project": a.project}, 60, "eic.state")       # what EIC says it started from, and what it has met so far
+    start = {"started from": inside["started from"], "requests met": sum(inside["requests"].values()), "examples known": inside["examples"], "at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
+    record = Record(a.out, {**{k: v for k, v in vars(a).items() if k not in ("out", "show")}, "reasoning-gym": gym()}, start)
+
+    def go(family):
+        record.begin(family)
+        record.add(session(family, a))
+    left = [f for f in families if f not in record.held["begun"]]
     with ThreadPoolExecutor(a.together) as pool:
-        rows = list(pool.map(lambda f: session(f, a), families))
-    asked = [r["fresh"] for r in rows if r["fresh"]]
-    full = [r["family"] for r in rows if r["fresh"] and r["fresh"]["right"] == r["fresh"]["asked"]]
-    share = sum((r["fresh"]["right"] / r["fresh"]["asked"]) if r["fresh"] else 0 for r in rows) / len(rows)
-    sure = [s for f in asked for s in f["sure"]]
-    said = lambda v: [s for s in sure if s[2] is v]
-    summary = {"split": a.split, "families": len(rows), "every fresh request right": len(full), "mean share right": round(share, 4),
-               "copying the nearest example": round(sum(r.get("copying", 0) for r in rows) / len(rows), 4),
-               "answers called verified": [sum(s[1] for s in said(True)), len(said(True))], "answers called provisional": [sum(s[1] for s in said(False)), len(said(False))],
-               "minutes": round((time.time() - began) / 60, 1), "errors": [r["family"] for r in rows if r["error"]]}
-    print(json.dumps(summary, indent=1))
-    if a.out:
-        Path(a.out).write_text(json.dumps({"summary": summary, "settings": {k: v for k, v in vars(a).items() if k != "out"}, "sessions": rows}, indent=1))
+        list(pool.map(go, left))
+    print(json.dumps(record.finish(), indent=1))
 
 
 if __name__ == "__main__":

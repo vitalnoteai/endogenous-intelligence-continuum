@@ -81,7 +81,10 @@ class Request(Inputs):
 
 def words(view):
     """What to say first."""
-    if view["status"] in ("delivered", "confirmed", "refuted", "recheck") and view["answer"] is not None:
+    if view["status"] == "refuted":
+        right = (view["outcome"] or {}).get("answer")
+        return "My answer was wrong, and I do not know the right one." if right is None else f"My answer was wrong. You told me the right one: {right}"
+    if view["status"] in ("delivered", "confirmed", "recheck") and view["answer"] is not None:
         return view["answer"] if view["answer"].strip() else "(an empty answer)"
     if view["question"]:
         return view["question"]
@@ -114,9 +117,10 @@ def request(args):
 def finish(view):
     basis = view["basis"] or {}
     limits = list(basis.get("limitations", []))
-    if view["status"] == "delivered" and not basis.get("skill"):
+    if view["status"] in ("delivered", "recheck"):
         limits += [view["note"]] if view["note"] else []
-        limits.append("The method was worked out from examples. It is right for cases like them, and can be wrong for a case they never showed.")
+        if not basis.get("skill") and basis.get("standing") != "told":
+            limits.append("The method was worked out from examples. It is right for cases like them, and can be wrong for a case they never showed.")
     said = words(view)
     return Result(summary=said if len(said) <= 8000 else said[:7900] + "… (full answer in data)", data=view, sources=basis.get("sources", ["Project memory"]), limitations=limits)
 

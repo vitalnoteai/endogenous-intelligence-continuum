@@ -1,0 +1,96 @@
+"""Has the part of a rule that a case depends on ever been put to use?
+
+A rule may hold a part that made no difference in any known case: a branch never taken, a limit never
+reached. Such a part can say anything and the rule still explains all that is known, so nothing speaks
+for an answer that depends on it. Here every fork in a program is noted while it runs, and the forks
+one request takes are looked up among those the known cases took.
+"""
+from time import monotonic
+
+from .language import OPS, SPECIAL, attempt, children, with_children
+from .steps import exact, parse
+
+ENOUGH = 2              # known cases that must have used a part before it counts as tried
+TAKEN = []              # forks taken by the program running now. A worker runs one at a time.
+
+
+# What counts as a different way through each fork, given what went in, what came out and the steps the rule knows.
+# An operation that changes nothing is not in use.
+WAYS = {"condition": lambda args, value, known: {value},
+        "each step": lambda args, value, known: {exact(x) if exact(x) in known else parse(x)[0] for x in value},
+        "lesser": lambda args, value, known: {args[0] < args[1]} if args[0] != args[1] else (),
+        "greater": lambda args, value, known: {args[0] < args[1]} if args[0] != args[1] else (),
+        "size_of": lambda args, value, known: {"sign"} if args[0] < 0 else (),
+        "rem": lambda args, value, known: {"wraps"} if value != args[0] else ()}
+
+
+def _noted(payload, args, library):
+    mark, name, known = payload
+    value = OPS[name].run(*args) if name in OPS else args[0]
+    TAKEN[-1].update((mark, way) for way in WAYS[name](args, value, known))
+    return value
+
+
+SPECIAL["noted"] = _noted
+
+
+def marked(expr, library):
+    """The same program and library, made to note every fork."""
+    marks = {}
+
+    def note(e, name, *args, known=()):
+        return ("noted", (marks.setdefault((name, repr(e)), len(marks)), name, known), *args)
+
+    def go(e):
+        head, kids = e[0], [go(k) for k in children(e)]
+        if head in ("lesser", "greater", "size_of", "rem"):
+            return note(e, head, *kids)
+        if head == "choose":
+            return (head, note(e[1], "condition", kids[0]), *kids[1:])
+        if head in ("both", "some"):
+            return (head, *(note(k, "condition", new) for k, new in zip(e[1:], kids)))
+        if head == "carry_out":
+            return (head, e[1], kids[0], note(e, "each step", kids[1], known=frozenset(k for k, _ in e[1])))
+        return with_children(e, kids)
+
+    program, parts = go(expr), {name: (names, go(body)) for name, (names, body) in (library or {}).items()}
+    return program, parts
+
+
+def forked(expr, library=None):
+    """Does a program have more than one way through?"""
+    todo, met = [expr], set()
+    while todo:
+        e = todo.pop()
+        if e[0] in ("lesser", "greater", "size_of", "rem", "choose", "both", "some", "carry_out"):
+            return True
+        if e[0] in (library or {}) and e[0] not in met:
+            met.add(e[0])
+            todo.append(library[e[0]][1])
+        todo += children(e)
+    return False
+
+
+def _taken(program, env, library):
+    TAKEN.append(set())
+    try:
+        attempt(program, env, library, 400000)
+    finally:
+        ways = TAKEN.pop()
+    return ways
+
+
+def support(expr, env, known, library=None, seconds=3.0):
+    """How many known cases, up to ENOUGH, used the least used of all parts this case needs. None if that cannot be said."""
+    if expr[0] == "like_these" or not forked(expr, library):
+        return None                                     # learned anew for each case, or only one way through
+    program, parts = marked(expr, library)
+    needs, end = dict.fromkeys(_taken(program, env, parts), 0), monotonic() + seconds
+    for case in known:
+        if min(needs.values(), default=ENOUGH) >= ENOUGH:
+            break
+        if monotonic() > end:
+            return None
+        for way in _taken(program, case, parts) & needs.keys():
+            needs[way] += 1
+    return min(needs.values(), default=ENOUGH)

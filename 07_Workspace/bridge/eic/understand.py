@@ -134,13 +134,20 @@ def rebind(reading, text):
 
 # ---------------------------------------------------------------- goals
 
-def goals(meaning, examples, waiting=()):
-    """[(answer form, goal)], likeliest answer form first."""
+def goals(meaning, examples, waiting=(), must=None):
+    """[(answer form, goal)], likeliest answer form first.
+
+    waiting: requests nobody has answered yet. must: {request: answers known to be wrong}, for those that
+    the method in service leaves without a right answer. A better method has to give them one.
+    """
     rows = [(meaning.facts(q), a) for q, a in examples]
     rows = [(f, a) for f, a in rows if f is not None]
     if len(rows) < 2:
         return []
-    asked = [f for f in (meaning.facts(q) for q in waiting[:12]) if f is not None]
+    must = must or {}
+    open_ = [(q, meaning.facts(q)) for q in list(dict.fromkeys([*must, *waiting]))[:12]]
+    open_ = [(q, f) for q, f in open_ if f is not None]
+    asked = [f for _, f in open_]
     names, kinds = [n for n, *_ in rows[0][0]], {n: k for n, k, *_ in rows[0][0]}
     columns = {n: [f[i][2] for f, _ in rows] + [f[i][2] for f in asked] for i, n in enumerate(names)}
     costs = {n: 7 for n, _, _, tag in rows[0][0] if tag.endswith("as written")}
@@ -150,8 +157,16 @@ def goals(meaning, examples, waiting=()):
             wanted = [form.parse(a) for _, a in rows]
         except (R.Mismatch, ValueError, ArithmeticError):
             continue
-        out.append((form, Goal(names, kinds, columns, wanted, form.kind, CONSTANTS, costs=costs)))
+        wrong = {len(rows) + i: tuple(v for v in (_parsed(form, a) for a in must[q]) if v is not None) for i, (q, _) in enumerate(open_) if q in must}
+        out.append((form, Goal(names, kinds, columns, wanted, form.kind, CONSTANTS, costs=costs, must=wrong)))
     return out
+
+
+def _parsed(form, answer):
+    try:
+        return form.parse(answer.strip())
+    except (R.Mismatch, ValueError, ArithmeticError):
+        return None                             # not even written like a right answer
 
 
 def fitted(form, goal, program, answers, library=None):

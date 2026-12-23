@@ -6,7 +6,6 @@ same solver under a tight limit and remembered by its content.
 """
 from collections import OrderedDict
 from contextlib import closing
-from time import monotonic
 
 from .values import fill, known, typeof, unify
 

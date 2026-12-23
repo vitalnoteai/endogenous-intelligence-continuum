@@ -9,7 +9,7 @@ from time import monotonic
 
 from .constrain import core, lawful
 from .language import FAULTS, _wording, attempt, free
-from .search import Bank, Goal, Shelf, Solution, _bulk, agree
+from .search import Bank, Shelf, _bulk, agree
 
 FLOOR = 0.25            # share of effort that ignores what has been learned
 TACTICS = {}
@@ -195,7 +195,7 @@ class Solver:
         node.closed -= {"adapt", "repair"}
 
     def accept(self, node, solution, name):
-        """Keep a proposal only if it reproduces every known row."""
+        """Keep a proposal only if it reproduces every known row, and says nothing that is known to be wrong."""
         goal = node.goal
         if any(s.expr == solution.expr for s in node.solutions):
             return False
@@ -211,6 +211,8 @@ class Solver:
             if wider is not None and name in ("compose", "calculate", "lift"):
                 node.goal, node.bank = wider, None
                 wider._digest = goal.digest
+            return False
+        if not goal.answers(solution.expr, self.library):
             return False
         if solution.bits > goal.evidence() + (14 if self.depth > 1 else 0):
             node.guesses.append(solution)           # more program than evidence: a conjecture, not a finding
@@ -228,6 +230,8 @@ class Solver:
             env = goal.env(r)
             if not attempt(solution.expr, env, self.library)[0] or not lawful(solution.expr, env, goal.out[r], self.library):
                 return False
+        if not goal.answers(solution.expr, self.library):
+            return False
         solution.how = (name,)
         node.solutions.append(solution)
         return True

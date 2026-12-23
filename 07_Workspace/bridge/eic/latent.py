@@ -99,11 +99,12 @@ def amounts(goal, expr, kind, library=None):
 
 def unsettled(goal, expr, kind, library=None):
     """Things in the unanswered cases whose amounts the known cases do not determine."""
-    out = set()
-    solved = {}
+    out, solved = set(), {}
     for made, _ in amounts(goal, expr, kind, library):
         for name, value in _table(made):
             solved[name] = value
+    if not solved:
+        return []                               # nothing here adds up, so there is no rule that lacks a fact
     for r in range(goal.known, goal.size):
         ok, items = attempt(expr, goal.env(r), library)
         if ok:

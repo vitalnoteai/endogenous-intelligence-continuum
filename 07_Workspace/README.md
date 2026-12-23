@@ -28,7 +28,7 @@ One [controller](bridge/eic/mind.py) runs continuously on that state. On every p
 | [workers](bridge/eic/workers.py) | Does the heavy thinking in separate processes with a limit on memory and time, and keeps unfinished investigations to go on with |
 | [precedent](bridge/eic/precedent.py), [learning](bridge/eic/learning.py) | Reuses earlier methods, repairs one part of a method that nearly works, and names pieces that several methods share |
 | [inherited](bridge/eic/inherited.py), [mechanisms](bridge/eic/mechanisms.py) | Puts EIC's earlier learners and skills to work inside the same search |
-| [second](bridge/eic/second.py), [trust](bridge/eic/trust.py) | Runs every method through a second, separately written interpreter, and learns from outcomes how much to believe it |
+| [second](bridge/eic/second.py), [cover](bridge/eic/cover.py), [trust](bridge/eic/trust.py) | Runs every method through a second, separately written interpreter, notes which parts of it the examples have put to use, and learns from outcomes how much to believe it |
 | [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Learns where searching pays, from real work and from problems EIC sets itself |
 | [field](bridge/eic/field.py) | Seventeen functions and their dependencies. A shortage in one weakens those that rely on it, and shifts what is worth doing next |
 
@@ -38,7 +38,9 @@ A method is only called tested for requests like the ones it was tested on. If y
 
 You can stop the work on any request, or tell EIC how much longer to look. What it learned on the way is kept.
 
-When an answer turns out wrong, say so. The method loses its standing, every answer that rested on it goes back for checking, its closest rivals are examined next, and the corrected case becomes evidence. If the method is still clearly better than guessing, it may go on answering under the label fallible, with its real error rate, until something better passes the tests.
+When an answer turns out wrong, say so. If you know the right one, it becomes evidence. If you only know that it is wrong, that is kept too: EIC never gives that answer again, and asks for cases like it. The method loses its standing, and the answers that rested on it are shown as in doubt until they have been worked out again. If the method is still clearly better than guessing, it may go on answering under the label fallible, with its real error rate, until something better passes the tests.
+
+Rules compete by total length: the rule itself, plus what it costs to spell out every known case it gets wrong or leaves open. A longer rule that explains one odd case has to save more than it adds, so a single surprise does not turn a sound rule into a contrived one. Two or three do, if they share a cause. Until then EIC tells you when the two would answer differently.
 
 ## Measuring it
 

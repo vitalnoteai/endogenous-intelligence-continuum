@@ -11,7 +11,8 @@ from collections import Counter
 from math import exp, log, log1p, log2
 
 START = (-0.6, 0.45, 0.75, -0.8, -0.5, -4.0)    # base, margin, surprise, learned anew each time, second route disagreed, request beyond the examples
-HOLD = 0.35                                 # how firmly the starting guesses are held (precision of the prior)
+HOLD = 1.0                                  # how firmly the starting guesses are held (precision of the prior)
+FEW = 5                                     # methods that must have been judged before the guesses give way at all
 
 
 def surprise(answer, seen):
@@ -26,29 +27,43 @@ def facts(bits, evidence, surprised, anew=False, disagreed=False, strange=0.0):
 
 
 def scope(rows):
-    """What the examples of one kind cover: for every quantity, how often each value occurred, and each length if it is a list."""
+    """What the examples of one kind cover: for every quantity, how often each value occurred, each length if it is a list, and its numbers."""
     seen = {}
     for told in rows:
         for name, kind, value, tag in told:
-            values, sizes = seen.setdefault(name, (Counter(), Counter()))
+            values, sizes, numbers = seen.setdefault(name, (Counter(), Counter(), set()))
             values[value] += 1
             if isinstance(kind, tuple) and kind[0] == "list":
                 sizes[len(value)] += 1
-    return {"examples": len(rows), "seen": seen}
+            numbers.update(_numbers(kind, value))
+    return {"examples": len(rows), "seen": {n: (values, sizes, (min(numbers), max(numbers)) if numbers else None) for n, (values, sizes, numbers) in seen.items()}}
+
+
+def _numbers(kind, value):
+    return (value,) if kind in ("int", "dec") else value if kind in (("list", "int"), ("list", "dec")) else ()
+
+
+def outside(span, numbers):
+    """The number furthest from what the examples held, if they give no idea of numbers like it: another sign, or a size of another order."""
+    low, high = span
+    room, size = 3 * (high - low), 10 * max(1, abs(low), abs(high))
+    far = [v for v in numbers if low > 0 >= v or high < 0 <= v or (v > high + room or v < low - room) and abs(v) > size]
+    return max(far, key=lambda v: max(v - high, low - v), default=None)
 
 
 def beyond(scope, told):
     """How a request departs from every example: (0, 0.5 or 1, the departures in words).
 
     A value no example had is news only where the examples left little room for it: the same everywhere,
-    or a few that kept coming back. 1 means the request states something the examples never did, so
-    nothing at all is known about the difference it makes.
+    a few that kept coming back, or numbers of quite another size. 1 means the request states something
+    the examples never did, so nothing at all is known about the difference it makes.
     """
     n, worst, said = scope["examples"], 0.0, []
     for name, kind, value, tag in told:
-        values, sizes = scope["seen"].get(name, ((), ()))
+        values, sizes, span = scope["seen"].get(name, ((), (), None))
         if tag.endswith("as written") or not values or value in values:
             continue
+        odd = outside(span, _numbers(kind, value)) if span and n >= 8 else None
         what, only = f" for “{tag}”" if tag else "", next(iter(values)) if len(values) == 1 else None
         rare = n >= 8 and sum(c == 1 for c in values.values()) < 0.1 * n        # another new value was unlikely (Good and Turing)
         if tag.endswith("forms"):
@@ -63,6 +78,8 @@ def beyond(scope, told):
             level, words = 1.0 if any(c.isdigit() for c in str(value)) else 0.5, f"it also says {str(value)[:80]!r}"
         elif not sizes and (len(values) == 1 or rare and (kind == "str" or len(values) == 2)):
             level, words = 0.5, f"it has {str(value)[:60]!r}{what}, and the examples have only {', '.join(repr(str(v)[:40]) for v in list(values)[:4])}"
+        elif odd is not None:
+            level, words = 0.5, f"it has {odd}{what}, and the examples go from {span[0]} to {span[1]}"
         else:
             continue
         if level:
@@ -82,14 +99,29 @@ def chance(weights, x):
     return 1 / (1 + exp(-max(-30.0, min(30.0, z))))
 
 
+def findings(trials):
+    """What judged answers have to teach: [(facts, right, how much it counts)] from (method, facts, right).
+
+    However often one method is judged, that is one finding about its evidence, and one more for its
+    requests beyond the examples. Counting every answer would let a single method outvote all others.
+    """
+    group = lambda method, x: (method, len(x) > 5 and x[5] > 0)
+    count = Counter(group(m, x) for m, x, _ in trials)
+    mass = Counter()
+    for m, x, right in trials:
+        mass[tuple(x), right] += 1 / count[group(m, x)] if m is not None else 1.0
+    return [(x, right, much) for (x, right), much in mass.items()]
+
+
 def refit(rows, start=START):
     """Logistic regression by Newton steps, pulled toward the starting guesses. A step that would fit worse is shortened.
 
-    More compression or a harder test may never count against a method. Learning anew, a second route
-    that disagreed or a request beyond the examples may never count for it. Those limits hold during the
-    fit, so that the other weights take up what a limited one may not express.
+    rows: (facts, right) or (facts, right, how much it counts). More compression or a harder test may never
+    count against a method. Learning anew, a second route that disagreed or a request beyond the examples
+    may never count for it. Those limits hold during the fit, so that the other weights take up what a
+    limited one may not express.
     """
-    rows = [((*x, *(0.0,) * (len(start) - len(x))), right) for x, right in rows]        # older records say less
+    rows = [((*x, *(0.0,) * (len(start) - len(x))), right, sum(much) if much else 1.0) for x, right, *much in rows]     # older records say less
     signs, w, pinned = (0, 1, 1, -1, -1, -1), list(start), set()
     while True:
         w = _fit(rows, start, w, pinned)
@@ -108,19 +140,19 @@ def refit(rows, start=START):
 
 def _loss(rows, start, w):
     total = 2 * HOLD * sum((a - b) ** 2 for a, b in zip(w, start))
-    for x, right in rows:
+    for x, right, much in rows:
         z = sum(a * b for a, b in zip(w, x))
-        total += max(0.0, z) - z * right + log1p(exp(-abs(z)))
+        total += much * (max(0.0, z) - z * right + log1p(exp(-abs(z))))
     return total
 
 
 def _slope(rows, start, w):
     """The direction in which each weight would improve the fit."""
     out = [HOLD * 4 * (s - v) for s, v in zip(start, w)]
-    for x, right in rows:
+    for x, right, much in rows:
         p = chance(w, x)
         for i, v in enumerate(x):
-            out[i] += (right - p) * v
+            out[i] += much * (right - p) * v
     return out
 
 
@@ -130,11 +162,11 @@ def _fit(rows, start, w, pinned):
     for _ in range(60):
         slope = _slope(rows, start, w)
         hess = [[HOLD * 4 * (i == j) for j in free] for i in free]
-        for x, _ in rows:
+        for x, _, much in rows:
             p = chance(w, x)
             for a, i in enumerate(free):
                 for b, j in enumerate(free):
-                    hess[a][b] += p * (1 - p) * x[i] * x[j]
+                    hess[a][b] += much * p * (1 - p) * x[i] * x[j]
         step, size = dict(zip(free, _solve(hess, [slope[i] for i in free]))), 1.0
         moved = lambda size: [v + size * step.get(i, 0.0) for i, v in enumerate(w)]
         while size > 1e-6 and _loss(rows, start, moved(size)) > now:
@@ -170,4 +202,4 @@ def blend(answers):
 
 def score(rows, weights):
     """Average log loss, for reporting whether learning helped."""
-    return -sum(log(max(1e-9, chance(weights, x) if right else 1 - chance(weights, x))) for x, right in rows) / max(1, len(rows))
+    return -sum(log(max(1e-9, chance(weights, x) if right else 1 - chance(weights, x))) for x, right, *_ in rows) / max(1, len(rows))

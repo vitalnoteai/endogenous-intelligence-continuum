@@ -6,6 +6,7 @@ other rows (examples, capabilities, operations, judgement, questions, attempts, 
 move some request from open to delivered, or to keep the system able to do so.
 """
 import gzip
+import hashlib
 import json
 import os
 import sqlite3
@@ -19,6 +20,7 @@ from ..continuum.journal import directory
 from .values import pack, unpack
 
 SEED = Path(__file__).with_name("seed.json.gz")
+NOTHING = "none"            # EIC_SEED=none starts from nothing on purpose. Any other name must be a file.
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS request(
   id TEXT PRIMARY KEY, seq INTEGER, created TEXT, text TEXT, kind TEXT, status TEXT,
@@ -26,20 +28,22 @@ CREATE TABLE IF NOT EXISTS request(
   answer TEXT, confidence REAL, basis TEXT, capability TEXT, outcome TEXT, note TEXT, deadline REAL, practice INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS kind(id TEXT PRIMARY KEY, seq INTEGER, created TEXT, title TEXT, reading TEXT, words TEXT, gap TEXT, spent REAL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS evidence(
-  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, question TEXT, answer TEXT, source TEXT, withheld INTEGER, valid INTEGER DEFAULT 1);
+  id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, question TEXT, answer TEXT, source TEXT, withheld INTEGER,
+  valid INTEGER DEFAULT 1);     -- valid=0: known to be the wrong answer
 CREATE TABLE IF NOT EXISTS capability(
   id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, status TEXT, program TEXT, form TEXT, reading TEXT, how TEXT,
-  bits REAL, evidence REAL, passed INTEGER, tested INTEGER, right REAL DEFAULT 0, wrong REAL DEFAULT 0, surprise REAL DEFAULT 0,
+  bits REAL, price REAL, evidence REAL, passed INTEGER, tested INTEGER, right REAL DEFAULT 0, wrong REAL DEFAULT 0, surprise REAL DEFAULT 0,
   anew INTEGER DEFAULT 0, disagreed INTEGER DEFAULT 0, rivals TEXT, record TEXT, note TEXT, seen INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS operation(name TEXT PRIMARY KEY, created TEXT, form TEXT, body TEXT, phrase TEXT, uses INTEGER, status TEXT);
 CREATE TABLE IF NOT EXISTS policy(version INTEGER PRIMARY KEY, created TEXT, body TEXT, status TEXT, report TEXT);
 CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT, tactic TEXT, weight REAL, source TEXT);
-CREATE TABLE IF NOT EXISTS trial(seq INTEGER PRIMARY KEY, facts TEXT, right INTEGER);
+CREATE TABLE IF NOT EXISTS trial(seq INTEGER PRIMARY KEY, facts TEXT, right INTEGER, request TEXT, method TEXT);
 CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, request TEXT, gap TEXT, text TEXT, body TEXT, status TEXT);
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
 CREATE TABLE IF NOT EXISTS memo(key TEXT PRIMARY KEY, body TEXT);
 CREATE INDEX IF NOT EXISTS request_kind ON request(kind, status);
 CREATE INDEX IF NOT EXISTS evidence_order ON evidence(kind, valid, seq);
+CREATE INDEX IF NOT EXISTS evidence_question ON evidence(kind, question);
 CREATE INDEX IF NOT EXISTS capability_kind ON capability(kind, status);
 """
 JSON = {"meaning", "need", "truth", "change", "success", "basis", "outcome", "words", "gap", "program", "form", "reading", "how", "report", "looks",
@@ -59,10 +63,20 @@ class State:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=NORMAL")
-        self.db.executescript(SCHEMA)
-        if "seen" not in {r["name"] for r in self.db.execute("PRAGMA table_info(capability)")}:       # a state begun before methods were audited
-            self.db.execute("ALTER TABLE capability ADD COLUMN seen INTEGER DEFAULT 0")
         self.depth = 0
+        self._begin()
+
+    def _begin(self):
+        """Create the tables. One begun by an earlier version is given the columns it lacks."""
+        fresh = sqlite3.connect(":memory:")
+        fresh.executescript(SCHEMA)
+        for table, in fresh.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
+            held = {r["name"] for r in self.db.execute(f"PRAGMA table_info({table})")}
+            for _, name, kind, _, default, _ in fresh.execute(f"PRAGMA table_info({table})").fetchall() if held else ():
+                if name not in held:
+                    self.db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}" + (f" DEFAULT {default}" if default is not None else ""))
+        fresh.close()
+        self.db.executescript(SCHEMA)
 
     def endow(self, path=None):
         """Start a new project from what EIC has learned about learning itself.
@@ -70,10 +84,16 @@ class State:
         Judgement about where effort pays, trust in evidence, time estimates, named parts and proved
         methods come along. No request, example or answer does. All of it stays open to revision.
         """
-        path = Path(path or os.environ.get("EIC_SEED") or SEED)
-        if self.memo("endowed") is not None or self.count("policy") or not path.is_file():
+        named = path or os.environ.get("EIC_SEED")
+        if self.memo("endowed") is not None or self.count("policy") or named == NOTHING:
             return False
-        held = json.loads(gzip.decompress(path.read_bytes()))
+        path = Path(named or SEED)
+        if not path.is_file():
+            if named:
+                raise FileNotFoundError(f"EIC_SEED names {named}, which is no file. Use EIC_SEED={NOTHING} to start from nothing.")
+            return False
+        body = gzip.decompress(path.read_bytes())
+        held = json.loads(body)
         with self.together():
             if held.get("policy"):
                 self.add("policy", version=1, created=now(), body=held["policy"], status="active", report={"source": "seed", **(held.get("about") or {})})
@@ -84,7 +104,7 @@ class State:
                 names = ",".join(row)
                 self.db.execute(f"INSERT OR IGNORE INTO operation({names}) VALUES({','.join('?' * len(row))})", list(row.values()))
             self.memo("inherited", held.get("precedents") or [])
-            self.memo("endowed", {"at": now(), **(held.get("about") or {})})
+            self.memo("endowed", {"at": now(), "seed": hashlib.sha256(body).hexdigest(), **(held.get("about") or {})})
         return True
 
     # -------------------------------------------------- plain storage
@@ -135,6 +155,12 @@ class State:
         with self.lock:
             self.db.execute(f"UPDATE {table} SET {','.join(f'{n}=?' for n in changes)} WHERE {column}=?",
                             [self._out(n, v) for n, v in changes.items()] + [key])
+
+    def amend(self, table, key, name, drop=(), **changes):
+        """Change some entries of one record and leave the others as they now stand, whoever wrote them last."""
+        with self.together():
+            held = (self.get(table, key) or {}).get(name) or {}
+            self.set(table, key, **{name: {**{k: v for k, v in held.items() if k not in drop}, **changes}})
 
     def get(self, table, key):
         column = {"operation": "name", "policy": "version", "memo": "key"}.get(table, "id")
@@ -189,6 +215,16 @@ class State:
         if withheld is not None:
             where, values = where + " AND withheld=?", values + [int(withheld)]
         return self.find("evidence", where, values)
+
+    def waiting(self, most):
+        """Kinds of request that someone still waits for, those with the latest reply first."""
+        with self.lock:
+            return [r[0] for r in self.db.execute("SELECT kind FROM request WHERE status IN ('open','waiting') AND kind IS NOT NULL GROUP BY kind ORDER BY max(deadline) DESC, max(seq) DESC LIMIT ?", (most,))]
+
+    def denied(self, kind, since=0):
+        """Answers known to be wrong, for requests whose right answer nobody has given."""
+        return self.find("evidence", "kind=? AND valid=0 AND seq>? AND NOT EXISTS(SELECT 1 FROM evidence e WHERE e.kind=evidence.kind AND e.question=evidence.question AND e.valid=1)",
+                         (kind, since))
 
     def close(self):
         with self.lock:
