@@ -61,7 +61,7 @@ function pane(show) {
   document.body.classList.toggle('viewOutput', show);
   el('mobileTabs').innerHTML =
     btn('task', 'Request', 'MessageCircle', show ? '' : 'on') +
-    btn('output', tab, 'PanelRight', show ? 'on' : '');
+    btn('output', asking() ? 'Details' : tab, 'PanelRight', show ? 'on' : '');
 }
 function chrome() {
   el('header').innerHTML = `<div class="line">${ib('nav', 'Toggle navigation', 'PanelLeft')}${mark}</div>
@@ -69,32 +69,19 @@ function chrome() {
     <div class="line">${btn('connections', pending ? 'Working' : skills.length + ' skills', pending ? 'Activity' : 'Plug', 'status mint')}${ib('history', 'Run history', 'History')}${ib('info', 'Workspace information', 'Info')}</div>`;
   const past = historyRuns.map((item, i) => btn('restore', item.title, 'Clock', '', i));
   el('side').innerHTML =
-    btn('new', 'New task', 'Plus', 'primary') +
+    btn('ask', 'New request', 'Plus', 'primary', 'new') +
+    btn('inside', 'Look inside EIC', 'Brain', asking() && tab === 'Inside' ? 'sel' : '') +
     btn('skills', 'All skills', 'Grid2X2', tab === 'Skills' ? 'sel' : '') +
-    btn('choose', 'Native research', 'Compass', '', 'eic.native') +
-    btn('choose', 'Translate the continuum', 'Layers', '', 'eic.translate') +
-    btn('choose', 'Expand language', 'Lightbulb', '', 'eic.evolve') +
-    btn('choose', 'Learn how to search', 'Compass', '', 'eic.invent') +
-    btn('choose', 'Test service plans', 'Layers', '', 'eic.pilots') +
-    btn('choose', 'Check service evidence', 'Layers', '', 'eic.problem') +
-    btn('choose', 'Choose measurements', 'Compass', '', 'eic.investigate') +
-    btn('choose', 'Build a reasoning method', 'Lightbulb', '', 'eic.construct') +
-    btn('choose', 'Combine learned methods', 'Layers', '', 'eic.compose') +
-    btn('choose', 'Diagnose a failure', 'Layers', '', 'eic.diagnose') +
-    btn('choose', 'Test a learning rule', 'Compass', '', 'eic.generations') +
-    btn('choose', 'Test a service plan', 'Layers', '', 'eic.campaigns') +
-    btn('choose', 'Solve a written project', 'Compass', '', 'eic.projects') +
-    btn('choose', 'Investigate a formula', 'Lightbulb', '', 'eic.discover') +
-    btn('choose', 'Test an autonomous repair', 'Layers', '', 'eic.repair') +
-    btn('choose', 'Solve a decision', 'Compass', '', 'eic.decide') +
-    btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
-    btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
     btn('connections', 'Connected apps', 'Plug') +
     btn('history', 'Run history', 'History') +
     btn('info', 'Developer access', 'CodeXml') +
-    '<div class="sideTitle">Recent runs</div>' +
-    (past.slice(0, 8).join('') || '<p class="empty">Results appear here during this session.</p>') +
+    (asking()
+      ? '<div class="sideTitle">Requests</div>' +
+        (talk.items.map((t, i) => btn('open', t.text.replace(/\s+/g, ' ').slice(0, 60), 'MessageCircle', i === talk.at ? 'sel' : '', i)).reverse().slice(0, 12).join('') ||
+          '<p class="empty">Your requests appear here.</p>')
+      : '<div class="sideTitle">Recent runs</div>' +
+        (past.slice(0, 8).join('') || '<p class="empty">Results appear here during this session.</p>')) +
     `<div class="account">${btn('info', 'Local workspace', 'Laptop')}</div>`;
   const scroll = el('ribbon').scrollLeft;
   el('ribbon').innerHTML = Object.entries(tools)
@@ -108,13 +95,13 @@ function chrome() {
   const phase = pending ? 1 : record ? 2 : 0;
   el('track').innerHTML =
     '<div class="steps">' +
-    ['Prompt', 'Working', 'Result']
+    (asking() ? talkTrack() : ['Prompt', 'Working', 'Result']
       .map(
         (name, i) =>
           (i ? icon('ChevronRight', 14) : '') +
           `<button type="button" data-action="${i === 2 ? 'result' : 'task'}" ${i === phase ? 'aria-current="step" class="on"' : ''} ${i === phase || i === 0 || (i === 2 && record) ? '' : 'disabled'}><span>${i < phase ? icon('Check', 13) : i + 1}</span>${name}</button>`,
       )
-      .join('') +
+      .join('')) +
     '</div><div class="grow"></div><span class="tag">' +
     icon('Laptop', 14) +
     'Local workspace</span>' +
@@ -151,6 +138,14 @@ function choose(skill, previous) {
   if (!section(selected)) category = selected.capabilities[0];
   document.body.classList.remove('showNav', 'expanded');
   el('modal').close();
+  if (asking()) {
+    category = 'Chat';
+    record = null;
+    tab = 'Request';
+    converse();
+    pane(false);
+    return render();
+  }
   el('thread').innerHTML =
     `<div class="between"><h1>${esc(skill.title)}</h1>${ib('search', 'Find a skill', 'Search')}</div>
     <div class="line small muted origin">${icon(skill.destination ? 'Globe' : 'Laptop', 16)}${esc(localName(skill))}</div>
@@ -315,6 +310,7 @@ function resultPanel() {
   return out + facts(meta);
 }
 function output() {
+  if (asking()) return talkOutput();
   const tabs = record ? ['Result', 'Sources', 'JSON', 'Skills'] : ['Skills'];
   el('output').innerHTML =
     `<div class="canvas"><div class="canvasHead between"><h2>${tab === 'Skills' ? 'Available skills' : esc(selected.title)}</h2><div class="row">
@@ -325,6 +321,7 @@ function output() {
 function render(error = '') {
   chrome();
   output();
+  if (asking()) return;
   el('submit').disabled = !!pending;
   el('response').innerHTML = pending
     ? `<p class="line mint">${icon('Loader')}<span id="progressText">Running ${esc(selected.title)}…</span></p>${btn('stop', pending.practice ? 'Stop learning' : 'Stop waiting', 'Square', 'stroke')}`
@@ -459,6 +456,7 @@ document.addEventListener('click', (event) => {
   const control = event.target.closest('[data-action]');
   if (!control) return;
   const { action, value } = control.dataset;
+  if (askAction(action, value, control)) return;
   switch (action) {
     case 'nav':
       document.body.classList.toggle(innerWidth <= 1100 ? 'showNav' : 'hideSide');
@@ -469,19 +467,8 @@ document.addEventListener('click', (event) => {
     case 'search':
       search();
       break;
-    case 'new':
-      if (pending) return;
-      category = 'Discover';
-      choose(skills.find((s) => s.name === 'eic.native'));
-      break;
     case 'category':
       if (pending) return;
-      if (!skills.some((s) => s.capabilities.includes(value)))
-        return modal(
-          'Chat',
-          '<p>Free-form chat requires a language model. Use Invent to run local learning experiments.</p>' +
-            btn('search', 'Find a skill', 'Search', 'primary'),
-        );
       category = value;
       choose(matching()[0]);
       el('ribbon').querySelector('.on').scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -618,7 +605,7 @@ fetch('/api/skills')
   .then((r) => r.json())
   .then((catalog) => {
     skills = catalog;
-    if (!openMemory()) choose(skills.find((s) => s.name === 'eic.native'));
+    if (!openMemory()) choose(skills.find((s) => s.name === 'eic.request'));
   })
   .catch(() => {
     el('thread').textContent =

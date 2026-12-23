@@ -59,6 +59,7 @@ class Request(Inputs):
     data: dict[str, JsonValue] | None = Field(default=None, description="Structured data the request refers to.")
     regarding: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$", title="Earlier request", description="The id of an earlier request, to look at it again, answer its question or report what happened.")
     outcome: Outcome | None = Field(default=None, description="What really happened with the answer to the earlier request.")
+    settle: bool = Field(default=False, description="Answer the earlier request with the best method so far, even if it is not yet well supported.")
     wait_seconds: float = Field(default=20, ge=0, le=300, description="How long to wait before returning. Work continues afterwards either way.")
     public_sources: bool = Field(default=False, description="Allow this request to be sent to public data services when one fits.")
 
@@ -90,7 +91,9 @@ def request(args):
             view = m.report(args.regarding, args.outcome.correct, args.outcome.answer)
         if examples:
             view = m.teach(args.regarding, examples, args.wait_seconds)
-        elif not args.outcome:
+        elif args.settle:
+            view = m.settle_for(args.regarding, args.wait_seconds)
+        elif not args.outcome or view["status"] == "open":
             view = m.follow(args.regarding, args.wait_seconds)
     else:
         view = m.ask(args.request, examples, args.wait_seconds, args.data, args.public_sources)

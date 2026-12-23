@@ -25,7 +25,7 @@ EDGES = STATED + SUPPOSED
 
 # Which functions each kind of action works for, and which it leans on. Starting guesses, revised by observation.
 EFFECT = {
-    "read": {"perception": 1.0, "memory": 0.3}, "recall": {"memory": 1.0, "knowledge": 0.3}, "attempt": {"reasoning": 1.0, "knowledge": 0.4},
+    "recognise": {"memory": 1.0, "perception": 0.4}, "read": {"perception": 1.0, "memory": 0.3}, "attempt": {"reasoning": 1.0, "knowledge": 0.4},
     "explore": {"reasoning": 0.8, "knowledge": 0.4, "causal model": 0.2}, "qualify": {"verification": 1.0, "governance": 0.4},
     "deliver": {"action delivery": 1.0, "environment": 0.3}, "ask": {"evidence": 1.0, "environment": 0.4}, "use skill": {"coordination": 1.0, "action delivery": 0.4},
     "practise": {"learning": 1.0, "reasoning": 0.1}, "tune": {"meta-learning": 1.0, "learning": 0.3}, "compress": {"knowledge": 0.6, "memory": 0.3},
@@ -77,6 +77,15 @@ class Field:
                     loss *= 1 - w * short[a]
             c = self.cells[f]
             out[f] = (c["capacity"] * c["integrity"] * loss + c["support"]) / max(0.04, c["baseline"] + demand[f] + 0.3 * debt[f]) - 1
+        return out
+
+    def report(self):
+        out = []
+        for f, c in self.cells.items():
+            able, demand = c["capacity"] * c["integrity"] + c["support"], c["baseline"] + c["demand"] + 0.3 * c["debt"]
+            margin = c.get("margin", 0.0)
+            out.append({"name": f, "demand": round(demand, 2), "able": round((margin + 1) * max(0.04, demand), 2), "load": round(1 / max(0.05, margin + 1), 3),
+                        "margin": round(margin, 3), "debt": round(c["debt"], 2)})
         return out
 
     def shortage(self, margins):

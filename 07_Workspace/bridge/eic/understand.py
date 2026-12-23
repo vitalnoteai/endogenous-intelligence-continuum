@@ -7,6 +7,7 @@ search and are used only to test what the search found.
 import hashlib
 import re
 from collections import Counter
+from decimal import Decimal
 from math import log
 
 from . import reading as R
@@ -52,21 +53,25 @@ def thaw(data):
 class Meaning(R.Reading):
     """A stored reading: same structure, same variable names, without the texts it came from."""
 
-    def __init__(self, node, keep):
-        self.node, self.keep, self.sample = node, [(i, k) for i, k in keep], []
+    def __init__(self, node, keep, shape=()):
+        self.node, self.keep, self.sample, self.shape = node, [(i, k) for i, k in keep], [], shape
 
     @classmethod
     def learn(cls, texts):
         found = R.Reading(texts)
-        found.columns(texts[:1])
-        return cls(found.node, found.keep)
+        shape = [(n, k, tag) for n, k, _, tag in found.columns(texts[:1])]
+        return cls(found.node, found.keep, shape)
 
     def state(self):
-        return {"node": freeze(self.node), "keep": [[i, k] for i, k in self.keep]}
+        return {"node": freeze(self.node), "keep": [[i, k] for i, k in self.keep], "shape": [list(s) for s in self.shape]}
 
     @classmethod
     def load(cls, state):
-        return cls(thaw(state["node"]), [(i, unpack(k)) for i, k in state["keep"]])
+        return cls(thaw(state["node"]), [(i, unpack(k)) for i, k in state["keep"]], [(n, unpack(k), tag) for n, k, tag in state.get("shape", ())])
+
+    def variables(self):
+        """[(name, kind, label)] of the facts a request of this kind states, without copies of raw text."""
+        return [(n, k, tag) for n, k, tag in self.shape or () if not tag.endswith("as written")]
 
     def facts(self, text):
         """Typed quantities stated by one request: [(name, kind, value, label)], or None if it does not fit."""
@@ -105,6 +110,26 @@ def aside(questions):
 
 def _mark(question):
     return int(hashlib.sha256(("aside" + question).encode()).hexdigest(), 16)
+
+
+def rebind(reading, text):
+    """Fill a known kind's variables from a request worded differently: its numbers and names, in order.
+
+    Only when the count and types fit exactly, so nothing is silently dropped or invented.
+    """
+    needs = [(name, kind) for i, (name, kind, *_) in enumerate(Meaning.load(reading).variables()) if name]
+    if not needs or any(k not in ("int", "dec") and k != ("list", "int") for _, k in needs):
+        return None
+    lists = [k for _, k in needs if isinstance(k, tuple)]
+    numbers = re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w])", text)
+    if lists and (len(needs) > 1 or len(numbers) < 2) or not lists and len(numbers) != len(needs):
+        return None
+    try:
+        if lists:
+            return [(needs[0][0], needs[0][1], tuple(int(n) for n in numbers), "")]
+        return [(name, kind, int(n) if kind == "int" else Decimal(n), "") for (name, kind), n in zip(needs, numbers)]
+    except (ValueError, ArithmeticError):
+        return None
 
 
 # ---------------------------------------------------------------- goals

@@ -121,24 +121,32 @@ def trial(task):
 
 
 def apply(task):
-    """Run a program on cases under both interpreters."""
+    """Run programs on cases under both interpreters: for each program, (worked, value, second route agreed) per case."""
     from . import second
     from .language import attempt
+    judge(task)
     out = []
-    for env in task["cases"]:
-        ok, value = attempt(task["program"], env, task["library"])
-        try:
-            other = second.run(task["program"], env, task["library"])
-            agreed = ok and other == value
-        except Exception as error:      # any failure of the second route is a failure to confirm
-            other, agreed = repr(error)[:200], False
-        out.append((ok, value, agreed))
+    for program in task["programs"]:
+        rows = []
+        for env in task["cases"]:
+            ok, value = attempt(program, env, task["library"])
+            try:
+                agreed = ok and second.run(program, env, task["library"]) == value
+            except Exception:       # any failure of the second route is a failure to confirm
+                agreed = False
+            rows.append((ok, value, agreed))
+        out.append(rows)
     return out
 
 
 def read(task):
-    from .understand import Meaning
-    return Meaning.learn(task["texts"]).state()
+    """Find the structure of a kind of request, and state its goal from the examples."""
+    from . import understand as U
+    meaning = U.Meaning.load(task["reading"]) if task["reading"] else None
+    if meaning is None or any(meaning.facts(t) is None for t in task["texts"]):
+        meaning = U.Meaning.learn(task["texts"])
+    goals = U.goals(meaning, task["examples"], task["others"]) if len(task["examples"]) >= 2 else []
+    return {"reading": meaning.state(), "goals": [(U.freeze(form), goal) for form, goal in goals]}
 
 
 def compress(task):
@@ -197,8 +205,10 @@ def serve():
             reply = ("failed", f"{type(error).__name__}: {error} | {traceback.format_exc()[-600:]}")
         try:
             _send(outgoing, reply)
-        except (OSError, pickle.PicklingError) as error:
+        except (pickle.PicklingError, TypeError, AttributeError) as error:
             _send(outgoing, ("failed", repr(error)))
+        except OSError:                 # the controller has gone; so must this worker
+            os._exit(0)
 
 
 # ---------------------------------------------------------------- the controller's side

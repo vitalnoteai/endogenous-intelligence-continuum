@@ -25,10 +25,12 @@ CREATE TABLE IF NOT EXISTS evidence(
   id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, question TEXT, answer TEXT, source TEXT, withheld INTEGER, valid INTEGER DEFAULT 1);
 CREATE TABLE IF NOT EXISTS capability(
   id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, status TEXT, program TEXT, form TEXT, reading TEXT, how TEXT,
-  bits REAL, evidence REAL, passed INTEGER, tested INTEGER, right REAL DEFAULT 0, wrong REAL DEFAULT 0, open REAL DEFAULT 0, record TEXT, note TEXT);
+  bits REAL, evidence REAL, passed INTEGER, tested INTEGER, right REAL DEFAULT 0, wrong REAL DEFAULT 0, open REAL DEFAULT 0, surprise REAL DEFAULT 0,
+  anew INTEGER DEFAULT 0, disagreed INTEGER DEFAULT 0, rivals TEXT, record TEXT, note TEXT);
 CREATE TABLE IF NOT EXISTS operation(name TEXT PRIMARY KEY, created TEXT, form TEXT, body TEXT, phrase TEXT, uses INTEGER, status TEXT);
 CREATE TABLE IF NOT EXISTS policy(version INTEGER PRIMARY KEY, created TEXT, body TEXT, status TEXT, report TEXT);
 CREATE TABLE IF NOT EXISTS lesson(seq INTEGER PRIMARY KEY, looks TEXT, used TEXT, tactic TEXT, weight REAL, source TEXT);
+CREATE TABLE IF NOT EXISTS trial(seq INTEGER PRIMARY KEY, facts TEXT, right INTEGER);
 CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TEXT, kind TEXT, request TEXT, gap TEXT, text TEXT, body TEXT, status TEXT);
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
 CREATE TABLE IF NOT EXISTS memo(key TEXT PRIMARY KEY, body TEXT);
@@ -37,7 +39,7 @@ CREATE INDEX IF NOT EXISTS evidence_kind ON evidence(kind, valid);
 CREATE INDEX IF NOT EXISTS capability_kind ON capability(kind, status);
 """
 JSON = {"meaning", "need", "truth", "change", "success", "basis", "outcome", "words", "gap", "program", "form", "reading", "how", "report", "looks",
-        "used", "body", "forecast", "observed"}
+        "used", "body", "forecast", "observed", "rivals", "facts"}
 OPEN = ("open", "waiting")
 
 

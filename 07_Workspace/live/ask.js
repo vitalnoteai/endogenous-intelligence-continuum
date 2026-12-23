@@ -1,0 +1,350 @@
+'use strict';
+// One conversation with EIC. The page shows what the system understood, what it lacks and how well it knows the answer.
+const talk = { items: [], at: -1, rows: [['', '']], inside: null, wrong: null, loaded: false, poll: 0 };
+const asking = () => selected?.name === 'eic.request';
+const here = () => talk.items[talk.at];
+const settled = ['delivered', 'confirmed', 'refuted', 'recheck'];
+const percent = (v) => (v == null ? '' : Math.round(100 * v) + '%');
+const capital = (v) => String(v || '').replace(/^./, (c) => c.toUpperCase());
+
+async function send(skill, body) {
+  const reply = await fetch('/api/skills/' + skill, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ project: currentProject, ...body }),
+  });
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.detail || 'EIC did not answer.');
+  return data.result.data;
+}
+
+function shown(rows) {
+  return rows.map((r) => r.map((v) => v.trim())).filter((r) => r[0] && r[1]);
+}
+
+function tag(item) {
+  const v = item.view;
+  if (!v) return '';
+  if (v.status === 'confirmed') return `<span class="tag good">${icon('CircleCheck', 14)}You confirmed this</span>`;
+  if (v.status === 'refuted') return `<span class="tag warn">${icon('CircleAlert', 14)}You marked this wrong. EIC is learning from it.</span>`;
+  if (v.basis?.skill) return `<span class="tag">${icon('Plug', 14)}Answered by ${esc(v.basis.skill)}</span>`;
+  if (v.verified) return `<span class="tag good">${icon('BadgeCheck', 14)}Tested method · ${percent(v.confidence)} sure</span>`;
+  return `<span class="tag warn">${icon('CircleAlert', 14)}Provisional · ${percent(v.confidence)} sure</span>`;
+}
+
+function editor(id, rows) {
+  return `<div class="pairs" id="${id}"><div class="pairHead" aria-hidden="true"><span>Request</span><span>Right answer</span></div>${rows
+    .map(
+      (r, i) => `<div class="pair"><textarea rows="2" data-row="${i}" data-side="0" aria-label="Example ${i + 1}, request">${esc(r[0])}</textarea>
+      <textarea rows="2" data-row="${i}" data-side="1" aria-label="Example ${i + 1}, right answer">${esc(r[1])}</textarea></div>`,
+    )
+    .join('')}</div><div class="row pairTools">${btn('moreRows', 'Add a row', 'Plus', 'stroke tiny')}
+    <label class="stroke tiny fileButton">${icon('Paperclip', 15)}Load from a file<input type="file" id="pairFile" accept=".json,.csv,.tsv,.txt"></label></div>`;
+}
+
+function reply(item, open) {
+  const v = item.view;
+  if (item.error) return `<p role="alert" class="amber">${esc(item.error)}</p>`;
+  if (!v || v.status === 'open')
+    return `<p class="line mint working">${icon('Loader')}<span>${esc(v?.change?.missing && v.change.missing !== 'Nothing: a tested method already exists.' ? 'Working it out. ' + v.change.missing : 'Reading your request…')}</span></p>`;
+  if (v.status === 'waiting')
+    return `<p>${esc(v.question)}</p>` + (open ? editor('teach', talk.rows) + `<div class="row">${btn('teach', 'Teach EIC', 'Send', 'primary')}${v.guess ? btn('settle', 'Answer with the best guess', '', 'stroke') : ''}</div>` : '');
+  const long = v.answer.length > 90 || v.answer.includes('\n');
+  let out = `<div class="said ${long ? 'long' : ''}">${esc(v.answer) || '<i>(an empty answer)</i>'}</div><div class="row marks">${tag(item)}</div>`;
+  if (v.note && v.status !== 'confirmed') out += `<p class="hint">${esc(v.note)}</p>`;
+  if (open && ['delivered', 'recheck'].includes(v.status))
+    out += talk.wrong === item.id
+      ? `<div class="entry"><label for="truth">What is the right answer?</label><textarea id="truth" rows="2"></textarea></div>
+         <div class="row">${btn('tellWrong', 'Send correction', 'Send', 'primary')}${btn('dontKnow', 'I only know it is wrong', '', 'stroke')}</div>`
+      : `<div class="row">${btn('right', 'This is right', 'Check', 'stroke tiny')}${btn('wrong', 'This is wrong', 'X', 'stroke tiny')}</div>`;
+  return out;
+}
+
+function conversation() {
+  const log = talk.items
+    .map(
+      (item, i) => `<article class="turn ${i === talk.at ? 'now' : ''}"><button type="button" class="prompt" data-action="open" data-value="${i}" aria-label="Show what EIC understood">${esc(item.text)}</button>
+      <div class="reply">${reply(item, i === talk.at)}</div></article>`,
+    )
+    .join('');
+  return log || `<div class="welcome"><h1>What do you need?</h1><p>Write it in your own words, with the facts it depends on. If EIC has a tested method it answers at once. If it does not, it tells you what is missing, learns it from a few examples and comes back to your request.</p></div>`;
+}
+
+function converse() {
+  el('thread').innerHTML = `<div id="talk" role="log" aria-live="polite">${conversation()}</div>
+    <form class="draft talkBox" id="inputs"><label class="hidden" for="say">Your request</label>
+    <textarea id="say" rows="2" maxlength="60000" placeholder="Write a request"></textarea>
+    <div class="talkFoot"><details id="ahead"><summary>Add worked examples</summary>${editor('first', [['', ''], ['', '']])}</details>
+    <button class="primary" id="submit" type="submit" title="Stays on this computer">${icon('Send', 16)}Ask</button></div></form>`;
+  el('inputs').onsubmit = ask;
+  el('say').onkeydown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      el('inputs').requestSubmit();
+    }
+  };
+  if (!talk.loaded) recall();
+}
+
+function redraw(scroll) {
+  if (!asking() || !el('talk')) return;
+  const live = document.activeElement?.closest?.('#talk [data-row], #truth') && document.activeElement;
+  const spot = live && [live.dataset.row, live.dataset.side, live.id, live.selectionStart];
+  el('talk').innerHTML = conversation();
+  if (spot) {
+    const back = spot[2] ? el(spot[2]) : document.querySelector(`#teach [data-row="${spot[0]}"][data-side="${spot[1]}"]`);
+    back?.focus();
+    back?.setSelectionRange?.(spot[3], spot[3]);
+  }
+  if (scroll) document.querySelector('.turn.now')?.scrollIntoView({ block: here()?.view?.question ? 'start' : 'nearest' });
+  chrome();
+  output();
+}
+
+async function recall() {
+  talk.loaded = true;
+  try {
+    talk.inside = await send('eic.state', {});
+    if (!talk.items.length) {
+      talk.items = talk.inside.recent.map((r) => ({ id: r.id, text: r.text, view: null, stub: r })).reverse();
+      talk.at = -1;
+      if (talk.items.length) await openItem(talk.items.length - 1);
+    }
+  } catch (error) {
+    notice(error.message);
+  }
+}
+
+async function openItem(index) {
+  talk.at = index;
+  talk.wrong = null;
+  const item = here();
+  tab = 'Request';
+  if (item && item.id && !item.view) {
+    for (const other of talk.items) if (other.stub && !other.view) other.view = { status: other.stub.status, answer: other.stub.answer, question: other.stub.question, confidence: other.stub.confidence, verified: other.stub.verified };
+    item.view = await send('eic.request', { regarding: item.id, wait_seconds: 0 });
+  }
+  redraw(true);
+  if (item?.view?.status === 'open') follow(item);
+}
+
+async function follow(item) {
+  const started = Date.now();
+  while (item.view?.status === 'open' && Date.now() - started < 600000) {
+    item.view = await send('eic.request', { regarding: item.id, wait_seconds: 5 });
+    redraw();
+  }
+  redraw(item === here());
+}
+
+async function act(item, work) {
+  item.error = '';
+  try {
+    item.view = await work();
+    item.id = item.view.id;
+    redraw(true);
+    await follow(item);
+  } catch (error) {
+    item.error = error.message;
+    redraw(true);
+  }
+}
+
+function ask(event) {
+  event.preventDefault();
+  const text = el('say').value.trim();
+  if (!text) return el('say').focus();
+  const examples = shown([...document.querySelectorAll('#first .pair')].map((p) => [...p.querySelectorAll('textarea')].map((t) => t.value)));
+  const item = { text, view: null };
+  talk.items.push(item);
+  talk.at = talk.items.length - 1;
+  talk.rows = [['', ''], ['', ''], ['', '']];
+  talk.wrong = null;
+  tab = 'Request';
+  el('say').value = '';
+  el('ahead').open = false;
+  redraw(true);
+  act(item, () => send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), wait_seconds: 1 }));
+}
+
+function keepRows() {
+  document.querySelectorAll('#teach textarea').forEach((t) => (talk.rows[t.dataset.row][t.dataset.side] = t.value));
+}
+
+// Accepts JSON (pairs or {request, answer}), or lines and CSV with two columns.
+function readPairs(text, name) {
+  if (/\.json$/i.test(name) || /^\s*[[{]/.test(text)) {
+    const data = JSON.parse(text);
+    return (Array.isArray(data) ? data : data.examples || data.rows || Object.entries(data)).map((r) =>
+      Array.isArray(r) ? [String(r[0]), String(r[1])] : [String(r.request ?? r.question ?? r.input ?? ''), String(r.answer ?? r.output ?? '')]);
+  }
+  const rows = [[]];
+  let cell = '', quoted = false;
+  const split = text.includes('\t') ? '\t' : ',';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') cell += text[++i];
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"' && !cell) quoted = true;
+    else if (c === split || c === '\n') {
+      rows.at(-1).push(cell.replace(/\r$/, ''));
+      cell = '';
+      if (c === '\n') rows.push([]);
+    } else cell += c;
+  }
+  rows.at(-1).push(cell);
+  return rows.filter((r) => r.length > 1 && r[0]).map((r) => [r.slice(0, -1).join(split), r.at(-1)]);
+}
+
+document.addEventListener('change', async (event) => {
+  if (event.target.id !== 'pairFile' || !event.target.files.length) return;
+  const file = event.target.files[0], box = event.target.closest('form') ? 'first' : 'teach';
+  try {
+    const pairs = readPairs(await file.text(), file.name).slice(0, 400);
+    if (!pairs.length) throw new Error('No pairs found. Use two columns, or JSON with request and answer.');
+    if (box === 'teach') {
+      keepRows();
+      talk.rows = [...shown(talk.rows), ...pairs];
+      redraw();
+    } else el('first').outerHTML = editor('first', pairs).split('</div><div class="row pairTools">')[0] + '</div>';
+    notice(pairs.length + ' examples loaded');
+  } catch (error) {
+    notice(error.message);
+  }
+});
+
+function askAction(action, value, control) {
+  if (action === 'ask' || action === 'inside') {
+    const skill = skills.find((s) => s.name === 'eic.request');
+    if (!asking()) choose(skill);
+    if (action === 'inside') {
+      tab = 'Inside';
+      pane(true);
+      lookInside();
+    } else if (value === 'new') {
+      talk.at = -1;
+      redraw();
+      el('say').focus();
+    }
+    document.body.classList.remove('showNav');
+    render();
+    return true;
+  }
+  if (!asking()) return false;
+  const item = here();
+  switch (action) {
+    case 'open':
+      openItem(Number(value)).catch((e) => notice(e.message));
+      return true;
+    case 'moreRows':
+      if (control.closest('form')) {
+        const box = el('first'), n = box.querySelectorAll('.pair').length;
+        box.insertAdjacentHTML('beforeend', `<div class="pair"><textarea rows="2" aria-label="Example ${n + 1}, request"></textarea><textarea rows="2" aria-label="Example ${n + 1}, right answer"></textarea></div>`);
+      } else {
+        keepRows();
+        talk.rows.push(['', '']);
+        redraw();
+      }
+      return true;
+    case 'teach': {
+      keepRows();
+      const examples = shown(talk.rows).map(([request, answer]) => ({ request, answer }));
+      if (!examples.length) return notice('Fill in a request and its right answer.'), true;
+      talk.rows = [['', ''], ['', ''], ['', '']];
+      item.view = { ...item.view, status: 'open', change: { missing: 'Learning from your examples.' } };
+      redraw();
+      act(item, () => send('eic.request', { regarding: item.id, examples, wait_seconds: 1 }));
+      return true;
+    }
+    case 'settle':
+      act(item, () => send('eic.request', { regarding: item.id, settle: true, wait_seconds: 5 }));
+      return true;
+    case 'wrong':
+      talk.wrong = item.id;
+      redraw();
+      el('truth').focus();
+      return true;
+    case 'right':
+    case 'tellWrong':
+    case 'dontKnow': {
+      const truth = action === 'tellWrong' ? el('truth').value.trim() : '';
+      if (action === 'tellWrong' && !truth) return el('truth').focus(), true;
+      talk.wrong = null;
+      act(item, () => send('eic.request', { regarding: item.id, outcome: { correct: action === 'right', answer: truth || null }, wait_seconds: 1 }));
+      return true;
+    }
+    case 'tab':
+      if (value === 'Inside') lookInside();
+  }
+  return false;
+}
+
+async function lookInside() {
+  clearTimeout(talk.poll);
+  try {
+    talk.inside = await send('eic.state', {});
+  } catch (error) {
+    return notice(error.message);
+  }
+  if (asking() && tab === 'Inside') {
+    output();
+    talk.poll = setTimeout(lookInside, 2500);
+  }
+}
+
+const block = (title, body) => (body ? `<section class="known"><h3>${title}</h3>${body}</section>` : '');
+
+function requestPanel() {
+  const v = here()?.view;
+  if (!v?.meaning) return '<p class="hint">What EIC understands about a request appears here: the facts it read, what it lacks, how it will judge success, and the method it used.</p>';
+  const m = v.meaning, facts_ = m.facts || [], b = v.basis || {};
+  return (
+    block('What you mean', `<p>${esc(m.kind)}</p><p class="hint">Recognised as: ${esc(m.recognised)}</p>`) +
+    block('What is true', (facts_.length ? table(facts_.map((f) => ({ fact: f.what, type: f.type, value: f.value }))) : '<p class="hint">The facts are read once there are a few examples to compare.</p>') +
+      (v.truth?.['examples known'] != null ? `<p class="hint">${v.truth['examples known']} worked examples known for this kind of request</p>` : '')) +
+    block('What you need', v.need?.result ? `<p>${esc(capital(v.need.result))}</p>` : '') +
+    block('What must change', v.change ? `<p>${esc(v.change.missing)}</p>` : '') +
+    block('How success is judged', v.success ? '<ul>' + v.success['judged by'].map((s) => `<li>${esc(capital(s))}</li>`).join('') + '</ul>' : '') +
+    block('Method', b.method ? `<p class="equation">${esc(b.method)}</p><dl class="pairsOf"><dt>Checks it had never seen</dt><dd>${b['examples passed']} of ${b['examples withheld']} passed</dd>
+      <dt>Second interpreter</dt><dd>${b['second interpreter agrees'] ? 'Reached the same answer' : 'Did not confirm the answer'}</dd>
+      <dt>Your reports so far</dt><dd>${b['right so far']} right, ${b['wrong so far']} wrong</dd></dl>` : b.skill ? `<p>Used the skill ${esc(b.skill)}.</p>` : '')
+  );
+}
+
+function insidePanel() {
+  const s = talk.inside;
+  if (!s) return '<p class="hint">Reading the state of the system…</p>';
+  const figure = (value, label) => `<div><b>${esc(value)}</b><small>${esc(label)}</small></div>`;
+  const rows = [...s.functions].sort((a, b) => b.load - a.load);
+  return (
+    `<div class="figures">${figure(s.capabilities.qualified, 'tested methods')}${figure(s.examples, 'examples and outcomes')}${figure(s['shared parts'].length, 'shared parts')}${figure('v' + s.judgement.version, 'search judgement')}</div>` +
+    block('Load on each function', `<div class="meters" role="list">${rows
+      .map((f) => {
+        const short = f.margin < 0;
+        return `<div role="listitem" title="${esc(capital(f.name))}: demand ${f.demand}, able to carry ${f.able}, unpaid debt ${f.debt}"><span>${esc(capital(f.name))}</span>
+        <span class="meter ${short ? 'short' : ''}"><i style="width:${Math.max(1.5, Math.min(100, 100 * f.load))}%"></i></span><span>${percent(f.load)}${short ? ` ${icon('CircleAlert', 13)}short` : ''}</span></div>`;
+      })
+      .join('')}</div><p class="hint">Demand on each function as a share of what it can carry now. Above 100% it is short, and functions that depend on it weaken.</p>`) +
+    block('Working on now', s['working on'].length ? '<ul>' + s['working on'].map((w) => `<li>${esc(capital(w))}</li>`).join('') + '</ul>' : '<p class="hint">Nothing is waiting. EIC is at rest.</p>') +
+    block('Parts it built and reuses', s['shared parts'].length ? table(s['shared parts'].map((p) => ({ part: p.name, 'what it does': p.what, 'found in': p.uses + ' places' }))) : '<p class="hint">None yet. A part is named when several tested methods share it.</p>') +
+    block('Gates', s.gates ? `<dl class="pairsOf"><dt>Can waiting work be served in time?</dt><dd>${s.gates.service.open ? 'Yes' : 'No, lower-value work is held back'}</dd>
+      <dt>Is work closed as fast as it is opened?</dt><dd>${s.gates.stability.open ? 'Yes' : 'No, exploration is paused'}</dd><dt>Average forecast error</dt><dd>${s['forecast error']} (0 is perfect, 0.25 is guessing)</dd></dl>` : '')
+  );
+}
+
+function talkOutput() {
+  const tabs = [['Request', 'This request'], ['Inside', 'Inside EIC'], ['Skills', 'Skills']];
+  const kept = el('output').querySelector('.canvasBody')?.scrollTop || 0;
+  el('output').innerHTML = `<div class="canvas"><div class="tabs" role="tablist">${tabs.map(([k, name]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-action="tab" data-value="${k}">${name}</button>`).join('')}</div>
+    <div class="canvasBody">${tab === 'Skills' ? directory() : tab === 'Inside' ? insidePanel() : requestPanel()}</div></div>`;
+  el('output').querySelector('.canvasBody').scrollTop = kept;
+}
+
+function talkTrack() {
+  const v = here()?.view;
+  const phase = !v ? 0 : v.status === 'confirmed' || v.status === 'refuted' ? 4 : settled.includes(v.status) ? 3 : v.meaning ? 1 : 0;
+  return ['Understood', 'Worked out', 'Answered', 'Checked'].map((name, i) =>
+    (i ? `<span class="chevron">${icon('ChevronRight', 14)}</span>` : '') + `<span class="step ${i < phase ? 'done' : i === phase ? 'on' : ''}" ${i === phase ? 'aria-current="step"' : ''}><span>${i < phase ? icon('Check', 13) : i + 1}</span><b>${name}</b></span>`).join('');
+}

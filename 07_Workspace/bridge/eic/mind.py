@@ -1,7 +1,7 @@
 """The continuously running controller.
 
 There is no script. On every cycle the functions of the system look at one snapshot of the shared
-state and propose work: read a request, investigate a goal, test a candidate, deliver an answer, ask
+state and propose work: read a request, investigate a goal, test candidates, deliver an answer, ask
 for what is missing, practise, retrain judgement, share a part, recheck something that failed. Each
 proposal is weighed by its learned chance of success, its cost and its effect on the field, must
 pass the gates, and is then compared with what actually happened. The comparison is remembered.
@@ -15,17 +15,19 @@ from time import monotonic, time
 from uuid import uuid4
 
 from ..kit.engine import digest
-from . import mechanisms, understand as U
-from .field import Field, FUNCTIONS, recovery, service, stability
-from .language import attempt, bits, describe
+from . import mechanisms, trust, understand as U
+from .field import Field, recovery, service, stability
+from .language import attempt, describe
 from .learning import signature
 from .state import State
 from .values import pack, unpack
 from .workers import Crew
 
 SLICES = (1.5, 3.0, 6.0, 10.0)      # seconds given to successive passes over one goal
-STAGES = (2, 5, 12, 30, 80)         # effort already spent, for the learned chance of success
-LIKE = 0.62                         # wording likeness needed to treat a request as a known kind
+STAGES = (4, 10, 25, 60, 150)       # worker-seconds already spent, for the learned chance of success
+LIKE = 0.6                          # likeness of wording needed to treat a request as a known kind
+SURE = 0.6                          # below this, evidence is worth more than an early answer
+DONE = ("delivered", "confirmed", "refuted", "recheck")
 
 
 class Work:
@@ -39,21 +41,22 @@ class Work:
 
 
 class Brief:
-    """What is currently known about one kind of request, prepared for searching."""
+    """What is known about one kind of request. Its goals are filled in by a worker."""
 
     def __init__(self, state, kind):
-        self.kind = kind
         rows = state.examples(kind["id"])
+        self.kind, self.stamp = kind["id"], self.mark(state, kind["id"])
         self.train = [(r["question"], r["answer"]) for r in rows if not r["withheld"]]
         self.test = [(r["question"], r["answer"]) for r in rows if r["withheld"]]
-        self.waiting = [r["text"] for r in state.find("request", "kind=? AND status IN ('open','waiting')", (kind["id"],))]
-        self.meaning = U.Meaning.load(kind["reading"]) if kind["reading"] else None
-        self.goals = U.goals(self.meaning, self.train, [q for q, _ in self.test] + self.waiting) if self.meaning else []
+        self.reading, self.goals = kind["reading"], None
 
     @staticmethod
-    def stamp(state, kind):
-        return (state.count("evidence", "kind=? AND valid=1", (kind["id"],)), state.count("evidence", "kind=? AND valid=1 AND withheld=1", (kind["id"],)),
-                state.count("request", "kind=? AND status IN ('open','waiting')", (kind["id"],)), str(kind["reading"])[:4000])
+    def mark(state, kid):
+        return (state.count("evidence", "kind=? AND valid=1", (kid,)), state.count("evidence", "kind=? AND valid=1 AND withheld=1", (kid,)))
+
+    @property
+    def known(self):
+        return len(self.train) + len(self.test)
 
 
 class Mind:
@@ -63,11 +66,12 @@ class Mind:
         self.name, self.owner = digest(project)[:12], uuid4().hex
         self.field = Field(self.state.memo("field"))
         self.hazard = self.state.memo("hazard") or {}
+        self.weights = self.state.memo("trust") or list(trust.START)
         self.running, self.lock, self.wake = {}, RLock(), Condition()
         self.briefs, self.rng, self.idle = {}, random.Random(seed), idle
         self.stopping, self.thread, self.active_at, self.cycles = Event(), None, monotonic(), 0
         self.fresh = {"lessons": 0, "programs": 0, "failed": 0.0}
-        self.lib = None
+        self.lib, self.measured, self.last_gates = None, (0.0, {}), None
         for r in self.state.find("request", "status='open'"):
             self.state.set("request", r["id"], deadline=0)          # work interrupted by a restart is picked up again
 
@@ -75,72 +79,99 @@ class Mind:
 
     def ask(self, text, examples=(), wait=20.0, data=None, public=False):
         """Enter a request. Returns its view when answered, when a question arises, or when the wait ends."""
-        rid = self.state.add("request", text=text, status="open", deadline=time() + wait,
+        rid = self.state.add("request", text=text, status="open", deadline=time() + max(wait, 5),
                              need={"examples": [[q, a] for q, a in examples], "data": data, "public": public})
         self.awaken()
         return self.follow(rid, wait)
 
     def teach(self, rid, examples, wait=20.0):
         """Worked examples in reply to a question."""
-        request = self.state.get("request", rid)
-        if not request:
-            raise ValueError("Unknown request.")
+        request = self._request(rid)
         added = self.learn_examples(request["kind"], examples, "worked example") if request["kind"] else 0
         if not request["kind"]:
             need = request["need"] or {}
             need["examples"] = (need.get("examples") or []) + [[q, a] for q, a in examples]
             self.state.set("request", rid, need=need)
-        self.state.set("request", rid, status="open" if request["status"] != "delivered" else "delivered", deadline=time() + wait)
-        self.state.db.execute("UPDATE question SET status='answered' WHERE request=? AND status='open'", (rid,))
+        self.reopen(request, wait)
         self.state.event("examples received", rid, observed={"added": added})
-        self.awaken()
         return self.follow(rid, wait)
+
+    def settle_for(self, rid, wait=20.0):
+        """The person wants the best answer available now, however uncertain."""
+        request = self._request(rid)
+        self.state.set("request", rid, need={**(request["need"] or {}), "settle": True})
+        self.reopen(request, wait)
+        return self.follow(rid, wait)
+
+    def reopen(self, request, wait):
+        with self.state.together():
+            if request["status"] in ("open", "waiting"):
+                self.state.set("request", request["id"], status="open", deadline=time() + max(wait, 5))
+            self.state.db.execute("UPDATE question SET status='answered' WHERE request=? AND status='open'", (request["id"],))
+        self.awaken()
 
     def report(self, rid, correct, answer=None):
         """What really happened. Reality outranks everything the system believed."""
-        request = self.state.get("request", rid)
-        if not request or request["answer"] is None:
+        request = self._request(rid)
+        if request["answer"] is None:
             raise ValueError("Report an outcome for a delivered answer.")
-        given = request["answer"]
-        self.state.set("request", rid, outcome={"correct": bool(correct), "answer": answer}, status="confirmed" if correct else "refuted")
-        capability = self.state.get("capability", request["capability"]) if request["capability"] else None
-        if capability:
-            self.state.set("capability", capability["id"], **{"right" if correct else "wrong": capability["right" if correct else "wrong"] + 1})
-        truth = given if correct else answer
-        if truth is not None and request["kind"]:
-            self.learn_examples(request["kind"], [(request["text"], truth)], "outcome", withheld=False if not correct else None)
-        self.state.event("outcome", rid, {"confidence": request["confidence"]}, {"correct": bool(correct)})
+        given, basis = request["answer"], request["basis"] or {}
+        with self.state.together():
+            self.state.set("request", rid, outcome={"correct": bool(correct), "answer": answer}, status="confirmed" if correct else "refuted")
+            capability = self.state.get("capability", request["capability"]) if request["capability"] else None
+            if capability:
+                self.state.set("capability", capability["id"], **{"right" if correct else "wrong": capability["right" if correct else "wrong"] + 1})
+                if basis.get("evidence facts"):
+                    self.state.add("trial", facts=basis["evidence facts"], right=int(bool(correct)))
+            truth = given if correct else answer
+            if truth is not None and request["kind"] and not basis.get("skill"):
+                self.learn_examples(request["kind"], [(request["text"], truth)], "outcome", withheld=None if correct else False)
+            if basis.get("skill"):
+                mechanisms.remember(self.state, basis["skill"], request["text"], bool(correct))
+            self.state.event("outcome", rid, {"confidence": request["confidence"]}, {"correct": bool(correct)})
+        self.learn_trust()
         if not correct and capability:
             self.contradicted(capability, request)
         if not correct and answer is None:
-            self.state.set("request", rid, status="open", deadline=0)
+            self.state.set("request", rid, status="open", deadline=time() + 20, answer=None)
         self.awaken()
         return self.view(rid)
+
+    def _request(self, rid):
+        request = self.state.get("request", rid)
+        if not request:
+            raise ValueError("Unknown request.")
+        return request
 
     def follow(self, rid, wait):
         """Wait for something worth telling the person."""
         self.start()
         end = monotonic() + wait
         with self.wake:
-            while monotonic() < end and self.state.get("request", rid)["status"] == "open":
+            while monotonic() < end and self._request(rid)["status"] == "open":
                 self.wake.wait(min(0.25, max(0.01, end - monotonic())))
         return self.view(rid)
 
     def view(self, rid):
-        r = self.state.get("request", rid)
-        if not r:
-            raise ValueError("Unknown request.")
+        r = self._request(rid)
         questions = self.state.find("question", "request=? AND status='open'", (rid,))
+        q = questions[-1] if questions else None
         capability = self.state.get("capability", r["capability"]) if r["capability"] else None
-        return {"id": rid, "status": r["status"], "answer": r["answer"], "confidence": r["confidence"], "basis": r["basis"],
-                "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k != "examples"}, "truth": r["truth"], "change": r["change"],
-                "success": r["success"], "question": questions[-1]["text"] if questions else None, "gap": questions[-1]["gap"] if questions else None,
-                "wanted": questions[-1]["body"] if questions else None, "note": r["note"], "verified": bool(capability and capability["status"] == "qualified")}
+        basis = {k: v for k, v in (r["basis"] or {}).items() if k not in ("refused", "evidence facts", "skill tried", "guess")}
+        return {"id": rid, "status": r["status"], "answer": r["answer"], "confidence": r["confidence"], "basis": basis or None,
+                "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle")}, "truth": r["truth"],
+                "change": r["change"], "success": r["success"], "question": q["text"] if q else None, "gap": q["gap"] if q else None,
+                "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": r["note"],
+                "verified": bool(r["answer"] is not None and capability and capability["status"] == "qualified" and not basis.get("rival answers"))}
 
     # ================================================== the loop
 
     def awaken(self):
         self.active_at = monotonic()
+        with self.wake:
+            self.wake.notify_all()
+
+    def _notify(self):
         with self.wake:
             self.wake.notify_all()
 
@@ -166,11 +197,7 @@ class Mind:
     def run(self):
         while not self.stopping.is_set():
             try:
-                if not self.leading():
-                    with self.wake:
-                        self.wake.wait(0.4)
-                    continue
-                began = self.cycle()
+                began = self.cycle() if self.leading() else 0
             except Exception as error:      # the loop must outlive any one fault, and the fault must be visible
                 import traceback
                 self.state.event("fault", type(error).__name__, observed={"error": traceback.format_exc()[-1500:]})
@@ -178,12 +205,11 @@ class Mind:
             with self.wake:
                 self.wake.notify_all()
                 if not began:
-                    self.wake.wait(0.03 if self.running else 0.4)
+                    self.wake.wait(0.1 if self.running else 0.4)
 
     def close(self):
         self.stopping.set()
-        with self.wake:
-            self.wake.notify_all()
+        self._notify()
         if self.thread:
             self.thread.join(timeout=5)
         if self.crew and not self.shared:
@@ -204,60 +230,53 @@ class Mind:
         finished = [f for f in list(self.running) if f.done()]
         for future in finished:
             self.conclude(self.running.pop(future), future)
-        margins = self.field.observe(self.measure())
-        options = [w for propose in (self.reading, self.delivering, self.testing, self.using_skills, self.investigating, self.asking, self.rechecking,
-                                     self.improving) for w in propose()]
-        gates = self.gates(options)
+        margins = self.snapshot()
+        options = [w for propose in (self.recognising, self.reading, self.delivering, self.testing, self.using_skills, self.investigating, self.asking,
+                                     self.rechecking, self.improving) for w in propose()]
+        closed = self.gates()
         for w in options:
-            chance = w.chance if w.chance is not None else self.chance(w)
-            w.chance = chance
-            w.value = chance * w.worth / max(w.seconds, 0.05) + 0.02 * max(0.0, self.field.benefit(w.action))
+            w.chance = w.chance if w.chance is not None else self.chance(w)
+            w.value = w.chance * w.worth / max(w.seconds, 0.05) + 0.02 * max(0.0, self.field.benefit(w.action))
         began = 0
         for w in sorted(options, key=lambda w: -w.value):
-            if w.action in gates["closed"]:
+            if w.action in closed or (w.task is not None and not self.crew.idle(w.short)):
                 continue
             w.before, w.started = margins, monotonic()
             if w.task is None:
                 self.settle(w, w.finish(None))
                 began += 1
                 continue
-            if not self.crew.idle(w.short):
-                continue
             future = self.crew.submit(w.task, w.key, short=w.short)
             if future is not None:
                 self.running[future] = w
-                future.add_done_callback(lambda _: self.nudge())
+                future.add_done_callback(lambda _: self._notify())
                 began += 1
-        if self.cycles % 200 == 0:
+        if self.cycles % 300 == 0:
             self.remember()
         return began + len(finished)
-
-    def nudge(self):
-        with self.wake:
-            self.wake.notify_all()
 
     def conclude(self, work, future):
         error = future.exception()
         if error is not None:
             self.state.event("worker fault", f"{work.action} {work.subject}", observed={"error": str(error)[:900]})
             self.fresh["failed"] += 1
+            if work.action in ("attempt", "explore"):
+                self.spend(work.subject, work.seconds)
             self.settle(work, False)
             return
         self.settle(work, work.finish(future.result()))
 
     def settle(self, work, success):
         """Compare what was forecast with what happened, and learn from the difference."""
-        seconds = monotonic() - work.started
-        success = bool(success)
+        seconds, success = monotonic() - work.started, bool(success)
         slot = self.hazard.setdefault(f"{work.action}|{work.stage}", [0.0, 0.0, 0.0, 0.0])
         slot[0], slot[1] = slot[0] + success, slot[1] + 1
         slot[2], slot[3] = slot[2] + (work.chance - success) ** 2, slot[3] + seconds
         primary = max(self.field.effect.get(work.action, {"coordination": 1}).items(), key=lambda t: t[1], default=("coordination", 1))[0]
         self.field.blame(primary, not success)
-        if work.before:
-            now_ = {f: c["demand"] for f, c in self.field.cells.items()}
-            after = {f: m[2] for f, m in self.measure().items()}
-            self.field.learn(work.action, now_, after)
+        if work.before and work.action not in ("deliver", "recognise"):
+            before = {f: c["demand"] for f, c in self.field.cells.items()}
+            self.field.learn(work.action, before, {f: m[2] for f, m in self.measure().items()})
         self.state.event(work.action, str(work.subject), {"chance": round(work.chance, 3), "seconds": round(work.seconds, 2)}, {"success": success}, round(seconds, 3))
 
     def chance(self, work):
@@ -269,22 +288,24 @@ class Mind:
 
     # ================================================== what is true of the system now
 
+    def snapshot(self):
+        at, margins = self.measured
+        if monotonic() - at > 0.3:
+            margins = self.field.observe(self.measure())
+            self.measured = (monotonic(), margins)
+        return margins
+
     def measure(self):
         """The seventeen functions, from counts of real work."""
-        s, c = self.state, self.crew
-        rate = lambda action: self.success(action)
+        s, c, rate = self.state, self.crew, self.success
+        status = dict(s.db.execute("SELECT status, count(*) FROM request GROUP BY status").fetchall())
+        standing = dict(s.db.execute("SELECT status, count(*) FROM capability GROUP BY status").fetchall())
+        open_, right, wrong = status.get("open", 0), status.get("confirmed", 0), status.get("refuted", 0)
         unread = s.count("request", "status='open' AND kind IS NULL")
-        open_ = s.count("request", "status='open'")
         unsolved = len(self.unsolved())
-        candidates = s.count("capability", "status='candidate'")
-        qualified, withdrawn = s.count("capability", "status='qualified'"), s.count("capability", "status='withdrawn'")
-        right, wrong = s.count("request", "status='confirmed'"), s.count("request", "status IN ('refuted')")
-        ready = len(self.ready())
-        busy = len(self.running)
-        size = c.size if c else 1
-        free = len(c.idle(True)) if c else size
-        asked = s.count("question", "status='open'")
-        doubt = self.brier()
+        candidates, qualified, withdrawn = (standing.get(k, 0) for k in ("candidate", "qualified", "withdrawn"))
+        ready, busy, size = len(self.ready()), len(self.running), c.size if c else 1
+        free, asked, doubt = len(c.idle(True)) if c else size, s.count("question", "status='open'"), self.brier()
         return {
             "perception": (1.0, rate("read"), unread, 1 - rate("read"), 0.0),
             "memory": (1.0, 1.0, 0.1 * unread, 0.1, 0.0),
@@ -299,7 +320,7 @@ class Mind:
             "resources": (max(0.1, size), 1.0, busy, 0.1, 0.1 * free),
             "coordination": (1.0, 1.0, 0.2 * max(0, open_ - free), 0.2, 0.0),
             "environment": (1.0, 1.0, 0.1 * asked, 0.3, 0.0),
-            "recovery": (1.0, max(0.3, rate("recheck")), s.count("request", "status='recheck'"), 0.2, 0.0),
+            "recovery": (1.0, max(0.3, rate("recheck")), status.get("recheck", 0), 0.2, 0.0),
             "governance": (1.0, 1.0, 0.1 * candidates, 0.1, 0.0),
             "care infrastructure": (size, size / (size + self.fresh["failed"] * 0.2 + (c.restarts() if c else 0)), 0.5, 0.1, 0.0),
             "evidence": (1.0, 1.0, min(3.0, asked + 0.5 * unsolved), 0.5 if unsolved else 0.1, 0.0),
@@ -314,32 +335,41 @@ class Mind:
         n = sum(r[1] for r in self.hazard.values())
         return min(1.0, (sum(r[2] for r in self.hazard.values()) + 0.5) / (n + 2))
 
-    def gates(self, options):
+    def gates(self):
         waiting = [(r["id"], 6, max(1, r["deadline"] - time())) for r in self.state.find("request", "status='open' AND deadline>?", (time(),))]
-        s = service(waiting, max(1, self.size or (self.crew.size if self.crew else 1)), 40)
-        opened = self.state.count("event", "action IN ('attempt','explore') AND observed LIKE '%true%' AND seq>(SELECT coalesce(max(seq),0) FROM event)-200")
-        closed = self.state.count("event", "action='qualify' AND seq>(SELECT coalesce(max(seq),0) FROM event)-200")
-        b = stability(opened, closed + 1, self.state.count("capability", "status='candidate'"), 6)
-        closed_ = set()
+        s = service(waiting, self.crew.size if self.crew else 1, 40)
+        recent = "seq>(SELECT coalesce(max(seq),0) FROM event)-200"
+        opened = self.state.count("event", f"action IN ('attempt','explore') AND observed LIKE '%true%' AND {recent}")
+        tested = self.state.count("event", f"action='qualify' AND {recent}")
+        b = stability(opened, tested + 1, self.state.count("capability", "status='candidate'"), 12)
+        closed = set()
         if waiting:
-            closed_ |= {"practise", "tune", "compress"}         # people first
-        if not s["open"]:
-            closed_ |= {"explore"} if len(waiting) > 3 else set()
+            closed |= {"practise", "tune", "compress"}          # people first
+        if not s["open"] and len(waiting) > 3:
+            closed.add("explore")
         if not b["open"]:
-            closed_ |= {"practise", "explore"}
-        self.last_gates = {"service": s, "stability": b, "closed": sorted(closed_)}
-        return {"closed": closed_}
+            closed |= {"practise", "explore"}
+        self.last_gates = {"service": s, "stability": b, "closed": sorted(closed)}
+        return closed
 
-    # ================================================== proposals
+    def busy(self, action, subject):
+        return any(w.action == action and w.subject == subject for w in self.running.values())
 
-    def reading(self):
-        """Perception and memory: what is being asked, and has anything like it been met before?"""
+    def base(self):
+        """What every worker needs to know: the shared parts and the current judgement."""
+        library, forms = self.library()
+        policy = self.state.policy()
+        return {"library": library, "signatures": forms, "policy": policy["body"] if policy else None, "version": self.edition(policy)}
+
+    def edition(self, policy):
+        return f"{self.name}:{policy['version'] if policy else 0}"
+
+    # ================================================== perception and memory
+
+    def recognising(self):
+        """What is being asked, and has anything like it been met before?"""
         for r in self.state.find("request", "status='open' AND kind IS NULL", limit=8):
-            yield Work("read", r["id"], lambda _, r=r: self.recognise(r), worth=2.0, chance=0.95)
-        for k in self.state.find("kind", "gap LIKE '%unread%'", limit=8):
-            texts = self.texts(k["id"])
-            if len(texts) >= 2 and not self.busy("read", k["id"]):
-                yield Work("read", k["id"], lambda state, k=k, n=len(texts): self.reread(k, state), {"do": "read", "texts": texts, "seconds": 4}, 0.4, 2.0, 0.95, short=True)
+            yield Work("recognise", r["id"], lambda _, r=r: self.recognise(r), worth=2.0, chance=0.95)
 
     def recognise(self, request):
         """Find the kind a request belongs to, or start a new one."""
@@ -348,29 +378,40 @@ class Mind:
         kinds = self.state.find("kind", order="seq DESC")
         for k in kinds:
             if k["reading"]:
-                facts = U.Meaning.load(k["reading"]).facts(text)
-                if facts is not None:
-                    fixed = sum(map(len, U.Meaning.load(k["reading"]).wording()))
-                    if fixed >= 8 and (best is None or fixed > best[2]):
-                        best = (k, "same wording", fixed, facts)
+                meaning = U.Meaning.load(k["reading"])
+                facts = meaning.facts(text)
+                fixed = sum(map(len, meaning.wording())) if facts is not None else 0
+                if fixed >= 8 and (best is None or fixed > best[2]):
+                    best = (k, "same wording", fixed, facts)
+        bound = None
         if best is None and kinds:
             spread = Counter(w for k in kinds for w in set(k["words"] or []))
             score, k = max(((U.likeness(text, k["words"] or [], spread), k) for k in kinds), key=lambda t: t[0])
             if score >= LIKE:
                 best = (k, f"similar wording ({score:.0%})", 0, None)
+            elif score >= 0.3 and self.ability(k["id"]) and not examples:
+                bound = U.rebind(self.ability(k["id"])["reading"], text)
+                if bound:
+                    best = (k, f"same facts in other words ({score:.0%} alike)", 0, bound)
         if best is None:
-            kid = self.state.add("kind", title=U.title(text), words=sorted(U.tally([text])), gap=["unread"] if examples else [], spent=0.0)
+            kid = self.state.add("kind", title=U.title(text), words=sorted(U.tally([text])), gap=[], spent=0.0)
             how, facts = "new kind of request", None
         else:
             kid, how, facts = best[0]["id"], best[1], best[3]
-        self.state.set("request", request["id"], kind=kid, need=need,
-                       meaning={"kind": U.title(text) if best is None else best[0]["title"], "recognised": how, "facts": U.telling(facts)})
+        meaning = {"kind": U.title(text) if best is None else best[0]["title"], "recognised": how, "facts": U.telling(facts)}
+        if bound:
+            meaning["bound"] = [[n, pack(k), pack(v), tag] for n, k, v, tag in bound]
+        self.state.set("request", request["id"], kind=kid, need=need, meaning=meaning)
         if examples:
             self.learn_examples(kid, examples, "worked example")
-        if best is not None and facts is None:
-            self.flag(kid, "unread")
         self.describe_need(request["id"])
         return True
+
+    def facts(self, request, reading):
+        """The facts of a request under a given reading, or as they were bound when it was worded differently."""
+        found = U.Meaning.load(reading).facts(request["text"])
+        bound = (request["meaning"] or {}).get("bound")
+        return found if found is not None or not bound else [(n, unpack(k), unpack(v), tag) for n, k, v, tag in bound]
 
     def learn_examples(self, kid, examples, source, withheld=None):
         known, added = {r["question"]: r for r in self.state.examples(kid)}, 0
@@ -388,56 +429,65 @@ class Mind:
                 self.state.add("evidence", kind=kid, question=q, answer=str(a), source=source, withheld=int(q in aside if withheld is None else withheld))
                 added += 1
             if added:
-                kind = self.state.get("kind", kid)
                 self.state.set("kind", kid, spent=0.0, words=[w for w, c in U.tally(self.texts(kid)).most_common(80)])
-                reading = U.Meaning.load(kind["reading"]) if kind["reading"] else None
-                if reading is None or any(reading.facts(q) is None for q, _ in examples):
-                    self.flag(kid, "unread")
                 self.state.db.execute("UPDATE request SET status='open' WHERE kind=? AND status='waiting'", (kid,))
                 self.state.db.execute("UPDATE question SET status='answered' WHERE kind=? AND status='open'", (kid,))
         return added
 
     def texts(self, kid):
-        return [r["question"] for r in self.state.examples(kid)][:80] + [r["text"] for r in self.state.find("request", "kind=?", (kid,), "seq DESC", 12)]
+        asked = self.state.find("request", "kind=?", (kid,), "seq DESC", 12)
+        return [r["question"] for r in self.state.examples(kid)][:80] + [r["text"] for r in asked if not (r["meaning"] or {}).get("bound")]
 
-    def flag(self, kid, mark, on=True):
-        kind = self.state.get("kind", kid)
-        gap = [g for g in (kind["gap"] or []) if g != mark]
-        self.state.set("kind", kid, gap=gap + [mark] if on else gap)
+    def brief(self, kid):
+        held = self.briefs.get(kid)
+        if held is None or held.stamp != Brief.mark(self.state, kid):
+            held = self.briefs[kid] = Brief(self.state, self.state.get("kind", kid))
+        return held
 
-    def reread(self, kind, reading):
-        self.state.set("kind", kind["id"], reading=reading)
-        self.flag(kind["id"], "unread", False)
-        meaning = U.Meaning.load(reading)
-        for r in self.state.find("request", "kind=? AND status IN ('open','waiting')", (kind["id"],)):
-            facts = meaning.facts(r["text"])
+    def reading(self):
+        """Work out the structure of a kind of request and state its goal, wherever that is missing."""
+        wanted = [(kid, 2.0) for kid in self.unsolved()[:12]]
+        wanted += [(c["kind"], 2.0) for c in self.state.find("capability", "status='candidate'", limit=6)]
+        if self.restless():
+            wanted += [(k["id"], 0.05) for k in self.state.find("kind", "reading IS NOT NULL", order="seq DESC", limit=12)]
+        for kid, worth in dict(reversed(wanted)).items():
+            brief = self.brief(kid)
+            if brief.goals is None and len(brief.train) >= 2 and not self.busy("read", kid):
+                texts = self.texts(kid)
+                others = [q for q, _ in brief.test] + [t for t in texts if t not in {q for q, _ in brief.train + brief.test}]
+                task = {"do": "read", "texts": texts, "examples": brief.train, "others": others, "reading": self.state.get("kind", kid)["reading"], "seconds": 6}
+                yield Work("read", kid, lambda out, b=brief: self.read(b, out), task, 0.6, worth, 0.95, short=True)
+
+    def read(self, brief, out):
+        self.state.set("kind", brief.kind, reading=out["reading"])
+        brief.reading = out["reading"]
+        brief.goals = [(U.thaw(form), goal) for form, goal in out["goals"]]
+        if self.briefs.get(brief.kind) is not brief:
+            return False
+        for r in self.state.find("request", "kind=? AND status IN ('open','waiting')", (brief.kind,)):
             told = r["meaning"] or {}
-            told["facts"] = U.telling(facts)
-            self.state.set("request", r["id"], meaning=told, truth={"facts": told["facts"], "examples known": self.state.count("evidence", "kind=? AND valid=1", (kind["id"],))})
+            told["facts"] = U.telling(self.facts(r, out["reading"]))
+            self.state.set("request", r["id"], meaning=told)
             self.describe_need(r["id"])
-        return True
+        return bool(brief.goals)
 
     def describe_need(self, rid):
         """Write down, in the shared state, what this request needs and how success will be judged."""
         r = self.state.get("request", rid)
-        kid, brief = r["kind"], self.brief(r["kind"])
-        n = len(brief.train) + len(brief.test)
-        ability = self.ability(kid)
-        form = brief.goals[0][0] if brief.goals else None
-        need = dict(r["need"] or {})
-        need.update({"result": U.word(form.kind) if form else "not yet known", "format": U.R.outline(form)[:200] if form else None})
+        brief, ability = self.brief(r["kind"]), self.ability(r["kind"])
+        form = brief.goals[0][0] if brief.goals else U.thaw(ability["form"]) if ability else None
         change = ("Nothing: a tested method already exists." if ability and ability["status"] == "qualified" else
-                  "A method for this kind of request has to be found and tested." if n >= 2 else "The rule behind this kind of request is unknown. Worked examples would reveal it.")
+                  "A method for this kind of request has to be found and tested." if brief.known >= 2 else
+                  "The rule behind this kind of request is unknown. Worked examples would reveal it.")
         success = {"judged by": [f"agreement with {len(brief.test)} worked examples kept out of the search" if brief.test else "agreement with every worked example",
                                  "a second, separately written interpreter reaching the same result", "your report of what was right"]}
-        truth = dict(r["truth"] or {})
-        truth.update({"facts": (r["meaning"] or {}).get("facts"), "examples known": n})
-        self.state.set("request", rid, need=need, change={"missing": change}, success=success, truth=truth)
+        self.state.set("request", rid, need={**(r["need"] or {}), "result": U.word(form.kind) if form else "not yet known", "format": U.R.outline(form)[:200] if form else None},
+                       change={"missing": change}, success=success, truth={"facts": (r["meaning"] or {}).get("facts"), "examples known": brief.known})
 
-    # -------------------------------------------------- delivering
+    # ================================================== delivering
 
     def ability(self, kid):
-        rows = self.state.find("capability", "kind=? AND status IN ('qualified','provisional')", (kid,), "seq DESC")
+        rows = self.state.find("capability", "kind=? AND status IN ('qualified','provisional')", (kid,), "seq DESC", 4)
         return min(rows, key=lambda c: (c["status"] != "qualified", -c["seq"])) if rows else None
 
     def ready(self):
@@ -445,144 +495,159 @@ class Mind:
         out = []
         for r in self.state.find("request", "status='open' AND kind IS NOT NULL", limit=24):
             c = self.ability(r["kind"])
-            if c:
-                facts = U.Meaning.load(c["reading"]).facts(r["text"])
-                if facts is not None and not self.refused(r, c):
+            if c and not self.refused(r, c):
+                facts = self.facts(r, c["reading"])
+                if facts is not None:
                     out.append((r, c, facts))
         return out
 
-    def refused(self, request, capability):
-        tried = (request["basis"] or {}).get("refused", [])
-        return capability["id"] in tried
+    @staticmethod
+    def refused(request, capability):
+        return capability["id"] in (request["basis"] or {}).get("refused", [])
 
     def delivering(self):
         for r, c, facts in self.ready():
             if self.busy("deliver", r["id"]):
                 continue
-            env = {n: v for n, _, v, _ in facts}
-            task = {"do": "apply", "program": unpack(c["program"]), "cases": [env], "library": self.library()[0], "seconds": 20}
-            yield Work("deliver", r["id"], lambda out, r=r, c=c, env=env: self.deliver(r, c, env, out), task, 0.3, 3.0, 0.95, short=True)
+            programs = [unpack(c["program"])] + [unpack(p) for p, _ in c["rivals"] or []]
+            task = {"do": "apply", "programs": programs, "cases": [{n: v for n, _, v, _ in facts}], "seconds": 20, **self.base()}
+            yield Work("deliver", r["id"], lambda out, r=r, c=c, facts=facts: self.deliver(r, c, facts, out), task, 0.3, 3.0, 0.95, short=True)
 
-    def deliver(self, request, capability, env, out):
-        ok, value, agreed = out[0]
-        form = U.thaw(capability["form"])
+    def deliver(self, request, c, facts, out):
+        form, basis = U.thaw(c["form"]), dict(request["basis"] or {})
+        ok, value, agreed = out[0][0]
         shown = U.wording(form, value) if ok else None
         if shown is None:
-            basis = dict(request["basis"] or {})
-            basis["refused"] = basis.get("refused", []) + [capability["id"]]
+            basis["refused"] = basis.get("refused", []) + [c["id"]]
             self.state.set("request", request["id"], basis=basis)
-            self.flag(request["kind"], "failed on a new case")
-            self.state.set("capability", capability["id"], wrong=capability["wrong"] + 0.5, note=f"no result for one request: {str(value)[:200]}")
-            if capability["how"] and capability["how"][0] != "own_examples":
-                self.demote(capability, "gave no result for a new request")
+            if not c["anew"]:
+                self.demote(c, f"gave no result for a new request: {str(value)[:160]}")
             return False
-        meaning = U.Meaning.load(capability["reading"])
-        names = {n: tag or n for n, _, _, tag in meaning.facts(request["text"])}
-        library = self.library()[0]
-        basis = {"method": describe(unpack(capability["program"]), names, library)[:1200], "found by": capability["how"], "examples passed": capability["passed"],
-                 "examples withheld": capability["tested"], "second interpreter agrees": agreed, "right so far": capability["right"], "wrong so far": capability["wrong"]}
-        note = None
-        if capability["open"]:
-            note = "More than one answer can follow the rules. This is one of them."
-        if capability["status"] != "qualified":
-            note = "Provisional: this method has not yet passed enough independent checks."
-        self.state.set("request", request["id"], answer=shown, status="delivered", capability=capability["id"], basis=basis, note=note,
-                       confidence=round(self.confidence(capability) * (1.0 if agreed else 0.7), 3),
-                       change={"missing": "Nothing. The answer is ready to be judged."})
+        x = trust.facts(c["bits"], c["evidence"], c["surprise"], c["anew"], not agreed)
+        sure = self.confidence(c, x)
+        voices = [(shown, c["bits"], 1.0)]
+        for (_, size), rows in zip(c["rivals"] or [], out[1:]):
+            other = U.wording(form, rows[0][1]) if rows[0][0] else None
+            if other is not None:
+                voices.append((other, size, 1.0))
+        answer, share, all_ = trust.blend(voices)
+        sure = round(sure * share, 3)
+        settle = (request["need"] or {}).get("settle")
+        names = {n: f"[{tag}]" if tag else n for n, _, _, tag in facts}
+        basis.update({"method": describe(unpack(c["program"]), names, self.library()[0])[:1200], "found by": c["how"], "examples passed": c["passed"],
+                      "examples withheld": c["tested"], "second interpreter agrees": agreed, "right so far": c["right"], "wrong so far": c["wrong"],
+                      "rival answers": all_[1:4], "evidence facts": x, "guess": answer})
+        if sure < SURE and not settle and self.brief(c["kind"]).known < 40:
+            self.state.set("request", request["id"], basis=basis)
+            self.pose(request, self.unsure(c, all_, sure))
+            return True
+        notes = []
+        if c["open"]:
+            notes.append("More than one answer can follow the rules. This is one of them.")
+        if all_[1:]:
+            notes.append(f"Another rule that also fits every example would answer {all_[1][:80]!r}.")
+        if c["status"] != "qualified":
+            notes.append("Provisional: this method has not yet passed enough independent checks.")
+        if (request["meaning"] or {}).get("bound"):
+            notes.append("Your wording was new. The facts were taken in the order you gave them.")
+        self.state.set("request", request["id"], answer=answer, status="delivered", capability=c["id"], basis=basis, note=" ".join(notes) or None,
+                       confidence=sure, change={"missing": "Nothing. The answer is ready to be judged."})
         return True
 
-    @staticmethod
-    def confidence(c):
-        """Chance of being right, from every test and every reported outcome so far."""
-        margin = max(0.0, c["evidence"] - c["bits"])
-        prior = 4 * (0.55 + 0.4 * (1 - exp(-margin / 60)))
-        return (c["passed"] + c["right"] + prior) / (c["tested"] + c["right"] + c["wrong"] + 4)
+    def confidence(self, c, x):
+        """Chance of being right: what its evidence is worth, corrected by its own record so far."""
+        p, weight = trust.chance(self.weights, x), 4.0
+        if c["anew"] and c["tested"]:           # judged by its rate, not by one rule
+            p = (c["passed"] + 1) / (c["tested"] + 2)
+        return (weight * p + c["right"]) / (weight + c["right"] + c["wrong"])
 
-    # -------------------------------------------------- investigating
+    def learn_trust(self):
+        rows = [(t["facts"], t["right"]) for t in self.state.find("trial", order="seq DESC", limit=3000)]
+        if len(rows) >= 5 and (len(rows) < 60 or len(rows) % 10 == 0):
+            self.weights = self.state.memo("trust", trust.refit(rows))
 
-    def brief(self, kid):
-        kind = self.state.get("kind", kid)
-        stamp = Brief.stamp(self.state, kind)
-        held = self.briefs.get(kid)
-        if held is None or held[0] != stamp:
-            held = self.briefs[kid] = (stamp, Brief(self.state, kind))
-        return held[1]
+    # ================================================== investigating
 
     def unsolved(self):
-        """Kinds that have examples but no method for what is waiting, newest need first."""
+        """Kinds that have no method for what is waiting, newest need first."""
         out = []
-        for row in self.state.find("request", "status IN ('open','waiting') AND kind IS NOT NULL", order="seq DESC", limit=60):
+        for row in self.state.find("request", "status IN ('open','waiting') AND kind IS NOT NULL", order="seq DESC", limit=40):
             if row["kind"] not in out:
                 c = self.ability(row["kind"])
-                if c is None or U.Meaning.load(c["reading"]).facts(row["text"]) is None or self.refused(row, c):
+                if c is None or self.refused(row, c) or (row["basis"] or {}).get("guess") or self.facts(row, c["reading"]) is None:
                     out.append(row["kind"])
-        for k in self.state.find("kind", "gap LIKE '%improve%'", limit=20):
+        for k in self.state.find("kind", "gap LIKE '%improve%'", order="seq DESC", limit=20):
             if k["id"] not in out:
                 out.append(k["id"])
         return out
-
-    def busy(self, action, subject):
-        return any(w.action == action and w.subject == subject for w in self.running.values())
 
     def pressing(self, kid):
         return self.state.count("request", "kind=? AND status='open' AND deadline>?", (kid, time())) > 0
 
     def investigating(self):
         """Reasoning: guided search, and exploration that owes nothing to what was learned."""
-        library, forms = self.library()
-        policy = self.state.policy()
+        base = None
         for kid in self.unsolved()[:12]:
-            kind = self.state.get("kind", kid)
-            if "unread" in (kind["gap"] or []) or self.state.count("capability", "kind=? AND status='candidate'", (kid,)):
-                continue
             brief = self.brief(kid)
-            if not brief.goals or len(brief.train) < 2:
+            if not brief.goals or self.state.count("capability", "kind=? AND status='candidate'", (kid,)):
                 continue
+            base = base or self.base()
+            kind = self.state.get("kind", kid)
             spent, pressing = kind["spent"] or 0.0, self.pressing(kid)
-            worth = 1.0 if pressing else 0.12
-            if not pressing and spent > 400 and not self.renewed(kid, policy):
+            if not pressing and (not self.restless() or spent > 400 and not self.renewed(kid, base)):
                 continue
             stage = str(next((s for s in STAGES if spent <= s), STAGES[-1]))
+            passes = Counter(e["action"] for e in self.state.find("event", "subject=? AND action IN ('attempt','explore')", (kid,), "seq DESC", 12))
             for action, explore in (("attempt", False), ("explore", True)):
                 if self.busy(action, kid):
                     continue
-                passes = self.state.count("event", "action=? AND subject=?", (action, kid))
-                seconds = SLICES[min(passes, len(SLICES) - 1)]
+                seconds = SLICES[min(passes[action], len(SLICES) - 1)]
                 words = [w for w in (kind["words"] or []) if len(w) > 2][:60]
-                key = f"{kid}|{action}|{policy['version'] if policy else 0}|{len(library)}|{len(brief.train)}"
-                task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "seconds": seconds, "explore": explore, "words": words,
-                        "library": library, "signatures": forms, "policy": policy["body"] if policy else None, "version": self.edition(policy)}
-                yield Work(action, kid, lambda out, kid=kid, b=brief, a=action, s=seconds: self.investigated(kid, b, a, s, out), task, seconds, worth, key=key, stage=stage)
+                key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{brief.stamp}"
+                task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "seconds": seconds, "explore": explore, "words": words, **base}
+                yield Work(action, kid, lambda out, b=brief, a=action, s=seconds: self.investigated(b, a, s, out), task, seconds,
+                           1.0 if pressing else 0.1, key=key, stage=stage)
 
-    def edition(self, policy):
-        return f"{self.name}:{policy['version'] if policy else 0}"
-
-    def renewed(self, kid, policy):
-        """Has judgement or the library changed since this goal was last tried?"""
-        last = self.state.memo(f"tried:{kid}")
-        mark = [policy["version"] if policy else 0, len(self.library()[0])]
-        if last != mark:
+    def renewed(self, kid, base):
+        """Has judgement or the library changed since this goal was last given up?"""
+        mark = [base["version"], len(base["library"])]
+        if self.state.memo(f"tried:{kid}") != mark:
             self.state.memo(f"tried:{kid}", mark)
             self.state.set("kind", kid, spent=0.0)
             return True
         return False
 
-    def investigated(self, kid, brief, action, seconds, out):
-        kind = self.state.get("kind", kid)
-        self.state.set("kind", kid, spent=(kind["spent"] or 0.0) + seconds)
-        self.state.memo(f"findings:{kid}", {"partial": out["partial"], "effort": out["effort"], "goals": out["goals"], "done": out["done"], "action": action,
-                                           "guesses": [[pack(e), b, r] for _, e, b, _, r, _ in out["guesses"][:2]]})
+    def spend(self, kid, seconds):
+        self.state.set("kind", kid, spent=(self.state.get("kind", kid)["spent"] or 0.0) + seconds)
+
+    def investigated(self, brief, action, seconds, out):
+        kid = brief.kind
+        self.spend(kid, seconds)
         if out["faults"]:
             self.state.event("tactic fault", kid, observed={"faults": out["faults"]})
-        if self.briefs.get(kid, (None, None))[1] is not brief:
+        if self.briefs.get(kid) is not brief or brief.stamp != Brief.mark(self.state, kid):
             return False                    # the evidence changed while this was running
-        self.take_lessons(out["lessons"], "solved work", 4.0, kind)
-        for i, expr, size, how, rate, open_ in out["found"]:
-            form, goal = brief.goals[i]
-            U.fitted(form, goal, expr, [a for _, a in brief.train], self.library()[0])
-            self.state.add("capability", kind=kid, status="candidate", program=expr, form=U.freeze(form), reading=brief.meaning.state(), how=list(how),
-                           bits=size, evidence=goal.evidence(), passed=0, tested=0, open=open_, note=f"rate {rate:.2f}" if rate < 1 else None)
+        self.state.memo(f"findings:{kid}", {"partial": out["partial"], "effort": out["effort"], "goals": out["goals"], "done": out["done"], "action": action,
+                                           "guesses": len(out["guesses"])})
+        self.take_lessons(out["lessons"], "solved work", 4.0, self.state.get("kind", kid))
+        if out["found"]:
+            self.propose(brief, out["found"], "candidate")
+        elif out["guesses"] and not self.ability(kid) and self.state.count("request", "kind=? AND status='open' AND need LIKE '%settle%'", (kid,)):
+            self.propose(brief, out["guesses"], "candidate")
         return bool(out["found"])
+
+    def propose(self, brief, found, status):
+        """Enter methods that explain every example as candidates to be tested."""
+        library = self.library()[0]
+        held = {repr(unpack(c["program"])) for c in self.state.find("capability", "kind=? AND status IN ('candidate','rejected')", (brief.kind,))}
+        for i, expr, size, how, rate, open_ in found:
+            if repr(expr) in held:
+                continue
+            form, goal = brief.goals[i]
+            U.fitted(form, goal, expr, [a for _, a in brief.train], library)
+            self.state.add("capability", kind=brief.kind, status=status, program=expr, form=U.freeze(form), reading=brief.reading, how=list(how),
+                           bits=size, evidence=goal.evidence(), passed=0, tested=0, open=open_, anew=int(expr[0] == "like_these"),
+                           note=f"rate {rate:.2f}" if rate < 1 else None)
 
     def take_lessons(self, lessons, source, weight, kind=None):
         for looks, used, tactic, w in lessons:
@@ -591,66 +656,77 @@ class Mind:
             self.state.add("lesson", looks=looks, used=used, tactic=tactic, weight=w * weight, source=source)
         self.fresh["lessons"] += len(lessons)
 
-    # -------------------------------------------------- testing
+    # ================================================== testing
 
     def testing(self):
-        """Verification: examples no search has seen, and a second interpreter."""
-        for c in self.state.find("capability", "status='candidate'", limit=6):
-            if self.busy("qualify", c["id"]):
+        """Verification: examples no search has seen, a second interpreter, and rival methods side by side."""
+        groups = {}
+        for c in self.state.find("capability", "status='candidate'", limit=24):
+            groups.setdefault(c["kind"], []).append(c)
+        for kid, candidates in groups.items():
+            if self.busy("qualify", kid):
                 continue
-            meaning, brief = U.Meaning.load(c["reading"]), self.brief(c["kind"])
-            rows = [(meaning.facts(q), a, True) for q, a in brief.test] + [(meaning.facts(q), a, False) for q, a in brief.train[:12]]
-            rows = [(f, a, t) for f, a, t in rows if f is not None]
-            waiting = [f for f in (meaning.facts(q) for q in brief.waiting[:6]) if f is not None]
-            cases = [{n: v for n, _, v, _ in f} for f in [r[0] for r in rows] + waiting]
-            task = {"do": "apply", "program": unpack(c["program"]), "cases": cases, "library": self.library()[0], "seconds": 40}
-            yield Work("qualify", c["id"], lambda out, c=c, rows=rows: self.judged(c, rows, out), task, 0.5, 2.0, 0.8, short=True)
+            meaning, brief = U.Meaning.load(candidates[0]["reading"]), self.brief(kid)
+            candidates = [c for c in candidates if c["reading"] == candidates[0]["reading"]][:6]
+            rows = [(q, meaning.facts(q), a, True) for q, a in brief.test] + [(q, meaning.facts(q), a, False) for q, a in brief.train[:12]]
+            rows = [r for r in rows if r[1] is not None]
+            cases = [{n: v for n, _, v, _ in f} for _, f, _, _ in rows]
+            task = {"do": "apply", "programs": [unpack(c["program"]) for c in candidates], "cases": cases, "seconds": 40, **self.base()}
+            yield Work("qualify", kid, lambda out, b=brief, cs=candidates, rows=rows: self.judged(b, cs, rows, out), task, 0.5, 2.0, 0.8, short=True)
 
-    def judged(self, c, rows, out):
-        """Turn test results into a standing for the capability."""
-        form = U.thaw(c["form"])
-        program = unpack(c["program"])
-        learned_anew = program[0] == "like_these"
-        passed = tested = agree = 0
-        for (facts, answer, withheld), (ok, value, same) in zip(rows, out):
-            fine = ok and (U.matches(form, answer, value) or self.lawful(program, facts, answer, form))
-            agree += same
-            if withheld:
-                tested, passed = tested + 1, passed + fine
-        whole = agree == len(rows) or learned_anew
-        exact = not learned_anew
-        if exact and (passed < tested or not whole):
-            standing = "rejected"
-        elif exact:
-            standing = "qualified" if tested >= 1 and c["bits"] <= c["evidence"] else "provisional"
-        else:
-            standing = "provisional" if passed >= 0.4 * max(1, tested) else "rejected"
-        gate = recovery("none before" if not self.ability(c["kind"]) else self.ability(c["kind"])["id"], tested or not exact or len(rows) >= 2)
-        if standing in ("qualified", "provisional") and not gate["open"]:
-            standing = "provisional"
+    def judged(self, brief, candidates, rows, out):
+        """Turn test results into a standing for each candidate. The shortest survivor leads; equal survivors stay as rivals."""
+        kid, seen, passed_all = brief.kind, [a for _, a in brief.train], []
+        for c, results in zip(candidates, out):
+            form, program = U.thaw(c["form"]), unpack(c["program"])
+            passed = tested = agree = 0
+            surprised = 0.0
+            for (_, facts, answer, withheld), (ok, value, same) in zip(rows, results):
+                fine = ok and (U.matches(form, answer, value) or self.lawful(program, facts, answer, form))
+                agree += same
+                if withheld:
+                    tested, passed = tested + 1, passed + fine
+                    surprised += trust.surprise(answer, seen) if fine else 0.0
+            whole = agree == len(rows)
+            c.update(passed=passed, tested=tested, surprise=round(surprised, 2), disagreed=int(not whole))
+            fits = passed == tested and whole if not c["anew"] else passed >= 0.4 * max(1, tested)
+            if fits:
+                passed_all.append(c)
+            self.state.set("capability", c["id"], passed=passed, tested=tested, surprise=c["surprise"], disagreed=c["disagreed"], status="replaced" if fits else "rejected")
+        passed_all.sort(key=lambda c: (c["anew"], -c["passed"], c["bits"]))
+        leader = passed_all[0] if passed_all else None
         with self.state.together():
-            self.state.set("capability", c["id"], status=standing, passed=passed, tested=tested,
-                           note=(c["note"] or "") + ("" if whole else " second interpreter disagreed;") or None)
-            if standing != "rejected":
-                rivals = self.state.find("capability", "kind=? AND status IN ('candidate','provisional','qualified') AND id!=?", (c["kind"], c["id"]))
-                for r in rivals:
-                    if r["status"] != "candidate":
-                        self.state.set("capability", r["id"], status="replaced")
-                self.flag(c["kind"], "improve", standing == "provisional" and exact)
+            if leader:
+                old = self.ability(kid)
+                gate = recovery(old["id"] if old else "nothing before", leader["tested"] > 0)
+                proven = not leader["anew"] and gate["open"] and leader["bits"] <= leader["evidence"] and leader["surprise"] >= 6
+                standing = "qualified" if proven else "provisional"
+                rivals = [[pack(unpack(c["program"])), c["bits"]] for c in passed_all[1:5] if c["form"] == leader["form"] and not c["anew"]]
+                if old:
+                    self.state.set("capability", old["id"], status="replaced")
+                self.state.set("capability", leader["id"], status=standing, rivals=rivals)
+                self.flag(kid, "improve", standing == "provisional" and not leader["anew"])
                 self.fresh["programs"] += 1
-                self.record(c["id"])
+                self.state.db.execute("UPDATE request SET status='open' WHERE kind=? AND status='waiting'", (kid,))
+                self.state.db.execute("UPDATE question SET status='answered' WHERE kind=? AND status='open'", (kid,))
             else:
-                # Withheld cases that exposed a wrong rule become material for the next search.
-                exposed = [q for (q, _), (f, a, w), (ok, value, _) in zip(self.brief(c["kind"]).test, rows, out)
-                           if w and not (ok and U.matches(form, a, value))]
-                for q in exposed[:3]:
-                    self.state.db.execute("UPDATE evidence SET withheld=0 WHERE kind=? AND question=?", (c["kind"], q))
-        for r in self.state.find("request", "kind=? AND status='waiting'", (c["kind"],)):
-            if standing != "rejected":
-                self.state.set("request", r["id"], status="open")
-        self.state.event("verdict", c["id"], {"bits": round(c["bits"], 1), "evidence": round(c["evidence"], 1)},
-                         {"standing": standing, "passed": passed, "tested": tested, "second": whole})
-        return standing != "rejected"
+                standing = "rejected"
+                # Unseen cases that exposed a wrong rule become material for the next search.
+                for (q, _, _, withheld), (ok, value, _) in list(zip(rows, out[0]))[:12] if out else ():
+                    form, answer = U.thaw(candidates[0]["form"]), next(a for r, _, a, _ in rows if r == q)
+                    if withheld and not (ok and U.matches(form, answer, value)):
+                        self.state.db.execute("UPDATE evidence SET withheld=0 WHERE kind=? AND question=?", (kid, q))
+                        break
+            self.state.event("verdict", kid, {"candidates": len(candidates)}, {"standing": standing, "passed": leader and leader["passed"], "tested": leader and leader["tested"],
+                                                                                "surprise": leader and leader["surprise"], "rivals": max(0, len(passed_all) - 1)})
+        if leader:
+            self.record(leader["id"])
+        return leader is not None
+
+    def flag(self, kid, mark, on=True):
+        kind = self.state.get("kind", kid)
+        gap = [g for g in (kind["gap"] or []) if g != mark]
+        self.state.set("kind", kid, gap=gap + [mark] if on else gap)
 
     @staticmethod
     def lawful(program, facts, answer, form):
@@ -660,7 +736,7 @@ class Mind:
         ok, given = attempt(program[2], {n: v for n, _, v, _ in facts})
         try:
             return ok and obeys(program[1], given, form.parse(answer))
-        except ValueError:
+        except (ValueError, U.R.Mismatch):
             return False
 
     def record(self, cid):
@@ -677,70 +753,73 @@ class Mind:
         except Exception as error:      # the journal may be busy with another request; the capability itself is safe in this state
             self.state.event("journal fault", cid, observed={"error": str(error)[:300]})
 
-    # -------------------------------------------------- asking
+    # ================================================== asking
+
+    def patience(self, known):
+        """Worker-seconds of search before asking for more. Longer when there is more to work with, shorter where searching on has not paid."""
+        limit = 1.2 * max(8, known)
+        for s in STAGES:
+            tried = [self.hazard.get(f"{a}|{s}", (0, 0))[:2] for a in ("attempt", "explore")]
+            won, n = sum(t[0] for t in tried), sum(t[1] for t in tried)
+            if n >= 12 and won / n < 0.03:
+                limit = min(limit, max(10.0, 1.5 * s))
+                break
+        return limit
 
     def asking(self):
         """Evidence: say exactly what is missing, once further search is unlikely to pay."""
         for r in self.state.find("request", "status='open' AND kind IS NOT NULL", limit=12):
-            kind = self.state.get("kind", r["kind"])
-            if "unread" in (kind["gap"] or []) and len(self.texts(r["kind"])) >= 2 or self.state.count("capability", "kind=? AND status='candidate'", (r["kind"],)):
+            kid, brief = r["kind"], self.brief(r["kind"])
+            c = self.ability(kid)
+            if (len(brief.train) >= 2 and brief.goals is None or self.state.count("capability", "kind=? AND status='candidate'", (kid,))
+                    or c and not self.refused(r, c) and self.facts(r, c["reading"]) is not None or self.busy("use skill", r["id"]) or any(True for _ in self.skills_for(r))):
                 continue
-            c = self.ability(r["kind"])
-            if c and U.Meaning.load(c["reading"]).facts(r["text"]) is not None and not self.refused(r, c):
+            kind = self.state.get("kind", kid)
+            spent = kind["spent"] or 0.0
+            settle = (r["need"] or {}).get("settle")
+            if brief.known >= 4 and (spent < self.patience(brief.known) or settle and spent < 60):
                 continue
-            if self.busy("use skill", r["id"]) or any(True for _ in self.skills_for(r)):
-                continue
-            brief = self.brief(r["kind"])
-            known = len(brief.train) + len(brief.test)
-            if known >= 4 and (kind["spent"] or 0) < self.patience():
-                continue
-            gap = self.diagnose(r, kind, brief)
-            yield Work("ask", r["id"], lambda _, r=r, gap=gap: self.pose(r, gap), worth=1.0, chance=0.9)
+            yield Work("ask", r["id"], lambda _, r=r, k=kind, b=brief: self.pose(r, self.diagnose(r, k, b)), worth=1.0, chance=0.9)
 
-    def patience(self):
-        """Effort after which asking has so far been more useful than searching on. Learned, within bounds."""
-        for s in STAGES:
-            tried = [self.hazard.get(f"{a}|{s}", (0, 0))[:2] for a in ("attempt", "explore")]
-            won, n = sum(t[0] for t in tried), sum(t[1] for t in tried)
-            if n >= 8 and won / n < 0.06:
-                return max(6.0, float(s))
-        return 30.0
+    def unsure(self, c, answers, sure):
+        """A method exists, but the evidence behind it is thin."""
+        n = self.brief(c["kind"]).known
+        if len(answers) > 1:
+            text = f"Two rules fit everything you have shown me, and they disagree on your request: {answers[0][:80]!r} or {answers[1][:80]!r}."
+        else:
+            text = f"I have a rule that fits all {n} examples, but I am only {sure:.0%} sure of it, because so few examples could fit by coincidence."
+        return {"type": "knowledge", "detail": text, "wanted": {"examples": max(6, n), "choices": answers[:4] if len(answers) > 1 else None}}
 
     def diagnose(self, request, kind, brief):
         """Name what is missing: knowledge, representation, reasoning or capability."""
-        n = len(brief.train) + len(brief.test)
+        n = brief.known
         if n < 4:
-            return {"type": "knowledge", "detail": f"I have {n} worked example{'s' * (n != 1)} of this kind of request. That is too few to tell its rule from a coincidence.",
-                    "wanted": {"examples": 6 - n if n else 6}}
+            return {"type": "knowledge", "detail": "I have not met this kind of request before." if not n else f"I have {n} worked example{'s' * (n != 1)} of this kind of request, too few to tell its rule from a coincidence.",
+                    "wanted": {"examples": 10 - n}}
         found = self.state.memo(f"findings:{kind['id']}") or {}
         if not brief.goals:
             return {"type": "representation", "detail": "I cannot bring these requests into one structure, so I cannot compare them with each other.", "wanted": {"examples": n}}
-        seen = {}
-        for _, goal in brief.goals[:1]:
-            for r in range(goal.known):
-                key = tuple(goal.columns[c][r] for c in goal.names)
-                if key in seen and seen[key] != goal.out[r]:
-                    return {"type": "representation", "detail": "Two requests that read the same to me have different answers. Something that matters is not in what I am reading.",
-                            "wanted": {"examples": 4}}
-                seen[key] = goal.out[r]
-        lacking = self.unknown_entries(brief)
+        seen, goal = {}, brief.goals[0][1]
+        for r in range(goal.known):
+            key = tuple(goal.columns[c][r] for c in goal.names)
+            if key in seen and seen[key] != goal.out[r]:
+                return {"type": "representation", "detail": "Two requests that read the same to me have different answers. Something that matters is not in what I am reading.", "wanted": {"examples": 4}}
+            seen[key] = goal.out[r]
+        lacking = self.unknown_entries(goal)
         if lacking:
-            return {"type": "knowledge", "detail": f"I found the rule, but it depends on facts I have not seen: {', '.join(map(str, lacking[:12]))}.", "wanted": {"examples": 2 * n, "about": lacking[:12]}}
-        if found.get("guesses") and found["guesses"][0][2] >= 1:
-            return {"type": "knowledge", "detail": "I have a rule that fits every example, but it is longer than the evidence supports. More examples would confirm or break it.",
-                    "wanted": {"examples": n}}
+            return {"type": "knowledge", "detail": f"I found the rule, but it depends on facts I have not seen: {', '.join(map(str, lacking[:12]))}.", "wanted": {"examples": n, "about": lacking[:12]}}
+        if found.get("guesses"):
+            return {"type": "knowledge", "detail": "I have a rule that fits every example, but it is longer than the evidence supports. More examples would confirm or break it.", "wanted": {"examples": n}}
         if (found.get("partial") or 0) >= 0.3:
             return {"type": "reasoning", "detail": f"One rule explains {found['partial']:.0%} of the examples. The others follow a rule I have not found.", "wanted": {"examples": n}}
-        return {"type": "capability", "detail": f"No combination of the operations I have reproduces the examples yet ({found.get('goals', 0)} goals explored, {kind['spent'] or 0:.0f} s).",
-                "wanted": {"examples": n}}
+        return {"type": "capability", "detail": f"No combination of the operations I have reproduces the examples yet ({found.get('goals', 0)} goals explored in {kind['spent'] or 0:.0f} s).", "wanted": {"examples": n}}
 
-    def unknown_entries(self, brief):
+    @staticmethod
+    def unknown_entries(goal):
         """Things whose values the examples leave open, when amounts add up but do not settle."""
         from .latent import unsettled
         from .tactics import is_list
-        for _, goal in brief.goals[:1]:
-            if goal.kind not in ("int", "dec"):
-                return []
+        if goal.kind in ("int", "dec"):
             for name in goal.names:
                 kind = goal.kinds[name]
                 if is_list(kind) and (kind[1] == "str" or isinstance(kind[1], tuple) and kind[1][0] == "tup" and "str" in kind[1][1:]):
@@ -750,21 +829,18 @@ class Mind:
         return []
 
     def pose(self, request, gap):
-        wanted = gap.get("wanted", {}).get("examples", 6)
-        text = gap["detail"] + f" Please show me about {max(2, min(40, wanted))} more worked examples: the request and its right answer."
-        self.state.add("question", kind=request["kind"], request=request["id"], gap=[gap["type"]], text=text, body=gap.get("wanted"), status="open")
-        self.state.set("request", request["id"], status="waiting", change={"missing": gap["detail"], "type": gap["type"]})
+        wanted = max(2, min(40, gap.get("wanted", {}).get("examples", 6)))
+        text = gap["detail"] + f" Please show me about {wanted} {'worked' if self.brief(request['kind']).known < 4 else 'more worked'} examples: the request and its right answer."
+        with self.state.together():
+            self.state.add("question", kind=request["kind"], request=request["id"], gap=[gap["type"]], text=text, body=gap.get("wanted"), status="open")
+            self.state.set("request", request["id"], status="waiting", change={"missing": gap["detail"], "type": gap["type"]})
         return True
 
-    # -------------------------------------------------- existing skills
+    # ================================================== existing skills
 
     def skills_for(self, request):
-        if (request["basis"] or {}).get("skill tried"):
-            return
-        kind = request["kind"]
-        if self.state.count("evidence", "kind=? AND valid=1", (kind,)):
-            return
-        yield from mechanisms.offers(request["text"], request["need"] or {}, self.state)
+        if not (request["basis"] or {}).get("skill tried") and not self.state.count("evidence", "kind=? AND valid=1", (request["kind"],)):
+            yield from mechanisms.offers(request["text"], request["need"] or {}, self.state)
 
     def using_skills(self):
         """Coordination: put the project's other mechanisms to work when one fits the request."""
@@ -780,14 +856,13 @@ class Mind:
         self.state.set("request", request["id"], answer=result["summary"], status="delivered", confidence=None,
                        basis={"skill": name, "skill tried": True, "data": result["data"], "sources": result["sources"], "limitations": result["limitations"]},
                        note=None, change={"missing": "Nothing. The answer is ready to be judged."})
-        mechanisms.remember(self.state, name, request["text"], True)
         return True
 
-    # -------------------------------------------------- recovering
+    # ================================================== recovering
 
     def contradicted(self, capability, request):
         """An answer was wrong. Withdraw the rule, everything resting on it, and look again."""
-        if (capability["how"] or [""])[0] == "own_examples":        # judged by its record, not by one case
+        if capability["anew"]:              # judged by its record, not by one case
             c = self.state.get("capability", capability["id"])
             if c["wrong"] < 4 or c["right"] >= c["wrong"]:
                 return
@@ -813,22 +888,22 @@ class Mind:
         """Recovery: answers that rested on a withdrawn rule are worked out again."""
         for r in self.state.find("request", "status='recheck'", limit=6):
             c = self.ability(r["kind"])
-            if c and c["id"] != r["capability"]:
-                facts = U.Meaning.load(c["reading"]).facts(r["text"])
-                if facts is None or self.busy("recheck", r["id"]):
-                    continue
-                task = {"do": "apply", "program": unpack(c["program"]), "cases": [{n: v for n, _, v, _ in facts}], "library": self.library()[0], "seconds": 20}
-                yield Work("recheck", r["id"], lambda out, r=r, c=c: self.rechecked(r, c, out), task, 0.3, 0.8, 0.9, short=True)
+            facts = self.facts(r, c["reading"]) if c and c["id"] != r["capability"] else None
+            if facts is None or self.busy("recheck", r["id"]):
+                continue
+            task = {"do": "apply", "programs": [unpack(c["program"])], "cases": [{n: v for n, _, v, _ in facts}], "seconds": 20, **self.base()}
+            yield Work("recheck", r["id"], lambda out, r=r, c=c: self.rechecked(r, c, out), task, 0.3, 0.8, 0.9, short=True)
 
-    def rechecked(self, request, capability, out):
-        ok, value, agreed = out[0]
-        shown = U.wording(U.thaw(capability["form"]), value) if ok else None
+    def rechecked(self, request, c, out):
+        ok, value, agreed = out[0][0]
+        shown = U.wording(U.thaw(c["form"]), value) if ok else None
         changed = shown is not None and shown != request["answer"]
-        self.state.set("request", request["id"], status="delivered", capability=capability["id"], answer=shown if shown is not None else request["answer"],
-                       confidence=round(self.confidence(capability), 3), note="This answer replaces an earlier one that rested on a rule later found to be wrong." if changed else None)
+        x = trust.facts(c["bits"], c["evidence"], c["surprise"], c["anew"], not agreed)
+        self.state.set("request", request["id"], status="delivered", capability=c["id"], answer=shown if shown is not None else request["answer"],
+                       confidence=round(self.confidence(c, x), 3), note="This answer replaces an earlier one that rested on a rule later found to be wrong." if changed else None)
         return True
 
-    # -------------------------------------------------- improving
+    # ================================================== improving
 
     def library(self):
         count = self.state.count("operation", "status='active'")
@@ -844,27 +919,22 @@ class Mind:
         """Learning, meta-learning and knowledge: get better at the work itself while no one is waiting."""
         if not self.restless():
             return
-        library, forms = self.library()
-        policy = self.state.policy()
-        base = {"library": library, "signatures": forms, "policy": policy["body"] if policy else None, "version": self.edition(policy)}
+        base = self.base()
         if self.fresh["programs"] >= 2 and not self.busy("compress", "library"):
             programs = [(c["kind"], unpack(c["program"])) for c in self.state.find("capability", "status='qualified'")]
-            yield Work("compress", "library", self.compressed, {"do": "compress", "programs": programs, "library": library, "signatures": forms, "seconds": 5}, 1.0, 0.05)
+            yield Work("compress", "library", self.compressed, {"do": "compress", "programs": programs, "seconds": 5, **base}, 1.0, 0.05)
         if self.fresh["lessons"] >= 600 and not any(w.action == "tune" for w in self.running.values()):
             rows = self.state.find("lesson", order="seq DESC", limit=16000)
             lessons = [(r["looks"], r["used"], r["tactic"], r["weight"]) for r in rows]
             yield Work("tune", "fit", self.fitted_policy, {"do": "fit", "lessons": lessons, "seconds": 30}, 6.0, 0.3)
-        running = sum(w.action == "practise" for w in self.running.values())
-        if running < max(1, (self.crew.size - 1 if self.crew else 1)):
-            memory = self.remembered()
-            yield Work("practise", f"set {self.rng.randrange(10 ** 9)}", self.practised,
-                       {"do": "practise", "seed": self.rng.randrange(10 ** 9), "seconds": 6, "memory": memory, **base}, 6.0, 0.05)
+        if sum(w.action == "practise" for w in self.running.values()) < max(1, self.crew.size - 1):
+            seed = self.rng.randrange(10 ** 9)
+            yield Work("practise", f"set {seed}", self.practised, {"do": "practise", "seed": seed, "seconds": 6, "memory": self.remembered(), **base}, 6.0, 0.05)
 
     def remembered(self):
         """Inputs of real requests, replayed as raw material for practice."""
         out = []
-        for k in self.state.find("kind", "reading IS NOT NULL", order="seq DESC", limit=40):
-            brief = self.brief(k["id"])
+        for brief in list(self.briefs.values()):
             if brief.goals:
                 g = brief.goals[0][1]
                 keep = [n for n in g.names if g.costs.get(n, 2) < 7][:4]
@@ -879,13 +949,10 @@ class Mind:
     def fitted_policy(self, body):
         """A new judgement is adopted only if it beats the present one on the same goals and clock."""
         self.fresh["lessons"] = 0
-        policy = self.state.policy()
-        library, forms = self.library()
-        goals = self.exam()
+        policy, base, goals = self.state.policy(), self.base(), self.exam()
         version = self.state.count("policy") + 1
-        shared = {"do": "trial", "goals": goals, "library": library, "signatures": forms, "seconds": 0.6}
-        old = {**shared, "policy": policy["body"] if policy else None, "version": self.edition(policy)}
-        new = {**shared, "policy": body, "version": f"{self.name}:{version}"}
+        old = {"do": "trial", "goals": goals, "seconds": 0.6, **base}
+        new = {**old, "policy": body, "version": f"{self.name}:{version}"}
         box = {}
 
         def compare(which, out):
@@ -895,25 +962,24 @@ class Mind:
             a, b = box["old"], box["new"]
             better = sum(x[0] for x in b) - sum(x[0] for x in a)
             faster = sum(x[1] for x in b) / max(1e-9, sum(x[1] for x in a))
-            wins = better > 0 or better == 0 and faster < 0.97
             gate = recovery(policy["version"] if policy else 0, len(goals) >= 10)
+            adopted = (better > 0 or better == 0 and faster < 0.97) and gate["open"]
             report = {"goals": len(goals), "solved before": sum(x[0] for x in a), "solved after": sum(x[0] for x in b), "time ratio": round(faster, 3)}
-            adopted = wins and gate["open"]
             with self.state.together():
                 if adopted and policy:
                     self.state.set("policy", policy["version"], status="previous")
-                self.state.add("policy", version=version, created=U.title("") and None, body=body, status="active" if adopted else "rejected", report=report)
+                self.state.add("policy", version=version, created=None, body=body, status="active" if adopted else "rejected", report=report)
             self.state.event("judgement", str(version), observed={"adopted": adopted, **report})
             return adopted
 
         for which, task in (("old", old), ("new", new)):
             w = Work("tune", which, lambda out, which=which: compare(which, out), task, 0.6 * len(goals), 0.3, 0.6)
-            w.started = monotonic()
-            future = self.crew.submit(task, limit=3 * len(goals) + 30) or self.crew.submit(task, short=True, limit=3 * len(goals) + 30)
+            w.started, limit = monotonic(), 3 * len(goals) + 30
+            future = self.crew.submit(task, limit=limit) or self.crew.submit(task, short=True, limit=limit)
             if future is None:
                 return False
             self.running[future] = w
-            future.add_done_callback(lambda _: self.nudge())
+            future.add_done_callback(lambda _: self._notify())
         return True
 
     def exam(self, size=36):
@@ -921,12 +987,11 @@ class Mind:
         from . import practice
         out = []
         for c in self.state.find("capability", "status='qualified'", order="seq DESC", limit=12):
-            brief = self.brief(c["kind"])
-            kind = self.state.get("kind", c["kind"])
-            if brief.goals:
-                out.append((brief.goals[0][1], (kind["words"] or [])[:60]))
+            brief = self.briefs.get(c["kind"])
+            if brief and brief.goals:
+                out.append((brief.goals[0][1], (self.state.get("kind", c["kind"])["words"] or [])[:60]))
         rng, library = random.Random(self.rng.randrange(10 ** 9)), self.library()
-        composer, end = practice.Composer(rng, library=library[0], signatures=library[1]), monotonic() + 3
+        composer, end = practice.Composer(rng, library=library[0], signatures=library[1]), monotonic() + 2
         memory = self.remembered()
         while len(out) < size and monotonic() < end:
             made = practice.problem(rng, composer, memory)
@@ -938,14 +1003,9 @@ class Mind:
         """Name a shared piece of several proven programs so later programs can use it as one step."""
         self.fresh["programs"] = 0
         library, _ = self.library()
-        samples = self.samples()
-        kept = 0
+        samples, kept = self.samples(), 0
         for name, names, body, gain, uses in parts:
-            form = None
-            for envs in samples(names, body):
-                form = signature(names, body, envs, library)
-                if form:
-                    break
+            form = next((f for f in (signature(names, body, envs, library) for envs in samples(names, body)) if f), None)
             if form is None:
                 continue
             while self.state.get("operation", name):
@@ -957,7 +1017,8 @@ class Mind:
         self.lib = None
         return kept > 0
 
-    def samples(self):
+    @staticmethod
+    def samples():
         """Argument values for a candidate part, drawn from kinds that occur in real goals."""
         from .practice import invent_column
         rng = random.Random(1)
@@ -974,12 +1035,30 @@ class Mind:
 
     # ================================================== looking inside
 
+    def recent(self, count=20):
+        out = []
+        for r in self.state.find("request", order="seq DESC", limit=count):
+            c = self.state.get("capability", r["capability"]) if r["capability"] else None
+            q = self.state.find("question", "request=? AND status='open'", (r["id"],), limit=1)
+            out.append({"id": r["id"], "text": r["text"][:2000], "status": r["status"], "answer": (r["answer"] or "")[:2000] if r["answer"] is not None else None,
+                        "confidence": r["confidence"], "verified": bool(c and c["status"] == "qualified"), "question": q[0]["text"] if q else None})
+        return out
+
     def overview(self):
         s = self.state
+        policy = s.policy() or {}
         return {"requests": {k: s.count("request", "status=?", (k,)) for k in ("open", "waiting", "delivered", "confirmed", "refuted", "recheck")},
                 "kinds": s.count("kind"), "examples": s.count("evidence", "valid=1"),
                 "capabilities": {k: s.count("capability", "status=?", (k,)) for k in ("qualified", "provisional", "withdrawn", "rejected", "replaced")},
                 "shared parts": [{"name": o["name"], "what": o["phrase"], "uses": o["uses"]} for o in s.find("operation", "status='active'", order="created")],
-                "judgement": {"version": (s.policy() or {}).get("version", 0), "report": (s.policy() or {}).get("report")},
-                "forecast error": round(self.brier(), 3), "field": {f: round(c.get("margin", 0), 2) for f, c in self.field.cells.items()},
-                "gates": getattr(self, "last_gates", None), "working on": [f"{w.action} {w.subject}" for w in self.running.values()]}
+                "judgement": {"version": policy.get("version", 0), "report": policy.get("report")}, "trust": [round(w, 3) for w in self.weights],
+                "forecast error": round(self.brier(), 3), "functions": self.field.report(), "recent": self.recent(),
+                "gates": self.last_gates, "working on": [self.telling(w) for w in list(self.running.values())]}
+
+    def telling(self, work):
+        """A line a person can read about a piece of work in progress."""
+        kind = self.state.get("kind", work.subject) if len(str(work.subject)) == 32 else None
+        done = {"attempt": "looking for a method", "explore": "exploring without its learned habits", "read": "reading requests", "qualify": "testing methods",
+                "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
+                "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill"}
+        return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")
