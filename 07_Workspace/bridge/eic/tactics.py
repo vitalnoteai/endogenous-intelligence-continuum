@@ -10,7 +10,7 @@ from time import monotonic
 
 from . import constrain, steps
 from .language import FAULTS, attempt, bits
-from .search import Solution, arithmetic, agree
+from .search import Solution, arithmetic, agree, past
 from .solve import resume, shares, tactic
 from .values import weight
 
@@ -108,7 +108,7 @@ def compose(solver, node, deadline):
         if bank.level >= 32 or bank.full:
             node.closed.add("compose")
             return
-        if monotonic() > deadline:
+        if past(deadline):
             return
         if not bank.grow(deadline, bank.level + 1):
             for price, expr in bank.hits[seen:]:
@@ -212,7 +212,7 @@ def lift(solver, node, deadline):
     level = 8 + 2 * round_
     start = len(bank.hits)
     for price, values, expr, kind in pieces(solver, node, bank, deadline)[:6 + 2 * round_]:
-        if monotonic() > deadline:
+        if past(deadline):
             break
         if done.get(expr, 0) >= level or price > 13:
             continue
@@ -230,7 +230,7 @@ def lift(solver, node, deadline):
         wanted = None if whole else tuple(bank.target[r] for r in cases)
         for body_kind in list(small.levels):
             for p, flat, body in small.entries(body_kind, 1500):
-                if monotonic() > deadline:
+                if past(deadline):
                     break
                 if body[0] == "const" or body == ("var", names[0]) and body_kind != "bool":
                     continue
@@ -294,7 +294,7 @@ def each(solver, node, deadline):
     if not known or bank.level > level + 2:                 # more has been built since, so there may be better lists to walk through
         found = [c for c in pieces(solver, node, bank, deadline) if all(len(x) == len(y) for x, y in zip(c[1], bank.target))]
         found += list(ranges(solver, node, bank, deadline))
-        if not found and monotonic() < deadline:
+        if not found and not past(deadline):
             length = goal.part(goal.columns, [len(y) for y in goal.out], "int")
             for s in solver.solve(length, 0.4 * (deadline - monotonic())):
                 values = [attempt(s.expr, goal.env(r), solver.library) for r in bank.rows]
@@ -395,7 +395,7 @@ def arrange(solver, node, deadline):
                     else:
                         made = ("order", ("fn", names, body), expr)
                         yield Solution(("reverse", made) if down else made, price + p + (9 if down else 5))
-                if monotonic() > deadline:
+                if past(deadline):
                     return
 
 
@@ -520,7 +520,7 @@ def _trials(y, start, up, given):
 def in_turn(node, name, items, first, deadline):
     """The likeliest starting point first and most often, the others in between, each looked into more deeply every time."""
     visits = node.memory.setdefault(name, Counter())
-    while items and monotonic() < deadline:
+    while items and not past(deadline):
         _, item = min(enumerate(items), key=lambda t: t[0] + visits[t[1][2]])
         if visits[item[2]] > 12:
             return
@@ -573,7 +573,7 @@ def peel_off(solver, node, deadline):
             rests += [(p + 12, None, ("choose", ("same", r, ("const", 1)), ("const", 0), r)) for p, _, r in shrink[:6:2]]      # one is what is left when dividing
         pairs = sorted(((ph + pr, h, r) for ph, _, h in heads[:40] for pr, _, r in rests[:400]), key=lambda t: t[0])
         for p, h, r in pairs:
-            if monotonic() > deadline:
+            if past(deadline):
                 return
             fh, fr = ("fn", (state,), h), ("fn", (state,), r)
             if all(_peels(h, r, state, values[j], bank.target[j], solver.library) for j in range(min(bank.m, 3))):
@@ -632,7 +632,7 @@ def accumulate(solver, node, deadline):
         small = solver.explore(probe, goal, 12000)
         small.grow(monotonic() + 0.4 * max(0.0, deadline - monotonic()), level)
         for p, _, body in small.entries(goal.kind, 6000):
-            if monotonic() > deadline:
+            if past(deadline):
                 return
             if not {held, name} <= set(_names(body)):
                 continue
@@ -663,7 +663,7 @@ def repeat_step(solver, node, deadline):
         small = solver.explore(inner, goal, 20000)
         small.grow(monotonic() + 0.5 * max(0.0, deadline - monotonic()), level)
         for p, _, body in small.entries(goal.kind, 3000):
-            if monotonic() > deadline:
+            if past(deadline):
                 return
             if (expr, body) in tried or body == ("var", state) or body[0] == "const":
                 continue
@@ -790,7 +790,7 @@ def undo(solver, node, deadline):
             table.setdefault(tuple(_plain(v) for v in values[:bank.m]), (p, expr, kind))
     target = [_plain(y) for y in bank.target]
     for key, (p, expr, kind) in list(table.items()):
-        if monotonic() > deadline:
+        if past(deadline):
             return
         for name, inverse, flip in (("add", lambda t, a: t - a, False), ("sub", lambda t, a: t + a, True),
                                     ("mul", lambda t, a: t / a if a else None, False), ("div", lambda t, a: t * a, True)):
@@ -836,7 +836,7 @@ def by_cases(solver, node, deadline):
         tally.clear(), looked.clear()
         node.memory["tally of"] = bank
     for price in sorted(p for p in bank.levels.get(goal.kind, ()) if p not in looked and p <= bank.level):
-        if monotonic() > deadline:
+        if past(deadline):
             break
         looked.add(price)
         for values, expr in bank.levels[goal.kind][price]:
@@ -962,7 +962,7 @@ def recall_entry(solver, node, deadline):
     bank = solver.bank(node, deadline, 9)
     for kind in ("str", "int", "bool", *[k for k in bank.levels if isinstance(k, tuple) and k[0] == "tup"]):
         for p, values, expr in bank.entries(kind, 200, 12):
-            if monotonic() > deadline:
+            if past(deadline):
                 return
             if expr[0] == "const":
                 continue
@@ -995,7 +995,7 @@ def hidden_values(solver, node, deadline):
         if not is_list(kind) or not isinstance(kind[1], (tuple, str)):
             continue
         for p, _, expr in bank.entries(kind, 12, 9):
-            if monotonic() > deadline:
+            if past(deadline):
                 return
             for made, size in amounts(goal, expr, kind[1], solver.library):
                 yield Solution(made, p + size)

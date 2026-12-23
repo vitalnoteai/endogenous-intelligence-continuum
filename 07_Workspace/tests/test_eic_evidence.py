@@ -20,7 +20,7 @@ from bridge.eic.language import substitute
 from bridge.eic.mind import TESTED, Brief, Mind
 from bridge.eic.state import State
 from bridge.eic.values import pack
-from bridge.eic.workers import JOBS
+from bridge.eic.workers import JOBS, Crew
 
 SAY = "Blend {} parts of brine with {} parts of syrup and give the reading.".format
 A, B = ("var", "a"), ("var", "b")
@@ -394,6 +394,87 @@ class Doubt(ByHand):
         self.assertEqual(self.state.get("capability", cid)["status"], "qualified")
         fine = self.mind.view(self.served(kid, say(90, 7)))
         self.assertEqual((fine["answer"], fine["verified"]), ("12", True))
+
+
+class Time(ByHand):
+    """Searching goes by the clock of the person who waits, and by what is known now."""
+
+    @staticmethod
+    def puzzle(count=12):
+        """Examples in which nothing decides the answer."""
+        return ByHand.shown(lambda a, b: random.Random(a * 1000 + b).randrange(10 ** 6), count=count)
+
+    def waiting(self):
+        """Someone waits for an answer that no rule gives."""
+        kid = self.state.add("kind", title="a riddle", words=["brine"], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, self.puzzle(), "worked example")
+        rid = self.asked(kid, SAY(3, 5), deadline=time.time() + 60)
+        self.turn("reading")
+        return kid, rid
+
+    def result(self, **more):
+        return {"found": [], "guesses": [], "nearly": [], "lessons": [], "done": False, "partial": 0, "effort": {}, "faults": [], "goals": 1, "lacking": None, "seconds": 1.5, "cut": False, **more}
+
+    def test_passes_grow_while_the_evidence_stays_and_end_before_the_person_leaves(self):
+        (kid, rid), lengths = self.waiting(), []
+        for _ in range(4):
+            work = next(iter(self.mind.investigating()))
+            lengths.append(work.seconds)
+            work.finish(self.result(seconds=work.seconds))
+        self.assertEqual(lengths, [1.5, 3.0, 6.0, 10.0])
+        self.state.set("request", rid, deadline=time.time() + 8)
+        self.assertTrue(4 < next(iter(self.mind.investigating())).seconds < 5)          # there has to be time left to test and to tell
+        self.mind.learn_examples(kid, self.puzzle(20), "worked example")
+        self.turn("reading")
+        self.state.set("request", rid, deadline=time.time() + 60)
+        self.assertEqual(next(iter(self.mind.investigating())).seconds, 1.5)            # with more to go on, the search is a new one
+
+    def test_searching_on_outdated_evidence_ends_and_does_not_count(self):
+        kid, _ = self.waiting()
+        work, told, count = next(iter(self.mind.investigating())), [], lambda: self.state.get("kind", kid)["spent"]
+        work.started, work.chance, future = time.monotonic(), 0.3, Future()
+        self.mind.running[future], self.mind.crew.hasten = work, lambda f: told.append(f) or True
+        self.mind.hasten()
+        self.assertEqual(told, [])
+        self.mind.learn_examples(kid, self.puzzle(20), "worked example")
+        self.mind.hasten()
+        self.mind.hasten()
+        self.assertEqual(told, [future])                        # told once
+        before = dict(self.mind.hazard)
+        self.assertIsNone(work.finish(self.result(seconds=9.0)))
+        self.mind.settle(work, None)
+        self.assertEqual((count(), self.mind.hazard), (0.0, before))        # or it would soon seem that the new evidence had been searched
+        self.mind.running.clear()
+
+    def test_what_there_is_so_far_is_told_when_asked_for(self):
+        for person in (lambda rid: self.mind.settle_for(rid, wait=0), lambda rid: self.mind.stop(rid)):
+            (kid, rid), told = self.waiting(), []
+            work = next(w for w in self.mind.investigating() if w.subject == kid)
+            work.started, future = time.monotonic(), Future()
+            self.mind.running[future], self.mind.crew.hasten = work, lambda f: told.append(f) or True
+            time.sleep(0.02)
+            person(rid)
+            self.mind.hasten()
+            self.assertEqual(told, [future])
+            self.mind.running.clear()
+
+    def test_a_worker_wraps_up_when_told_and_goes_on_where_it_was(self):
+        goal = U.goals(U.Meaning.learn([q for q, _ in self.puzzle()]), self.puzzle(), [])[0][1]
+        task = {"do": "investigate", "key": "riddle", "goals": [goal], "seconds": 30, "explore": True, "words": [], "library": {}, "signatures": {}, "policy": None, "version": "none"}
+        crew = Crew(2)
+        self.addCleanup(crew.close)
+        began, future = time.monotonic(), crew.submit(task, "riddle")
+        time.sleep(2.5)                                         # it starts up and gets to work
+        while not crew.hasten(future):
+            time.sleep(0.01)
+        out = future.result(timeout=8)
+        self.assertLess(time.monotonic() - began, 8)
+        self.assertTrue(out["cut"])
+        self.assertLess(out["seconds"], 8)
+        again = crew.submit({**task, "seconds": 1.0}, "riddle").result(timeout=20)
+        self.assertEqual((again["cut"], again["seconds"]), (False, 1.0))        # being told concerns one piece of work only
+        self.assertGreaterEqual(again["goals"], out["goals"])
+        self.assertGreater(sum(again["effort"].values()), sum(out["effort"].values()))
 
 
 class Experience(ByHand):

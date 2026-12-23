@@ -1,7 +1,8 @@
 """Separate processes that do the heavy thinking.
 
 Each worker holds its own memory ceiling and time limit, so a runaway search costs one attempt and
-never the system. Workers keep unfinished investigations and continue them when asked again.
+never the system. Workers keep unfinished investigations and continue them when asked again. They
+listen while they work, so they can be told to wrap up and report what they have.
 Messages are pickled over private pipes between processes this program starts itself.
 """
 import gc
@@ -42,6 +43,7 @@ def available():
 
 KEPT = OrderedDict()        # unfinished investigations by key
 JUDGES = OrderedDict()      # judgement by version
+HAND = [0]                  # number of the task in hand
 
 
 def judge(task):
@@ -56,8 +58,8 @@ def judge(task):
 
 
 def investigate(task):
-    """Spend a slice of effort on the possible forms of one goal."""
-    from . import practice, precedent, reflect, tactics
+    """Spend a slice of effort on the possible forms of one goal. Told to wrap up, it reports how far it got."""
+    from . import practice, precedent, reflect, search, tactics
     from .solve import Solver
     key, explore = task["key"], task.get("explore", False)
     judgement = judge(task)
@@ -72,7 +74,7 @@ def investigate(task):
     start, seconds = monotonic(), task["seconds"]
     found, guesses, piece = [], [], max(0.2, seconds / 6)
     goals = task["goals"]
-    while monotonic() - start < seconds and not found:
+    while not search.past(start + seconds) and not found:
         for i, goal in enumerate(goals):
             left = seconds - (monotonic() - start)
             if left <= 0:
@@ -85,6 +87,7 @@ def investigate(task):
         if all(solver.node(g).done for g in goals):
             break
         piece *= 2
+    cut, search.ENOUGH[0] = search.ENOUGH[0], False         # taking stock needs its time
     for i, goal in enumerate(goals):
         node = solver.node(goal)
         guesses += [(i, s.expr, s.bits, s.how, s.rate) for s in sorted(node.guesses, key=lambda s: (-s.rate, s.bits))[:2]]
@@ -93,18 +96,19 @@ def investigate(task):
     nearly = [] if found else [(i, expr, size, how, share) for i, goal in enumerate(goals[:2]) for expr, size, how, share in precedent.closest(solver, goal)]
     return {"found": found, "guesses": guesses, "nearly": nearly, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
-            "goals": len(solver.nodes), "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
+            "goals": len(solver.nodes), "seconds": min(seconds, monotonic() - start) if cut else seconds, "cut": cut,
+            "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
 
 
 def practise(task):
     """Set problems, solve them, and return what was learned about where effort pays."""
-    from . import practice, tactics
+    from . import practice, search, tactics
     from .solve import Solver
     judgement, rng = judge(task), random.Random(task["seed"])
     composer = practice.Composer(rng, library=task["library"], signatures=task["signatures"])
     end, out, tried, solved = monotonic() + task["seconds"], [], 0, 0
     out += practice.examples(rng, composer, 10 ** 9, task["memory"], 0.35 * task["seconds"])
-    while monotonic() < end:
+    while not search.past(end):
         if rng.random() < 0.2:
             made = practice.varied(rng, composer)
             if made:
@@ -133,8 +137,8 @@ def fit(task):
 
 
 def trial(task):
-    """Time a judgement on known goals. Both sides of a comparison get the same goals and the same clock."""
-    from . import tactics
+    """Time a judgement on known goals. Both sides of a comparison get the same goals and the same clock. None if it was cut short."""
+    from . import search, tactics
     from .solve import Solver
     judgement, out = judge(task), []
     for goal, spoken in task["goals"]:
@@ -142,6 +146,8 @@ def trial(task):
             start = monotonic()
             solved = solver.solve(goal, task["seconds"])
             out.append((bool(solved), monotonic() - start))
+        if search.ENOUGH[0]:
+            return None
     return out
 
 
@@ -259,8 +265,22 @@ def _receive(pipe):
     return pickle.loads(body)
 
 
+def listen(incoming, tasks):
+    """Take in what the controller says while the work goes on. When the controller goes, so does this worker."""
+    from .search import ENOUGH
+    try:
+        while True:
+            said = _receive(incoming)
+            if said["do"] != "wrap up":
+                tasks.put(said)
+            elif said["number"] == HAND[0]:
+                ENOUGH[0] = True
+    finally:
+        os._exit(0)
+
+
 def serve(memory):
-    from .search import ITEM, Shelf
+    from .search import ENOUGH, ITEM, Shelf
     outgoing, incoming = os.fdopen(os.dup(1), "wb"), sys.stdin.buffer
     sys.stdout = sys.stderr
     os.dup2(2, 1)
@@ -272,11 +292,11 @@ def serve(memory):
         pass
     Shelf.full = Shelf.room = (memory - LEAST // 2) // ITEM
     sys.setrecursionlimit(3000)
+    tasks = Queue()
+    Thread(target=listen, args=(incoming, tasks), daemon=True).start()
     while True:
-        try:
-            task = _receive(incoming)
-        except (EOFError, OSError):
-            return
+        task = tasks.get()
+        ENOUGH[0], HAND[0] = False, task["number"]
         try:
             _send(outgoing, perform(task))
         except OSError:                 # the controller has gone; so must this worker
@@ -289,6 +309,7 @@ class Worker:
     def __init__(self, index, memory):
         self.index, self.memory, self.queue, self.busy, self.keys, self.restarts = index, memory, Queue(), False, OrderedDict(), 0
         self.process, self.closed = None, False
+        self.number, self.hand, self.speaking = 0, None, Lock()         # the task the process is working on, and one speaker at a time
         self.thread = Thread(target=self._run, daemon=True, name=f"eic-worker-{index}")
         self.thread.start()
 
@@ -310,15 +331,32 @@ class Worker:
                     self._start()
                 process = self.process
                 Thread(target=self._watch, args=(process, future, limit), daemon=True).start()
-                _send(process.stdin, pickle.dumps(task, protocol=5))
+                with self.speaking:
+                    self.number += 1
+                    _send(process.stdin, pickle.dumps({**task, "number": self.number}, protocol=5))
+                    self.hand = future
                 status, value = _receive(process.stdout)
                 outcome = value if status == "done" else RuntimeError(value)
             except (EOFError, OSError, ValueError, pickle.UnpicklingError):
                 self.restarts += not self.closed
                 self._stop()
                 outcome = RuntimeError("worker stopped")
-            self.busy = False
+            self.hand, self.busy = None, False
             future.set_exception(outcome) if isinstance(outcome, Exception) else future.set_result(outcome)
+
+    def hasten(self, future):
+        """Tell the process to wrap up. False if this piece of work has not reached it yet, so it has to be told again."""
+        if not self.speaking.acquire(blocking=False):
+            return False
+        try:
+            if self.hand is not future:
+                return False
+            _send(self.process.stdin, pickle.dumps({"do": "wrap up", "number": self.number}, protocol=5))
+        except (AttributeError, OSError, ValueError):
+            pass                        # the process is gone, and the work with it
+        finally:
+            self.speaking.release()
+        return True
 
     def _watch(self, process, future, limit):
         """Stop a worker that ignores its time limit."""
@@ -380,8 +418,13 @@ class Crew:
                     worker.keys.popitem(last=False)
             worker.busy = True
         future = Future()
+        future.worker = worker
         worker.queue.put((task, future, limit or 3 * task.get("seconds", 10) + 30))
         return future
+
+    def hasten(self, future):
+        """A piece of work should end now and report what it has. True once its worker has been told."""
+        return future.done() or future.worker.hasten(future)
 
     def restarts(self):
         return sum(w.restarts for w in self.workers)

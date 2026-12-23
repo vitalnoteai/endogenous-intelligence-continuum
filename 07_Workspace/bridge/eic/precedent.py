@@ -13,7 +13,7 @@ from math import log2
 from time import monotonic
 
 from .language import FNS, OPS, SPECIAL, attempt, bits, children, constant_bits, free, substitute, with_children
-from .search import Solution, agree
+from .search import Solution, agree, past
 from .solve import shares, tactic
 from .values import typeof
 
@@ -193,7 +193,7 @@ def desk_of(node, name):
 def adapt(solver, node, deadline):
     goal, desk = node.goal, desk_of(node, "adapting")
     gather(solver, node, desk)
-    while monotonic() < deadline:
+    while not past(deadline):
         if desk.open is None:
             if not desk.drafts:
                 return
@@ -205,7 +205,7 @@ def adapt(solver, node, deadline):
                 yield Solution(expr, bits(expr))
         first = desk.rows[desk.first]
         for n in count(1):
-            if n % 16 == 0 and monotonic() > deadline:          # before the next change is taken up, so none is skipped
+            if n % 16 == 0 and past(deadline):          # before the next change is taken up, so none is skipped
                 return
             expr = next(desk.open, None)
             if expr is None:
@@ -224,7 +224,6 @@ def adapt(solver, node, deadline):
                 desk.drafts.append((-sum(right), len(desk.seen), expr, right))
         desk.drafts.sort(key=lambda d: d[:2])
         desk.open = None
-        solver.check()
 
 
 # ---------------------------------------------------------------- which part is to blame, and what should it have been
@@ -250,7 +249,7 @@ def blame(solver, goal, expr, right, path, kind, part, deadline):
     wanted, rows = {}, []
     choices = {}
     for r in range(goal.known):
-        if monotonic() > deadline:
+        if past(deadline):
             raise Unfinished
         env = goal.env(r)
         if right[r]:
@@ -285,7 +284,7 @@ def repair(solver, node, deadline):
     plans = node.memory.setdefault("repairs", [])
     now = monotonic()
     until = now + 0.4 * (deadline - now) if plans else deadline     # with something to go on, most of the time goes to that
-    while (desk.parts or desk.drafts) and len(plans) < 60 and monotonic() < until:
+    while (desk.parts or desk.drafts) and len(plans) < 60 and not past(until):
         if not desk.parts:
             score, _, expr, right = desk.drafts.pop(0)
             if -score >= max(1, 0.25 * len(right)):

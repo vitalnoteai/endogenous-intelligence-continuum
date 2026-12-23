@@ -9,7 +9,7 @@ from time import monotonic
 
 from .constrain import core, lawful
 from .language import FAULTS, _wording, attempt, free
-from .search import Bank, Shelf, _bulk, agree
+from .search import ENOUGH, Bank, Shelf, _bulk, agree, past
 
 FLOOR = 0.25            # share of effort that ignores what has been learned
 TACTICS = {}
@@ -45,7 +45,7 @@ class Node:
 def shares(solver, items, deadline, first=0.03, goal=lambda item: item[-1]):
     """Visit restated goals again and again with growing slices, likelier ones first, until none is open."""
     items, piece = list(items), first
-    while items and monotonic() < deadline:
+    while items and not past(deadline):
         for rank, item in enumerate(items):
             left = deadline - monotonic()
             if left <= 0.002:
@@ -66,21 +66,17 @@ def resume(node, name, start, deadline):
     for made in work:
         if made is not None:
             yield made
-        if monotonic() > deadline:
+        if past(deadline):
             return
     node.closed.add(name)
-
-
-class Stopped(Exception):
-    pass
 
 
 class Solver:
     """One bounded investigation. Everything it learns about the goals it met is kept in `log`."""
 
-    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, stop=None, precedents=()):
+    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, precedents=()):
         self.policy, self.library, self.signatures = policy, library or {}, signatures or {}
-        self.words, self.floor, self.only, self.stop = tuple(words), floor, only, stop
+        self.words, self.floor, self.only = tuple(words), floor, only
         self.nodes, self.shelf, self.log, self.faults = {}, Shelf(), [], []
         self.precedents, self.proved = tuple(precedents), []       # rules from earlier kinds of request, and those found in this one
         self.depth = 0
@@ -116,15 +112,10 @@ class Solver:
         """What can be made from a goal's quantities, priced by how `judged` looks. Work already done on the same quantities is reused."""
         return Bank(goal, self.prices(judged), self.library, cap, self.signatures, self.shelf)
 
-    def check(self):
-        if self.stop and self.stop():
-            raise Stopped
-
     # -------------------------------------------------- the search
 
     def solve(self, goal, seconds, want=1):
         """Work on a goal for at most this long. Repeated calls continue where the last one ended."""
-        self.check()
         node = self.node(goal)
         if len(node.solutions) >= want or self.depth > 5:
             return node.solutions
@@ -133,7 +124,7 @@ class Solver:
         node.memory["until"] = end + 4
         self.depth += 1
         try:
-            while monotonic() < end and len(node.solutions) < want:
+            while not past(end) and len(node.solutions) < want:
                 choice = self.choose(node)
                 if choice is None:
                     node.done = True
@@ -145,7 +136,7 @@ class Solver:
                 try:
                     for solution in TACTICS[name].run(self, node, limit) or ():
                         found += self.accept(node, solution, name)
-                        if len(node.solutions) >= want or monotonic() > limit:
+                        if len(node.solutions) >= want or past(limit):
                             break
                 except FAULTS as error:            # a broken tactic is withdrawn here and reported, never hidden
                     node.closed.add(name)
@@ -154,7 +145,7 @@ class Solver:
                 node.spent[name] = node.spent.get(name, 0.0) + max(used, 0.002)
                 node.rounds[name] = node.rounds.get(name, 0) + 1
                 node.last[name] = used
-                if not found and node.rounds[name] >= (4 if used < 0.001 else 30 if used < 0.03 else 99):
+                if not found and not ENOUGH[0] and node.rounds[name] >= (4 if used < 0.001 else 30 if used < 0.03 else 99):
                     node.closed.add(name)          # deeper passes cost nothing, so there is nothing left to try
                 self.log.append((goal.digest, name, used, bool(found)))
         finally:
@@ -241,8 +232,7 @@ class Solver:
         goal, right = node.goal, 0
         rows = [int(i * goal.known / min(size, goal.known)) for i in range(min(size, goal.known))]
         for n, r in enumerate(rows):
-            self.check()
-            if monotonic() > node.memory.get("until", 1e18):
+            if past(node.memory.get("until", 1e18)):
                 rows = rows[:n]
                 break
             ok, value = attempt(solution.expr, goal.env(r), self.library)

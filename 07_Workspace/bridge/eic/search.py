@@ -18,6 +18,14 @@ import numpy as np
 from .language import FAULTS, OPS, Steps, attempt, build, evaluate, match
 from .values import near, weight
 
+ENOUGH = [False]            # set while a search is under way, when whoever asked for it wants what there is so far
+
+
+def past(deadline):
+    """Is it time to stop? At the deadline, or as soon as someone has had enough. Whatever is unfinished can be taken up again."""
+    return ENOUGH[0] or monotonic() > deadline
+
+
 LONG = 1500
 MASS = 8_000_000        # stored items in one space
 ROOM = 80_000_000       # stored items in one process, at about ITEM bytes each
@@ -271,7 +279,7 @@ class Space:
                 self.filling = not self.late
                 self.work = self._fill(self.level + 1) if self.filling else self._with(*heappop(self.late))
             for _ in self.work:
-                if monotonic() > deadline or self.full:
+                if past(deadline) or self.full:
                     return False
             self.work = None
             self.level += self.filling
@@ -631,7 +639,7 @@ class Numeric:
             for (ia, A), (ib, B) in self._pairs(result, source, source, budget, swap):
                 block = max(1, 400000 // max(1, len(B) * self.n))
                 for s in range(0, len(A), block):
-                    if monotonic() > deadline or ints.size + bools.size > cap:
+                    if past(deadline) or ints.size + bools.size > cap:
                         return False
                     a, b = A[s:s + block, None, :], B[None, :, :]
                     keep = None

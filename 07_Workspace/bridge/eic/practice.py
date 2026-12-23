@@ -10,7 +10,7 @@ from decimal import Decimal
 from time import monotonic
 
 from .language import FAULTS, FNS, OPS, attempt, bits, build, children, count_nodes, free, match, operations
-from .search import Bank, Goal
+from .search import Bank, Goal, past
 from .solve import TACTICS, looks
 from .values import coerce, fill, typeof, unify
 
@@ -510,7 +510,7 @@ def examples(rng, composer, count, memory=(), seconds=None):
     """Recognition examples: what goals look like, and what was used to make them."""
     end = monotonic() + (seconds or 1e9)
     out, tries = [], 0
-    while len(out) < count and monotonic() < end:
+    while len(out) < count and not past(end):
         tries += 1
         composer.bold = rng.choice((0.0, 0.4, 0.8))
         made = problem(rng, composer, memory)

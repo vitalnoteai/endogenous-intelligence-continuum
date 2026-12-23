@@ -190,8 +190,7 @@ def study(solver, node, deadline):
     options.sort(key=lambda s: (-len(s.known) / len(s.kinds), sum(s.tries.values())))
     for s in options[:1 + turn % 2]:
         stuck = 0
-        while monotonic() < deadline and stuck < 3:
-            solver.check()
+        while not search.past(deadline) and stuck < 3:
             ready, wrong, right = s.survey(solver.library)
             node.partial = max(node.partial, len(right) / goal.known)
             if wrong and s.doubt(wrong, right):
@@ -227,14 +226,14 @@ def meaning(solver, study, key, cases, seconds):
     # Only cases where understood steps follow: try meanings one by one and look at where they lead.
     bank = solver.explore(goal.part(table(cases), (), None, names, kinds, (list(range(min(6, len(cases)))), [])), goal, 20000)
     top, seen, found = 4, 0, []
-    while monotonic() < end and top < 26 and not bank.full and len(found) < 4:
+    while not search.past(end) and top < 26 and not bank.full and len(found) < 4:
         top += 2
         bank.grow(end, top)
         entries = bank.entries(goal.kind, None, top)
         for _, _, expr in entries[seen:]:
             if fine(expr):
                 found.append(expr)
-            if monotonic() > end or len(found) > 3:
+            if search.past(end) or len(found) > 3:
                 break
         seen = len(entries)
     return found

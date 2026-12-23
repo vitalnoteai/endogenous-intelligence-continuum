@@ -27,7 +27,8 @@ from .state import NOTHING, State
 from .values import pack, unpack
 from .workers import Crew
 
-SLICES = (1.5, 3.0, 6.0, 10.0)      # seconds given to successive passes over one goal
+SLICES = (1.5, 3.0, 6.0, 10.0)      # seconds given to successive passes over one goal, as long as the evidence stays the same
+PARTING = 2.5                       # seconds before someone stops waiting, in which they hear what is missing if there is no answer
 STAGES = (4, 10, 25, 60, 150)       # worker-seconds already spent, for the learned chance of success
 LIKE = 0.6                          # likeness of wording needed to treat a request as a known kind
 SURE = 0.6                          # below this, evidence is worth more than an early answer
@@ -40,12 +41,13 @@ DONE = ("delivered", "confirmed", "refuted", "recheck")
 
 class Work:
     """One proposed action."""
-    __slots__ = ("action", "subject", "task", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage")
+    __slots__ = ("action", "subject", "task", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told")
 
-    def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage=""):
+    def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None):
         self.action, self.subject, self.finish, self.task = action, subject, finish, task
         self.seconds, self.worth, self.chance, self.short, self.key, self.stage = seconds, worth, chance, short, key, stage
         self.before, self.started, self.value = None, 0.0, 0.0
+        self.brief, self.over, self.told = brief, False, False      # the evidence it rests on; whether it should end now; whether its worker knows
 
 
 class Brief:
@@ -58,7 +60,7 @@ class Brief:
         self.train = [(r["question"], r["answer"]) for r in rows if not r["withheld"]]
         self.test = [(r["question"], r["answer"]) for r in rows if r["withheld"]]
         self.denied = [(r["question"], r["answer"]) for r in state.denied(kind["id"])]
-        self.reading, self.goals, self.method = kind["reading"], None, None
+        self.reading, self.goals, self.method, self.passes = kind["reading"], None, None, Counter()
 
     @staticmethod
     def mark(state, kid):
@@ -120,7 +122,7 @@ class Mind:
         """The person wants the best answer available now, however uncertain."""
         self._request(rid)
         with self.state.together():
-            self.state.amend("request", rid, "need", settle=True)
+            self.state.amend("request", rid, "need", settle=time())
             self.reopen(rid, within or wait)
         return self.follow(rid, wait)
 
@@ -136,8 +138,11 @@ class Mind:
     def stop(self, rid):
         """The person has changed their mind. Nothing more is done for this request, and what it taught is kept."""
         with self.state.together():
-            status = self._request(rid)["status"]
+            request = self._request(rid)
+            status = request["status"]
             if status in ("open", "waiting"):
+                for w in list(self.running.values()):
+                    w.over |= w.subject in (rid, request["kind"])
                 self.state.set("request", rid, status="stopped", deadline=0, change={"missing": "Nothing more is being done, as you asked."})
                 self.state.db.execute("UPDATE question SET status='withdrawn' WHERE request=? AND status='open'", (rid,))
                 self.state.event("stopped", rid)
@@ -395,9 +400,24 @@ class Mind:
                 self.running[future] = w
                 future.add_done_callback(lambda _: self._notify())
                 began += 1
+        self.at = "hasten"
+        if self.able(self.at):
+            self.hasten()
         if self.cycles % 300 == 0:
             self.remember()
         return began + len(finished)
+
+    def hasten(self):
+        """Investigations in progress wrap up when events have overtaken them, or when someone wants to hear what they have so far."""
+        for future, w in self.running.items():
+            if w.told:
+                continue
+            if w.brief and not w.over:
+                left = self.left(w.subject)
+                w.over = (w.brief.stamp != Brief.mark(self.state, w.subject) or self.settling(w.subject, time() - (monotonic() - w.started))
+                          or 0 < left < PARTING + 1 and monotonic() - w.started > 1)
+            if w.over:
+                w.told = self.crew.hasten(future)
 
     def conclude(self, work, future):
         error = future.exception()
@@ -416,14 +436,18 @@ class Mind:
         self.settle(work, work.finish(future.result()))
 
     def settle(self, work, success):
-        """Compare what was forecast with what happened, and learn from the difference."""
-        seconds, success = monotonic() - work.started, bool(success)
+        """Compare what was forecast with what happened, and learn from the difference. None: it was cut short, so it shows nothing."""
+        seconds, forecast = monotonic() - work.started, {"chance": round(work.chance, 3), "seconds": round(work.seconds, 2)}
+        if success is None:
+            self.state.event(work.action, str(work.subject), forecast, {"success": None}, round(seconds, 3))
+            return
+        success = bool(success)
         slot = self.hazard.setdefault(f"{work.action}|{work.stage}", [0.0, 0.0, 0.0, 0.0])
         slot[0], slot[1] = slot[0] + success, slot[1] + 1
         slot[2], slot[3] = slot[2] + (work.chance - success) ** 2, slot[3] + seconds
         primary = max(self.field.effect.get(work.action, {"coordination": 1}).items(), key=lambda t: t[1], default=("coordination", 1))[0]
         self.field.blame(primary, not success)
-        self.state.event(work.action, str(work.subject), {"chance": round(work.chance, 3), "seconds": round(work.seconds, 2)}, {"success": success}, round(seconds, 3))
+        self.state.event(work.action, str(work.subject), forecast, {"success": success}, round(seconds, 3))
         if work.before and work.action not in ("deliver", "recognise") and self.able("snapshot"):
             held, self.at = self.at, "snapshot"             # should measuring fail, that is no fault of the thing just worked on
             before = {f: c["demand"] for f, c in self.field.cells.items()}
@@ -498,6 +522,8 @@ class Mind:
             self.crew.press(self.owner, bool(waiting))
         if waiting or self.yielding():
             closed |= {"practise", "tune", "compress"}          # people first, whichever project they are asking in
+            for w in self.running.values():
+                w.over |= w.action in ("practise", "tune")
         if not s["open"] and len(waiting) > 3:
             closed.add("explore")
         if not b["open"]:
@@ -973,8 +999,14 @@ class Mind:
                 out.append(kid)
         return out + [k["id"] for k in self.state.find("kind", "gap LIKE '%improve%'", order="seq DESC", limit=20) if k["id"] not in out]
 
-    def pressing(self, kid):
-        return self.state.count("request", "kind=? AND status='open' AND deadline>?", (kid, time())) > 0
+    def left(self, kid):
+        """Seconds until the last of those who wait for this kind of answer stops waiting. 0 if nobody waits."""
+        waiting = self.state.find("request", "kind=? AND status='open'", (kid,), "deadline DESC", 1)
+        return max(0.0, (waiting[0]["deadline"] or 0) - time()) if waiting else 0.0
+
+    def settling(self, kid, since=0.0):
+        """Has someone who waits asked for the best answer there is, at any time or since a given one?"""
+        return any(r["need"]["settle"] > since for r in self.state.find("request", """kind=? AND status='open' AND need LIKE '%"settle":%'""", (kid,)))
 
     def investigating(self):
         """Reasoning: guided search, and exploration that owes nothing to what was learned."""
@@ -987,22 +1019,23 @@ class Mind:
                 continue
             base = base or self.base()
             kind = self.state.get("kind", kid)
-            spent, pressing = kind["spent"] or 0.0, self.pressing(kid)
-            if not pressing and (self.yielding() or not self.restless() or spent > 400 and not self.renewed(kid, base)):
+            spent, left = kind["spent"] or 0.0, self.left(kid)
+            if not left and (self.yielding() or not self.restless() or spent > 400 and not self.renewed(kid, base)):
                 continue
             stage = str(next((s for s in STAGES if spent <= s), STAGES[-1]))
-            passes = Counter(e["action"] for e in self.state.find("event", "subject=? AND action IN ('attempt','explore')", (kid,), "seq DESC", 12))
             for action, explore in (("attempt", False), ("explore", True)):
                 if self.busy(action, kid):
                     continue
-                seconds = SLICES[min(passes[action], len(SLICES) - 1)]
+                seconds = SLICES[min(brief.passes[action], len(SLICES) - 1)]
+                if left:                    # done while there is still time to test what came of it, and to tell
+                    seconds = min(seconds, max(1.0, left - PARTING - 1))
                 words = [w for w in (kind["words"] or []) if len(w) > 2][:60]
                 key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{brief.stamp}"
                 task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "seconds": seconds, "explore": explore, "words": words,
                         "precedents": [] if explore else self.precedents(kid, kind["words"]), **base}
                 proposed += 1
-                yield Work(action, kid, lambda out, b=brief, a=action, s=seconds: self.investigated(b, a, s, out), task, seconds,
-                           1.0 if pressing else 0.1, key=key, stage=stage)
+                yield Work(action, kid, lambda out, b=brief, a=action: self.investigated(b, a, out), task, seconds,
+                           1.0 if left else 0.1, key=key, stage=stage, brief=brief)
 
     def renewed(self, kid, base):
         """Has judgement or the library changed since this goal was last given up?"""
@@ -1016,25 +1049,27 @@ class Mind:
     def spend(self, kid, seconds):
         self.state.set("kind", kid, spent=(self.state.get("kind", kid)["spent"] or 0.0) + seconds)
 
-    def investigated(self, brief, action, seconds, out):
+    def investigated(self, brief, action, out):
         kid = brief.kind
-        self.spend(kid, seconds)
         if out["faults"]:
             self.state.event("tactic fault", kid, observed={"faults": out["faults"]})
         if self.briefs.get(kid) is not brief or brief.stamp != Brief.mark(self.state, kid):
-            return False                    # the evidence changed while this was running
+            return None                     # the evidence changed while this was running, and what is known now has not been searched yet
+        self.spend(kid, out["seconds"])
+        brief.passes[action] += 1
         self.state.memo(f"findings:{kid}", {"partial": out["partial"], "effort": out["effort"], "goals": out["goals"], "done": out["done"], "action": action,
                                            "guesses": len(out["guesses"]), "lacking": out["lacking"]})
         self.take_lessons(out["lessons"], "solved work", 4.0, self.state.get("kind", kid))
         if out["found"]:
             self.propose(brief, out["found"], "candidate")
             return True
-        c, settling = self.ability(kid), self.state.count("request", "kind=? AND status='open' AND need LIKE '%settle%'", (kid,))
+        c, settling = self.ability(kid), self.settling(kid)
         if settling and c is None:
             self.propose(brief, out["guesses"], "candidate")
-        if settling or self.state.get("kind", kid)["spent"] >= self.patience(brief.known):      # nothing explains everything: see how far the nearest rules reach
+        if settling or 0 < self.left(kid) < PARTING + 2 or self.state.get("kind", kid)["spent"] >= self.patience(brief.known):
+            # Nothing explains everything, so see how far the nearest rules reach.
             self.propose(brief, [n for n in out["nearly"] if c is None or c["status"] == "fallible" and n[4] > self.rate(c) and n[1] != unpack(c["program"])], "candidate")
-        return False
+        return None if out["cut"] else False
 
     def propose(self, brief, found, status):
         """Enter methods that explain every example as candidates to be tested, unless they have been, on all that is known."""
@@ -1307,7 +1342,7 @@ class Mind:
             if gap:
                 yield Work("ask", r["id"], lambda _, r=r, gap=gap: self.pose(r, gap), worth=1.0, chance=0.9)
                 continue
-            leaving = 0 < (r["deadline"] or 0) - time() < 2.5       # nobody's wait should end without a word about what is missing
+            leaving = 0 < (r["deadline"] or 0) - time() < PARTING   # nobody's wait should end without a word about what is missing
             broken = not self.able(kid) or c and not self.able(c["id"])
             if (len(brief.train) >= 2 and brief.goals is None and not broken or self.state.count("capability", "kind=? AND status='candidate'", (kid,)) and not broken
                     or c and not self.silence(r, c) and self.facts(r, c["reading"]) is not None and not broken or self.busy("use skill", r["id"]) or any(True for _ in self.skills_for(r))):
@@ -1374,7 +1409,7 @@ class Mind:
             return {"type": "knowledge", "detail": "I have a rule that fits every example, but it is longer than the evidence supports. More examples would confirm or break it.", "wanted": {"examples": n}}
         if (found.get("partial") or 0) >= 0.3:
             return {"type": "reasoning", "detail": f"One rule explains {found['partial']:.0%} of the examples. The others follow a rule I have not found.", "wanted": {"examples": n}}
-        return {"type": "capability", "detail": f"No combination of the operations I have reproduces the examples yet ({found.get('goals', 0)} goals explored in {kind['spent'] or 0:.0f} s).", "wanted": {"examples": n}}
+        return {"type": "capability", "detail": f"No combination of the operations I have reproduces the examples yet, in {found.get('goals', 0)} ways of taking them apart.", "wanted": {"examples": n}}
 
     @staticmethod
     def unknown_entries(goal):
@@ -1575,7 +1610,10 @@ class Mind:
         def compare(which, out):
             box[which] = out
             if len(box) < 2:
-                return True
+                return True if out is not None else None
+            if None in box.values():        # someone came in meanwhile, so the comparison is made another time
+                self.fresh["lessons"] = max(self.fresh["lessons"], 600)
+                return None
             a, b = box["old"], box["new"]
             better = sum(x[0] for x in b) - sum(x[0] for x in a)
             faster = sum(x[1] for x in b) / max(1e-9, sum(x[1] for x in a))
