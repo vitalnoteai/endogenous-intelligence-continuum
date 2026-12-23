@@ -580,6 +580,22 @@ class Time(ByHand):
             search.ENOUGH[0] = False
             self.assertEqual(reflect.like_these((), (pairs, 40)), 119)
 
+    def test_a_rule_inside_a_request_is_looked_for_as_long_as_the_person_can_wait(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), status="provisional")
+        self.state.set("capability", c, program=("like_these", (), *self.names.values()), anew=1)
+        for wait, inside in ((60, 5.0), (8, 4.0), (1, 1.5)):
+            rid = self.asked(kid, SAY(3, wait), deadline=time.time() + wait)
+            work, = self.mind.delivering()
+            self.assertAlmostEqual(work.task["inside"], inside, delta=0.05)
+            self.state.set("request", rid, status="stopped")
+        looked, pairs = [], ((1, 2), (3, 4))
+        with patch.dict(reflect.MEMORY, clear=True), patch.object(reflect, "SECONDS", [1.5]), patch.object(reflect, "investigate", lambda *a: looked.append(reflect.SECONDS[0])):
+            for seconds in (1.5, 1.5, 4.0, 1.5):
+                reflect.SECONDS[0] = seconds
+                with self.assertRaises(reflect.NoRule):
+                    reflect.like_these((), (pairs, 5))
+        self.assertEqual(looked, [1.5, 4.0])                    # finding nothing in a short time says little, but as much as finding nothing in as short a time again
+
     def test_the_way_answers_are_written_comes_from_the_worker(self):
         say = "Halve {} metres of rope.".format
         examples = [(say(n), f"{n / 2:.1f}") for n in range(3, 40, 3)]
@@ -689,11 +705,21 @@ class Weak(ByHand):
 
     def test_a_rule_that_is_hardly_ever_right_is_withdrawn(self):
         kid, c = self.method(SUM, self.shown(lambda a, b: a + b), passed=2, tested=2)
-        for more, standing in ((8, "fallible"), (16, "withdrawn")):
+        for more, standing in ((8, "fallible"), (16, "fallible"), (12, "withdrawn")):
             self.mind.learn_examples(kid, self.shown(lambda a, b: a * b, more, high=90, seed=more), "worked example")
             self.turn("auditing")
             self.assertEqual(self.state.get("capability", c)["status"], standing, self.mind.record_of(self.state.get("capability", c)))
         self.assertIsNone(self.mind.ability(kid))
+
+    def test_a_weak_rule_is_not_lost_to_a_run_of_bad_luck(self):
+        """Right in one case of five is worth mentioning. A rule that good is often seen with three right of nineteen."""
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b, 20), status="fallible", passed=4, tested=16)
+        for _ in range(3):
+            self.mind.demote(self.state.get("capability", c), "contradicted by a reported outcome")
+            self.state.set("capability", c, wrong=self.state.get("capability", c)["wrong"] + 3)
+        self.assertEqual(self.mind.record_of(self.state.get("capability", c)), (4, 25))
+        self.mind.demote(self.state.get("capability", c), "contradicted by a reported outcome")
+        self.assertEqual((self.state.get("capability", c)["status"], self.mind.ability(kid)["id"]), ("fallible", c))
 
     def test_a_better_near_miss_is_considered_at_once_unless_someone_would_rather_wait(self):
         kid, c = self.method(SUM, self.shown(lambda a, b: min(a + b, 40), high=50), status="fallible", passed=1, tested=4)

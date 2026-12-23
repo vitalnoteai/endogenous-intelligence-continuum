@@ -92,9 +92,9 @@ class Interpreters(unittest.TestCase):
         with patch.dict(reflect.MEMORY, clear=True):
             self.assertEqual(attempt(rule, env), (True, 41))
             self.assertEqual(second.run(rule, env, {}), 41)
-            (key, (_, program, spare)), = reflect.MEMORY.items()
+            (key, ((_, program, spare), seconds)), = reflect.MEMORY.items()
             for value, kept in ((999, program), (41, ("add", ("var", "q"), ("const", 21)))):          # a wrong result, and a rule that does not explain the pairs
-                reflect.MEMORY[key] = (value, kept, spare)
+                reflect.MEMORY[key] = (value, kept, spare), seconds
                 with self.assertRaises(second.Fault):
                     second.run(rule, env, {})
 

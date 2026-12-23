@@ -9,8 +9,8 @@ from contextlib import closing
 
 from .values import fill, known, typeof, unify
 
-SECONDS = [1.5]
-MEMORY = OrderedDict()
+SECONDS = [1.5]                 # how long to look for the rule inside one request
+MEMORY = OrderedDict()          # what was found in given examples, and how long it was looked for: {content: (answer or None, seconds)}
 POLICY = [None]
 INSIDE = [0]
 
@@ -32,15 +32,15 @@ def like_these(payload, args, library=None):
     if INSIDE[0]:
         raise NoRule("already learning")
     key = repr((pairs, query))
-    if key in MEMORY:
-        answer = MEMORY[key]
+    if key in MEMORY and (MEMORY[key][0] is not None or MEMORY[key][1] >= SECONDS[0]):
+        answer = MEMORY[key][0]
         if answer is None:
             raise NoRule("I find no rule in the cases it shows")
         return answer[0]
     from .search import ENOUGH
     answer = investigate(pairs, query, library)
     if answer is not None or not ENOUGH[0]:         # a search that was called off has not shown that there is no rule
-        MEMORY[key] = answer
+        MEMORY[key] = answer, SECONDS[0]
     while len(MEMORY) > 4000:
         MEMORY.popitem(last=False)
     if answer is None:
@@ -80,7 +80,7 @@ def investigate(pairs, query, library=None):
 
 def confirm(pairs, query, value, run):
     """Does the rule behind an answer reproduce every given pair, and the answer itself, when another interpreter runs it?"""
-    rule = MEMORY[repr((pairs, query))][1]
+    rule = MEMORY[repr((pairs, query))][0][1]
     return all(run(rule, {"q": a, "k": len(a) if isinstance(a, (tuple, str)) else 0}) == b for a, b in (*pairs, (query, value)))
 
 

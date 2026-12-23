@@ -881,12 +881,13 @@ class Mind:
         """Why this method has nothing to say to a request: {"why", "fact": is it only a fact that is missing}. None if it has not been tried on it."""
         return ((request["basis"] or {}).get("silent") or {}).get(self.version(c))
 
-    def application(self, c, facts):
-        """The task of applying a method and its rivals to one request."""
+    def application(self, c, facts, left=0.0):
+        """The task of applying a method and its rivals to one request. left: how much longer someone waits for it, which is what a rule inside the request may be looked for."""
         programs = [unpack(c["program"])] + [unpack(p) for p, _ in c["rivals"] or []]
         self.scope(c)
         known = self.scopes[c["id"]][2][::-1] if c["status"] != "fallible" and any(forked(p, self.library()[0]) for p in programs) else None
-        return {"do": "apply", "programs": programs, "cases": [{n: v for n, _, v, _ in facts}], "known": known, "seconds": 20, **self.base()}
+        return {"do": "apply", "programs": programs, "cases": [{n: v for n, _, v, _ in facts}], "known": known, "seconds": 20, **({"inside": min(5.0, max(1.5, 0.5 * left))} if c["anew"] else {}),
+                **self.base()}
 
     def delivering(self):
         """Action: answer whatever can be answered now."""
@@ -895,7 +896,7 @@ class Mind:
             yield Work("deliver", r["id"], lambda _, r=r: self.recall(r), worth=3.0, chance=0.99)
         for r, c, facts in self.each(self.ready(), lambda t: t[0]["id"]):
             if r["id"] not in {t["id"] for t in told} and not self.busy("deliver", r["id"]):
-                yield Work("deliver", r["id"], lambda out, r=r, c=c, facts=facts: self.deliver(r, c, facts, out), self.application(c, facts), 0.3, 3.0, 0.95, short=True)
+                yield Work("deliver", r["id"], lambda out, r=r, c=c, facts=facts: self.deliver(r, c, facts, out), self.application(c, facts, (r["deadline"] or 0) - time()), 0.3, 3.0, 0.95, short=True)
 
     def recall(self, request):
         """Someone has already given the right answer to this very request."""
@@ -1572,13 +1573,14 @@ class Mind:
         A few bad reports in a row say little, so all that is known decides, whatever order it came in. The
         search opens again, and the rivals that explained as much as the method did are examined next, as is
         the commonest answer, which any rule with exceptions has to beat. Only a method that is hardly ever
-        right, or one that found a new rule for each case, is withdrawn at once.
+        right, or one that found a new rule for each case, is withdrawn at once. What entered service with
+        one case in five has to fall well below that to leave, or chance alone would throw it out.
         """
         with self.state.together():
             c = self.state.get("capability", capability["id"])
             if c["status"] not in SERVING:
                 return
-            standing, usual = "withdrawn" if c["anew"] or self.rate(c) < FAINT else "fallible", self.usual(c)
+            standing, usual = "withdrawn" if c["anew"] or self.rate(c) < FAINT / 2 else "fallible", self.usual(c)
             self.state.set("capability", c["id"], status=standing, rivals=[], note=why)
             rows = [(program, size, c["how"]) for program, size in c["rivals"] or []]
             if usual and usual != unpack(c["program"]) and not self.state.count("capability", "kind=? AND status='candidate'", (c["kind"],)):

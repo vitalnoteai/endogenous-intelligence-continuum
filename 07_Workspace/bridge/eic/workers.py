@@ -172,7 +172,7 @@ def apply(task):
     from . import constrain, cover, reflect, second
     from .language import FAULTS, Lacking, evaluate, reason
     judge(task)
-    reflect.SECONDS[0] = 1.5
+    reflect.SECONDS[0] = task.get("inside", 1.5)
     known, library, until, programs = task.get("known"), task["library"], monotonic() + task["seconds"], task["programs"]
 
     def run(program, env):
@@ -433,7 +433,7 @@ class Crew:
             free = self.idle(short)
             if not free:
                 return None
-            worker = next((w for w in free if key is not None and key in w.keys), free[0])
+            worker = next((w for w in free if key is not None and key in w.keys), free[-1 if "inside" in task else 0])     # what may take a while leaves the first one free
             if key is not None:
                 worker.keys[key] = True
                 while len(worker.keys) > 6:
