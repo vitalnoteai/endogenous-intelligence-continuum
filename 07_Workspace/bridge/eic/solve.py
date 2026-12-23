@@ -8,10 +8,11 @@ from collections import Counter
 from time import monotonic
 
 from .constrain import core, lawful
-from .language import FAULTS, _wording, attempt, bits, free
+from .language import FAULTS, OPS, _wording, attempt, bits, free
 from .search import Bank, Shelf, Solution, _bulk, agree, past, trimmed
 
 TACTICS = {}
+BESIDE = 6                  # bits for mentioning a neighbour of the thing in focus
 
 
 class Tactic:
@@ -40,7 +41,7 @@ class Node:
         return min(self.solutions, key=lambda s: s.bits) if self.solutions else None
 
 
-def shares(solver, items, deadline, first=0.03, goal=lambda item: item[-1]):
+def shares(solver, items, deadline, first=0.012, goal=lambda item: item[-1]):
     """Visit restated goals again and again with growing slices, likelier ones first, until none is open."""
     items, piece = list(items), first
     while items and not past(deadline):
@@ -51,6 +52,14 @@ def shares(solver, items, deadline, first=0.03, goal=lambda item: item[-1]):
             yield item, min(left, piece / (1 + 0.25 * rank))
         items = [t for t in items if goal(t) is None or not solver.node(goal(t)).done]
         piece *= 2.5
+
+
+def fresh(goal, *stems):
+    """Names not yet used in this goal."""
+    level = 0
+    while any(f"{s}{level or ''}" in goal.names for s in stems):
+        level += 1
+    return tuple(f"{s}{level or ''}" for s in stems)
 
 
 def resume(node, name, start, deadline):
@@ -69,6 +78,47 @@ def resume(node, name, start, deadline):
     node.closed.add(name)
 
 
+def _next(inner, whole, held, places, at):
+    for op, step in (("sub", -1), ("add", 1)):
+        spot = (op, at, ("const", 1))
+        if not all(0 <= a + step < len(v) for v, a in zip(held, places)):
+            spot = ("rem", spot, ("count", ("var", whole)))
+        yield inner, tuple(v[(a + step) % len(v)] for v, a in zip(held, places)), ("at", ("var", whole), spot)
+
+
+def surroundings(goal, rows):
+    """What lies beside the thing in focus: (kind, values, expression).
+
+    Where a goal is about one item of a list or one cell of a table, its neighbours are a natural thing to
+    mention. Spelled out they are as long as any three unrelated quantities, and would be thought of far too late.
+    Where one of them lies beyond the end for some, the list may be one that starts again.
+    """
+    names, column = goal.names, {n: [goal.columns[n][r] for r in rows] for n in goal.names}
+    places = [n for n in names if goal.kinds[n] == "int"]
+    for whole in (n for n in names if isinstance(goal.kinds[n], tuple) and goal.kinds[n][0] == "list"):
+        inner, held = goal.kinds[whole][1], column[whole]
+        for x in names:
+            if goal.kinds[x] == inner and all(a in v for v, a in zip(held, column[x])):
+                at = ("where", ("var", whole), ("var", x))
+                yield from _next(inner, whole, held, [v.index(a) for v, a in zip(held, column[x])], at)
+        for i in places:
+            if not all(0 <= a < len(v) for v, a in zip(held, column[i])):
+                continue
+            picked = [v[a] for v, a in zip(held, column[i])]
+            if any(goal.kinds[x] == inner and column[x] == picked for x in names):
+                yield from _next(inner, whole, held, column[i], ("var", i))
+            if isinstance(inner, tuple) and inner[0] == "list":
+                for j in places:
+                    if j != i and all(0 <= b < len(row) for row, b in zip(picked, column[j])):
+                        cells = [row[b] for row, b in zip(picked, column[j])]
+                        if any(goal.kinds[x] == inner[1] and column[x] == cells for x in names):
+                            for op in ("around", "around_edge", "beside4"):
+                                yield inner, tuple(OPS[op].run(v, a, b) for v, a, b in zip(held, column[i], column[j])), (op, ("var", whole), ("var", i), ("var", j))
+
+
+JOINT = 5.0             # bits: putting a part to use in a larger rule costs at least this much
+
+
 class Solver:
     """One bounded investigation. What it finds out about the goals it met stays in their nodes."""
 
@@ -78,7 +128,7 @@ class Solver:
         self.nodes, self.shelf, self.faults = {}, Shelf(), []
         self.precedents, self.proved = tuple(precedents), []       # rules from earlier kinds of request, and those found in this one
         self.own = tuple(own)                                      # (kind of result, rule) that came close for this very kind of request
-        self.depth = 0
+        self.depth, self.roof = 0, float("inf")                    # roof: the length of the shortest rule for the whole so far
 
     def close(self):
         """Let go of everything at once. Paused work and what it works on hold on to each other, and would linger."""
@@ -109,6 +159,8 @@ class Solver:
         """The goal's bank, grown at least to a modest depth."""
         if node.bank is None:
             node.bank = self.explore(node.goal, node.goal)
+            for kind, values, expr in surroundings(node.goal, node.bank.rows):
+                node.bank.add(kind, BESIDE, values, expr)
         if node.bank.level < top:
             node.bank.grow(deadline, top)
         return node.bank
@@ -120,16 +172,23 @@ class Solver:
     # -------------------------------------------------- the search
 
     def solve(self, goal, seconds, want=1):
-        """Work on a goal for at most this long. Repeated calls continue where the last one ended."""
-        node = self.node(goal)
-        if len(node.solutions) >= want or self.depth > 5:
-            return node.solutions
+        """Work on a goal for at most this long. Repeated calls continue where the last one ended.
+
+        A part of the problem is only solved by what is shorter than any rule for the whole. The rule for the whole explains every
+        part as well, and as long as it passed for an answer to them, nothing shorter was ever put together from parts.
+        """
+        node, whole = self.node(goal), self.depth == 0
+        if whole:
+            self.roof = min((s.bits for s in node.solutions), default=float("inf"))
+        found_so_far = lambda: node.solutions if whole else [s for s in node.solutions if s.bits < self.roof - JOINT]
+        if len(found_so_far()) >= want or self.depth > 5:
+            return found_so_far()
         start = monotonic()
         end = start + seconds
         node.memory["until"] = end + 4
         self.depth += 1
         try:
-            while not past(end) and len(node.solutions) < want:
+            while not past(end) and len(found_so_far()) < want:
                 choice = self.choose(node)
                 if choice is None:
                     node.done = True
@@ -141,7 +200,7 @@ class Solver:
                 try:
                     for solution in TACTICS[name].run(self, node, limit) or ():
                         found += self.accept(node, solution, name)
-                        if len(node.solutions) >= want or past(limit):
+                        if len(found_so_far()) >= want or past(limit):
                             break
                 except FAULTS as error:            # a broken tactic is withdrawn here and reported, never hidden
                     node.closed.add(name)
@@ -155,14 +214,14 @@ class Solver:
                 if found or not past(limit) or limit < end:             # a turn cut short by the end of the slice was no turn, and shows nothing
                     node.rounds[name] = node.rounds.get(name, 0) + 1
                     node.last[name] = used
-                if found or limit - before >= 0.02:
+                if found or limit - before >= 0.01:
                     node.idle[name] = 0 if found or past(limit) else node.idle.get(name, 0) + 1
                     if node.idle[name] >= (4 if used < 0.001 else 30 if used < 0.03 else 99):
                         node.closed.add(name)      # it had time and stopped by itself again and again, so there is nothing left to try
         finally:
             self.depth -= 1
             node.time += monotonic() - start
-        return node.solutions
+        return found_so_far()
 
     def choose(self, node):
         """The tactic furthest behind its fair share of effort."""
@@ -178,7 +237,7 @@ class Solver:
             if name in node.closed:
                 continue
             guess = max(0.008, 2.2 * node.last.get(name, 0.0))
-            open_.append(((node.spent.get(name, 0.0) + guess) / share, name, max(0.03, 1.5 * guess)))
+            open_.append(((node.spent.get(name, 0.0) + guess) / share, name, max(0.012, 1.5 * guess)))
         if not open_:
             return None
         _, name, portion = min(open_)
@@ -208,7 +267,7 @@ class Solver:
         ok, row = goal.holds(solution.expr, self.library)
         if not ok:
             wider = goal.widened(row)
-            if wider is not None and name in ("compose", "calculate", "lift"):
+            if wider is not None and name in ("compose", "calculate", "lift", "graded", "of_those"):
                 node.goal, node.bank = wider, None
                 wider._digest = goal.digest
             return False
@@ -225,8 +284,12 @@ class Solver:
         if solution.bits > goal.evidence() + (14 if self.depth > 1 else 0):
             node.guesses.append(solution)           # more program than evidence: a conjecture, not a finding
             return False
+        if self.depth > 1 and solution.bits >= self.roof - JOINT:
+            return False
         solution.how = (name, *solution.how)
         node.solutions.append(solution)
+        if self.depth <= 1:
+            self.roof = min(self.roof, solution.bits)
         self.beside(node, solution, name)
         if len(solution.expr) > 1 and solution.expr[0] not in ("var", "const"):
             self.proved.append((goal.kind, solution.expr))

@@ -23,6 +23,7 @@ sys.path[:0] = [str(HOME), str(HERE), str(HOME / "tests")]
 import analyse  # noqa: E402
 import evaluate  # noqa: E402
 import seed as seeds  # noqa: E402
+from bridge.eic.state import fingerprint  # noqa: E402
 
 ASK, SKILLS, DOOR, FAULTS = (f"test_eic_request.{part}.test_" for part in ("Asking", "Skills", "Door", "Faults"))
 STATE, TRUST, FIELD = "test_eic_state.Shared.test_", "test_eic_state.Trust.test_", "test_eic_state.Functions.test_"
@@ -173,9 +174,14 @@ def protocol_committed():
 
 
 def code_measured():
-    """EIC is still what it was when it was measured. What a later version can do has not been shown by these runs."""
-    commit, code = measured_commit(), str((HOME / "bridge").relative_to(HOME.parent))
-    return bool(commit) and git("diff", "--name-only", commit, "--", code) == "" and git("ls-files", "--others", "--exclude-standard", "--", code) == ""
+    """EIC is still what it was when it was measured. What a later version can do has not been shown by these runs.
+
+    Every run has to have met the same EIC: each names the code the server was running, how many workers it had and how long it might study by itself.
+    """
+    commit, code = measured_commit(), [str((HOME / part).relative_to(HOME.parent)) for part in ("bridge", "translator")]
+    met = [r["start"].get("running") for r in runs().values()]
+    return (bool(commit) and git("diff", "--name-only", commit, "--", *code) == "" and git("ls-files", "--others", "--exclude-standard", "--", *code) == ""
+            and all(m and m == met[0] for m in met) and met[0]["code"] == fingerprint(HOME))
 
 
 def measured():

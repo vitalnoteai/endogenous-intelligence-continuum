@@ -360,6 +360,7 @@ PLAIN = {
     "distinct": lambda xs: tuple(x for i, x in enumerate(xs) if x not in xs[:i]), "upto": lambda n: _guard(0 <= n <= 2000, lambda: tuple(range(0, n))),
     "beside": lambda a, b: _guard(len(a) == len(b), lambda: tuple((a[i], b[i]) for i in range(len(a)))),
     "flat": lambda xs: tuple(reduce(lambda a, b: a + list(b), xs, [])),
+    "changes": lambda xs: tuple(_ranged(xs[k] + (-xs[k - 1])) for k in range(1, len(xs))),
     "windows": lambda xs, n: _guard(n > 0, lambda: tuple(xs[i:i + n] for i in range(len(xs)) if i + n <= len(xs))),
     "chunks": lambda xs, n: _guard(n > 0, lambda: tuple(xs[k * n:(k + 1) * n] for k in range((len(xs) + n - 1) // n))),
     "chars": lambda s: tuple(c for c in s), "glue": lambda xs, m: m.join(xs), "cut": _split,

@@ -255,7 +255,7 @@ class Asking(Session):
         kid, cid = self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b, 12, high=30))
         state = self.mind.state
         ask = lambda a, b: state.add("request", text=f"Blend {a} parts of brine with {b} parts of syrup and give the reading.", kind=kid, status="open", deadline=time.time() + 30, need={}, meaning={})
-        early, late = ask(3, 4), ask(80, 45)
+        early, late = ask(13, 14), ask(80, 45)
         self.turn("delivering")
         self.assertTrue(self.mind.view(early)["verified"])
         self.assertEqual(state.get("request", late)["answer"], "125")
@@ -266,13 +266,13 @@ class Asking(Session):
         self.assertAlmostEqual(self.mind.rate(held), 7 / 9)                         # six of seven, seen with caution
         self.assertEqual(state.get("request", early)["status"], "recheck")          # everything it had answered is in doubt
         self.assertIn(kid, self.mind.unsolved())                                    # and the search is open again
-        third = ask(5, 6)
+        third = ask(15, 16)
         self.turn("auditing", "delivering")
         self.assertEqual(state.get("request", third)["status"], "open")             # a better rule gets its chance first
         self.mind.met[third] -= 60
         self.turn("delivering")
         view = self.mind.view(third)
-        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "11", False))
+        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "31", False))
         self.assertAlmostEqual(view["confidence"], 7 / 9, places=2)
         self.assertIn("6 of the 7 cases right", view["note"])
         # A better rule takes over, and whatever the fallible one answered is worked out again.
@@ -284,7 +284,7 @@ class Asking(Session):
         self.assertEqual(state.get("request", third)["status"], "recheck")
         self.turn("rechecking")
         self.assertEqual([state.get("request", r)["status"] for r in (early, third)], ["delivered", "delivered"])
-        self.assertEqual(self.mind.view(third)["answer"], "11")
+        self.assertEqual(self.mind.view(third)["answer"], "31")
 
     def test_a_rule_that_explains_most_cases_is_offered_as_a_guess(self):
         """Nothing explains the exceptions. The nearest rule is offered for what it is, and never called tested."""

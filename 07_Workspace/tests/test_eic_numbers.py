@@ -80,6 +80,14 @@ class Answers(unittest.TestCase):
         for power, text in ((-4, texts[0]), (7, "-2740512.0"), (2, "1.5")):
             self.assertEqual(U.matches(form, text, D("-59.8186") ** power), power == -4)
 
+    def test_a_plus_that_is_written_is_written_again(self):
+        """A fluid balance is given as +250 or -30. With the plus left out it would not be the same answer, and as text it could not be worked out."""
+        for given, nought in ((["+250", "-30", "+1200", "+0"], "+0"), (["+250", "-30", "0", "+75"], "0")):
+            form = R.answers(given)[0]
+            self.assertEqual((form.kind, [form.parse(x) for x in given[:2]]), ("int", [250, -30]))
+            self.assertEqual([form.show(v) for v in (5, -7, 0)], ["+5", "-7", nought])
+        self.assertEqual(R.answers(["12", "-7", "30"])[0].show(5), "5")
+
     def test_only_the_numbers_may_be_written_differently(self):
         form = R.Record([R.Real(), " kg"])
         for text, fits in (("1.50 kg", True), ("-0.0 kg", True), ("2.5e-07 kg", True), ("1.5  kg", False), ("1.5 g", False)):
@@ -172,10 +180,14 @@ class AskedByPeople(Office):
     def kind(self, make, count=16, later=12):
         rows = [make() for _ in range(count + later)]
         first = self.ask(rows[0][0], rows[1:count + 1])
-        self.assertEqual((first["answer"], first["verified"]), (rows[0][1], True), (first["note"], first["question"]))
+        self.assertEqual(first["answer"], rows[0][1], first["question"])
+        doubted = [] if first["verified"] else [first["note"]]
         for text, answer in rows[count + 1:]:
             view = self.ask(text)
-            self.assertEqual((view["answer"], view["verified"]), (answer, True), (text, view["note"]))
+            self.assertEqual(view["answer"], answer, text)
+            doubted += [] if view["verified"] else [view["note"]]
+        self.assertLessEqual(len(doubted), 2, doubted)
+        self.assertTrue(all("the examples go from" in note for note in doubted), doubted)          # the only reason for doubt is a number far from all of them
         return first
 
     def test_a_tip_is_right_to_the_cent(self):

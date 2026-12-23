@@ -8,6 +8,7 @@ stand-ins look able without being so. An independent review of this evaluation s
 import argparse
 import gzip
 import json
+import os
 import random
 import subprocess
 import sys
@@ -22,7 +23,12 @@ import analyse  # noqa: E402
 import assurance  # noqa: E402
 import evaluate  # noqa: E402
 import seed as seeds  # noqa: E402
+from bridge.eic.values import pack  # noqa: E402
 from bridge.registry import SKILLS  # noqa: E402
+
+from tests import test_eic_evidence as hand  # noqa: E402
+
+RUNNING = {"code": "the code", "workers": 3, "study seconds": 600}
 
 
 class Sheet:
@@ -50,7 +56,7 @@ class Stand:
     def post(self, url, body, timeout, skill="eic.request"):
         SKILLS[skill].inputs.model_validate(body)       # whatever EIC would refuse, its stand-ins refuse
         if skill == "eic.state":
-            return {"started from": "none", "requests": {"open": 0}, "examples": 0}
+            return {"started from": "none", "requests": {"open": 0}, "examples": 0, "running": RUNNING}
         self.log.append(body)
         if self.breaks is not None and len(self.log) > self.breaks:
             raise RuntimeError("500: broken")
@@ -222,7 +228,7 @@ class Runner(unittest.TestCase):
             self.assertEqual((sorted(places), {len(p) for p in places.values()}, held["settings"]["apart"]), (names, {1}, bool(more)))
             seen.append({next(iter(p)) for p in places.values()})
             self.assertFalse(any(name in place for name in names for place in seen[-1]))
-            self.assertTrue(all(s["start"] == {"started from": "none", "requests met": 0, "examples known": 0} for s in held["sessions"]))
+            self.assertTrue(all(s["start"] == {"running": RUNNING, "started from": "none", "requests met": 0, "examples known": 0} for s in held["sessions"]))
         self.assertEqual([len(s) for s in seen], [6, 1])
 
     def test_a_project_that_is_refused_stops_the_evaluation_before_it_begins(self):
@@ -232,6 +238,51 @@ class Runner(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate.main()
             self.assertFalse(Path(f"{folder}/x.json").exists())
+
+
+    def test_the_results_themselves_are_no_change(self):
+        """The first condition was recorded with one commit. Once its results were kept, the second one ran at another, and a run cut off could not go on."""
+        with TemporaryDirectory() as folder:
+            work = Path(folder) / "07_Workspace"
+            (work / "evaluation/results").mkdir(parents=True)
+            git = lambda *words: subprocess.run(["git", "-C", folder, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *words], check=True, capture_output=True)
+            keep = lambda message: (git("add", "-A"), git("commit", "-q", "-m", message))
+            (work / "eic.py").write_text("eic = 1\n")
+            (Path(folder) / "NEWS.md").write_text("Nothing yet\n")
+            git("init", "-q")
+            keep("Fix the protocol")
+            with patch.object(evaluate, "HERE", work / "evaluation"):
+                fixed = evaluate.commit()
+                self.assertRegex(fixed, "^[0-9a-f]{40}$")
+                (work / "evaluation/results/trained.json").write_text("{}")
+                self.assertEqual(evaluate.commit(), fixed)
+                keep("Keep the first results")
+                (Path(folder) / "NEWS.md").write_text("Something beside the workspace\n")
+                self.assertEqual(evaluate.commit(), fixed)
+                (work / "eic.py").write_text("eic = 2\n")
+                self.assertEqual(evaluate.commit(), fixed + " with changes")
+                keep("Change EIC")
+                self.assertNotIn(evaluate.commit(), (fixed, fixed + " with changes"))
+
+
+class Exported(hand.ByHand):
+    def test_nobody_is_recognised_in_the_experience_that_is_passed_on(self):
+        """The drafts held the rules word for word: whom to ring, at what number, above which reading."""
+        reading = ("var", "a")
+        ring = ("choose", ("less", ("const", 140), reading), ("const", "Ring Dr Kovacs on 0154 220 731"), ("const", "Nothing to do"))
+        examples = [(f"Mr Abernathy has {v} over {v // 2}. What now?", "Ring Dr Kovacs on 0154 220 731" if v > 140 else "Nothing to do") for v in range(100, 180, 7)]
+        self.method(ring, examples)
+        self.method(("add", ("mul", reading, ("const", 60)), ("const", 4711)), [(f"File {v} of drawer {v + 3} at Lindqvist's", str(60 * v + 4711)) for v in range(3, 15)])
+        for name, body in (("part1", ("add", ("var", "x"), ("const", 1))), ("part2", ("glue", ("var", "x"), ("const", "Kovacs")))):
+            self.state.add("operation", name=name, form=[["int"], "int"], body=[["x"], pack(body)], phrase="a part", uses=2, status="active")
+        self.method(("part2", ("glue", ("alone", ("var", "b")), ("const", ""))), [(f"Call {v} for {v + 2}", f"{v + 2}Kovacs") for v in range(3, 15)])
+        held = seeds.seed(next(Path(os.environ["EIC_STATE_DIR"]).rglob("state.sqlite3")))
+        said = json.dumps(held, ensure_ascii=False).lower()
+        for private in ("kovacs", "0154", "731", "abernathy", "lindqvist", "drawer", "140", "4711", "nothing to do"):
+            self.assertNotIn(private, said)
+        self.assertEqual([op["name"] for op in held["operations"]], ["part1"])
+        self.assertEqual(len(held["precedents"]), 2)
+        self.assertIn(["const", 60], held["precedents"][1]["program"][1])                      # sixty of something is a way of working it out
 
 
 class Seeds(unittest.TestCase):
@@ -301,6 +352,28 @@ class Analysis(unittest.TestCase):
             sessions.append(kind(f"yes{i}", right, self.batch(0.58) / 20, commonest=right / 20))
         self.assertFalse(find(sessions)["discovery"]["supported"])
 
+    def test_what_eic_could_already_do_is_not_discovery(self):
+        """Putting words in order or working out a written sum takes one operation that was there before the request."""
+        ready = [{**kind(f"ready{i}", 20), "steps": 1} for i in range(12)]
+        self.assertFalse(find(ready + [kind(f"none{i}", 0) for i in range(12)])["discovery"]["supported"])
+        found = find(ready + [{**kind(f"made{i}", 20), "steps": 5} for i in range(12)])["discovery"]
+        self.assertEqual((found["supported"], found["kinds with a method of one step"]), (True, 12))
+
+    def test_what_the_other_run_lost_is_no_gain(self):
+        """Fifteen sessions of the blank run broke off. They counted as nothing right, and experience seemed to have helped in every one of them."""
+        trained = [kind(str(i), 20 if i < 20 else 0, first=9.0) for i in range(40)]
+        same = [kind(str(i), 20 if i < 20 else 0, first=9.5) for i in range(40)]
+        broken = [{**s, "fresh": None, "seconds": None, "error": "RuntimeError: 500"} if 10 <= i < 25 else s for i, s in enumerate(same)]
+        found = find(trained, broken, trained)
+        self.assertEqual([found[q]["supported"] for q in ("experience", "speed", "independence")], [False, False, True])
+        self.assertEqual((found["experience"]["difference"] <= 0, found["experience"]["sessions from blank that broke off"]), (True, 15))
+        self.assertTrue(find(trained, same)["speed"]["supported"])                          # it was a little sooner in all twenty
+        nothing = find(trained, [{**s, "fresh": None, "seconds": None, "error": "RuntimeError: 500"} for s in same])["speed"]
+        self.assertEqual((nothing["supported"], nothing["median seconds from blank"]), (False, None))
+        few = [kind(str(i), 20 if i < 14 else 0) for i in range(40)]
+        self.assertTrue(find(trained, same, few)["independence"]["supported"])              # 14 of 20
+        self.assertFalse(find(trained, broken, few)["independence"]["supported"])           # 14 of what may have been 25
+
     def test_doing_better_with_time_is_not_correction(self):
         sessions = [{**run(Slow(0.4, 0.8), seed=i), "family": str(i)} for i in range(14)]
         self.assertGreater(sum(analyse.share(s, "after") - analyse.share(s, "before") for s in sessions), 3)
@@ -315,6 +388,11 @@ class Analysis(unittest.TestCase):
         self.assertTrue(all(s["before"] and not s["after"] and s["error"] for s in broken))
         found = find(fine + broken)["correction"]
         self.assertEqual((found["supported"], found["kinds"], found["sessions that broke off"]), (False, 26, 20))
+        early = [{**kind(f"early{i}", 12), "error": "RuntimeError: 500"} for i in range(8)]                         # broke off before the second set could be asked
+        never = [{**kind(f"never{i}", 0), "fresh": None, "error": "RuntimeError: 500"} for i in range(8)]
+        for lost in (early, never):
+            found = find(fine + lost)["correction"]
+            self.assertEqual((found["supported"], found["kinds"], found["sessions that broke off"]), (False, 14, 8))
 
     def test_an_answer_called_tested_has_to_be_right(self):
         good, bad = [kind(str(i), 20) for i in range(18)], [kind(str(i), 18 if i % 2 else 19) for i in range(18)]
@@ -402,6 +480,8 @@ class Assured(unittest.TestCase):
         self.held = json.loads((assurance.HERE / "split.json").read_text())["held_out"]
         (self.work / "bridge/eic/seed.json.gz").write_bytes(gzip.compress(json.dumps({"policy": {part: {"names": ["a"], "weights": [[1.0]]} for part in ("operations", "approaches")}}).encode()))
         (self.work / "bridge/eic/mind.py").write_text("mind = 1\n")
+        (self.work / "translator").mkdir()
+        (self.work / "translator/finite.py").write_text("finite = 1\n")
         for held in (patch.object(assurance, "HERE", self.work / "evaluation"), patch.object(assurance, "HOME", self.work), patch.object(analyse, "DRAWS", 400)):
             held.start()
             self.addCleanup(held.stop)
@@ -424,7 +504,7 @@ class Assured(unittest.TestCase):
         turned = assurance.hashlib.sha256(seeds.packed(seeds.mislead(json.loads(gzip.decompress(seed.read_bytes()))))).hexdigest()
         at = (datetime.now(timezone.utc) + timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
         for name, began in (("trained", seeds.name(seed)), ("blank", "none"), ("misled", turned)):
-            start = {"started from": began, "requests met": 0, "examples known": 0}
+            start = {"running": {**RUNNING, "code": assurance.fingerprint(self.work)}, "started from": began, "requests met": 0, "examples known": 0}
             held = {"settings": {**assurance.prescribed(name), "url": "x", "commit": self.commit, **settings}, "start": {**start, "at": at}, "summary": {"kinds": len(self.held)},
                     "sessions": [{**kind(f, right if name == "trained" else 0), "start": start} for f in self.held]}
             (self.results / f"{name}.json").write_text(json.dumps(held))
@@ -471,12 +551,29 @@ class Assured(unittest.TestCase):
         self.assertTrue(assurance.protocol_committed())
         marks = self.work / "evaluation/analyse.py"
         text = marks.read_text(encoding="utf-8")
-        self.assertIn("p < 0.01,", text)
-        marks.write_text(text.replace("p < 0.01,", "p < 0.5,"), encoding="utf-8")                  # an easier pass mark, afterwards
+        self.assertIn("p < 0.01 and", text)
+        marks.write_text(text.replace("p < 0.01 and", "p < 0.5 and"), encoding="utf-8")            # an easier pass mark, afterwards
         self.assertFalse(assurance.protocol_committed())
         self.commit = self.keep("Results and an easier mark in one commit")
         self.run_all()
         self.assertFalse(assurance.protocol_committed())                                            # that commit already held results
+
+    def test_every_run_has_to_have_met_the_same_eic(self):
+        """The commit was what the runner wrote down. The server may have been started from other code, or with fewer workers, for one of the runs."""
+        for change in ({"code": "f" * 64}, {"workers": 1}, {"study seconds": 0}, None):
+            self.run_all()
+            self.assertTrue(assurance.measured())
+            path = self.results / "blank.json"
+            held = json.loads(path.read_text())
+            held["start"]["running"] = {**held["start"]["running"], **change} if change else None
+            path.write_text(json.dumps(held))
+            self.assertEqual(assurance.measured(), {}, change)
+        self.run_all()
+        for path in self.results.glob("*.json"):                    # all alike, but made on other code than this
+            held = json.loads(path.read_text())
+            held["start"]["running"]["code"] = "f" * 64
+            path.write_text(json.dumps(held))
+        self.assertEqual(assurance.measured(), {})
 
     def test_a_later_version_of_eic_has_not_been_measured(self):
         self.run_all()
@@ -485,9 +582,15 @@ class Assured(unittest.TestCase):
         extra.write_text("more = 1\n")
         self.assertEqual(assurance.measured(), {})
         extra.unlink()
+        self.assertTrue(assurance.measured())
+        for part in ("bridge/eic/mind.py", "translator/finite.py"):             # one approach to searching calls the translator
+            before = (self.work / part).read_text()
+            (self.work / part).write_text("other = 2\n")
+            self.assertEqual(assurance.measured(), {}, part)
+            self.assertIn("EIC has changed since", assurance.standing())
+            (self.work / part).write_text(before)
+        self.assertTrue(assurance.measured())
         (self.work / "bridge/eic/mind.py").write_text("mind = 2\n")
-        self.assertEqual(assurance.measured(), {})
-        self.assertIn("EIC has changed since", assurance.standing())
         self.keep("A change after the measurement")
         self.assertEqual(assurance.measured(), {})
 

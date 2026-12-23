@@ -7,13 +7,14 @@ Run from 07_Workspace with python -m unittest discover -s tests -p test_eic_scal
 import random
 import unittest
 from decimal import Decimal
+from unittest.mock import Mock
 
 from at_once import Office
 from bridge.eic import cover, scales, second, tactics, understand as U  # noqa: F401  (tactics registers the ways of searching)
 from bridge.eic.language import attempt, bits, describe
 from bridge.eic.search import Goal, Solution, agree
 from bridge.eic.solve import Solver
-from bridge.eic.workers import rivals
+from bridge.eic.workers import LONG, rivals
 
 C = lambda x: ("const", x)
 V = lambda n: ("var", n)
@@ -103,6 +104,14 @@ class Simplest(unittest.TestCase):
         free = next(scales._grades(solver := Solver(), solver.node(goal([dict(r) for r in map(g.env, range(8))], g.out, "bool"))))
         self.assertLess(named.bits, free.bits)
 
+    def test_words_that_the_request_mentions_are_no_limits(self):
+        rows = [{"x": v} for v in (60, 101, 130, 144, 160, 190)]
+        g = goal(rows, ["normal" if r["x"] < 140 else "high" for r in rows], "str", consts=(("str", "high", 3), ("int", 140, 3), ("dec", Decimal("141.5"), 4)))
+        solver = Solver(only=["graded"])
+        found = solver.solve(g, 3)
+        self.assertEqual(solver.faults, [])
+        self.assertIn("140", str(found[0].expr))
+
     def test_numbers_stated_in_every_request(self):
         read = lambda say: U.stated(U.Meaning.learn([say.format(a, b) for a, b in ((3, 8), (14, 5), (77, 31), (6, 92), (45, 18))]))
         self.assertEqual([(k, str(v)) for k, v, _ in read("Tank {} holds {} litres. Is that above 0.9 of the rest?")], [("dec", "0.9")])
@@ -170,19 +179,21 @@ class Price(unittest.TestCase):
         self.assertEqual(kept.expr, ("mul", V("x"), C(2)))
         self.assertGreaterEqual(kept.bits, 0.85 * bits(kept.expr))
 
-    def test_the_weaker_the_rule_the_longer_the_search_for_others(self):
+    def test_the_weaker_or_longer_the_rule_the_longer_the_search_for_others(self):
         asked = []
 
         class Slow:
             def solve(self, goal, seconds, want):
                 asked.append((seconds, want))
                 return []
-        for g, size in ((self.goal, 12), (self.goal, self.goal.evidence() - 10), (self.goal, 400)):
+        plain = 0.5 * LONG
+        for size, evidence in ((plain, 90), (plain, plain + 10), (plain, plain - 5), (LONG + 80, 900), (9 * LONG, 9000)):
             rule = [Solution(C(1), size)]
-            self.assertIs(rivals(Slow(), g, rule, 9.0), rule)
-        (sure, less, least) = asked
+            self.assertIs(rivals(Slow(), Mock(evidence=lambda known=evidence: known), rule, 9.0), rule)
+        sure, less, least, long, longest = asked
         self.assertEqual(sure, (0.25, 3))
         self.assertTrue(sure[0] < less[0] < least[0] <= 2.5 and sure[1] < less[1] < least[1], asked)
+        self.assertTrue(sure[0] < long[0] < longest[0] <= 3.5, asked)                  # well supported, but perhaps a roundabout way of saying something short
 
 
 class Unsettled(unittest.TestCase):

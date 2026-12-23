@@ -9,14 +9,14 @@ from collections import Counter
 from functools import lru_cache
 from heapq import heappop, heappush
 from itertools import count, islice
-from math import log2
+from math import inf, log2
 from time import monotonic
 from weakref import WeakSet
 
 import numpy as np
 
-from .language import FAULTS, OPS, Steps, attempt, bits, build, children, evaluate, free, match, put, spots
-from .values import near, typeof, weight
+from .language import FAULTS, OPS, Steps, attempt, bits, build, children, constant_bits, evaluate, free, match, put, spots
+from .values import near, simplest, typeof, weight
 
 ENOUGH = [False]            # set while a search is under way, when whoever asked for it wants what there is so far
 
@@ -792,6 +792,70 @@ class Numeric:
         look(parts, 3, valid=whole)
         out.sort(key=lambda t: t[0])
         return out[:20]
+
+    def nearly(self, most=4):
+        """Expressions that one unknown constant turns into the target: [(price, expression, what to make of it, [(price, constant that would do)])].
+
+        The constant is worked out from the cases, so it can be any number and none has to be tried. A limit costs what it
+        takes to say between which two cases it lies.
+        """
+        pool, y = self.pools["int"], self.target
+        if not pool.size or self.known < 3 or (y == y[0]).all():
+            return []
+        rows, prices, ids = pool.everything()
+        held, round_ = {}, []
+
+        def note(way, name, make, fine, low, high=None):
+            """fine: the rows of this block it works for; low to high: the constants that would do."""
+            found = held.setdefault(way, [])
+            for i in np.nonzero(fine)[0][:most - len(found)]:
+                a, b = int(low[i]), int(low[i] if high is None else high[i])
+                found.append((int(price[i]) + self.price.get(name, OPS[name].bits), int(which[i]), make, a, b))
+
+        for s in range(0, len(rows), 40000):
+            X = rows[s:s + 40000, :self.known]
+            varied = (X != X[:, :1]).any(axis=1)
+            X, price, which = X[varied], prices[s:s + 40000][varied], ids[s:s + 40000][varied]
+            if not len(X):
+                continue
+            if self.wants == "bool":
+                yes, no = X[:, y == 1], X[:, y == 0]
+                top, bottom = yes.max(axis=1), yes.min(axis=1)
+                note("below", "less", lambda e, c: ("less", e, c), top < no.min(axis=1), top + 1, no.min(axis=1))
+                note("above", "less", lambda e, c: ("less", c, e), no.max(axis=1) < bottom, no.max(axis=1), bottom - 1)
+                note("equal", "same", lambda e, c: ("same", e, c), (top == bottom) & (no != top[:, None]).all(axis=1), top)
+                continue
+            gap, both = X - y, X + y
+            note("plus", "add", lambda e, c: ("add", e, c) if c[1] > 0 else ("sub", e, ("const", -c[1])), (gap == gap[:, :1]).all(axis=1) & (gap[:, 0] != 0), -gap[:, 0])
+            note("from", "sub", lambda e, c: ("sub", c, e), (both == both[:, :1]).all(axis=1), both[:, 0])
+            safe = np.where(X == 0, 1, X)
+            times = y // safe
+            note("times", "mul", lambda e, c: ("mul", e, c), ((X != 0) & (times * X == y)).all(axis=1) & (times == times[:, :1]).all(axis=1) & (abs(times[:, 0]) > 1), times[:, 0])
+            most_, least = int(y.max()), int(y.min())
+            note("at most", "lesser", lambda e, c: ("lesser", e, c), (np.minimum(X, most_) == y).all(axis=1) & (X > most_).any(axis=1), np.full(len(X), most_))
+            note("at least", "greater", lambda e, c: ("greater", e, c), (np.maximum(X, least) == y).all(axis=1) & (X < least).any(axis=1), np.full(len(X), least))
+            turn = np.gcd.reduce(gap - gap[:, :1], axis=1)              # what goes round comes back to the same place after so many
+            for i in np.nonzero(turn > most_ - least)[0][:most]:
+                every, start = int(turn[i]), 0 if most_ < turn[i] and least >= 0 else least
+                shift = int(-gap[i, 0] - start) % every
+                shift -= every if shift > every // 2 else 0
+                round_.append((int(price[i]) + self.price["rem"], int(which[i]), every, shift, start))
+            if least >= 0:
+                low, high = (X // (y + 1) + 1).max(axis=1), np.where(y > 0, X // np.where(y > 0, y, 1), CEILING).min(axis=1)
+                note("share", "quot", lambda e, c: ("quot", e, c), (X >= 0).all(axis=1) & (low <= high) & (high > 1), np.maximum(low, 2), high)
+        out = []
+        plus = lambda e, c: e if not c else ("add", e, ("const", c)) if c > 0 else ("sub", e, ("const", -c))
+        paid = lambda c: 4 + constant_bits(abs(c)) if c else 0
+        for price, i, every, shift, start in sorted(round_)[:most]:
+            e = self.write(("int", *pool.origin(i)))
+            turns = [every // k for k in range(1, 13) if every % k == 0 and every // k > int(y.max()) - int(y.min())]
+            out.append((price, e, lambda e, c, shift=shift, start=start: plus(("rem", plus(e, shift % c[1] if abs(shift) >= c[1] else shift), c), start), [(constant_bits(c) + paid(shift) + paid(start), c) for c in turns]))
+        for way, found in held.items():
+            for price, i, make, low, high in found:
+                fits = dict.fromkeys((simplest(low, high), low, high))
+                most_bits = log2(self.known + 1) + 1 if way in ("below", "above") else inf
+                out.append((price, self.write(("int", *pool.origin(i))), make, [(min(most_bits, constant_bits(c)), c) for c in fits if c is not None]))
+        return sorted(out, key=lambda t: t[0])
 
     def combine(self, limit=400):
         """Conditions that hold exactly on the target when joined by 'and' or 'or'."""

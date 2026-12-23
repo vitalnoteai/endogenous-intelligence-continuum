@@ -341,6 +341,11 @@ def _flat(xs):
     return tuple(x for row in xs for x in row)
 
 
+@op("changes", [(((L, "num"),), (L, "num"))], "the change from each item of {0} to the next", 6)
+def _changes(xs):
+    return tuple(number(b - a) for a, b in zip(xs, xs[1:]))
+
+
 @op("windows", [((LA, I), (L, LA))], "every run of {1} neighbours in {0}", 8)
 def _windows(xs, n):
     if n < 1 or len(xs) * min(n, len(xs)) > 4 * WIDE:
@@ -1024,6 +1029,11 @@ def _free(e, bound, out):
                     _free(a, bound, out)
             elif isinstance(a, tuple) and a and isinstance(a[0], str):
                 _free(a, bound, out)
+
+
+def steps_in(e):
+    """How many operations a program is made of. One, or none, means that EIC could already do this and only had to notice."""
+    return (e[0] not in ("var", "const", "fn")) + sum(map(steps_in, children(e)))
 
 
 def children(e):

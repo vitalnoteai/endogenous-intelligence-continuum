@@ -227,9 +227,9 @@ class Trust(unittest.TestCase):
         scope = trust.scope([n(i, "brine" if i % 2 else "whey") for i in range(12)])
         level = lambda told: trust.beyond(scope, told)[0]
         self.assertEqual(level(n(5, "whey")), 0)
-        self.assertEqual(level(n(27, "brine")), 0)                                  # every example had another number, so a new one is no news
-        self.assertEqual(level(n(777, "brine")), 0.5)                               # unless it is of quite another size
-        self.assertEqual(level(n(-3, "brine")), 0)                                  # they went down to 0, so nothing speaks for a limit there
+        self.assertEqual(level(n(12, "brine")), 0)                                  # every example had another number, so a new one is no news
+        self.assertEqual([level(n(v, "brine")) for v in (20, 27)], [0.5, 0.75])     # unless it lies so far out that chance hardly ever takes one there
+        self.assertEqual(level(n(-1, "brine")), 0.5)                                # the first number below 0 is news, however close
         self.assertIn("777 for “blend”, and the examples go from 0 to 11", trust.beyond(scope, n(777, "brine"))[1][0])
         self.assertEqual(level(n(5, "tar")), 0.5)                                   # two names kept coming back, and this is neither
         self.assertEqual(level(n(5, "whey", "and 5 parts of brine")), 1.0)          # a quantity where there never was one
@@ -240,7 +240,7 @@ class Trust(unittest.TestCase):
 
     def test_how_far_methods_reach_beyond_their_examples_is_learned_from_such_requests_only(self):
         """However well a method serves the requests it was made for, that says nothing about one unlike them."""
-        known, odd, new = (trust.facts(20, 100, 18, strange=s) for s in (0.0, 0.5, 1.0))
+        known, odd, far, new = (trust.facts(20, 100, 18, strange=s) for s in (0.0, *trust.LEVELS))
         often = trust.refit([(known, 1)] * 500)
         self.assertEqual([round(v, 9) for v in often[5:]], list(trust.START[5:]))
         self.assertGreater(trust.chance(often, known), 0.98)
@@ -248,7 +248,9 @@ class Trust(unittest.TestCase):
         self.assertGreater(trust.chance(trust.refit([(known, 1)] * 40 + [(new, 1)] * 40 + [(odd, 1)] * 40), new), 0.85)      # it may matter less than feared
         self.assertLess(trust.chance(trust.refit([(known, 1)] * 40 + [(odd, 0)] * 40), odd), 0.1)                             # or more
         self.assertLess(trust.chance(trust.refit([(known, 1)] * 40 + [(odd, 0)] * 40), new), 0.1)                             # and what lies further off is never safer
-        self.assertEqual(trust.refit([(known, 0)] * 40 + [(odd, 1)] * 40 + [(new, 1)] * 40)[5:], [1.0, 1.0])                  # being strange never counts in favour of an answer
+        self.assertEqual(trust.refit([(known, 0)] * 40 + [(odd, 1)] * 40 + [(new, 1)] * 40)[5:], [1.0] * 3)                  # being strange never counts in favour of an answer
+        wide = trust.refit([(known, 1)] * 40 + [(odd, 1)] * 40 + [(far, 0)] * 40)
+        self.assertTrue(trust.chance(wide, odd) > 0.9 and trust.chance(wide, far) < 0.55, wide[5:])                           # a little beyond says nothing about far beyond
         self.assertEqual(len(trust.refit([(known[:5], 1)] * 6)), len(trust.START))                                            # records from before this was measured still count
 
     def test_limits_on_the_weights_hold_without_distorting_the_rest(self):

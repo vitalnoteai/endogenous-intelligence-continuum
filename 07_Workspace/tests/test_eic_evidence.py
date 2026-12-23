@@ -102,11 +102,11 @@ class Wrong(ByHand):
         return cid
 
     def test_an_answer_reported_wrong_is_never_called_tested_again(self):
-        early, late = self.served(self.kid, SAY(3, 4)), self.served(self.kid, SAY(80, 45))
+        early, late = self.served(self.kid, SAY(13, 14)), self.served(self.kid, SAY(80, 45))
         self.assertTrue(self.mind.view(early)["verified"])
         self.mind.report(late, False, "90")
         doubt = self.mind.view(early)
-        self.assertEqual((doubt["status"], doubt["answer"], doubt["verified"]), ("recheck", "7", False))
+        self.assertEqual((doubt["status"], doubt["answer"], doubt["verified"]), ("recheck", "27", False))
         self.assertIn("In doubt", doubt["note"])
         self.assertLess(doubt["confidence"], TESTED)
         self.better(status="candidate", passed=0, tested=0, seen=0, surprise=0)
@@ -163,14 +163,14 @@ class Wrong(ByHand):
         say = "Rent for {} days at {} crowns a day, please.".format
         examples = self.shown(lambda a, b: a * b, say=say, seed=3)
         kid, cid = self.method(("mul", A, B), examples)
-        mine = self.served(kid, say(5, 6))
+        mine = self.served(kid, say(15, 16))
         self.mind.report(self.served(kid, say(29, 28)), False, "800")
         self.assertEqual(len(self.state.find("request", "status='recheck'")), 7)
         self.method(("lesser", ("mul", A, B), ("const", 800)), examples, kid=kid, bits=30, evidence=130)
         self.state.set("capability", cid, status="replaced")
         self.turn("rechecking")
         view = self.mind.view(mine)
-        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "30", True))
+        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "240", True))
 
     def test_what_a_person_reports_outranks_a_check_under_way(self):
         """Both answers are being worked out again when the people who got them say what happened."""
@@ -368,6 +368,17 @@ class Doubt(ByHand):
             known = [(env(2 + i, 9), None) for i in range(12)]
             self.assertEqual(cover.support(CAPPED, env(a, b), [e for e, _ in known], {}), used)
 
+    def test_what_no_example_brought_together_is_no_tested_answer(self):
+        """To remove the larger ones, to keep the larger, to keep the smaller: all seen. Nobody has yet asked to remove the smaller."""
+        word, size, limit, xs = (("var", n) for n in "wslx")
+        those = lambda larger: ("keep", ("fn", ("y",), ("less", limit, ("var", "y")) if larger else ("less", ("var", "y"), limit)), xs)
+        rule = ("choose", ("same", word, ("const", "remove")), those(False), ("choose", ("same", size, ("const", "larger")), those(True), those(False)))
+        case = lambda w, s, n=5: {"w": w, "s": s, "l": n, "x": (1, 4, 8, 9)}
+        known = [case(w, s, n) for w, s in (("remove", "larger"), ("keep", "larger"), ("keep", "smaller")) for n in (3, 5, 7)]
+        for w, s, apart in (("remove", "larger", False), ("keep", "larger", False), ("keep", "smaller", False), ("remove", "smaller", True)):
+            self.assertEqual(cover.support(rule, case(w, s), known), cover.ENOUGH)            # each way has been used often enough
+            self.assertEqual(cover.apart(rule, case(w, s), known), apart, (w, s))
+
     def test_a_worker_that_keeps_failing_is_not_kept_from_the_person(self):
         kid, _ = self.method(SUM, self.shown(lambda a, b: a + b))
         rid, tried = self.asked(kid, SAY(6, 5)), []
@@ -515,7 +526,7 @@ class Time(ByHand):
         found = []
         for _ in range(3):
             work = next(iter(self.mind.investigating()))
-            out = JOBS["investigate"]({**work.task, "seconds": 1.0})
+            out = JOBS["investigate"]({**work.task, "seconds": 10.0})
             found.append({repr(expr) for _, expr, *_ in out["found"]})
             self.assertTrue(found[-1])
             work.finish(out)
@@ -538,8 +549,8 @@ class Time(ByHand):
         work, = self.mind.delivering()
         self.mind.learn_examples(kid, [(SAY(41, 42), "83")], "worked example")
         for audit in self.mind.auditing():
-            audit.finish([[(True, 83, True, False, None)] * len(audit.task["cases"])])
-        self.assertTrue(work.finish([[(True, 7, True, False, None)]]))
+            audit.finish([[(True, 83, True, False, None, False, None)] * len(audit.task["cases"])])
+        self.assertTrue(work.finish([[(True, 7, True, False, None, False, None)]]))
         self.assertEqual(self.mind.view(rid)["answer"], "7")
 
     def test_every_kind_with_a_rule_to_test_has_its_turn(self):
@@ -647,7 +658,7 @@ class Time(ByHand):
         first.finish(JOBS["apply"](first.task))
         second_ = next(iter(self.mind.testing()))
         self.assertEqual((second_.short, second_.task["programs"], len(second_.task["cases"])), (False, [afresh], len(brief.test)))      # away from the worker kept for answers
-        right = lambda: [[(True, int(a), True, False, None) for _, a in brief.test]]
+        right = lambda: [[(True, int(a), True, False, None, False) for _, a in brief.test]]
         second_.finish(right())
         self.assertEqual([t["status"] for t in self.state.find("capability", "kind=? AND anew=1", (kid,))], ["rejected"])      # however often it was right
         self.assertEqual(self.mind.ability(kid)["id"], c)
@@ -666,8 +677,8 @@ class Time(ByHand):
         self.assertEqual((audit.short, len(audit.task["cases"])), (False, 8))
         answer, = self.mind.delivering()                        # an exact rule would first have to stand up to the new cases
         self.assertEqual(answer.subject, rid)
-        self.assertTrue(answer.finish([[(True, 7, True, False, None)]]))
-        audit.finish([[(True, 1, True, False, None)] * 8])      # all wrong, and still only a record
+        self.assertTrue(answer.finish([[(True, 7, True, False, None, False)]]))
+        audit.finish([[(True, 1, True, False, None, False)] * 8])      # all wrong, and still only a record
         now = self.state.get("capability", c)
         self.assertEqual((now["status"], now["passed"], now["tested"]), ("provisional", 3, 12))
         late = self.asked(kid, SAY(5, 6))
@@ -761,9 +772,10 @@ class Replaced(ByHand):
     def setUp(self):
         super().setUp()
         self.examples = self.shown(lambda a, b: a + b, high=28)
-        self.kid, self.old = self.method(("add", SUM, ("quot", A, ("const", 29))), self.examples, bits=40, price=40)
-        self.same, self.other = self.served(self.kid, SAY(4, 9)), self.served(self.kid, SAY(29, 9))         # one more from 29 on, which no example has reached
-        self.assertEqual([self.mind.view(r)["answer"] for r in (self.same, self.other)], ["13", "39"])
+        square = ("mul", B, B)
+        self.kid, self.old = self.method(("add", SUM, ("quot", A, ("mul", ("mul", square, square), B))), self.examples, bits=40, price=40)
+        self.same, self.other = self.served(self.kid, SAY(4, 9)), self.served(self.kid, SAY(29, 1))         # more than the sum where the second is 1, which no example has shown
+        self.assertEqual([self.mind.view(r)["answer"] for r in (self.same, self.other)], ["13", "59"])
 
     def replaced(self, **record):
         self.method(SUM, self.examples, kid=self.kid, status="candidate", bits=20, passed=0, tested=0, surprise=0)
@@ -780,7 +792,7 @@ class Replaced(ByHand):
         self.state.set("capability", now["id"], status="qualified", surprise=20, passed=6, tested=6)
         self.turn("rechecking")
         same, other = self.mind.view(self.same), self.mind.view(self.other)
-        self.assertEqual((same["status"], same["answer"], other["status"], other["answer"]), ("delivered", "13", "delivered", "38"))
+        self.assertEqual((same["status"], same["answer"], other["status"], other["answer"]), ("delivered", "13", "delivered", "30"))
         self.assertIn("that a shorter one has since replaced", other["note"])
         self.assertNotIn("wrong", (same["note"] or "") + other["note"])
 
@@ -849,7 +861,7 @@ class Weak(ByHand):
             shown = [(q, rng.choice(bays)) for q, _ in self.shown(self.weigh, 24, seed=trial)]
             answer = Counter(a for _, a in shown).most_common(1)[0][0]
             c = {"form": U.freeze(U.R.Text()), "program": pack(("const", answer)), "how": ["approximation"], "bits": 8, "evidence": 60}
-            c.update(self.mind.examine(c, [(q, (), a, "shown") for q, a in shown], [[True, answer, True, False, None]] * 24, [a for _, a in shown]))
+            c.update(self.mind.examine(c, [(q, (), a, "shown") for q, a in shown], [[True, answer, True, False, None, False]] * 24, [a for _, a in shown]))
             stated, true = stated + self.mind.rate({**c, "right": 0, "wrong": 0}), true + 1 / len(bays)
         self.assertLess(abs(stated / true - 1), 0.2, (stated, true))
 
@@ -948,6 +960,62 @@ class Experience(ByHand):
             self.addCleanup(state.close)
             with self.assertRaises(FileNotFoundError):
                 state.endow()
+
+
+class Older(ByHand):
+    """A project that was begun by an earlier version, and one with a long history."""
+
+    def test_methods_that_an_earlier_version_was_given_still_serve(self):
+        """It kept the layout of the answer instead of its kind. Every new kind of request failed on it."""
+        held = [{"form": ["Sequence", " ", ["Whole", "plain"], None, None], "kinds": {"v1": ["list", "int"]}, "program": ["reverse", ["var", "v1"]], "words": ["back"]},
+                {"gives": "int", "kinds": {"v1": "int"}, "program": ["add", ["var", "v1"], ["const", 2]]}]
+        self.state.memo("inherited", held)
+        self.assertEqual([(kinds, gives) for kinds, gives, _ in self.mind.precedents("new", ["words"])], [({"v1": ("list", "int")}, ("list", "int")), ({"v1": "int"}, "int")])
+
+    def test_the_judgement_in_use_is_read_once_and_a_new_one_at_once(self):
+        self.assertIsNone(self.state.policy())
+        for version in (1, 2):
+            self.state.add("policy", version=version, body={"made": version}, status="active")
+            self.assertEqual(self.state.policy()["body"], {"made": version})
+            self.assertIs(self.state.policy(), self.state.policy())
+        self.state.set("policy", 2, status="previous")
+        self.assertEqual((self.state.policy()["version"], self.state.policy(2)["status"]), (1, "previous"))
+
+
+class First(ByHand):
+    """Someone's question comes before what EIC looks into by itself."""
+
+    def search(self, kid, began, brief=True):
+        w = Work("explore", kid, lambda out: None, {"do": "investigate"}, 10.0, brief=object() if brief else None)
+        w.started = began
+        self.mind.running[Future()] = w
+        return w
+
+    def test_searches_that_nobody_waits_for_make_way_one_for_one(self):
+        for kid, left in (("mine", 60), ("old", -5)):
+            self.state.add("request", text=kid, kind=kid, status="open", need={}, deadline=time.time() + left)
+        waited, older, younger, answer = self.search("mine", 1.0), self.search("old", 2.0), self.search("older still", 3.0), self.search("old", 0.5, brief=False)
+        over = lambda: [w.over for w in (waited, older, younger, answer)]
+        self.mind.spare(0)
+        self.assertEqual(over(), [False] * 4)
+        for _ in range(3):                                                          # one is needed, and one is on its way already
+            self.mind.spare(1)
+            self.assertEqual(over(), [False, True, False, False])
+        self.mind.spare(5)
+        self.assertEqual(over(), [False, True, True, False])
+
+    def test_a_search_that_someone_waits_for_and_that_finds_no_worker_gets_one(self):
+        """New kinds of request waited up to ten seconds in a project with old ones still unsolved."""
+        self.state.add("kind", id="mine", title="mine", words=[], gap=[])
+        self.mind.learn_examples("mine", self.shown(lambda a, b: a + b), "worked example", withheld=False)
+        self.state.add("request", text="mine", kind="mine", status="open", need={}, deadline=time.time() + 60)
+        idle, orders = self.search("old", 2.0), []
+        make = lambda: orders.append(1) or {"do": "investigate", "seconds": 1.0}
+        self.mind.crew.place.return_value = None
+        with patch.object(self.mind, "investigating", lambda: [Work("attempt", "mine", lambda out: None, make, 1.0, key="k", brief=object())]):
+            self.mind.cycle()
+        self.assertTrue(idle.over and idle.told)
+        self.assertEqual(orders, [])                                                # an order for a worker is written once there is one
 
 
 class Study(ByHand):

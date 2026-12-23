@@ -5,7 +5,8 @@
 The folder holds one evaluate.py output per condition: trained.json is EIC as shipped, blank.json the
 same code starting without experience, misled.json the same code starting with nothing but a judgement
 that points the wrong way. A kind of request is the unit of evidence: twenty answers from one method
-are one finding. A session that broke off counts as the worst that could have happened, in every question.
+are one finding. A session that broke off counts as the worst that could have happened to the claim in question:
+as nothing right for the run that the claim is about, and as everything right for the run it is held against.
 """
 import argparse
 import json
@@ -35,8 +36,14 @@ def first(session, asked):
     return session["fresh"]["answers"] if session["fresh"] else [LOST] * asked if session["error"] else []
 
 
-def solved(run):
-    return {s["family"] for s in run["sessions"] if share(s) == 1}
+def lost(session):
+    """Did it break off before the first set of questions was through?"""
+    return bool(session["error"]) and not session["fresh"]
+
+
+def solved(run, against=False):
+    """The kinds with every answer right. against: this run is what another one is measured by, and is given what it lost."""
+    return {s["family"] for s in run["sessions"] if share(s) == 1 or against and lost(s)}
 
 
 def chance(differences, rng):
@@ -76,8 +83,8 @@ def ratio(picked):
 
 
 def paired(one, two):
-    """Share right per kind in two runs over the same kinds."""
-    other = {s["family"]: share(s) for s in two["sessions"]}
+    """Share right per kind in a run, less that in another over the same kinds. What the other one lost counts as right."""
+    other = {s["family"]: 1.0 if lost(s) else share(s) for s in two["sessions"]}
     return [share(s) - other[s["family"]] for s in one["sessions"] if s["family"] in other]
 
 
@@ -90,8 +97,11 @@ def analyse(runs):
 
     kinds = trained["sessions"]
     p = chance([share(s) - plain(s) for s in kinds], rng)
-    ask("discovery", "Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer?", "p < 0.01 across kinds, against the better of the two", p < 0.01,
-        p=round(p, 5), **{"share right": round(mean(map(share, kinds)), 4), "interval": interval([share(s) for s in kinds], rng), "copying or commonest": round(mean(map(plain, kinds)), 4),
+    made = [s for s in kinds if s.get("steps") is None or s["steps"] > 1]        # a method of one step was there before the request came, such as putting words in order
+    q = chance([share(s) - plain(s) for s in made], rng) if made else 1.0
+    ask("discovery", "Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer?",
+        "p < 0.01 across kinds, against the better of the two, and again without the kinds for which one operation it already had was the whole method", p < 0.01 and q < 0.01,
+        p=round(p, 5), **{"p without methods of one step": round(q, 5), "kinds with a method of one step": len(kinds) - len(made), "share right": round(mean(map(share, kinds)), 4), "interval": interval([share(s) for s in kinds], rng), "copying or commonest": round(mean(map(plain, kinds)), 4),
                           "kinds": len(kinds), "kinds with every answer right": len(solved(trained)), "sessions that broke off": sum(bool(s["error"]) for s in kinds)})
 
     # Only answers to the first set count here. A kind with mistakes is asked more often, and would weigh more than the others.
@@ -121,20 +131,26 @@ def analyse(runs):
         d = paired(trained, blank)
         p = chance(d, rng)
         ask("experience", "Does what it learned on other kinds of request help with new ones?", "more right than from a blank start, p < 0.025 across kinds", p < 0.025, p=round(p, 5),
-            difference=round(mean(d), 4), interval=interval(d, rng), **{"kinds solved with experience": len(solved(trained)), "kinds solved from blank": len(solved(blank))})
+            difference=round(mean(d), 4), interval=interval(d, rng), **{"kinds solved with experience": len(solved(trained)), "kinds solved from blank": len(solved(blank)),
+                                                                        "sessions from blank that broke off": sum(map(lost, blank["sessions"]))})
         began, both = {s["family"]: s for s in blank["sessions"]}, solved(trained) & solved(blank)
         pairs = [(s["seconds"], began[s["family"]]["seconds"]) for s in kinds if s["family"] in both]
         d = [log(max(b, 0.1) / max(t, 0.1)) for t, b in pairs]
+        d += [-max(map(abs, d), default=1.0)] * len({f for f in solved(trained) if lost(began.get(f, {"error": None}))})        # as much slower as any kind was faster
         p = chance(d, rng) if d else 1.0
         ask("speed", "Does it find a method sooner with that experience?", "p < 0.05 across the kinds that both solve", d and p < 0.05, p=round(p, 5), kinds=len(d),
-            **{"times faster": round(exp(mean(d)), 2) if d else None, "median seconds with experience": median(t for t, _ in pairs) if d else None, "median seconds from blank": median(b for _, b in pairs) if d else None})
+            **{"times faster": round(exp(mean(d)), 2) if d else None, "median seconds with experience": median(t for t, _ in pairs) if pairs else None,
+               "median seconds from blank": median(b for _, b in pairs) if pairs else None})
     if blank and misled:
         ask("independence", "Does it still find its way when its learned judgement points the wrong way?", "at least two thirds as many kinds solved as from a blank start",
-            len(solved(misled)) >= 2 / 3 * len(solved(blank)) and solved(misled), **{"kinds solved while misled": len(solved(misled)), "kinds solved from blank": len(solved(blank)),
-                                                                                    "difference in share right": round(mean(paired(misled, blank)), 4)})
+            len(solved(misled)) >= 2 / 3 * len(solved(blank, True)) and solved(misled), **{"kinds solved while misled": len(solved(misled)), "kinds solved from blank": len(solved(blank)),
+                                                                                          "sessions from blank that broke off": sum(map(lost, blank["sessions"])),
+                                                                                          "difference in share right": round(mean(paired(misled, blank)), 4)})
 
-    faulty = [s for s in kinds if s["before"]]
-    steps = [(share(s, "before"), share(s, "alone") if s["alone"] else share(s, "before"), share(s, "after")) for s in faulty]
+    # One that broke off before the second set could be asked may have had mistakes too. It counts as having lost by being told all that it had.
+    faulty = [s for s in kinds if s["before"] or s["error"] and share(s) < 1]
+    start = lambda s: share(s, "before") if s["before"] else 1.0 if lost(s) else share(s)
+    steps = [(start(s), share(s, "alone") if s["alone"] else start(s), share(s, "after")) for s in faulty]
     d = [(after - alone) - (alone - before) for before, alone, after in steps]
     p = chance(d, rng) if d else 1.0
     ask("correction", "After it is told which answers were right and wrong, does it do better on other requests of the same kind?",

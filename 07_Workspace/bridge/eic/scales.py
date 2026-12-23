@@ -8,7 +8,7 @@ good a guess. The ends of the range come along as rivals. Wherever they would gi
 knows that its examples do not settle the matter.
 """
 from decimal import Decimal
-from itertools import combinations, product
+from itertools import chain, combinations, product
 from math import log2
 from time import monotonic
 
@@ -16,35 +16,13 @@ import numpy as np
 
 from .inherited import places, quantities
 from .language import constant_bits
-from .search import Solution
+from .search import Numeric, Solution
 from .solve import resume, tactic
-from .values import weight
+from .values import simplest, tidy, weight
 
 HALF = ("const", Decimal("0.5"))
 ODD = 3.0           # bits: of the constants in rules that people make, about one in eight is no simple number
 SETTLED = 6.0       # bits: a number this much simpler than its range asks for is not there by chance, and leaves nothing open
-
-
-def tidy(x):
-    """A number as it would be written: whole if it is whole."""
-    x = Decimal(x)
-    return int(x) if x == x.to_integral_value() and abs(x) < 10 ** 15 else x.normalize()
-
-
-def simplest(low, high, above=False, below=False):
-    """The number with the fewest digits from low to high, as near to the middle as can be. above, below: the end itself will not do."""
-    low, high = Decimal(str(low)), Decimal(str(high))
-    inside = lambda x: (low < x if above else low <= x) and (x < high if below else x <= high)
-    if inside(Decimal(0)):
-        return 0
-    middle = (low + high) / 2
-    for place in range(max(abs(low), abs(high)).adjusted() + 1, max(abs(low), abs(high)).adjusted() - 26, -1):
-        step = Decimal(1).scaleb(place)
-        nearest = (middle / step).to_integral_value() * step
-        for x in (nearest, nearest - step, nearest + step):
-            if inside(x):
-                return tidy(x)
-    return None
 
 
 def about(low, high):
@@ -97,12 +75,12 @@ def _grades(solver, node):
                 for kind in ("int", "dec"):
                     items = bank.levels.get(kind, {}).get(price, ())
                     for values, expr in items[read.get((kind, price), 0):]:
-                        runs = _runs(values, bank.target, most)
+                        runs = stretches(values, bank.target, most)
                         if runs and len(runs) > 1:
                             order = tuple(sorted(range(len(values)), key=values.__getitem__))
                             if order not in orders:             # another amount with the same order says the same
                                 orders |= {order, order[::-1]}
-                                yield _by_stretches(goal, expr, runs, price + 6 + worth)
+                                yield by_stretches(goal, expr, runs, price + 6 + worth)
                     read[kind, price] = len(items)
                 yield None
             if bank.level >= top or bank.full:
@@ -111,7 +89,7 @@ def _grades(solver, node):
             return
 
 
-def _runs(values, target, most):
+def stretches(values, target, most):
     """[(lowest, highest, result)] in the order of this amount. None if equal amounts give different results, or the results change too often."""
     runs = []
     for i in sorted(range(len(target)), key=values.__getitem__):
@@ -125,7 +103,7 @@ def _runs(values, target, most):
     return runs
 
 
-def _by_stretches(goal, expr, runs, price):
+def by_stretches(goal, expr, runs, price):
     """The rule with the simplest limits between the stretches, and beside it the same rule with other limits that the examples allow."""
     gaps = [(a[1], b[0]) for a, b in zip(runs, runs[1:])]
     whole = all(type(x) is int for gap in gaps for x in gap)
@@ -148,7 +126,7 @@ def _by_stretches(goal, expr, runs, price):
 
     def middle(low, high):
         """(price, (a number, whether the stretch ends before it)). A number that the request mentions is likelier than one that it never does."""
-        named = [(max(1.0, p - 2), (v, not turned)) for _, v, p in goal.consts if low < v < high]
+        named = [(max(1.0, p - 2), (v, not turned)) for k, v, p in goal.consts if k in ("int", "dec") and low < v < high]
         a, b = simplest(low, high, above=True), simplest(low, high, below=True)
         free = (a, True) if constant_bits(a) <= constant_bits(b) - 4 * turned else (b, False)
         return min([(log2(goal.known + 1) + log2(len(set(goal.out))), free), *named], key=lambda t: t[0])
@@ -256,7 +234,52 @@ def _product(factors, low, high, wrap, extra):
 
 @tactic("straight_line", lambda g: g.kind in ("int", "dec") and g.known >= 4 and len(set(g.out)) > 3, "so much for each, and so much in any case")
 def straight_line(solver, node, deadline):
-    yield from resume(node, "straight_line", lambda: _lines(solver, node), deadline)
+    yield from resume(node, "straight_line", lambda: chain(_mostly(solver, node), _lines(solver, node)), deadline)
+
+
+def _mostly(solver, node, tries=300):
+    """Whole amounts weighed and added up, if that is right in more cases than chance allows. What holds in the others can then be looked for by itself.
+
+    The weights come from a few cases drawn at random, just enough to fix them. If other cases bear them out, those drawn were of the same sort.
+    """
+    goal, n, best = node.goal, node.goal.known, {}
+    names = [x for x in goal.names if goal.kinds[x] == "int" and len(set(goal.columns[x][:n])) > 1][:6]
+    enough = max(len(names) + 3, 0.35 * n)
+    if goal.kind != "int" or not names or n < enough:
+        return
+    xs, y = np.array([[float(v) for v in goal.columns[x][:n]] for x in names] + [[1.0] * n]).T, np.array([float(v) for v in goal.out])
+    if max(np.abs(xs).max(), np.abs(y).max()) > 1e9:
+        return
+    draw = np.random.default_rng(7)
+    for _ in range(5):
+        drawn = draw.permuted(np.tile(np.arange(n), (tries, 1)), axis=1)[:, :len(names) + 1]
+        table = xs[drawn]
+        fine = np.abs(np.linalg.det(table)) > 1e-6
+        exact = np.linalg.solve(table[fine], y[drawn][fine][:, :, None])[:, :, 0]
+        weights = np.round(exact)
+        for w in np.unique(weights[(np.abs(exact - weights) < 1e-5).all(axis=1) & (np.abs(weights) < 1e7).all(axis=1)], axis=0):
+            right = xs @ w == y
+            if right.sum() >= enough:
+                best[tuple(map(int, w))] = right
+        yield None
+    size = lambda w: sum(4 + (0 if abs(c) == 1 else 4 + constant_bits(abs(c))) + 2 * (k < len(names)) for k, c in enumerate(w) if c)
+    for w in sorted(best, key=lambda w: (-best[w].sum(), size(w)))[:2]:
+        rule = None
+        for c, x in sorted(zip(w, (*(("var", x) for x in names), None)), key=lambda t: (t[0] < 0, t[1] is None)):
+            part = const(abs(c)) if x is None else x if abs(c) == 1 else ("mul", x, const(abs(c)))
+            rule = rule if not c else (("add" if c > 0 else "sub"), rule or const(0), part) if rule or c < 0 else part
+        if rule is None:
+            continue
+        if best[w].all():
+            yield Solution(rule, size(w))
+            continue
+        column = tuple(int(v) for v in xs @ np.array(w, dtype=float))
+        for price, e, make, fits in Numeric([(rule, 8, column)], goal.out, n, "int").nearly():
+            yield ranked([(price + size(w) - 8 + paid, make(e, const(c))) for paid, c in fits])
+        share = float(best[w].mean())
+        node.memory["nearly"] = [(share, rule), *node.memory.get("nearly", ())][:8]
+        solver.lead(node, share)
+        yield None
 
 
 def _lines(solver, node):

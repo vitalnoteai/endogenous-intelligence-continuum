@@ -125,6 +125,31 @@ class Shares(TestCase):
         had = self.run_for(crew, [first, second], 100)
         self.assertLess(abs(had["a"] - had["b"]), 25, had)
 
+    def test_what_was_done_while_nobody_else_wanted_anything_is_held_against_no_one(self):
+        """A project had worked alone for an hour and rested. A new one began meanwhile, and the first came back to wait until the other had had an hour as well."""
+        for alone in (60, 3600):
+            crew = Crew(4, worker=Still)
+            old, new = Project(crew, "old", searches=4), Project(crew, "new", searches=4)
+            self.run_for(crew, [old], alone)
+            old.keys = []
+            self.run_for(crew, [old], 60)
+            self.run_for(crew, [old, new], 30)
+            old.keys = [f"again{i}" for i in range(4)]
+            had = self.run_for(crew, [old, new], 60)
+            self.assertLess(abs(had["old"] - had["new"]), 25, (alone, had))
+
+    def test_a_worker_that_gave_up_what_it_held_is_not_counted_on(self):
+        crew = Crew(3, worker=Still)
+        future = crew.submit({"seconds": 5.0}, "riddle", owner="a")
+        home = future.worker
+        self.now += 5
+        home.freed(home, {"seconds": 5.0, "worked": 5.0, "cut": False, "holds": ["riddle"]})
+        future.set_result({})
+        self.assertEqual(home.keys, {"riddle": 5.0})
+        crew.submit({"seconds": 5.0}, "riddle", owner="a")
+        home.freed(home, {"seconds": 5.0, "worked": 5.0, "cut": False, "holds": []})        # it had to make room, and this was the largest
+        self.assertEqual(dict(home.keys), {})
+
     def test_a_worker_that_was_started_anew_remembers_nothing(self):
         crew = Crew(3, worker=Still)
         future = crew.submit({"seconds": 5.0}, "riddle", owner="a")

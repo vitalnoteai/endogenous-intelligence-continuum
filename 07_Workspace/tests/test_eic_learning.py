@@ -55,6 +55,118 @@ class Mechanisms(unittest.TestCase):
         weight = [D(rng.randrange(80, 900)) / 10 for _ in range(28)]
         self.solve({"w": weight}, {"w": "dec"}, [min(D(4), tidy(float(x) * 0.075, 3)) for x in weight], "dec", {"measured_formula"})
 
+    def test_the_item_of_which_something_is_known(self):
+        """Who dislikes tea, which size is the first to hold 40 ml, who has the fastest pulse, on whose list is Ada: each took twenty seconds or more by guessing conditions."""
+        rng, words = random.Random(8), ("tea", "ice", "rain", "jazz", "snow", "maths")
+        names = ("Ada", "Ben", "Cleo", "Dan", "Eve", "Finn", "Gus", "Hana")
+        texts, asked, sizes, needed, pulses, lists, sought = [], [], [], [], [], [], []
+        for _ in range(28):
+            said = [(n, *rng.choice((("likes",), ("cannot", "stand"), ("dreams", "of"))), w) for n, w in zip(rng.sample(names, 6), rng.sample(words, 6))]
+            texts.append(tuple(said))
+            asked.append(rng.choice(said)[1:])
+            volumes = sorted(rng.sample(range(5, 100), 5))
+            sizes.append(tuple(zip(rng.sample(names, 5), volumes)))
+            needed.append(rng.randrange(1, volumes[-1]))
+            pulses.append(tuple(zip(rng.sample(names, 5), rng.sample(range(50, 140), 5))))
+            shared = rng.sample(names, 8)
+            lists.append(tuple(tuple(shared[i:i + 2]) for i in range(0, 8, 2)))
+            sought.append(rng.choice(shared))
+        S, pairs = "str", ("list", ("tup", "str", "int"))
+        only = {"look_up"}
+        self.solve({"t": texts, "q": asked}, {"t": ("list", ("list", S)), "q": ("list", S)}, [next(s[0] for s in t if s[1:] == q) for t, q in zip(texts, asked)], S, only, 2)
+        self.solve({"s": sizes, "n": needed}, {"s": pairs, "n": "int"}, [next(name for name, v in s if v > n) for s, n in zip(sizes, needed)], S, only, 2)
+        self.solve({"p": pulses}, {"p": pairs}, [max(p, key=lambda t: t[1])[0] for p in pulses], S, only, 2)
+        self.solve({"l": lists, "w": sought}, {"l": ("list", ("list", S)), "w": S}, [next(x[-1] for x in xs if w in x) for xs, w in zip(lists, sought)], S, only, 2)
+
+    def test_which_how_many_and_how_much_of_them(self):
+        """The result does not say which items counted, so no search could learn it item by item. The limit is in the request or in none."""
+        rng, names = random.Random(5), ("Ada", "Ben", "Cleo", "Dan", "Eve", "Finn", "Gus", "Hana")
+        sizes = [rng.randrange(4, 8) for _ in range(28)]
+        warm = [tuple(D(rng.randrange(360, 405)) / 10 for _ in range(k)) for k in sizes]
+        pulse = [tuple(rng.randrange(40, 140) for _ in range(k)) for k in sizes]
+        people = [tuple(rng.sample(names, k)) for k in sizes]
+        amounts = [tuple(rng.randrange(5, 60) * 10 for _ in range(k)) for k in sizes]
+        drinks = [tuple(rng.choice(("tea", "water", "juice")) for _ in range(k)) for k in sizes]
+        limit, meant = [rng.randrange(60, 110) for _ in sizes], [rng.choice(d) for d in drinks]
+        here = [tuple(rng.sample(p, rng.randrange(1, 4))) for p in people]
+        whole, words, only = ("list", "int"), ("list", "str"), {"of_those"}
+        fever = self.solve({"t": warm}, {"t": ("list", "dec")}, [sum(x >= 38 for x in t) for t in warm], "int", only, 2)
+        self.assertEqual(attempt(fever, {"t": (D("37.4"), D("38.6"), D("39.9"), D("36.2"))}), (True, 2))
+        self.solve({"p": pulse}, {"p": whole}, [sum(x < 60 or x > 100 for x in p) for p in pulse], "int", only, 2)                  # out of the ordinary
+        rough = [tuple(x // 10 * 10 for x in p) for p in pulse]
+        self.solve({"p": rough}, {"p": whole}, [sum(abs(b - a) > 25 for a, b in zip(p, p[1:])) for p in rough], "int", only, 2)      # it jumped
+        self.solve({"p": pulse, "n": limit}, {"p": whole, "n": "int"}, [sum(x > n for x in p) for p, n in zip(pulse, limit)], "int", only, 2)
+        self.solve({"a": amounts, "d": drinks, "w": meant}, {"a": whole, "d": words, "w": "str"},
+                   [sum(x for x, y in zip(a, d) if y == w) for a, d, w in zip(amounts, drinks, meant)], "int", only, 2)
+        self.solve({"n": people, "p": pulse, "m": limit}, {"n": words, "p": whole, "m": "int"},
+                   [tuple(n for n, x in zip(ns, p) if x > m) for ns, p, m in zip(people, pulse, limit)], words, only, 2)
+        self.solve({"n": people, "p": pulse}, {"n": words, "p": whole}, [tuple(n for n, x in zip(ns, p) if x >= 100) for ns, p in zip(people, pulse)], words, only, 2)
+        self.solve({"n": people, "h": here}, {"n": words, "h": words}, [tuple(n for n in ns if n not in h) for ns, h in zip(people, here)], words, only, 2)
+
+    def test_a_number_that_no_request_mentions_follows_from_the_examples(self):
+        """A flat charge, a ceiling, the hours of a day: found as what is missing between something known and the result. None of them has to be tried."""
+        rng = random.Random(3)
+        a, b = ([rng.randrange(1, 40) for _ in range(20)] for _ in range(2))
+        columns, kinds, only = {"a": a, "b": b}, {"a": "int", "b": "int"}, {"calculate"}
+        for rule in (lambda x, y: x * y + 137, lambda x, y: min(x * y, 385), lambda x, y: (5 * x + y) % 23, lambda x, y: (x + y) // 7, lambda x, y: 911 - x * y, lambda x, y: 173 * (x + y)):
+            found = self.solve(columns, kinds, [rule(x, y) for x, y in zip(a, b)], "int", only, 3)
+            self.assertEqual([attempt(found, {"a": x, "b": y})[1] for x, y in ((3, 31), (38, 39))], [rule(3, 31), rule(38, 39)])
+        self.solve(columns, kinds, [x * y - x > 377 for x, y in zip(a, b)], "bool", only, 3)
+
+    def test_a_time_of_day_is_taken_apart(self):
+        """When does it end that starts at 21:40 and takes 200 minutes? The minutes come first, and the hour makes use of what they needed."""
+        rng = random.Random(6)
+        start, minute, takes = [rng.randrange(24) for _ in range(28)], [rng.randrange(60) for _ in range(28)], [15 * rng.randrange(1, 20) for _ in range(28)]
+        out = [((h * 60 + m + t) // 60 % 24, (m + t) % 60) for h, m, t in zip(start, minute, takes)]
+        found = self.solve({"h": start, "m": minute, "t": takes}, dict.fromkeys("hmt", "int"), out, ("list", "int"), {"part_by_part", "calculate"}, 12)
+        self.assertEqual(attempt(found, {"h": 21, "m": 40, "t": 200}), (True, (1, 0)))
+
+    def test_what_lies_beside_the_thing_in_focus_is_soon_thought_of(self):
+        """A cell is infected if it was, or if a neighbour was. Three quantities have to come together to say "its neighbours"."""
+        rng = random.Random(9)
+        tables = [tuple(tuple(int(rng.random() < 0.15) for _ in range(6)) for _ in range(5)) for _ in range(40)]
+        rows, places = [rng.randrange(5) for _ in tables], [rng.randrange(6) for _ in tables]
+        cells = [t[i][j] for t, i, j in zip(tables, rows, places)]
+        beside = [sum(t[r][c] for r in range(max(0, i - 1), min(5, i + 2)) for c in range(max(0, j - 1), min(6, j + 2))) for t, i, j in zip(tables, rows, places)]
+        self.solve({"g": tables, "i": rows, "j": places, "x": cells}, {"g": ("list", ("list", "int")), "i": "int", "j": "int", "x": "int"},
+                   [int(n > 0) for n in beside], "int", None, 6)
+
+    def test_who_comes_next_in_a_row_that_starts_again(self):
+        rng, names = random.Random(12), ("Ada", "Ben", "Cleo", "Dan", "Eve", "Finn", "Gus", "Hana")
+        rota = [tuple(rng.sample(names, rng.randrange(3, 8))) for _ in range(28)]
+        now = [rng.choice(r) for r in rota]
+        after = [r[(r.index(x) + 1) % len(r)] for r, x in zip(rota, now)]
+        found = self.solve({"r": rota, "x": now}, {"r": ("list", "str"), "x": "str"}, after, "str", {"compose"}, 2)
+        self.assertEqual(attempt(found, {"r": ("Ada", "Ben", "Cleo"), "x": "Cleo"}), (True, "Ada"))
+
+    def test_what_goes_round_and_starts_again(self):
+        """The hour on a clock face, and how long a night shift is. In most cases it is a plain difference, and in the others the day has started again."""
+        rng = random.Random(13)
+        hours = [*range(24), 0, 12, 11, 23]
+        rng.shuffle(hours)
+        face = self.solve({"h": hours}, {"h": "int"}, [(h + 11) % 12 + 1 for h in hours], "int", {"calculate"}, 2)
+        self.assertEqual([attempt(face, {"h": h})[1] for h in (0, 1, 12, 13)], [12, 1, 12, 1])
+        start, takes = [rng.randrange(1440) for _ in range(28)], [rng.randrange(30, 1200) for _ in range(28)]
+        end = [(s + t) % 1440 for s, t in zip(start, takes)]
+        columns = {"a": [s // 60 for s in start], "b": [s % 60 for s in start], "c": [e // 60 for e in end], "d": [e % 60 for e in end]}
+        self.solve(columns, dict.fromkeys("abcd", "int"), takes, "int", {"straight_line"}, 3)
+
+    def test_two_things_decide_the_order(self):
+        """Seen by urgency, and among equals whoever has waited longest."""
+        rng, names = random.Random(14), ("Ada", "Ben", "Cleo", "Dan", "Eve", "Finn", "Gus", "Hana")
+        people = [tuple(rng.sample(names, 5)) for _ in range(28)]
+        urgent, waited = [tuple(rng.randrange(1, 4) for _ in range(5)) for _ in people], [tuple(rng.sample(range(5, 120), 5)) for _ in people]
+        out = [tuple(n for _, _, n in sorted(zip(u, (-w for w in ws), ns))) for ns, u, ws in zip(people, urgent, waited)]
+        self.solve({"n": people, "u": urgent, "w": waited}, {"n": ("list", "str"), "u": ("list", "int"), "w": ("list", "int")}, out, ("list", "str"), {"arrange"}, 4)
+
+    def test_added_up_for_each_of_them(self):
+        """Orders of the same thing are put together. One search inside another goes through its own items, which must not take the name of the outer one's."""
+        rng, things = random.Random(15), ("milk", "bread", "eggs")
+        what = [tuple(rng.choice(things) for _ in range(rng.randrange(3, 7))) for _ in range(28)]
+        many = [tuple(rng.randrange(1, 9) for _ in w) for w in what]
+        out = [tuple((sum(m for m, y in zip(ms, w) if y == x), x) for x in dict.fromkeys(w)) for w, ms in zip(what, many)]
+        self.solve({"w": what, "m": many}, {"w": ("list", "str"), "m": ("list", "int")}, out, ("list", ("tup", "int", "str")), {"each", "part_by_part", "compose", "of_those"}, 6)
+
     def test_a_decay_curve(self):
         hours = [D(x) / 2 for x in range(1, 25, 2)]
         self.solve({"t": hours}, {"t": "dec"}, [tidy(12 * math.exp(-0.3 * float(x))) for x in hours], "dec", {"scalar_law"})
@@ -278,6 +390,28 @@ class Precedent(unittest.TestCase):
                          [(("const", 9), ("approximation",), 0.75), (total, ("approximation",), 0.25)])          # a rule that is hardly ever right is not mentioned
         solver, rare = Solver(), Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [x + y for x, y in zip(a, b)], "int")
         self.assertEqual(precedent.closest(solver, rare), [])           # there is no commonest answer
+
+    def test_a_part_of_the_problem_is_only_solved_by_what_is_shorter_than_the_whole(self):
+        """The first rule for the whole explains every part as well. While it passed for the answer to them, a shorter one was never put together."""
+        rng = random.Random(2)
+        rows = [(rng.randint(2, 30), rng.choice(("minutes", "hours"))) for _ in range(16)]
+        whole = Goal(("n", "u"), {"n": "int", "u": "str"}, {"n": [n for n, _ in rows], "u": [u for _, u in rows]}, [n * {"minutes": 60, "hours": 3600}[u] for n, u in rows], "int")
+        n, letters = ("var", "n"), ("count", ("var", "u"))
+        roundabout = ("mul", n, ("sub", ("const", 12450), ("mul", letters, ("const", 1770))))              # what the length of the word happens to give
+        self.assertTrue(whole.holds(roundabout)[0])
+        solver = Solver()
+        solver.node(whole).solutions.append(search.Solution(roundabout, 166.0, ("measured_formula",)))
+        found, end = solver.node(whole).solutions, time.monotonic() + 15
+        while min(s.bits for s in found) >= 80 and time.monotonic() < end:
+            solver.solve(whole, 0.5, want=len(found) + 1)
+        self.assertEqual(solver.faults, [])
+        self.assertLess(min(s.bits for s in found), 80)
+        hours = Goal(("n", "u"), {"n": "int", "u": "str"}, {"n": [2, 5, 9, 11], "u": ["hours"] * 4}, [7200, 18000, 32400, 39600], "int")
+        solver.node(hours).solutions.append(search.Solution(roundabout, 166.0, ("adapt",)))
+        solver.depth, solver.roof = 1, 100.0
+        self.assertEqual({s.bits < 95 for s in solver.solve(hours, 3)}, {True})
+        solver.roof = 6.0
+        self.assertEqual(solver.solve(hours, 0.3), [])
 
     def test_a_found_rule_keeps_only_what_the_cases_need(self):
         goal = self.goal(lambda s, k: s[:k] if k > 3 else s[::-1])
@@ -539,7 +673,7 @@ class Judgement(unittest.TestCase):
                 yield search.Solution(double, 10)
 
         def brief(solver, node, deadline):
-            if deadline - time.monotonic() > 0.015:
+            if deadline - time.monotonic() > 0.01:
                 yield search.Solution(double, 10)
 
         def silent(solver, node, deadline):

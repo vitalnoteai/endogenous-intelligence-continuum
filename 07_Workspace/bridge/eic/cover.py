@@ -9,9 +9,15 @@ A question such as "is it minutes?" has a second trap. If hours was the only oth
 for all others is really the way for hours, and a rule that sends days along it knows nothing about days.
 Only different words that took this way with success show that it is open to any.
 
+A rule may also leave two ways apart that nothing has brought together. "Remove" goes one way and "keep" another, and
+of those to keep it matters whether the smaller or the larger are meant. If nobody has yet asked to remove the smaller
+ones, no case has shown the way for "remove" what to do with them, whatever it says about them.
+
 Two more things pass in silence. A limit tells the amounts below it from those above, and says nothing about an
 amount further out than any so far: "severe up to 8, moderate from there on" was never asked about a 15. And a
 ranking has to put equals in some order. If that decides the answer, and no known case turned on it, it is a guess.
+The same goes for the largest of several pairs, "58 hours, Ann" and "58 hours, Dora", where the name breaks the tie,
+and for whatever takes the first of those it finds, if so far there never was more than one to find.
 """
 from collections import defaultdict
 from decimal import Decimal
@@ -21,6 +27,7 @@ from .language import OPS, SPECIAL, attempt, children, free, substitute, with_ch
 from .steps import exact, parse
 
 ENOUGH = 2              # known cases that must have used a part before it counts as tried
+LATE = -1
 TAKEN = []              # forks taken by the program running now. A worker runs one at a time.
 
 
@@ -45,6 +52,29 @@ def _noted(payload, args, library):
 
 
 SPECIAL["noted"] = _noted
+
+
+def _turned(name, args, library):
+    """The largest, the smallest, or all in order, with those that begin alike in the opposite order. For anything but records it changes nothing.
+    Whatever takes the first of several that are alike takes the last of them instead."""
+    items, *sought = args
+    if name in ENDS:
+        return OPS[ENDS[name]].run(items)
+    if name == "where":
+        return items.rindex(*sought) if isinstance(items, str) else len(items) - 1 - items[::-1].index(*sought)
+    if name == "lookup":
+        return OPS["lookup"].run(items[::-1], *sought)
+    if not items or not all(isinstance(x, tuple) and x for x in items):
+        return OPS[name].run(items)
+    if name == "sort":
+        return tuple(sorted(sorted(items, reverse=True), key=lambda x: x[0]))
+    best = OPS[name].run([x[0] for x in items])
+    return OPS["smallest" if name == "largest" else "largest"].run([x for x in items if x[0] == best])
+
+
+SPECIAL["turned"] = _turned
+ENDS = {"first": "last", "last": "first"}
+RANKED = ("largest", "smallest", "sort", "where", "lookup", *ENDS)
 
 
 def marked(expr, library):
@@ -74,7 +104,8 @@ def marked(expr, library):
             return (head, e[1], kids[0], note(e, "each step", kids[1], known=frozenset(k for k, _ in e[1])))
         return with_children(e, kids)
 
-    program, parts = go(expr), {name: (names, go(body)) for name, (names, body) in (library or {}).items()}
+    # A rule whose answer is yes or no is a question from top to bottom, and its limits decide just as those inside a choice do.
+    program, parts = limits(go(expr)), {name: (names, go(body)) for name, (names, body) in (library or {}).items()}
     return program, parts
 
 
@@ -86,22 +117,32 @@ def compared(e):
 
 
 def turned(expr, library=None):
-    """The same program and library, but in every ranking the last of equals goes first. None if nothing is ranked."""
-    met = []
+    """The same program and library once for every place that puts equals in some order, and there the last of them goes first."""
+    library, out = library or {}, []
 
-    def go(e):
-        kids = [go(k) for k in children(e)]
+    def other(e):
+        if e[0] in RANKED:
+            return ("turned", e[0], *children(e))
         if e[0] not in ("most", "least", "order"):
-            return with_children(e, kids)
-        (_, names, body), items = kids
+            return None
+        (_, names, body), items = children(e)
         if len(names) > 1 and set(names) & set(free(items)):
-            return with_children(e, kids)
-        met.append(e)
+            return None
         place = {n: ("sub", ("sub", ("count", items), ("const", 1)), ("var", n)) for n in names[1:]}      # counted from the other end now
         return (e[0], ("fn", names, substitute(body, place)), ("reverse", items))
 
-    program, parts = go(expr), {name: (names, go(body)) for name, (names, body) in (library or {}).items()}
-    return (program, parts) if met else None
+    def each(e):
+        """The expression with one such place turned, for every one of them."""
+        new = other(e)
+        if new is not None:
+            yield new
+        kids = list(children(e))
+        for i, k in enumerate(kids):
+            yield from (with_children(e, [*kids[:i], one, *kids[i + 1:]]) for one in each(k))
+
+    out += [(one, library) for one in each(expr)]
+    out += [(expr, {**library, name: (names, one)}) for name, (names, body) in library.items() for one in each(body)]
+    return out
 
 
 def forked(expr, library=None):
@@ -109,13 +150,46 @@ def forked(expr, library=None):
     todo, met = [expr], set()
     while todo:
         e = todo.pop()
-        if e[0] in ("lesser", "greater", "size_of", "rem", "choose", "both", "some", "carry_out", "most", "least", "order") or compared(e) is not None:
+        if e[0] in ("lesser", "greater", "size_of", "rem", "choose", "both", "some", "less", "carry_out", "most", "least", "order", *RANKED) or compared(e) is not None:
             return True
         if e[0] in (library or {}) and e[0] not in met:
             met.add(e[0])
             todo.append(library[e[0]][1])
         todo += children(e)
     return False
+
+
+def _questions(e, names):
+    """Every question about the case itself that decides between two ways through a program."""
+    own = [e[1]] if e[0] == "choose" and set(free(e[1])) <= names else []
+    return [*own, *(q for k in children(e) for q in _questions(k, names))]
+
+
+def _path(e, env, library):
+    """The questions about the case itself that led to its answer, each with how it came out."""
+    met = {}
+    if e[0] == "choose" and set(free(e[1])) <= set(env):
+        ok, yes = attempt(e[1], env, library)
+        if ok:
+            return {e[1]: yes, **_path(e[1], env, library), **_path(e[2] if yes else e[3], env, library)}
+    for k in children(e):
+        met |= _path(k, env, library)
+    return met
+
+
+def apart(expr, env, known, library=None, seconds=1.0):
+    """Does this case bring together what no known case did, though each of it matters on some way through the program?"""
+    every, end = set(_questions(expr, set(env))), monotonic() + seconds
+    if len(every) < 2:
+        return False
+    path = _path(expr, env, library)
+    rest = {q: yes for q in every - set(path) for ok, yes in [attempt(q, env, library)] if ok}
+    for case in known:
+        if not rest or monotonic() > end:
+            return False
+        if path.items() <= _path(expr, case, library).items():
+            rest = {q: yes for q, yes in rest.items() if attempt(q, case, library) != (True, yes)}
+    return bool(rest)
 
 
 def _taken(program, env, library):
@@ -128,27 +202,27 @@ def _taken(program, env, library):
 
 
 def support(expr, env, known, library=None, seconds=3.0):
-    """How many known cases used the least used of all parts this case needs, counted until ENOUGH is certain. None if that cannot be said."""
+    """How many known cases used the least used of all parts this case needs, counted until ENOUGH is certain. None if that is no question, LATE if there was no time to tell."""
     if expr[0] == "like_these" or not forked(expr, library):
         return None                                     # learned anew for each case, or only one way through
     program, parts = marked(expr, library)
     other = lambda way: isinstance(way, tuple) and way[:1] == ("unlike",)
     far = lambda way: isinstance(way, tuple) and way[:1] == ("far",)
-    taken, end, swapped = _taken(program, env, parts), monotonic() + seconds, turned(expr, library)
-    open_ = lambda case: swapped is not None and attempt(swapped[0], case, swapped[1], 400000) != attempt(expr, case, library, 400000)
+    taken, end = _taken(program, env, parts), monotonic() + seconds
+    differs = lambda one, case: attempt(one[0], case, one[1], 400000) != attempt(expr, case, library, 400000)
+    swapped = {("equals", i): one for i, one in enumerate(turned(expr, library)) if differs(one, env)}      # where the order of equals decides this very case
     needs, new = {way: 0 for way in taken if not other(way[1]) and not far(way[1])}, {way for way in taken if other(way[1])}         # new: not yet met in a known case
     outer = {way for way in taken if far(way[1])}       # amounts further from a limit than any so far
-    if open_(env):
-        needs["equals"] = 0
+    needs |= dict.fromkeys(swapped, 0)
     unlike = defaultdict(set)                           # by question: what else it was asked about when the answer was no
     for case in known:
         new = {way for way in new if len(unlike[way[0]]) <= ENOUGH}
         if min(needs.values(), default=ENOUGH) >= ENOUGH and not new and not outer:
             break
         if monotonic() > end:
-            return None
-        if needs.get("equals", ENOUGH) < ENOUGH and open_(case):
-            needs["equals"] += 1
+            return LATE
+        for place, one in swapped.items():
+            needs[place] += needs[place] < ENOUGH and differs(one, case)
         for way in _taken(program, case, parts):
             if way in needs:
                 needs[way] += 1

@@ -86,9 +86,9 @@ def sheets(family, a):
 
 
 def standing(url, project):
-    """What EIC says this project started from, and what it has met so far."""
+    """What EIC says is running there, what this project started from, and what it has met so far."""
     inside = post(url, {"project": project}, 60, "eic.state")
-    return {"started from": inside["started from"], "requests met": sum(inside["requests"].values()), "examples known": inside["examples"]}
+    return {"running": inside["running"], "started from": inside["started from"], "requests met": sum(inside["requests"].values()), "examples known": inside["examples"]}
 
 
 UNHEARD = {"examples": 0, "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0, "error": None}
@@ -145,6 +145,7 @@ def session(family, a, project=None):
             out["delivered"], out["first"] = True, bool(right(data, opening, view["answer"]))
             out["verified"], out["confidence"] = view["verified"], view["confidence"]
             out["method"] = str((view["basis"] or {}).get("method", (view["basis"] or {}).get("skill")))[:400]
+            out["steps"] = (view["basis"] or {}).get("steps")
         # The opening request may be the one its method cannot handle. The others are asked all the same, unless it turns out to have nothing for them either.
         out["fresh"] = score(fresh, ids, patience=0 if out["delivered"] else 2)
         if out["fresh"]:
@@ -176,9 +177,9 @@ def session(family, a, project=None):
 
 
 def commit():
-    """The commit this workspace is at, and whether it has been changed since."""
-    ask = lambda *words: subprocess.run(["git", "-C", str(HERE.parent), *words], capture_output=True, text=True).stdout.strip()
-    return ask("rev-parse", "HEAD") + (" with changes" if ask("status", "--porcelain", "--", ".") else "")
+    """The last commit that changed this workspace, and whether it has been changed since. The results themselves are no change."""
+    ask = lambda *words: subprocess.run(["git", "-C", str(HERE.parent), *words, "--", ".", ":(exclude)evaluation/results"], capture_output=True, text=True).stdout.strip()
+    return ask("log", "-1", "--format=%H") + (" with changes" if ask("status", "--porcelain") else "")
 
 
 def gym():

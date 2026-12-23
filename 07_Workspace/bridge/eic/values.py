@@ -150,3 +150,25 @@ def word(kind):
             return "table" if isinstance(kind[1], tuple) and kind[1][0] == "list" else f"list of {word(kind[1])}s"
         return "(" + ", ".join(word(k) for k in kind[1:]) + ")"
     return names.get(kind, str(kind))
+
+
+def tidy(x):
+    """A number as it would be written: whole if it is whole."""
+    x = Decimal(x)
+    return int(x) if x == x.to_integral_value() and abs(x) < 10 ** 15 else x.normalize()
+
+
+def simplest(low, high, above=False, below=False):
+    """The number with the fewest digits from low to high, as near to the middle as can be. above, below: the end itself will not do."""
+    low, high = Decimal(str(low)), Decimal(str(high))
+    inside = lambda x: (low < x if above else low <= x) and (x < high if below else x <= high)
+    if inside(Decimal(0)):
+        return 0
+    middle = (low + high) / 2
+    for place in range(max(abs(low), abs(high)).adjusted() + 1, max(abs(low), abs(high)).adjusted() - 26, -1):
+        step = Decimal(1).scaleb(place)
+        nearest = (middle / step).to_integral_value() * step
+        for x in (nearest, nearest - step, nearest + step):
+            if inside(x):
+                return tidy(x)
+    return None

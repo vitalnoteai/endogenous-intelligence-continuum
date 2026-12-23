@@ -11,6 +11,7 @@ import random
 import re
 import traceback
 from collections import Counter, OrderedDict
+from contextlib import suppress
 from heapq import heapify, heappop, heappush
 from math import exp, inf, log2
 from threading import Condition, Event, RLock, Thread
@@ -20,11 +21,12 @@ from uuid import uuid4
 from ..kit.engine import digest
 from . import mechanisms, trust, understand as U
 from .constrain import lawful
-from .cover import ENOUGH, forked
+from .cover import ENOUGH, LATE, forked
 from .field import Field, recovery, service, stability
-from .language import bits, describe, free
+from .language import bits, describe, free, steps_in
+from .margins import bounds, numbers
 from .precedent import FAINT
-from .state import NOTHING, State
+from .state import CODE, NOTHING, State
 from .values import pack, unpack
 from .workers import Crew
 
@@ -47,14 +49,20 @@ SERVING = ("qualified", "provisional", "fallible")      # standings in which a m
 
 class Work:
     """One proposed action."""
-    __slots__ = ("action", "subject", "task", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again")
+    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again")
 
     def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None):
-        self.action, self.subject, self.finish, self.task = action, subject, finish, task
+        self.action, self.subject, self.finish, self.made = action, subject, finish, task      # task: the order for a worker, or what makes it once there is a worker
         self.seconds, self.worth, self.chance, self.short, self.key, self.stage = seconds, worth, chance, short, key, stage
         self.before, self.started, self.value = None, 0.0, 0.0
         self.brief, self.over, self.told = brief, False, False      # the evidence it rests on; whether it should end now; whether its worker knows
         self.again = 0.0                                            # seconds to be done once more, because its worker is another one than before
+
+    @property
+    def task(self):
+        if callable(self.made):
+            self.made = self.made()
+        return self.made
 
 
 class Brief:
@@ -112,7 +120,7 @@ class Mind:
         self.practice = min(PRACTICE, self.state.count("lesson", "kind IS NULL"))      # lessons from practice with the shared parts there are now
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
         self.at, self.faults = None, {}             # what is in hand, and what has failed: {thing: (times, set aside until)}
-        self.slowest = {}                           # the longest each kind of step has held everyone up
+        self.slowest, self.gains = {}, {}           # the longest each kind of step has held everyone up; what each kind does for the whole, worked out once a pass
         self.stuck = None                           # since when work that someone waits for has found every worker busy
 
     # ================================================== the person's side
@@ -395,6 +403,7 @@ class Mind:
     def cycle(self):
         """One pass: collect results, take a snapshot, propose, weigh, gate, act."""
         self.cycles += 1
+        self.gains.clear()
         finished = [f for f in list(self.running) if f.done()]
         for future in finished:
             work, since = self.running.pop(future), monotonic()
@@ -413,11 +422,11 @@ class Mind:
         closed = self.gates() if self.able(self.at) else {"practise", "tune", "compress", "explore"}
         queue = [(-self.merit(w), i, w) for i, w in enumerate(options) if w.action not in closed]
         heapify(queue)
-        began, stuck, uses = 0, None, {}
+        began, stuck, uses, kept = 0, None, {}, 0
         while queue:
             _, i, w = heappop(queue)
             w.before, w.started, self.at = margins, monotonic(), w.subject
-            if w.task is None:
+            if w.made is None:
                 self.settle(w, w.finish(None))
                 self.lap(w.action, w.started)
                 began += 1
@@ -427,6 +436,7 @@ class Mind:
                 ahead = AHEAD
                 place = None if w.short else self.crew.place(self.owner, w.key, ahead=ahead)
                 stuck = stuck or (w if place is None else None)
+            kept += place is None and w.brief is not None and self.left(w.subject) > 0
             if place:
                 before, w.again = w.again, place[1]
                 if w.again > before:                        # the worker that remembers this search is taken, so weigh it once more
@@ -449,6 +459,7 @@ class Mind:
         self.at = "hasten"
         if self.able(self.at):
             self.make_way(stuck)
+            self.spare(kept)
             self.hasten()
         if self.cycles % 300 == 0:
             self.remember()
@@ -457,7 +468,9 @@ class Mind:
     def merit(self, w):
         """What a step is worth for each second it takes."""
         w.chance = w.chance if w.chance is not None else self.chance(w)
-        w.value = w.chance * w.worth / max(w.seconds + w.again, 0.05) + 0.02 * max(0.0, self.field.benefit(w.action))
+        if w.action not in self.gains:
+            self.gains[w.action] = 0.02 * max(0.0, self.field.benefit(w.action))
+        w.value = w.chance * w.worth / max(w.seconds + w.again, 0.05) + self.gains[w.action]
         return w.value
 
     def lap(self, step, since):
@@ -487,6 +500,12 @@ class Mind:
                 if w:
                     w.over = w.told = True
                 self.state.event("pause", w.subject if w else "a search for another project", observed={"for": f"{stuck.action} {stuck.subject}"})
+
+    def spare(self, kept):
+        """So many searches that someone waits for found every worker taken. As many that nobody waits for wrap up, and go on later where they were."""
+        idle = [w for w in self.running.values() if w.brief is not None and not self.left(w.subject)] if kept else []
+        for w in sorted((w for w in idle if not w.over), key=lambda w: w.started)[:max(0, kept - sum(w.over for w in idle))]:
+            w.over = True
 
     def hasten(self):
         """Investigations in progress wrap up when events have overtaken them, or when someone wants to hear what they have so far."""
@@ -607,7 +626,7 @@ class Mind:
         if waiting or self.yielding():
             closed |= {"practise", "tune", "compress"}          # people first, whichever project they are asking in
             for w in self.running.values():
-                w.over |= w.action in ("practise", "tune")
+                w.over |= w.action in ("practise", "tune") or not waiting and w.brief is not None
         if not s["open"] and len(waiting) > 3:
             closed.add("explore")
         if not b["open"]:
@@ -694,10 +713,13 @@ class Mind:
         """What the examples behind a method cover, worked out once for each state of the evidence and way of reading it."""
         stamp, held = (Brief.mark(self.state, c["kind"]), c["reading"]), self.scopes.get(c["id"])
         if held is None or held[0] != stamp:
-            meaning = U.Meaning.load(c["reading"])
-            rows = [meaning.facts(e["question"]) for e in self.state.examples(c["kind"])[-150:]]
-            rows = [r for r in rows if r is not None]
-            held = self.scopes[c["id"]] = (stamp, trust.scope(rows, free(unpack(c["program"]))), [{n: v for n, _, v, _ in r} for r in rows])
+            meaning, form, given = U.Meaning.load(c["reading"]), U.thaw(c["form"]), []
+            rows = [(meaning.facts(e["question"]), e["answer"]) for e in self.state.examples(c["kind"])[-150:]]
+            rows = [r for r in rows if r[0] is not None]
+            for _, answer in rows:
+                with suppress(ValueError, U.R.Mismatch):
+                    given.append((form.kind, form.parse(answer.strip())))
+            held = self.scopes[c["id"]] = (stamp, trust.scope([r for r, _ in rows], free(unpack(c["program"])), given), [({n: v for n, _, v, _ in r}, a) for r, a in rows])
         return held[1]
 
     def beyond(self, request, c, facts):
@@ -797,17 +819,19 @@ class Mind:
         wanted = [(kid, 2.0) for kid in self.unsolved()]
         wanted += [(c["kind"], 2.0) for c in self.state.find("capability", "status='candidate'", limit=24)]
         if self.restless():
-            wanted += [(k["id"], 0.05) for k in self.state.find("kind", "reading IS NOT NULL", order="seq DESC", limit=12)]
+            wanted += [(kid, 0.05) for kid in self.state.names("kind", "reading IS NOT NULL", 12)]
         proposed, worth = 0, dict(reversed(wanted))
         for kid in self.each(dict.fromkeys(k for k, _ in wanted), str):
             brief = self.brief(kid)
             if brief.goals is None and len(brief.train) >= 2 and not self.busy("read", kid) and proposed < 12:
-                (shown, asked, waiting), c, proposed = self.texts(kid), self.ability(kid), proposed + 1
-                brief.method, brief.must = c and c["id"], self.unanswered(brief, c)
-                method = c and (c["reading"], free(unpack(c["program"])))
-                task = {"do": "read", "texts": shown, "asked": asked, "waiting": waiting, "method": method, "examples": brief.train, "others": [q for q, _ in brief.test] + asked,
-                        "must": brief.must, "reading": self.state.get("kind", kid)["reading"], "seconds": 6,
-                        "drafts": [(t["id"], t["reading"], unpack(t["program"])) for t in self.came_close(kid)]}
+                def task(kid=kid, brief=brief):
+                    (shown, asked, waiting), c = self.texts(kid), self.ability(kid)
+                    brief.method, brief.must = c and c["id"], self.unanswered(brief, c)
+                    method = c and (c["reading"], free(unpack(c["program"])))
+                    return {"do": "read", "texts": shown, "asked": asked, "waiting": waiting, "method": method, "examples": brief.train, "others": [q for q, _ in brief.test] + asked,
+                            "must": brief.must, "reading": self.state.get("kind", kid)["reading"], "seconds": 6,
+                            "drafts": [(t["id"], t["reading"], unpack(t["program"])) for t in self.came_close(kid)]}
+                proposed += 1
                 yield Work("read", kid, lambda out, b=brief: self.read(b, out), task, 0.6, worth[kid], 0.95, short=True)
 
     def unanswered(self, brief, c):
@@ -938,9 +962,9 @@ class Mind:
         """The task of applying a method and its rivals to one request. left: how much longer someone waits for it, which is what a rule inside the request may be looked for."""
         programs = [unpack(c["program"])] + [unpack(p) for p, _ in c["rivals"] or []]
         self.scope(c)
-        known = self.scopes[c["id"]][2][::-1] if c["status"] != "fallible" and any(forked(p, self.library()[0]) for p in programs) else None
-        return {"do": "apply", "programs": programs, "cases": [{n: v for n, _, v, _ in facts}], "known": known, "seconds": 20, **({"inside": min(5.0, max(1.5, 0.5 * left))} if c["anew"] else {}),
-                **self.base()}
+        known = self.scopes[c["id"]][2][::-1] if c["status"] != "fallible" and (any(forked(p, self.library()[0]) for p in programs) or numbers(programs[0])) else ()
+        return {"do": "apply", "programs": programs, "cases": [{n: v for n, _, v, _ in facts}], "known": [case for case, _ in known], "answers": [a for _, a in known],
+                "seconds": 20, **({"form": c["form"]} if not c["anew"] else {"inside": min(5.0, max(1.5, 0.5 * left))}), **self.base()}
 
     def delivering(self):
         """Action: answer whatever can be answered now."""
@@ -1033,15 +1057,17 @@ class Mind:
         """
         form, wrong, told = U.thaw(c["form"]), {a.strip() for q, a in self.brief(c["kind"]).denied if q == request["text"]}, []
         for (program, size), rows in zip([[c["program"], self.length(c)], *(c["rivals"] or [])], out):
-            ok, value, agreed, others, used = rows[0]
+            ok, value, agreed, others, used, apart, open_ = rows[0]
             shown = U.wording(form, value) if ok else None
-            told.append(None if shown is None or shown.strip() in wrong else (shown, size, program, agreed, others, used))
-        heard, fallible = [t for t in told if t], c["status"] == "fallible"
+            told.append(None if shown is None or shown.strip() in wrong else (shown, size, program, agreed, others, used, apart, value))
+        heard, fallible, open_ = [t for t in told if t], c["status"] == "fallible", out[0][0][6]
         if not heard:
             return None
-        answer, share, every = trust.blend([(t[0], t[1], 1.0) for t in (fallible and [t for t in told[1:] if t] or heard)])
+        within = {text: p for text, p in open_[0].items() if text is None or text.strip() not in wrong} if told[0] and isinstance(open_, tuple) else {}        # as its numbers may be moved
+        answer, share, every = trust.blend([(t[0], t[1], 1.0) for t in (fallible and [t for t in told[1:] if t] or heard) if t is not told[0] or not within]
+                                           + [(text, told[0][1], p) for text, p in within.items()])
         every += [t[0] for t in heard if t[0] not in every]
-        _, size, program, agreed, others, used = next(t for t in heard if t[0] == answer)
+        _, size, program, agreed, others, used, apart, value = next((t for t in heard if t[0] == answer), told[0])
         blind = self.blind(c)
         (strange, how), clash, lead = (0.0, []) if blind else self.beyond(request, c, facts), None, told[0]
         if fallible and (lead is None or lead[0] != answer):
@@ -1056,12 +1082,23 @@ class Mind:
             strange, how = max(0.5, strange), [*how, "what the examples have in common leaves more than one answer here"]
         if not agreed:
             strange, how = max(0.5, strange), [*how, "my second interpreter did not reach the same result, which it did in every test"]
-        if used is not None and used < ENOUGH and not fallible:
+        if LATE in (used, open_) and not fallible:
+            strange, how = max(0.5, strange), [*how, "there was no time to check whether the examples settle it"]
+        elif used is not None and used < ENOUGH and not fallible:
             strange, how = max(0.5 if used else 1.0, strange), [*how, f"it turns on a part of the method that {'hardly any' if used else 'no'} example has put to use"]
+        elif apart and not fallible:
+            strange, how = max(0.5, strange), [*how, "it brings together what no example has, and each of it matters to the method"]
+        if within and open_[1] is None:
+            how = [*how, "it turns on several numbers in the method, and the examples leave them so much room together that other answers are possible"]
+        elif within:
+            low, number, high = open_[1]
+            how = [*how, "it turns on a number in the method, {}, of which the examples only show that it lies between {} and {}".format(number, *bounds(low, high))]
+        elif not blind and (odd := trust.unlike(self.scope(c), form.kind, value)):
+            strange, how = max(odd[0], strange), [*how, odd[1]]
         x = None if fallible else trust.facts(size, c["evidence"], c["surprise"], c["anew"], not agreed, strange)
         names = {n: f"[{tag}]" if tag else n for n, _, _, tag in facts}
         method = "The commonest answer so far, whatever the request says." if blind else describe(unpack(program), names, self.library()[0])[:1200]
-        basis = {"method": method, "found by": c["how"], "examples passed": c["passed"], "examples withheld": c["tested"],
+        basis = {"method": method, "steps": None if blind else steps_in(unpack(program)), "found by": c["how"], "examples passed": c["passed"], "examples withheld": c["tested"],
                  "second interpreter agrees": agreed, "right so far": c["right"], "wrong so far": c["wrong"], "rival answers": every[1:4], "standing": "guess" if blind else c["status"],
                  "evidence facts": x, "beyond": how, "guess": answer, "clash": clash}
         return answer, round(self.confidence(c, x, strange) * share, 3), every[1:4], how, basis
@@ -1113,12 +1150,11 @@ class Mind:
                     self.silence(r, c) or (r["basis"] or {}).get("guess") or self.facts(r, c["reading"]) is None and not self.unreadable(r)
                     for r in self.each(self.state.find("request", "kind=? AND status IN ('open','waiting')", (kid,), "deadline DESC, seq DESC", 12))):
                 out.append(kid)
-        return out + [k["id"] for k in self.state.find("kind", "gap LIKE '%improve%'", order="seq DESC", limit=20) if k["id"] not in out]
+        return out + [kid for kid in self.state.names("kind", "gap LIKE '%improve%'", 20) if kid not in out]
 
     def left(self, kid):
         """Seconds until the last of those who wait for this kind of answer stops waiting. 0 if nobody waits."""
-        waiting = self.state.find("request", "kind=? AND status='open'", (kid,), "deadline DESC", 1)
-        return max(0.0, (waiting[0]["deadline"] or 0) - time()) if waiting else 0.0
+        return max(0.0, self.state.latest(kid) - time())
 
     def room(self, kid):
         """Seconds a search may take, so that there is still time to test what comes of it, and to tell."""
@@ -1151,9 +1187,11 @@ class Mind:
                 seconds = min(SLICES[min(search.passes[action], len(SLICES) - 1)], self.room(kid))
                 words = [w for w in (kind["words"] or []) if len(w) > 2][:60]
                 key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{search.stamp}"
-                task = {"do": "investigate", "key": key, "goals": [g for _, g in search.goals], "forms": [U.freeze(f) for f, _ in search.goals],
-                        "answers": [a for _, a in search.train], "seconds": seconds, "explore": explore, "words": words, "refused": self.refused(search),
-                        "precedents": [] if explore else self.precedents(kid, kind["words"]), "own": [] if explore else self.drafts(search), **base}
+
+                def task(kid=kid, search=search, spoken=kind["words"], explore=explore, seconds=seconds, words=words, key=key):
+                    return {"do": "investigate", "key": key, "goals": [g for _, g in search.goals], "forms": [U.freeze(f) for f, _ in search.goals],
+                            "answers": [a for _, a in search.train], "seconds": seconds, "explore": explore, "words": words, "refused": self.refused(search),
+                            "precedents": [] if explore else self.precedents(kid, spoken), "own": [] if explore else self.drafts(search), **base}
                 proposed += 1
                 yield Work(action, kid, lambda out, s=search, a=action: self.investigated(s, a, out), task, seconds,
                            1.0 if left else 0.1, key=key, stage=stage, brief=search)
@@ -1187,8 +1225,8 @@ class Mind:
         search.passes[action], search.spent = search.passes[action] + 1, search.spent + out["seconds"]
         self.state.memo(f"findings:{kid}", {"partial": out["partial"], "effort": out["effort"], "goals": out["goals"], "done": out["done"], "action": action,
                                            "guesses": len(out["guesses"]), "lacking": out["lacking"]})
-        self.take_lessons(out["lessons"], kid)
         if out["found"]:
+            self.state.memo(f"taught:{kid}", out["lessons"])                # worth learning from once a rule has stood its test
             self.propose(search, out["found"], "candidate")
             brief.search = brief            # should all that is known now refute it, that is where the next search begins
             return True
@@ -1289,6 +1327,10 @@ class Mind:
             self.demote(old, "failed a test that others passed")
             old = self.ability(kid)
             mine = {**mine, "status": "fallible", "rivals": []} if old and old["id"] == mine["id"] else None
+        taught = self.state.memo(f"taught:{kid}")
+        if taught:
+            self.state.memo(f"taught:{kid}", [])
+            self.take_lessons(taught if any(not c["anew"] and c["how"] != ["approximation"] for c in new) else [], kid)
         if new:
             leader = min(new + [mine] * (mine is not None and not self.blind(mine) and not all(c["anew"] for c in new)), key=lambda c: (c["anew"], self.length(c)))
             stood = [[pack(p), size] for (p, size, form), results in zip(company, out[len(candidates):]) if form == leader["form"] and self.stands(p, form, rows, results)]
@@ -1305,7 +1347,7 @@ class Mind:
         """Does nothing known speak against a rule?"""
         form = U.thaw(form)
         return all(self.verdict(program, form, facts, answer, ok, value, others, how == "denied") is not False
-                   for (_, facts, answer, how), (ok, value, _, others, _) in zip(rows, results))
+                   for (_, facts, answer, how), (ok, value, _, others, *_) in zip(rows, results))
 
     def outdone(self, c, old):
         """A method that learns afresh for every case gives way to any that explains them all, and to whatever has been right more often."""
@@ -1315,7 +1357,7 @@ class Mind:
         """How one method did on every case it has to explain, and on those that no search had seen."""
         form, program, record = U.thaw(c["form"]), unpack(c["program"]), Counter()
         surprised, blind, rest = 0.0, self.blind(c), Counter()
-        for (_, facts, answer, how), (ok, value, same, others, _) in zip(rows, results):
+        for (_, facts, answer, how), (ok, value, same, others, *_) in zip(rows, results):
             fine = self.verdict(program, form, facts, answer, ok, value, others, how == "denied")
             record["checked"] += how != "denied" and ok is not None
             record["confirmed"] += how != "denied" and ok is not None and (same or isinstance(value, dict))
@@ -1428,7 +1470,7 @@ class Mind:
         form, verdicts = U.thaw(c["form"]), []
         for program, results in zip([c["program"], *(p for p, _ in c["rivals"] or [])], out):
             program = unpack(program)
-            verdicts.append([self.verdict(program, form, facts, r["answer"], ok, value, others, not r["valid"]) for (r, facts), (ok, value, _, others, _) in zip(rows, results)])
+            verdicts.append([self.verdict(program, form, facts, r["answer"], ok, value, others, not r["valid"]) for (r, facts), (ok, value, _, others, *_) in zip(rows, results)])
         mine, seen = verdicts[0], [a for _, a in self.brief(c["kind"]).train]
         if self.part(c, [r for (r, _), v in zip(rows, mine) if v is False and r["valid"]]):
             return True                                             # they were filed under this kind by mistake
@@ -1780,9 +1822,10 @@ class Mind:
             for c in self.state.find("capability", "status='qualified' AND reading IS NOT NULL"):
                 kinds = {n: k for n, k, _ in U.Meaning.load(c["reading"]).shape or ()}
                 held[c["kind"]] = (c["kind"], words.get(c["kind"], set()), (kinds, U.thaw(c["form"]).kind, unpack(c["program"])))
-            inherited = [("", set(p["words"]), ({n: unpack(k) for n, k in p["kinds"].items()}, U.thaw(p["form"]).kind, unpack(p["program"])))
-                         for p in self.state.memo("inherited") or ()]
-            self.proofs = (count, [*held.values(), *inherited])
+            for p in self.state.memo("inherited") or ():
+                gives = unpack(p["gives"]) if "gives" in p else U.thaw(p["form"]).kind              # a project begun by an earlier version keeps the form it was given
+                held[len(held)] = ("", set(), ({n: unpack(k) for n, k in p["kinds"].items()}, gives, unpack(p["program"])))
+            self.proofs = (count, list(held.values()))
         mine = set(spoken or ())
         near = sorted((p for p in self.proofs[1] if p[0] != kid), key=lambda p: -len(p[1] & mine) / (1 + len(p[1] | mine)))
         return [p[2] for p in near[:most]]
@@ -1915,7 +1958,8 @@ class Mind:
     def overview(self):
         s = self.state
         policy = s.policy() or {}
-        return {"started from": (s.memo("endowed") or {}).get("seed", NOTHING),
+        return {"running": {"code": CODE, "workers": self.crew.size if self.crew else self.size, "study seconds": self.idle},
+                "started from": (s.memo("endowed") or {}).get("seed", NOTHING),
                 "requests": {k: s.count("request", "status=?", (k,)) for k in ("open", "waiting", "delivered", "confirmed", "refuted", "recheck", "stopped")},
                 "kinds": s.count("kind"), "examples": s.count("evidence", "valid=1"),
                 "capabilities": {k: s.count("capability", "status=?", (k,)) for k in ("qualified", "provisional", "fallible", "withdrawn", "rejected", "replaced")},

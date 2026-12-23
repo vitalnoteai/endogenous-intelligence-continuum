@@ -1,6 +1,6 @@
 # Finding out whether EIC can learn what nobody taught it
 
-This is the protocol for the held-out test. It was committed before any held-out kind of request was opened. [assurance.py](assurance.py) checks that: the runs name one commit, it is older than the first of them, it holds no results, and the questions, the pass marks and the choice of kinds are still as they were in it. It also checks that the runs used the settings below and that EIC has not been changed since. If any of this fails, the runs count for nothing.
+This is the protocol for the held-out test. It was committed before any held-out kind of request was opened. [assurance.py](assurance.py) checks that: the runs name one commit, it is older than the first of them, it holds no results, and the questions, the pass marks and the choice of kinds are still as they were in it. It also checks that the runs used the settings below, that every server said it was running this very code with the same number of workers and the same time for study, and that EIC has not been changed since. If any of this fails, the runs count for nothing.
 
 ## What is being tested
 
@@ -28,11 +28,11 @@ EIC never stops learning. If the blank condition kept one project, it would be b
 
 ## Eight questions and their pass marks
 
-A kind of request is the unit of evidence, because twenty answers from one method are one finding. A session that breaks off counts as the worst that could have happened: twenty answers that were certain, called tested, wrong and late. Leaving it out would let every breakdown make EIC look better. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not. They include stand-ins that look able and are not: one that always gives the commonest answer, one that ignores every correction and only needs time, one that is overconfident in half the kinds and too modest in the rest, one that calls a single answer tested and happens to be right.
+A kind of request is the unit of evidence, because twenty answers from one method are one finding. A session that breaks off counts as the worst that could have happened to the claim in question: twenty answers that were certain, called tested, wrong and late. Where the run it belongs to is what another one is measured by, it counts as all right instead, so that a breakdown from the blank start cannot pass for the benefit of experience. Leaving such sessions out would let every breakdown make EIC look better. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not. They include stand-ins that look able and are not: one that always gives the commonest answer, one that ignores every correction and only needs time, one that is overconfident in half the kinds and too modest in the rest, one that calls a single answer tested and happens to be right.
 
 | Question | Pass mark |
 | --- | --- |
-| Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer? | p < 0.01 across kinds, against the better of the two (trained) |
+| Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer? | p < 0.01 across kinds, against the better of the two, and p < 0.01 again without the kinds for which a single operation that EIC already had was the whole method, such as putting words in order or working out a written sum (trained) |
 | When it calls an answer tested, is the answer right? | At least 95% right, and less than 80% on kinds like these ruled out with 97.5% confidence (trained) |
 | Is it as often right as it says it is? | Average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel. Answers in at least ten kinds (trained) |
 | Does what it learned on other kinds help with new ones? | More right than from a blank start, p < 0.025 across kinds |

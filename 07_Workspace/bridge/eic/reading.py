@@ -486,6 +486,8 @@ class Whole(Node):
             return bin(value)
         if self.form == "comma":
             return f"{value:,}"
+        if self.form.startswith("signed"):
+            return f"{value:+d}" if value or self.form == "signed" else "0"
         if self.form.startswith("pad"):
             return str(value).zfill(int(self.form[3:]))
         return str(value)
@@ -761,6 +763,9 @@ def scalar(strings):
     if all(re.fullmatch(r"[-+]?\d+", s) for s in strings):
         if all(str(int(s)) == s for s in strings):
             return Whole()
+        for form in ("signed", "signed but 0"):
+            if all(Whole(form).show(int(s)) == s for s in strings):
+                return Whole(form)
         widths = {len(s) for s in strings}
         if len(widths) == 1 and not any(s[0] in "+-" for s in strings):
             return Whole(f"pad{widths.pop()}")

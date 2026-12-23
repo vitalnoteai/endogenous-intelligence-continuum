@@ -23,6 +23,8 @@ from time import monotonic
 
 LEAST = 1_500_000_000       # bytes a worker needs to be of use
 LAPSE = 1.0                 # seconds until the claim of a controller that has not renewed it no longer keeps others from a worker
+FULL = "memory ceiling reached"
+LONG = 60.0                 # bits: beyond this length, a rule is worth a further search for a shorter one
 MOST = 6                    # unfinished searches a worker remembers
 HOME = Path(__file__).resolve().parents[2]
 
@@ -100,16 +102,18 @@ def investigate(task):
     solver.worked += monotonic() - start
     until = monotonic() + 1.5
     styled = lambda rules: [(*rule, U.freeze(U.fitted(U.thaw(task["forms"][rule[0]]), goals[rule[0]], rule[1], task["answers"], task["library"], until))) for rule in rules]
-    return {"found": styled(found), "guesses": styled(guesses), "nearly": styled(nearly), "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
+    return {"found": styled(found), "guesses": styled(guesses), "nearly": styled(nearly), "lessons": practice.lessons(solver) if found else [], "holds": list(KEPT), "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
             "goals": len(solver.nodes), "seconds": min(seconds, monotonic() - start) if cut else seconds, "cut": cut, "worked": solver.worked,
             "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
 
 
 def rivals(solver, goal, solutions, left):
-    """The other rules that explain everything. The less a rule saves over simply listing the results, the more others may do as well, and the longer it is worth looking."""
-    doubt = min(1.0, max(0.0, 1 - (goal.evidence() - min(s.bits for s in solutions)) / 20))
-    return solver.solve(goal, min(max(0.25, left), 0.25 + 2 * doubt), want=len(solutions) + 2 + round(6 * doubt)) or solutions
+    """The other rules that explain everything. The less a rule saves over simply listing the results, the more others may do as well, and the longer it is worth looking.
+    A long rule may be a roundabout way of saying something short, which only a search that goes on can find."""
+    short = min(s.bits for s in solutions)
+    doubt, length = min(1.0, max(0.0, 1 - (goal.evidence() - short) / 20)), min(3.0, max(0.0, (short - LONG) / 40))
+    return solver.solve(goal, min(max(0.25, left), 0.25 + 2 * doubt + length), want=len(solutions) + 2 + round(6 * doubt + 20 * length)) or solutions
 
 
 def practise(task):
@@ -176,17 +180,25 @@ def trial(task):
 
 def apply(task):
     """Run programs on cases under both interpreters. For each program and case:
-    (worked, value, second route agreed, others possible, known cases that used the same parts of the program).
+    (worked, value, second route agreed, others possible, known cases that used the same parts of the program, whether
+    it brings together what no known case did, what else it may be within the play that the known cases leave the numbers of the program).
 
     A rule that rests on a fact it was never given returns {"lacking": that fact} in place of a value, and
-    one that has no result says why. Where the time ran out, `worked` is None. The last is only worked out
-    when known cases are given, and None if it cannot be said. Called off before the end, it returns None.
+    one that has no result says why. Where the time ran out, `worked` is None. The last three are only worked out
+    when known cases are given, and the very last for the first program only. Called off before the end, it returns None.
     """
-    from . import constrain, cover, reflect, search, second
+    from . import constrain, cover, margins, reflect, search, second, understand as U
     from .language import FAULTS, Lacking, evaluate, reason
     judge(task)
     reflect.SECONDS[0] = task.get("inside", 1.5)
     known, library, until, programs = task.get("known"), task["library"], monotonic() + task["seconds"], task["programs"]
+    form = U.thaw(task["form"]) if known and "form" in task else None
+
+    def open_(env, value):
+        """What the known cases leave open about this one, in words the person would read."""
+        text, answers = U.wording(form, value), task["answers"]
+        loose = margins.remembered(programs[0], known, answers, lambda i, v: U.matches(form, answers[i], v), library)
+        return cover.LATE if loose is None else margins.leaves(programs[0], env, text, lambda ok, v: U.wording(form, v) if ok else None, loose, library) if text is not None else None
 
     def run(program, env):
         try:
@@ -199,7 +211,10 @@ def apply(task):
             agreed = ok and second.run(program, env, library) == value
         except Exception:       # any failure of the second route is a failure to confirm
             agreed = False
-        return ok, value, agreed, ok and constrain.several(program, env, library), cover.support(program, env, known, library) if ok and known else None
+        if not ok or not known:
+            return ok, value, agreed, ok and constrain.several(program, env, library), None, False, None
+        return (ok, value, agreed, constrain.several(program, env, library), cover.support(program, env, known, library), cover.apart(program, env, known, library),
+                open_(env, value) if form and program is programs[0] and margins.numbers(program) else None)
 
     out = [[None] * len(task["cases"]) for _ in programs]
     for shares in (len(programs), 1):           # each has its share of the time first, so a slow one cannot use up that of the others
@@ -210,7 +225,7 @@ def apply(task):
                     out[n][i] = run(program, env)
                     if search.ENOUGH[0]:
                         return None
-    return [[row or (None, "it takes too long to work out", False, False, None) for row in rows] for rows in out]
+    return [[row or (None, "it takes too long to work out", False, False, None, False, None) for row in rows] for rows in out]
 
 
 def read(task):
@@ -283,7 +298,7 @@ def perform(task):
     while KEPT:
         KEPT.popitem()[1].close()
     gc.collect()
-    return pickle.dumps(("failed", "memory ceiling reached"), protocol=5)
+    return pickle.dumps(("failed", FULL), protocol=5)
 
 
 def _send(pipe, body):
@@ -361,8 +376,10 @@ class Worker:
         if self.key is not None and isinstance(outcome, dict):
             self.keys[self.key] = outcome.get("worked", 0.0)
             self.keys.move_to_end(self.key)
-            while len(self.keys) > MOST:
-                self.keys.popitem(last=False)
+            for lost in self.keys.keys() - set(outcome.get("holds", self.keys)):        # given up for want of room
+                del self.keys[lost]
+        elif isinstance(outcome, RuntimeError) and str(outcome) == FULL:
+            self.keys.clear()                                           # it had to let go of everything
         self.busy, self.since, self.owner, self.charge, self.key, self.future = False, monotonic(), None, 0.0, None, None
 
     def _start(self):
@@ -450,6 +467,7 @@ class Crew:
         self.memory = int(min(3 * 10 ** 9, max(LEAST, room / self.size)))
         self.lock, self.pressed = RLock(), {}
         self.had, self.active, self.claims = {}, set(), {}      # seconds of work done for each controller; those with work in hand or waiting; what the waiting ones could use
+        self.level = 0.0                                        # the least that any of those at work had, at its highest so far
         self.workers = [worker(i, self.memory, self.freed) for i in range(self.size)]
 
     def idle(self, short=False):
@@ -479,10 +497,21 @@ class Crew:
         return self.had.get(owner, 0.0) + sum(w.charge for w in self.workers if w.owner == owner)
 
     def enter(self, owner):
-        """Whoever comes new, or back after a rest, starts level with whoever has had least. Time not used is not saved up."""
+        """Whoever comes new, or back after a rest, starts level with whoever has had least. Time not used is not saved up, and time
+        that nobody else had a use for is not held against anyone: whoever comes while the only one at work rests starts where that one left off."""
         if owner not in self.active:
-            self.had[owner] = max(self.had.get(owner, 0.0), min((self.had[o] for o in self.active), default=0.0))
+            self.had[owner] = max(self.had.get(owner, 0.0), self._level())
             self.active.add(owner)
+
+    def _level(self):
+        self.level = max(self.level, min((self.had[o] for o in self.active), default=0.0))
+        return self.level
+
+    def _rest(self, owner):
+        """A controller has nothing in hand and nothing waiting."""
+        if owner in self.active:
+            self._level()
+            self.active.discard(owner)
 
     def claim(self, owner, uses, tell=None):
         """What a controller could not begin for want of a worker: which would do, each with the seconds that would have to be
@@ -494,7 +523,7 @@ class Crew:
                 return
             self.claims.pop(owner, None)
             if not any(w.owner == owner for w in self.workers):
-                self.active.discard(owner)
+                self._rest(owner)
 
     def heirs(self, worker, owner=None):
         """Others who are kept waiting and have a use for this worker, whoever has had least first."""
@@ -561,9 +590,9 @@ class Crew:
     def leave(self, owner):
         """A controller has closed."""
         with self.lock:
+            self._rest(owner)
             for held in (self.pressed, self.claims, self.had):
                 held.pop(owner, None)
-            self.active.discard(owner)
 
     def close(self):
         for w in self.workers:

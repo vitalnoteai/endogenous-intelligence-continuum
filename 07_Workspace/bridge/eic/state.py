@@ -20,6 +20,15 @@ from ..continuum.journal import directory
 from .values import pack, unpack
 
 SEED = Path(__file__).with_name("seed.json.gz")
+
+
+def fingerprint(home=Path(__file__).resolve().parents[2]):
+    """One name for all the code EIC is made of, so that a measurement can say what it was made on."""
+    parts = sorted(f for where in ("bridge", "translator") for f in (home / where).rglob("*.py"))
+    return hashlib.sha256("".join(f"{f.relative_to(home).as_posix()} {hashlib.sha256(f.read_bytes()).hexdigest()}\n" for f in parts).encode()).hexdigest()
+
+
+CODE = fingerprint()        # as it was when EIC started. What is changed on disk later does not run
 NOTHING = "none"            # EIC_SEED=none starts from nothing on purpose. Any other name must be a file.
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS request(
@@ -42,9 +51,12 @@ CREATE TABLE IF NOT EXISTS question(id TEXT PRIMARY KEY, seq INTEGER, created TE
 CREATE TABLE IF NOT EXISTS event(seq INTEGER PRIMARY KEY, stamp TEXT, action TEXT, subject TEXT, forecast TEXT, observed TEXT, seconds REAL);
 CREATE TABLE IF NOT EXISTS memo(key TEXT PRIMARY KEY, body TEXT);
 CREATE INDEX IF NOT EXISTS request_kind ON request(kind, status);
+CREATE INDEX IF NOT EXISTS request_status ON request(status, deadline);
 CREATE INDEX IF NOT EXISTS evidence_order ON evidence(kind, valid, seq);
 CREATE INDEX IF NOT EXISTS evidence_question ON evidence(kind, question);
+CREATE INDEX IF NOT EXISTS evidence_mark ON evidence(kind, seq, valid, withheld);
 CREATE INDEX IF NOT EXISTS capability_kind ON capability(kind, status);
+CREATE INDEX IF NOT EXISTS capability_status ON capability(status);
 """
 JSON = {"meaning", "need", "truth", "change", "success", "basis", "outcome", "words", "gap", "program", "form", "reading", "how", "report", "looks",
         "used", "body", "forecast", "observed", "rivals", "facts"}
@@ -63,7 +75,7 @@ class State:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=NORMAL")
-        self.depth = 0
+        self.depth, self.judgement = 0, None
         self._begin()
 
     def _begin(self):
@@ -82,7 +94,8 @@ class State:
         """Start a new project from what EIC has learned about learning itself.
 
         Judgement about where effort pays, trust in evidence, time estimates, named parts and proved
-        methods come along. No request, example or answer does. All of it stays open to revision.
+        methods come along, these without their words and amounts. No request, example or answer does.
+        All of it stays open to revision.
         """
         named = path or os.environ.get("EIC_SEED")
         if self.memo("endowed") is not None or self.count("policy") or named == NOTHING:
@@ -213,9 +226,14 @@ class State:
         return out, forms
 
     def policy(self, version=None):
-        rows = (self.find("policy", "version=?", (version,), order=None) if version is not None
-                else self.find("policy", "status='active'", order="version DESC", limit=1))
-        return rows[0] if rows else None
+        """The judgement in use, or an earlier one. It is large and asked for in every pass, so the one in use is kept at hand."""
+        if version is not None:
+            return self.get("policy", version)
+        with self.lock:
+            latest = self.db.execute("SELECT max(version) FROM policy WHERE status='active'").fetchone()[0]
+            if latest is None or not self.judgement or self.judgement["version"] != latest:
+                self.judgement = latest and self.get("policy", latest)
+            return self.judgement
 
     def examples(self, kind, withheld=None):
         where, values = "kind=? AND valid=1", [kind]
@@ -227,6 +245,16 @@ class State:
         """Kinds of request with such an entry, those that waited longest first."""
         with self.lock:
             return [r[0] for r in self.db.execute(f"SELECT kind FROM {table} WHERE {where} GROUP BY kind ORDER BY min(seq)")]
+
+    def names(self, table, where, most):
+        """The latest such entries, by name only."""
+        with self.lock:
+            return [r[0] for r in self.db.execute(f"SELECT id FROM {table} WHERE {where} ORDER BY seq DESC LIMIT ?", (most,))]
+
+    def latest(self, kind):
+        """When the last of those who wait for an answer of this kind stops waiting. 0 if nobody does."""
+        with self.lock:
+            return self.db.execute("SELECT max(deadline) FROM request WHERE kind=? AND status='open'", (kind,)).fetchone()[0] or 0.0
 
     def waiting(self, most):
         """Kinds of request that someone still waits for, those with the latest reply first."""

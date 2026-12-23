@@ -6,13 +6,14 @@ item, order or property is remains a goal for the whole system to work out.
 """
 from collections import Counter
 from decimal import Decimal
+from functools import reduce
 from os.path import commonprefix
 from time import monotonic
 
 from . import constrain, steps
 from .language import FAULTS, attempt, bits, substitute
-from .search import Solution, arithmetic, agree, past
-from .solve import shares, tactic
+from .search import CEILING, Goal, Solution, arithmetic, agree, past
+from .solve import fresh, shares, tactic
 from .values import weight
 
 INTS = ((0, 3), (1, 3), (2, 4))
@@ -28,14 +29,6 @@ def is_seq(kind):
 
 def item_kind(kind):
     return "str" if kind == "str" else kind[1]
-
-
-def fresh(goal, *stems):
-    """Names not yet used in this goal."""
-    level = 0
-    while any(f"{s}{level or ''}" in goal.names for s in stems):
-        level += 1
-    return tuple(f"{s}{level or ''}" for s in stems)
 
 
 class Before:
@@ -96,6 +89,26 @@ def ints_of(bank, top=12, limit=56):
     return leaves
 
 
+def parts_of(goal):
+    """What each part of the result is, if every result has the same few parts."""
+    kinds = goal.kind[1:] if isinstance(goal.kind, tuple) else ()
+    if is_list(goal.kind):
+        sizes = {len(y) for y in goal.out}
+        kinds *= sizes.pop() if len(sizes) == 1 else 0
+    return kinds if 2 <= len(kinds) <= 6 else ()
+
+
+def columns_of(goal):
+    """What stands in each column of the result, if it is a list of records."""
+    item = goal.kind[1] if is_list(goal.kind) else None
+    return tuple(("list", k) for k in item[1:]) if isinstance(item, tuple) and item[0] == "tup" and len(item) > 2 else ()
+
+
+def in_a_row(goal):
+    """Is the result a row of items to be gone through? A few numbers made from a few numbers are parts that each have a rule of their own."""
+    return is_seq(goal.kind) and any(len(y) > 1 for y in goal.out) and (any(is_seq(k) for k in goal.kinds.values()) or not parts_of(goal))
+
+
 # ---------------------------------------------------------------- direct search
 
 @tactic("compose", text="combine operations from short to long")
@@ -122,9 +135,12 @@ def calculate(solver, node, deadline):
     round_ = node.rounds.get("calculate", 0)
     bank = solver.bank(node, deadline, 11 + min(8, round_))
     leaves = ints_of(bank, 11 + min(8, round_))
-    found, _ = arithmetic(leaves, bank.target, bank.m, node.goal.kind, deadline, bank.prices, 16 + 2 * min(9, round_), min(450000, 60000 * (1 + round_)))
+    found, search = arithmetic(leaves, bank.target, bank.m, node.goal.kind, deadline, bank.prices, 16 + 2 * min(9, round_), min(450000, 60000 * (1 + round_)))
     for price, expr in found:
         yield Solution(expr, price)
+    if search is not None:
+        for price, expr, make, fits in search.nearly():             # the constant that is missing follows from the cases
+            yield scales.ranked([(price + paid, make(expr, ("const", c))) for paid, c in fits])
     if node.goal.kind == "int":
         yield from scaled(leaves, bank)
 
@@ -134,7 +150,7 @@ def scaled(leaves, bank):
     target, m = bank.target, bank.m
     for expr, price, values in leaves:
         values = values[:m]
-        if isinstance(values[0], bool) or len(set(values)) == 1:
+        if isinstance(values[0], bool) or max(map(abs, values)) <= CEILING or len(set(values)) == 1:       # smaller numbers have been looked at with arrays
             continue
         gap = {y - x for x, y in zip(values, target)}
         if len(gap) == 1:
@@ -287,7 +303,7 @@ def ranges(solver, node, bank, deadline):
             yield p + 6, tuple(tuple(range(v)) for v in values), ("upto", expr), ("list", "int")
 
 
-@tactic("each", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "work out every item of the result separately")
+@tactic("each", in_a_row, "work out every item of the result separately")
 def each(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 11)
@@ -330,7 +346,7 @@ def _resemblance(values, target):
     return same / total if total else 0
 
 
-@tactic("select", lambda g: is_seq(g.kind), "keep some of the items")
+@tactic("select", lambda g: is_seq(g.kind) and (in_a_row(g) or not parts_of(g)), "keep some of the items")
 def select(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 10)
@@ -364,7 +380,7 @@ def select(solver, node, deadline):
             yield Solution(("keep", ("fn", (name, index), s.expr), expr), price + 4 + s.bits, s.how)
 
 
-@tactic("arrange", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "put items in order of some property")
+@tactic("arrange", in_a_row, "put items in order of some property")
 def arrange(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 10)
@@ -375,30 +391,50 @@ def arrange(solver, node, deadline):
         small, names, cases = inner_bank(solver, goal, bank, values, kind, monotonic() + 0.6 * max(0.0, deadline - monotonic()), level)
         if small is None:
             continue
-        cuts, at = [], 0
+        pairs, start = [], 0                                # items that follow each other in the result, as places among all items
         for r in cases:
-            cuts.append((at, at + len(values[r])))
-            at += len(values[r])
+            if r < bank.m:
+                left, order = list(range(len(values[r]))), []
+                for y in bank.target[r]:
+                    order.append(left.pop(next(k for k, i in enumerate(left) if values[r][i] == y)))
+                pairs += [(start + a, start + b) for a, b in zip(order, order[1:])]
+            start += len(values[r])
+        first = []                                          # what puts none in the wrong order, but leaves some open
         for body_kind in ("int", "dec", "str", "bool"):
             for p, flat, body in small.entries(body_kind, 4000):
                 if body[0] == "const":
                     continue
                 for down in (False, True):
-                    for r, (a, b) in zip(cases, cuts):
-                        if r >= bank.m:
-                            continue
-                        xs, ys, keys = values[r], bank.target[r], flat[a:b]
-                        order = sorted(range(len(xs)), key=lambda i: keys[i])
-                        made = [xs[i] for i in order]
-                        if down:
-                            made.reverse()
-                        if made != list(ys):
-                            break
-                    else:
+                    open_ = _in_order(flat, pairs, down)
+                    if open_ is None:
+                        continue
+                    if all(a > b if down else a < b for a, b in open_):          # equals stay as they came
                         made = ("order", ("fn", names, body), expr)
                         yield Solution(("reverse", made) if down else made, price + p + (9 if down else 5))
+                    elif len(open_) < len(pairs) and len(first) < 40 and (not down or body_kind in ("int", "dec")):
+                        first.append((p, body, down, open_))
                 if past(deadline):
                     return
+        turned = lambda body, down: ("sub", ("const", 0), body) if down else body
+        for p, body, down, open_ in first:                  # among equals something else decides
+            for body_kind in ("int", "dec", "str", "bool"):
+                for q, flat, then in small.entries(body_kind, 400):
+                    for back in (False, True) if body_kind in ("int", "dec") else (False,):
+                        if then[0] != "const" and (rest := _in_order(flat, open_, back)) is not None and all(a < b for a, b in rest):
+                            yield Solution(("order", ("fn", names, ("pair", turned(body, down), turned(then, back))), expr), price + p + q + 11 + 7 * (down + back))
+            if past(deadline):
+                return
+
+
+def _in_order(keys, pairs, down):
+    """The pairs that these keys leave open. None if they put any pair the wrong way round."""
+    open_ = []
+    for a, b in pairs:
+        if keys[a] == keys[b]:
+            open_.append((a, b))
+        elif (keys[a] < keys[b]) == down:
+            return None
+    return open_
 
 
 @tactic("choose_item", lambda g: any(is_seq(k) for k in g.kinds.values()), "the result is one of the items, or part of one")
@@ -435,6 +471,73 @@ def choose_item(solver, node, deadline):
     for (price, expr, wrap, sub), seconds in shares(solver, subs, deadline):
         for s in solver.solve(sub, seconds):
             yield Solution(wrap(("pick", ("fn", (name, index), s.expr), expr)), price + 4 + s.bits, s.how)
+
+
+@tactic("look_up", lambda g: any(is_list(k) and not isinstance(k[1], str) or k == ("list", "str") for k in g.kinds.values()),
+        "find the item of which something is known, and say something else about it")
+def look_up(solver, node, deadline):
+    """Two lists are joined: what can be said about an item by itself, and what is already known. No condition has to be guessed.
+
+    What is said of the right item has to be what is known in every case, and must not be so for any item before it. Or
+    it is the most or the least of all, or it contains, exceeds or stays below what is known.
+    """
+    goal, turn = node.goal, min(6, node.rounds.get("look_up", 0))
+    bank = solver.bank(node, deadline, 7 + turn)
+    name, index = names = fresh(goal, "x", "i")
+    number = ("int", "dec")
+    for price, values, expr, kind in pieces(solver, node, bank, deadline)[:6]:
+        inner = item_kind(kind)
+        if kind == "str" or not (is_seq(inner) or isinstance(inner, tuple)):
+            continue
+        cases, room = [], 400                               # the smallest cases stand in for the rest; what is found is checked on all
+        for r in sorted(range(bank.m), key=lambda r: len(values[r])):
+            if room > 0 or len(cases) < 4:
+                cases.append(r)
+                room -= len(values[r])
+        if room < -1200 or not all(values[r] for r in cases):
+            continue
+        spans, items = [], []
+        for r in cases:
+            spans.append(range(len(items), len(items) + len(values[r])))
+            items += values[r]
+        about = solver.explore(Goal((name,), {name: inner}, {name: items}, (), None, goal.consts, view=(list(range(len(items))), [])), goal, 20000)
+        about.grow(deadline, 11 + turn)
+        gives = []                                          # ways to get the result from an item, and the items that give it
+        for p, said, body in about.entries(goal.kind, 2000):
+            right = [{j for j in span if type(said[j]) is type(bank.target[r]) and said[j] == bank.target[r]} for r, span in zip(cases, spans)]
+            if all(right) and repr(body).count(repr(("var", name))) == 1:
+                gives.append((p, body, right))
+        first = lambda right, true: all(next((j for j in span if true(j, r)), -1) in fine for r, span, fine in zip(cases, spans, right))
+        some = lambda right, true: [(j := next((j for j in span if true(j, r)), None)) is not None and (j in fine or -1) for r, span, fine in zip(cases, spans, right)]
+        for own, result, right in gives[:4]:
+            made = lambda found, paid: Solution(substitute(result, {name: found}), price + own + paid)
+            for of in list(about.levels):
+                told = [e for e in about.entries(of, 600) if e[2][0] != "const"]
+                known = {}
+                for p, held, q in bank.entries(of, 3000):
+                    known.setdefault(held[cases[0]], []).append((p, held, q))
+                for paid, held, q in bank.entries(of, 40)[:40]:       # it may stand in one of several places of the item
+                    places = [(p, body, got) for p, said, body in told if p < 8 and -1 not in (got := some(right, lambda j, r: said[j] == held[r])) and any(got)]
+                    if len(places) > 1 and all(map(any, zip(*(got for *_, got in places)))):
+                        yield made(("pick", ("fn", names, reduce(lambda a, b: ("some", a, b), [("same", q, body) for _, body, _ in places])), expr), sum(p + paid + 8 for p, *_ in places))
+                for p, said, body in told:
+                    for paid, held, q in {id(k): k for j in right[0] for k in known.get(said[j], ())}.values():
+                        if first(right, lambda j, r: said[j] == held[r]):
+                            yield made(("pick", ("fn", names, ("same", q, body)), expr), p + paid + 8)
+                    if of in number:
+                        for best, op in ((max, "most"), (min, "least")):
+                            if all(said.index(best(said[span.start:span.stop]), span.start) in fine for span, fine in zip(spans, right)):
+                                yield made((op, ("fn", names, body), expr), p + 7)
+                        for paid, held, q in bank.entries(of, 60)[:60] if p < 10 else ():
+                            for true, test in ((lambda j, r: said[j] < held[r], ("less", body, q)), (lambda j, r: said[j] > held[r], ("less", q, body))):
+                                if first(right, true):
+                                    yield made(("pick", ("fn", names, test), expr), p + paid + 9)
+                    elif is_seq(of) and p < 10:
+                        for paid, held, q in bank.entries(item_kind(of) if of != "str" else "str", 60):
+                            if first(right, lambda j, r: held[r] in said[j]):
+                                yield made(("pick", ("fn", names, ("holds", body, q)), expr), p + paid + 9)
+                    if past(deadline):
+                        return
 
 
 # ---------------------------------------------------------------- results found by trying numbers
@@ -530,7 +633,7 @@ def in_turn(node, name, items, first, deadline):
         yield item, first + 2 * min(9, visits[item[2]] - 1)
 
 
-@tactic("grow_list", lambda g: is_list(g.kind) and any(len(y) > 1 for y in g.out), "each item follows from the items before it")
+@tactic("grow_list", lambda g: is_list(g.kind) and in_a_row(g), "each item follows from the items before it")
 def grow_list(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 6)
@@ -550,7 +653,7 @@ def grow_list(solver, node, deadline):
                 yield Solution(("grow", ("fn", (done, index), a.expr), ("fn", (done, index), b.expr)), 8 + a.bits + b.bits, (*a.how, *b.how))
 
 
-@tactic("peel_off", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "take a piece, shrink the problem, repeat")
+@tactic("peel_off", in_a_row, "take a piece, shrink the problem, repeat")
 def peel_off(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 5)
@@ -733,7 +836,7 @@ def _counts(bank, allowed):
 
 # ---------------------------------------------------------------- results in parts, and by cases
 
-@tactic("join_parts", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "one known piece followed or preceded by the rest")
+@tactic("join_parts", in_a_row, "one known piece followed or preceded by the rest")
 def join_parts(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 11)
@@ -769,7 +872,7 @@ def join_parts(solver, node, deadline):
             yield Solution(("join", expr, s.expr) if front else ("join", s.expr, expr), p + 6 + s.bits, s.how)
 
 
-@tactic("restate", lambda g: g.kind == "str" or is_seq(g.kind), "find the same result in another form")
+@tactic("restate", lambda g: is_seq(g.kind) and (in_a_row(g) or not parts_of(g)), "find the same result in another form")
 def restate(solver, node, deadline):
     goal = node.goal
     options = []
@@ -790,11 +893,11 @@ def restate(solver, node, deadline):
             yield Solution(wrap(s.expr), price + s.bits, s.how)
 
 
-@tactic("part_by_part", lambda g: isinstance(g.kind, tuple) and g.kind[0] == "tup" and len(g.kind) > 2,
-        "work out the parts of the result one after the other, the later ones with the help of the earlier")
+@tactic("part_by_part", lambda g: g.known >= 4 and (columns_of(g) or parts_of(g)),
+        "work out the parts or the columns of the result one after the other, the later ones with the help of the earlier")
 def part_by_part(solver, node, deadline):
     goal, rules = node.goal, node.memory.setdefault("parts", {})          # part -> its rule in the quantities of the goal
-    count = len(goal.kind) - 1
+    count = len(columns_of(goal) or parts_of(goal))
     while len(rules) < count:
         for (part, names, sub), seconds in shares(solver, _parts(node, rules, solver.library), deadline):
             found = solver.solve(sub, seconds)
@@ -806,21 +909,35 @@ def part_by_part(solver, node, deadline):
             return
 
     def whole(chosen):
-        out = ("pair", chosen[0], chosen[1])
-        for part in range(2, count):
+        if columns_of(goal):
+            if count == 2:
+                return ("beside", chosen[0], chosen[1])
+            names, out = fresh(goal, "x", "i"), None
+            for part in range(count):
+                cell = ("at", chosen[part], ("var", names[1])) if part else ("var", names[0])
+                out = cell if not part else ("pair" if part == 1 else "also", out, cell)
+            return ("map", ("fn", names, out), chosen[0])
+        out, start = (("alone", chosen[0]), 1) if is_list(goal.kind) else (("pair", chosen[0], chosen[1]), 2)
+        for part in range(start, count):
             out = ("also", out, chosen[part])
         return out
 
-    exact, price = {k: s.expr for k, s in rules.items()}, sum(s.bits for s in rules.values()) + 8 + 6 * (count - 2)
+    exact, price = {k: s.expr for k, s in rules.items()}, sum(s.bits for s in rules.values()) + 8 + 6 * (count - (1 if is_list(goal.kind) else 2))
     yield Solution(whole(exact), price, also=[Solution(whole({**exact, k: o.expr}), price + o.bits - s.bits) for k, s in rules.items() for o in s.also])
+
+
+def _constants(expr):
+    return {expr[1]} if expr[0] == "const" else set().union(*(_constants(e) for e in expr[1:] if isinstance(e, tuple) and e and isinstance(e[0], str) and expr[0] != "var"))
 
 
 def _parts(node, rules, library):
     """The goals for the parts without a rule: from what the request says and, once some parts are known, from those as well."""
-    goal, held, out = node.goal, node.memory.setdefault("goals of parts", {}), []
+    goal, held, out, kinds = node.goal, node.memory.setdefault("goals of parts", {}), [], columns_of(node.goal) or parts_of(node.goal)
+    of = (lambda y, k: tuple(t[k] for t in y)) if columns_of(goal) else (lambda y, k: y[k])
     for solved in ({}, rules) if rules else ({},):
         names = dict(zip(fresh(goal, *(f"part {k + 1} " for k in solved)), solved))
-        for part in range(len(goal.kind) - 1):
+        used = {c for k in solved for c in _constants(solved[k].expr) if type(c) is int and c > 2}
+        for part in range(len(kinds)):
             key = part, tuple(solved)
             if part in rules:
                 continue
@@ -828,8 +945,9 @@ def _parts(node, rules, library):
                 columns = dict(goal.columns)
                 for name, k in names.items():       # requests without an answer have these parts too, as far as their rules go
                     rest = [attempt(solved[k].expr, goal.env(r), library) for r in range(goal.known, goal.size)]
-                    columns[name] = [y[k] for y in goal.out] + [v if ok else goal.out[0][k] for ok, v in rest]
-                held[key] = goal.part(columns, [y[part] for y in goal.out], goal.kind[part + 1], tuple(names), [goal.kind[k + 1] for k in names.values()])
+                    columns[name] = [of(y, k) for y in goal.out] + [v if ok else of(goal.out[0], k) for ok, v in rest]
+                held[key] = goal.part(columns, [of(y, part) for y in goal.out], kinds[part], tuple(names), [kinds[k] for k in names.values()])
+                held[key].consts += tuple(("int", c, 5) for c in sorted(used))      # a number that one part needed is soon thought of for the next
             out.append((part, names, held[key]))
     return sorted(out, key=lambda t: -len(t[1]))
 
@@ -1126,4 +1244,4 @@ def follow_steps(solver, node, deadline):
     yield from steps.study(solver, node, deadline)
 
 
-from . import inherited, precedent, scales  # noqa: E402,F401  (the learning mechanisms EIC already had, and rules that worked elsewhere)
+from . import inherited, precedent, scales, tallies  # noqa: E402,F401  (the learning mechanisms EIC already had, and rules that worked elsewhere)
