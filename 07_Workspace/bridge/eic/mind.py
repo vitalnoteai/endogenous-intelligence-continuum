@@ -39,7 +39,6 @@ GRACE = 4.0                         # seconds a waiting person gives the search 
 PRACTICE = 8000                     # lessons from practice worth having. Judgement gains nothing measurable from more, so EIC then rests until it has new parts
 AWAITED = 0.3                       # seconds that work someone waits for may stand in line before a search pauses for it
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
-DONE = ("delivered", "confirmed", "refuted", "recheck")
 
 
 class Work:

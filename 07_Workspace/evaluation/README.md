@@ -16,13 +16,15 @@ This is the protocol for the held-out test. It was committed before any held-out
 6. It says of each of the first 20 answers whether it was right, and what was right where it was not. It does so for every kind, because a person who only ever complains teaches the wrong lesson.
 7. If any were wrong, it leaves EIC alone for as long as before and asks the 20 others a third time. EIC never hears how it did on those.
 
-Three conditions run on the same questions with the same code and settings. They differ only in what EIC starts with. Each result file holds the name of the experience EIC says it started from, and that it had met no request before.
+Three conditions run on the same questions with the same code. They differ only in the experience EIC can draw on.
 
-| Condition | What EIC starts with |
-| --- | --- |
-| trained | What it learned on the 52 development kinds, as shipped in `bridge/eic/seed.json.gz` |
-| blank | Nothing learned |
-| misled | Nothing but the trained judgement turned against itself: what experience favours is put last |
+| Condition | What EIC starts with | What it may learn from |
+| --- | --- | --- |
+| trained | What it learned on the 52 development kinds, as shipped in `bridge/eic/seed.json.gz` | One project for all kinds, as in daily use, so each kind can also profit from those before it |
+| blank | Nothing learned | A new project for every kind, so no kind can profit from another |
+| misled | Nothing but the trained judgement turned against itself: what experience favours is put last | A new project for every kind, so nothing learned on one kind can correct it for the next |
+
+EIC never stops learning. If the blank condition kept one project, it would be blank for the first kind only, and the comparison would hide the very thing it asks about. Each result file holds the name of the experience every project says it started from, and that it had met no request before.
 
 ## Eight questions and their pass marks
 
@@ -43,7 +45,7 @@ A question that misses its mark is reported as missed. Nothing is run twice to g
 
 ## What this can and cannot show
 
-Zero mistakes in a few kinds proves little about the next kind. If fifteen kinds in a row are free of wrong answers, one kind in six could still hold some. The puzzles have answers that can be checked, which real requests often do not. Many kinds are out of reach by design, for example those that need the vocabulary of English, or that accept any valid plan while the examples show only one. The person who wrote this runner also built EIC, and saw the names of the held-out kinds, though none of their questions. Operations were chosen for being elementary, never because of a name on that list. Nobody outside the project has assessed EIC yet.
+Zero mistakes in a few kinds proves little about the next kind. If fifteen kinds in a row are free of wrong answers, one kind in six could still hold some. The puzzles have answers that can be checked, which real requests often do not. Many kinds are out of reach by design, for example those that need the vocabulary of English, or that accept any valid plan while the examples show only one. This runner was written by the AI assistant that also built the present version of EIC. It has seen the names of the held-out kinds, though none of their questions. Operations were chosen for being elementary, never because of a name on that list. Nobody outside the project has assessed EIC yet.
 
 ## Running it
 
@@ -57,7 +59,7 @@ python -m venv /tmp/evaluation && /tmp/evaluation/bin/pip install reasoning-gym=
 /tmp/evaluation/bin/python evaluation/evaluate.py --split development --url http://127.0.0.1:8714 --out result.json
 ```
 
-The three held-out runs use the runner's own settings: 60 seconds for a first answer, 8 for each later one, half a minute left alone, two conversations at a time, questions from seed 2024. Each has a server and an empty state directory to itself, and the servers run one after the other. For the trained run, for example:
+The three held-out runs use the runner's own settings: 60 seconds for a first answer, 8 for each later one, half a minute left alone, two conversations at a time, questions from seed 2024. The blank and the misled run add `--apart`. Each has a server and an empty state directory to itself, and the servers run one after the other. For the trained run, for example:
 
 ```bash
 EIC_STATE_DIR=/tmp/trained python -B -m bridge.server

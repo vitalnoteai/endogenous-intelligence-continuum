@@ -138,7 +138,7 @@ class Model:
         return out
 
 
-def shared(model, features, names, floor=FLOOR):
+def shared(model, features, names):
     """How effort is split among the approaches. The square root is the best split among uncertain bets."""
     if not model.names:
         return {n: 1 / len(names) for n in names}
@@ -146,7 +146,7 @@ def shared(model, features, names, floor=FLOOR):
     low = min(promise.values())
     promise = {n: promise.get(n, low) for n in names}
     total = sum(promise.values())
-    return {n: (1 - floor) * v / total + floor / len(names) for n, v in promise.items()}
+    return {n: (1 - FLOOR) * v / total + FLOOR / len(names) for n, v in promise.items()}
 
 
 def foreseeing(kinds, names, prior=None):
@@ -215,9 +215,9 @@ class Policy:
             out[n] = max(1.5, out.get(n, own(n)) - saved)
         return out
 
-    def tactics(self, features, names, floor=FLOOR):
+    def tactics(self, features, names):
         """Each approach's share of effort, for a goal that looks like this."""
-        return shared(self.approaches, features, names, floor)
+        return shared(self.approaches, features, names)
 
     # -------------------------------------------------- storage
 

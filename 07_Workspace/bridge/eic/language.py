@@ -49,7 +49,6 @@ def op(name, forms, phrase, bits=5, swap=False):
 
 L, S, I, B, D = "list", "str", "int", "bool", "dec"
 LA = (L, "a")
-SEQ = [((LA,), "a"), ((S,), S)]
 
 
 def number(value):
@@ -985,19 +984,6 @@ def build(pattern, bound):
     if isinstance(pattern, tuple):
         return (pattern[0], *(build(p, bound) for p in pattern[1:]))
     return bound.get(pattern, pattern)
-
-
-def result_type(name, kinds):
-    for args, out in OPS[name].forms:
-        if len(args) == len(kinds):
-            bound = {}
-            for p, k in zip(args, kinds):
-                bound = match(p, k, bound)
-                if bound is None:
-                    break
-            else:
-                return build(out, bound)
-    return None
 
 
 # ---------------------------------------------------------------- structure helpers

@@ -9,7 +9,6 @@ from time import monotonic
 
 from .constrain import core, lawful
 from .language import FAULTS, _wording, attempt, bits, free
-from .policy import FLOOR
 from .search import Bank, Shelf, Solution, _bulk, agree, past, trimmed
 
 TACTICS = {}
@@ -71,12 +70,12 @@ def resume(node, name, start, deadline):
 
 
 class Solver:
-    """One bounded investigation. Everything it learns about the goals it met is kept in `log`."""
+    """One bounded investigation. What it finds out about the goals it met stays in their nodes."""
 
-    def __init__(self, policy=None, library=None, signatures=None, words=(), floor=FLOOR, only=None, precedents=(), own=()):
+    def __init__(self, policy=None, library=None, signatures=None, words=(), only=None, precedents=(), own=()):
         self.policy, self.library, self.signatures = policy, library or {}, signatures or {}
-        self.words, self.floor, self.only = tuple(words), floor, only
-        self.nodes, self.shelf, self.log, self.faults = {}, Shelf(), [], []
+        self.words, self.only = tuple(words), only
+        self.nodes, self.shelf, self.faults = {}, Shelf(), []
         self.precedents, self.proved = tuple(precedents), []       # rules from earlier kinds of request, and those found in this one
         self.own = tuple(own)                                      # (kind of result, rule) that came close for this very kind of request
         self.depth = 0
@@ -150,7 +149,6 @@ class Solver:
                     node.idle[name] = 0 if found or past(limit) else node.idle.get(name, 0) + 1
                     if node.idle[name] >= (4 if used < 0.001 else 30 if used < 0.03 else 99):
                         node.closed.add(name)      # it had time and stopped by itself again and again, so there is nothing left to try
-                self.log.append((goal.digest, name, used, bool(found)))
         finally:
             self.depth -= 1
             node.time += monotonic() - start
@@ -161,7 +159,7 @@ class Solver:
         goal, open_ = node.goal, []
         if "shares" not in node.memory:
             names = [n for n, t in TACTICS.items() if (self.only is None or n in self.only) and t.applies(goal)]
-            node.memory["shares"] = self.policy.tactics(looks(goal), names, self.floor) if self.policy else {n: 1 / len(names) for n in names}
+            node.memory["shares"] = self.policy.tactics(looks(goal), names) if self.policy else {n: 1 / len(names) for n in names}
         if not node.spent and "compose" in node.memory["shares"]:
             return "compose", 0.03                 # one quick look for something short, whatever judgement says
         if "adapt" not in node.spent and "adapt" in node.memory["shares"] and (self.proved or self.precedents or self.own):

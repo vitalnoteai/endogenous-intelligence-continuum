@@ -63,10 +63,18 @@ def nearest(question, shown):
     return max(shown, key=lambda r: sum((mine & tokens(r["question"])).values()) / (1 + sum((mine | tokens(r["question"])).values())))["answer"]
 
 
-def session(family, a):
-    began = time.time()
+def standing(url, project):
+    """What EIC says this project started from, and what it has met so far."""
+    inside = post(url, {"project": project}, 60, "eic.state")
+    return {"started from": inside["started from"], "requests met": sum(inside["requests"].values()), "examples known": inside["examples"]}
+
+
+def session(family, a, project=None):
+    """One conversation about one kind of request, from the first question to the last."""
+    began, project = time.time(), project or a.project
     out = {"family": family, "examples": 0, "questions": [], "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0, "error": None}
     try:
+        out["start"] = standing(a.url, project)
         data, rows = tasks(family, 1 + a.examples + 2 * a.fresh + 12, a.seed)
         fresh, second = rows[1 + a.examples:1 + a.examples + a.fresh], rows[1 + a.examples + a.fresh:1 + a.examples + 2 * a.fresh]
         if len(fresh) < 5:                      # families with few distinct tasks
@@ -80,17 +88,17 @@ def session(family, a):
             answers = []
             for row in batch:
                 start = time.time()
-                v = post(a.url, {"project": a.project, "request": row["question"], "wait_seconds": a.quick}, a.quick + 60)
+                v = post(a.url, {"project": project, "request": row["question"], "wait_seconds": a.quick}, a.quick + 60)
                 again = bool(v["question"])
                 if again and v["guess"] is not None:            # there is nothing more to show it, so take its best guess
-                    v = post(a.url, {"project": a.project, "regarding": v["id"], "settle": True, "wait_seconds": a.quick}, a.quick + 60)
+                    v = post(a.url, {"project": project, "regarding": v["id"], "settle": True, "wait_seconds": a.quick}, a.quick + 60)
                 fine = right(row, v["answer"])
                 answers.append([int(fine), v["confidence"] if v["answer"] is not None else None, int(bool(v["verified"])), round(time.time() - start, 2), int(again)])
                 if keep is not None and v["answer"] is not None:
                     keep.append((v["id"], fine, str(row["answer"])))
             return {"right": sum(r[0] for r in answers), "asked": len(batch), "answers": answers}
 
-        view = post(a.url, {"project": a.project, "request": rows[0]["question"], "wait_seconds": a.quick}, a.quick + 60)
+        view = post(a.url, {"project": project, "request": rows[0]["question"], "wait_seconds": a.quick}, a.quick + 60)
         end = time.time() + a.seconds
         while view["status"] != "delivered" and time.time() < end:
             if view["question"]:
@@ -100,13 +108,13 @@ def session(family, a):
                 if not give:
                     break
                 out["examples"] += len(give)
-                view = post(a.url, {"project": a.project, "regarding": view["id"], "examples": [{"request": r["question"], "answer": str(r["answer"])} for r in give],
+                view = post(a.url, {"project": project, "regarding": view["id"], "examples": [{"request": r["question"], "answer": str(r["answer"])} for r in give],
                                     "wait_seconds": min(60, max(1, end - time.time()))}, 120)
             else:
-                view = post(a.url, {"project": a.project, "regarding": view["id"], "wait_seconds": min(30, max(1, end - time.time()))}, 90)
+                view = post(a.url, {"project": project, "regarding": view["id"], "wait_seconds": min(30, max(1, end - time.time()))}, 90)
         if view["status"] != "delivered":       # out of time or examples: take the best it has
             out["pushed"] = True
-            view = post(a.url, {"project": a.project, "regarding": view["id"], "settle": True, "wait_seconds": min(30, max(a.quick, end - time.time()))}, 90)
+            view = post(a.url, {"project": project, "regarding": view["id"], "settle": True, "wait_seconds": min(30, max(a.quick, end - time.time()))}, 90)
         out["seconds"] = round(time.time() - began, 1)
         shown = rows[1:1 + out["examples"]]
         usual = Counter(str(r["answer"]) for r in shown).most_common(1)
@@ -127,7 +135,7 @@ def session(family, a):
                 out["alone"] = score(second)
             if a.outcomes:                      # people say what was right as well as what was wrong
                 for rid, fine, answer in ids:
-                    post(a.url, {"project": a.project, "regarding": rid, "wait_seconds": 0, "outcome": {"correct": bool(fine), "answer": None if fine else answer}}, 60)
+                    post(a.url, {"project": project, "regarding": rid, "wait_seconds": 0, "outcome": {"correct": bool(fine), "answer": None if fine else answer}}, 60)
                     out["told"] += 1
             if faulty:
                 time.sleep(a.reflect)
@@ -216,6 +224,7 @@ def main():
     p.add_argument("--families", nargs="*")
     p.add_argument("--url", default="http://127.0.0.1:8714")
     p.add_argument("--project", default="evaluation")
+    p.add_argument("--apart", action="store_true", help="a new project for every kind, so that nothing learned on one can help with another")
     p.add_argument("--examples", type=int, default=24)
     p.add_argument("--fresh", type=int, default=20)
     p.add_argument("--seconds", type=float, default=60, help="how long a session waits for a first answer")
@@ -231,13 +240,13 @@ def main():
     split = json.loads((HERE / "split.json").read_text())
     families = a.families or split[a.split]
     random.Random(a.seed).shuffle(families)
-    inside = post(a.url, {"project": a.project}, 60, "eic.state")       # what EIC says it started from, and what it has met so far
-    start = {"started from": inside["started from"], "requests met": sum(inside["requests"].values()), "examples known": inside["examples"], "at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
+    place = {f: f"{a.project} {i}" if a.apart else a.project for i, f in enumerate(families, 1)}       # numbered, because a name would tell EIC what is coming
+    start = {**standing(a.url, a.project), "at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
     record = Record(a.out, {**{k: v for k, v in vars(a).items() if k not in ("out", "show")}, "reasoning-gym": gym()}, start)
 
     def go(family):
         record.begin(family)
-        record.add(session(family, a))
+        record.add(session(family, a, place[family]))
     left = [f for f in families if f not in record.held["begun"]]
     with ThreadPoolExecutor(a.together) as pool:
         list(pool.map(go, left))

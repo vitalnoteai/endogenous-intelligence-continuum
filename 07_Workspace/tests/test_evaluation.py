@@ -160,6 +160,31 @@ class Runner(unittest.TestCase):
             self.assertEqual((whole["start"]["started from"], whole["start"]["requests met"], whole["summary"]["every fresh request right"], whole["cut off"]), ("none", 0, 7, 1))
 
 
+    def test_kinds_kept_apart_share_nothing_and_the_place_says_nothing(self):
+        """A blank start has to be blank for every kind. In one project it would be blank for the first only."""
+        names, seen = [f"kind{i}" for i in range(6)], []
+        for more in (["--apart"], []):
+            places, sessions = {}, []
+
+            def tasks(family, *rest):
+                sessions.append(family)
+                return rows(family, *rest)
+
+            def post(url, body, *rest, stands={}, **more):
+                if "request" in body or "regarding" in body:
+                    places.setdefault(sessions[-1], set()).add(body["project"])
+                return stands.setdefault(sessions[-1] if sessions else "", Stand(1.0, needs=6)).post(url, body, *rest, **more)
+            with TemporaryDirectory() as folder, patch.object(evaluate, "post", post), patch.object(evaluate, "tasks", tasks), patch("builtins.print"), \
+                 patch.object(sys, "argv", ["evaluate.py", "--families", *names, "--out", f"{folder}/x.json", "--together", "1", "--commit", "x", "--quick", "0", *more]):
+                evaluate.main()
+                held = json.loads(Path(f"{folder}/x.json").read_text())
+            self.assertEqual((sorted(places), {len(p) for p in places.values()}, held["settings"]["apart"]), (names, {1}, bool(more)))
+            seen.append({next(iter(p)) for p in places.values()})
+            self.assertFalse(any(name in place for name in names for place in seen[-1]))
+            self.assertTrue(all(s["start"] == {"started from": "none", "requests met": 0, "examples known": 0} for s in held["sessions"]))
+        self.assertEqual([len(s) for s in seen], [6, 1])
+
+
 class Seeds(unittest.TestCase):
     def test_a_misled_start_differs_from_a_blank_one_in_its_judgement_only(self):
         """Trust, time estimates or named parts from training would help it, and hide how much a wrong judgement costs."""

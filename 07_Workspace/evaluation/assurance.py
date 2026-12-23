@@ -123,14 +123,19 @@ def runs():
 
 
 def results_kept():
-    """All three conditions ran on every held-out kind once, with the same settings, and each started from what it should have."""
+    """All three conditions ran on every held-out kind once, with the same settings, and each started from what it should have.
+
+    The blank and the misled one gave every kind a project of its own, so each of these has to have been new as well.
+    """
     held, r, path = set(json.loads((HERE / "split.json").read_text())["held_out"]), runs(), HOME / "bridge/eic/seed.json.gz"
     if len(r) < 3 or not path.exists():
         return False
     turned = hashlib.sha256(seeds.packed(seeds.mislead(json.loads(gzip.decompress(path.read_bytes()))))).hexdigest()
     began = {"trained": seeds.name(path), "blank": "none", "misled": turned}
-    return all(run["summary"] and sorted(s["family"] for s in run["sessions"]) == sorted(held) and run["start"]["started from"] == began[name] and not run["start"]["requests met"]
-               and run["settings"] == r["trained"]["settings"] for name, run in r.items())
+    new = lambda start, name: start["started from"] == began[name] and not start["requests met"]
+    return all(run["summary"] and sorted(s["family"] for s in run["sessions"]) == sorted(held) and new(run["start"], name)
+               and run["settings"] == {**r["trained"]["settings"], "apart": name != "trained"}
+               and (name == "trained" or all(new(s["start"], name) for s in run["sessions"] if "start" in s)) for name, run in r.items())
 
 
 def protocol_committed():

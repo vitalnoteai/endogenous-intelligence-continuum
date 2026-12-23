@@ -585,9 +585,6 @@ class Bank:
         out.sort(key=lambda t: t[0])
         return out[:limit]
 
-    def kinds_like(self, head):
-        return [k for k in self.levels if isinstance(k, tuple) and k[0] == head]
-
 
 def _bulk(v):
     if isinstance(v, tuple):
