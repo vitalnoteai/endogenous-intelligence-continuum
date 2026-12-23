@@ -17,7 +17,8 @@ Two more things pass in silence. A limit tells the amounts below it from those a
 amount further out than any so far: "severe up to 8, moderate from there on" was never asked about a 15. And a
 ranking has to put equals in some order. If that decides the answer, and no known case turned on it, it is a guess.
 The same goes for the largest of several pairs, "58 hours, Ann" and "58 hours, Dora", where the name breaks the tie,
-and for whatever takes the first of those it finds, if so far there never was more than one to find.
+for whatever takes the first of those it finds, if so far there never was more than one to find, and for a list
+without repeats, which keeps the first of each.
 """
 from collections import defaultdict
 from decimal import Decimal
@@ -26,6 +27,7 @@ from time import monotonic
 from .language import OPS, SPECIAL, attempt, children, free, substitute, with_children
 from .steps import exact, parse
 
+SPLITTING = ("lesser", "greater", "size_of", "rem", "cut")          # operations that go one of two ways by themselves
 ENOUGH = 2              # known cases that must have used a part before it counts as tried
 LATE = -1
 TAKEN = []              # forks taken by the program running now. A worker runs one at a time.
@@ -41,6 +43,7 @@ WAYS = {"condition": lambda args, value, known: {value},
         "holds": lambda args, value, known: () if value else {("unlike", args[known])},
         "less": lambda args, value, known: {("far", 1 if value == known else -1, args[known])} if type(args[known]) in (int, Decimal) else (),
         "size_of": lambda args, value, known: {"sign"} if args[0] < 0 else (),
+        "cut": lambda args, value, known: {len(value) > 1},                     # was there anything to cut at?
         "rem": lambda args, value, known: {"wraps"} if value != args[0] else ()}
 
 
@@ -60,6 +63,8 @@ def _turned(name, args, library):
     items, *sought = args
     if name in ENDS:
         return OPS[ENDS[name]].run(items)
+    if name == "distinct":
+        return OPS[name].run(items[::-1])[::-1]
     if name == "where":
         return items.rindex(*sought) if isinstance(items, str) else len(items) - 1 - items[::-1].index(*sought)
     if name == "lookup":
@@ -74,7 +79,8 @@ def _turned(name, args, library):
 
 SPECIAL["turned"] = _turned
 ENDS = {"first": "last", "last": "first"}
-RANKED = ("largest", "smallest", "sort", "where", "lookup", *ENDS)
+RANKED = ("largest", "smallest", "sort", "where", "lookup", "distinct", *ENDS)
+CHOOSING = ("most", "least", "order", "pick", "spot")        # those that look at the items by a question or a measure of their own
 
 
 def marked(expr, library):
@@ -92,7 +98,7 @@ def marked(expr, library):
 
     def go(e):
         head, kids = e[0], [go(k) for k in children(e)]
-        if head in ("lesser", "greater", "size_of", "rem"):
+        if head in SPLITTING:
             return note(e, head, *kids)
         if (tested := compared(e)) is not None:
             return note(e, head, *kids, known=tested)
@@ -123,13 +129,14 @@ def turned(expr, library=None):
     def other(e):
         if e[0] in RANKED:
             return ("turned", e[0], *children(e))
-        if e[0] not in ("most", "least", "order"):
+        if e[0] not in CHOOSING:
             return None
         (_, names, body), items = children(e)
         if len(names) > 1 and set(names) & set(free(items)):
             return None
-        place = {n: ("sub", ("sub", ("count", items), ("const", 1)), ("var", n)) for n in names[1:]}      # counted from the other end now
-        return (e[0], ("fn", names, substitute(body, place)), ("reverse", items))
+        across = lambda spot: ("sub", ("sub", ("count", items), ("const", 1)), spot)                       # counted from the other end now
+        new = (e[0], ("fn", names, substitute(body, {n: across(("var", n)) for n in names[1:]})), ("reverse", items))
+        return across(new) if e[0] == "spot" else new
 
     def each(e):
         """The expression with one such place turned, for every one of them."""
@@ -150,7 +157,7 @@ def forked(expr, library=None):
     todo, met = [expr], set()
     while todo:
         e = todo.pop()
-        if e[0] in ("lesser", "greater", "size_of", "rem", "choose", "both", "some", "less", "carry_out", "most", "least", "order", *RANKED) or compared(e) is not None:
+        if e[0] in (*SPLITTING, "choose", "both", "some", "less", "carry_out", *CHOOSING, *RANKED) or compared(e) is not None:
             return True
         if e[0] in (library or {}) and e[0] not in met:
             met.add(e[0])

@@ -112,6 +112,20 @@ class Play(unittest.TestCase):
             self.assertEqual(cover.support(busiest, same, [plain] * 9), cover.ENOUGH)               # it is Ann either way
             self.assertEqual(cover.support(rule, twice if rule is busiest else other, [plain] * 9), 0, rule[0])
             self.assertEqual(cover.support(rule, twice if rule is busiest else other, [plain] * 9 + [twice if rule is busiest else other] * 2), cover.ENOUGH, rule[0])
+        over, both = ("less", ("const", 40), ("var", "i")), {"x": plain["x"], "y": (31, 52, 47)}
+        for rule in (("at", X, ("spot", ("fn", ("i",), over), Y)), ("pick", ("fn", ("i", "n"), over), Y), ("pick", ("fn", ("i", "n"), ("less", ("const", 40), ("at", Y, ("var", "n")))), X)):
+            self.assertEqual(cover.support(rule, plain, [plain] * 9), cover.ENOUGH, rule)           # one is above 40
+            self.assertEqual([cover.support(rule, both, [plain] * 9 + [both] * k) for k in range(3)], [0, 1, 2], rule)      # and now two are
+        once, again = {"x": ("a", "b", "c")}, {"x": ("a", "b", "a")}
+        self.assertEqual([cover.support(("distinct", X), case, [once] * 9) for case in (once, again)], [cover.ENOUGH, 0])           # "a, b" or "b, a"?
+        self.assertEqual(cover.support(("count", ("distinct", X)), again, [once] * 9), cover.ENOUGH)
+
+    def test_an_operation_that_goes_two_ways_by_itself_has_to_have_gone_the_one_it_goes_now(self):
+        """The number of pieces a text falls into at a word is 2 if it holds the word and 1 if not, which is a condition in disguise."""
+        rule = ("add", ("count", ("cut", X, Y)), ("const", 3))
+        there, not_there = {"x": "3 sisters", "y": "sisters"}, {"x": "3 brothers", "y": "sisters"}
+        self.assertEqual([cover.support(rule, there, [not_there] * 9 + [there] * k) for k in range(3)], [0, 1, 2])
+        self.assertEqual(cover.support(rule, not_there, [not_there] * 9), cover.ENOUGH)
 
     def test_without_time_nothing_is_claimed(self):
         self.assertIsNone(margins.play(("less", X, ("const", 5)), [{"x": 1}, {"x": 9}], lambda i, v: True, seconds=-1))
