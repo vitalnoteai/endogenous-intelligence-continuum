@@ -1,6 +1,6 @@
 # Finding out whether EIC can learn what nobody taught it
 
-This is the protocol for the held-out test. It was committed before any held-out kind of request was opened, and [assurance.py](assurance.py) checks that the questions, the pass marks and the choice of kinds are still the same as in that commit.
+This is the protocol for the held-out test. It was committed before any held-out kind of request was opened. [assurance.py](assurance.py) checks that: the runs name one commit, it is older than the first of them, it holds no results, and the questions, the pass marks and the choice of kinds are still as they were in it. It also checks that the runs used the settings below and that EIC has not been changed since. If any of this fails, the runs count for nothing.
 
 ## What is being tested
 
@@ -28,24 +28,26 @@ EIC never stops learning. If the blank condition kept one project, it would be b
 
 ## Eight questions and their pass marks
 
-A kind of request is the unit of evidence, because twenty answers from one method are one finding. A session that breaks off counts as nothing right. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not. They include stand-ins that look able and are not: one that always gives the commonest answer, one that ignores every correction and only needs time, one that is overconfident in half the kinds and too modest in the rest.
+A kind of request is the unit of evidence, because twenty answers from one method are one finding. A session that breaks off counts as the worst that could have happened: twenty answers that were certain, called tested, wrong and late. Leaving it out would let every breakdown make EIC look better. [analyse.py](analyse.py) works out every answer, and [its own tests](../tests/test_evaluation.py) check that it finds effects that are there and none that are not. They include stand-ins that look able and are not: one that always gives the commonest answer, one that ignores every correction and only needs time, one that is overconfident in half the kinds and too modest in the rest, one that calls a single answer tested and happens to be right.
 
 | Question | Pass mark |
 | --- | --- |
 | Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer? | p < 0.01 across kinds, against the better of the two (trained) |
-| When it calls an answer tested, is the answer right? | At least 95% right, and the low end of the 95% interval at least 90% (trained) |
-| Is it as often right as it says it is? | Average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel (trained) |
-| Does what it learned on other kinds help with new ones? | More right than from a blank start, 95% interval above zero |
+| When it calls an answer tested, is the answer right? | At least 95% right, and less than 80% on kinds like these ruled out with 97.5% confidence (trained) |
+| Is it as often right as it says it is? | Average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel. Answers in at least ten kinds (trained) |
+| Does what it learned on other kinds help with new ones? | More right than from a blank start, p < 0.025 across kinds |
 | Does it find a method sooner with that experience? | p < 0.05 across the kinds that both solve |
 | Does it still find its way when its learned judgement points the wrong way? | At least two thirds as many kinds solved as from a blank start |
 | After it is told which answers were right and wrong, does it do better on other requests of the same kind? | p < 0.05 across the kinds where it had made mistakes, for the gain after being told against the gain in the same time without (trained) |
-| Once it has a method, are later requests answered at once and without new teaching? | At least 90% answered within 2 seconds and without asking to be shown more, over every kind it answered without being pushed (trained) |
+| Once it has a method, are later requests answered at once and without new teaching? | At least 90% answered within 2 seconds and without asking to be shown more, over every kind it answered without being pushed, and at least ten of them (trained) |
+
+EIC calls an answer tested from a confidence of 80% on, so 80% is what the word has to be worth. How sure one can be of that depends on the number of kinds, not of answers. Seventeen kinds without a single wrong one are needed to rule out anything lower, and fourteen are not enough. The development kinds gave fourteen. So this question may well be missed without one wrong answer, and then the honest reading is that 53 kinds were too few to tell.
 
 A question that misses its mark is reported as missed. Nothing is run twice to get a better number, and nothing in EIC is changed because of what the held-out kinds show. The runner refuses to repeat a kind: if it is cut off, the kinds in progress count as failed and it goes on with the rest.
 
 ## What this can and cannot show
 
-Zero mistakes in a few kinds proves little about the next kind. If fifteen kinds in a row are free of wrong answers, one kind in six could still hold some. The puzzles have answers that can be checked, which real requests often do not. Many kinds are out of reach by design, for example those that need the vocabulary of English, or that accept any valid plan while the examples show only one. This runner was written by the AI assistant that also built the present version of EIC. It has seen the names of the held-out kinds, though none of their questions. Operations were chosen for being elementary, never because of a name on that list. Nobody outside the project has assessed EIC yet.
+The puzzles have answers that can be checked, which real requests often do not. Many kinds are out of reach by design, for example those that need the vocabulary of English, or that accept any valid plan while the examples show only one. This runner was written by the AI assistant that also built the present version of EIC. It has seen the names of the held-out kinds, though none of their questions. Operations were chosen for being elementary, never because of a name on that list. Nobody outside the project has assessed EIC yet.
 
 ## Running it
 
@@ -85,4 +87,4 @@ python evaluation/analyse.py evaluation/results --out evaluation/results/analysi
 python evaluation/assurance.py
 ```
 
-The last one runs every test that a requirement rests on, reads the held-out results and writes [ASSURANCE.md](ASSURANCE.md).
+The last one runs every test that a requirement rests on, works the eight answers out again from the runs themselves and writes [ASSURANCE.md](ASSURANCE.md).

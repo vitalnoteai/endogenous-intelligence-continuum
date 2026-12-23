@@ -70,6 +70,8 @@ def investigate(task):
                                     words=task["words"], precedents=() if explore else task.get("precedents", ()), own=() if explore else task.get("own", ()))
         solver.passes = 0
     KEPT.move_to_end(key)
+    for goal in task["goals"]:
+        solver.refuse(goal, task.get("refused", ()))
     relieve(6)
     reflect.SECONDS[0] = 1.2
     start, seconds = monotonic(), task["seconds"]
@@ -171,9 +173,9 @@ def apply(task):
 
     A rule that rests on a fact it was never given returns {"lacking": that fact} in place of a value, and
     one that has no result says why. Where the time ran out, `worked` is None. The last is only worked out
-    when known cases are given, and None if it cannot be said.
+    when known cases are given, and None if it cannot be said. Called off before the end, it returns None.
     """
-    from . import constrain, cover, reflect, second
+    from . import constrain, cover, reflect, search, second
     from .language import FAULTS, Lacking, evaluate, reason
     judge(task)
     reflect.SECONDS[0] = task.get("inside", 1.5)
@@ -199,6 +201,8 @@ def apply(task):
             for i, env in enumerate(task["cases"]):
                 if out[n][i] is None and monotonic() < end:
                     out[n][i] = run(program, env)
+                    if search.ENOUGH[0]:
+                        return None
     return [[row or (None, "it takes too long to work out", False, False, None) for row in rows] for rows in out]
 
 
@@ -411,7 +415,7 @@ class Crew:
 
     def __init__(self, size=None):
         room = available()
-        self.size = size or max(2, min(8, os.cpu_count() or 2, int(room // LEAST)))
+        self.size = max(2, size or min(8, os.cpu_count() or 2, int(room // LEAST)))       # one for short work and at least one for the rest
         self.memory = int(min(3 * 10 ** 9, max(LEAST, room / self.size)))
         self.workers, self.lock, self.pressed = [Worker(i, self.memory) for i in range(self.size)], Lock(), {}
 
@@ -437,7 +441,7 @@ class Crew:
             free = self.idle(short)
             if not free:
                 return None
-            worker = next((w for w in free if key is not None and key in w.keys), free[-1 if "inside" in task else 0])     # what may take a while leaves the first one free
+            worker = next((w for w in free if key is not None and key in w.keys), free[0])
             if key is not None:
                 worker.keys[key] = True
                 while len(worker.keys) > 6:

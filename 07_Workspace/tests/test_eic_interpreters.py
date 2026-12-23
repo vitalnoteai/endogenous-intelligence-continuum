@@ -1,11 +1,12 @@
 """Every operation is written twice. The two versions must agree on what it gives and on when it has no answer."""
 import random
 import string
+import time
 import unittest
 from decimal import Decimal
 from unittest.mock import patch
 
-from bridge.eic import reflect, second
+from bridge.eic import reflect, second, tactics
 from bridge.eic.language import FAULTS, OPS, attempt, build
 from bridge.eic.practice import Composer, invent_column, problem
 from bridge.eic.values import near
@@ -85,6 +86,30 @@ class Interpreters(unittest.TestCase):
                 if ok:
                     self.assertTrue(near(first, second.run(expr, env)) or first == second.run(expr, env), expr)
             seen += 1
+
+    def test_no_number_grows_without_end(self):
+        """Written in base 2 and read as a whole number again, 3275 has twelve digits, then 37, then 120. Nothing stopped it, and a search never came back."""
+        last, copied = ("first", ("var", "s")), ("written", ("first", ("var", "s")))
+        for step in (("figures", ("in_base", last, ("const", 2))), ("figures", ("join", copied, copied)), ("unit", ("whole", ("join", copied, copied)))):
+            value, steps = (3275,), 0
+            while steps < 48:
+                ok, after = attempt(step, {"s": value})
+                try:
+                    other = second.run(step, {"s": value})
+                except (second.Fault, ArithmeticError, ValueError):
+                    other = None
+                self.assertEqual(after if ok else None, other)
+                if not ok:
+                    break
+                value, steps = after, steps + 1
+            self.assertLess(steps, 15, step)
+
+    def test_steps_repeated_again_and_again_keep_to_the_time(self):
+        begun = time.monotonic()
+        self.assertEqual(tactics._arrivals(("add", ("var", "s"), ("const", 1)), "s", 1, 5, {}, begun + 60), ({4}, False))
+        with patch.object(tactics, "attempt", lambda *a: (time.sleep(0.05), attempt(*a))[1]):
+            self.assertEqual(tactics._arrivals(("add", ("var", "s"), ("const", 1)), "s", 1, 5000, {}, time.monotonic() + 0.2), (set(), False))
+        self.assertLess(time.monotonic() - begun, 1.0)
 
     def test_a_rule_learned_inside_a_request_gets_a_second_opinion(self):
         """The first interpreter keeps what it found. The second must run the rule itself instead of repeating that."""

@@ -2,11 +2,16 @@
 import argparse
 import asyncio
 import json
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 
 from mcp import stdio_server, types
 from mcp.server import Server
 
-from .registry import SKILLS, execute
+from .registry import OPEN_CALLS, SKILLS, execute
+
+
+CALLS = ThreadPoolExecutor(OPEN_CALLS, "eic-call")           # most calls only wait for an answer, so many may be open without holding up the others
 
 
 def create_server(*, allow_public: bool = False, allow_memory: bool = False) -> Server:
@@ -29,7 +34,7 @@ def create_server(*, allow_public: bool = False, allow_memory: bool = False) -> 
         try:
             if params.name not in tools:
                 raise ValueError("Skill unavailable. List the enabled skills first.")
-            receipt = await asyncio.to_thread(execute, params.name, params.arguments or {}, allow_public=allow_public)
+            receipt = await asyncio.get_running_loop().run_in_executor(CALLS, partial(execute, params.name, params.arguments or {}, allow_public=allow_public))
             # Older clients consume just the text block. Both forms carry identical provenance.
             text = json.dumps(receipt, ensure_ascii=False, allow_nan=False)
             return types.CallToolResult(content=[types.TextContent(text=text)], structuredContent=receipt)

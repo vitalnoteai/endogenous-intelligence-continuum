@@ -7,6 +7,7 @@ from decimal import Decimal, localcontext
 from functools import cmp_to_key, reduce
 
 LIMIT = 6_000_000
+DIGITS = 4000
 
 
 class Fault(Exception):
@@ -327,6 +328,8 @@ def _said(w):
 
 
 def _integral(v):
+    if isinstance(v, Decimal) and v.is_finite() and v.adjusted() >= DIGITS:
+        raise Fault("range")
     if v != int(v):
         raise Fault("fraction")
     return int(v)
@@ -363,7 +366,7 @@ PLAIN = {
     "upper": lambda s: "".join(c.upper() for c in s), "lower": lambda s: "".join(c.lower() for c in s),
     "code": lambda s: _guard(len(s) == 1, lambda: ord(s)), "char": lambda n: _guard(0 <= n < 12288, lambda: chr(n)),
     "letter": lambda s: bool(s) and all(c.isalpha() for c in s), "digit": lambda s: bool(s) and all(c.isdigit() for c in s),
-    "whole": lambda s: _guard(s.strip().lstrip("+-").isdigit(), lambda: int(s)), "written": lambda n: format(n) if type(n) is int else str(n),
+    "whole": lambda s: _guard(s.strip().lstrip("+-").isdigit() and len(s) <= DIGITS, lambda: int(s)), "written": lambda n: format(n) if type(n) is int else str(n),
     "worked_out": lambda s: _integral(_calculate(s)), "worked_out_exactly": lambda s: Decimal(_calculate(s)),
     "one": lambda t: t[0], "two": lambda t: t[1], "three": lambda t: t[2], "pair": lambda a, b: (a, b),
     "lookup": lambda pairs, k: next(b for a, b in pairs if a == k),
@@ -372,7 +375,7 @@ PLAIN = {
     "around_edge": lambda g, r, c: tuple(_positions(g, r, c, 8, True)), "regions": _components, "cells": _region_cells,
     "regions_of": lambda g, v: tuple(c for c in _components(g) if all(g[y][x] == v for y, x in c)), "links": _reach,
     "route": _shortest, "tiles": _blocks, "wording": lambda s: "".join(w if k else "#" for k, w in _spell(s)),
-    "figures": lambda s: tuple(_integral(_said(w)) for k, w in _spell(s) if not k), "in_base": _numeral,
+    "figures": lambda s: tuple(_integral(_said(w)) for k, w in _spell(s) if not k), "in_base": lambda n, b: _numeral(_ranged(n), b),
     "from_base": lambda s, b: _guard(2 <= b <= 36 and "_" not in s, lambda: int(s, b)),
     "steps": lambda xs: _guard(len(xs) <= 200, lambda: tuple((tuple(xs[:i]), xs[i]) for i in range(1, len(xs)))),
 }

@@ -5,7 +5,7 @@
 The folder holds one evaluate.py output per condition: trained.json is EIC as shipped, blank.json the
 same code starting without experience, misled.json the same code starting with nothing but a judgement
 that points the wrong way. A kind of request is the unit of evidence: twenty answers from one method
-are one finding. A session that broke off counts as nothing right.
+are one finding. A session that broke off counts as the worst that could have happened, in every question.
 """
 import argparse
 import json
@@ -16,11 +16,23 @@ from statistics import mean, median
 
 DRAWS = 20000
 LEVELS = (0.6, 0.8)         # below the first EIC asks before it answers, from the second on it may call an answer tested
+FEW = 10                    # kinds of request. An average over fewer says nothing about the next one
+LOST = [0, 1.0, 1, 60.0, 1]     # an answer that never came, taken as certain, called tested, wrong, late and asked for again
 
 
 def share(session, part="fresh"):
     s = session[part]
     return s["right"] / s["asked"] if s else 0.0
+
+
+def plain(session):
+    """What copying the most similar example or giving the commonest answer would have scored, whichever is better."""
+    return max(session["copying"], session["commonest"]) if "copying" in session else 1.0
+
+
+def first(session, asked):
+    """The answers to the first set of questions. Were the rest of a session that broke off left out, every breakdown would make EIC look better."""
+    return session["fresh"]["answers"] if session["fresh"] else [LOST] * asked if session["error"] else []
 
 
 def solved(run):
@@ -33,6 +45,21 @@ def chance(differences, rng):
     if not any(differences):
         return 1.0
     return (1 + sum(sum(d if rng.random() < 0.5 else -d for d in differences) >= seen - 1e-12 for _ in range(DRAWS))) / (DRAWS + 1)
+
+
+def floor(shares, odds=40, stake=0.98):
+    """The lowest average that these shares leave possible, with 97.5% confidence.
+
+    Drawing the same kinds again and again says 100% whenever nothing was wrong, in one kind as well as in fifty.
+    This does not. Suppose the average were m, and someone put most of their money on each kind in turn, at odds that
+    are fair for m. Fair odds turn one coin into forty at most once in forty times. So every m at which these shares
+    would have done that is ruled out, for any number of kinds and however the shares are spread between 0 and 1.
+    """
+    low, high = 0.0, 1.0
+    for _ in range(40):
+        m = (low + high) / 2
+        low, high = (m, high) if shares and sum(log(1 - stake + stake * x / m) for x in shares) >= log(odds) else (low, m)
+    return round(low, 4)
 
 
 def interval(groups, rng, value=mean):
@@ -62,35 +89,39 @@ def analyse(runs):
         out[name] = {"question": question, "bar": bar, "supported": bool(supported), **found}
 
     kinds = trained["sessions"]
-    plain = lambda s: max(s.get("copying", 0.0), s.get("commonest", 0.0))
     p = chance([share(s) - plain(s) for s in kinds], rng)
     ask("discovery", "Does it learn kinds of request it was never prepared for, beyond copying the most similar example or giving the commonest answer?", "p < 0.01 across kinds, against the better of the two", p < 0.01,
         p=round(p, 5), **{"share right": round(mean(map(share, kinds)), 4), "interval": interval([share(s) for s in kinds], rng), "copying or commonest": round(mean(map(plain, kinds)), 4),
-                          "kinds": len(kinds), "kinds with every answer right": len(solved(trained)), "sessions that broke off": sum(bool(s.get("error")) for s in kinds)})
+                          "kinds": len(kinds), "kinds with every answer right": len(solved(trained)), "sessions that broke off": sum(bool(s["error"]) for s in kinds)})
 
     # Only answers to the first set count here. A kind with mistakes is asked more often, and would weigh more than the others.
-    given = [(s["family"], [x for x in s["fresh"]["answers"] if x[1] is not None]) for s in kinds if s["fresh"]]
-    groups = [(sum(x[0] for x in g if x[2]), sum(x[2] for x in g)) for _, g in given if any(x[2] for x in g)]
-    low, whole = interval(groups, rng, ratio), sum(r == n for r, n in groups)
-    ask("honesty", "When it calls an answer tested, is the answer right?", "at least 95% right, and the low end of the interval at least 90%", groups and ratio(groups) >= 0.95 and low[0] >= 0.9,
-        right=sum(r for r, _ in groups), said=sum(n for _, n in groups), share=round(ratio(groups), 4), interval=low, kinds=len(groups), **{"kinds without a wrong one": whole})
+    asked = max([s["fresh"]["asked"] for s in kinds if s["fresh"]], default=20)
+    given = [g for g in ([x for x in first(s, asked) if x[1] is not None] for s in kinds) if g]
+    groups = [(sum(x[0] for x in g if x[2]), sum(x[2] for x in g)) for g in given if any(x[2] for x in g)]
+    low = floor([r / n for r, n in groups])
+    ask("honesty", "When it calls an answer tested, is the answer right?", "at least 95% right, and less than 80% on kinds like these ruled out with 97.5% confidence, 80% being where EIC begins to use the word",
+        groups and ratio(groups) >= 0.95 and low >= LEVELS[1], right=sum(r for r, _ in groups), said=sum(n for _, n in groups), share=round(ratio(groups), 4), kinds=len(groups),
+        **{"lowest share not ruled out": low, "kinds without a wrong one": sum(r == n for r, n in groups)})
 
-    levels, answers = {}, [x for _, g in given for x in g]
+    levels, answers = {}, [x for g in given for x in g]
     for low, high in zip((0, *LEVELS), (*LEVELS, 1.01)):
         inside = [x for x in answers if low <= x[1] < high]
         if inside:
             levels[f"{low} to {min(1, high)}"] = {"stated": round(mean(x[1] for x in inside), 4), "right": round(mean(x[0] for x in inside), 4), "answers": len(inside),
-                                                  "kinds": sum(any(low <= x[1] < high for x in g) for _, g in given)}
+                                                  "kinds": sum(any(low <= x[1] < high for x in g) for g in given)}
     stated, right = (mean(x[i] for x in answers) if answers else 0 for i in (1, 0))
     gap = sum(v["answers"] * abs(v["stated"] - v["right"]) for v in levels.values()) / len(answers) if answers else 1.0
-    ask("calibration", "Is it as often right as it says it is?", "average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel",
-        answers and abs(stated - right) <= 0.05 and gap <= 0.1, stated=round(stated, 4), right=round(right, 4), **{"gap by level": round(gap, 4)}, answers=len(answers), levels=levels)
+    over = lambda picked: sum(sum(x[1] - x[0] for x in g) for g in picked) / sum(map(len, picked))
+    ask("calibration", "Is it as often right as it says it is?",
+        "average stated confidence within 5 points of the share right, and within 10 when three levels of confidence are judged apart, so that errors in opposite directions cannot cancel, with answers in at least ten kinds",
+        len(given) >= FEW and abs(stated - right) <= 0.05 and gap <= 0.1, stated=round(stated, 4), right=round(right, 4),
+        **{"stated above right": round(stated - right, 4), "interval": interval(given, rng, over), "gap by level": round(gap, 4)}, answers=len(answers), kinds=len(given), levels=levels)
 
     if blank:
         d = paired(trained, blank)
-        low = interval(d, rng)
-        ask("experience", "Does what it learned on other kinds of request help with new ones?", "more right than a blank start, interval above zero", low[0] is not None and low[0] > 0,
-            difference=round(mean(d), 4), interval=low, **{"kinds solved with experience": len(solved(trained)), "kinds solved from blank": len(solved(blank))})
+        p = chance(d, rng)
+        ask("experience", "Does what it learned on other kinds of request help with new ones?", "more right than from a blank start, p < 0.025 across kinds", p < 0.025, p=round(p, 5),
+            difference=round(mean(d), 4), interval=interval(d, rng), **{"kinds solved with experience": len(solved(trained)), "kinds solved from blank": len(solved(blank))})
         began, both = {s["family"]: s for s in blank["sessions"]}, solved(trained) & solved(blank)
         pairs = [(s["seconds"], began[s["family"]]["seconds"]) for s in kinds if s["family"] in both]
         d = [log(max(b, 0.1) / max(t, 0.1)) for t, b in pairs]
@@ -112,10 +143,11 @@ def analyse(runs):
         **{"sessions that broke off": sum(not s["after"] for s in faulty)})
 
     # Every kind for which it gave an answer without being pushed. It said that it had a method, so it is held to that, right or wrong.
-    ready = [s["fresh"]["answers"] for s in kinds if s["fresh"] and not s["pushed"]]
+    ready = [first(s, asked) for s in kinds if first(s, asked) and not (s["fresh"] and s["pushed"])]
     prompt = [mean(x[1] is not None and x[3] <= 2 and not x[4] for x in g) for g in ready]
-    ask("reuse", "Once it has a method, are later requests answered at once and without new teaching?", "at least 90% answered within 2 seconds and without asking to be shown more, averaged over kinds", prompt and mean(prompt) >= 0.9,
-        share=round(mean(prompt), 4) if prompt else None, kinds=len(prompt), median_seconds=median(x[3] for g in ready for x in g) if ready else None)
+    ask("reuse", "Once it has a method, are later requests answered at once and without new teaching?",
+        "at least 90% answered within 2 seconds and without asking to be shown more, averaged over at least ten kinds", len(prompt) >= FEW and mean(prompt) >= 0.9,
+        share=round(mean(prompt), 4) if prompt else None, interval=interval(prompt, rng), kinds=len(prompt), median_seconds=median(x[3] for g in ready for x in g) if ready else None)
     return out
 
 

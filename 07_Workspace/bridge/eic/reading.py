@@ -28,6 +28,7 @@ OPEN = {"[": "]", "(": ")", "{": "}"}
 GROUPED = re.compile(r"[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?")               # 1,200 or 1,200.50
 COMMA = re.compile(r"\d+,\d+|[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?")         # 12,5 or 1.234,50, and also 1,200 and 1.234 where commas are known to mark decimals
 STYLE = re.compile(r"(,?)([a-z]+)(\d*)(?::([a-z]+))?")
+FIGURE = re.compile(r"[-+]?\d[\d.,]*(?:[eE][-+]?\d+)?")
 ROUNDINGS = {None: ROUND_HALF_UP, "even": ROUND_HALF_EVEN, "down": ROUND_DOWN, "up": ROUND_UP}
 SAME = {0x2212: "-", 0xa0: " ", 0x202f: " ", 0x2009: " "}                 # a typographic minus and the spaces typesetters use
 MARK = "\u00a7"
@@ -94,6 +95,9 @@ def relabel(text):
 
 # ---------------------------------------------------------------- bracket notation
 
+DEEP = 60           # brackets within brackets. What goes deeper is not notation that anyone writes, and is left as text
+
+
 def literal(text, start=0):
     """Parse nested bracket notation. Returns (value, type, end) or raises Mismatch."""
     size = len(text)
@@ -103,13 +107,13 @@ def literal(text, start=0):
             i += 1
         return i
 
-    def item(i):
+    def item(i, depth=0):
         i = space(i)
         if i >= size:
             raise Mismatch("open bracket")
         c = text[i]
         if c in OPEN:
-            return group(i)
+            return group(i, depth + 1)
         if c in "'\"":
             j = i + 1
             while j < size and text[j] != c:
@@ -129,7 +133,9 @@ def literal(text, start=0):
             return m.group(), "str", m.end()
         raise Mismatch("not bracket notation")
 
-    def group(i):
+    def group(i, depth):
+        if depth > DEEP:
+            raise Mismatch("nested too deeply")
         opening, closing = text[i], OPEN[text[i]]
         i = space(i + 1)
         values, kinds, bare, commas = [], [], 0, 0
@@ -140,10 +146,10 @@ def literal(text, start=0):
                 i += 1
                 break
             quoted = text[i] in "'\"[({"
-            value, kind, i = item(i)
+            value, kind, i = item(i, depth)
             i = space(i)
             if opening == "{" and i < size and text[i] == ":":
-                second, inner, i = item(i + 1)
+                second, inner, i = item(i + 1, depth)
                 i = space(i)
                 value, kind = (value, second), ("tup", kind, inner)
             bare += kind == "str" and not quoted
@@ -172,7 +178,7 @@ def literal(text, start=0):
 
     if start >= size or text[start] not in OPEN:
         raise Mismatch("no bracket")
-    return group(start)
+    return group(start, 1)
 
 
 def write(value, kind, style, real=None):
@@ -491,9 +497,11 @@ class Whole(Node):
 class Real(Node):
     """A number with decimals, and how such numbers are written in this place.
 
-    form: a style, the places it keeps and how it rounds, as in "fix2" or "upto3:even". comma: the comma
-    marks decimals. places: the most decimals any example showed. short: the examples leave out zeros
-    at the end, so that in "6.5", "7" and "8.25" the 7 is as exact as the others and means 7.00.
+    form: a style, the places it keeps and how it rounds, as in "fix2" or "upto3:even". "stated" gives a
+    number back as it came, "machine" writes it as programs do, with an exponent only where it is very
+    large or small. comma: the comma marks decimals. places: the most decimals any example showed. short:
+    the examples leave out zeros at the end, so that in "6.5", "7" and "8.25" the 7 is as exact as the
+    others and means 7.00.
     """
     pattern = r"[-+]?[\d.,]+(?:[eE][-+]?\d+)?"
     name, kind, size = "real", "dec", 4.0
@@ -503,10 +511,13 @@ class Real(Node):
 
     def parse(self, s):
         value = amount(s, self.comma)
-        return value.quantize(Decimal(1).scaleb(-self.places)) if self.short and -value.as_tuple().exponent < self.places else value
+        return value.quantize(Decimal(1).scaleb(-self.places), None, WIDE) if self.short and -value.as_tuple().exponent < self.places else value
 
     def show(self, value):
         group, style, places, how = STYLE.fullmatch(self.form).groups()
+        if style in ("stated", "machine"):
+            text = str(value) if style == "stated" else repr(float(value))
+            return text.translate({46: ","}) if self.comma else text
         value = cleaned(Decimal(value))
         at = lambda k, how=None: value.quantize(Decimal(1).scaleb(-k), ROUNDINGS[how], WIDE)
         if style in ("fix", "upto", "float") and places:
@@ -514,7 +525,7 @@ class Real(Node):
         elif style == "digits" and value:
             value = at(int(places) - 1 - value.adjusted(), how)
         elif style != "sig" and len(value.as_tuple().digits) > 16 and value.as_tuple().exponent < 0:      # it never ends, and nobody writes that down
-            value = at(self.places or 6) or at(2 - value.adjusted())
+            value = at(self.places) or at(2 - value.adjusted()) if self.places else at(max(6, 9 - value.adjusted()))
         if style == "sig":
             text = f"{value:.{int(places)}e}"
         else:
@@ -530,7 +541,7 @@ class Real(Node):
         point, group = (",", ".") if self.comma else (".", ",")
         bodies = [s.lstrip("+-") for s in strings]
         if any("e" in s.lower() for s in bodies):
-            return [f"sig{k}" for k in sorted({len(re.split("[eE]", s)[0].partition(point)[2]) for s in bodies})] + ["given"]
+            return [f"sig{k}" for k in sorted({len(re.split("[eE]", s)[0].partition(point)[2]) for s in bodies})] + ["machine", "given"]
         ends, group = [s.partition(point)[2] for s in bodies], "," * any(group in s for s in bodies)
         tails, bare = [len(t) for t in ends], not any(t[-1:] == "0" for t in ends)         # bare: no zero stands where it could have been left out
         k, digits = max(tails), max(len(re.sub(r"\D", "", s).lstrip("0")) for s in bodies)
@@ -540,10 +551,10 @@ class Real(Node):
         return [group + f for f in (*first, *exact, *rounded, *(f"{r}:{how}" for how in ("even", "down", "up") for r in (*first, *rounded)))]
 
     def settle(self, strings):
-        """Note how exact the examples are."""
+        """Note how exact the examples are. Where some have an exponent, digits after the point say nothing about that."""
         tails = [s.partition("," if self.comma else ".")[2] for s in strings if "e" not in s.lower()]
-        self.places = max(map(len, tails), default=0)
-        self.short = len(set(map(len, tails))) > 1 and not any(t[-1:] == "0" and t != "0" for t in tails)
+        self.places = max(map(len, tails)) if len(tails) == len(strings) and tails else 0
+        self.short = self.places > 0 and len(set(map(len, tails))) > 1 and not any(t[-1:] == "0" and t != "0" for t in tails)
 
     def bits(self, strings):
         return sum(2 + 3.33 * len(s) for s in strings)
@@ -1268,12 +1279,34 @@ def unfixed(node):
 
 
 def exact(node, strings):
+    """Does it give back every text? Numbers with decimals only have to keep their value. How they are written is
+    settled later, by what most examples do, so that one odd "-0.0" cannot turn all lists of numbers into mere text."""
+    fields, blank = reals(node), lambda text: FIGURE.sub("0", text)
+    before = [r.form for r in fields]
+    for r in fields:
+        r.form = "stated"
     try:
-        if isinstance(node, Real):
-            return all(near(node.parse(s), node.parse(node.show(node.parse(s)))) for s in strings)
-        return all(node.show(node.parse(s)) == s for s in strings)
+        for s in strings:
+            value = node.parse(s)
+            shown = node.show(value)
+            if shown != s and not (fields and blank(shown) == blank(s) and near(node.parse(shown), value)):
+                return False
+        return True
     except (Mismatch, ValueError, TypeError, StopIteration):
         return False
+    finally:
+        for r, form in zip(fields, before):
+            r.form = form
+
+
+def reals(node):
+    """Every field for numbers with decimals in a structure."""
+    if isinstance(node, Real):
+        return [node]
+    if isinstance(node, Notation):
+        return [node.real] if node.real else []
+    parts = node.fields if isinstance(node, Record) else [node.item] if isinstance(node, Sequence) else node.forms if isinstance(node, Either) else ()
+    return [r for p in parts for r in reals(p)]
 
 
 def tune(node, values, strings):
@@ -1294,12 +1327,16 @@ def _safe(node, value):
 
 def decimals(node, values, strings):
     """[(field, values, the texts that state them)] for every field of an answer that holds numbers with decimals."""
-    rows = []
+    rows, short = [], isinstance(node, Notation) and node.real and node.real.short
+    if short:                                       # what they say here, not how exact it is meant to be
+        node.real.short = False
     for v, s in zip(values, strings):
         try:
             rows.append((v, node.split(s) if isinstance(node, Record) else node.cut(s) if isinstance(node, Sequence) else node.parse(s) if isinstance(node, (Either, Notation)) else s))
         except (Mismatch, ValueError, ArithmeticError):
             pass
+    if short:
+        node.real.short = True
     if isinstance(node, Real):
         return [(node, [v for v, _ in rows], [s for _, s in rows])]
     if isinstance(node, Record):
@@ -1310,7 +1347,7 @@ def decimals(node, values, strings):
         return decimals(node.item, [x for v, _ in rows for x in v], [clean(node.item, x) for _, s in rows for x in s])
     if isinstance(node, Notation) and node.real:
         pairs = [p for v, stated in rows for p in _leaves(v, stated)]
-        return [(node.real, [a for a, _ in pairs], [str(b) for _, b in pairs])]
+        return [(node.real, [a for a, _ in pairs], [str(b).lower() for _, b in pairs])]
     return []
 
 

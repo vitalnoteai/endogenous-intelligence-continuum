@@ -12,13 +12,14 @@ import random
 import threading
 import time
 import unittest
+from collections import Counter
 from concurrent.futures import Future
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from bridge.eic import cover, pathway, reflect, search, second, trust, understand as U
 from bridge.eic.language import attempt, substitute
-from bridge.eic.mind import AWAITED, TESTED, Brief, Mind
+from bridge.eic.mind import AWAITED, TESTED, Brief, Mind, Work
 from bridge.eic.state import State
 from bridge.eic.values import pack, unpack
 from bridge.eic.workers import JOBS, Crew
@@ -430,14 +431,49 @@ class Time(ByHand):
         self.state.set("request", rid, deadline=time.time() + 60)
         self.assertEqual(next(iter(self.mind.investigating())).seconds, 1.5)            # with more to go on, the search is a new one
 
-    def test_searching_on_outdated_evidence_ends_and_does_not_count(self):
+    def under_way(self):
+        """A search that has begun, and the list of what its worker is told."""
         kid, _ = self.waiting()
-        work, told, count = next(iter(self.mind.investigating())), [], lambda: self.state.get("kind", kid)["spent"]
-        work.started, work.chance, future = time.monotonic(), 0.3, Future()
+        work, told, future = next(iter(self.mind.investigating())), [], Future()
+        work.started, work.chance = time.monotonic(), 0.3
         self.mind.running[future], self.mind.crew.hasten = work, lambda f: told.append(f) or True
         self.mind.hasten()
         self.assertEqual(told, [])
-        self.mind.learn_examples(kid, self.puzzle(20), "worked example")
+        return kid, work, future, told
+
+    def test_a_search_goes_on_while_a_little_more_is_learned(self):
+        """Examples that keep coming, one at a time, do not keep the search from ever getting anywhere."""
+        kid, work, future, told = self.under_way()
+        for q, a in self.puzzle(15)[12:]:
+            self.mind.learn_examples(kid, [(q, a)], "worked example")
+            self.mind.hasten()
+            self.turn("reading")
+            self.mind.hasten()
+        self.assertEqual(told, [])
+        self.mind.running.clear()
+        work.finish(self.result(seconds=work.seconds))
+        later = next(iter(self.mind.investigating()))
+        self.assertEqual((later.key, later.seconds, work.brief.spent), (work.key, 3.0, work.seconds))      # the same search, where it was
+        form = U.freeze(work.brief.goals[0][0])
+        later.finish(self.result(found=[(0, ("add", ("var", "v1"), ("var", "v2")), 12, ("compose",), 1.0, form)]))
+        test = next(iter(self.mind.testing()))
+        self.assertEqual(len(test.task["cases"]), 15)                                   # what it found answers for everything known by then
+        self.state.db.execute("UPDATE capability SET status='rejected' WHERE kind=?", (kid,))
+        self.assertNotEqual(next(iter(self.mind.investigating())).key, work.key)        # refuted, so the next search begins with all of it
+
+    def test_a_search_ends_when_what_it_rests_on_is_taken_back(self):
+        kid, work, future, told = self.under_way()
+        (question, answer), = work.brief.train[:1]
+        self.mind.learn_examples(kid, [(question, answer + "1")], "worked example")     # the person corrects an example
+        self.turn("reading")
+        self.mind.hasten()
+        self.assertEqual(told, [future])
+        self.mind.running.clear()
+
+    def test_searching_on_outdated_evidence_ends_and_does_not_count(self):
+        (kid, work, future, told), count = self.under_way(), lambda: self.state.get("kind", kid)["spent"]
+        self.mind.learn_examples(kid, self.puzzle(20), "worked example")                # much more is known now
+        self.turn("reading")
         self.mind.hasten()
         self.mind.hasten()
         self.assertEqual(told, [future])                        # told once
@@ -446,6 +482,80 @@ class Time(ByHand):
         self.mind.settle(work, None)
         self.assertEqual((count(), self.mind.hazard), (0.0, before))        # or it would soon seem that the new evidence had been searched
         self.mind.running.clear()
+
+    def test_one_person_who_stops_ends_nothing_that_others_wait_for(self):
+        kid, work, future, told = self.under_way()
+        first, second = self.state.find("request", "kind=?", (kid,))[0]["id"], self.asked(kid, SAY(8, 9))
+        test = Work("qualify", kid, lambda out: self.fail("a test that was called off was taken for a result"), {"do": "apply"})
+        test.started, test.chance, running = time.monotonic(), 0.8, Future()
+        self.mind.running[running] = test
+        self.mind.stop(first)
+        self.mind.hasten()
+        self.assertEqual(told, [])
+        self.mind.stop(second)
+        self.mind.hasten()
+        self.assertEqual(told, [future])                        # nobody waits any more, so the search ends. The test says something about the method and goes on
+        running.set_result(None)
+        self.mind.conclude(test, running)
+        self.mind.running.clear()
+
+    def test_a_test_that_is_called_off_gives_no_result(self):
+        task = {"do": "apply", "programs": [("add", ("var", "p"), ("const", 1))], "cases": [{"p": n} for n in range(3)], "library": {}, "seconds": 5, "policy": None, "version": "none"}
+        with patch.object(search, "ENOUGH", [True]):
+            self.assertIsNone(JOBS["apply"](task))
+        self.assertEqual([r[:3] for r in JOBS["apply"](task)[0]], [(True, n + 1, True) for n in range(3)])
+
+    def test_a_rule_that_failed_its_test_does_not_hide_the_others(self):
+        """The search goes by the examples it knows, and would find the same rule at once, again and again."""
+        kid = self.state.add("kind", title="two rules", words=["brine"], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, [(SAY(a, a), str(2 * a)) for a in range(3, 15)], "worked example", withheld=False)       # a + b, 2a or 2b
+        self.asked(kid, SAY(3, 5), deadline=time.time() + 60)
+        self.turn("reading")
+        found = []
+        for _ in range(3):
+            work = next(iter(self.mind.investigating()))
+            out = JOBS["investigate"]({**work.task, "seconds": 1.0})
+            found.append({repr(expr) for _, expr, *_ in out["found"]})
+            self.assertTrue(found[-1])
+            work.finish(out)
+            self.state.db.execute("UPDATE capability SET status='rejected' WHERE kind=?", (kid,))
+        self.assertFalse(found[0] & found[1] or (found[0] | found[1]) & found[2], found)
+
+    def test_a_search_inside_a_request_never_takes_the_worker_kept_for_answers(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), status="provisional")
+        self.state.set("capability", c, program=("like_these", (), *self.names.values()), anew=1)
+        self.asked(kid, SAY(3, 4))
+        self.assertEqual([w.short for w in self.mind.delivering()], [False])
+        late = self.asked(kid, SAY(5, 6), answer="12", capability=c)
+        self.state.set("request", late, status="recheck")
+        self.assertEqual([(w.subject, w.short) for w in self.mind.rechecking()], [(late, False)])
+
+    def test_an_answer_found_inside_a_request_does_not_get_lost_when_others_bring_news(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), status="provisional")
+        self.state.set("capability", c, program=("like_these", (), *self.names.values()), anew=1)
+        rid = self.asked(kid, SAY(3, 4))
+        work, = self.mind.delivering()
+        self.mind.learn_examples(kid, [(SAY(41, 42), "83")], "worked example")
+        for audit in self.mind.auditing():
+            audit.finish([[(True, 83, True, False, None)] * len(audit.task["cases"])])
+        self.assertTrue(work.finish([[(True, 7, True, False, None)]]))
+        self.assertEqual(self.mind.view(rid)["answer"], "7")
+
+    def test_every_kind_with_a_rule_to_test_has_its_turn(self):
+        """One kind had more candidates than were looked at, and could not be tested itself."""
+        first, _ = self.method(SUM, self.shown(lambda a, b: a + b))
+        for n in range(30):
+            self.method(("add", SUM, ("const", n)), self.shown(lambda a, b: a + b), kid=first, status="candidate")
+        second, _ = self.method(SUM, self.shown(lambda a, b: a + b, seed=2), status="candidate")
+        self.mind.faults[first] = 1, time.monotonic() + 60
+        self.assertEqual([w.subject for w in self.mind.testing()], [second])
+
+    def test_what_a_person_sends_along_may_have_any_name(self):
+        kid, _ = self.waiting()
+        self.asked(kid, SAY(6, 7), need={"data": {"settle": 3}})
+        self.assertFalse(self.mind.settling(kid))
+        self.asked(kid, SAY(7, 7), need={"data": {"settle": 3}, "settle": time.time()})
+        self.assertTrue(self.mind.settling(kid))
 
     def test_what_there_is_so_far_is_told_when_asked_for(self):
         for person in (lambda rid: self.mind.settle_for(rid, wait=0), lambda rid: self.mind.stop(rid)):
@@ -644,6 +754,43 @@ class Drafts(ByHand):
         self.assertIsNone(U.carried(SUM, U.Meaning.load(brief.reading), lost, [q for q, _ in later]))
 
 
+class Replaced(ByHand):
+    """A shorter rule explains everything as well as the one in service, and takes its place."""
+
+    def setUp(self):
+        super().setUp()
+        self.examples = self.shown(lambda a, b: a + b, high=28)
+        self.kid, self.old = self.method(("add", SUM, ("quot", A, ("const", 29))), self.examples, bits=40, price=40)
+        self.same, self.other = self.served(self.kid, SAY(4, 9)), self.served(self.kid, SAY(29, 9))         # one more from 29 on, which no example has reached
+        self.assertEqual([self.mind.view(r)["answer"] for r in (self.same, self.other)], ["13", "39"])
+
+    def replaced(self, **record):
+        self.method(SUM, self.examples, kid=self.kid, status="candidate", bits=20, passed=0, tested=0, surprise=0)
+        self.turn("testing")
+        now = self.mind.ability(self.kid)
+        self.assertEqual((self.state.get("capability", self.old)["status"], unpack(now["program"])), ("replaced", substitute(SUM, self.names)))
+        return now
+
+    def test_what_it_answered_is_worked_out_again(self):
+        now = self.replaced()
+        view = self.mind.view(self.other)
+        self.assertEqual((view["status"], view["verified"]), ("recheck", False))
+        self.assertIn("A shorter rule that explains every known case has taken the place", view["note"])
+        self.state.set("capability", now["id"], status="qualified", surprise=20, passed=6, tested=6)
+        self.turn("rechecking")
+        same, other = self.mind.view(self.same), self.mind.view(self.other)
+        self.assertEqual((same["status"], same["answer"], other["status"], other["answer"]), ("delivered", "13", "delivered", "38"))
+        self.assertIn("that a shorter one has since replaced", other["note"])
+        self.assertNotIn("wrong", (same["note"] or "") + other["note"])
+
+    def test_an_answer_it_shares_with_the_shorter_rule_loses_nothing(self):
+        before, now = self.mind.view(self.same), self.replaced()
+        self.state.set("capability", now["id"], status="provisional", surprise=0, passed=1, tested=2, evidence=21)       # little speaks for the new one yet
+        self.turn("rechecking")
+        after = self.mind.view(self.same)
+        self.assertEqual([after[k] for k in ("status", "answer", "confidence", "verified", "note")], [before[k] for k in ("status", "answer", "confidence", "verified", "note")])
+
+
 class Weak(ByHand):
     """Nothing explains every case. A rule with exceptions, or the commonest answer, is still better than silence, as long as it is called what it is."""
 
@@ -684,7 +831,7 @@ class Weak(ByHand):
         self.turn("reading", "delivering")
         view = self.mind.view(rid)
         self.assertEqual((view["status"], view["answer"], view["guess"], view["verified"]), ("waiting", None, "4", False))
-        self.assertIn("The commonest answer so far is '4', right in 26 of 31 cases whatever they said", view["question"])
+        self.assertIn("The commonest answer so far is '4'. Going by the commonest of the others, 26 of the 31 known cases would have been guessed right", view["question"])
         self.state.amend("request", rid, "need", settle=time.time())    # unless the person asks for it
         self.state.set("request", rid, status="open")
         self.turn("delivering")
@@ -692,6 +839,18 @@ class Weak(ByHand):
         self.assertEqual((view["answer"], view["basis"]["standing"], view["confidence"], view["verified"]), ("4", "guess", round(27 / 33, 3), False))
         self.assertIn("Only a guess", view["note"])
         self.assertFalse([x for x in pathway.finish(view).limitations if "worked out from examples" in x])
+
+    def test_a_guess_is_no_surer_than_guessing_has_been(self):
+        """The commonest answer is taken from the cases it is then judged by, so each case has to be guessed from the others."""
+        rng, stated, true = random.Random(5), 0.0, 0.0
+        for trial in range(60):
+            bays = ["north", "south", "east", "west", "upper", "lower"][:rng.choice((3, 4, 6))]
+            shown = [(q, rng.choice(bays)) for q, _ in self.shown(self.weigh, 24, seed=trial)]
+            answer = Counter(a for _, a in shown).most_common(1)[0][0]
+            c = {"form": U.freeze(U.R.Text()), "program": pack(("const", answer)), "how": ["approximation"], "bits": 8, "evidence": 60}
+            c.update(self.mind.examine(c, [(q, (), a, "shown") for q, a in shown], [[True, answer, True, False, None]] * 24, [a for _, a in shown]))
+            stated, true = stated + self.mind.rate({**c, "right": 0, "wrong": 0}), true + 1 / len(bays)
+        self.assertLess(abs(stated / true - 1), 0.2, (stated, true))
 
     def test_a_guess_gives_way_to_any_rule_that_explains_every_case(self):
         """Even to one of 90 bits, where the guess and its two exceptions come to fewer than 30: the guess explains nothing."""

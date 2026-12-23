@@ -81,8 +81,12 @@ class Office(unittest.TestCase):
         held = patch.dict(os.environ, {"EIC_STATE_DIR": home.name, "EIC_SEED": "none", "EIC_STUDY_SECONDS": "0"})
         held.start()
         self.addCleanup(held.stop)
+        self.start("office")
+
+    def start(self, project):
+        """Go on in a project of its own, which knows nothing yet."""
         self.desk = Desk()
-        self.mind = Unhurried("office", crew=self.desk)
+        self.mind = Unhurried(project, crew=self.desk)
         self.state = self.mind.state
         self.addCleanup(self.mind.close)
 

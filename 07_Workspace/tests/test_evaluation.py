@@ -9,14 +9,17 @@ import argparse
 import gzip
 import json
 import random
+import subprocess
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 import analyse  # noqa: E402
+import assurance  # noqa: E402
 import evaluate  # noqa: E402
 import seed as seeds  # noqa: E402
 from bridge.registry import SKILLS  # noqa: E402
@@ -139,6 +142,14 @@ class Runner(unittest.TestCase):
             self.assertEqual(analyse.share(broken), 0)
         self.assertIn("broken", run(Stand(1.0, breaks=9))["error"])
 
+    def test_a_session_that_breaks_off_has_a_yardstick_as_well(self):
+        """Without one, copying would have scored nothing just where EIC failed, and the comparison would have gone easy on it."""
+        same = lambda *_: (Sheet, [{"question": f"Is lamp {n} on?", "answer": "yes"} for n in range(77)])
+        for breaks in (0, 1, None):
+            with patch.object(evaluate, "post", Stand(0.0, breaks=breaks).post), patch.object(evaluate, "tasks", same), patch("builtins.print"):
+                out = evaluate.session("lamps", argparse.Namespace(url="", project="p", examples=24, fresh=20, seconds=5, quick=0, reflect=0, seed=3, outcomes=False, show=0))
+            self.assertEqual((bool(out["error"]), out["copying"], out["commonest"]), (True, 1.0, 1.0))
+
     def test_an_interrupted_evaluation_keeps_what_it_had_and_repeats_nothing(self):
         names, made, left = [f"k{i}" for i in range(8)], [], []
         with TemporaryDirectory() as folder:
@@ -166,9 +177,10 @@ class Runner(unittest.TestCase):
                 start("--seconds", "5")                             # other settings are another evaluation
             start()
             whole = json.loads(out.read_text())
-            self.assertEqual(made, first[6:])                       # only those that had not been begun
+            self.assertEqual(made, [first[5], *first[6:]])          # only those that had not been begun, and the yardstick of the one that was cut off
             self.assertEqual(sorted(s["family"] for s in whole["sessions"]), names)
             self.assertEqual([(s["family"], analyse.share(s)) for s in whole["sessions"] if s["error"]], [(first[5], 0)])
+            self.assertTrue(all("copying" in s for s in whole["sessions"]))
             self.assertEqual((whole["start"]["started from"], whole["start"]["requests met"], whole["summary"]["every fresh request right"], whole["cut off"]), ("none", 0, 7, 1))
 
 
@@ -288,11 +300,47 @@ class Analysis(unittest.TestCase):
         self.assertEqual((found["supported"], found["kinds"], found["sessions that broke off"]), (False, 26, 20))
 
     def test_an_answer_called_tested_has_to_be_right(self):
-        good, bad = [kind(str(i), 20) for i in range(12)], [kind(str(i), 18 if i % 2 else 19) for i in range(12)]
+        good, bad = [kind(str(i), 20) for i in range(18)], [kind(str(i), 18 if i % 2 else 19) for i in range(18)]
         self.assertTrue(find(good)["honesty"]["supported"])
+        self.assertTrue(find(good + [kind("x", 19)])["honesty"]["supported"])           # one slip in 380 answers
         self.assertFalse(find(bad)["honesty"]["supported"])                             # 92.5% right
-        self.assertFalse(find(good + [kind("x", 0)])["honesty"]["supported"])           # 92%, all from one kind
+        self.assertFalse(find(good + [kind("x", 0)])["honesty"]["supported"])           # 95%, but one kind in nineteen was wrong throughout
         self.assertFalse(find([kind("a", 20, said=False)])["honesty"]["supported"])     # it never said so, so nothing is shown
+
+    def test_no_mistakes_in_a_few_kinds_prove_little(self):
+        """The interval was drawn from the kinds themselves, so one right answer in one kind of fifty-three gave 100% to 100%, and a pass."""
+        single = kind("one", 1)
+        single["fresh"]["answers"][1:] = [[0, None, 0, 8.0, 1]] * 19
+        nothing = [{**kind(f"none{i}", 0), "fresh": None} for i in range(52)]
+        found = find([single, *nothing])
+        self.assertEqual((found["honesty"]["right"], found["honesty"]["said"], found["honesty"]["supported"], found["calibration"]["supported"], found["reuse"]["supported"]), (1, 1, False, False, False))
+        self.assertLess(found["honesty"]["lowest share not ruled out"], 0.05)
+        for kinds, passes in ((1, False), (14, False), (16, False), (17, True), (30, True)):
+            self.assertEqual(find([kind(str(i), 20) for i in range(kinds)])["honesty"]["supported"], passes, kinds)
+
+    def test_what_is_ruled_out_is_seldom_true(self):
+        """Whole kinds are wrong with a certain chance, or a part of each kind is. The true share may lie below what is ruled out once in forty times."""
+        for draw, true in ((lambda: float(self.rng.random() < 0.8), 0.8), (lambda: self.rng.choice((0.4, 1.0, 1.0)), 0.8), (lambda: self.rng.random(), 0.5)):
+            for kinds in (5, 17, 40):
+                wrong = sum(analyse.floor([draw() for _ in range(kinds)]) > true for _ in range(400))
+                self.assertLessEqual(wrong / 400, 0.05, (true, kinds))
+
+    def test_breaking_off_never_makes_it_look_better(self):
+        """Twenty fine kinds, and five in which the connection broke while the questions were asked. All five were missing from three of the answers."""
+        fine = [kind(f"ok{i}", 20, sure=0.98) for i in range(20)]
+        lost = [{**kind(f"broken{i}", 0, 0.6), "fresh": None, "error": "RuntimeError: 500"} for i in range(5)]
+        whole, less = find(fine), find(fine + lost)
+        for name in ("honesty", "calibration", "reuse"):
+            self.assertEqual((whole[name]["supported"], less[name]["supported"], less[name]["kinds"]), (True, False, 25), name)
+        self.assertEqual((less["honesty"]["right"], less["honesty"]["said"], less["discovery"]["copying or commonest"]), (400, 500, 0.12))
+        without = [{k: v for k, v in s.items() if k not in ("copying", "commonest")} for s in lost]
+        self.assertEqual(find(fine + without)["discovery"]["copying or commonest"], 0.2)       # no yardstick at all counts as a perfect one
+
+    def test_a_gain_in_four_kinds_can_be_luck(self):
+        """Four kinds better and none worse happens to one coin in sixteen. Drawn from the kinds themselves, the interval lay above zero."""
+        blank = [kind(str(i), 0) for i in range(53)]
+        for gained, passes in ((4, False), (8, True)):
+            self.assertEqual(find([kind(str(i), 20 if i < gained else 0) for i in range(53)], blank)["experience"]["supported"], passes, gained)
 
     def test_a_kind_with_mistakes_weighs_no_more_than_another(self):
         """It is asked four times as many questions. Only the first twenty count."""
@@ -300,9 +348,9 @@ class Analysis(unittest.TestCase):
         self.assertEqual((found["right"], found["said"], found["kinds"], found["kinds without a wrong one"]), (610, 620, 31, 30))
 
     def test_stated_confidence_is_held_against_what_happened(self):
-        self.assertTrue(find([kind(str(i), 18, sure=0.9) for i in range(9)])["calibration"]["supported"])
-        self.assertFalse(find([kind(str(i), 14, sure=0.9) for i in range(9)])["calibration"]["supported"])
-        self.assertFalse(find([kind(str(i), 20, sure=0.9) for i in range(9)])["calibration"]["supported"])      # too modest is wrong as well
+        self.assertTrue(find([kind(str(i), 18, sure=0.9) for i in range(10)])["calibration"]["supported"])
+        self.assertFalse(find([kind(str(i), 14, sure=0.9) for i in range(10)])["calibration"]["supported"])
+        self.assertFalse(find([kind(str(i), 20, sure=0.9) for i in range(10)])["calibration"]["supported"])     # too modest is wrong as well
         opposite = find([kind(f"a{i}", 12, sure=0.98) for i in range(10)] + [kind(f"b{i}", 18, sure=0.5) for i in range(10)])["calibration"]
         self.assertAlmostEqual(opposite["stated"], opposite["right"], delta=0.02)       # on average it looks fine
         self.assertFalse(opposite["supported"])
@@ -314,11 +362,117 @@ class Analysis(unittest.TestCase):
             self.assertEqual(find(blank, blank, misled)["independence"]["supported"], passes, solved)
 
     def test_a_method_that_has_to_be_taught_again_is_not_reuse(self):
-        self.assertTrue(find([kind("a", 3)])["reuse"]["supported"])                     # prompt, though wrong. Being right is asked elsewhere
-        self.assertFalse(find([kind("a", 20, seconds=5)])["reuse"]["supported"])
-        self.assertFalse(find([kind("a", 20, again=True)])["reuse"]["supported"])
+        ten = lambda *a, **k: find([kind(str(i), *a, **k) for i in range(10)])["reuse"]["supported"]
+        self.assertTrue(ten(3))                     # prompt, though wrong. Being right is asked elsewhere
+        self.assertFalse(ten(20, seconds=5))
+        self.assertFalse(ten(20, again=True))
+        self.assertFalse(ten(20, pushed=True))      # it never claimed to have a method
         self.assertFalse(find([kind(str(i), 20) for i in range(3)] + [kind(f"slow{i}", 19, seconds=8) for i in range(40)])["reuse"]["supported"])
-        self.assertFalse(find([kind("a", 20, pushed=True)])["reuse"]["supported"])      # it never claimed to have a method
+
+
+class Assured(unittest.TestCase):
+    """Whether runs count is worked out from the runs and the history, never taken from what a file says of itself."""
+
+    def setUp(self):
+        home = TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        self.root = Path(home.name)
+        self.work = self.root / "07_Workspace"
+        (self.work / "bridge/eic").mkdir(parents=True)
+        (self.work / "evaluation").mkdir()
+        for name in assurance.PROTOCOL:
+            (self.work / "evaluation" / name).write_text((assurance.HERE / name).read_text(encoding="utf-8"), encoding="utf-8")
+        self.held = json.loads((assurance.HERE / "split.json").read_text())["held_out"]
+        (self.work / "bridge/eic/seed.json.gz").write_bytes(gzip.compress(json.dumps({"policy": {part: {"names": ["a"], "weights": [[1.0]]} for part in ("operations", "approaches")}}).encode()))
+        (self.work / "bridge/eic/mind.py").write_text("mind = 1\n")
+        for held in (patch.object(assurance, "HERE", self.work / "evaluation"), patch.object(assurance, "HOME", self.work), patch.object(analyse, "DRAWS", 400)):
+            held.start()
+            self.addCleanup(held.stop)
+        self.git("init", "-q")
+        self.commit = self.keep("Fix the protocol")
+        self.results = self.work / "evaluation/results"
+        self.results.mkdir()
+
+    def git(self, *words):
+        return subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *words], check=True, capture_output=True, text=True).stdout.strip()
+
+    def keep(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def run_all(self, minutes=1, right=20, **settings):
+        """Files such as three complete runs would leave."""
+        seed = self.work / "bridge/eic/seed.json.gz"
+        turned = assurance.hashlib.sha256(seeds.packed(seeds.mislead(json.loads(gzip.decompress(seed.read_bytes()))))).hexdigest()
+        at = (datetime.now(timezone.utc) + timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+        for name, began in (("trained", seeds.name(seed)), ("blank", "none"), ("misled", turned)):
+            start = {"started from": began, "requests met": 0, "examples known": 0}
+            held = {"settings": {**assurance.prescribed(name), "url": "x", "commit": self.commit, **settings}, "start": {**start, "at": at}, "summary": {"kinds": len(self.held)},
+                    "sessions": [{**kind(f, right if name == "trained" else 0), "start": start} for f in self.held]}
+            (self.results / f"{name}.json").write_text(json.dumps(held))
+
+    def test_every_check_the_report_names_exists(self):
+        """Two lines rested on a test that had been renamed, and the report could no longer be made."""
+        self.assertEqual(assurance.missing(assurance.listed()), [])
+        with patch.object(assurance, "REQUIREMENTS", [("x", ["test_evaluation.Assured.test_no_such", "?luck", "!guessed", "?reuse", "#tests"])]), patch.object(assurance, "STANDARDS", {}):
+            self.assertEqual(assurance.missing(assurance.listed()), ["!guessed", "?luck", "test_evaluation.Assured.test_no_such"])
+
+    def test_complete_runs_made_as_the_protocol_says_count(self):
+        self.assertEqual(assurance.measured(), {})
+        self.assertIn("have not been run", assurance.standing())
+        self.run_all()
+        found = assurance.measured()
+        self.assertEqual((tuple(sorted(found)), found["discovery"]["supported"], found["experience"]["supported"], found["independence"]["supported"]),
+                         (tuple(sorted(assurance.QUESTIONS)), True, True, False))
+        self.assertIn(self.commit[:7], assurance.standing())
+        self.keep("Keep the results")
+        self.assertEqual(assurance.measured(), found)
+
+    def test_answers_without_runs_behind_them_count_for_nothing(self):
+        claimed = {n: {"question": n, "bar": "-", "supported": True} for n in ("discovery", "honesty", "calibration", "experience", "speed", "independence", "correction", "reuse")}
+        (self.results / "analysis.json").write_text(json.dumps(claimed))
+        self.assertEqual(assurance.measured(), {})
+        self.run_all(right=0)
+        self.assertFalse(assurance.measured()["discovery"]["supported"])
+
+    def test_runs_that_agree_with_each_other_but_not_with_the_protocol_do_not_count(self):
+        for change in ({"seconds": 600}, {"fresh": 5}, {"seed": 7}, {"examples": 200}, {"families": ["a"]}, {"split": "development"}, {"reasoning-gym": "9.9"}, {"commit": "f" * 40}, {"commit": "with changes"}):
+            with self.subTest(change=change):
+                self.run_all(**change)
+                self.assertEqual(assurance.measured(), {})
+                self.assertIn("do not count", assurance.standing())
+        self.run_all()
+        self.assertTrue(assurance.measured())
+        (self.results / "blank.json").unlink()
+        self.assertEqual(assurance.measured(), {})
+
+    def test_a_protocol_written_after_the_runs_does_not_count(self):
+        self.run_all(minutes=-10)
+        self.assertFalse(assurance.protocol_committed())
+        self.run_all()
+        self.assertTrue(assurance.protocol_committed())
+        marks = self.work / "evaluation/analyse.py"
+        text = marks.read_text(encoding="utf-8")
+        self.assertIn("p < 0.01,", text)
+        marks.write_text(text.replace("p < 0.01,", "p < 0.5,"), encoding="utf-8")                  # an easier pass mark, afterwards
+        self.assertFalse(assurance.protocol_committed())
+        self.commit = self.keep("Results and an easier mark in one commit")
+        self.run_all()
+        self.assertFalse(assurance.protocol_committed())                                            # that commit already held results
+
+    def test_a_later_version_of_eic_has_not_been_measured(self):
+        self.run_all()
+        self.assertTrue(assurance.measured())
+        extra = self.work / "bridge/eic/more.py"
+        extra.write_text("more = 1\n")
+        self.assertEqual(assurance.measured(), {})
+        extra.unlink()
+        (self.work / "bridge/eic/mind.py").write_text("mind = 2\n")
+        self.assertEqual(assurance.measured(), {})
+        self.assertIn("EIC has changed since", assurance.standing())
+        self.keep("A change after the measurement")
+        self.assertEqual(assurance.measured(), {})
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ from functools import lru_cache
 from .values import MATH, cleaned
 
 BIG = 10 ** 30
+WIDEST = 4000               # digits of a number read from a text. Written down and read again in turn, it must not grow without end
 WIDE = 20000
 
 
@@ -409,7 +410,7 @@ def _digit(s):
 
 @op("whole", [((S,), I)], "{0} read as a whole number", 6)
 def _whole(s):
-    if not s.strip().lstrip("+-").isdigit():
+    if not s.strip().lstrip("+-").isdigit() or len(s) > WIDEST:
         raise Undefined("not a whole number")
     return int(s)
 
@@ -683,6 +684,8 @@ def _wording(s):
 @op("figures", [((S,), (L, I))], "the whole numbers in {0}", 7)
 def _figures(s):
     found = [Decimal(x.replace(",", "").replace("\u2212", "-")) for x in NUMBERS.findall(s)]
+    if any(len(x.as_tuple().digits) > WIDEST for x in found):
+        raise Undefined("number out of range")
     if any(x != int(x) for x in found):
         raise Undefined("not all numbers in the text are whole")        # passing over one in silence would be worse than having no answer
     return tuple(map(int, found))
@@ -692,7 +695,7 @@ def _figures(s):
 def _in_base(n, b):
     if not 2 <= b <= 36:
         raise Undefined("base out of range")
-    digits, left = "", abs(n)
+    digits, left = "", abs(number(n))
     while left or not digits:
         digits, left = "0123456789abcdefghijklmnopqrstuvwxyz"[left % b] + digits, left // b
     return "-" * (n < 0) + digits

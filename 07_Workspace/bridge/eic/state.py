@@ -113,19 +113,19 @@ class State:
     def together(self):
         """Changes that take effect as one, or not at all."""
         with self.lock:
+            if self.depth == 0:
+                self.db.execute("BEGIN IMMEDIATE")      # should this fail, nothing has begun, and the next caller tries again
             self.depth += 1
-            if self.depth == 1:
-                self.db.execute("BEGIN IMMEDIATE")
             try:
                 yield self
+                if self.depth == 1:
+                    self.db.execute("COMMIT")
             except BaseException:
-                self.depth -= 1
-                if self.depth == 0:
+                if self.depth == 1 and self.db.in_transaction:
                     self.db.execute("ROLLBACK")
                 raise
-            self.depth -= 1
-            if self.depth == 0:
-                self.db.execute("COMMIT")
+            finally:
+                self.depth -= 1
 
     @staticmethod
     def _out(name, value):
@@ -222,6 +222,11 @@ class State:
         if withheld is not None:
             where, values = where + " AND withheld=?", values + [int(withheld)]
         return self.find("evidence", where, values)
+
+    def kinds(self, table, where):
+        """Kinds of request with such an entry, those that waited longest first."""
+        with self.lock:
+            return [r[0] for r in self.db.execute(f"SELECT kind FROM {table} WHERE {where} GROUP BY kind ORDER BY min(seq)")]
 
     def waiting(self, most):
         """Kinds of request that someone still waits for, those with the latest reply first."""

@@ -7,9 +7,11 @@ import json
 import os
 import random
 import tempfile
+import threading
 import time
 import unittest
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
@@ -578,6 +580,29 @@ class Door(unittest.TestCase):
                 self.assertFalse(view["verified"])
             finally:
                 pathway.close()
+
+    def test_many_who_wait_do_not_hold_up_an_answer_that_is_ready(self):
+        """Every call has a thread of its own while it waits. With 45 people waiting, a ready answer took 15 seconds."""
+        there, open_, lock = threading.Event(), [], threading.Lock()
+
+        def answer(name, body, allow_public=False):
+            if body["request"] == "wait":
+                with lock:
+                    open_.append(1)
+                there.wait(30)
+            return {"result": {"data": body["request"]}}
+
+        with patch("bridge.server.execute", answer), TestClient(app, base_url="http://localhost") as client, ThreadPoolExecutor(61) as pool:
+            send = lambda text: client.post("/api/skills/eic.request", json={"request": text}).json()["result"]["data"]
+            waiting, end = [pool.submit(send, "wait") for _ in range(60)], time.monotonic() + 20
+            try:
+                while len(open_) < 60 and time.monotonic() < end:
+                    time.sleep(0.02)
+                self.assertEqual(pool.submit(send, "ready").result(timeout=10), "ready")
+                self.assertEqual(len(open_), 60)
+            finally:
+                there.set()
+            self.assertEqual({w.result(timeout=20) for w in waiting}, {"wait"})
 
     def test_the_entry_checks_what_it_is_given(self):
         for bad in ({}, {"request": "  "}, {"regarding": "nope"}, {"request": "Add 1 and 2", "regarding": "0" * 32}, {"request": "x", "outcome": {"correct": True}},

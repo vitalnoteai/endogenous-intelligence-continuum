@@ -16,6 +16,7 @@ START = (-0.6, 0.45, 0.75, -0.8, -0.5,      # base, margin, surprise, learned an
 HOLD = 1.0                                  # how firmly the first five guesses are held (precision of the prior)
 REACHED = 3.0                               # and the last two, as the number of findings each is worth
 FEW = 5                                     # methods that must have been judged before the guesses give way at all
+WORDS = 3                                   # so many different words, or fewer, cannot show what a method makes of another one
 
 
 def surprise(answer, seen):
@@ -29,9 +30,14 @@ def facts(bits, evidence, surprised, anew=False, disagreed=False, strange=0.0):
     return (1.0, min(4.0, max(-2.0, (evidence - bits) / 30)), min(4.0, surprised / 5), float(anew), float(disagreed), float(strange))
 
 
-def scope(rows):
-    """What the examples of one kind cover: for every quantity, how often each value occurred, each length if it is a list, and its numbers."""
-    seen = {}
+def scope(rows, uses=()):
+    """What the examples of one kind cover: for every quantity, how often each value occurred, each length if it is a list, and its numbers.
+
+    uses: the quantities that the method rests on.
+    """
+    seen, uses = {}, set(uses)
+    if any(name in uses and tag.endswith("as written") for name, _, _, tag in (rows or [()])[0]):
+        uses |= {name for name, *_ in rows[0]}                  # it works on the text, and everything is in there
     for told in rows:
         for name, kind, value, tag in told:
             values, sizes, numbers = seen.setdefault(name, (Counter(), Counter(), set()))
@@ -39,7 +45,7 @@ def scope(rows):
             if isinstance(kind, tuple) and kind[0] == "list":
                 sizes[len(value)] += 1
             numbers.update(_numbers(kind, value))
-    return {"examples": len(rows), "seen": {n: (values, sizes, (min(numbers), max(numbers)) if numbers else None) for n, (values, sizes, numbers) in seen.items()}}
+    return {"examples": len(rows), "uses": uses, "seen": {n: (values, sizes, (min(numbers), max(numbers)) if numbers else None) for n, (values, sizes, numbers) in seen.items()}}
 
 
 def _numbers(kind, value):
@@ -80,7 +86,8 @@ def beyond(scope, told):
         elif len(values) == 1 and only in ("", ()):
             level, words = 1.0 if any(c.isdigit() for c in str(value)) else 0.5, f"it also says {str(value)[:80]!r}"
         elif not sizes and (len(values) == 1 or rare and (kind == "str" or len(values) == 2)):
-            level, words = 0.5, f"it has {str(value)[:60]!r}{what}, and the examples have only {', '.join(repr(str(v)[:40]) for v in list(values)[:4])}"
+            level = 1.0 if kind == "str" and name in scope["uses"] and len(values) <= WORDS else 0.5
+            words = f"it has {str(value)[:60]!r}{what}, and the examples have only {', '.join(repr(str(v)[:40]) for v in list(values)[:4])}"
         elif odd is not None:
             level, words = 0.5, f"it has {odd}{what}, and the examples go from {span[0]} to {span[1]}"
         else:

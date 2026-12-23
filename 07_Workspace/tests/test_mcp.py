@@ -1,11 +1,15 @@
 """Exercise the real MCP client and stdio server as separate processes, offline."""
+import asyncio
 import json
 from pathlib import Path
 import sys
+import threading
 import unittest
+from unittest.mock import patch
 
 from mcp import Client, StdioServerParameters
 
+from bridge.mcp_server import create_server
 from bridge.registry import SKILLS, digest
 
 
@@ -34,6 +38,26 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
             hidden = await client.call_tool("public.indicator", {})
             self.assertTrue(hidden.is_error)
             self.assertIn("unavailable", hidden.content[0].text)
+
+    async def test_many_who_wait_do_not_hold_up_an_answer_that_is_ready(self):
+        there, begun = threading.Event(), []
+
+        def answer(name, arguments, allow_public=False):
+            if arguments["request"] == "wait":
+                begun.append(1)
+                there.wait(20)
+            return {"result": arguments["request"]}
+
+        with patch("bridge.mcp_server.execute", answer):
+            async with Client(create_server(allow_memory=True)) as client:
+                send = lambda text: client.call_tool("eic.request", {"request": text})
+                waiting = [asyncio.create_task(send("wait")) for _ in range(60)]
+                try:
+                    ready = await asyncio.wait_for(send("ready"), 10)
+                    self.assertEqual((ready.structured_content["result"], len(begun)), ("ready", 60))
+                finally:
+                    there.set()
+                await asyncio.gather(*waiting)
 
     async def test_public_opt_in_discovery_only(self):
         async with connection("--public-data", "--project-memory") as client:

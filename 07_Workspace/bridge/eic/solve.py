@@ -34,7 +34,7 @@ class Node:
     def __init__(self, goal):
         self.goal, self.bank = goal, None
         self.solutions, self.spent, self.rounds, self.idle, self.closed = [], {}, {}, {}, set()
-        self.guesses, self.last, self.partial, self.time, self.memory, self.done = [], {}, 0.0, 0.0, {}, False
+        self.guesses, self.last, self.partial, self.time, self.memory, self.done, self.refused = [], {}, 0.0, 0.0, {}, False, frozenset()
 
     def best(self):
         return min(self.solutions, key=lambda s: s.bits) if self.solutions else None
@@ -96,6 +96,12 @@ class Solver:
             node = self.nodes[goal.digest] = Node(goal)
         return node
 
+    def refuse(self, goal, rules):
+        """Rules for this goal that failed when they were tested. Found again, they would only keep others from being found."""
+        node = self.node(goal)
+        node.refused = frozenset(rules)
+        node.solutions = [s for s in node.solutions if s.expr not in node.refused]
+
     def prices(self, goal):
         return self.policy.prices(looks(goal), self.words) if self.policy else {}
 
@@ -142,6 +148,10 @@ class Solver:
                     self.faults.append((name, f"{type(error).__name__}: {error}"[:300]))
                 used = monotonic() - before
                 node.spent[name] = node.spent.get(name, 0.0) + max(used, 0.002)
+                if not found and self.depth > 1 and "always" not in node.memory and len(set(goal.out)) == 1:
+                    node.memory["always"] = True                        # nothing short gives it, and as part of a larger rule it may simply be the same every time
+                    fixed = ("const", goal.out[0])
+                    self.accept(node, Solution(fixed, bits(fixed), ()), "always")
                 if found or not past(limit) or limit < end:             # a turn cut short by the end of the slice was no turn, and shows nothing
                     node.rounds[name] = node.rounds.get(name, 0) + 1
                     node.last[name] = used
@@ -185,7 +195,7 @@ class Solver:
     def accept(self, node, solution, name):
         """Keep a proposal only if it reproduces every known row, and says nothing that is known to be wrong."""
         goal = node.goal
-        if any(s.expr == solution.expr for s in node.solutions):
+        if solution.expr in node.refused or any(s.expr == solution.expr for s in node.solutions):
             return False
         if set(free(solution.expr)) - set(goal.names):
             return False
@@ -205,7 +215,7 @@ class Solver:
         if self.depth <= 1 and solution.bits > 24 and node.memory.get("trimming", 0.0) < 0.5 + 0.1 * node.time:
             began, short = monotonic(), trimmed(goal, solution.expr, self.library)
             node.memory["trimming"] = node.memory.get("trimming", 0.0) + monotonic() - began
-            solution = Solution(short, solution.bits - bits(solution.expr) + bits(short), solution.how, solution.rate)
+            solution = Solution(short, solution.bits * bits(short) / bits(solution.expr), solution.how, solution.rate)
             if any(s.expr == short for s in node.solutions):
                 return False
         if solution.bits > goal.evidence() + (14 if self.depth > 1 else 0):

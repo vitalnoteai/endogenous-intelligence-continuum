@@ -59,6 +59,34 @@ class Reading(unittest.TestCase):
         self.assertTrue(U.matches(R.Whole(), "\u22125", -5))
 
 
+class Answers(unittest.TestCase):
+    """How the numbers in answers are recognised and written."""
+
+    def test_one_odd_number_does_not_turn_lists_of_numbers_into_text(self):
+        """A single "-0.0" among 24 sorted lists was enough, and nothing could be learned about any of them."""
+        texts = ["['-76.1', '-0.0', '4.1', '47.0']", "['1.5', '2.0']", "['3.25', '7.0', '9.1']"]
+        form = R.answers(texts)[0]
+        self.assertEqual(form.kind, ("list", "dec"))
+        R.tune(form, [form.parse(t) for t in texts], texts)
+        self.assertEqual(form.show((D("1.5"), D("-7"), D("22.75"))), "['1.5', '-7.0', '22.75']")
+        self.assertTrue(U.matches(form, texts[0], (D("-76.1"), D(0), D("4.1"), D(47))))
+
+    def test_numbers_as_programs_print_them(self):
+        texts = ["7.810071716161079e-08", "274275532727716.8", "1.13382551327841e+23", "-5.5255143638834526e-21", "1.0"]
+        form = R.answers(texts)[0]
+        self.assertEqual(form.kind, "dec")
+        R.tune(form, [form.parse(t) for t in texts], texts)
+        self.assertEqual([form.show(form.parse(t)) for t in texts], texts)
+        for power, text in ((-4, texts[0]), (7, "-2740512.0"), (2, "1.5")):
+            self.assertEqual(U.matches(form, text, D("-59.8186") ** power), power == -4)
+
+    def test_only_the_numbers_may_be_written_differently(self):
+        form = R.Record([R.Real(), " kg"])
+        for text, fits in (("1.50 kg", True), ("-0.0 kg", True), ("2.5e-07 kg", True), ("1.5  kg", False), ("1.5 g", False)):
+            self.assertEqual(R.exact(form, [text]), fits, text)
+        self.assertEqual(form.fields[0].form, "given")
+
+
 class Comparing(unittest.TestCase):
     def test_only_the_stated_number_may_be_the_rounded_one(self):
         self.assertTrue(near(D("33.634"), D("33.6")))

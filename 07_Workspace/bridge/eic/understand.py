@@ -104,6 +104,24 @@ def likeness(text, vocabulary, spread):
     return both / max(sum(price[w] for w in own), 1e-9) * min(1.0, 2 * both / max(sum(price[w] for w in vocabulary), 1e-9))
 
 
+def foreign(text, wording, known):
+    """Does a request share no more with a kind than words like "what is", and speak of things the kind never speaks of?
+
+    "What is the capital of Denmark?" can be read like "What is 5 + 3?", as "What is" with something after it.
+    Whether new words are news depends on the kind: some bring one in every request, others never do.
+    """
+    if words(" ".join(wording)) or not known:
+        return False
+    theirs = [set(words(t)) for t in known]
+    met = Counter(w for t in theirs for w in t)
+    return len(set(words(text)) - met.keys()) > 2 * max(sum(met[w] == 1 for w in t) for t in theirs)
+
+
+def marks(texts, others):
+    """Telling words that all of these requests contain and none of the others."""
+    return set.intersection(*(set(words(t)) for t in texts)) - {w for t in others for w in words(t)} if texts else set()
+
+
 def aside(questions):
     """The quarter of a batch that no search will see. Fixed by content, so a retry cannot reshuffle it."""
     if len(questions) == 1:

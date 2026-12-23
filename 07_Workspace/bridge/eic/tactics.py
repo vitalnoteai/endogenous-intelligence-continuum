@@ -6,6 +6,7 @@ item, order or property is remains a goal for the whole system to work out.
 """
 from collections import Counter
 from decimal import Decimal
+from os.path import commonprefix
 from time import monotonic
 
 from . import constrain, steps
@@ -668,14 +669,16 @@ def repeat_step(solver, node, deadline):
                 return
             if (expr, body) in tried or body == ("var", state) or body[0] == "const":
                 continue
-            tried.add((expr, body))
-            allowed = []
+            until, allowed = min(deadline, monotonic() + 1.0), []           # a change whose results swell must not use up the time of all others
             for r in range(bank.m):
-                steps, still = _arrivals(body, state, values[r], bank.target[r], solver.library)
+                steps, still = _arrivals(body, state, values[r], bank.target[r], solver.library, until)
                 if not steps and not still:
                     break
                 allowed.append((steps, still))
-            else:
+            if past(deadline):
+                return                              # it may have been cut off, so nothing is known about this change yet
+            tried.add((expr, body))
+            if len(allowed) == bank.m:
                 fn = ("fn", (state,), body)
                 if all(still for _, still in allowed) and any(0 not in steps for steps, _ in allowed):
                     yield Solution(("settle", fn, expr), price + 7 + p)
@@ -683,10 +686,12 @@ def repeat_step(solver, node, deadline):
                     yield Solution(("times", fn, expr, count), price + 7 + p + q)
 
 
-def _arrivals(body, state, value, wanted, library, limit=48):
+def _arrivals(body, state, value, wanted, library, deadline, limit=48):
     """Step numbers at which the wanted result appears, and whether it is where things settle."""
     steps, trail = set(), {}
     for k in range(limit):
+        if past(deadline):
+            return set(), False
         if agree(value, wanted):
             steps.add(k)
         try:
@@ -743,7 +748,11 @@ def join_parts(solver, node, deadline):
         if all(y[len(y) - len(h):] == h for h, y in zip(head, bank.target)):
             options.append((p - 2 * size / bank.m, p, expr, False))
     options.sort(key=lambda t: t[0])
-    subs = []
+    subs, words = [], [y if isinstance(y, str) else [repr(x) for x in y] for y in goal.out]
+    for front, shared in ((True, len(commonprefix(words))), (False, len(commonprefix([y[::-1] for y in words])))):
+        if 0 < shared < max(map(len, goal.out)):                    # what every result begins or ends with is a known piece as well
+            piece = ("const", goal.out[0][:shared] if front else goal.out[0][-shared:])
+            options.insert(0, (0, bits(piece), piece, front))
     for _, p, expr, front in options[:6]:
         lens = []
         for r in range(goal.known):

@@ -51,6 +51,21 @@ class Shared(unittest.TestCase):
         self.assertEqual(self.state.count("kind"), 0)
         self.assertIsNone(self.state.memo("note"))
 
+    def test_a_state_that_was_busy_once_still_undoes_half_a_change(self):
+        """Another process was writing, so a change could not begin. From then on no change was ever made as a whole."""
+        self.state.db.execute("PRAGMA busy_timeout=50")
+        other = sqlite3.connect(self.state.root / "state.sqlite3", isolation_level=None)
+        self.addCleanup(other.close)
+        other.execute("BEGIN IMMEDIATE")
+        with self.assertRaises(sqlite3.OperationalError):
+            with self.state.together():
+                pass
+        other.execute("ROLLBACK")
+        self.test_changes_made_together_take_effect_together_or_not_at_all()
+        with self.state.together():
+            self.state.memo("note", {"a": 2})
+        self.assertEqual(State("one").memo("note"), {"a": 2})
+
     def test_values_come_back_exactly_as_they_went_in(self):
         for value in (("const", D("0.10")), (("a", (1, D("2.50"))), ()), "text", 10 ** 30, True, ()):
             with self.subTest(value=value):
@@ -135,6 +150,27 @@ class Testing(unittest.TestCase):
             self.carry_out(mind.testing(), kid)
             found = mind.state.find("capability", "kind=?", (kid,))[-1]
             self.assertEqual((found["status"], found["passed"], found["tested"]), (standing, 4, 4))
+
+    def test_an_exception_among_many_examples_kept_aside_is_learned_from(self):
+        """Only the first twelve were looked at, so a rule refuted by the thirteenth was found again and again, and nothing was learned."""
+        say = "Pack {} jars and {} tins. How many labels are needed?".format
+        rows = [(say(a, a + 1 + a % 7), str(2 * a + 1 + a % 7)) for a in range(5, 125)]
+        mind, kid, brief = self.open(say(3, 4), rows)
+        while len(brief.test) < 20:
+            rows = [(say(a, a + 2), str(2 * a + 2)) for a in range(200 + len(brief.test), 260 + len(brief.test))]
+            mind.learn_examples(kid, rows, "worked example")
+            brief = mind.brief(kid)
+        odd = brief.test[15][0]
+        mind.state.db.execute("UPDATE evidence SET answer='0' WHERE kind=? AND question=?", (kid, odd))
+        mind.briefs.clear()
+        for work in mind.reading():
+            work.finish(JOBS[work.task["do"]](work.task))
+        brief = mind.brief(kid)
+        goal = brief.goals[0][1]
+        a, b = (("var", n) for n in goal.names if goal.kinds[n] == "int")
+        mind.propose(brief, [(0, ("add", a, b), 12.0, ("compose",), 1.0, U.freeze(brief.goals[0][0]))], "candidate")
+        self.carry_out(mind.testing(), kid)
+        self.assertIn((odd, "0"), mind.brief(kid).train)
 
     def test_an_answer_the_laws_leave_open_is_not_called_tested(self):
         """One guard in every row and column. Two free rows can be filled in two ways, one free row in only one."""

@@ -26,6 +26,7 @@ from threading import Lock
 
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
+GYM = "0.1.25"              # the version of reasoning-gym the protocol names
 COLUMNS = ["right", "confidence", "called tested", "seconds", "asked to be shown more"]     # one row per answer. No confidence: EIC gave no answer, or no estimate
 make = Lock()
 
@@ -63,25 +64,46 @@ def nearest(question, shown):
     return max(shown, key=lambda r: sum((mine & tokens(r["question"])).values()) / (1 + sum((mine | tokens(r["question"])).values())))["answer"]
 
 
+def yardstick(data, shown, fresh):
+    """What copying the most similar worked example, and what giving the commonest of their answers, would have scored."""
+    usual = Counter(str(r["answer"]) for r in shown).most_common(1)
+    part = lambda choose: sum(right(data, r, choose(r)) for r in fresh) / len(fresh) if shown and fresh else 0.0
+    return {"copying": part(lambda r: str(nearest(r["question"], shown))), "commonest": part(lambda r: usual[0][0])}
+
+
+def right(data, row, answer):
+    return answer is not None and float(data.score_answer(answer, row)) >= 0.99
+
+
+def sheets(family, a):
+    """The question to begin with, the worked examples it can ask for, and two sets of questions it is judged by. Every condition gets the same."""
+    data, rows = tasks(family, 1 + a.examples + 2 * a.fresh + 12, a.seed)
+    fresh, second = rows[1 + a.examples:1 + a.examples + a.fresh], rows[1 + a.examples + a.fresh:1 + a.examples + 2 * a.fresh]
+    if len(fresh) < 5:                          # families with few distinct tasks
+        cut = max(1, (len(rows) - 1) * 2 // 3)
+        rows, fresh, second = rows[:1 + cut], rows[1 + cut:1 + cut + a.fresh], []
+    return data, rows[0], rows[1:1 + a.examples], fresh, second
+
+
 def standing(url, project):
     """What EIC says this project started from, and what it has met so far."""
     inside = post(url, {"project": project}, 60, "eic.state")
     return {"started from": inside["started from"], "requests met": sum(inside["requests"].values()), "examples known": inside["examples"]}
 
 
+UNHEARD = {"examples": 0, "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0, "error": None}
+
+
 def session(family, a, project=None):
     """One conversation about one kind of request, from the first question to the last."""
     began, project = time.time(), project or a.project
-    out = {"family": family, "examples": 0, "questions": [], "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0, "error": None}
+    out = {"family": family, **UNHEARD, "questions": []}
     try:
+        data, opening, examples, fresh, second = sheets(family, a)
+        # Until it is known how many examples it saw, it is held against copying from all of them. So a session that breaks off has a yardstick as well.
+        out.update(yardstick(data, examples, fresh))
         out["start"] = standing(a.url, project)
-        data, rows = tasks(family, 1 + a.examples + 2 * a.fresh + 12, a.seed)
-        fresh, second = rows[1 + a.examples:1 + a.examples + a.fresh], rows[1 + a.examples + a.fresh:1 + a.examples + 2 * a.fresh]
-        if len(fresh) < 5:                      # families with few distinct tasks
-            cut = max(1, (len(rows) - 1) * 2 // 3)
-            rows, fresh, second = rows[:1 + cut], rows[1 + cut:1 + cut + a.fresh], []
-        pool, ids = rows[1:1 + a.examples], []
-        right = lambda row, answer: answer is not None and float(data.score_answer(answer, row)) >= 0.99
+        pool, ids, began = examples, [], time.time()
 
         def score(batch, keep=None):
             """Ask each question once, and let nothing slip about the answers."""
@@ -92,13 +114,13 @@ def session(family, a, project=None):
                 again = bool(v["question"])
                 if again and v["guess"] is not None:            # there is nothing more to show it, so take its best guess
                     v = post(a.url, {"project": project, "regarding": v["id"], "settle": True, "wait_seconds": a.quick}, a.quick + 60)
-                fine = right(row, v["answer"])
+                fine = right(data, row, v["answer"])
                 answers.append([int(fine), v["confidence"] if v["answer"] is not None else None, int(bool(v["verified"])), round(time.time() - start, 2), int(again)])
                 if keep is not None and v["answer"] is not None:
                     keep.append((v["id"], fine, str(row["answer"])))
             return {"right": sum(r[0] for r in answers), "asked": len(batch), "answers": answers}
 
-        view = post(a.url, {"project": project, "request": rows[0]["question"], "wait_seconds": a.quick}, a.quick + 60)
+        view = post(a.url, {"project": project, "request": opening["question"], "wait_seconds": a.quick}, a.quick + 60)
         end = time.time() + a.seconds
         while view["status"] != "delivered" and time.time() < end:
             if view["question"]:
@@ -116,12 +138,9 @@ def session(family, a, project=None):
             out["pushed"] = True
             view = post(a.url, {"project": project, "regarding": view["id"], "settle": True, "wait_seconds": min(30, max(a.quick, end - time.time()))}, 90)
         out["seconds"] = round(time.time() - began, 1)
-        shown = rows[1:1 + out["examples"]]
-        usual = Counter(str(r["answer"]) for r in shown).most_common(1)
-        out["copying"] = sum(right(r, str(nearest(r["question"], shown))) for r in fresh) / len(fresh) if shown else 0.0
-        out["commonest"] = sum(right(r, usual[0][0]) for r in fresh) / len(fresh) if shown else 0.0
+        out.update(yardstick(data, examples[:out["examples"]], fresh))
         if view["status"] == "delivered":
-            out["delivered"], out["first"] = True, bool(right(rows[0], view["answer"]))
+            out["delivered"], out["first"] = True, bool(right(data, opening, view["answer"]))
             out["verified"], out["confidence"] = view["verified"], view["confidence"]
             out["method"] = str((view["basis"] or {}).get("method", (view["basis"] or {}).get("skill")))[:400]
             out["fresh"] = score(fresh, ids)
@@ -191,8 +210,7 @@ class Record:
                 raise SystemExit(f"{path} was begun with other settings.")
             self.held = {**held, "cut off": held.get("cut off", 0) + 1}
             done = {s["family"] for s in held["sessions"]}
-            self.held["sessions"] += [{"family": f, "examples": 0, "questions": [], "delivered": False, "pushed": False, "fresh": None, "before": None, "alone": None, "after": None, "told": 0,
-                                       "error": "the evaluation was cut off"} for f in held["begun"] if f not in done]
+            self.held["sessions"] += [{"family": f, **UNHEARD, "questions": [], "error": "the evaluation was cut off"} for f in held["begun"] if f not in done]
         self.save()
 
     def begin(self, family):
@@ -219,7 +237,8 @@ class Record:
             draft.replace(self.path)
 
 
-def main():
+def options():
+    """What can be asked for. The defaults are the settings of the held-out runs."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--split", default="development", choices=("development", "held_out"))
     p.add_argument("--families", nargs="*")
@@ -235,15 +254,24 @@ def main():
     p.add_argument("--seed", type=int, default=2024)
     p.add_argument("--outcomes", action="store_true", help="after the clean test, report every outcome, and see whether that helps where there were mistakes")
     p.add_argument("--show", type=int, default=120)
-    p.add_argument("--commit", default=commit(), help="the code the server runs. Read from git when it is not given")
+    p.add_argument("--commit", help="the code the server runs. Read from git when it is not given")
     p.add_argument("--out")
-    a = p.parse_args()
+    return p
+
+
+def main():
+    a = options().parse_args()
+    a.commit = a.commit or commit()
     split = json.loads((HERE / "split.json").read_text())
     families = a.families or split[a.split]
     random.Random(a.seed).shuffle(families)
     place = {f: f"{a.project}-{i}" if a.apart else a.project for i, f in enumerate(families, 1)}       # numbered, because a name would tell EIC what is coming
-    start = {**standing(a.url, place[families[-1]]), "at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}      # a project EIC refuses is this program's fault: stop before anything has begun
+    start = {**standing(a.url, place[families[-1]]), "at": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())}      # a project EIC refuses is this program's fault: stop before anything has begun
     record = Record(a.out, {**{k: v for k, v in vars(a).items() if k not in ("out", "show")}, "reasoning-gym": gym()}, start)
+    for s in record.held["sessions"]:
+        if "copying" not in s:                      # it was cut off, and is held against the same yardstick as the others
+            data, _, examples, fresh, _ = sheets(s["family"], a)
+            s.update(yardstick(data, examples, fresh))
 
     def go(family):
         record.begin(family)

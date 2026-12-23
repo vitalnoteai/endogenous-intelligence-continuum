@@ -24,6 +24,7 @@ def register(*modules) -> dict[str, Skill]:
 
 
 SKILLS = register(pathway, public, local, artifacts, media, continuum, research, workflow)
+OPEN_CALLS = 400            # calls that an interface keeps open at the same time. Nearly all of them wait for an answer and cost next to nothing
 
 
 def catalog():

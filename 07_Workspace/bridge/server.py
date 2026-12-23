@@ -1,17 +1,28 @@
 """Loopback-only interface to the workspace registry for a single user."""
+from contextlib import asynccontextmanager
 from pathlib import Path
 
+from anyio import to_thread
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .registry import SKILLS, catalog, execute
+from .registry import OPEN_CALLS, SKILLS, catalog, execute
 from .continuum import control
 
 ROOT = Path(__file__).resolve().parents[1]
-app = FastAPI(title="EIC skills", version="0.1.0", docs_url=None, redoc_url=None)
+
+
+@asynccontextmanager
+async def many_may_wait(_):
+    """A call for an answer spends its time waiting. Many may do so at once without holding up a stop, a report or an answer that is ready."""
+    to_thread.current_default_thread_limiter().total_tokens = OPEN_CALLS
+    yield
+
+
+app = FastAPI(title="EIC skills", version="0.1.0", docs_url=None, redoc_url=None, lifespan=many_may_wait)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
