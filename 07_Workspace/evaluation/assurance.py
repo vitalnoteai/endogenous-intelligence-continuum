@@ -30,6 +30,7 @@ WAYS, DRAFT, JUDGE = "test_eic_learning.Mechanisms.test_", "test_eic_learning.Pr
 SECOND, JUDGED, TESTING = "test_eic_interpreters.Interpreters.test_", "test_evaluation.", "test_eic_state.Testing.test_"
 WRONG, SHOWN, DOUBT, LEARNED, CLOCK = (f"test_eic_evidence.{part}.test_" for part in ("Wrong", "Examples", "Doubt", "Experience", "Time"))
 AFRESH, BELONG, UNSEEN, ODD = (f"test_eic_kinds.{part}.test_" for part in ("ReadAfresh", "Belonging", "NewWords", "Odd"))
+LEFT_OPEN = [f"test_eic_scales.{part}.test_" for part in ("Open", "Unsettled", "ThroughThePathway")]
 
 # The brief, in its own words. Names ending in "." stand for every test that starts that way; names after "?" are measured questions.
 REQUIREMENTS = [
@@ -44,18 +45,18 @@ REQUIREMENTS = [
      [ASK + "learns_from_examples_and_returns_to_the_same_request", SECOND, DRAFT + "a_misleading_precedent_is_never_accepted", DRAFT + "a_found_rule_keeps_only", CLOCK + "passes_grow", CLOCK + "searching_on_outdated_evidence", "?honesty"]),
     ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", TESTING + "an_example_that_arrives_after_the_search", ASK + "a_corrected_example_counts_as_news", SHOWN, AFRESH]),
     ("Previous experiences inform subsequent requests", [DRAFT + "a_proved_rule_is_adapted", JUDGE + "a_new_project_inherits", "?reuse", "?experience", "?speed"]),
-    ("Every mechanism can contribute whenever relevant", [WAYS, JUDGE + "every_tactic_can_be_reached", SKILLS + "every_skill_is_the_first_choice"]),
+    ("Every mechanism can contribute whenever relevant", [WAYS, "test_eic_scales.Finding.test_", JUDGE + "every_tactic_can_be_reached", SKILLS + "every_skill_is_the_first_choice"]),
     ("Intelligence develops through learning, experimentation and discovery", [ASK + "a_rule_that_differs_from_request_to_request", JUDGE + "learned_judgement_moves_effort", JUDGE + "practice_teaches_what", JUDGE + "every_kind_of_request_teaches", JUDGE + "self_set_problems_are_sound", "test_eic_evidence.Study.test_", "?discovery", "?experience"]),
     ("Independent exploration remains available when learned strategies fail", [JUDGE + "poisoned_judgement", JUDGE + "an_inherited_choice_of_approach_that_misleads", JUDGE + "a_tactic_is_given_up_only", "?independence"]),
     ("Successful discoveries become reusable capabilities after qualification", ["test_eic_learning.Library.test_", DRAFT + "a_proved_rule_is_adapted", "?reuse"]),
     ("Failed predictions and outcomes drive corrective learning", [DRAFT + "a_rule_that_came_close", "test_eic_evidence.Drafts.test_", ASK + "a_wrong_answer_costs", ASK + "a_rule_that_is_usually_right", "test_eic_evidence.Weak.test_", WRONG, TRUST, LEARNED, "?correction"]),
-    ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", TESTING + "an_answer_the_laws_leave_open", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", DOUBT, WRONG + "an_answer_reported_wrong", "?honesty", "?calibration", "test_eic_numbers.Comparing.test_", UNSEEN]),
+    ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", TESTING + "an_answer_the_laws_leave_open", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", DOUBT, WRONG + "an_answer_reported_wrong", "?honesty", "?calibration", "test_eic_numbers.Comparing.test_", UNSEEN, *LEFT_OPEN]),
     ("The entire system trains together and undergoes independent evaluation through the ordinary user pathway", ["!trained_together", "?discovery"]),
     ("Do not hardcode solutions, anticipated reasoning sequences, benchmark answers or permanent intelligence strategies", ["!nothing_about_the_benchmark_in_the_code", JUDGE + "new_lessons_revise", JUDGE + "poisoned_judgement"]),
     ("Discover how to accomplish things its engineers never explicitly taught it", ["?discovery", "?honesty"]),
 ]
 
-GAP_ISO = "Only secondary descriptions of ISO/IEC 25059 could be read, not the standard itself. "
+SECOND_HAND = "The definition was taken from descriptions of the standard."
 STANDARDS = {
     "NASA NPR 7123.1D, the seventeen common technical processes": ("Tailored to a one-person software project, as section 2.2.2 allows. "
         "[Text of chapter 3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=Chapter3).", [
@@ -77,21 +78,21 @@ STANDARDS = {
         ("3.2.17 Technical assessment", "Results of the held-out runs, kept with their settings", ["!results_kept"], ""),
         ("3.2.18 Decision analysis", "Eight questions with pass marks fixed beforehand", ["!protocol_committed", "!results_kept", JUDGED + "Analysis.test_"], ""),
     ]),
-    "ISO/IEC 25059:2023, quality characteristics specific to AI systems": (GAP_ISO + "The list follows [iso25000.com](https://iso25000.com/index.php/en/iso-25000-standards/iso-25059) and "
+    "ISO/IEC 25059:2023, quality characteristics specific to AI systems": ("The standard itself could not be read, only descriptions of it, so no line here can be more than partly shown. The list follows [iso25000.com](https://iso25000.com/index.php/en/iso-25000-standards/iso-25059) and "
         "[arc42](https://quality.arc42.org/standards/iso-25059), which disagree on where intervenability belongs.", [
-        ("Functional correctness", "Share of held-out requests answered correctly, and how often tested answers are right", ["?honesty", "?discovery"], ""),
-        ("Functional adaptability", "Learns from new examples and outcomes while running", [ASK + "later_examples_take", ASK + "learns_from_examples", "?correction"], ""),
-        ("Robustness", "Uneven typing, layouts never met, contradictory examples, broken parts, misleading experience", ["test_eic_learning.Wording.test_", ASK + "a_request_laid_out_like_no_example", SHOWN, FAULTS, JUDGE + "poisoned_judgement", "?independence"], ""),
-        ("Transparency", "Every answer shows its method, evidence, rivals and record", [ASK + "the_state_says", ASK + "a_rule_that_is_usually_right", "?calibration"], ""),
-        ("User controllability", "The person can settle, correct, supply data or refuse outside sources", [DOOR + "a_person_can_settle", SKILLS + "a_refuted_skill_answer", SKILLS + "plain_words"], ""),
-        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives", ASK + "a_person_can_stop_a_request", CLOCK + "what_there_is_so_far"], ""),
-        ("Societal and ethical risk mitigation", "Runs on one machine; outside services need the person's consent for each request", [DOOR + "outside_services_need_consent"], "No study of effects on people has been made."),
+        ("Functional correctness", "Share of held-out requests answered correctly, and how often tested answers are right", ["?honesty", "?discovery"], SECOND_HAND),
+        ("Functional adaptability", "Learns from new examples and outcomes while running", [ASK + "later_examples_take", ASK + "learns_from_examples", "?correction"], SECOND_HAND),
+        ("Robustness", "Uneven typing, layouts never met, contradictory examples, broken parts, misleading experience", ["test_eic_learning.Wording.test_", ASK + "a_request_laid_out_like_no_example", SHOWN, FAULTS, JUDGE + "poisoned_judgement", "?independence"], SECOND_HAND),
+        ("Transparency", "Every answer shows its method, evidence, rivals and record", [ASK + "the_state_says", ASK + "a_rule_that_is_usually_right", "?calibration"], SECOND_HAND),
+        ("User controllability", "The person can settle, correct, supply data or refuse outside sources", [DOOR + "a_person_can_settle", SKILLS + "a_refuted_skill_answer", SKILLS + "plain_words"], SECOND_HAND),
+        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives", ASK + "a_person_can_stop_a_request", CLOCK + "what_there_is_so_far"], SECOND_HAND),
+        ("Societal and ethical risk mitigation", "Runs on one machine; outside services need the person's consent for each request", [DOOR + "outside_services_need_consent"], SECOND_HAND + " No study of effects on people has been made."),
     ]),
     "NIST AI RMF 1.0, the subcategories this work touches": ("[Core text](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). NIST published a draft successor, "
         "[SI RMF 2.0](https://www.nist.gov/itl/ai-risk-management-framework), on 9 December 2026. This table uses version 1.0.", [
         ("GOVERN 1.4 and 1.5", "Transparent procedures, reviewed again", ["#requirements"], "Reviewed only within the project. The reviewer was a second instance of the assistant that wrote the code."),
         ("MAP 1.1 and 2.1", "Purpose, users and methods are written down", ["!design_described"], ""),
-        ("MAP 2.2", "Limits of the system's knowledge are stated with every answer", [ASK + "says_so_when_it_cannot", ASK + "names_the_fact_it_was_never_told", ASK + "a_method_claims_no_more_than_it_was_tested_on", UNSEEN, TESTING + "an_answer_the_laws_leave_open", DOUBT, "?calibration"], ""),
+        ("MAP 2.2", "Limits of the system's knowledge are stated with every answer", [ASK + "says_so_when_it_cannot", ASK + "names_the_fact_it_was_never_told", ASK + "a_method_claims_no_more_than_it_was_tested_on", UNSEEN, TESTING + "an_answer_the_laws_leave_open", DOUBT, *LEFT_OPEN, "?calibration"], ""),
         ("MAP 2.3", "The test design was fixed before the test", ["!protocol_committed"], ""),
         ("MAP 3.5", "A person confirms or corrects each answer", [ASK + "a_wrong_answer_costs", DOOR + "a_person_can_settle"], ""),
         ("MEASURE 1.3", "Tasks and scoring come from an outside package", ["!results_kept"], "Nobody outside the project has assessed EIC."),

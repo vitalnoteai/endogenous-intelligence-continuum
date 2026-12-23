@@ -73,6 +73,12 @@ class Finding(unittest.TestCase):
         best, right = self.solved(lambda rng: {"a": rng.randint(2, 40), "b": rng.randint(2, 40)}, both, ("tup", "int", "int", "str"), 40)
         self.assertGreaterEqual(right, 0.95, describe(best.expr))
 
+    def test_what_all_answers_begin_or_end_with(self):
+        """"Add an s" was out of reach: only pieces of the request were tried as the known end of an answer, never what all answers have in common."""
+        word = lambda rng: {"v1": "".join(rng.choice("abdegiklmnoprtu") for _ in range(rng.randrange(3, 9)))}
+        for rule in (lambda r: r["v1"] + "s", lambda r: "un" + r["v1"], lambda r: f"[{r['v1']}]"):
+            self.assertEqual(self.solved(word, rule, "str", n=10)[1], 1.0, rule({"v1": "bed"}))
+
     def test_results_without_any_order_have_no_limits(self):
         """Labels thrown at random. Whatever explains them all would have to say more than the labels do."""
         rng = random.Random(4)
