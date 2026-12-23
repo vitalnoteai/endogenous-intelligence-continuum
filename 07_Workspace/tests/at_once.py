@@ -26,7 +26,7 @@ class Desk:
     def __init__(self, hold=()):
         self.hold, self.held, self.done = set(hold), [], []
 
-    def submit(self, task, key=None, limit=None, short=False):
+    def submit(self, task, key=None, limit=None, short=False, owner=None, ahead=0.0):
         future, task = Future(), pickle.loads(pickle.dumps(task))
         if task["do"] in self.hold:
             self.held.append((future, task))
@@ -50,6 +50,21 @@ class Desk:
 
     def idle(self, short=False):
         return [1]
+
+    def place(self, owner, key=None, short=False, ahead=0.0):
+        return 1, 0.0
+
+    def lacks(self, key):
+        return {}
+
+    def claim(self, *_):
+        pass
+
+    def make_way(self, *_):
+        pass
+
+    def leave(self, owner):
+        pass
 
     def hasten(self, future):
         return True

@@ -11,7 +11,8 @@ import random
 import re
 import traceback
 from collections import Counter, OrderedDict
-from math import exp, log2
+from heapq import heapify, heappop, heappush
+from math import exp, inf, log2
 from threading import Condition, Event, RLock, Thread
 from time import monotonic, time
 from uuid import uuid4
@@ -40,18 +41,20 @@ SLOW = 0.5                          # seconds the controller may take over one s
 GRACE = 4.0                         # seconds a waiting person gives the search for something better than a fallible method
 PRACTICE = 8000                     # lessons from practice worth having. Judgement gains nothing measurable from more, so EIC then rests until it has new parts
 AWAITED = 0.3                       # seconds that work someone waits for may stand in line before a search pauses for it
+AHEAD = 30.0                        # seconds of work by which such answers may run ahead of what others are looking for
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
 
 
 class Work:
     """One proposed action."""
-    __slots__ = ("action", "subject", "task", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told")
+    __slots__ = ("action", "subject", "task", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again")
 
     def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None):
         self.action, self.subject, self.finish, self.task = action, subject, finish, task
         self.seconds, self.worth, self.chance, self.short, self.key, self.stage = seconds, worth, chance, short, key, stage
         self.before, self.started, self.value = None, 0.0, 0.0
         self.brief, self.over, self.told = brief, False, False      # the evidence it rests on; whether it should end now; whether its worker knows
+        self.again = 0.0                                            # seconds to be done once more, because its worker is another one than before
 
 
 class Brief:
@@ -333,7 +336,7 @@ class Mind:
         if self.thread:
             self.thread.join(timeout=5)
         if self.crew and self.shared:
-            self.crew.press(self.owner, False)
+            self.crew.leave(self.owner)
         elif self.crew:
             self.crew.close()
         self.remember()
@@ -408,27 +411,41 @@ class Mind:
             self.lap(propose.__name__, since)
         self.at = "gates"
         closed = self.gates() if self.able(self.at) else {"practise", "tune", "compress", "explore"}
-        for w in options:
-            w.chance = w.chance if w.chance is not None else self.chance(w)
-            w.value = w.chance * w.worth / max(w.seconds, 0.05) + 0.02 * max(0.0, self.field.benefit(w.action))
-        began, stuck = 0, None
-        for w in sorted(options, key=lambda w: -w.value):
-            if w.action in closed:
-                continue
-            if w.task is not None and not self.crew.idle(w.short):
-                stuck = stuck or (w if self.awaited(w) else None)
-                continue
+        queue = [(-self.merit(w), i, w) for i, w in enumerate(options) if w.action not in closed]
+        heapify(queue)
+        began, stuck, uses = 0, None, {}
+        while queue:
+            _, i, w = heappop(queue)
             w.before, w.started, self.at = margins, monotonic(), w.subject
             if w.task is None:
                 self.settle(w, w.finish(None))
                 self.lap(w.action, w.started)
                 began += 1
                 continue
-            future = self.crew.submit(w.task, w.key, short=w.short)
+            place, ahead = self.crew.place(self.owner, w.key, w.short), 0.0
+            if place is None and self.awaited(w):
+                ahead = AHEAD
+                place = None if w.short else self.crew.place(self.owner, w.key, ahead=ahead)
+                stuck = stuck or (w if place is None else None)
+            if place:
+                before, w.again = w.again, place[1]
+                if w.again > before:                        # the worker that remembers this search is taken, so weigh it once more
+                    heappush(queue, (-self.merit(w), i, w))
+                    continue
+            room = self.room(w.subject) if w.brief and (w.again or not place) else inf
+            if place is None or room < w.again + 1:
+                for worker, again in (() if w.short else self.crew.lacks(w.key).items()):
+                    if not again or room >= again + 1:              # it would get further there than it has been
+                        uses[worker] = min(uses.get(worker, inf), again - ahead)
+                continue
+            if w.again:
+                w.seconds = w.task["seconds"] = min(w.seconds + w.again, room)
+            future = self.crew.submit(w.task, w.key, short=w.short, owner=self.owner, ahead=ahead)
             if future is not None:
                 self.running[future] = w
                 future.add_done_callback(lambda _: self._notify())
                 began += 1
+        self.crew.claim(self.owner, uses, self._notify)
         self.at = "hasten"
         if self.able(self.at):
             self.make_way(stuck)
@@ -436,6 +453,12 @@ class Mind:
         if self.cycles % 300 == 0:
             self.remember()
         return began + len(finished)
+
+    def merit(self, w):
+        """What a step is worth for each second it takes."""
+        w.chance = w.chance if w.chance is not None else self.chance(w)
+        w.value = w.chance * w.worth / max(w.seconds + w.again, 0.05) + 0.02 * max(0.0, self.field.benefit(w.action))
+        return w.value
 
     def lap(self, step, since):
         """Everyone waits while the controller does something itself, so it keeps account of what takes long."""
@@ -452,17 +475,18 @@ class Mind:
         return self.left(thing["kind"] if thing else w.subject) > 0
 
     def make_way(self, stuck):
-        """An answer that could be worked out at once must not wait until a worker has finished searching. The longest search pauses, and goes on later where it was."""
+        """An answer that could be worked out at once must not wait until a worker has finished searching. A search pauses, and goes on later where it was."""
         if not stuck:
             self.stuck = None
         elif self.stuck is None:
             self.stuck = monotonic()
         elif monotonic() - self.stuck > AWAITED:
-            searches = [w for w in self.running.values() if w.brief and not w.over]
-            if searches:
-                longest = min(searches, key=lambda w: w.started)
-                longest.over, self.stuck = True, None
-                self.state.event("pause", longest.subject, observed={"for": f"{stuck.action} {stuck.subject}", "after seconds": round(monotonic() - longest.started, 1)})
+            paused = self.crew.make_way(self.owner, AHEAD)
+            if paused is not None:
+                self.stuck, w = None, self.running.get(paused)
+                if w:
+                    w.over = w.told = True
+                self.state.event("pause", w.subject if w else "a search for another project", observed={"for": f"{stuck.action} {stuck.subject}"})
 
     def hasten(self):
         """Investigations in progress wrap up when events have overtaken them, or when someone wants to hear what they have so far."""
@@ -491,6 +515,8 @@ class Mind:
             self.settle(work, False)
             return
         out = future.result()
+        if work.again:
+            out["seconds"] = max(0.0, out["seconds"] - work.again)      # only what is new counts
         self.settle(work, None if out is None and work.task["do"] == "apply" else work.finish(out))     # called off before the end, so it says nothing about the method
 
     def settle(self, work, success):
@@ -1094,6 +1120,11 @@ class Mind:
         waiting = self.state.find("request", "kind=? AND status='open'", (kid,), "deadline DESC", 1)
         return max(0.0, (waiting[0]["deadline"] or 0) - time()) if waiting else 0.0
 
+    def room(self, kid):
+        """Seconds a search may take, so that there is still time to test what comes of it, and to tell."""
+        left = self.left(kid)
+        return max(1.0, left - PARTING - 1) if left else inf
+
     def settling(self, kid, since=0.0):
         """Has someone who waits asked for the best answer there is, at any time or since a given one?"""
         return any((r["need"].get("settle") or 0) > since for r in self.state.find("request", """kind=? AND status='open' AND need LIKE '%"settle":%'""", (kid,)))
@@ -1117,9 +1148,7 @@ class Mind:
             for action, explore in (("attempt", False), ("explore", True)):
                 if self.busy(action, kid):
                     continue
-                seconds = SLICES[min(search.passes[action], len(SLICES) - 1)]
-                if left:                    # done while there is still time to test what came of it, and to tell
-                    seconds = min(seconds, max(1.0, left - PARTING - 1))
+                seconds = min(SLICES[min(search.passes[action], len(SLICES) - 1)], self.room(kid))
                 words = [w for w in (kind["words"] or []) if len(w) > 2][:60]
                 key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{search.stamp}"
                 task = {"do": "investigate", "key": key, "goals": [g for _, g in search.goals], "forms": [U.freeze(f) for f, _ in search.goals],
@@ -1844,7 +1873,7 @@ class Mind:
         for which, task in (("old", old), ("new", new)):
             w = Work("tune", which, lambda out, which=which: compare(which, out), task, 0.6 * len(goals), 0.3, 0.6)
             w.started, limit = monotonic(), 3 * len(goals) + 30
-            future = self.crew.submit(task, limit=limit) or self.crew.submit(task, short=True, limit=limit)
+            future = self.crew.submit(task, limit=limit, owner=self.owner) or self.crew.submit(task, short=True, limit=limit)
             if future is None:
                 return False
             self.running[future] = w

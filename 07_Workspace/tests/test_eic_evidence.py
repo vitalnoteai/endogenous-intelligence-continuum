@@ -48,6 +48,7 @@ class ByHand(unittest.TestCase):
     def open(self):
         crew = Mock(size=2)
         crew.idle.return_value, crew.wanted.return_value, crew.restarts.return_value = [1], False, 0
+        crew.place.return_value, crew.lacks.return_value, crew.make_way.return_value = (1, 0.0), {}, None
         mind = Quiet("evidence", crew=crew)
         self.addCleanup(mind.close)
         return mind
@@ -371,7 +372,7 @@ class Doubt(ByHand):
         kid, _ = self.method(SUM, self.shown(lambda a, b: a + b))
         rid, tried = self.asked(kid, SAY(6, 5)), []
 
-        def submit(task, key=None, limit=None, short=False):
+        def submit(task, *_, **__):
             future = Future()
             tried.append(task["do"])
             future.set_exception(TimeoutError("this took too long"))
@@ -603,7 +604,7 @@ class Time(ByHand):
         self.waiting()
         search, told, future = next(iter(self.mind.investigating())), [], Future()
         search.started, self.mind.running[future] = time.monotonic() - 2, search
-        self.mind.crew.idle.return_value, self.mind.crew.hasten = [], lambda f: told.append(f) or True       # every worker is busy
+        self.mind.crew.place.return_value, self.mind.crew.make_way = None, lambda *_: told.append(future) or future      # every worker is busy
 
         def later():
             self.mind.cycle()

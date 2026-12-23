@@ -18,10 +18,12 @@ from concurrent.futures import Future
 from contextlib import closing
 from pathlib import Path
 from queue import Queue
-from threading import Lock, Thread
+from threading import Lock, RLock, Thread
 from time import monotonic
 
 LEAST = 1_500_000_000       # bytes a worker needs to be of use
+LAPSE = 1.0                 # seconds until the claim of a controller that has not renewed it no longer keeps others from a worker
+MOST = 6                    # unfinished searches a worker remembers
 HOME = Path(__file__).resolve().parents[2]
 
 
@@ -68,11 +70,11 @@ def investigate(task):
     if solver is None:
         solver = KEPT[key] = Solver(policy=None if explore else judgement, library=task["library"], signatures=task["signatures"],
                                     words=task["words"], precedents=() if explore else task.get("precedents", ()), own=() if explore else task.get("own", ()))
-        solver.passes = 0
+        solver.worked = 0.0
     KEPT.move_to_end(key)
     for goal in task["goals"]:
         solver.refuse(goal, task.get("refused", ()))
-    relieve(6)
+    relieve(MOST)
     reflect.SECONDS[0] = 1.2
     start, seconds = monotonic(), task["seconds"]
     found, guesses, piece = [], [], max(0.2, seconds / 6)
@@ -94,14 +96,14 @@ def investigate(task):
     for i, goal in enumerate(goals):
         node = solver.node(goal)
         guesses += [(i, s.expr, s.bits, s.how, s.rate) for s in sorted(node.guesses, key=lambda s: (-s.rate, s.bits))[:2]]
-    solver.passes += 1
     lead = solver.node(goals[0])
     nearly = [] if found else [(i, expr, size, how, share) for i, goal in enumerate(goals[:2]) for expr, size, how, share in precedent.closest(solver, goal)]
+    solver.worked += monotonic() - start
     until = monotonic() + 1.5
     styled = lambda rules: [(*rule, U.freeze(U.fitted(U.thaw(task["forms"][rule[0]]), goals[rule[0]], rule[1], task["answers"], task["library"], until))) for rule in rules]
     return {"found": styled(found), "guesses": styled(guesses), "nearly": styled(nearly), "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
-            "goals": len(solver.nodes), "seconds": min(seconds, monotonic() - start) if cut else seconds, "cut": cut,
+            "goals": len(solver.nodes), "seconds": min(seconds, monotonic() - start) if cut else seconds, "cut": cut, "worked": solver.worked,
             "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
 
 
@@ -336,14 +338,30 @@ def serve(memory):
 # ---------------------------------------------------------------- the controller's side
 
 class Worker:
-    def __init__(self, index, memory):
-        self.index, self.memory, self.queue, self.busy, self.keys, self.restarts = index, memory, Queue(), False, OrderedDict(), 0
+    def __init__(self, index, memory, freed=lambda worker, outcome: None):
+        self.index, self.memory, self.freed, self.queue, self.restarts = index, memory, freed, Queue(), 0
+        self.keys = OrderedDict()                                       # seconds of work it remembers of each search
+        self.busy, self.since, self.began, self.owner, self.charge, self.key, self.future, self.told = False, 0.0, 0.0, None, 0.0, None, None, False
         self.process, self.closed = None, False
         self.number, self.hand, self.speaking = 0, None, Lock()         # the task the process is working on, and one speaker at a time
         self.thread = Thread(target=self._run, daemon=True, name=f"eic-worker-{index}")
         self.thread.start()
 
+    def take(self, future, key, owner, charge):
+        """Taken for a piece of work, on whose account, and how many seconds it should take."""
+        self.busy, self.began, self.owner, self.charge, self.key, self.future, self.told = True, monotonic(), owner, charge, key, future, False
+
+    def leave(self, outcome):
+        """The work is done. What the process now remembers of the search it reports itself."""
+        if self.key is not None and isinstance(outcome, dict):
+            self.keys[self.key] = outcome.get("worked", 0.0)
+            self.keys.move_to_end(self.key)
+            while len(self.keys) > MOST:
+                self.keys.popitem(last=False)
+        self.busy, self.since, self.owner, self.charge, self.key, self.future = False, monotonic(), None, 0.0, None, None
+
     def _start(self):
+        self.keys.clear()
         env = dict(os.environ, PYTHONPATH=str(HOME), OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
         self.process = subprocess.Popen([sys.executable, "-B", "-m", "bridge.eic.workers", str(self.memory)], cwd=HOME, env=env,
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -371,7 +389,8 @@ class Worker:
                 self.restarts += not self.closed
                 self._stop()
                 outcome = RuntimeError("worker stopped")
-            self.hand, self.busy = None, False
+            self.hand = None
+            self.freed(self, outcome)
             future.set_exception(outcome) if isinstance(outcome, Exception) else future.set_result(outcome)
 
     def hasten(self, future):
@@ -381,6 +400,7 @@ class Worker:
         try:
             if self.hand is not future:
                 return False
+            self.told = True
             _send(self.process.stdin, pickle.dumps({"do": "wrap up", "number": self.number}, protocol=5))
         except (AttributeError, OSError, ValueError):
             pass                        # the process is gone, and the work with it
@@ -395,6 +415,7 @@ class Worker:
             process.kill()
 
     def _stop(self):
+        self.keys.clear()
         process, self.process = self.process, None
         if process is None:
             return
@@ -411,13 +432,20 @@ class Worker:
 
 
 class Crew:
-    """A few workers. Repeated work on one subject returns to the worker that remembers it."""
+    """A few workers, shared by all controllers.
 
-    def __init__(self, size=None):
+    A search goes back to the worker that remembers it. When there is more to do than there are workers, the next free one
+    goes to whoever has had the least of them. Work that would have to be done again elsewhere counts as already had, so a
+    search changes workers only where that is worth it, and nobody is left without because others came first.
+    """
+
+    def __init__(self, size=None, worker=Worker):
         room = available()
         self.size = max(2, size or min(8, os.cpu_count() or 2, int(room // LEAST)))       # one for short work and at least one for the rest
         self.memory = int(min(3 * 10 ** 9, max(LEAST, room / self.size)))
-        self.workers, self.lock, self.pressed = [Worker(i, self.memory) for i in range(self.size)], Lock(), {}
+        self.lock, self.pressed = RLock(), {}
+        self.had, self.active, self.claims = {}, set(), {}      # seconds of work done for each controller; those with work in hand or waiting; what the waiting ones could use
+        self.workers = [worker(i, self.memory, self.freed) for i in range(self.size)]
 
     def idle(self, short=False):
         """Free workers. The first is kept for short work, so an answer never queues behind an investigation."""
@@ -435,29 +463,102 @@ class Crew:
         now = monotonic()
         return any(o != owner and now - at < 2 for o, at in list(self.pressed.items()))
 
-    def submit(self, task, key=None, limit=None, short=False):
-        """Start a task on a free worker. Returns a future, or None when all are busy."""
+    def lacks(self, key):
+        """For each worker, the seconds of this search that would have to be done again there."""
+        with self.lock:
+            most = max(w.keys.get(key, 0.0) for w in self.workers)
+            return {w.index: most - w.keys.get(key, 0.0) for w in self.workers[1:]}
+
+    def share(self, owner):
+        """Seconds of work this controller has had, counting what is in hand as done."""
+        return self.had.get(owner, 0.0) + sum(w.charge for w in self.workers if w.owner == owner)
+
+    def enter(self, owner):
+        """Whoever comes new, or back after a rest, starts level with whoever has had least. Time not used is not saved up."""
+        if owner not in self.active:
+            self.had[owner] = max(self.had.get(owner, 0.0), min((self.had[o] for o in self.active), default=0.0))
+            self.active.add(owner)
+
+    def claim(self, owner, uses, tell=None):
+        """What a controller could not begin for want of a worker: which would do, each with the seconds that would have to be
+        done again there. It is told when one of them is free and its turn has come. Nothing: all it has to do is in hand."""
+        with self.lock:
+            if uses:
+                self.enter(owner)
+                self.claims[owner] = (monotonic(), uses, tell)
+                return
+            self.claims.pop(owner, None)
+            if not any(w.owner == owner for w in self.workers):
+                self.active.discard(owner)
+
+    def heirs(self, worker, owner=None):
+        """Others who are kept waiting and have a use for this worker, whoever has had least first."""
+        now = monotonic()
+        return sorted((self.share(o) + uses[worker.index], o) for o, (at, uses, _) in self.claims.items() if o != owner and now - at < LAPSE and worker.index in uses)
+
+    def place(self, owner, key=None, short=False, ahead=0.0):
+        """The free worker that suits this work best, and the seconds of it that would have to be done again there. None: there is none for this controller now.
+
+        An answer that someone waits for may run so many seconds ahead of what others are looking for."""
         with self.lock:
             free = self.idle(short)
-            if not free:
+            if short:
+                return (free[0], 0.0) if free else None
+            self.enter(owner)
+            lacks, mine = self.lacks(key), self.share(owner) - ahead
+            free = [w for w in free if not any(theirs < mine + lacks[w.index] for theirs, _ in self.heirs(w, owner)[:1])]
+            best = min(((w, lacks[w.index]) for w in free), key=lambda t: (t[1], t[0].since), default=None)      # who remembers most of it, else who has rested longest
+            if best and best[1]:
+                home = min(self.workers[1:], key=lambda w: lacks[w.index])
+                if home.busy and abs(home.began + home.charge - monotonic()) < best[1]:
+                    return None                         # it will be free before another could catch up
+            return best
+
+    def submit(self, task, key=None, limit=None, short=False, owner=None, ahead=0.0):
+        """Start a task on the worker that suits it best. Returns a future, or None when there is none for this controller now."""
+        with self.lock:
+            place = self.place(owner, key, short, ahead)
+            if place is None:
                 return None
-            worker = next((w for w in free if key is not None and key in w.keys), free[0])
-            if key is not None:
-                worker.keys[key] = True
-                while len(worker.keys) > 6:
-                    worker.keys.popitem(last=False)
-            worker.busy = True
-        future = Future()
+            worker, future = place[0], Future()
+            worker.take(future, key, None if short else owner, 0.0 if short else task.get("seconds", 1.0))
         future.worker = worker
         worker.queue.put((task, future, limit or 3 * task.get("seconds", 10) + 30))
         return future
+
+    def freed(self, worker, outcome):
+        """A worker has finished. Whoever is next in line for it is told."""
+        with self.lock:
+            if worker.owner is not None:
+                self.had[worker.owner] = self.had.get(worker.owner, 0.0) + monotonic() - worker.began
+            worker.leave(outcome)
+            tell = next((self.claims[o][2] for _, o in self.heirs(worker)), None) if worker.index else None
+        if tell:
+            tell()
 
     def hasten(self, future):
         """A piece of work should end now and report what it has. True once its worker has been told."""
         return future.done() or future.worker.hasten(future)
 
+    def make_way(self, owner, ahead=0.0):
+        """Something small that someone waits for finds every worker taken, so a search pauses: one of the same controller if
+        there is one, else the longest. It goes on later where it was. Returns its future, or None if there is none to pause."""
+        with self.lock:
+            mine = self.share(owner) - ahead
+            searching = [w for w in self.workers[1:] if w.busy and w.key is not None and not w.told and not any(theirs < mine for theirs, _ in self.heirs(w, owner)[:1])]
+            longest = min(searching, key=lambda w: (w.owner != owner, w.began), default=None)
+            future = longest and longest.future
+        return future if future is not None and self.hasten(future) else None
+
     def restarts(self):
         return sum(w.restarts for w in self.workers)
+
+    def leave(self, owner):
+        """A controller has closed."""
+        with self.lock:
+            for held in (self.pressed, self.claims, self.had):
+                held.pop(owner, None)
+            self.active.discard(owner)
 
     def close(self):
         for w in self.workers:
