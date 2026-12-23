@@ -71,7 +71,7 @@ class Mind:
         self.briefs, self.rng, self.idle = {}, random.Random(seed), idle
         self.stopping, self.thread, self.active_at, self.cycles = Event(), None, monotonic(), 0
         self.fresh = {"lessons": 0, "programs": 0, "failed": 0.0}
-        self.lib, self.measured, self.last_gates = None, (0.0, {}), None
+        self.lib, self.measured, self.last_gates, self.closed = None, (0.0, {}), None, False
         for r in self.state.find("request", "status='open'"):
             self.state.set("request", r["id"], deadline=0)          # work interrupted by a restart is picked up again
 
@@ -87,7 +87,9 @@ class Mind:
     def teach(self, rid, examples, wait=20.0):
         """Worked examples in reply to a question."""
         request = self._request(rid)
-        added = self.learn_examples(request["kind"], examples, "worked example") if request["kind"] else 0
+        told = any((q["body"] or {}).get("about") for q in self.state.find("question", "request=? AND status='open'", (rid,)))
+        # Examples that answer a precise question teach that fact. Holding them back for testing would leave it unlearned.
+        added = self.learn_examples(request["kind"], examples, "worked example", withheld=False if told else None) if request["kind"] else 0
         if not request["kind"]:
             need = request["need"] or {}
             need["examples"] = (need.get("examples") or []) + [[q, a] for q, a in examples]
@@ -162,7 +164,14 @@ class Mind:
                 "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle")}, "truth": r["truth"],
                 "change": r["change"], "success": r["success"], "question": q["text"] if q else None, "gap": q["gap"] if q else None,
                 "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": r["note"],
-                "verified": bool(r["answer"] is not None and capability and capability["status"] == "qualified" and not basis.get("rival answers"))}
+                "verified": bool(r["answer"] is not None and capability and basis.get("standing") == "qualified" and capability["status"] in ("qualified", "replaced")
+                                 and not basis.get("rival answers"))}
+
+    def queue(self, extra="", limit=32):
+        """Open requests in the order they deserve attention: people waiting now, soonest deadline first, then the newest."""
+        now = time()
+        rows = self.state.find("request", f"status='open' {extra}", order=f"(deadline>{now!r}) DESC, CASE WHEN deadline>{now!r} THEN deadline ELSE -seq END", limit=limit)
+        return rows
 
     # ================================================== the loop
 
@@ -208,6 +217,9 @@ class Mind:
                     self.wake.wait(0.1 if self.running else 0.4)
 
     def close(self):
+        if self.closed:
+            return
+        self.closed = True
         self.stopping.set()
         self._notify()
         if self.thread:
@@ -262,6 +274,7 @@ class Mind:
             self.fresh["failed"] += 1
             if work.action in ("attempt", "explore"):
                 self.spend(work.subject, work.seconds)
+                self.state.memo(f"findings:{work.subject}", {**(self.state.memo(f"findings:{work.subject}") or {}), "fault": str(error).strip().split("\n")[-1][:200]})
             self.settle(work, False)
             return
         self.settle(work, work.finish(future.result()))
@@ -368,7 +381,7 @@ class Mind:
 
     def recognising(self):
         """What is being asked, and has anything like it been met before?"""
-        for r in self.state.find("request", "status='open' AND kind IS NULL", limit=8):
+        for r in self.queue("AND kind IS NULL", 8):
             yield Work("recognise", r["id"], lambda _, r=r: self.recognise(r), worth=2.0, chance=0.95)
 
     def recognise(self, request):
@@ -493,7 +506,7 @@ class Mind:
     def ready(self):
         """Open requests for which some method can already read the facts."""
         out = []
-        for r in self.state.find("request", "status='open' AND kind IS NOT NULL", limit=24):
+        for r in self.queue("AND kind IS NOT NULL"):
             c = self.ability(r["kind"])
             if c and not self.refused(r, c):
                 facts = self.facts(r, c["reading"])
@@ -515,12 +528,21 @@ class Mind:
 
     def deliver(self, request, c, facts, out):
         form, basis = U.thaw(c["form"]), dict(request["basis"] or {})
+        settle = (request["need"] or {}).get("settle")
         ok, value, agreed = out[0][0]
         shown = U.wording(form, value) if ok else None
+        if shown is None and isinstance(value, dict) and not settle:        # the rule stands, one fact is missing
+            basis["refused"] = basis.get("refused", []) + [c["id"]]         # this request waits for a version that knows it
+            self.state.set("request", request["id"], basis=basis)
+            if any(value["lacking"] in q for q, _ in self.brief(c["kind"]).train):
+                return False                                                # an example already shows it, so learn from that first
+            self.pose(request, {"type": "knowledge", "detail": f"I have a method that fits every example, but it has never met {value['lacking'][:120]!r}.",
+                                "wanted": {"examples": 4, "about": [value["lacking"][:120]]}})
+            return True
         if shown is None:
             basis["refused"] = basis.get("refused", []) + [c["id"]]
             self.state.set("request", request["id"], basis=basis)
-            if not c["anew"]:
+            if not c["anew"] and not isinstance(value, dict):
                 self.demote(c, f"gave no result for a new request: {str(value)[:160]}")
             return False
         x = trust.facts(c["bits"], c["evidence"], c["surprise"], c["anew"], not agreed)
@@ -532,11 +554,10 @@ class Mind:
                 voices.append((other, size, 1.0))
         answer, share, all_ = trust.blend(voices)
         sure = round(sure * share, 3)
-        settle = (request["need"] or {}).get("settle")
         names = {n: f"[{tag}]" if tag else n for n, _, _, tag in facts}
         basis.update({"method": describe(unpack(c["program"]), names, self.library()[0])[:1200], "found by": c["how"], "examples passed": c["passed"],
                       "examples withheld": c["tested"], "second interpreter agrees": agreed, "right so far": c["right"], "wrong so far": c["wrong"],
-                      "rival answers": all_[1:4], "evidence facts": x, "guess": answer})
+                      "rival answers": all_[1:4], "standing": c["status"], "evidence facts": x, "guess": answer})
         if sure < SURE and not settle and self.brief(c["kind"]).known < 40:
             self.state.set("request", request["id"], basis=basis)
             self.pose(request, self.unsure(c, all_, sure))
@@ -628,7 +649,7 @@ class Mind:
         if self.briefs.get(kid) is not brief or brief.stamp != Brief.mark(self.state, kid):
             return False                    # the evidence changed while this was running
         self.state.memo(f"findings:{kid}", {"partial": out["partial"], "effort": out["effort"], "goals": out["goals"], "done": out["done"], "action": action,
-                                           "guesses": len(out["guesses"])})
+                                           "guesses": len(out["guesses"]), "lacking": out["lacking"]})
         self.take_lessons(out["lessons"], "solved work", 4.0, self.state.get("kind", kid))
         if out["found"]:
             self.propose(brief, out["found"], "candidate")
@@ -682,6 +703,9 @@ class Mind:
             passed = tested = agree = 0
             surprised = 0.0
             for (_, facts, answer, withheld), (ok, value, same) in zip(rows, results):
+                if isinstance(value, dict):         # it says what it was never told, which is neither right nor wrong
+                    agree += 1
+                    continue
                 fine = ok and (U.matches(form, answer, value) or self.lawful(program, facts, answer, form))
                 agree += same
                 if withheld:
@@ -695,6 +719,7 @@ class Mind:
             self.state.set("capability", c["id"], passed=passed, tested=tested, surprise=c["surprise"], disagreed=c["disagreed"], status="replaced" if fits else "rejected")
         passed_all.sort(key=lambda c: (c["anew"], -c["passed"], c["bits"]))
         leader = passed_all[0] if passed_all else None
+        results_of = out[candidates.index(leader)] if leader else ()
         with self.state.together():
             if leader:
                 old = self.ability(kid)
@@ -702,11 +727,19 @@ class Mind:
                 proven = not leader["anew"] and gate["open"] and leader["bits"] <= leader["evidence"] and leader["surprise"] >= 6
                 standing = "qualified" if proven else "provisional"
                 rivals = [[pack(unpack(c["program"])), c["bits"]] for c in passed_all[1:5] if c["form"] == leader["form"] and not c["anew"]]
-                if old:
+                if old and old["form"] == leader["form"] and unpack(old["program"]) == unpack(leader["program"]):
+                    # The same rule found again is one capability with fresh support, not a new one.
+                    leader = {**leader, "id": old["id"]}
+                    self.state.set("capability", old["id"], **{k: leader[k] for k in ("bits", "evidence", "passed", "tested", "surprise", "disagreed", "reading")})
+                elif old:
                     self.state.set("capability", old["id"], status="replaced")
                 self.state.set("capability", leader["id"], status=standing, rivals=rivals)
                 self.flag(kid, "improve", standing == "provisional" and not leader["anew"])
                 self.fresh["programs"] += 1
+                for (q, _, _, withheld), (_, value, _) in zip(rows, results_of):
+                    if withheld and isinstance(value, dict):        # facts the rule lacks are taught by the examples that hold them
+                        self.state.db.execute("UPDATE evidence SET withheld=0 WHERE kind=? AND question=?", (kid, q))
+                        self.flag(kid, "improve")
                 self.state.db.execute("UPDATE request SET status='open' WHERE kind=? AND status='waiting'", (kid,))
                 self.state.db.execute("UPDATE question SET status='answered' WHERE kind=? AND status='open'", (kid,))
             else:
@@ -768,16 +801,16 @@ class Mind:
 
     def asking(self):
         """Evidence: say exactly what is missing, once further search is unlikely to pay."""
-        for r in self.state.find("request", "status='open' AND kind IS NOT NULL", limit=12):
+        for r in self.queue("AND kind IS NOT NULL"):
             kid, brief = r["kind"], self.brief(r["kind"])
             c = self.ability(kid)
             if (len(brief.train) >= 2 and brief.goals is None or self.state.count("capability", "kind=? AND status='candidate'", (kid,))
                     or c and not self.refused(r, c) and self.facts(r, c["reading"]) is not None or self.busy("use skill", r["id"]) or any(True for _ in self.skills_for(r))):
                 continue
             kind = self.state.get("kind", kid)
-            spent = kind["spent"] or 0.0
-            settle = (r["need"] or {}).get("settle")
-            if brief.known >= 4 and (spent < self.patience(brief.known) or settle and spent < 60):
+            spent, waiting = kind["spent"] or 0.0, r["deadline"] > time()
+            patience = self.patience(brief.known) * (3 if (r["need"] or {}).get("settle") else 1)
+            if brief.known >= 4 and spent < patience and (waiting or self.restless()):
                 continue
             yield Work("ask", r["id"], lambda _, r=r, k=kind, b=brief: self.pose(r, self.diagnose(r, k, b)), worth=1.0, chance=0.9)
 
@@ -805,6 +838,11 @@ class Mind:
             if key in seen and seen[key] != goal.out[r]:
                 return {"type": "representation", "detail": "Two requests that read the same to me have different answers. Something that matters is not in what I am reading.", "wanted": {"examples": 4}}
             seen[key] = goal.out[r]
+        if found.get("fault"):
+            return {"type": "fault", "detail": f"Part of me failed while I was working on this, so I have not properly tried yet ({found['fault']}). The fault is mine, not in your examples. Ask me to try again, or report it."}
+        if found.get("lacking"):
+            return {"type": "knowledge", "detail": f"These requests are carried out step by step. I still have to work out what these steps do: {'; '.join(found['lacking'][:6])}.",
+                    "wanted": {"examples": n, "about": found["lacking"][:6]}}
         lacking = self.unknown_entries(goal)
         if lacking:
             return {"type": "knowledge", "detail": f"I found the rule, but it depends on facts I have not seen: {', '.join(map(str, lacking[:12]))}.", "wanted": {"examples": n, "about": lacking[:12]}}
@@ -829,8 +867,9 @@ class Mind:
         return []
 
     def pose(self, request, gap):
-        wanted = max(2, min(40, gap.get("wanted", {}).get("examples", 6)))
-        text = gap["detail"] + f" Please show me about {wanted} {'worked' if self.brief(request['kind']).known < 4 else 'more worked'} examples: the request and its right answer."
+        wanted = max(2, min(40, gap.get("wanted", {}).get("examples", 6))) if gap["type"] != "fault" else 0
+        about = " that include it" if len(gap.get("wanted", {}).get("about") or ()) == 1 else " that include them" if gap.get("wanted", {}).get("about") else ""
+        text = gap["detail"] if not wanted else gap["detail"] + f" Please show me about {wanted} {'worked' if self.brief(request['kind']).known < 4 else 'more worked'} examples{about}: the request and its right answer."
         with self.state.together():
             self.state.add("question", kind=request["kind"], request=request["id"], gap=[gap["type"]], text=text, body=gap.get("wanted"), status="open")
             self.state.set("request", request["id"], status="waiting", change={"missing": gap["detail"], "type": gap["type"]})
@@ -844,7 +883,7 @@ class Mind:
 
     def using_skills(self):
         """Coordination: put the project's other mechanisms to work when one fits the request."""
-        for r in self.state.find("request", "status='open' AND kind IS NOT NULL", limit=8):
+        for r in self.queue("AND kind IS NOT NULL", 12):
             if self.busy("use skill", r["id"]):
                 continue
             for name, arguments, score in list(self.skills_for(r))[:1]:
@@ -867,7 +906,8 @@ class Mind:
             if c["wrong"] < 4 or c["right"] >= c["wrong"]:
                 return
         self.demote(capability, "contradicted by a reported outcome")
-        self.state.db.execute("UPDATE request SET status='recheck' WHERE capability=? AND status='delivered' AND id!=?", (capability["id"], request["id"]))
+        # Every unconfirmed answer of this kind is suspect, including those given by earlier versions of the rule.
+        self.state.db.execute("UPDATE request SET status='recheck' WHERE kind=? AND capability IS NOT NULL AND status='delivered' AND id!=?", (capability["kind"], request["id"]))
 
     def demote(self, capability, why):
         self.state.set("capability", capability["id"], status="withdrawn", note=why)
@@ -899,7 +939,9 @@ class Mind:
         shown = U.wording(U.thaw(c["form"]), value) if ok else None
         changed = shown is not None and shown != request["answer"]
         x = trust.facts(c["bits"], c["evidence"], c["surprise"], c["anew"], not agreed)
-        self.state.set("request", request["id"], status="delivered", capability=c["id"], answer=shown if shown is not None else request["answer"],
+        basis = {**(request["basis"] or {}), "method": describe(unpack(c["program"]), {}, self.library()[0])[:1200], "found by": c["how"], "examples passed": c["passed"],
+                 "examples withheld": c["tested"], "second interpreter agrees": agreed, "standing": c["status"], "rival answers": [], "evidence facts": x}
+        self.state.set("request", request["id"], status="delivered", capability=c["id"], answer=shown if shown is not None else request["answer"], basis=basis,
                        confidence=round(self.confidence(c, x), 3), note="This answer replaces an earlier one that rested on a rule later found to be wrong." if changed else None)
         return True
 

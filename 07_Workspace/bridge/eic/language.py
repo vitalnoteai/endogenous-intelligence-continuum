@@ -6,6 +6,7 @@ compositions, and a discovery that qualifies is added to the library as a new na
 
 An expression is ('var', name), ('const', value), ('fn', (names...), body) or (operation, *args).
 """
+import re
 from decimal import Decimal, DivisionByZero, InvalidOperation
 from itertools import accumulate, islice
 
@@ -19,6 +20,14 @@ class Undefined(ValueError):
     """The operation has no value for these inputs."""
 
 
+class Lacking(Undefined):
+    """The rule applies, but rests on a fact nobody has given: `about` names it."""
+
+    def __init__(self, text, about=None):
+        super().__init__(text)
+        self.about = about
+
+
 class Op:
     __slots__ = ("name", "forms", "run", "phrase", "bits", "swap", "source")
 
@@ -28,6 +37,7 @@ class Op:
 
 
 OPS = {}
+NUMBERS = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\d.]*\d)")
 
 
 def op(name, forms, phrase, bits=5, swap=False):
@@ -100,6 +110,20 @@ def _pow(a, b):
 @op("root", [((D,), D), ((I,), D)], "square root of {0}", 9)
 def _root(a):
     return MATH.sqrt(Decimal(a))
+
+
+@op("exp", [((D,), D), ((I,), D)], "e to the power {0}", 12)
+def _exp(a):
+    if abs(a) > 100:
+        raise Undefined("power out of range")
+    return MATH.exp(Decimal(a))
+
+
+@op("log", [((D,), D), ((I,), D)], "the natural logarithm of {0}", 12)
+def _log(a):
+    if a <= 0:
+        raise Undefined("logarithm of a number that is not positive")
+    return MATH.ln(Decimal(a))
 
 
 @op("size_of", [((I,), I), ((D,), D)], "size of {0} without its sign", 7)
@@ -214,6 +238,13 @@ def _drop(xs, n):
     return xs[n:]
 
 
+@op("between", [((LA, I, I), LA), ((S, I, I), S)], "items {1} to {2} of {0}, counting from 1", 7)
+def _between(xs, a, b):
+    if a < 1 or b < a:
+        raise Undefined("position out of range")
+    return xs[a - 1:b]
+
+
 @op("reverse", [((LA,), LA), ((S,), S)], "{0} in reverse", 4)
 def _reverse(xs):
     return xs[::-1]
@@ -268,7 +299,7 @@ def _smallest(xs):
 
 @op("tally", [((LA, "a"), I), ((S, S), I)], "how often {1} occurs in {0}", 6)
 def _tally(xs, x):
-    if x == "":
+    if isinstance(xs, str) and x == "":
         raise Undefined("empty text")
     return xs.count(x)
 
@@ -579,6 +610,11 @@ def _regions(g):
     return tuple(out)
 
 
+@op("regions_of", [(((L, LA), "a"), (L, (L, ("tup", I, I))))], "the connected regions of {1} in {0}", 8)
+def _regions_of(g, v):
+    return tuple(spots for spots in _regions(g) if g[spots[0][0]][spots[0][1]] == v)
+
+
 @op("cells", [(((L, LA), (L, ("tup", I, I))), LA)], "the contents of {0} at {1}", 7)
 def _cells(g, spots):
     return tuple(g[r][c] for r, c in spots)
@@ -601,6 +637,64 @@ def _links(pairs):
                     stack.append(y)
         full += [(a, y) for y in sorted(seen, key=repr)]
     return tuple(full)
+
+
+@op("route", [(((L, ("tup", "a", "a")), "a", "a"), LA), (((L, LA), "a", "a"), LA)], "the shortest route through {0} from {1} to {2}", 8)
+def _route(pairs, start, end):
+    if any(len(p) != 2 for p in pairs):
+        raise Undefined("not pairs")
+    after = {}
+    for a, b in pairs:
+        after.setdefault(a, []).append(b)
+    came, wave = {start: None}, [start]
+    while wave and end not in came:
+        ahead = []
+        for x in wave:
+            for y in after.get(x, ()):
+                if y not in came:
+                    came[y] = x
+                    ahead.append(y)
+        wave = ahead
+    if end not in came:
+        raise Undefined("no route")
+    out = [end]
+    while came[out[-1]] is not None:
+        out.append(came[out[-1]])
+    return tuple(reversed(out))
+
+
+@op("tiles", [(((L, LA), I), (L, (L, LA)))], "{0} divided into blocks {1} by {1}, each as one list", 8)
+def _tiles(g, n):
+    if n < 1 or not g or len(set(map(len, g))) != 1 or not g[0]:
+        raise Undefined("not a table of blocks")
+    return tuple(tuple(tuple(v for row in g[r:r + n] for v in row[c:c + n]) for c in range(0, len(g[0]), n)) for r in range(0, len(g), n))
+
+
+@op("wording", [((S,), S)], "the wording of {0} without its numbers", 8)
+def _wording(s):
+    return NUMBERS.sub("#", s)
+
+
+@op("figures", [((S,), (L, I))], "the whole numbers in {0}", 7)
+def _figures(s):
+    return tuple(int(x) for x in NUMBERS.findall(s) if "." not in x)
+
+
+@op("in_base", [((I, I), S)], "{0} written in base {1}", 11)
+def _in_base(n, b):
+    if not 2 <= b <= 36:
+        raise Undefined("base out of range")
+    digits, left = "", abs(n)
+    while left or not digits:
+        digits, left = "0123456789abcdefghijklmnopqrstuvwxyz"[left % b] + digits, left // b
+    return "-" * (n < 0) + digits
+
+
+@op("from_base", [((S, I), I)], "{0} read as a number in base {1}", 11)
+def _from_base(s, b):
+    if not 2 <= b <= 36 or "_" in s:
+        raise Undefined("base out of range")
+    return number(int(s, b))
 
 
 @op("steps", [((LA,), (L, ("tup", LA, "a")))], "each item of {0} together with the items before it", 7)
@@ -819,7 +913,7 @@ def evaluate(expr, env, library=None, steps=None):
             for a, b in e[1]:
                 if a == key and type(a) is type(key):
                     return b
-            raise Undefined(f"no entry for {key!r}")
+            raise Lacking(f"no entry for {key!r}", str(key))
         if head in SPECIAL:
             return SPECIAL[head](e[1], [go(a, env) for a in e[2:]], library)
         if head in library:
@@ -1033,7 +1127,7 @@ def phrase_words():
     return out
 
 
-from . import constrain, reflect  # noqa: E402  (operations supplied by whole mechanisms)
+from . import constrain, reflect, steps  # noqa: E402,F401  (operations supplied by whole mechanisms)
 
 SPECIAL["complete"] = constrain.run
 SPECIAL["like_these"] = reflect.like_these

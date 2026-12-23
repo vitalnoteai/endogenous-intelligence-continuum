@@ -76,7 +76,7 @@ def investigate(task):
     lead = solver.node(goals[0])
     return {"found": found, "guesses": guesses, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
-            "goals": len(solver.nodes)}
+            "goals": len(solver.nodes), "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
 
 
 def practise(task):
@@ -89,6 +89,13 @@ def practise(task):
     end, out, tried, solved = monotonic() + task["seconds"], [], 0, 0
     out += practice.examples(rng, composer, 10 ** 9, task["memory"], 0.35 * task["seconds"])
     while monotonic() < end:
+        if rng.random() < 0.2:
+            made = practice.varied(rng, composer)
+            if made:
+                solver = Solver(policy=judgement, library=task["library"], signatures=task["signatures"])
+                tried, solved = tried + 1, solved + bool(solver.solve(*made))
+                out += practice.lessons(solver)
+            continue
         made = practice.problem(rng, composer, task["memory"])
         if not made:
             continue
@@ -121,15 +128,23 @@ def trial(task):
 
 
 def apply(task):
-    """Run programs on cases under both interpreters: for each program, (worked, value, second route agreed) per case."""
+    """Run programs on cases under both interpreters: for each program, (worked, value, second route agreed) per case.
+
+    A rule that rests on a fact it was never given returns {"lacking": that fact} in place of a value.
+    """
     from . import second
-    from .language import attempt
+    from .language import FAULTS, Lacking, evaluate
     judge(task)
     out = []
     for program in task["programs"]:
         rows = []
         for env in task["cases"]:
-            ok, value = attempt(program, env, task["library"])
+            try:
+                ok, value = True, evaluate(program, env, task["library"])
+            except Lacking as gap:
+                ok, value = False, {"lacking": gap.about}
+            except FAULTS as error:
+                ok, value = False, str(error) or type(error).__name__
             try:
                 agreed = ok and second.run(program, env, task["library"]) == value
             except Exception:       # any failure of the second route is a failure to confirm

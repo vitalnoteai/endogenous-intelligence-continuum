@@ -8,7 +8,7 @@ from collections import Counter
 from decimal import Decimal
 from time import monotonic
 
-from . import constrain
+from . import constrain, steps
 from .language import FAULTS, FNS, Steps, attempt, bits, evaluate
 from .search import Bank, Goal, Solution, arithmetic, agree
 from .solve import shares, tactic
@@ -104,7 +104,7 @@ def compose(solver, node, deadline):
             return
 
 
-@tactic("calculate", lambda g: g.kind in ("int", "bool") and len(g.view[0]) >= 2, "search arithmetic and conditions")
+@tactic("calculate", lambda g: g.kind in ("int", "bool") and len(g.view[0]) >= 2, "search arithmetic and conditions", makes="add sub mul quot rem same less both some no")
 def calculate(solver, node, deadline):
     round_ = node.rounds.get("calculate", 0)
     bank = solver.bank(node, deadline, 11 + min(8, round_))
@@ -178,6 +178,7 @@ def inner_bank(solver, goal, bank, values, kind, deadline, top, room=600):
             turn += 1
         if size > 6 * room:
             return None, None, None
+        cases.sort()                    # callers match results to cases by position
     rows = [(r, x, i) for r in cases for i, x in enumerate(values[r])]
     if not rows:
         return None, None, None
@@ -191,7 +192,7 @@ def inner_bank(solver, goal, bank, values, kind, deadline, top, room=600):
     return small, (name, index), cases
 
 
-@tactic("lift", lambda g: any(is_seq(k) for k in g.kinds.values()), "apply small functions to every item and gather the results")
+@tactic("lift", lambda g: any(is_seq(k) for k in g.kinds.values()), "apply small functions to every item and gather the results", makes="count_if every any most least sum_of spot")
 def lift(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -273,7 +274,7 @@ def ranges(solver, node, bank, deadline):
             yield p + 6, tuple(tuple(range(v)) for v in values), ("upto", expr), ("list", "int")
 
 
-@tactic("each", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "work out every item of the result separately")
+@tactic("each", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "work out every item of the result separately", makes="map")
 def each(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 11)
@@ -316,7 +317,7 @@ def _resemblance(values, target):
     return same / total if total else 0
 
 
-@tactic("select", lambda g: is_seq(g.kind), "keep some of the items")
+@tactic("select", lambda g: is_seq(g.kind), "keep some of the items", makes="keep")
 def select(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 10)
@@ -351,7 +352,7 @@ def select(solver, node, deadline):
             yield Solution(("keep", ("fn", (name, index), s.expr), expr), price + 4 + s.bits, s.how)
 
 
-@tactic("arrange", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "put items in order of some property")
+@tactic("arrange", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "put items in order of some property", makes="order")
 def arrange(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 10)
@@ -388,7 +389,7 @@ def arrange(solver, node, deadline):
                     return
 
 
-@tactic("choose_item", lambda g: any(is_seq(k) for k in g.kinds.values()), "the result is one of the items, or part of one")
+@tactic("choose_item", lambda g: any(is_seq(k) for k in g.kinds.values()), "the result is one of the items, or part of one", makes="pick")
 def choose_item(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -427,7 +428,7 @@ def choose_item(solver, node, deadline):
 # ---------------------------------------------------------------- results found by trying numbers
 
 @tactic("seek_number", lambda g: g.kind == "int" and len(set(g.out)) > 1 and all(0 <= y <= 200000 for y in g.out),
-        "the first or last whole number with some property")
+        "the first or last whole number with some property", makes="seek seek_down")
 def seek_number(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -506,7 +507,7 @@ def _trials(y, start, up, given):
 
 # ---------------------------------------------------------------- repetition
 
-@tactic("grow_list", lambda g: is_list(g.kind) and any(len(y) > 1 for y in g.out), "each item follows from the items before it")
+@tactic("grow_list", lambda g: is_list(g.kind) and any(len(y) > 1 for y in g.out), "each item follows from the items before it", makes="grow")
 def grow_list(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 6)
@@ -527,7 +528,7 @@ def grow_list(solver, node, deadline):
                 yield Solution(("grow", ("fn", (done, index), a.expr), ("fn", (done, index), b.expr)), 8 + a.bits + b.bits, (*a.how, *b.how))
 
 
-@tactic("peel_off", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "take a piece, shrink the problem, repeat")
+@tactic("peel_off", lambda g: is_seq(g.kind) and any(len(y) > 1 for y in g.out), "take a piece, shrink the problem, repeat", makes="peel")
 def peel_off(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 5)
@@ -546,6 +547,14 @@ def peel_off(solver, node, deadline):
                  if all(len(h) and len(h) <= len(y) and y[:len(h)] == h for h, y in zip(v, bank.target)) and any(len(h) < len(y) for h, y in zip(v, bank.target))]
         rests = [(p, v, e) for p, v, e in small.entries(kind, 3000)
                  if all(_smaller(a, b) for a, b in zip(v, values))]
+        if kind == "int":
+            if goal.kind[1:] == ("int",) and not heads:       # the first item may itself take a search to find
+                first = goal.part({state: values}, [y[0] for y in bank.target], "int", (state,), (kind,)) if all(bank.target) else None
+                found = solver.solve(first, 0.5 * max(0.0, deadline - monotonic())) if first else ()
+                heads = [(s.bits + 3, None, ("alone", s.expr)) for s in found]
+            shrink = [(p + 6, None, (name, ("var", state), h[1])) for p, _, h in heads[:6] if h[0] == "alone" for name in ("quot", "sub")]
+            rests = shrink + rests
+            rests += [(p + 12, None, ("choose", ("same", r, ("const", 1)), ("const", 0), r)) for p, _, r in shrink[:6:2]]      # one is what is left when dividing
         pairs = sorted(((ph + pr, h, r) for ph, _, h in heads[:40] for pr, _, r in rests[:400]), key=lambda t: t[0])
         for p, h, r in pairs:
             if monotonic() > deadline:
@@ -584,7 +593,7 @@ def _peels(head, rest, state, value, wanted, library):
     return False
 
 
-@tactic("accumulate", lambda g: any(is_seq(k) for k in g.kinds.values()), "carry a running result through the items")
+@tactic("accumulate", lambda g: any(is_seq(k) for k in g.kinds.values()), "carry a running result through the items", makes="fold")
 def accumulate(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 7)
@@ -629,7 +638,7 @@ def _gives(expr, env, wanted, library, steps=20000):
     return ok and agree(value, wanted)
 
 
-@tactic("repeat_step", lambda g: g.kind in g.kinds.values(), "apply one change again and again")
+@tactic("repeat_step", lambda g: g.kind in g.kinds.values(), "apply one change again and again", makes="times settle")
 def repeat_step(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
@@ -789,7 +798,7 @@ def _plain(v):
     return v.normalize() if v else Decimal(0)
 
 
-@tactic("by_cases", lambda g: g.known >= 4 and len(set(g.out)) > 1, "different rules for different situations")
+@tactic("by_cases", lambda g: g.known >= 4 and len(set(g.out)) > 1, "different rules for different situations", makes="choose")
 def by_cases(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 12)
@@ -800,6 +809,13 @@ def by_cases(solver, node, deadline):
             groups = Counter(values[:bank.m])
             if 2 <= len(groups) <= 5 and min(groups.values()) >= 1 and expr[0] != "const" and set(values) <= set(groups):
                 plans.append((p + 6 * len(groups), "named", expr, tuple(groups)))
+    # Some list is empty in part of the cases, so rules about its items say nothing there.
+    bare = {}
+    for p, values, expr, kind in pieces(solver, node, bank, deadline)[:60]:
+        marks = tuple(not len(v) for v in values)
+        if any(marks[:bank.m]) and not all(marks[:bank.m]) and marks not in bare:
+            bare[marks] = (p + 9, "named", ("same", ("count", expr), ("const", 0)), (True, False))
+    plans += sorted(bare.values(), key=lambda t: t[0])[:3]
     # Rules that already work in some situations.
     tally = []
     for p, values, expr in bank.entries(goal.kind, 6000):
@@ -997,3 +1013,12 @@ def own_examples(solver, node, deadline):
             plans.append((("steps", ("var", n)), ("var", n)))
     for pairs, query in plans[:3]:
         yield Solution(("like_these", (), pairs, query), 24)
+
+
+@tactic("follow_steps", lambda g: g.known >= 5 and len(g.names) > 1 and any(k == "str" or isinstance(k, tuple) and k[0] == "list" and (k[1] == "str" or isinstance(k[1], tuple) and k[1][0] == "tup")
+                                                                              for k in g.kinds.values()), "learn what each kind of step does, then carry the steps out in order")
+def follow_steps(solver, node, deadline):
+    yield from steps.study(solver, node, deadline)
+
+
+from . import inherited  # noqa: E402,F401  (the learning mechanisms EIC already had)

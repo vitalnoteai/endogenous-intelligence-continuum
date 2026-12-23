@@ -74,6 +74,8 @@ def session(family, a):
             for row in batch:
                 start = time.time()
                 v = post(a.url, {"project": a.project, "request": row["question"], "wait_seconds": a.quick}, a.quick + 60)
+                if v["question"] and v["guess"] is not None:        # nothing more to show it, so take its best guess
+                    v = post(a.url, {"project": a.project, "regarding": v["id"], "settle": True, "wait_seconds": a.quick}, a.quick + 60)
                 seconds.append(time.time() - start)
                 fine = right(row, v["answer"])
                 good += fine
@@ -87,19 +89,22 @@ def session(family, a):
             return {"right": good, "asked": len(batch), "answered": len(sure), "sure": sure, "seconds": round(sorted(seconds)[len(seconds) // 2], 2) if seconds else 0, "notes": notes}
 
         view = post(a.url, {"project": a.project, "request": rows[0]["question"], "wait_seconds": a.quick}, a.quick + 60)
-        end = time.time() + a.seconds
+        end, settled = time.time() + a.seconds, False
         while view["status"] != "delivered" and time.time() < end:
             if view["question"]:
                 wanted = max(2, int((view["wanted"] or {}).get("examples") or 6))
                 give, pool = pool[:wanted], pool[wanted:]
                 out["questions"].append({"gap": view["gap"], "asked for": wanted, "given": len(give), "after": round(time.time() - began, 1), "text": view["question"][:260]})
                 if not give:
+                    settled, view = True, post(a.url, {"project": a.project, "regarding": view["id"], "settle": True, "wait_seconds": min(30, max(5, end - time.time()))}, 90)
                     break
                 out["examples"] += len(give)
                 view = post(a.url, {"project": a.project, "regarding": view["id"], "examples": [{"request": r["question"], "answer": str(r["answer"])} for r in give],
                                     "wait_seconds": min(60, max(1, end - time.time()))}, 120)
             else:
                 view = post(a.url, {"project": a.project, "regarding": view["id"], "wait_seconds": min(30, max(1, end - time.time()))}, 90)
+        if view["status"] != "delivered" and not settled:       # out of time: take the best it has
+            view = post(a.url, {"project": a.project, "regarding": view["id"], "settle": True, "wait_seconds": a.quick}, 90)
         out["seconds"] = round(time.time() - began, 1)
         shown = rows[1:1 + out["examples"]]
         out["copying"] = sum(right(r, str(nearest(r["question"], shown))) for r in fresh) / len(fresh) if shown else 0.0

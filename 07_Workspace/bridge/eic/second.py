@@ -89,8 +89,16 @@ def _power(a, b):
     if abs(b) > 200 or type(a) is int and b < 0:
         raise Fault("power")
     if type(a) is int:
-        return reduce(lambda x, _: x * a, range(b), 1)
-    return _decimal(lambda x, y: x ** y)(a, b)
+        return reduce(lambda x, _: _ranged(x * a), range(b), 1)
+    return _ranged(_decimal(lambda x, y: x ** y)(a, b))
+
+
+def _ranged(v):
+    """Numbers past the size either interpreter handles have no value in both."""
+    fits = v.is_finite() and -60 <= v.adjusted() <= 60 if isinstance(v, Decimal) else abs(v) <= 10 ** 30
+    if not fits:
+        raise Fault("range")
+    return v
 
 
 def _sorted(xs):
@@ -139,6 +147,70 @@ def _guard(test, value):
     if not test:
         raise Fault("undefined")
     return value() if callable(value) else value
+
+
+def _shortest(pairs, start, end):
+    """Shortest route by growing every route one link at a time."""
+    _guard(all(len(p) == 2 for p in pairs), None)
+    routes, met = [(start,)], {start}
+    while routes:
+        for r in routes:
+            if r[-1] == end:
+                return r
+        longer = []
+        for r in routes:
+            for a, b in pairs:
+                if a == r[-1] and b not in met:
+                    met.add(b)
+                    longer.append(r + (b,))
+        routes = longer
+    raise Fault("no route")
+
+
+def _blocks(rows, n):
+    _guard(n > 0 and rows and rows[0] and all(len(r) == len(rows[0]) for r in rows), None)
+    out = {}
+    for r, row in enumerate(rows):
+        for c, v in enumerate(row):
+            out.setdefault(r // n, {}).setdefault(c // n, []).append(v)
+    return tuple(tuple(tuple(out[a][b]) for b in sorted(out[a])) for a in sorted(out))
+
+
+def _spell(s):
+    """Text cut into (True, words) and (False, number) pieces, character by character."""
+    out, i, start = [], 0, 0
+    solid = lambda c: c.isalnum() or c in "_."
+    while i < len(s):
+        j = i + (s[i] == "-")
+        if j < len(s) and s[j].isdecimal() and not (i and solid(s[i - 1])):
+            k = j
+            while k < len(s) and s[k].isdecimal():
+                k += 1
+            if k + 1 < len(s) and s[k] == "." and s[k + 1].isdecimal():
+                k += 1
+                while k < len(s) and s[k].isdecimal():
+                    k += 1
+            rest = k
+            while rest < len(s) and (s[rest].isdecimal() or s[rest] == "."):
+                rest += 1
+            if not any(c.isdecimal() for c in s[k:rest]):
+                out += [(True, s[start:i]), (False, s[i:k])]
+                i = start = k
+                continue
+        i += 1
+    return out + [(True, s[start:])]
+
+
+def _numeral(n, b):
+    _guard(2 <= b <= 36, None)
+    marks = [str(i) for i in range(10)] + [chr(97 + i) for i in range(26)]
+    power, out, left = 1, "", abs(n)
+    while power * b <= left:
+        power *= b
+    while power:
+        d, left = divmod(left, power)
+        out, power = out + marks[d], power // b
+    return ("-" if n < 0 else "") + out
 
 
 def _calculate(text):
@@ -220,9 +292,10 @@ def _region_cells(rows, spots):
 
 
 PLAIN = {
-    "add": lambda a, b: b + a, "sub": lambda a, b: a + (-b), "mul": lambda a, b: b * a,
+    "add": lambda a, b: _ranged(b + a), "sub": lambda a, b: _ranged(a + (-b)), "mul": lambda a, b: _ranged(b * a),
     "quot": lambda a, b: _guard(b, lambda: divmod(a, b)[0]), "rem": _modulo, "div": _decimal(lambda a, b: a / b), "pow": _power,
     "root": _decimal(lambda a: a.sqrt()), "size_of": lambda a: -a if a < 0 else a,
+    "exp": lambda a: _guard(-100 <= a <= 100, lambda: _decimal(lambda x: x.exp())(a)), "log": lambda a: _guard(a > 0, lambda: _decimal(lambda x: x.ln())(a)),
     "lesser": lambda a, b: b if b < a else a, "greater": lambda a, b: b if b > a else a,
     "round_to": lambda a, n: _guard(0 <= n <= 12, lambda: a.quantize(Decimal((0, (1,), -n)))),
     "floor": lambda a: int(a) - (1 if a < 0 and a != int(a) else 0),
@@ -230,8 +303,9 @@ PLAIN = {
     "same": lambda a, b: not a != b, "less": lambda a, b: b > a, "no": lambda a: a is False,
     "count": lambda xs: sum(1 for _ in xs), "at": _index, "first": lambda xs: _index(xs, 0), "last": lambda xs: _index(xs, len(xs) - 1),
     "take": lambda xs, n: _guard(n >= 0, lambda: xs[0:min(n, len(xs))]), "drop": lambda xs, n: _guard(n >= 0, lambda: xs[min(n, len(xs)):]),
+    "between": lambda xs, a, b: _guard(1 <= a <= b, lambda: "".join(c for i, c in enumerate(xs, 1) if a <= i <= b) if isinstance(xs, str) else tuple(x for i, x in enumerate(xs, 1) if a <= i <= b)),
     "reverse": lambda xs: "".join(reversed(xs)) if isinstance(xs, str) else tuple(reversed(xs)),
-    "join": lambda a, b: a + b, "alone": lambda a: (a,), "repeat": lambda xs, n: _guard(n >= 0, lambda: xs * n),
+    "join": lambda a, b: a + b, "alone": lambda a: (a,), "repeat": lambda xs, n: _guard(n >= 0 and len(xs) * n <= 20000, lambda: xs * n),
     "sort": _sorted, "total": lambda xs: reduce(lambda a, b: a + b, xs, 0), "product": lambda xs: reduce(lambda a, b: a * b, xs, 1),
     "largest": lambda xs: _index(_sorted(xs), len(xs) - 1), "smallest": lambda xs: _index(_sorted(xs), 0),
     "tally": _tally, "where": _where, "holds": lambda xs, x: x in xs if isinstance(xs, str) else any(y == x for y in xs),
@@ -250,11 +324,15 @@ PLAIN = {
     "lookup": lambda pairs, k: next(b for a, b in pairs if a == k),
     "turn": lambda rows: _guard(len({len(r) for r in rows}) < 2, lambda: tuple(tuple(r[i] for r in rows) for i in range(len(rows[0]) if rows else 0))),
     "around": lambda g, r, c: tuple(_positions(g, r, c, 8, False)), "beside4": lambda g, r, c: tuple(_positions(g, r, c, 4, False)),
-    "around_edge": lambda g, r, c: tuple(_positions(g, r, c, 8, True)), "regions": _components, "cells": _region_cells, "links": _reach,
+    "around_edge": lambda g, r, c: tuple(_positions(g, r, c, 8, True)), "regions": _components, "cells": _region_cells,
+    "regions_of": lambda g, v: tuple(c for c in _components(g) if all(g[y][x] == v for y, x in c)), "links": _reach,
+    "route": _shortest, "tiles": _blocks, "wording": lambda s: "".join(w if k else "#" for k, w in _spell(s)),
+    "figures": lambda s: tuple(int(w) for k, w in _spell(s) if not k and "." not in w), "in_base": _numeral,
+    "from_base": lambda s, b: _guard(2 <= b <= 36 and "_" not in s, lambda: int(s, b)),
     "steps": lambda xs: _guard(len(xs) <= 200, lambda: tuple((tuple(xs[:i]), xs[i]) for i in range(1, len(xs)))),
 }
 
-from . import constrain, reflect  # noqa: E402
+from . import constrain, reflect, steps  # noqa: E402
 
 
 def _like_these(payload, args, library=None):
@@ -270,7 +348,7 @@ def _like_these(payload, args, library=None):
     return value
 
 
-SPECIAL = {"complete": constrain.second, "like_these": _like_these}
+SPECIAL = {"complete": constrain.second, "like_these": _like_these, "carry_out": steps.second}
 
 
 def compile_program(expr, library):

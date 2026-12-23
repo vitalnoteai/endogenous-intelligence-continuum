@@ -4,27 +4,28 @@ No order of tactics is written down. Each has a probability of helping, learned 
 mixed with a fixed share of plain chance, and receives effort in proportion. Any tactic may answer a
 goal, or restate it as smaller goals that every tactic can work on in turn.
 """
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from time import monotonic
 
 from .constrain import obeys
-from .language import FAULTS, attempt, free
-from .search import Bank, Goal, Solution, agree
+from .language import FAULTS, _wording, attempt, free
+from .search import Bank, Goal, Solution, _bulk, agree
 
 FLOOR = 0.25            # share of effort that ignores what has been learned
 TACTICS = {}
 
 
 class Tactic:
-    __slots__ = ("name", "applies", "run", "text")
+    __slots__ = ("name", "applies", "run", "text", "makes")
 
-    def __init__(self, name, applies, run, text):
-        self.name, self.applies, self.run, self.text = name, applies, run, text
+    def __init__(self, name, applies, run, text, makes):
+        self.name, self.applies, self.run, self.text, self.makes = name, applies, run, text, makes
 
 
-def tactic(name, applies=lambda goal: True, text=""):
+def tactic(name, applies=lambda goal: True, text="", makes=""):
+    """makes: the outermost operations of the programs this tactic builds."""
     def add(run):
-        TACTICS[name] = Tactic(name, applies, run, text or (run.__doc__ or name).strip().split("\n")[0])
+        TACTICS[name] = Tactic(name, applies, run, text or (run.__doc__ or name).strip().split("\n")[0], frozenset(makes.split()))
         return run
     return add
 
@@ -76,7 +77,7 @@ class Solver:
         return node
 
     def prices(self, goal):
-        return self.policy.prices(features(goal), self.words) if self.policy else {}
+        return self.policy.prices(looks(goal), self.words) if self.policy else {}
 
     def bank(self, node, deadline, top=13):
         """The goal's bank, grown at least to a modest depth."""
@@ -144,11 +145,13 @@ class Solver:
         goal, open_ = node.goal, []
         if "shares" not in node.memory:
             names = [n for n, t in TACTICS.items() if (self.only is None or n in self.only) and t.applies(goal)]
-            learned = self.policy.tactics(features(goal), names, self.words) if self.policy else {}
+            learned = self.policy.tactics(looks(goal), names, self.words) if self.policy else {}
             size = max(1, len(names))
             total = sum(learned.get(n, 0.0) for n in names) or 1.0
             node.memory["shares"] = {n: (1 - self.floor) * learned.get(n, 1.0 if not learned else 0.0) / (total if learned else size)
                                      + self.floor / size for n in names}
+        if not node.rounds and "compose" in node.memory["shares"]:
+            return "compose", 0.03                 # one quick look for something short, whatever judgement says
         for name, share in node.memory["shares"].items():
             if name in node.closed:
                 continue
@@ -177,7 +180,7 @@ class Solver:
                 node.goal, node.bank = wider, None
                 wider._digest = goal.digest
             return False
-        if solution.bits > goal.evidence() + (9 if self.depth > 1 else 0):
+        if solution.bits > goal.evidence() + (14 if self.depth > 1 else 0):
             node.guesses.append(solution)           # more program than evidence: a conjecture, not a finding
             return False
         solution.how = (name, *solution.how)
@@ -220,37 +223,158 @@ class Solver:
         return False
 
 
-def features(goal):
-    """What a goal looks like, for learning which tactics and operations help."""
-    out = {f"want:{shape(goal.kind)}", f"depth:{min(goal.depth, 3)}"}
-    out |= {f"have:{shape(goal.kinds[n])}" for n in goal.names}
-    ys = goal.out[:12]
+def looks(goal):
+    """The goal's features, worked out once."""
+    held = goal.__dict__.get("looks")
+    if held is None:
+        held = goal.looks = features(goal)
+    return held
+
+
+def features(goal, rows=12):
+    """What a goal looks like, for learning which tactics and operations help: kinds of quantity, and how the result relates to each."""
+    want = shape(goal.kind)
+    out = {f"want:{want}", f"depth:{min(goal.depth, 3)}"}
+    for have in {shape(goal.kinds[n]) for n in goal.names}:
+        out |= {f"have:{have}", f"{want} from {have}"}
+    if goal.depth == 0 and instructed(goal):
+        out.add("instructions")
+    ys = goal.out[:rows]
     if not ys:
         return out
-    if goal.kind == "int":
-        out.add("small" if all(0 <= y <= 9 for y in ys) else "large" if all(abs(y) > 100 for y in ys) else "middling")
+    out |= of_result(goal, ys)
     for n in goal.names:
-        kind, column = goal.kinds[n], goal.columns[n]
-        seq = kind == "str" or isinstance(kind, tuple) and kind[0] == "list"
-        if kind == goal.kind:
-            if all(x == y for x, y in zip(column, ys)):
-                out.add("unchanged")
-            if seq:
-                if all(len(x) == len(y) for x, y in zip(column, ys)):
-                    out.add("same length")
-                    if all(sorted(map(repr, x)) == sorted(map(repr, y)) for x, y in zip(column, ys)):
-                        out.add("rearranged")
-                elif all(len(y) <= len(x) for x, y in zip(column, ys)):
-                    out.add("shorter")
-                if all(set(y) <= set(x) for x, y in zip(column, ys)):
-                    out.add("drawn from input")
-        elif seq and kind != "str" and kind[1] == goal.kind and all(y in x for x, y in zip(column, ys)):
-            out.add("one of the items")
-        elif seq and goal.kind == "int" and all(0 <= y <= len(x) for x, y in zip(column, ys)):
-            out.add("within length")
+        out |= relation(goal.kinds[n], goal.columns[n][:len(ys)], goal.kind, ys)
+        out |= situations(goal, n)
+    return out
+
+
+def is_grid(kind):
+    return isinstance(kind, tuple) and kind[0] == "list" and isinstance(kind[1], tuple) and kind[1][0] == "list"
+
+
+def is_items(kind):
+    return kind == "str" or isinstance(kind, tuple) and kind[0] == "list"
+
+
+def of_result(goal, ys):
+    """What the results look like on their own."""
+    out, kind = set(), goal.kind
+    if kind in ("int", "dec"):
+        out.add("small" if all(0 <= y <= 9 for y in ys) else "large" if all(abs(y) > 100 for y in ys) else "middling")
+        if any(y < 0 for y in ys):
+            out.add("goes below zero")
+    elif kind == "bool":
+        share = goal.out.count(True) / len(goal.out)
+        out.add("rarely true" if share < 0.2 else "mostly true" if share > 0.8 else "true and false")
+    elif is_items(kind):
+        if len({len(y) for y in ys}) == 1:
+            out.add("fixed length")
+        if any(not len(y) for y in ys):
+            out.add("can be empty")
+        if kind == "str":
+            if all(y.lstrip("-").isdigit() for y in ys):
+                out.add("digits")
+        elif kind[1] in ("int", "dec", "str"):
+            if all(list(y) == sorted(y) for y in ys):
+                out.add("rising")
+            if all(len(set(y)) == len(y) for y in ys):
+                out.add("all different")
+            if kind[1] == "int" and all(y == tuple(range(y[0], y[0] + len(y))) for y in ys if y):
+                out.add("counting")
+        elif is_grid(kind) and all(len({len(r) for r in y}) <= 1 for y in ys):
+            out.add("even rows")
     if len(goal.out) > 3 and len(set(goal.out)) <= 0.34 * len(goal.out):
         out.add("few outcomes")
     return out
+
+
+def relation(kind, column, want, ys):
+    """How the results relate to one quantity."""
+    out, pairs = set(), list(zip(column, ys))
+    if kind == want and all(x == y for x, y in pairs):
+        out.add("unchanged")
+    elif kind == want and sum(x == y for x, y in pairs) >= 0.3 * len(pairs):
+        out.add("sometimes unchanged")
+    if kind in ("int", "dec") and want in ("int", "dec"):
+        out.add("at least it" if all(y >= x for x, y in pairs) else "at most it" if all(y <= x for x, y in pairs) else "either side of it")
+        if kind == want == "int" and all(x and y for x, y in pairs):
+            if all(y % x == 0 for x, y in pairs):
+                out.add("multiple of it")
+            if all(x % y == 0 for x, y in pairs):
+                out.add("divides it")
+    if not is_items(kind):
+        return out
+    if kind == want:
+        if all(len(x) == len(y) for x, y in pairs):
+            out.add("same length")
+            if all(sorted(map(repr, x)) == sorted(map(repr, y)) for x, y in pairs):
+                out.add("rearranged")
+            if sum(a == b for x, y in pairs for a, b in zip(x, y)) >= 0.5 * sum(len(x) for x, _ in pairs):
+                out.add("most items stay")
+        elif all(len(y) <= len(x) for x, y in pairs):
+            out.add("shorter")
+        elif all(len(y) >= len(x) for x, y in pairs):
+            out.add("longer")
+        if all(set(y) <= set(x) for x, y in pairs):
+            out.add("drawn from input")
+        if all(len(y) and len(x) and x[0] == y[0] for x, y in pairs):
+            out.add("same start")
+        if all(len(y) and len(x) and x[-1] == y[-1] for x, y in pairs):
+            out.add("same end")
+        if kind == "str" and all(y in x for x, y in pairs):
+            out.add("a stretch of it")
+        if kind == "str" and all(x in y for x, y in pairs):
+            out.add("holds it")
+    if is_grid(kind) and is_grid(want):
+        size = lambda g: (len(g), len(g[0]) if g else 0)
+        sizes = [(size(x), size(y)) for x, y in pairs]
+        out.add("same shape" if all(a == b for a, b in sizes) else "turned shape" if all(a == b[::-1] for a, b in sizes)
+                else "smaller grid" if all(b[0] <= a[0] and b[1] <= a[1] for a, b in sizes) else "other shape")
+        flat = lambda g: [v for r in g for v in r]
+        if kind == want and all(set(flat(y)) <= set(flat(x)) for x, y in pairs):
+            out.add("same cells")
+    if kind != "str" and kind[1] == want and all(y in x for x, y in pairs):
+        out.add("one of the items")
+    if kind != "str" and isinstance(kind[1], tuple) and kind[1][0] in ("list", "tup") and all(any(y in v for v in x) for x, y in pairs):
+        out.add("inside an item")
+    if want == "int":
+        if all(0 <= y <= len(x) for x, y in pairs):
+            out.add("within length")
+        if kind[1:] in (("int",), ("dec",)) and all(x and min(x) <= y <= max(x) for x, y in pairs):
+            out.add("within range")
+    if is_items(want) and all(len(x) == len(y) for x, y in pairs):
+        out.add("one each")
+    if sum(_bulk(x) for x in column) > 80 * len(column):
+        out.add("big input")
+    return out
+
+
+def situations(goal, name):
+    """Does a quantity name a few recurring situations, and does it settle the result by itself?"""
+    kind, column = goal.kinds[name], goal.columns[name][:goal.known]
+    if kind not in ("str", "int", "bool") or goal.known < 6:
+        return set()
+    told, clash = {}, False
+    for x, y in zip(column, goal.out):
+        clash = clash or told.setdefault(x, y) != y
+    if len(told) == 1 or len(told) > 0.5 * len(column):
+        return set()
+    out = {f"few {kind}"} if len(told) <= 5 else {f"some {kind}"}
+    return out if clash else out | {"settled by one quantity"}
+
+
+def instructed(goal, rows=8):
+    """Does some quantity look like a list of instructions: lines in words, with wordings that come back in other cases?"""
+    for n in goal.names:
+        kind, column = goal.kinds[n], goal.columns[n][:rows]
+        lines = [v.split("\n") for v in column] if kind == "str" else column if kind == ("list", "str") else ()
+        if sum(map(len, lines)) < 1.5 * max(1, len(lines)):
+            continue
+        seen = Counter(w for items in lines for w in {_wording(x) for x in items if any(map(str.isalpha, x))})
+        if seen and sum(c for c in seen.values() if c > 1) >= 0.6 * sum(seen.values()) and len(seen) > 1:
+            return True
+    return False
 
 
 def shape(kind):

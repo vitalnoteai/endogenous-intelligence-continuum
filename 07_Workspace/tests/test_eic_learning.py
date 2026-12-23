@@ -1,0 +1,172 @@
+"""What the learning mechanisms find out, checked on cases they were not shown.
+
+Every problem here is invented by the test. The rule is hidden from the solver, and a found rule only
+counts if it is right on new cases and if the second interpreter gives the same results.
+"""
+import math
+import random
+import unittest
+from decimal import Decimal as D
+
+from bridge.eic import learning, practice, second, steps, tactics, trust  # noqa: F401  (tactics registers itself)
+from bridge.eic.language import attempt
+from bridge.eic.policy import Policy
+from bridge.eic.search import Goal
+from bridge.eic.solve import TACTICS, Solver
+from bridge.eic.values import near
+
+
+def tidy(value, places=2):
+    return D(str(round(value, places)))
+
+
+class Mechanisms(unittest.TestCase):
+    def solve(self, columns, kinds, out, kind, only=None, seconds=8, shown=0.75):
+        """Show most cases, then require every unseen case to be right under both interpreters."""
+        k = int(len(out) * shown)
+        goal = Goal(tuple(columns), kinds, columns, out[:k], kind)
+        solver = Solver(only=only)
+        found = solver.solve(goal, seconds)
+        self.assertEqual(solver.faults, [])
+        self.assertTrue(found, "nothing found")
+        best = min(found, key=lambda s: s.bits).expr
+        for r in range(k, len(out)):
+            ok, value = attempt(best, goal.env(r))
+            self.assertTrue(ok, value)
+            self.assertTrue(near(value, out[r]), (goal.env(r), value, out[r]))
+            self.assertTrue(near(second.run(best, goal.env(r)), value))
+        return best
+
+    def test_a_measured_dose_with_a_ceiling(self):
+        rng = random.Random(1)
+        weight = [D(rng.randrange(80, 900)) / 10 for _ in range(28)]
+        self.solve({"w": weight}, {"w": "dec"}, [min(D(4), tidy(float(x) * 0.075, 3)) for x in weight], "dec", {"measured_formula"})
+
+    def test_a_decay_curve(self):
+        hours = [D(x) / 2 for x in range(1, 25, 2)]
+        self.solve({"t": hours}, {"t": "dec"}, [tidy(12 * math.exp(-0.3 * float(x))) for x in hours], "dec", {"scalar_law"})
+
+    def test_a_switch_that_remembers(self):
+        rng, rows, out = random.Random(2), [], []
+        for _ in range(24):
+            rows.append("".join(rng.choice("trx") for _ in range(rng.randrange(3, 12))))
+            on, line = False, ""
+            for c in rows[-1]:
+                on = not on if c == "t" else on and c != "r"
+                line += "1" if on else "0"
+            out.append(line)
+        self.solve({"s": rows}, {"s": "str"}, out, "str", {"state_machine"})
+
+    def test_what_a_blocked_network_still_reaches(self):
+        rng, links, starts, out = random.Random(3), [], [], []
+        for _ in range(30):
+            edges = tuple({(rng.choice("abcdefg"), rng.choice("abcdefg")) for _ in range(7)})
+            seen, todo = {rng.choice("abcdefg")}, []
+            start = next(iter(seen))
+            todo.append(start)
+            while todo:
+                x = todo.pop()
+                for a, b in edges:
+                    if a == x and b not in seen:
+                        seen.add(b)
+                        todo.append(b)
+            links.append(edges)
+            starts.append(start)
+            out.append(tuple(sorted(seen)))
+        self.solve({"e": links, "s": starts}, {"e": ("list", ("tup", "str", "str")), "s": "str"}, out, ("list", "str"), {"relations"})
+
+    def test_instructions_learned_from_before_and_after(self):
+        rng = random.Random(4)
+        meaning = {"twist": lambda s, k: tuple(reversed(s)), "raise by": lambda s, k: tuple(x + k for x in s), "drop the first": lambda s, k: s[1:], "rank": lambda s, k: tuple(sorted(s))}
+        starts, plans, out = [], [], []
+        for _ in range(48):
+            state = tuple(rng.randint(0, 20) for _ in range(rng.randint(5, 8)))
+            starts.append(state)
+            lines = []
+            for name in rng.choices(list(meaning), k=rng.randint(1, 4)):
+                k = rng.randint(1, 9)
+                state = meaning[name](state, k)
+                lines.append(f"{name} {k}" if name.endswith("by") else name)
+            plans.append("\n".join(lines))
+            out.append(state)
+        found = self.solve({"s": starts, "p": plans}, {"s": ("list", "int"), "p": "str"}, out, ("list", "int"), {"follow_steps", "compose", "each", "arrange", "lift", "calculate"}, 12)
+        self.assertEqual(found[0], "carry_out")
+        ok, missing = attempt(found, {"s": (3, 1, 2), "p": "twist\nfold twice"})
+        self.assertFalse(ok)
+        self.assertIn("fold twice", missing)
+
+
+class Judgement(unittest.TestCase):
+    def test_learned_judgement_moves_effort_without_ruling_anything_out(self):
+        rng = random.Random(5)
+        lessons = [(["want:int", "sign"], ["add"], "calculate", 1.0) if rng.random() < 0.9 else (["want:int", "sign"], ["mul"], "undo", 1.0) for _ in range(200)]
+        lessons += [(["want:int", "other"], ["mul"], "undo", 1.0) for _ in range(200)]
+        policy = Policy().fit(lessons)
+        self.assertLess(policy.prices(["want:int", "sign"])["add"], policy.prices(["want:int", "other"])["add"])
+        shares = policy.tactics(["want:int", "sign"], ["calculate", "undo", "lift"])
+        self.assertGreater(shares["calculate"], shares["undo"])
+        self.assertGreater(min(shares.values()), 0)
+        again = Policy.load(policy.state())
+        self.assertAlmostEqual(again.prices(["want:int", "sign"])["add"], policy.prices(["want:int", "sign"])["add"], 2)
+
+    def test_poisoned_judgement_delays_but_does_not_defeat_the_search(self):
+        """Judgement trained on lies still leaves a share of effort that ignores it."""
+        lies = [([f, "want:int", "depth:0", "have:int", "int from int"], ["spell"], "arrange", 5.0) for f in ("small", "large", "middling") for _ in range(100)]
+        lies += [(["want:str"], ["add"], "calculate", 5.0) for _ in range(50)]
+        a, b = [random.Random(6).randint(1, 40) for _ in range(20)], [random.Random(7).randint(1, 40) for _ in range(20)]
+        goal = Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [x * y - x for x, y in zip(a, b)], "int", (("int", 1, 3), ("int", 2, 4)))
+        self.assertTrue(Solver(policy=Policy().fit(lies)).solve(goal, 10))
+
+    def test_every_tactic_can_be_reached(self):
+        self.assertGreaterEqual(len(TACTICS), 20)
+        for name in ("measured_formula", "scalar_law", "state_machine", "relations", "near_misses", "follow_steps", "own_examples"):
+            self.assertIn(name, TACTICS)
+
+    def test_self_set_problems_are_sound(self):
+        """Each invented goal is answered by the program it came from, and its inner goals by the inner programs."""
+        rng = random.Random(8)
+        composer, made = practice.Composer(rng), 0
+        composer.bold = 0.6
+        while made < 60:
+            found = practice.problem(rng, composer)
+            if not found:
+                continue
+            made += 1
+            for goal, expr in (found, *practice.parts(*found, {})):
+                for r in range(goal.known):
+                    ok, value = attempt(expr, goal.env(r))
+                    self.assertTrue(ok and near(value, goal.out[r]), (expr, value, goal.out[r]))
+        for form in practice.SPECIAL:
+            self.assertTrue(any(form(rng, composer) for _ in range(40)), form.__name__)
+
+
+class Trust(unittest.TestCase):
+    def test_outcomes_change_how_much_evidence_is_worth(self):
+        thin, thick = trust.facts(30, 32, 3), trust.facts(20, 200, 20)
+        self.assertGreater(trust.chance(trust.START, thick), trust.chance(trust.START, thin))
+        learned = trust.refit([(thin, 0)] * 30 + [(thick, 1)] * 30)
+        self.assertLess(trust.chance(learned, thin), trust.chance(trust.START, thin))
+        self.assertGreater(trust.chance(learned, thick), trust.chance(trust.START, thick))
+
+    def test_rival_methods_share_belief(self):
+        best, share, everyone = trust.blend([("8", 20, 1.0), ("9", 20, 1.0)])
+        self.assertAlmostEqual(share, 0.5)
+        self.assertEqual(set(everyone), {"8", "9"})
+        self.assertGreater(trust.blend([("8", 20, 1.0), ("9", 44, 1.0)])[1], 0.95)
+
+
+class Library(unittest.TestCase):
+    def test_a_part_shared_by_several_methods_becomes_an_operation(self):
+        part = lambda v: ("rem", ("mul", ("var", v), ("const", 7)), ("const", 26))
+        programs = [("add", part("a"), ("const", 1)), ("sub", part("b"), ("var", "c")), ("mul", ("const", 2), part("d")), ("same", part("e"), ("var", "f"))]
+        found = learning.compress(list(enumerate(programs)), {}, {})
+        self.assertTrue(found)
+        name, names, body, gain, uses = found[0]
+        self.assertEqual((len(names), uses), (1, 4))
+        self.assertEqual(attempt(body, {names[0]: 9}), (True, 63 % 26))
+        ok, value = attempt(("add", (name, ("const", 9)), ("const", 1)), {}, {name: (names, body)})
+        self.assertEqual((ok, value), (True, 12))
+
+
+if __name__ == "__main__":
+    unittest.main()

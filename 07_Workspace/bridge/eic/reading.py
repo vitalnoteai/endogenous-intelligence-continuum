@@ -16,6 +16,7 @@ from .values import coerce, fill, known, near, unify
 
 NUMBER = r"0[xb][0-9a-fA-F]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:[eE][+-]?\d+)?|\d+(?:[eE][+-]?\d+)?"
 TOKEN = re.compile(rf"(?<![\w)\]])[-+](?:{NUMBER})(?![\w])|(?:{NUMBER})(?![^\W\d_])|[^\W\d_]+|\d+|[^\S\n]+|\n|[^\w\s]|_")
+POINT = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 WHOLE = re.compile(rf"[-+]?(?:{NUMBER})\Z")
 RUN = re.compile(r"[^\w]+")
 OPEN = {"[": "]", "(": ")", "{": "}"}
@@ -775,6 +776,7 @@ def measure(node, strings):
 
 class Inference:
     """One bounded search for the shortest description of a set of strings."""
+    uniform = 0.7
 
     def __init__(self, seconds=2.0):
         self.deadline, self.memo = monotonic() + seconds, {}
@@ -803,7 +805,7 @@ class Inference:
             node = bracketed(strings)
             if node:
                 return node
-        options = [Text()]
+        options, forms = [Text()], None
         if depth < 7 and monotonic() < self.deadline and max(map(len, distinct)) > 1:
             record = self.record(distinct, depth)
             if record and not depth and sum(wordy(t) for p in record.parts if isinstance(p, str) for t in tokens(p)) >= 2:
@@ -811,9 +813,11 @@ class Inference:
             options += [n for n in (record, *self.sequences(strings, depth)) if n]
             ranked = sorted(options, key=lambda n: self.price(n, strings))
             if isinstance(ranked[0], (Text, Record)) or len(distinct) <= 80 and max(map(len, distinct)) <= 60:
-                options.append(self.either(distinct, depth))
-        options = [n for n in options if n]
-        return min(options, key=lambda n: self.price(n, strings))
+                forms = self.either(distinct, depth)
+        best = min(options, key=lambda n: self.price(n, strings))
+        if forms and self.price(forms, strings) < self.price(best, strings) * (1 if isinstance(best, Text) else self.uniform):
+            return forms                # one structure for every case is preferred unless several are clearly shorter
+        return best
 
     def record(self, distinct, depth):
         """Fixed wording around varying fields."""
@@ -929,8 +933,10 @@ class Inference:
 
     def sequences(self, strings, depth):
         """Repeated items, or a fixed number of differing fields, between separators."""
-        labelled = False
+        labelled, numeric = False, all(WHOLE.fullmatch(s) for s in strings)
         for sep in separators(strings):
+            if numeric and sep in ".," or sep == "." and not any("." in POINT.sub("", s) for s in strings):
+                continue                # a point or comma inside a number is part of it
             label = sep[:1] == "\n" and sep[1:2].isalpha()
             if labelled and not label:
                 return                  # labelled blocks: weaker boundaries inside them are not this level's concern
@@ -972,21 +978,36 @@ def tidy(text):
 def infer(strings, seconds=3.0):
     """Shortest structure found for strings of one kind.
 
-    Works on a small varied sample, then adds any text the result fails to read and tries again.
+    Works on small samples, one leaning to the shortest texts and one to the longest, because what
+    separates repeated items never shows in a text with a single item. Text that a result fails to
+    read joins its sample. The structure that describes all texts most briefly is kept.
     """
     texts = tuple(dict.fromkeys(tidy(s) for s in strings))
     order = sorted(texts, key=len)
-    chosen = dict.fromkeys(order[:6] + order[:: max(1, len(order) // 6)][:6])
-    end = monotonic() + seconds
+    spread = order[:: max(1, len(order) // 6)][:6]
+    if len(texts) <= 12:
+        return study(order, texts, seconds)
+    found = [study(order, dict.fromkeys(order[:6] + spread), seconds / 2), study(order, dict.fromkeys(spread + order[-6:]), seconds / 2)]
+    judge = order[:: max(1, len(order) // 40)]
+
+    def length(node):
+        missed = [t for t in judge if not reads(node, t)]
+        return node.size + measure(node, tuple(t for t in judge if t not in missed)) + sum(40 + 4 * cost(t) for t in missed)
+    return min(found, key=length)
+
+
+def study(order, chosen, seconds):
+    """A structure for one sample, widened by what it fails to read."""
+    chosen, end = dict.fromkeys(chosen), monotonic() + seconds
     while True:
         node = Inference(max(0.3, end - monotonic())).best(tuple(chosen))
         missed = [t for t in order if not reads(node, t)]
-        if not missed or monotonic() > end or len(chosen) == len(texts):
+        if not missed or monotonic() > end or len(chosen) == len(order):
             break
         chosen.update(dict.fromkeys(missed[:: max(1, len(missed) // 4)][:4]))
     if missed:
-        whole = Inference(max(0.3, end - monotonic())).best(texts)
-        node = whole if sum(reads(whole, t) for t in texts) > len(texts) - len(missed) else node
+        whole = Inference(max(0.3, end - monotonic())).best(tuple(order))
+        node = whole if sum(reads(whole, t) for t in order) > len(order) - len(missed) else node
     return node
 
 
@@ -1010,13 +1031,21 @@ def layouts(node):
     return out
 
 
+def single(node, strings):
+    """Would this layout read every one of these as a list of one?"""
+    try:
+        return all(len(node.parse(s)) == 1 for s in strings)
+    except (Mismatch, ValueError, ArithmeticError, TypeError):
+        return False
+
+
 def answers(strings, seconds=1.0, like=None):
     """Structures able to reproduce every answer exactly, best first."""
     strings = tuple(strings)
     distinct = sorted(set(strings))
     out = []
     if like is not None and not scalar(tuple(distinct)):
-        out += layouts(like)
+        out += [n for n in layouts(like) if not single(n, distinct)]
     if len(distinct) == 2 and not all(WHOLE.fullmatch(s) for s in distinct):
         yes = next((s for s in distinct if s.strip().lower() in ("true", "yes", "valid", "on", "possible", "t", "y")), distinct[1])
         out.append(Flag(yes, next(s for s in distinct if s != yes)))

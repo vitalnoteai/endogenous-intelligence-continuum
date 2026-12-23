@@ -29,8 +29,17 @@ class Goal:
         self.size = len(next(iter(self.columns.values()))) if self.names else len(self.out)
         self.known = len(self.out)
         self.consts, self.depth = tuple(consts), depth
-        self.view = view if view is not None else self._view(44)
-        self._digest = None
+        self._digest = self._evidence = None
+        self.view = view if view is not None else self._view(self._room())
+
+    def _room(self, room=60000):
+        """How many rows to search on. Fewer when each one is large or says much, since every operation runs on every row."""
+        if self.known <= 6:
+            return 44
+        telling = 44 if self.kind == "bool" or not self.out else max(16, min(44, 160 * self.known / max(1.0, self.evidence())))
+        sample = range(0, self.known, max(1, self.known // 6))
+        size = sum(_bulk(self.columns[n][r]) for n in self.names if self.costs.get(n, 2) < 7 for r in sample) / len(sample)
+        return int(max(6, min(telling, room / max(1, size))))
 
     def _view(self, limit):
         """A small, varied set of rows to search on. Every candidate is still checked on all rows."""
@@ -69,16 +78,19 @@ class Goal:
         return {n: self.columns[n][row] for n in self.names}
 
     def evidence(self):
-        """Bits of outcome information available to support a program."""
-        if self.kind == "bool" or len(set(self.out)) <= 2:
-            counts = Counter(self.out)
-            total = sum(counts.values())
-            return sum(-c * log2(c / total) for c in counts.values()) if len(counts) > 1 else 0.0
-        seen, total = set(), 0.0
-        for y in self.out:
-            total += weight(y) if y not in seen else 1.5
-            seen.add(y)
-        return total
+        """Bits needed to state the known results without any rule, given the inputs.
+
+        Three ways of stating them compete: in full, by reference to a list of the different results,
+        and as changes to an input. A rule is worth believing only if it is shorter than the cheapest.
+        """
+        if self._evidence is None:
+            counts, n = Counter(self.out), len(self.out)
+            plain = float(sum(weight(y) * c for y, c in counts.items()))
+            listed = sum(map(weight, counts)) - sum(c * log2(c / n) for c in counts.values()) + 4
+            changed = min((4 + sum(edits(x, y) for x, y in zip(self.columns[name], self.out)) for name in self.names if self.kinds[name] == self.kind
+                           and self.kind not in ("int", "dec", "bool")), default=plain)
+            self._evidence = min(plain, listed, changed) if len(counts) > 1 or n < 6 else max(listed, 5 + weight(self.out[0]))
+        return self._evidence
 
     def holds(self, expr, library=None, steps=400000):
         """Does the program give the known result on every known row? Returns the first failing row."""
@@ -107,6 +119,27 @@ class Goal:
         inside = tuple(n for n in self.names if n in columns)
         return Goal((*names, *inside), {**{n: self.kinds[n] for n in inside}, **dict(zip(names, kinds))}, columns, out, kind,
                     self.consts, self.depth + 1, view, self.costs)
+
+
+def edits(x, y):
+    """Bits needed to turn one value into another of the same kind."""
+    if x == y:
+        return 0.0
+    if not isinstance(y, (tuple, str)) or not isinstance(x, (tuple, str)):
+        return weight(y)
+    if len(x) == len(y) and len(y) > 1:
+        spot = log2(len(y))
+        aligned = sum(spot + (edits(a, b) if isinstance(b, tuple) else weight(b)) for a, b in zip(x, y) if a != b)
+    else:
+        aligned = float("inf")
+    start = 0
+    while start < min(len(x), len(y)) and x[start] == y[start]:
+        start += 1
+    end = 0
+    while end < min(len(x), len(y)) - start and x[-1 - end] == y[-1 - end]:
+        end += 1
+    middle = y[start:len(y) - end]
+    return min(aligned, weight(y), 2 * log2(len(x) + 2) + (weight(middle) if middle else 1.0))
 
 
 def agree(a, b):
@@ -341,9 +374,9 @@ class Numeric:
         self.level, self.found, self.tried = 0, [], 0
         for i, (expr, price, values) in enumerate(leaves):
             pool = "bool" if isinstance(values[0], bool) else "int"
-            row = np.array([values], dtype=np.int64)
-            if pool == "int" and np.abs(row).max() > CEILING:
+            if max(map(abs, values)) > CEILING:         # too large for exact machine arithmetic; other tactics still see it
                 continue
+            row = np.array([values], dtype=np.int64)
             self._take(pool, int(price), row, 0, np.array([i]), np.array([i]))
 
     def _take(self, pool, price, rows, code, left, right):
@@ -583,7 +616,7 @@ class _Pool:
 
 def arithmetic(leaves, target, known, wants, deadline, prices=None, top=22, cap=400000):
     """Search arithmetic for a target. Returns [(price, expr)] cheapest first, and the search itself."""
-    if not leaves:
+    if not leaves or any(abs(y) > CEILING for y in target):
         return [], None
     n = Numeric(leaves, target, known, wants, prices)
     out, step = list(n.found), 0
