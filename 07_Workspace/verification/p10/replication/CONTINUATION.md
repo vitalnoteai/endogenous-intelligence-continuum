@@ -1,7 +1,0 @@
-# Prospective control additions
-
-The original registration allowed stronger eligible alternatives to veto an apparent success. The first attempt for each field is complete. The first A and B submissions failed, and remain part of the record. The C submission earned a narrow forward-accuracy approval. Any subsequent A or B attempt uses its next untouched draw and faces the original controls plus the retired, numerically valid expressions. In B, the expanded roster also includes the prior reviewer's new conventional fit of the established [additive inverse Langevin residual](https://arxiv.org/pdf/2005.06538#page=5). Its input bytes were separately committed before the next nomination.
-
-The same fixed submission, draw and rejection thresholds apply to both the registered and expanded comparisons. Both are run in a single scoring process before reporting any results. The expanded calculation repeats the original measurements and refines additional control peaks. Both must pass. It adds no independent samples or new discoveries. A failure in the original comparison remains a failure on every reading. A code check, endpoint check or independent novelty veto still takes precedence over a good score.
-
-The original signed files remain in place. The later freeze additionally binds the previous proposals and decisions, this continuation and its verification script. The additional measurements are in files ending in `-expanded.json` and `-expanded.csv.gz`. Run `python audit.py` to reproduce both comparisons.

@@ -104,13 +104,6 @@ class Projects(TestCase):
         new = self.checked(dict(goal=p["goal"].replace("color","label").replace("benefit","number"),files=renamed))
         self.assertEqual(a["trace"]["selected"],new["trace"]["selected"])
 
-    def test_frozen_worker_equivalence(self):
-        from verification.p9.trial import source
-        scope = {}
-        exec(compile(source(),"frozen","exec"),scope)
-        p = dict(goal=OUTPUT+"Pick two samples with the highest total benefit.", files=DATA)
-        self.assertEqual(scope["deliver"](p),self.checked(p))
-
     def test_context_does_not_suppress_or_replace_a_requirement(self):
         base = dict(files=DATA,goal=OUTPUT+"Keep all eligible entries. Retain source order.")
         control = self.checked(base)

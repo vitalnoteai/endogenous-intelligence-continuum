@@ -5,6 +5,7 @@ import gzip
 import json
 from importlib.util import find_spec
 import os
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 from unittest.mock import patch
@@ -14,8 +15,17 @@ from bridge.continuum.invention.reference_interpreter import predict
 from bridge.continuum.journal import Journal
 from bridge.continuum.language.assessment import observed
 from bridge.registry import execute
-from verification.examiners.rebuild import load
-from verification.transfer_study import SAVED, TRIAL
+
+# Measurements from the original simulators, kept as inputs because those programs need a 183 MB archive.
+DATA = Path(__file__).with_name("data")
+
+
+def load():
+    return json.loads(gzip.decompress(lab.CASES.read_bytes()))
+
+
+def study(name):
+    return json.loads(gzip.decompress((DATA / name).read_bytes()))["result"]
 
 
 class Controls(TestCase):
@@ -60,8 +70,7 @@ class Controls(TestCase):
         self.assertEqual(predict_many(cases), [predict(model, c) for c in cases])
 
     def test_native_comparison_rejects_a_bad_control(self):
-        r = json.loads(gzip.decompress(TRIAL.read_bytes()))["result"]
-        catalog = json.loads(gzip.decompress(SAVED.read_bytes()))["result"]["catalog"]
+        r, catalog = study("transfer-study.json.gz"), study("language-study.json.gz")["catalog"]
         obs = observed(r["replications"])
         self.assertEqual(transfer.compare(r["forecasts"], obs, catalog), r["decision"])
         next(iter(r["forecasts"]["incumbent"]["D01"].values()))[0] = "invalid"
@@ -71,8 +80,7 @@ class Controls(TestCase):
     def test_repair_can_decline_and_preserves_exclusions(self):
         self.assertEqual(repair.learn([])["use"], "incumbent")
         self.assertEqual(repair.learn([({}, [0, 0, 0])])["use"], "incumbent")
-        prior = json.loads(gzip.decompress(TRIAL.read_bytes()))["result"]
-        parent = json.loads(gzip.decompress(SAVED.read_bytes()))["result"]
+        prior, parent = study("transfer-study.json.gz"), study("language-study.json.gz")
         model = repair.fit(parent, prior, transfer.case)
         self.assertEqual(len(model["excluded"]), 28)
         # Changing earlier labels from one family cannot affect its own excluded policy.

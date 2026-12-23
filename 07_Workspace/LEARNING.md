@@ -1,5 +1,7 @@
 # EIC local learning runtime
 
+> **Kept as history.** EIC no longer follows this document. [What the system is now](README.md). Links into the old `verification` folder open the last version that held it.
+
 For [fresh native experiments](NATIVE.md), [stream discovery](STREAMS.md) or [reasoning over sets and relationships](REASONING.md), open **Discover**. All learning paths share project memory, withdrawal, local controls and the skill registry.
 
 An active study in the same project [reviews numeric trials](REASONING.md#review-eics-own-learning). It can block priority for a search order that sacrifices accuracy to reduce work. Numeric promotion still requires the original validation checks.
@@ -14,7 +16,7 @@ Open the [workspace](http://127.0.0.1:8714/) and choose **Invent → Autonomous 
 4. **Record outcome** links a later measurement to the selected inputs and prediction. A miss outside tolerance retires the method and dependent results. A new program can be built in shadow from exploration data and the new reading. A fresh, disjoint batch must pass before it can be used. Duplicate readings preserve the first receipt. Conflicting readings create a dispute. For an incorrect training fact, use **Revise evidence**, select **correct** and supply the zero-based sample ID and value. **Withdraw** retires the evidence without fitting a correction.
 5. **Stop learning** requests a stop at the next checkpoint. The current isolated search can finish before the stop takes effect. Previously committed trials remain in memory. The ordinary **Stop waiting** button on other skills only dismisses the client request.
 
-[Desktop practice result](verification/continuum/practice-1440.png) · [Phone result](verification/continuum/practice-390.png) · [Skill catalog](http://127.0.0.1:8714/api/skills)
+[Desktop practice result](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/practice-1440.png) · [Phone result](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/practice-390.png) · [Skill catalog](http://127.0.0.1:8714/api/skills)
 
 ## Choosing experiments
 
@@ -26,7 +28,7 @@ To bypass the pilot, supply explicit settings such as `{"source":[0.1,1],"wear":
 
 ## Reproduce the integrated run
 
-From `07_Workspace`, run `python -B verification/practice.py` in the workspace environment. The [replay](verification/practice.py) supplies the [saved sampling seeds](verification/continuum/practice.json) to the simulator in temporary project memory. It verifies the regenerated ranges, measurement digests, methods, reviews, variation and scores. A second call with unchanged inputs must perform no new trials.
+From `07_Workspace`, run `python -B verification/practice.py` in the workspace environment. The [replay](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/practice.py) supplies the [saved sampling seeds](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/practice.json) to the simulator in temporary project memory. It verifies the regenerated ranges, measurement digests, methods, reviews, variation and scores. A second call with unchanged inputs must perform no new trials.
 
 | Simulator | Pilot probes | Construction trials | Fresh rechecks with varying outputs | Withheld predictions on rechecks |
 | --- | ---: | ---: | ---: | ---: |
@@ -74,9 +76,9 @@ The learner gets an initial subset, then optional additional measurements from a
 
 ## Evidence and reproduction
 
-The [original kit replay](verification/continuum/baseline.json) reproduced 14 JSON records for seed 125926194, including the original failures and boundary sweeps. Both the saved and fresh seed 202788446 produced 120 optimal simulator plans, held all 20 shuffled cases and preserved one simulated receipt through restart. The saved search order regressed on later problems and was withdrawn. All 60 operations ran in the original simulator. Each workspace run lists only the instrumented operations it used.
+The [original kit replay](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/baseline.json) reproduced 14 JSON records for seed 125926194, including the original failures and boundary sweeps. Both the saved and fresh seed 202788446 produced 120 optimal simulator plans, held all 20 shuffled cases and preserved one simulated receipt through restart. The saved search order regressed on later problems and was withdrawn. All 60 operations ran in the original simulator. Each workspace run lists only the instrumented operations it used.
 
-The [additional trial record](verification/continuum/challenge.json) uses a separate problem generator and 32 post-submission inputs per task. The initial identity predictor passed only the eight unchanged-rule controls. The public development seed was 719815569922.
+The [additional trial record](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/challenge.json) uses a separate problem generator and 32 post-submission inputs per task. The initial identity predictor passed only the eight unchanged-rule controls. The public development seed was 719815569922.
 
 | Task | Passed all 32 with a qualified method | Held |
 | --- | ---: | ---: |
@@ -90,7 +92,7 @@ The [additional trial record](verification/continuum/challenge.json) uses a sepa
 
 The original vocabulary preserves zero at all-zero inputs. It passed zero of twenty offset cases at each search depth. The new worker fits an intercept and coefficients from data. This is an engineered increase in expressiveness. The new offset set has different examples and measurement budgets, so it is not a paired comparison with the original sweep.
 
-In the [five-task strategy trace](verification/continuum/strategy.json) the third task reached the same accuracy with 3 versus 11 feature visits in the final fit. The fourth used 15 versus 14, triggering rollback. Shadow comparisons cost extra work. This trace cannot establish an overall speedup. The [planning test](tests/test_continuum.py) learns a response from simulated continuous observations and tests the page 100 counterexample with capacities 0, 7, 6 and 10. The interaction remains in the model even when the maximizing plan omits it.
+In the [five-task strategy trace](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/strategy.json) the third task reached the same accuracy with 3 versus 11 feature visits in the final fit. The fourth used 15 versus 14, triggering rollback. Shadow comparisons cost extra work. This trace cannot establish an overall speedup. The [planning test](tests/test_continuum.py) learns a response from simulated continuous observations and tests the page 100 counterexample with capacities 0, 7, 6 and 10. The interaction remains in the model even when the maximizing plan omits it.
 
 Run these commands from `07_Workspace` with the workspace dependencies. The browser test uses Playwright and Chromium, a temporary loopback server and temporary project memory. The challenge output must be a new path.
 
@@ -104,7 +106,7 @@ python -B verification/verify_package.py "$HOME/Downloads/EIC-Coding-Agent.zip"
 
 The package audit also needs `pypdf` 6.9.2. It pins the outer archive, checks every inner digest, matches the PDF text of all 112 pages to the machine-readable design, checks the reference HTML and ten brand assets, and exercises the adapted imports against 60 contract tests plus the kit's 90 earlier tests. For full baseline comparison, run the original kit's two proofs and both boundary commands in its integrated README, using the seeds above and sibling `replay` and `fresh` directories. Pass their parent to the audit with `--runs`.
 
-The [requirements register](verification/continuum/traceability.csv), [operation contracts](bridge/kit/operations.csv) and [simulator test crosswalk](verification/continuum/mechanisms.csv) preserve the supplied IDs. Reference line numbers and test paths refer to the extracted kit. The workspace copies the operating subset with relative imports. The RC-3.0 subset manifest matches the repository's release manifest at `c1c839ac25d794a57bae7f07efbfe88d828ba5a3`. The full ontology and private four-policy study are outside this build.
+The [requirements register](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/traceability.csv), [operation contracts](bridge/kit/operations.csv) and [simulator test crosswalk](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/mechanisms.csv) preserve the supplied IDs. Reference line numbers and test paths refer to the extracted kit. The workspace copies the operating subset with relative imports. The RC-3.0 subset manifest matches the repository's release manifest at `c1c839ac25d794a57bae7f07efbfe88d828ba5a3`. The full ontology and private four-policy study are outside this build.
 
 ## Operating limits
 

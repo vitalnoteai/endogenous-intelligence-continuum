@@ -8,9 +8,8 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from bridge.continuum import pilots
-from bridge.continuum.pilots import problems, worker
+from bridge.continuum.pilots import judge, problems, worker
 from bridge.registry import execute
-from verification.pilots import judge
 
 
 class Services(TestCase):

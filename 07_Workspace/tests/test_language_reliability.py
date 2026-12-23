@@ -1,28 +1,25 @@
-"""Regression cases for applying a learned program and grading its evidence.
-
-Run from 07_Workspace with python -B -m unittest discover -s tests -p test_language_reliability.py.
-Only the checked-in study and a temporary project are used.
-"""
+"""Applying a learned program, forecasting only from permitted history, and grading the evidence for it."""
 from contextlib import closing
 from copy import deepcopy
 import gzip
 import json
 import os
+from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from bridge.continuum.journal import Journal
-from bridge.continuum.language import application, assessment, challenge, runtime
+from bridge.continuum.language import application, assessment, challenge, induction, runtime
 from bridge.registry import execute
-from verification.language_study import SAVED, check
+
+STUDY = Path(__file__).with_name("data") / "language-study.json.gz"
 
 
 class LanguageReliability(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.evidence = json.loads(gzip.decompress(SAVED.read_bytes()))
-        cls.model = cls.evidence["result"]
+        cls.model = json.loads(gzip.decompress(STUDY.read_bytes()))["result"]
         cls.catalog = cls.model["catalog"]
 
     def test_one_symbol_never_implies_certainty(self):
@@ -155,27 +152,34 @@ class LanguageReliability(unittest.TestCase):
                     self.assertEqual(verdict["passed"], [expected] * 3)
                     self.assertEqual(verdict["sustained"], expected)
 
-    def test_equal_history_gain_is_confined_to_one_profile(self):
-        follow_up = SAVED.with_name("frozen-study.json.gz")
-        final = json.loads(gzip.decompress(follow_up.read_bytes()))["result"]
-        for blocks, expected in ((self.model["blocks"], 8), ([final], 12)):
-            changed = []
-            for block in blocks:
-                forecasts = block["forecasts"]
-                for domain, rows in block["replications"].items():
-                    for i, row in enumerate(rows):
-                        for key, event in row["events"].items():
-                            guess = forecasts["evolved"][domain][key][i]
-                            if guess != forecasts["no_library"][domain][key][i]:
-                                self.assertEqual(guess, event["response"])
-                                changed.append(domain)
-            self.assertEqual(changed, ["D15"] * expected)
 
-    def test_qualification_matches_the_final_sealed_program(self):
-        self.assertEqual(len(check(self.evidence)), 7)
-        for key, bad in dict(state="held", complete=False, selected="hit", library=[]).items():
-            with self.subTest(key=key), self.assertRaises(ValueError):
-                check(dict(self.evidence, result=dict(self.model, **{key: bad})))
+    def test_forecasts_use_only_the_history_available_at_the_time(self):
+        history = deepcopy(self.model["pilot"])
+        for i, block in enumerate(self.model["blocks"]):
+            records = block["growth"]["records"]
+            runtime.definitions(records)
+            self.assertTrue(all(len(p) == 18 + i * 12 for p in history.values()))
+            forecasts = induction.forecast(block["growth"]["selected"], records, history, block["anchors"])
+            self.assertEqual(forecasts, block["forecasts"]["evolved"])
+            for d in history:
+                history[d].extend(block["anchors"][d])
+
+    def test_a_later_study_starts_without_the_answers_of_the_first(self):
+        data = deepcopy(self.model)
+        history, programs = challenge.freeze(data)
+        for block in data["blocks"]:
+            del block["replications"]
+            del block["forecasts"]
+            del block["profiles"]
+        self.assertEqual((history, programs), challenge.freeze(data))
+        self.assertEqual({len(v) for v in history.values()}, {54})
+        self.assertEqual(programs["evolved"], data["selected"])
+
+    def test_a_missing_comparison_cannot_be_scored(self):
+        predictions, truth = self.panel(True)
+        del predictions["no_library"]
+        with self.assertRaisesRegex(ValueError, "control"):
+            challenge.score_all(predictions, truth)
 
 
 if __name__ == "__main__":

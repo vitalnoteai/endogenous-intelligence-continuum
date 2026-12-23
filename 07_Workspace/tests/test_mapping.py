@@ -15,7 +15,7 @@ class TestReuse(TestCase):
     def setUpClass(cls):
         cls.g=json.loads(EXAMPLE.read_bytes())
         cls.rows=cls.g["calibration"]
-        cls.library=[s["body"] for s in origin_library(True)]
+        cls.library=[s["body"] for s in origin_library()]
 
     def test_translation_and_boundaries(self):
         p=profile()

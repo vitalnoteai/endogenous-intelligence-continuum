@@ -42,7 +42,7 @@ This model is for offline engineering. A true result means feasibility under sup
 
 ## A global budget question for the recorded EIC campaigns
 
-Take the three [P8 service campaigns](../verification/p8/RESULTS.md). The counterfactual here is an accounting change. Place the 30 domain workloads with the same group number under one shared measurement budget, without pooling domain-specific outcomes. There are 128 groups. For domain d, group g and method a, let q be the submitted query count at each of its three sites, and f the registered preparation cost. Charge a setup per site. Preserve the separate output units and compare them only within a site. In 128ths of a credit, the group demand is
+Take the three [P8 service campaigns](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/p8/RESULTS.md). The counterfactual here is an accounting change. Place the 30 domain workloads with the same group number under one shared measurement budget, without pooling domain-specific outcomes. There are 128 groups. For domain d, group g and method a, let q be the submitted query count at each of its three sites, and f the registered preparation cost. Charge a setup per site. Preserve the separate output units and compare them only within a site. In 128ths of a credit, the group demand is
 
 $$
 D_{dga}=f_{da}+128\sum_{s=1}^{3}(1+q_{dgsa}).

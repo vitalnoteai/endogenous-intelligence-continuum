@@ -1,5 +1,7 @@
 # Learning reasoning procedures across 30 domains
 
+> **Kept as history.** EIC no longer follows this document. [What the system is now](README.md). Links into the old `verification` folder open the last version that held it.
+
 Open the [local workspace](http://127.0.0.1:8714/) and choose **Discover → Reason across 30 domains → Run skill**. Leave the teaching examples empty for the recorded study. [Startup instructions](CONNECTIONS.md) cover the local server and optional MCP access.
 
 EIC constructs executable procedures for answering questions about collections and relationships. It starts with examples, chooses the order in which to tackle the questions, identifies mistakes on other development cases and retries with extra evidence. It can reuse a successful procedure inside a later one. A separate interpreter checks the programs. No model service or external actions are involved.
@@ -58,7 +60,7 @@ The [controller](bridge/continuum/reasoning/engine.py) assigns 28 kernels to fou
 
 ## Recorded audit
 
-The [machine-readable report](verification/continuum/reasoning.json) records all 30 domains, fold assignments, procedures, attempts and controls. Each check requires exact membership of a whole set. There are four questions per comparison and three per meter, or 30 × 4 + 194 × 3 = 702 checks.
+The [machine-readable report](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/reasoning.json) records all 30 domains, fold assignments, procedures, attempts and controls. Each check requires exact membership of a whole set. There are four questions per comparison and three per meter, or 30 × 4 + 194 × 3 = 702 checks.
 
 | Procedure or control | Exact withheld sets |
 | --- | ---: |

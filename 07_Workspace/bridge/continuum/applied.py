@@ -10,7 +10,7 @@ from .journal import Journal, directory
 from .mapping import bind, transfer_apply, profile
 from .sources import Project
 
-EXAMPLE = Path(__file__).resolve().parents[2]/"verification"/"p5"/"example.json"
+EXAMPLE = Path(__file__).resolve().parent/"samples"/"application.json"
 
 
 class Composition(Project):

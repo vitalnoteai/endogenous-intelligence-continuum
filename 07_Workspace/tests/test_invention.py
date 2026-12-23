@@ -1,12 +1,17 @@
 """Properties of the anonymous case interface and bounded program search."""
 from copy import deepcopy
+import gzip
 import importlib.util
+import json
 from unittest import TestCase, skipUnless
 
-from bridge.continuum.invention import frozen, predict_many
+from bridge.continuum.invention import frozen, lab, predict_many
 from bridge.continuum.invention.learner import apply_model, examples, fit, validate
 from bridge.continuum.invention.terms import PROGRAMS, context
-from verification.examiners.rebuild import load
+
+
+def load():
+    return json.loads(gzip.decompress(lab.CASES.read_bytes()))
 
 
 class AnonymousTests(TestCase):

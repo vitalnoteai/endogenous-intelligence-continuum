@@ -14,7 +14,7 @@ from .problem import contract, forecast
 from .procedures import prepare, interpret
 from .sources import Project
 
-EXAMPLE = Path(__file__).resolve().parents[2]/"verification"/"p4"/"example.json"
+EXAMPLE = Path(__file__).resolve().parent/"samples"/"construction.json"
 
 
 class Build(Project):

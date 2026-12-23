@@ -1,1 +1,0 @@
-{"checks":{"array_prediction":false,"boolean_after":false,"boolean_prediction":false,"float_prediction":false,"one":true,"outside_range":false,"string_prediction":false,"wrong_bit":true,"zero":true},"failures":["float_prediction","boolean_after","boolean_prediction","string_prediction","outside_range","array_prediction"]}

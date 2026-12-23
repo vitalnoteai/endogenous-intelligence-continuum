@@ -1,5 +1,7 @@
 # Learning from ordered observations
 
+> **Kept as history.** EIC no longer follows this document. [What the system is now](README.md). Links into the old `verification` folder open the last version that held it.
+
 A procedure can now remember earlier events, update its state and emit a symbol for every new event. EIC learns the number of states, the transitions, the responses and whether a previous procedure can simplify a new one. The [native experiment cycle](NATIVE.md) uses the same learner for sequences of measured changes.
 
 ## Try two tasks

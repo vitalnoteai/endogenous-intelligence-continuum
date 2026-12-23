@@ -1,5 +1,0 @@
-{
-  "revision": "5deba5343adf04d87201cfe639c4f4cbbc91b307",
-  "freeze_seen_utc": "2026-12-21T01:52:44.4855732Z",
-  "note": "Coordinator supplied Git freeze. Alpha verified HEAD by git rev-parse and read frozen REGISTRATION.md and RUN_CARD.md. Run card disclosed the ranking and search limits. No learner code or candidate outputs inspected."
-}

@@ -20,7 +20,7 @@ except ImportError:
 class Discovery(TestCase):
     def setUp(self):
         if np is None:
-            self.skipTest("Install requirements-native.txt for the numerical lab")
+            self.skipTest("Install requirements.txt")
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         patcher = patch.dict(os.environ,EIC_STATE_DIR=folder.name)

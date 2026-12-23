@@ -1,0 +1,26 @@
+{
+ "context": "A gallery has ten display bays. Choose counts of prints, studies and mosaics.",
+ "domains": {
+  "prints": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "studies": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "mosaics": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "goal": "Require prints + studies + 2*mosaics <= 10.\nRequire prints >= 1.\nRequire studies >= 1.\nMaximize 4*prints + 5*studies + 8*mosaics.\nMaximize 2*min(prints, studies)."
+}

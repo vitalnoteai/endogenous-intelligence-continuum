@@ -10,23 +10,9 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
-**[The RC-3.0 translator](07_Workspace/translator/README.md)** can calculate which observations suffice for a decision under a stated finite model. Browse the [mathematics for all 1,084 entries](07_Workspace/translator/ledger/README.md) and the [new baseline](07_Workspace/translator/BASELINE.md), including the limits of the class interpretations, 192 new software profiles and a shared budget calculation on all 30 recorded services.
+**[EIC](07_Workspace/README.md)** is one continuously running system. Ask it for something in your own words. When it has a tested method it answers. When it does not, it says what is missing, learns it from examples, tests what it learned on cases it kept aside, and returns to your request. Tell it when an answer was wrong and it withdraws the method with everything that rested on it, then looks again. [Start it and connect to it](07_Workspace/CONNECTIONS.md).
 
-**[Standalone EIC completed 13 of 14 two-stage decision projects](07_Workspace/verification/p11/decisions/RESULTS.md)** across seven areas. Both direct models and their panel completed 14. A capacity repair then solved the missed case and all 16 fresh follow-up projects in a separate local test. P11 remains open. [Solve and revise your own decision](07_Workspace/verification/p11/decisions/WORKSPACE.md).
-
-**[The earlier assisted P11 trial](07_Workspace/verification/p11/RESULTS.md)** covered seven areas. Model-assisted EIC, both direct models and their AI panel each completed 28 of 28 assignments. The standalone learner solved two of fourteen structured cases and withheld written work. EIC learned new ways to keep useful intermediate calculations and tested when to withhold uncertain answers. [Inspect the trials or try new observations locally](07_Workspace/verification/p11/WORKSPACE.md).
-
-**[Three P10 numerical discoveries passed independent AI review](07_Workspace/verification/p10/RESULTS.md)** across galaxy photometry, neural-network inference and coastal engineering. EIC searched anonymous measurements and proposed formulas. Both reviewers replicated the gains in double precision. The three formulas share one approximation technique. [Try a formula or supply fresh measurements](07_Workspace/verification/p10/WORKSPACE.md). The record includes two vetoes, one feasibility stop and single-precision regressions.
-
-**[P9 passed on the third attempt](07_Workspace/verification/p9/RESULTS.md)** in five unfamiliar offline project families. EIC read written goals and attached files, delivered 640 CSVs, then revised all 640 after the requirements changed. The two earlier attempts completed 0 and 570 projects. Engineers repaired the general reader between attempts. The result covers the tested English and file formats. [Inspect the initial and revised examples](07_Workspace/verification/p9/RESULTS.md#what-eic-delivered) or [run your own brief](07_Workspace/verification/p9/WORKSPACE.md).
-
-**[P8 passed in all 30 offline service models](07_Workspace/verification/p8/RESULTS.md)** across three fresh campaigns. EIC learned measurement schedules for 90 fixed installations. It kept the best feasible outcome on 34,560 jobs and used about 46% fewer credits than its original planner by the third campaign. The savings depend on reuse. Charging all preparation to just 16 workloads reversed every gain. [View the 90 comparisons](07_Workspace/verification/p8/MATRIX.md) or [try a service plan](07_Workspace/verification/p8/WORKSPACE.md).
-
-**[P1 through P10 engineering results](ENGINEERING_PLAN.md)** cover checked service plans, measurement choice, [building programs](07_Workspace/verification/p4/RESULTS.md), [combining learned methods](07_Workspace/verification/p5/RESULTS.md), [repairing failures](07_Workspace/verification/p6/RESULTS.md), [changing how EIC learns](07_Workspace/verification/p7/RESULTS.md), applying those tools across the domain catalog, delivering work from a written goal and searching for compact numerical formulas.
-
-Two AI reviewers worked separately on shared infrastructure. To repeat the checks with local Git history and the [workspace environment](07_Workspace/CONNECTIONS.md), run `python -IB 07_Workspace/verification/verify_milestones.py` for P1–P4 and `python -IB 07_Workspace/verification/verify_learning.py` for P5–P11. The P11 replay checks recorded model outputs offline. Install `07_Workspace/requirements-research.txt` for the full replay. Append `--phases 11` to the second command for the P11 evidence alone. You can also [inspect the learning rules and try new histories](07_Workspace/verification/p7/WORKSPACE.md).
-
-[Engineering plan](ENGINEERING_PLAN.md) · [Research loop and 30-profile tests](07_Workspace/RESEARCH_LOOP.md) · [Service pilots](07_Workspace/verification/pilots/README.md) · [Three successive learning trials and counterexample retest](07_Workspace/verification/pilots/SUCCESSORS.md)
+**[The RC-3.0 translator](07_Workspace/translator/README.md)** calculates which observations suffice for a decision under a stated finite model. Browse the [mathematics for all 1,084 entries](07_Workspace/translator/ledger/README.md) and the [baseline](07_Workspace/translator/BASELINE.md), including the limits of the class interpretations.
 
 | Resource | Purpose |
 | --- | --- |
@@ -40,14 +26,13 @@ Two AI reviewers worked separately on shared infrastructure. To repeat the check
 | [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
 | [External replication kit](08_External_Replication/README.md) | Registered replication protocol with frozen inputs, pass criteria and scoring tools for outside groups |
 | [Phase I checkpoint for all 30 systems](06_Competitive_Validation/phase_i/README.md) | Native causal experiments, verified resource accounts, matched component tests and the remaining whole-system qualification evidence |
-| [EIC workspace · 01 Vector Cut](07_Workspace/README.md) | Working local skills, public data connections, offline reference, browser checks and open integration decisions |
+| [EIC workspace](07_Workspace/README.md) | The running system: one conversation, one shared state, one controller, and every skill it can call on |
 | [Local learning runtime](07_Workspace/LEARNING.md) | Autonomous simulator practice, numeric program construction, held-out checks, reuse, constrained planning and withdrawal |
 | [Cross-domain reasoning](07_Workspace/REASONING.md) | Learn procedures from recorded evidence across 30 domains, test them on withheld source groups and teach new relational tasks |
 | [Fresh native experiments](07_Workspace/NATIVE.md) | Run all 30 original profiles, choose follow-up tests, predict a fresh replication and compare learned procedures with earlier methods |
 | [Learning from ordered observations](07_Workspace/STREAMS.md) | Discover reusable procedures with memory, inspect their transitions and test them on unseen sequences |
 | [Expanding the reasoning language](07_Workspace/EVOLUTION.md) | Learn parameterized operations, compose them in later programs and evaluate three consecutive blocks of fresh replications |
-| [Engineering plan from P0 to success](ENGINEERING_PLAN.md) | Build, challenge and independently qualify progressively more capable research and engineering systems |
-| [How EIC could invent and improve its methods](07_Workspace/INVENTION.md) | Follow the proposed P4–P7 design from an unexplained failure to independently tested changes in learning |
+| [Earlier engineering plan](ENGINEERING_PLAN.md) | How the work was organised before December 23, 2026, kept as history |
 
 ## Evidence at a glance
 
@@ -114,7 +99,7 @@ python 07_Development_Program/workflow.py
 06_Competitive_Validation/ Public comparison, new evaluations and peak-capacity evidence
 06_Future_State_of_Computation/  Scientific Research Series II
 07_Development_Program/  Executable development program
-07_Workspace/        Local learning runtime, workspace, verification and offline reference
+07_Workspace/        EIC itself: controller, shared state, learners, skills, interface and tests
 08_BCSO_Class_Baseline/ Ontology, relations and reasoning predicates
 08_External_Replication/ Registered external replication protocol and scoring tools
 CITATION.cff        Machine-readable citation

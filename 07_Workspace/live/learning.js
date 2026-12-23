@@ -69,13 +69,7 @@ function learningPanel(data, summary) {
         controls += next('Try readings', 'applyTranslation');
     }
     if (item.saved) controls += next('Original translation', 'inspect', item.saved);
-    if (!item.study) controls += next('Check all 30 domains', 'inspectSource', 'P8');
     result = translationPanel(item, next);
-  } else if (item.type === 'p11_decision') {
-    controls += next('Load example', 'decisionExample');
-    result = '<h3>Decision on P11</h3><p>' + esc(item.summary) + '</p>' +
-      item.sections.map(s => '<h4>' + esc(s.title) + '</h4><p>' + esc(s.description) +
-        '</p>' + table(s.rows)).join('') + item.limits.map(s=>'<p>' + esc(s) + '</p>').join('');
   } else if (item.type === 'finite_decision') {
     controls += item.initial ? next('Original decision','inspect',item.initial) : next('Add evidence','amendDecision');
     result = finitePanel(item);
@@ -292,17 +286,6 @@ function translationPanel(item, next) {
   const source = id => next(id, 'inspectSource', id);
   const limits = '<p class="hint">Finite software model. Each class question tests one property. ' +
     'An offline choice grants no real-world authority.</p>';
-  if (item.study) {
-    const study = item.study;
-    const credits = x => x.required_ticks / 128;
-    return '<h3>Shared budget across 30 services</h3>' +
-      '<p>Minimum measurement credits per group if all 30 services draw from one shared pool. ' +
-      'Each campaign contains 128 groups and includes its preparation costs.</p>' +
-      table(study.campaigns.map(c=>({campaign:c.campaign,original:credits(c.methods.original),
-        parent:credits(c.methods.parent),child:credits(c.methods.child)}))) +
-      '<p>These are new calculations on archived P8 jobs. No new learning occurred.</p>' +
-      expandStudy('Budget and shortfall checks',json(study)) + limits;
-  }
   if (item.detail) {
     const d = item.detail, r = d.row;
     return '<h3>' + esc(item.target) + '</h3><p>' +
@@ -365,45 +348,23 @@ function finitePanel(item) {
 }
 
 function repairStudyPanel(item) {
-  if (item.mode === 'local') {
-    let html = '<h3>Local repair</h3><p>' + esc(titleCase(item.strategy)) + ' search</p>' +
-      table(item.search.map((s,i) => ({pass:i+1, rule:s.rule, operations:s.visits, fit:s.fit?'yes':'no'})));
-    if (item.answer) {
-      html += '<h4>Executable expression</h4><pre>' + esc(JSON.stringify(item.answer.program)) + '</pre>' +
-        '<h4>Predictions</h4>' + table(item.observations.test.map((row,i) =>
-          ({input:row,predicted:item.answer.predictions[i]})));
-    } else html += '<p>' + esc(item.witness.reason) + '</p>';
-    return html + '<h4>Checks and edits</h4><pre>' + esc(JSON.stringify(item.witness,null,2)) + '</pre>';
-  }
-  const p=item.practice;
-  let html='<h3>Seven-area comparison</h3><p>' + esc(item.summary) + '</p>';
-  for (const s of item.sections) {
-    html += '<h4>' + esc(s.title) + '</h4><p>' + esc(s.description) + '</p>' + table(s.rows);
-    for (const e of s.examples || []) {
-      html += '<details class="limits"><summary>' + esc(e.title) + '</summary><p>' + esc(e.goal) +
-        '</p><h4>Submitted answer</h4><pre>' + esc(JSON.stringify(e.answer,null,2)) +
-        '</pre><p>' + esc(e.assessment) + '</p></details>';
-    }
-  }
-  html += '<h3>How the search changed</h3>' +
-    '<p>EIC recovered ' + esc(p.repairs) + ' previous misses and lost ' + esc(p.losses) +
-    ' successes on the first practice test. It then evaluated ' + esc(p.schedules) +
-    ' search schedules. The selected schedule recovered ' + esc(p.recovery) +
-    ' additional cases on a new batch and lost ' + esc(p.regressed) + '.</p>' + table(p.rows) +
-    '<p>Compare methods only within the same batch. Visits count primitive operations on vectors of examples.</p>';
-  return html + item.limits.map(t=>'<p>' + esc(t) + '</p>').join('');
+  let html = '<h3>Program search</h3><p>' + esc(titleCase(item.strategy)) + ' search</p>' +
+    table(item.search.map((s,i) => ({pass:i+1, rule:s.rule, operations:s.visits, fit:s.fit?'yes':'no'})));
+  if (item.answer) {
+    html += '<h4>Executable expression</h4><pre>' + esc(JSON.stringify(item.answer.program)) + '</pre>' +
+      '<h4>Predictions</h4>' + table(item.observations.test.map((row,i) =>
+        ({input:row,predicted:item.answer.predictions[i]})));
+  } else html += '<p>' + esc(item.witness.reason) + '</p>';
+  return html + '<h4>Checks and edits</h4><pre>' + esc(JSON.stringify(item.witness,null,2)) + '</pre>';
 }
 
 function discoveryPanel(item) {
   const precision = value => Number(value).toExponential(4);
-  const history = item.state === 'reviewed';
-  const title = history ? 'Independent tests' : 'New hypothesis';
-  let html = '<h3>' + title + '</h3>';
-  if (history) {
-    html += '<p>Two AI reviewers checked competing methods and independently repeated the numerical tests. ' +
-      'Each formula applies only within its measured range and computation budget.</p>' +
-      table(item.studies.map(s => ({trial:s.id, application:s.title, review:s.status}))) +
-      '<p>Hydrology stopped before submission. The existing method left too little room to pass the fixed error margin.</p>';
+  const earlier = item.state === 'found earlier';
+  let html = '<h3>' + (earlier ? 'Formulas found earlier' : 'New hypothesis') + '</h3>';
+  if (earlier) {
+    html += '<p>Each formula applies only within the range and computation budget it was tested on.</p>' +
+      table(item.studies.map(s => ({formula:s.id, application:s.title, result:s.status})));
   }
   for (const s of item.studies) {
     const h = s.hypothesis, b = h.development.budget;
@@ -452,17 +413,15 @@ function campaignPanel(item) {
   const rules = item.probe_plan.features;
   const pct = 100 * result.queries / item.original_queries;
   const answer = (outcome.numerator / outcome.denominator).toLocaleString(undefined,{maximumFractionDigits:5});
-  const dataset = item.campaign === null ? (item.training ? 'New installation' : 'Reused local calibration') :
-    item.mode + ' · Campaign ' + item.campaign;
   const price = item.training ?
-    'This local run used ' + item.training.training + ' preparation credits plus ' +
-    item.training.baseline_setup + ' for the original plan. The comparison below counts only probes on this job.' :
-    'These counts cover only this job. Campaign comparisons include the cost of learning the rules.';
-  let body = '<h3>Service plan</h3><p>' + esc(item.target) + ' · ' + esc(dataset) + '</p>' +
+    'This run used ' + item.training.training + ' preparation credits plus ' +
+    item.training.baseline_setup + ' for the general plan. The comparison below counts only probes on this job.' :
+    'These counts cover only this job. Learning the installation is paid for once.';
+  let body = '<h3>Service plan</h3><p>' + esc(item.target) + ' · ' + esc(item.mode) + '</p>' +
     facts({installation:item.site, outcome:answer + ' ' + outcome.unit, violations:outcome.violations,
       setting:result.setting, evidence:item.state}) +
     '<h3>Measurements used</h3><p class="hint">' + esc(price) + '</p>' +
-    '<div class="probeBars">' + [['Original',100,item.original_queries],['Selected',pct,result.queries]]
+    '<div class="probeBars">' + [['General',100,item.original_queries],['Selected',pct,result.queries]]
       .map(([title,width,n]) => '<div><span>' + title + '</span><span class="probeTrack"><span style="width:' +
         Number(width) + '%"></span></span><b>' + esc(n) + '</b></div>').join('') + '</div>' +
     '<h3>Six selected components</h3>' + table(item.options);
@@ -479,28 +438,11 @@ function campaignPanel(item) {
       settings:item.probe_plan.probes, observations:item.observations, receipt:result},null,2))+'</pre>');
   if (item.training) body += expandStudy('How the new rule was learned',
     '<pre>'+esc(JSON.stringify(item.training,null,2))+'</pre>');
-  if (item.matrix) {
-    const percent = v => (v * 100).toFixed(2) + '%';
-    body += '<h3>Three reviewed campaigns</h3>' +
-      '<p>Credits per workload across three installations, including preparation spread over 128 workloads. Lower costs are better.</p>' +
-      table(item.comparison.map(row => ({campaign:row.campaign, site:row.calibrated_site, optimal:row.complete_optimal_services + '/384',
-        parent:row.parent_credits.toFixed(2), child:row.child_credits.toFixed(2),
-        saved:percent(row.parent_saving), vs_original:percent(row.original_saving)}))) +
-      '<p class="hint">A different installation received calibration each time. The jobs changed while each ' +
-      'installation kept its controls. With just 16 workloads, preparation cost more than the savings in every model.</p>' +
-      expandStudy('Explore all 30 domains','<p>Each cell shows the savings over the previous version. ' +
-      'Select a cell to open the corresponding service and campaign.</p>' +
-      '<div class="tableWrap"><table class="serviceMatrix"><thead><tr><th>Service</th>' +
-      '<th>1</th><th>2</th><th>3</th></tr></thead><tbody>' + item.matrix.map((r,i) =>
-        '<tr><td>'+esc(r.service)+'</td>'+r.savings.map((v,j) => '<td>' +
-          btn('campaignCase',percent(v),'','stroke tiny',i+'-'+j)+'</td>').join('')+'</tr>').join('') +
-        '</tbody></table></div>');
-  }
   return body;
 }
 
 function generationPanel(item) {
-  const p = item.proposal, e = p.edit, archive = item.recorded;
+  const p = item.proposal, e = p.edit;
   const order = r => r.priority === 'mass' ? 'Largest groups first' : 'First seen';
   const verdict = v => v === undefined ? 'No proposal' : v ? 'Passed' : 'Held';
   const columns = xs => xs.map(i => i + 1).join(', ');
@@ -520,36 +462,7 @@ function generationPanel(item) {
       '<p class="hint">Row indices begin at zero. A blank answer means no matching observation yet.</p>' +
       expandStudy('Predictions by row','<pre>'+esc(JSON.stringify(a.answers))+'</pre>');
   }
-  if (archive) {
-    body += '<h3>Recorded attempt ' + esc(item.attempt) + '</h3>' +
-      facts({review:archive.approved ? 'Approved' : 'Held', consecutive:archive.streak,
-             training_credits:archive.fee});
-    if (archive.curves.length) {
-      body += '<p>Lower costs are better. Each line shows average excess cost per decision over 128 groups. ' +
-        'Credits include training and measurements.</p>';
-      for (const {service,unit,lines} of archive.curves) {
-        const series = Object.entries(lines), max = Math.max(1,...series.flatMap(([,d])=>d.loss));
-        const colors = {ancestor:'#98a1b7',parent:'#c99355',child:'#289e87'};
-        const strokes = series.slice().reverse().map(([name,d]) =>
-          '<polyline fill="none" stroke="' + colors[name] + '" stroke-width="2.5" ' +
-          (name === 'ancestor' ? 'stroke-dasharray="5 4" ' : '') +
-          'points="' + d.loss.map((v,i)=>(8+3*i)+','+(113-105*v/max)).join(' ') + '"/>').join('');
-        body += '<h4>'+esc(service)+' · '+esc(unit)+'</h4>' +
-          '<svg role="img" aria-label="Average loss by observation budget" viewBox="0 0 400 136" width="100%">' +
-          '<path d="M8 6V114H392" stroke="currentColor" opacity=".3" fill="none"/>' + strokes +
-          '<g fill="currentColor" font-size="11"><text x="8" y="130">0</text>' +
-          '<text x="196" y="130" text-anchor="middle">256 credits</text>' +
-          '<text x="392" y="130" text-anchor="end">512</text></g></svg>' +
-          table(['ancestor','parent','child'].map(name => ({rule:titleCase(name), initial:lines[name].loss[0],
-            final:lines[name].loss.at(-1), to_target:lines[name].credits ?? 'Missed',
-            reached:lines[name].hit + '/128'})));
-      }
-      body += '<p class="hint">Gray dashed line · ancestor. Amber · parent. Green · child. ' +
-        'Target cost uses the median credits among groups that cut loss by 10% at two consecutive checks.</p>';
-    }
-  } else {
-    body += '<p>Local development check only. This proposal has no external review or installation authority.</p>';
-  }
+  body += '<p>These checks are part of learning. The change is tested again before it is relied on.</p>';
   return body + expandStudy('Reversal and evidence','<pre>'+esc(JSON.stringify(p,null,2))+'</pre>');
 }
 
@@ -612,8 +525,8 @@ function followLearning(action, value) {
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
     successors: 'successors', reassess: 'reassess', removeMapping: 'compose',
-    newSite: 'campaigns', newWorkload: 'campaigns', campaignCase:'campaigns', amendProject:'projects',
-    amendDecision:'decide', decisionExample:'decide',
+    newSite: 'campaigns', newWorkload: 'campaigns', amendProject:'projects',
+    amendDecision:'decide',
     editTranslation:'translate', applyTranslation:'translate', inspectSource:'translate',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
@@ -629,9 +542,6 @@ function followLearning(action, value) {
   } else if (action === 'inspectSource') {
     el('field-source').value = value;
     el('field-source').focus();
-  } else if (action === 'decisionExample') {
-    el('field-request').value=JSON.stringify(method.example,null,2);
-    el('field-request').focus();
   } else if (action === 'amendDecision') {
     el('field-initial').value=method.run;
     el('field-method').value=method.method || 'dense';
@@ -645,18 +555,10 @@ function followLearning(action, value) {
     el('field-brief').placeholder = 'Describe what changed. Earlier requirements still apply.';
     el('field-documents').value = '{}';
     el('field-brief').focus();
-  } else if (action === 'campaignCase') {
-    const [index,pass] = value.split('-').map(Number);
-    el('field-domain').value = method.matrix[index].service;
-    el('field-campaign').value = pass + 1;
-    el('field-group').value = method.group;
-    el('field-site').value = method.site;
-    el('inputs').requestSubmit();
   } else if (action === 'newSite' || action === 'newWorkload') {
     el('field-domain').value = method.target;
     el('field-site').value = method.site;
     el('field-group').value = method.group;
-    el('field-campaign').value = method.campaign ?? 3;
     el('field-mode').value = action === 'newSite' ? 'New installation' : 'New workload';
     el('field-installation_run').value = action === 'newSite' ? '' :
       (method.training ? method.run : method.installation_run || '');

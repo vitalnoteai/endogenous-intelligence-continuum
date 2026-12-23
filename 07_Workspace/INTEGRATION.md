@@ -1,5 +1,7 @@
 # Integration review for the global rendering
 
+> **Kept as history.** EIC no longer follows this document. [What the system is now](README.md). Links into the old `verification` folder open the last version that held it.
+
 **Status** · The questions below preserve the first review of `6efab3f`. The 20 December package supplied the architecture. See the [current local implementation and evidence](LEARNING.md) for what now runs and which production questions remain open.
 
 ## Questions for the architecture review

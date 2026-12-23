@@ -12,7 +12,7 @@ from .sources import Project, parse_object
 
 class Translation(Project):
     source: str = Field("",max_length=12,title="Inspect a source ID",
-        description="Try BCSO:0065, BCSOR:047, A20 or P009. Enter P8 to check the shared cost of 30 recorded domains.")
+        description="Try BCSO:0065, BCSOR:047, A20 or P009.")
     request: str = Field("",max_length=150000,title="Profile or readings",
         description="Leave empty to solve the shared service example. Supply a JSON profile for another model. "
                     "For a saved policy, supply only the selected readings.",
@@ -55,14 +55,7 @@ def run(args):
     item = dict(type="translation",ontology=d["revision"],translator=revision(),
                 counts={k:len(d[k]) for k in ("modules","classes","relations","axioms","predicates")})
     with closing(Journal(args.project)) as journal:
-        if key=="P8":
-            from translator.campaigns import retrospective
-            need(not text and not args.saved, "Run the historical check separately.")
-            study = retrospective()
-            summary = (f"Checked {study['matched_jobs']:,} archived service jobs. "
-                       "The methods agreed on the recorded outcomes, settings, forecasts and artifacts.")
-            item.update(state="replayed",target="Shared budget across 30 services",study=study)
-        elif key:
+        if key:
             need(not text and not args.saved, "Inspect a source separately from running a profile.")
             detail = lookup(key)
             row = detail["row"]

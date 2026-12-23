@@ -1,0 +1,139 @@
+{
+ "recovery": [
+  [
+   "max",
+   "matches",
+   "cost"
+  ],
+  [
+   "max",
+   "matches",
+   "spread"
+  ],
+  [
+   "+",
+   "cost",
+   "closeness"
+  ]
+ ],
+ "single": [
+  [
+   "max",
+   "matches",
+   "cost"
+  ]
+ ],
+ "original": [
+  "closeness"
+ ],
+ "wide": [
+  "max",
+  "matches",
+  "cost"
+ ],
+ "consensus": {
+  "distinct": 1,
+  "first": [
+   [
+    "max",
+    "matches",
+    "cost"
+   ]
+  ],
+  "quorum": 2,
+  "retry": [
+   [
+    "closeness"
+   ],
+   [
+    [
+     "*",
+     [
+      "max",
+      [
+       "+",
+       [
+        "max",
+        "matches",
+        "cost"
+       ],
+       "parallel"
+      ],
+      "relative"
+     ],
+     "cost"
+    ],
+    [
+     "-",
+     [
+      "-",
+      "matches",
+      "distance"
+     ],
+     "offset"
+    ],
+    "variation",
+    "cost",
+    [
+     "-",
+     [
+      "-",
+      "matches",
+      "distance"
+     ],
+     "offset"
+    ],
+    "distance",
+    "nonzero"
+   ]
+  ]
+ },
+ "breadth": [
+  [
+   "max",
+   "matches",
+   "cost"
+  ]
+ ],
+ "portfolio": [
+  [
+   "*",
+   [
+    "max",
+    [
+     "+",
+     [
+      "max",
+      "matches",
+      "cost"
+     ],
+     "parallel"
+    ],
+    "relative"
+   ],
+   "cost"
+  ],
+  [
+   "-",
+   [
+    "-",
+    "matches",
+    "distance"
+   ],
+   "offset"
+  ],
+  "variation",
+  "cost",
+  [
+   "-",
+   [
+    "-",
+    "matches",
+    "distance"
+   ],
+   "offset"
+  ],
+  "distance",
+  "nonzero"
+ ]
+}

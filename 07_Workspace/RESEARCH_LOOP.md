@@ -1,6 +1,8 @@
 # Learning from failures
 
-[Open the workspace](http://127.0.0.1:8714/) · [Examiner evidence](verification/examiners/README.md) · [Acceptance tests](verification/plan/ACCEPTANCE.md)
+> **Kept as history.** EIC no longer follows this document. [What the system is now](README.md). Links into the old `verification` folder open the last version that held it.
+
+[Open the workspace](http://127.0.0.1:8714/) · [Examiner evidence](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/examiners/README.md) · [Acceptance tests](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/plan/ACCEPTANCE.md)
 
 EIC now generates conditional prediction procedures, proposes a change to its own search rule and checks the effect after resetting task memory. It can also learn where to use competing procedures on simulated histories. **The incumbent remains in place.** No phase beyond the baseline is certified.
 
@@ -12,7 +14,7 @@ EIC now generates conditional prediction procedures, proposes a change to its ow
 
 ## What EIC learned in the development exercise
 
-[Study receipt](verification/continuum/invention-study.json) · [Implementation](bridge/continuum/invention/lab.py) · [Search rules](bridge/continuum/invention/policy.py)
+[Study receipt](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/invention-study.json) · [Implementation](bridge/continuum/invention/lab.py) · [Search rules](bridge/continuum/invention/policy.py)
 
 The learner sorted 1,000 public cases by a digest of normalized inputs. It rejected duplicates including renamed symbols. The split separated cases within one run. Related examples may occur in different partitions. This is public development evidence, including the final 200 cases.
 
@@ -28,7 +30,7 @@ An earlier development run scored 159 with a rule mathematically equivalent in r
 
 ## A prospective repair across 30 profiles
 
-[First trial](verification/continuum/transfer-profiles.csv) · [Second trial](verification/continuum/repair-profiles.csv) · [Repair learner](bridge/continuum/invention/repair.py)
+[First trial](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/transfer-profiles.csv) · [Second trial](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/repair-profiles.csv) · [Repair learner](bridge/continuum/invention/repair.py)
 
 The imported examiner candidate lost 21 correct answers overall on the first trial. EIC learned from all 55 disagreements among the incumbent, imported method and local refit. A split had to earn over two extra hits with at least four examples in each branch. EIC chose one contrast between ordering and grouping of recent setting changes. It received no domain, endpoint or correct-answer field at prediction time.
 

@@ -2,43 +2,25 @@
 from pathlib import Path
 import json
 import sqlite3
-import zlib
 
 from ..kit.engine import digest, js, need
-from .procedures import prepare, syntax
-from .construction import choose
+from .procedures import syntax
 
-P4 = Path(__file__).resolve().parents[2]/"verification"/"p4"
+LEARNED = Path(__file__).resolve().parent/"learned"/"methods.json"
 
 
-def origin_library(rebuild=False):
-    """Choose diverse bodies by a stable order on P4 lineages. No P5 cases enter the choice."""
-    records, originals, cases = [], {}, {}
-    for letter in "ABC":
-        path = P4/"results"/letter/"full-fit.zlib"
-        data = json.loads(zlib.decompress(path.read_bytes()))
-        for i,row in enumerate(data):
-            originals[digest([letter,i])] = (letter,i,row)
-    seen = set()
-    for uid,(letter,i,row) in sorted(originals.items()):
-        p = row["program"]
-        syntax(p)
-        family = (p["hop"],p["op"],p["reduce"])
-        if family in seen:
-            continue
-        seen.add(family)
-        if rebuild:
-            if letter not in cases:
-                cases[letter] = json.loads((P4/"author"/letter/"input.json").read_bytes())
-            g = cases[letter][i]
-            h = prepare(g["sources"])
-            fitted = choose(g["target"],[],h["rule"])
-            need(fitted == row["evidence"],"Failed to reproduce source learning.")
-        records.append(dict(id=digest(p), body=p, lineage=[letter,i], proof=digest(row["evidence"]),
-                            input="paired transitions", output="preferred index", authority="offline"))
-        if len(records) == 12:
-            break
+def origin_library():
+    """The methods learned first: twelve of different shapes, each with the lineage and evidence digest it came from."""
+    records = json.loads(LEARNED.read_bytes())["start"]
+    for r in records:
+        syntax(r["body"])
+        need(r["id"] == digest(r["body"]),"A stored method changed.")
     return records
+
+
+def archive():
+    """Every distinct program found while learning those, for use when a new mapping has to be found."""
+    return json.loads(LEARNED.read_bytes())["programs"]
 
 
 class Ledger:

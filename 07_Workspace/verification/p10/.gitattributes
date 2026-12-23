@@ -1,2 +1,0 @@
-replication/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
-prior/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

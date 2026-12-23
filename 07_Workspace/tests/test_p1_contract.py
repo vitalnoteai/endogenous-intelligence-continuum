@@ -6,9 +6,8 @@ from unittest.mock import patch
 
 import pilot_contract as contract
 from bridge.continuum import pilots
-from bridge.continuum.pilots import worker, problems
+from bridge.continuum.pilots import judge, worker, problems
 from bridge.registry import execute
-from verification.pilots import judge
 
 
 class Admission(TestCase):

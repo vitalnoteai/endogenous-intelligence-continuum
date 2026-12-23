@@ -1,5 +1,0 @@
-# Separate follow-up
-
-I have read only FOLLOWUP.md from the new candidate. The seven new questions follow the earlier structured grammar with depth 24 and 128 nodes. The first seven IDs B01 through B07 are reused only in this separate study. The signed examiner manifest will bind questions, contrasts, reference programs and further cases before releasing questions. Keep all seven problems. The graders require correct integer predictions, exact fit, valid syntax, agreement of computed and claimed outputs and every hidden probe. No partial scores alter the binary decision. Hold back identities until both cross-grades are sealed.
-
-Compare portfolio against breadth on identical new-engine ceilings and separately against the incumbent. Check actual work and critical losses regardless of aggregate totals. The registered rule requires strict improvement over breadth in each examiner suite and the synthetic set with zero reversals. No authority to modify original P11 scores, evaluate free-form work, infer exact cost parity, or claim human superiority follows from this check. Same host and digital reviewer limitations still apply.

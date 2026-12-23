@@ -18,7 +18,7 @@
 
 **Two relation types lack examples in the authored graph.** BCSOR:047 (produced observed response) and BCSOR:119 (explained by) have executable checks with test inputs. No new ontology edges were asserted. The 29 external parent labels remain external.
 
-The older [engineering plan check](../verification/plan/check_plan.py) counts references in that design document. It has a different denominator. Its reported 66 classes, 22 relationships, 48 constraints and 10 predicates are not measurements of earlier runtime capability.
+The older [engineering plan check](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/plan/check_plan.py) counts references in that design document. It has a different denominator. Its reported 66 classes, 22 relationships, 48 constraints and 10 predicates are not measurements of earlier runtime capability.
 
 ## One shared service across all 28 modules
 
@@ -50,7 +50,7 @@ These are developer-generated workloads and independent algorithms, with reprodu
 
 ## Recalculation on all 30 archived EIC domains
 
-The [P8 receipts](../verification/p8/RESULTS.md) contain 34,560 jobs from three campaigns. The original, parent and child agreed on the native outcome, action setting, forecast and artifact in every job. The translator posed a new question. If the 30 domains shared one credit pool and workloads with the same group number ran together, how many credits would cover the worst of the 128 groups in each campaign?
+The [P8 receipts](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/p8/RESULTS.md) contain 34,560 jobs from three campaigns. The original, parent and child agreed on the native outcome, action setting, forecast and artifact in every job. The translator posed a new question. If the 30 domains shared one credit pool and workloads with the same group number ran together, how many credits would cover the worst of the 128 groups in each campaign?
 
 | Campaign | Original | Parent | Child |
 | --- | ---: | ---: | ---: |
@@ -64,7 +64,7 @@ For each of the nine budgets, dropping even 1/128 credit failed replay in all 12
 
 The class questions implement selected mathematical properties. The ledger keeps each original mathematical clause, proposed realization, limitations and falsifier available for comparison. The property chosen for a given class can be challenged or replaced. A nonconstant test is insufficient to prove that the selected property captures the entire source meaning. The current system still depends on explicit evidence for the natural-language obligations. No additional physical, biological or cognitive mechanism received independent target validation in this run.
 
-The interpreter operates in the existing local workspace and uses its journal. It has no authority to revise the evaluator or promote a successor. It has not demonstrated invention of its own grounding laws, sustained autonomous improvement on unfamiliar environments or broadly superhuman performance. [P11 remains open](../verification/p11/RESULTS.md).
+The interpreter operates in the existing local workspace and uses its journal. It has no authority to revise the evaluator or promote a successor. It has not demonstrated invention of its own grounding laws, sustained autonomous improvement on unfamiliar environments or broadly superhuman performance. [P11 remains open](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/p11/RESULTS.md).
 
 ## Reproduce from the repository root
 

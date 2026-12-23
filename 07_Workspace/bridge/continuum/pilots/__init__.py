@@ -22,7 +22,7 @@ from . import problems
 
 HERE = Path(__file__).resolve().parent
 WORKER = HERE / "worker.py"
-JUDGE = HERE.parents[2] / "verification" / "pilots" / "judge.py"
+JUDGE = HERE / "judge.py"
 LIMIT = 48
 MAX_BYTES = 4_000_000
 
@@ -50,7 +50,7 @@ def call(path, body, meter):
         need(len(child.stdout) <= MAX_BYTES, "Oversized pilot response.")
         report = pilot_contract.loads(child.stdout)
         if path == JUDGE:
-            from verification.pilots.judge import check
+            from .judge import check
             need(digest(report) == digest(check(body)), "Grading response changed in transit.")
         else:
             from .worker import main

@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from translator.checks import (allocations, all_classes, circuits, connected, decisions,
                                declarations, perturbations)
 from translator.finite import apply
-from translator.campaigns import retrospective
 from translator.model import example, translate, revision
 from translator.operators import probes
 from translator.proof import verify
@@ -137,7 +136,6 @@ def baseline():
         service_changes=perturbations(),
         new_cases=[fresh(seed) for seed in (0x49495b,0x237a9c,0x462da7)],
         ambiguous_routes=[fresh(seed,routing=True) for seed in (0x7ac129,0xb57e60,0x810dad)],
-        historical_budget=retrospective(),
         target_laws_newly_validated_against_external_evidence=0,
         autonomous_intelligence_gain_measured=False,phase_11_retested=False)
 

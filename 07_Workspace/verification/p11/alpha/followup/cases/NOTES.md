@@ -1,7 +1,0 @@
-# Supplemental preflight
-
-The 36 training, ten visible query and 160 private rows per task are mutually disjoint. The generator inserts informative contrasts by design and shuffles training order with a separate stream. Sampling discards duplicate feature vectors and invalid high digits in A04. No task or initial draw was replaced. No solver or new policy was inspected. The original interpreter in contracts.py is unchanged.
-
-The intended signals are a signed second difference, tray area, departure on a periodic clock with a first-service boundary, mixed glyph indexing, unsigned area, a bonus on equality, and a nondecreasing prefix statistic. The first two programs can have equivalent arithmetic forms. The third needs both the pre-service and periodic cases. The fourth assumes two valid base-q digits. The seventh has only four possible targets. Its query sample happened to omit the value three. Training and withheld probes include all four. Passing 160 finite probes never establishes uniqueness. These seven new local tasks do not evaluate model-assisted work or physical performance.
-
-Run `python -B cases/fresh.py` from the follow-up directory. This verifies the seed commitment, rebuilds both JSON files byte for byte, accepts the seven references and seven equivalent variants, and rejects 63 adverse controls, including seven fitting every public row while failing a private probe. No submitted program executes as host code.

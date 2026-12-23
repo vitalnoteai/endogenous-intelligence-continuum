@@ -21,7 +21,7 @@ class FixturePanel:
     """Repeat fixed values in controller tests, without claiming new empirical evidence."""
 
     def __init__(self):
-        path = Path(__file__).resolve().parents[1] / "verification/continuum/native-order.json"
+        path = Path(__file__).with_name("data") / "native-order.json"
         cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
         self.fixture = {r["domain"]: r for r in cases}
         checkpoint = json.loads(research._read(research.PHASE + "/checkpoint.json"))

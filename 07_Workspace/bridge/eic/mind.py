@@ -360,8 +360,10 @@ class Mind:
         tested = self.state.count("event", f"action='qualify' AND {recent}")
         b = stability(opened, tested + 1, self.state.count("capability", "status='candidate'"), 12)
         closed = set()
-        if waiting:
-            closed |= {"practise", "tune", "compress"}          # people first
+        if waiting and self.crew:
+            self.crew.press(self.owner)
+        if waiting or self.yielding():
+            closed |= {"practise", "tune", "compress"}          # people first, whichever project they are asking in
         if not s["open"] and len(waiting) > 3:
             closed.add("explore")
         if not b["open"]:
@@ -623,7 +625,7 @@ class Mind:
             base = base or self.base()
             kind = self.state.get("kind", kid)
             spent, pressing = kind["spent"] or 0.0, self.pressing(kid)
-            if not pressing and (not self.restless() or spent > 400 and not self.renewed(kid, base)):
+            if not pressing and (self.yielding() or not self.restless() or spent > 400 and not self.renewed(kid, base)):
                 continue
             stage = str(next((s for s in STAGES if spent <= s), STAGES[-1]))
             passes = Counter(e["action"] for e in self.state.find("event", "subject=? AND action IN ('attempt','explore')", (kid,), "seq DESC", 12))
@@ -1035,9 +1037,13 @@ class Mind:
         """Is self-directed work allowed right now?"""
         return monotonic() - self.active_at < self.idle
 
+    def yielding(self):
+        """Another project sharing these workers has someone waiting."""
+        return bool(self.crew) and self.crew.wanted(self.owner)
+
     def improving(self):
         """Learning, meta-learning and knowledge: get better at the work itself while no one is waiting."""
-        if not self.restless():
+        if not self.restless() or self.yielding():
             return
         base = self.base()
         if self.fresh["programs"] >= 2 and not self.busy("compress", "library"):
@@ -1051,7 +1057,7 @@ class Mind:
             yield Work("tune", "fit", self.fitted_policy, {"do": "fit", "lessons": lessons, "prior": prior, "seconds": 30}, 6.0, 0.3)
         if sum(w.action == "practise" for w in self.running.values()) < max(1, self.crew.size - 1):
             seed = self.rng.randrange(10 ** 9)
-            yield Work("practise", f"set {seed}", self.practised, {"do": "practise", "seed": seed, "seconds": 6, "memory": self.remembered(), **base}, 6.0, 0.05)
+            yield Work("practise", f"set {seed}", self.practised, {"do": "practise", "seed": seed, "seconds": 3, "memory": self.remembered(), **base}, 3.0, 0.05)
 
     def remembered(self):
         """Inputs of real requests, replayed as raw material for practice."""

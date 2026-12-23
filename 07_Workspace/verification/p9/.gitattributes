@@ -1,7 +1,0 @@
-planning/** -text whitespace=cr-at-eol,-blank-at-eof
-author/** -text whitespace=cr-at-eol,-blank-at-eof
-custody/** -text whitespace=cr-at-eol,-blank-at-eof
-review/** -text whitespace=cr-at-eol,-blank-at-eof
-# Preserve trailing whitespace in the precommitted grader source.
-review/judge.py -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
-results/** -text whitespace=cr-at-eol,-blank-at-eof

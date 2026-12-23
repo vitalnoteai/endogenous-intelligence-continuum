@@ -1,3 +1,0 @@
-alpha/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
-beta/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
-runs/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

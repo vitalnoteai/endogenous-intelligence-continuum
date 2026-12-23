@@ -164,6 +164,16 @@ class Asking(unittest.TestCase):
             state.add("request", text=text, status="open", deadline=deadline)
         self.assertEqual([r["text"] for r in self.mind.queue()], ["waiting briefly", "waiting a while", "abandoned lately", "abandoned long ago"])
 
+    def test_a_person_waiting_in_one_project_pauses_study_in_the_others(self):
+        scholar = Mind(uuid4().hex[:12], crew=self.crew, idle=60)
+        self.addCleanup(scholar.close)
+        self.assertTrue([w for w in scholar.improving() if w.action == "practise"])
+        self.mind.state.add("request", text="Is anyone there?", status="open", deadline=time.time() + 30, need={})
+        self.mind.gates()
+        self.assertEqual(list(scholar.improving()), [])
+        self.assertIn("practise", scholar.gates())
+        self.assertFalse(self.mind.yielding())
+
     def test_says_so_when_it_cannot_and_keeps_the_request(self):
         noise = [(f"What came of drum {i}?", str(self.rng.randint(0, 10 ** 6))) for i in self.rng.sample(range(1000), 12)]
         view = self.mind.ask("What came of drum 5000?", noise, wait=3)

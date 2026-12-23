@@ -1,7 +1,0 @@
-{
-  "added": {
-    "padding_10757.csv": "id,pad_mm\nTnzh21,61\nQjki81,75\nOlkx65,73\nPmhz36,77\nDgzl73,14\nNecc37,78\nEtlv66,11\nEulv47,48\nIjeq85,73\n",
-    "separate_28351.dot": "Dgzl73 -> Tnzh21\nNecc37 -> Olkx65\nEulv47 -> Tnzh21\nOlkx65 -> Pmhz36\nTnzh21 -> Etlv66\nIjeq85 -> Tnzh21\nTnzh21 -> Necc37\nNecc37 -> Dgzl73\n"
-  },
-  "change": "The mounts have changed. Use the revised diagram and the new measurements for the installation roster."
-}

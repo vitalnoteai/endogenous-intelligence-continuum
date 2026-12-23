@@ -292,11 +292,20 @@ class Crew:
 
     def __init__(self, size=None):
         self.size = size or max(2, min(8, os.cpu_count() or 2))
-        self.workers, self.lock = [Worker(i) for i in range(self.size)], Lock()
+        self.workers, self.lock, self.pressed = [Worker(i) for i in range(self.size)], Lock(), {}
 
     def idle(self, short=False):
         """Free workers. The first is kept for short work, so an answer never queues behind an investigation."""
         return [w for w in (self.workers if short else self.workers[1:]) if not w.busy]
+
+    def press(self, owner):
+        """A controller sharing these workers has someone waiting."""
+        self.pressed[owner] = monotonic()
+
+    def wanted(self, owner):
+        """Is someone waiting on another controller that shares these workers?"""
+        now = monotonic()
+        return any(o != owner and now - at < 2 for o, at in list(self.pressed.items()))
 
     def submit(self, task, key=None, limit=None, short=False):
         """Start a task on a free worker. Returns a future, or None when all are busy."""

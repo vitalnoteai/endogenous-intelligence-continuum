@@ -15,20 +15,6 @@ from bridge.continuum.language import application, assessment, experiment, induc
 from bridge.registry import execute
 
 
-class StudyIdentity(unittest.TestCase):
-    def test_changed_split_scope_and_truncated_events_are_rejected(self):
-        import gzip
-        from verification.language_study import SAVED, check
-        study = json.loads(gzip.decompress(SAVED.read_bytes()))
-        body = study["result"]
-        split = dict(body["split"], D02=(body["split"]["D03"] + 1) % 4)
-        for change in (dict(split=split), dict(split={}), dict(scope="unknown")):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                check(dict(study, result=dict(body, **change)))
-        with self.assertRaises(ValueError):
-            check(dict(study, events=study["events"][:-1]))
-
-
 def simulate(n):
     rng = random.Random(140)
     streams = {}

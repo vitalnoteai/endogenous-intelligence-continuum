@@ -1,4 +1,0 @@
-# The examiner committed these seeds with CRLF endings.
-shift/*.seed whitespace=cr-at-eol
-# Preserve the transfer examiner's original checksummed assets, including final line endings.
-transfer/* whitespace=cr-at-eol

@@ -1,6 +1,5 @@
 """Local, exact decisions from written requirements, with traceable changes."""
 from contextlib import closing
-from hashlib import sha256
 import json
 from pathlib import Path
 from typing import Literal
@@ -12,14 +11,14 @@ from ..kit.engine import digest, need
 from .journal import Journal
 from .sources import Project, parse_object
 
-EVIDENCE = Path(__file__).resolve().parents[2]/"verification"/"p11"/"decisions"
-REVIEWED_RECOVERY = "b87f7619ddc45b6b76e10d2a1c4a947c6d6e1d15e12dc903f76c1bc694a4ed07"
+HERE = Path(__file__).resolve().parent
+LEARNED, SAMPLE = HERE/"learned"/"decisions.json", HERE/"samples"/"decision.json"
 
 
 class Decision(Project):
     request: str = Field("",max_length=100000,title="Project or change",
-        description="Leave empty for the P11 decision. For a new project supply JSON with context, domains "
-                    "and goal. For a change supply context and goal. Use one sentence per line.",
+        description="JSON with context, domains and goal. For a change supply context and goal. "
+                    "Use one sentence per line. Leave empty to try a sample.",
         json_schema_extra={"accept":".json"})
     initial: str = Field("",pattern="^(?:[0-9a-f]{32})?$",title="Original decision ID",
         description="Enter the saved ID only when applying a change in this project.")
@@ -35,20 +34,14 @@ def readable(answer):
 
 def decide(text,prior,method="adaptive"):
     from .finite.solver import Reasoner
-    policy=json.loads((EVIDENCE/"validate.json").read_bytes())
-    engine_type=Reasoner
-    acceptance=EVIDENCE/"capacity_result.json"
     if prior is not None:
         need(prior.get("type")=="finite_decision" and not prior.get("initial"),"Choose an original decision.")
         method=prior.get("method","dense")
+    engine_type=Reasoner
     if method=="adaptive":
-        need(acceptance.is_file(),"Missing capacity review. Choose the dense method.")
-        evidence=acceptance.read_bytes()
-        need(sha256(evidence).hexdigest()==REVIEWED_RECOVERY and json.loads(evidence)["retained"] is True,
-             "The capacity review changed. Choose the dense method.")
         from .finite.sparse import Adaptive
         engine_type=Adaptive
-    engine=engine_type(policy["active"])
+    engine=engine_type(json.loads(LEARNED.read_bytes())["order"])
     supplied=parse_object(text)
     before=None
     if prior is None:
@@ -73,35 +66,26 @@ def run(args):
     text=args.request.strip()
     need(text or not args.initial,"Supply the new evidence for this decision.")
     with closing(Journal(args.project)) as journal:
-        if text:
-            prior=journal.record(args.initial)[1] if args.initial else None
-            try:
-                item=decide(text,prior,args.method)
-            except ModuleNotFoundError:
-                raise ValueError("Install the scientific dependencies from requirements-native.txt.") from None
-            out=item["answer"]
-            summary=(f'{out["feasible"]} feasible choices. Best total {out["best"]}. '
-                     f'{out["optimal"]} optimal choices.' if out["choice"] else "No feasible choice remains.")
-            limits=["Only the explicit sentences are binding. Context describes the project.",
-                    "A saved initial calculation is rebuilt before applying a change. Reuse counts refer to "
-                    "the updated calculation only."]
-        else:
-            from verification.p11.decisions.report import dashboard
-            item=dashboard()
-            summary=item["summary"]
-            limits=item["limits"]
+        prior=journal.record(args.initial)[1] if args.initial else None
+        try:
+            item=decide(text or SAMPLE.read_text("utf-8"),prior,args.method)
+        except ModuleNotFoundError:
+            raise ValueError("Install the dependencies in requirements.txt.") from None
+        out=item["answer"]
+        summary=(f'{out["feasible"]} feasible choices. Best total {out["best"]}. '
+                 f'{out["optimal"]} optimal choices.' if out["choice"] else "No feasible choice remains.")
         source=digest(item)
         journal.begin(item["type"],source=source,initial=args.initial)
-        if text:
-            journal.event("plan",trace=item["trace"])
-            journal.event("result",answer=item["answer"])
-        else:
-            journal.event("assessment",result=item["state"],record=source)
+        journal.event("plan",trace=item["trace"])
+        journal.event("result",answer=item["answer"])
         with journal.commit(item,parents=[args.initial] if args.initial else []):
             pass
-    return Result(summary=summary,data=item,sources=[source],limitations=limits)
+    return Result(summary=summary,data=item,sources=[source],
+                  limitations=["Only the explicit sentences are binding. Context describes the project.",
+                               "A saved initial calculation is rebuilt before applying a change. Reuse counts refer to "
+                               "the updated calculation only."])
 
 
 SKILLS=[Skill("eic.decide","Solve a decision",
-              "Inspect the P11 decision or find an optimal assignment, count alternatives and revise the result.",
+              "Find an optimal assignment from written requirements, count the alternatives and revise the result.",
               ["Invent","Analyze","Validate"],Decision,run,persistent=True)]

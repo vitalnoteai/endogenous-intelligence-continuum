@@ -1,4 +1,4 @@
-"""Exact small-case oracle and adversarial checks independent of reviewer assignments."""
+"""Exact decisions from written requirements, checked against plain enumeration."""
 from itertools import product
 import json
 import os
@@ -107,7 +107,6 @@ class FiniteDecisions(unittest.TestCase):
 
     def test_different_programs_same_answer_and_abstention(self):
         from bridge.continuum.finite.solver import CapacityError
-        from verification.p11.decisions.trial import delivery
         d={f"x{i}":[0,1] for i in range(24)}
         p=dict(domains=d,goal="\n".join([f"Maximize x0*x{i}." for i in range(1,24)]),context="test")
         with self.assertRaises(CapacityError):
@@ -115,57 +114,13 @@ class FiniteDecisions(unittest.TestCase):
         answer,log=self.worker.solve(p)
         self.assertEqual((answer["best"],answer["feasible"],answer["optimal"]),(23,2**24,1))
         self.assertLess(log["computed"],100)
-        self.assertIsNone(delivery([{"id":"q"}],{"q":answer},360.001)["q"])
-
-    def test_early_stage_unchanged_by_later_evidence(self):
-        from verification.p11.decisions.trial import prepare,local
-        p=dict(context="A",domains=dict(x=[0,1]),goal="Maximize x.")
-        c=dict(context="B",goal="Require x == 0.")
-        first=prepare("A",[p]*7,None)
-        self.assertTrue(all("change" not in t for t in first))
-        cache={}
-        for changes,best in ((None,1),([c]*7,0)):
-            answers,_=local("reuse",prepare("A",[p]*7,changes),dict(active=["fill"]),cache)
-            self.assertTrue(all(r["best"]==best for r in answers.values()))
-
-    def test_decision_requires_independent_coverage_and_no_critical_loss(self):
-        from verification.p11.decisions.decision import qualify,K,theoretical_minimum
-        self.assertEqual(K,112)
-        n=theoretical_minimum(1.)
-        evidence=[(str(i),True,False) for i in range(n)]
-        flags=dict(eligible=True,resources=True,random_sample=True,approved_margin=True)
-        self.assertEqual(qualify(evidence[:1],**flags)["simultaneous95"],[-1.,1.])
-        self.assertFalse(qualify(evidence[:-1],**flags)["qualifies"])
-        self.assertTrue(qualify(evidence,**flags)["qualifies"])
-        for k in flags:
-            self.assertFalse(qualify(evidence,**dict(flags,**{k:False}))["qualifies"])
-        self.assertFalse(qualify(evidence,**flags,absent=["missing human"])["qualifies"])
-        more=[(str(i),True,False) for i in range(100)]
-        more.append(("critical",False,True))
-        self.assertFalse(qualify(more,**flags)["qualifies"])
-        with self.assertRaises(ValueError):
-            qualify(evidence+evidence,**flags)
-
-    def test_disputed_and_late_scores_cannot_pass(self):
-        from verification.p11.decisions.decision import grade_matrix,ARMS,PHASES
-        slots={str(i):k for i,k in enumerate(ARMS)}
-        ids=[f"A{i:02d}" for i in range(1,8)]
-        grade=lambda:{s:{k:{"initial":True,"change":True,"pass":True} for k in ids} for s in slots}
-        records={s:dict(outputs={a:dict(end=1,delivery={k:{} for k in ids}) for a in ARMS}) for s in PHASES}
-        right=grade()
-        self.assertEqual(len(grade_matrix("A",slots,records,grade(),right)),7)
-        right["2"]["A01"]["change"]=False
-        with self.assertRaises(ValueError):
-            grade_matrix("A",slots,records,grade(),right)
-        records["change"]["outputs"]["reuse"]["end"]=361
-        with self.assertRaises(ValueError):
-            grade_matrix("A",slots,records,grade(),grade())
 
     def test_reopen_and_revise_original_only(self):
-        from verification.p11.decisions.report import SAMPLE
+        from bridge.continuum.finite_skill import SAMPLE
         from bridge.registry import execute
         with TemporaryDirectory() as f,patch.dict(os.environ,EIC_STATE_DIR=f):
-            first=execute("eic.decide",dict(request=json.dumps(SAMPLE)))["result"]["data"]
+            first=execute("eic.decide",dict(request=SAMPLE.read_text()))["result"]["data"]
+            self.assertEqual(first["answer"],execute("eic.decide",{})["result"]["data"]["answer"])
             update=dict(initial=first["run"],request=json.dumps(dict(context="More",goal="Require mosaics >= 2.")))
             result=execute("eic.decide",update)["result"]["data"]
             self.assertEqual(first["answer"],result["previous"])
@@ -184,42 +139,43 @@ class FiniteDecisions(unittest.TestCase):
         from bridge.continuum.finite_skill import readable
         self.assertEqual(readable(dict(feasible=10**17-1))["feasible"],"99999999999999999")
 
-    def test_capacity_release_needs_fresh_success_and_no_regression(self):
-        from verification.p11.decisions.recovery_audit import review
-        cases=[dict(id=f"{tag}{i:02d}",suite=tag,errors=[],used=[],passes=dict(dense=True,adaptive=True))
-               for tag in "ABCD" for i in range(1,8 if tag in "AB" else 9)]
-        cases[0]["passes"]["dense"]=False
-        self.assertFalse(review(cases)["retained"])
-        cases[-1]["passes"]["dense"]=False
-        self.assertTrue(review(cases)["retained"])
-        cases[1]["passes"]["adaptive"]=False
-        self.assertFalse(review(cases)["retained"])
-        cases[1]["passes"]["adaptive"]=True
-        cases[-1]["errors"]=[["adaptive","change"]]
-        cases[-1]["used"]=["change"]
-        self.assertFalse(review(cases)["retained"])
-        with self.assertRaises(ValueError):
-            review(cases[:-1])
-
-    def test_workspace_replays_refusal_and_verified_recovery(self):
+    def test_a_problem_too_large_for_one_table_is_recovered_and_revised(self):
+        """Eight colour maps in a ring, seen only two at a time. Counting along the ring gives the truth independently."""
         from bridge.continuum.finite_skill import decide
         from bridge.continuum.finite.solver import CapacityError
-        from verification.p11.decisions.common import HERE,read
-        root=HERE/"runs"/"retryA"
-        saved=read(root/"results.json")["adaptive"]
-        initial=json.dumps(read(root/"initial.json")[5])
-        change=json.dumps(read(root/"change.json")[5])
+        tiles,rng="abcdefgh",random.Random(11)
+        hidden={t:(rng.randint(1,4),rng.randrange(5)) for t in tiles}
+        two=lambda p,q,x:((p[0]*x+p[1])*q[0]+q[1])%5
+        text=lambda a,b,x:f"(({a}k*{x}+{a}b)*{b}k+{b}b)%5"
+        seen=[(a,b,x,two(hidden[a],hidden[b],x)) for i,a in enumerate(tiles) for b,x in [(tiles[(i+1)%8],rng.randrange(5))]]
+        far=[(a,tiles[(i+3)%8],rng.randrange(5),rng.randrange(5)) for i,a in enumerate(tiles)]+[(a,tiles[(i+4)%8],rng.randrange(5),rng.randrange(5)) for i,a in enumerate(tiles)]
+        domains={t+part:values for t in tiles for part,values in (("k",[1,2,3,4]),("b",[0,1,2,3,4]))}
+        goal="\n".join([f"Require {text(a,b,x)} == {y}." for a,b,x,y in seen]+[f"Maximize {1+i%4}*({text(a,b,x)} == {y})." for i,(a,b,x,y) in enumerate(far)])
+        problem=json.dumps(dict(context="ring",domains=domains,goal=goal))
         with self.assertRaises(CapacityError):
-            decide(initial,None,"dense")
-        recovered=decide(initial,None)
-        self.assertEqual(recovered["trace"]["strategy"],"sparse")
-        self.assertEqual(recovered["answer"],saved["initial"]["A06"]["answer"])
-        revised=decide(change,dict(recovered,run="1"*32),"dense")
-        self.assertEqual(revised["answer"],saved["change"]["A06"]["answer"])
-        self.assertEqual(revised["method"],"adaptive")
-        with patch("bridge.continuum.finite_skill.REVIEWED_RECOVERY","f"*64):
-            with self.assertRaisesRegex(ValueError,"review changed"):
-                decide(initial,None)
+            decide(problem,None,"dense")
+        maps=list(product(range(1,5),range(5)))
+        def ring(fixed):
+            total=0
+            for first in maps:
+                if any(two(first,first,x)!=y for x,y in fixed):
+                    continue
+                ways={first:1}
+                for (a,b,x,y) in seen[:-1]:
+                    nxt={}
+                    for m,n in ways.items():
+                        for q in maps:
+                            if two(m,q,x)==y:
+                                nxt[q]=nxt.get(q,0)+n
+                    ways=nxt
+                total+=sum(n for m,n in ways.items() if two(m,first,seen[-1][2])==seen[-1][3])
+            return total
+        recovered=decide(problem,None)
+        self.assertEqual((recovered["trace"]["strategy"],int(recovered["answer"]["feasible"])),("sparse",ring([])))
+        choice=recovered["answer"]["choice"]
+        self.assertEqual(recovered["answer"]["best"],sum((1+i%4)*(two((choice[a+"k"],choice[a+"b"]),(choice[b+"k"],choice[b+"b"]),x)==y) for i,(a,b,x,y) in enumerate(far)))
+        revised=decide(json.dumps(dict(context="more",goal=f"Require {text('a','a',2)} == {two(hidden['a'],hidden['a'],2)}.")),dict(recovered,run="1"*32),"dense")
+        self.assertEqual((revised["method"],int(revised["answer"]["feasible"])),("adaptive",ring([(2,two(hidden["a"],hidden["a"],2))])))
 
     def test_sparse_capacity_recovery_and_unrestricted_decline(self):
         from bridge.continuum.finite.sparse import Adaptive

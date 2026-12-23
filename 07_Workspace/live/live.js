@@ -490,10 +490,8 @@ document.addEventListener('click', (event) => {
     case 'removeMapping':
     case 'newSite':
     case 'newWorkload':
-    case 'campaignCase':
     case 'amendProject':
     case 'amendDecision':
-    case 'decisionExample':
     case 'editTranslation':
     case 'applyTranslation':
     case 'inspectSource':

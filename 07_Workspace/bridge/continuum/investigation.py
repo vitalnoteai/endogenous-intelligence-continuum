@@ -139,7 +139,7 @@ class Inquiry(Project):
 
 def run(args):
     case = contract.loads(args.experiment) if args.experiment else contract.loads(
-        (Path(__file__).resolve().parents[2]/"verification"/"p3"/"example.json").read_bytes())
+        (Path(__file__).resolve().parent/"samples"/"investigation.json").read_bytes())
     need(type(case) is dict and set(case) == {"worlds", "plans", "sensors"}, "Expected a service experiment.")
     matrix = costs(case["worlds"], case["plans"])
     need(args.outcome < len(matrix), "Unknown outcome.")

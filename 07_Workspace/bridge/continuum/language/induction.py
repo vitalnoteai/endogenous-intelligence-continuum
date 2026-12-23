@@ -33,7 +33,7 @@ def search(rows, records):
                                      text=True, capture_output=True)
         except subprocess.TimeoutExpired:
             raise ValueError("Operator discovery timed out.") from None
-    need(process.returncode == 0, "Operator discovery failed. Install requirements-native.txt.")
+    need(process.returncode == 0, "Operator discovery failed. Install requirements.txt.")
     return json.loads(process.stdout)
 
 

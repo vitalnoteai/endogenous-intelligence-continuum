@@ -1,20 +1,18 @@
 """Read-only offline incident and recovery previews. No proposal grants itself deployment authority."""
 from contextlib import closing
 from pathlib import Path
-import json
-import zlib
 
 from pydantic import Field
 from .diagnosis import investigate_failure, check_repair
 from .recovery import reassess, deploy
-from .methods import origin_library, P4
+from .methods import archive, origin_library
 from .problem import contract
 from .journal import Journal
 from .sources import Project
 from ..kit.engine import digest, need
 from ..contracts import Skill, Result
 
-EXAMPLES = Path(__file__).resolve().parents[2]/"verification"/"p6"
+EXAMPLES = Path(__file__).resolve().parent/"samples"
 
 
 class Incident(Project):
@@ -23,19 +21,8 @@ class Incident(Project):
     missing_method: bool = Field(False,description="Investigate an unsupported mapping instead, with a transfer study.")
 
 
-def archive():
-    available={}
-    for letter in "ABC":
-        raw=(P4/"results"/letter/"full-fit.zlib").read_bytes()
-        for row in json.loads(zlib.decompress(raw)):
-            p=row["program"]
-            need(p==row["evidence"]["method"]["program"],"Changed method evidence.")
-            available[digest(p)]=p
-    return [available[k] for k in sorted(available)]
-
-
 def diagnose_case(args):
-    example="retrieval.json" if args.missing_method else "example.json"
+    example="mapping.json" if args.missing_method else "incident.json"
     case=contract.loads(args.incident or (EXAMPLES/example).read_bytes())
     need(type(case) is dict,"Expected a diagnostic record.")
     initial=[r["body"] for r in origin_library()]

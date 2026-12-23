@@ -1,3 +1,0 @@
-# Keep the original platform-specific bytes of the custodian's retired packets.
-receipts/author/** -text whitespace=cr-at-eol
-confirmation/author/** -text whitespace=cr-at-eol

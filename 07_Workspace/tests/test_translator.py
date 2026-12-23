@@ -150,10 +150,6 @@ class Synthesis(unittest.TestCase):
         with TemporaryDirectory() as f, patch.dict(os.environ,EIC_STATE_DIR=f):
             for key in ["BCSO:0880","P009","BCSOR:119","A60"]:
                 self.assertEqual(run(source=key)["detail"]["row"]["id"],key)
-            study=run(source="P8")["study"]
-            self.assertEqual(study["matched_jobs"],34560)
-            for c in study["campaigns"]:
-                self.assertEqual(c["methods"]["child"]["short_by_one_fails"],128)
             record=run()
             saved=record["run"]
             self.assertEqual(record,execute("eic.memory",dict(run=saved))["result"]["data"]["result"])

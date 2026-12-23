@@ -1,17 +1,15 @@
 """The learning statistic is editable. Evaluation, problem data and search limits are fixed."""
 from contextlib import closing
 from copy import deepcopy
-import gzip
-import json
 import os
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
+from bridge.continuum import pilots
 from bridge.continuum.pilots import successors as s, reassessment
 from bridge.continuum.journal import Journal
 from bridge.registry import execute
-from verification.pilot_study import TRIAL, replay
 
 
 class LearningPrograms(TestCase):
@@ -40,7 +38,9 @@ class LearningPrograms(TestCase):
             s.evaluate(expr, dict.fromkeys(s.ATOMS, 3))
 
     def test_registered_parent_and_tie(self):
-        t = json.loads(gzip.decompress(TRIAL.read_bytes()))["evidence"]["result"]["training"]
+        with TemporaryDirectory() as folder, patch.dict(os.environ, EIC_STATE_DIR=folder), \
+                closing(Journal("local")) as j:
+            t = pilots.campaign(j, "parent", 1)["training"]
         self.assertEqual(s.acquire(t, s.statistics(t), "rank"), t["conditional"])
         tune = deepcopy(t)
         for attempt in tune["trials"]:
@@ -51,11 +51,8 @@ class LearningPrograms(TestCase):
 
     def test_three_resets_and_cascade(self):
         with TemporaryDirectory() as folder, patch.dict(os.environ, EIC_STATE_DIR=folder):
-            src = replay(json.loads(gzip.decompress(TRIAL.read_bytes()))["evidence"], current=True)
             with closing(Journal("local")) as j:
-                j.begin("pilots")
-                with j.commit(src):
-                    pass
+                src = pilots.campaign(j, "successors", 1)
             with closing(Journal("local")) as j:
                 r = s.experiment(j, src, "development-test")
                 self.assertTrue(r["complete"], r.get("error"))

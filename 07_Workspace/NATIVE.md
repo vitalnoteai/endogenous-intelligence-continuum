@@ -1,5 +1,7 @@
 # Fresh native experiments
 
+> **Kept as history.** EIC no longer follows this document. [What the system is now](README.md). Links into the old `verification` folder open the last version that held it.
+
 The [runner](bridge/continuum/native/panel.py) executes original software from the separately supplied 183,539,316-byte source ZIP. The ZIP and extracted packages remain off GitHub. The [Phase I registry](../06_Competitive_Validation/provenance/domain_smoke/execution_registry.csv) identifies 30 profiles in 28 packages. D02, D03 and D04 share an implementation.
 
 ## Run a fresh cycle
@@ -39,11 +41,11 @@ An early prototype scored 29 of 101 directions with 25 abstentions against 96 fo
 
 In the second cycle, both changes from the baseline correctly predicted a tie, on the D08 response-time percentile and D09 measured operating cost. The advantage did not repeat in the third cycle. Many observations are deterministic or correlated. These are predictions for another replication of the chosen contrasts within these same profiles. They do not establish a sustained advantage or general intelligence.
 
-The [verification file](verification/continuum/native-learning.json) records the seed draws, learned transition graphs, forecast seals, measurement digests and scores. With the source ZIP installed, run `python -B verification/native_learning.py` to repeat the three cycles in temporary memory. Only the seed draws and run lengths enter the controller. The check requires identical measured values and settings, learned procedures, predictions, scores and retention decisions. The deployed skill never reads this file.
+The [verification file](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/native-learning.json) records the seed draws, learned transition graphs, forecast seals, measurement digests and scores. With the source ZIP installed, run `python -B verification/native_learning.py` to repeat the three cycles in temporary memory. Only the seed draws and run lengths enter the controller. The check requires identical measured values and settings, learned procedures, predictions, scores and retention decisions. The deployed skill never reads this file.
 
 ### Separate two-cycle browser test
 
-A [second project](verification/continuum/native-series.json) ran two cycles automatically in one request, using the default three discovery rounds. Across 480 executions, both candidates fell short of repeating the last observation. The first scored 85 of 101 with one abstention against 94, and the second scored 89 of 101 against 90. EIC used the earlier observations in the second cycle and held both procedures out of use. These five cycles across two projects include examples of improvement, ties and regressions. Replay this second project with `python -B verification/native_learning.py --series --file verification/continuum/native-series.json`.
+A [second project](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/native-series.json) ran two cycles automatically in one request, using the default three discovery rounds. Across 480 executions, both candidates fell short of repeating the last observation. The first scored 85 of 101 with one abstention against 94, and the second scored 89 of 101 against 90. EIC used the earlier observations in the second cycle and held both procedures out of use. These five cycles across two projects include examples of improvement, ties and regressions. Replay this second project with `python -B verification/native_learning.py --series --file verification/continuum/native-series.json`.
 
 ## Run the source check
 
@@ -54,7 +56,7 @@ python -B verification/native_sources.py
 python -B verification/native_sources.py --seed 160875024509404
 ~~~
 
-The first command uses new random seeds. The second reproduces the [saved arm-order test](verification/continuum/native-order.json). All 30 reference/probe pairs ran twice, with the order reversed in a new process. All 101 selected endpoints in each arm matched the repeat at relative and absolute tolerance 1e−9. This checks order dependence for these seeds only. Optional `--save` accepts a new output file.
+The first command uses new random seeds. The second reproduces the [saved arm-order test](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/bd7b90ef355803872c13cf4861ae7a2cafc28184/07_Workspace/verification/continuum/native-order.json). All 30 reference/probe pairs ran twice, with the order reversed in a new process. All 101 selected endpoints in each arm matched the repeat at relative and absolute tolerance 1e−9. This checks order dependence for these seeds only. Optional `--save` accepts a new output file.
 
 The [worker](bridge/continuum/native/child.py) verifies the inner archive and kernel hashes, stages files in temporary directories and blocks network connections and child commands through Python audit events. These are trusted local Python programs. Process separation and audit events provide no OS sandbox. Each process handles one domain, with up to four processes at a time and a timeout of 480 seconds per worker.
 

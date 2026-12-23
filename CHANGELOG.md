@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- EIC is now one continuously operating system (`07_Workspace/bridge/eic/`). Every request enters one persistent state through `eic.request`, over the page, HTTP, MCP or Python. One controller weighs all available work on every pass, learns missing methods from examples, tests them on examples kept aside and with a second interpreter, applies them and returns to the request that needed them. Reported outcomes withdraw methods, change trust and retrain its judgement.
+- The page opens as a conversation. The individual skills remain in the search box.
+- Remove `07_Workspace/verification/` (1,829 files, 100 MB). Of its 266 scripts, 112 could not start without arguments nobody recorded, 64 failed, and the 90 that finished mostly compared stored results with themselves. They could not notice a fault in the running system, and several forbade any improvement by requiring identical bytes. What the skills had learned there now lives in a few small files under `bridge/continuum/learned/`, with samples under `bridge/continuum/samples/`. Tests that exercised the product were kept and rewritten to check behaviour. The last commit that holds the folder is `bd7b90e`.
+- Replace nine browser scripts with one, `tests/browser.js`, which runs the current page.
+- Mark the earlier planning documents as history. The system no longer reads or follows them.
 - BCSO-UBSRL RC-3.0 is now the canonical ontology release. RC-2.2 was released from frozen
   status by the owner on 2026-12-18 and is archived byte for byte in
   `08_BCSO_Class_Baseline/archive/RC-2.2/`, with its hash test, so the checksums published with

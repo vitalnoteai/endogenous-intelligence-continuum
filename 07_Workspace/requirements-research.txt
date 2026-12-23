@@ -1,2 +1,0 @@
--r requirements-native.txt
-mpmath==1.4.1

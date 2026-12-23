@@ -1,7 +1,6 @@
-"""Use the research engine on local measurements, or inspect frozen research decisions."""
+"""Find a formula for new measurements, or evaluate the ones found earlier."""
 from contextlib import closing
 import csv
-import hashlib
 import io
 import json
 import math
@@ -13,7 +12,7 @@ from ..kit.engine import need
 from .journal import Journal
 from .sources import Project
 
-STUDY = Path(__file__).resolve().parents[2]/"verification"/"p10"
+LEARNED = Path(__file__).resolve().parent/"learned"/"formulas.json"
 
 
 class Discovery(Project):
@@ -21,7 +20,7 @@ class Discovery(Project):
                        description="Enter a number to evaluate each approved formula in its range. "
                                    "Try 1 for all three. Leave blank for a CSV study.")
     csv_text: str = Field("", max_length=65536, title="Optional measurements",
-                          description="Leave blank for the reviewed formulas. To start a new investigation, "
+                          description="Leave blank for the formulas found earlier. To start a new investigation, "
                                       "supply 72–512 rows with header x,y or x,y,w and positive weights. "
                                       "Use distinct positive inputs.",
                           json_schema_extra={"accept":".csv"})
@@ -77,33 +76,14 @@ def empirical(text):
                 frontier=[dict(model=r["model"],error=r["evidence"]["error"]) for r in ledger["finalists"]])
 
 
-def published(folder=STUDY):
-    from .discovery.graph import cost
-    from verification.p10.report import compute
-    from cryptography.exceptions import InvalidSignature
-    need((folder/"report.json").is_file(),"Review bundle unavailable. Supply a CSV to run a local study.")
-    report = json.loads((folder/"report.json").read_bytes())
-    try:
-        need(compute(folder)==report,"The review summary changed. Reproduce the study.")
-    except (InvalidSignature,KeyError,OSError) as exc:
-        raise ValueError("The review evidence failed verification.") from exc
-    nominations = json.loads((folder/"nominations.json").read_bytes())
-    need(len(nominations)==len(report["trials"]), "Incomplete trial report.")
-    items = []
-    for n,r in zip(nominations,report["trials"],strict=True):
-        raw = (folder/n["proposal"]).read_bytes()
-        sha = hashlib.sha256(raw).hexdigest()
-        need(sha==n["sha256"]==r["source"] and r["id"]==n["field"]+str(n["attempt"]),
-             "The reviewed file changed. Run the full P10 replay.")
-        hypothesis = json.loads(raw)
-        need(cost(hypothesis["nodes"])==hypothesis["development"]["budget"], "Formula cost changed.")
-        items.append(dict(**r,hypothesis=hypothesis))
-    return items
+def found():
+    """Formulas EIC proposed earlier, with what independent numerical tests said about each."""
+    return json.loads(LEARNED.read_bytes())
 
 
 def kernels():
-    """Build binary64 callables from the verified graphs, once per study load."""
-    return _kernels(published())
+    """The accepted formulas as functions of an array."""
+    return _kernels(found())
 
 
 def _kernels(items):
@@ -147,11 +127,11 @@ def probe_items(items, value):
 def investigate(args):
     need(not (args.probe.strip() and args.csv_text.strip()),"Choose either a test input or measurements.")
     try:
-        studies = [empirical(args.csv_text)] if args.csv_text.strip() else published()
+        studies = [empirical(args.csv_text)] if args.csv_text.strip() else found()
         if args.probe.strip():
             probe_items(studies,args.probe)
     except ModuleNotFoundError:
-        raise ValueError("Install the scientific dependencies from requirements-native.txt.") from None
+        raise ValueError("Install the dependencies in requirements.txt.") from None
     for s in studies:
         s["equations"] = equations(s["hypothesis"]["nodes"])
     if args.csv_text.strip():
@@ -161,15 +141,14 @@ def investigate(args):
         state = s["status"]
     else:
         accepted = sum(s["status"]=="accepted" for s in studies)
-        summary = (f"Two AI reviewers accepted {accepted} of {len(studies)} submitted formulas. "
-                   "One further application stopped before submission.")
-        state = "reviewed"
+        summary = f"{accepted} of {len(studies)} formulas found earlier beat the best known alternative in independent tests."
+        state = "found earlier"
     with closing(Journal(args.project)) as journal:
         journal.begin("discovery",sources=[s["source"] for s in studies])
         for s in studies:
             journal.event("test-hypothesis",target=s["title"],model=s["hypothesis"]["model"],
                           predicted=s["hypothesis"]["predicted_upper"],result=s["status"],reason=s["reason"])
-        data = dict(type="discovery",target="Numerical research" if state=="reviewed" else "Local measurements",
+        data = dict(type="discovery",target="Local measurements" if args.csv_text.strip() else "Formulas found earlier",
                     state=state,studies=studies)
         with journal.commit(data):
             pass
@@ -179,5 +158,5 @@ def investigate(args):
 
 
 SKILLS = [Skill("eic.discover","Investigate a formula",
-                "Inspect numerical research and failed tests, or fit and challenge a formula on new measurements.",
+                "Fit and challenge a formula on new measurements, or evaluate the ones found earlier.",
                 ["Discover","Invent","Validate"],Discovery,investigate,persistent=True)]

@@ -1,9 +1,0 @@
-# Testing when to withhold a retry
-
-The [previous experiment](GUARD.md) preserved all 46 initial successes and recovered eight more in 128 new trials. It introduced 15 incorrect answers. The simple retry introduced 12. EIC rejected its proposed switch and kept the first search available. No additional trials of that proposal will be used to change the result.
-
-The 128 trials are now training data for a different question. Can EIC decide when to release an answer after an initial abstention? The engineer added a voting operation. It groups programs by agreement on all query outputs. A tie always withholds the answer. The learner can require different programs to agree, or accept the same program found by multiple searches. A shared engine can lead the searches to repeat the same error.
-
-EIC tests groups of two or three rankings from its learning history. For each group it varies the required vote count and the number of distinct expressions. It selects the group and rule maximizing correct additions minus incorrect additions on retired data. Ties prefer fewer errors, then less work. Save the [proposal](agreement_proposal.json) and [new seed](agreement_seed.json) before confirmation. No official trial cases or model data enter training.
-
-Use a new stream of 192 tasks. Report the original first search, a plurality vote and the selected agreement rule. The last two see identical candidate answers at equal work. Answers from the first search stand. Require more correct additions than wrong additions, fewer new errors than plurality and a strictly higher value for correct additions minus incorrect additions. Reject any loss of a first-stage success. This is an optional local method and cannot qualify P11 or override the independent reviews. End this series with the registered outcome.

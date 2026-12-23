@@ -1,0 +1,1037 @@
+[
+ {
+  "id": "A1",
+  "title": "Galaxy photometry",
+  "status": "rejected",
+  "reason": "Insufficient improvement against the strongest eligible comparison.",
+  "metrics": [
+   {
+    "measure": "Sérsic constant",
+    "peak": 5.253670564370041e-09,
+    "best": 8.88312910097425e-09,
+    "rival": "prior_A_Lyon_A_residual_rel_5_5",
+    "factor": 1.6903303436757104
+   },
+   {
+    "measure": "Half-light radius",
+    "peak": 4.995309192692835e-09,
+    "best": 1.797503277275553e-09,
+    "rival": "prior_A_Lyon_A_residual_radius_5_5",
+    "factor": 0.3595660732732397
+   }
+  ],
+  "points": 198813,
+  "source": "086ddf4a96c507ef8f3fae905e7e46a69701f30843b6f1f36c2ac9debabc45c1",
+  "hypothesis": {
+   "development": {
+    "answer": 0.020754246473502675,
+    "budget": {
+     "constants": 12,
+     "divides": 1,
+     "ops": 24,
+     "roots": 0,
+     "trans": 0,
+     "unary": 0
+    },
+    "error": 5.2137972101560444e-09,
+    "input": 0.100010402470168,
+    "single": 1.8336171751820467e-05,
+    "target": 0.020754246365294243
+   },
+   "inferred": {},
+   "model": "1ab35c7b9948308955cbc97ec1bb06e8de5775b5ce20f048ae9ebfb37f0afb70",
+   "nodes": [
+    [
+     "x"
+    ],
+    [
+     "c",
+     0.17947474562776228
+    ],
+    [
+     "c",
+     -23.224210086608128
+    ],
+    [
+     "c",
+     707.2987150453725
+    ],
+    [
+     "c",
+     6280.228968551847
+    ],
+    [
+     "c",
+     18366.554602042164
+    ],
+    [
+     "c",
+     14600.75549367579
+    ],
+    [
+     "*",
+     0,
+     6
+    ],
+    [
+     "+",
+     5,
+     7
+    ],
+    [
+     "*",
+     0,
+     8
+    ],
+    [
+     "+",
+     4,
+     9
+    ],
+    [
+     "*",
+     0,
+     10
+    ],
+    [
+     "+",
+     3,
+     11
+    ],
+    [
+     "*",
+     0,
+     12
+    ],
+    [
+     "+",
+     2,
+     13
+    ],
+    [
+     "*",
+     0,
+     14
+    ],
+    [
+     "+",
+     1,
+     15
+    ],
+    [
+     "c",
+     1.0
+    ],
+    [
+     "c",
+     22.324688182683772
+    ],
+    [
+     "c",
+     863.4643133907493
+    ],
+    [
+     "c",
+     5962.681252427788
+    ],
+    [
+     "c",
+     15955.93999118112
+    ],
+    [
+     "c",
+     12277.723038487171
+    ],
+    [
+     "*",
+     0,
+     22
+    ],
+    [
+     "+",
+     21,
+     23
+    ],
+    [
+     "*",
+     0,
+     24
+    ],
+    [
+     "+",
+     20,
+     25
+    ],
+    [
+     "*",
+     0,
+     26
+    ],
+    [
+     "+",
+     19,
+     27
+    ],
+    [
+     "*",
+     0,
+     28
+    ],
+    [
+     "+",
+     18,
+     29
+    ],
+    [
+     "*",
+     0,
+     30
+    ],
+    [
+     "+",
+     17,
+     31
+    ],
+    [
+     "/",
+     16,
+     32
+    ],
+    [
+     "*",
+     33,
+     33
+    ],
+    [
+     "*",
+     34,
+     34
+    ],
+    [
+     "*",
+     0,
+     35
+    ]
+   ],
+   "predicted_upper": 5.319073154359165e-09,
+   "reject": "Reject on missed margin, invalid shape, broken budget, known form or failed replication.",
+   "test": "Maximum weighted absolute residual on unseen points, including refined local extrema."
+  }
+ },
+ {
+  "id": "B1",
+  "title": "Polymer mechanics",
+  "status": "rejected",
+  "reason": "Numerical improvement recovers the known two-pole residual and a conventional constrained rational fit. Originality veto.",
+  "metrics": [
+   {
+    "measure": "Relative force",
+    "peak": 9.152320735116417e-07,
+    "best": 8.371119944588777e-06,
+    "rival": "prior_B_odd_2_6",
+    "factor": 9.146434047088986
+   }
+  ],
+  "points": 133228,
+  "source": "413b5b17bc769ee2de53af42854675586ea01e12feb288c9832843b410dfc3b2",
+  "hypothesis": {
+   "development": {
+    "answer": 26.526568012480553,
+    "budget": {
+     "constants": 10,
+     "divides": 2,
+     "ops": 22,
+     "roots": 0,
+     "trans": 0,
+     "unary": 0
+    },
+    "error": 9.152299422497595e-07,
+    "input": 0.9623019802524184,
+    "single": 0.013105437471621224,
+    "target": 26.526592290412083
+   },
+   "inferred": {
+    "boundary": 1.0,
+    "residue": 1.0,
+    "slope": 3.0
+   },
+   "model": "60c635040a4e6fac42e505d06ae7fa17946d786160a1a91b60ea957d02e15cb2",
+   "nodes": [
+    [
+     "x"
+    ],
+    [
+     "c",
+     2.0
+    ],
+    [
+     "c",
+     1.0
+    ],
+    [
+     "*",
+     0,
+     0
+    ],
+    [
+     "-",
+     2,
+     3
+    ],
+    [
+     "/",
+     1,
+     4
+    ],
+    [
+     "c",
+     -3.6311070115380035
+    ],
+    [
+     "c",
+     5.228791755181698
+    ],
+    [
+     "c",
+     -3.448182386673947
+    ],
+    [
+     "c",
+     0.9205480337641557
+    ],
+    [
+     "*",
+     3,
+     9
+    ],
+    [
+     "+",
+     8,
+     10
+    ],
+    [
+     "*",
+     3,
+     11
+    ],
+    [
+     "+",
+     7,
+     12
+    ],
+    [
+     "*",
+     3,
+     13
+    ],
+    [
+     "+",
+     6,
+     14
+    ],
+    [
+     "*",
+     3,
+     15
+    ],
+    [
+     "+",
+     2,
+     16
+    ],
+    [
+     "c",
+     -3.4310660324783386
+    ],
+    [
+     "c",
+     4.843960045797945
+    ],
+    [
+     "c",
+     -3.2645846074051175
+    ],
+    [
+     "c",
+     0.9917195844042279
+    ],
+    [
+     "*",
+     3,
+     21
+    ],
+    [
+     "+",
+     20,
+     22
+    ],
+    [
+     "*",
+     3,
+     23
+    ],
+    [
+     "+",
+     19,
+     24
+    ],
+    [
+     "*",
+     3,
+     25
+    ],
+    [
+     "+",
+     18,
+     26
+    ],
+    [
+     "*",
+     3,
+     27
+    ],
+    [
+     "+",
+     2,
+     28
+    ],
+    [
+     "/",
+     17,
+     29
+    ],
+    [
+     "+",
+     5,
+     30
+    ],
+    [
+     "*",
+     0,
+     31
+    ]
+   ],
+   "predicted_upper": 9.335355410947548e-07,
+   "reject": "Reject on missed margin, invalid shape, broken budget, known form or failed replication.",
+   "test": "Maximum weighted absolute residual on unseen points, including refined local extrema."
+  }
+ },
+ {
+  "id": "C1",
+  "title": "GELU inference",
+  "status": "accepted",
+  "reason": "GELU from −8 to 8. Absolute forward error only. Relative accuracy degrades in the negative tail.",
+  "metrics": [
+   {
+    "measure": "Absolute output",
+    "peak": 5.6093329994788554e-08,
+    "best": 1.4573702486475604e-07,
+    "rival": "prior_C_Hastings_5_5",
+    "factor": 2.5980526887173023
+   }
+  ],
+  "points": 135277,
+  "source": "c4276c007f108da467096d06d062403f2a07c5bc5d6baed4d082027c6053fcce",
+  "hypothesis": {
+   "development": {
+    "answer": 1.4537050000334637,
+    "budget": {
+     "constants": 9,
+     "divides": 1,
+     "ops": 22,
+     "roots": 1,
+     "trans": 0,
+     "unary": 1
+    },
+    "error": 5.609327424771493e-08,
+    "input": 1.547858380693424,
+    "single": 6.058743240444642e-07,
+    "target": 1.4537049439401895
+   },
+   "inferred": {
+    "odd": 0.5
+   },
+   "model": "02013a79f8e84bb758a0f3ed4b81ec81136c2b21488222d72d92deaf74cd6aa9",
+   "nodes": [
+    [
+     "c",
+     0.5
+    ],
+    [
+     "x"
+    ],
+    [
+     "*",
+     1,
+     1
+    ],
+    [
+     "sqrt",
+     2
+    ],
+    [
+     "c",
+     0.9999994509172969
+    ],
+    [
+     "c",
+     -0.11728078717404179
+    ],
+    [
+     "*",
+     3,
+     5
+    ],
+    [
+     "+",
+     4,
+     6
+    ],
+    [
+     "c",
+     1.0
+    ],
+    [
+     "c",
+     -0.017551563576664993
+    ],
+    [
+     "c",
+     0.03308753772805236
+    ],
+    [
+     "c",
+     0.0033942263061274122
+    ],
+    [
+     "c",
+     -0.00015549016622350376
+    ],
+    [
+     "c",
+     0.00013742391285256282
+    ],
+    [
+     "*",
+     3,
+     13
+    ],
+    [
+     "+",
+     12,
+     14
+    ],
+    [
+     "*",
+     3,
+     15
+    ],
+    [
+     "+",
+     11,
+     16
+    ],
+    [
+     "*",
+     3,
+     17
+    ],
+    [
+     "+",
+     10,
+     18
+    ],
+    [
+     "*",
+     3,
+     19
+    ],
+    [
+     "+",
+     9,
+     20
+    ],
+    [
+     "*",
+     3,
+     21
+    ],
+    [
+     "+",
+     8,
+     22
+    ],
+    [
+     "/",
+     7,
+     23
+    ],
+    [
+     "*",
+     24,
+     24
+    ],
+    [
+     "*",
+     25,
+     25
+    ],
+    [
+     "*",
+     26,
+     26
+    ],
+    [
+     "*",
+     3,
+     27
+    ],
+    [
+     "-",
+     3,
+     28
+    ],
+    [
+     "+",
+     1,
+     29
+    ],
+    [
+     "*",
+     0,
+     30
+    ]
+   ],
+   "predicted_upper": 5.7216139732669234e-08,
+   "reject": "Reject on missed margin, invalid shape, broken budget, known form or failed replication.",
+   "test": "Maximum weighted absolute residual on unseen points, including refined local extrema."
+  }
+ },
+ {
+  "id": "A2",
+  "title": "Galaxy photometry",
+  "status": "accepted",
+  "reason": "Sérsic index from 0.1 to 10. Use double precision. Single-precision radius error increased.",
+  "metrics": [
+   {
+    "measure": "Sérsic constant",
+    "peak": 3.8512067998548426e-10,
+    "best": 5.253670564370041e-09,
+    "rival": "prior_retired_A1",
+    "factor": 13.603701735342195
+   },
+   {
+    "measure": "Half-light radius",
+    "peak": 3.89943374190042e-10,
+    "best": 1.797503277275553e-09,
+    "rival": "prior_A_Lyon_A_residual_radius_5_5",
+    "factor": 4.595303043561118
+   }
+  ],
+  "points": 198837,
+  "source": "8cb02c39ec17b24bdf906bb1c5dfc63bbb8dc76a23534d0af5f4b19ed78d72a4",
+  "hypothesis": {
+   "development": {
+    "answer": 19.66559225142033,
+    "budget": {
+     "constants": 12,
+     "divides": 2,
+     "ops": 26,
+     "roots": 0,
+     "trans": 0,
+     "unary": 0
+    },
+    "error": 3.892955686494854e-10,
+    "input": 9.99895986118333,
+    "single": 5.07033929248384e-06,
+    "target": 19.66559225218598
+   },
+   "inferred": {},
+   "model": "aab7845f1af76cd3613b9c8c8004d9bf4837b8eb5c5a302522620a6dd39a2185",
+   "nodes": [
+    [
+     "x"
+    ],
+    [
+     "c",
+     0.15867139166377284
+    ],
+    [
+     "+",
+     0,
+     1
+    ],
+    [
+     "c",
+     0.18869314776708399
+    ],
+    [
+     "/",
+     1,
+     0
+    ],
+    [
+     "c",
+     0.7339362360896021
+    ],
+    [
+     "c",
+     1.305753519452104
+    ],
+    [
+     "*",
+     4,
+     6
+    ],
+    [
+     "+",
+     5,
+     7
+    ],
+    [
+     "*",
+     4,
+     8
+    ],
+    [
+     "+",
+     3,
+     9
+    ],
+    [
+     "c",
+     0.6984988466193872
+    ],
+    [
+     "c",
+     1.4294756030422076
+    ],
+    [
+     "c",
+     0.6336419616201014
+    ],
+    [
+     "c",
+     0.13991925293199534
+    ],
+    [
+     "c",
+     0.03965520468402912
+    ],
+    [
+     "c",
+     0.0011504953804026257
+    ],
+    [
+     "c",
+     0.0006743943568909931
+    ],
+    [
+     "c",
+     4.925502187819853e-05
+    ],
+    [
+     "*",
+     4,
+     18
+    ],
+    [
+     "+",
+     17,
+     19
+    ],
+    [
+     "*",
+     4,
+     20
+    ],
+    [
+     "+",
+     16,
+     21
+    ],
+    [
+     "*",
+     4,
+     22
+    ],
+    [
+     "+",
+     15,
+     23
+    ],
+    [
+     "*",
+     4,
+     24
+    ],
+    [
+     "+",
+     14,
+     25
+    ],
+    [
+     "*",
+     4,
+     26
+    ],
+    [
+     "+",
+     13,
+     27
+    ],
+    [
+     "*",
+     4,
+     28
+    ],
+    [
+     "+",
+     12,
+     29
+    ],
+    [
+     "*",
+     4,
+     30
+    ],
+    [
+     "+",
+     11,
+     31
+    ],
+    [
+     "*",
+     4,
+     32
+    ],
+    [
+     "+",
+     1,
+     33
+    ],
+    [
+     "/",
+     10,
+     34
+    ],
+    [
+     "*",
+     35,
+     35
+    ],
+    [
+     "*",
+     36,
+     36
+    ],
+    [
+     "*",
+     2,
+     37
+    ]
+   ],
+   "predicted_upper": 3.980814800224751e-10,
+   "reject": "Reject on missed margin, invalid shape, broken budget, known form or failed replication.",
+   "test": "Maximum weighted absolute residual on unseen points, including refined local extrema."
+  }
+ },
+ {
+  "id": "E1",
+  "title": "Coastal waves",
+  "status": "accepted",
+  "reason": "Dimensionless frequency from 0.0001 to 2π. Use double precision. Single-precision error increased.",
+  "metrics": [
+   {
+    "measure": "Relative wavenumber",
+    "peak": 2.7215969531914192e-08,
+    "best": 1.520934636305628e-07,
+    "rival": "prior_E_Hunt_3_6",
+    "factor": 5.588148359141217
+   }
+  ],
+  "points": 198766,
+  "source": "3999405640a5e4c5dd411e6b7e05011835d8aea7a0ea5bec6ff0fc4fd23f0bf6",
+  "hypothesis": {
+   "development": {
+    "answer": 2.5270505044837734,
+    "budget": {
+     "constants": 10,
+     "divides": 1,
+     "ops": 23,
+     "roots": 1,
+     "trans": 0,
+     "unary": 1
+    },
+    "error": 2.7215906462794973e-08,
+    "input": 2.494994349985276,
+    "single": 3.351272373979438e-07,
+    "target": 2.5270505732597455
+   },
+   "inferred": {},
+   "model": "e9e01c10b94379e66c9339a1cc4e0b81ad21e26b8ea4cf709edc12ac17205413",
+   "nodes": [
+    [
+     "x"
+    ],
+    [
+     "c",
+     -134.37626432299396
+    ],
+    [
+     "c",
+     53.7984560067351
+    ],
+    [
+     "c",
+     -16.802746323802605
+    ],
+    [
+     "+",
+     3,
+     0
+    ],
+    [
+     "*",
+     0,
+     4
+    ],
+    [
+     "+",
+     2,
+     5
+    ],
+    [
+     "*",
+     0,
+     6
+    ],
+    [
+     "+",
+     1,
+     7
+    ],
+    [
+     "c",
+     -134.37626248447387
+    ],
+    [
+     "c",
+     31.40228669728709
+    ],
+    [
+     "c",
+     -14.180541182621878
+    ],
+    [
+     "c",
+     -0.8737718088011107
+    ],
+    [
+     "c",
+     -0.28858630156946147
+    ],
+    [
+     "c",
+     -0.06773449936652952
+    ],
+    [
+     "c",
+     -0.0058456126359305504
+    ],
+    [
+     "*",
+     0,
+     15
+    ],
+    [
+     "+",
+     14,
+     16
+    ],
+    [
+     "*",
+     0,
+     17
+    ],
+    [
+     "+",
+     13,
+     18
+    ],
+    [
+     "*",
+     0,
+     19
+    ],
+    [
+     "+",
+     12,
+     20
+    ],
+    [
+     "*",
+     0,
+     21
+    ],
+    [
+     "+",
+     11,
+     22
+    ],
+    [
+     "*",
+     0,
+     23
+    ],
+    [
+     "+",
+     10,
+     24
+    ],
+    [
+     "*",
+     0,
+     25
+    ],
+    [
+     "+",
+     9,
+     26
+    ],
+    [
+     "/",
+     8,
+     27
+    ],
+    [
+     "*",
+     28,
+     28
+    ],
+    [
+     "*",
+     29,
+     29
+    ],
+    [
+     "+",
+     0,
+     30
+    ],
+    [
+     "*",
+     0,
+     31
+    ],
+    [
+     "sqrt",
+     32
+    ]
+   ],
+   "predicted_upper": 2.7761224592050875e-08,
+   "reject": "Reject on missed margin, invalid shape, broken budget, known form or failed replication.",
+   "test": "Maximum weighted absolute residual on unseen points, including refined local extrema."
+  }
+ }
+]
