@@ -114,6 +114,8 @@ Rules compete by total length: the rule itself, plus what it costs to spell out 
 
 [evaluate.py](evaluation/evaluate.py) never imports EIC. It holds conversations over HTTP the way a person would, with tasks and scoring from [reasoning-gym](https://github.com/open-thought/reasoning-gym), which knows nothing about EIC. The [split](evaluation/split.json) keeps 53 kinds of task that were never used while building. The [protocol](evaluation/README.md) fixes the questions and pass marks beforehand, and [ASSURANCE.md](evaluation/ASSURANCE.md) lists every requirement with the tests and measurements behind it.
 
+The test ran once, on 23 December 2026. EIC solved 6 of the 53 kinds completely and got 19% of all new questions right. Copying the most similar example or giving the commonest answer gets 11%, and the lead was too small and too uneven to pass the mark. So it has not been shown that EIC learns kinds of request it was never prepared for. All 95 answers it called tested were right, but they came from only five kinds. [REPORT.md](REPORT.md) says what this means and what caused it.
+
 ```bash
 python -m unittest discover -s tests -p "test_*.py"
 ```

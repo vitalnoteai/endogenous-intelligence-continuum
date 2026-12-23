@@ -92,3 +92,9 @@ python evaluation/assurance.py
 ```
 
 The last one runs every test that a requirement rests on, works the eight answers out again from the runs themselves and writes [ASSURANCE.md](ASSURANCE.md).
+
+## After the run
+
+The held-out kinds were run on 23 December 2026, with the code and protocol of commit `9c617aa`. [REPORT.md](../REPORT.md) gives the results.
+
+One fault of the runner came to light. For five of the 53 kinds (`boxnet`, `graph_color`, `propositional_logic`, `rubiks_cube` and `rush_hour`) the package can score an answer but gives no model answer. The runner leaves out questions without one, so it had nothing to ask, and these sessions broke off before EIC heard a word. They count as the worst case, as the rule above demands, and nothing about the rule was changed afterwards. The report also gives the numbers without them. The next protocol has to check that every kind has model answers, which can be done without looking at a question.
