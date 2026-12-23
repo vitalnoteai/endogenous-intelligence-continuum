@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 import analyse  # noqa: E402
 import evaluate  # noqa: E402
 import seed as seeds  # noqa: E402
+from bridge.registry import SKILLS  # noqa: E402
 
 
 class Sheet:
@@ -44,6 +45,7 @@ class Stand:
         return self.after if self.told else self.before
 
     def post(self, url, body, timeout, skill="eic.request"):
+        SKILLS[skill].inputs.model_validate(body)       # whatever EIC would refuse, its stand-ins refuse
         if skill == "eic.state":
             return {"started from": "none", "requests": {"open": 0}, "examples": 0}
         self.log.append(body)
@@ -52,7 +54,7 @@ class Stand:
         if "outcome" in body:
             self.told += not body["outcome"]["correct"]
             return self.view(body["regarding"], status="refuted")
-        rid = body.get("regarding") or str(len(self.log))
+        rid = body.get("regarding") or f"{len(self.log):032x}"
         text = self.asked.setdefault(rid, body.get("request"))
         self.shown += len(body.get("examples", ()))
         if self.shown < self.needs:
@@ -112,6 +114,16 @@ class Runner(unittest.TestCase):
         self.assertEqual([{n for _, n in order[i:i + 20]} for i in (0, 20, 40)], [{0}, {0}, {20}])
         self.assertEqual(result["alone"]["right"], result["before"]["right"])
         self.assertGreater(result["after"]["right"], result["alone"]["right"])
+
+    def test_being_told_is_compared_with_as_much_time_alone_after_a_run_in(self):
+        """Work under way when the first answers were given would otherwise count as what time alone does, and hide what being told does."""
+        stand, order = Stand(0.4, 0.9), []
+        with patch.object(evaluate.time, "sleep", lambda s: stand.log.append({"slept": s})):
+            run(stand)
+        for body in stand.log[2:]:
+            step = "alone" if "slept" in body else "told" if "outcome" in body else "asked"
+            order += [step] if order[-1:] != [step] else []
+        self.assertEqual(order, ["asked", "alone", "asked", "alone", "asked", "told", "alone", "asked"])
 
     def test_right_answers_are_reported_as_well_as_wrong_ones(self):
         """Told only of mistakes, EIC would learn to trust itself less than it deserves."""
@@ -183,6 +195,14 @@ class Runner(unittest.TestCase):
             self.assertFalse(any(name in place for name in names for place in seen[-1]))
             self.assertTrue(all(s["start"] == {"started from": "none", "requests met": 0, "examples known": 0} for s in held["sessions"]))
         self.assertEqual([len(s) for s in seen], [6, 1])
+
+    def test_a_project_that_is_refused_stops_the_evaluation_before_it_begins(self):
+        """It once counted against EIC: every session of the blank condition would have failed, and experience would have looked like a wonder."""
+        with TemporaryDirectory() as folder, patch.object(evaluate, "post", lambda *a, **k: Stand(1.0).post(*a, **k)), patch.object(evaluate, "tasks", rows), patch("builtins.print"), \
+             patch.object(sys, "argv", ["evaluate.py", "--families", "a", "b", "--out", f"{folder}/x.json", "--project", "no such name", "--apart", "--commit", "x"]):
+            with self.assertRaises(ValueError):
+                evaluate.main()
+            self.assertFalse(Path(f"{folder}/x.json").exists())
 
 
 class Seeds(unittest.TestCase):

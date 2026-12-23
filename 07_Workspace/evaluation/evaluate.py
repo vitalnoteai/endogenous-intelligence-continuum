@@ -127,9 +127,10 @@ def session(family, a, project=None):
             out["fresh"] = score(fresh, ids)
             faulty = a.outcomes and second and out["fresh"]["right"] < len(fresh)
             if faulty:
-                # The yardstick is a second set of requests, never spoken about. It is asked three times: at first, after EIC
-                # was left alone for a while, and after it was told about the first set and left alone for just as long.
-                # Whatever time and a second look do by themselves shows between the first two.
+                # The yardstick is a second set of requests, never spoken about. It is asked three times: after a run-in in which
+                # work still under way can end, after EIC was left alone for as long again, and after it was told about the first
+                # set and left alone once more. Whatever time and a second look do by themselves shows between the first two.
+                time.sleep(a.reflect)
                 out["before"] = score(second)
                 time.sleep(a.reflect)
                 out["alone"] = score(second)
@@ -240,8 +241,8 @@ def main():
     split = json.loads((HERE / "split.json").read_text())
     families = a.families or split[a.split]
     random.Random(a.seed).shuffle(families)
-    place = {f: f"{a.project} {i}" if a.apart else a.project for i, f in enumerate(families, 1)}       # numbered, because a name would tell EIC what is coming
-    start = {**standing(a.url, a.project), "at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
+    place = {f: f"{a.project}-{i}" if a.apart else a.project for i, f in enumerate(families, 1)}       # numbered, because a name would tell EIC what is coming
+    start = {**standing(a.url, place[families[-1]]), "at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}      # a project EIC refuses is this program's fault: stop before anything has begun
     record = Record(a.out, {**{k: v for k, v in vars(a).items() if k not in ("out", "show")}, "reasoning-gym": gym()}, start)
 
     def go(family):
