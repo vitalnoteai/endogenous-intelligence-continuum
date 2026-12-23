@@ -17,11 +17,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from xml.etree.ElementTree import fromstring
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 import analyse  # noqa: E402
 import assurance  # noqa: E402
 import evaluate  # noqa: E402
+import figure  # noqa: E402
 import seed as seeds  # noqa: E402
 from bridge.eic.values import pack  # noqa: E402
 from bridge.registry import SKILLS  # noqa: E402
@@ -358,6 +360,15 @@ class Analysis(unittest.TestCase):
         self.assertFalse(find(ready + [kind(f"none{i}", 0) for i in range(12)])["discovery"]["supported"])
         found = find(ready + [{**kind(f"made{i}", 20), "steps": 5} for i in range(12)])["discovery"]
         self.assertEqual((found["supported"], found["kinds with a method of one step"]), (True, 12))
+
+    def test_the_figure_shows_every_kind_also_those_without_an_answer(self):
+        run = {"sessions": [kind("well_known", 20), {**kind("half_known", 9), "copying": 0.6}, {**kind("beyond_it", 0), "fresh": None}]}
+        rows = figure.shares(run)
+        self.assertEqual([(name, right) for name, right, _ in rows], [("well_known", 1.0), ("half_known", 0.45), ("beyond_it", 0.0)])
+        self.assertEqual(rows[1][2], 0.6)
+        drawn = fromstring(figure.draw(rows, "Three <kinds>"))
+        said = ["".join(e.itertext()) for e in drawn.iter() if e.tag.endswith("text")]
+        self.assertTrue({"well known", "half known", "beyond it", "Three <kinds>"} <= set(said), said)
 
     def test_what_the_other_run_lost_is_no_gain(self):
         """Fifteen sessions of the blank run broke off. They counted as nothing right, and experience seemed to have helped in every one of them."""

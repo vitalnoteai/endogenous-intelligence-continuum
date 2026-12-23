@@ -41,7 +41,7 @@ A kind of request is the unit of evidence, because twenty answers from one metho
 | After it is told which answers were right and wrong, does it do better on other requests of the same kind? | p < 0.05 across the kinds where it had made mistakes, for the gain after being told against the gain in the same time without (trained) |
 | Once it has a method, are later requests answered at once and without new teaching? | At least 90% answered within 2 seconds and without asking to be shown more, over every kind it answered without being pushed, and at least ten of them (trained) |
 
-EIC calls an answer tested from a confidence of 80% on, so 80% is what the word has to be worth. How sure one can be of that depends on the number of kinds, not of answers. Seventeen kinds without a single wrong one are needed to rule out anything lower, and fourteen are not enough. The development kinds gave fourteen. So this question may well be missed without one wrong answer, and then the honest reading is that 53 kinds were too few to tell.
+EIC calls an answer tested from a confidence of 80% on, so 80% is what the word has to be worth. How sure one can be of that depends on the number of kinds, not of answers. Seventeen kinds without a single wrong one are needed to rule out anything lower, and fourteen are not enough. The development kinds gave fourteen in most runs and seventeen in the last. So this question may well be missed without one wrong answer, and then the honest reading is that 53 kinds were too few to tell.
 
 A question that misses its mark is reported as missed. Nothing is run twice to get a better number, and nothing in EIC is changed because of what the held-out kinds show. The runner refuses to repeat a kind: if it is cut off, the kinds in progress count as failed and it goes on with the rest.
 
@@ -81,6 +81,10 @@ Then the results are worked out:
 
 ```bash
 python evaluation/analyse.py evaluation/results --out evaluation/results/analysis.json
+```
+
+```bash
+python evaluation/figure.py evaluation/results/trained.json --out evaluation/results/kinds.svg
 ```
 
 ```bash
