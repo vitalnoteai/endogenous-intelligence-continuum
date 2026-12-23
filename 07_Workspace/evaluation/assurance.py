@@ -62,7 +62,7 @@ STANDARDS = {
         "[Text of chapter 3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=Chapter3).", [
         ("3.2.2 Stakeholder expectations", "The brief, quoted line by line in the first table", ["#requirements"], ""),
         ("3.2.3 Technical requirements", "Each line of the brief is tied to tests or measurements with a pass mark", ["#requirements"], ""),
-        ("3.2.4 Logical decomposition", "Seventeen functions and twenty-eight dependencies in `bridge/eic/field.py`", [FIELD + "the_diagram"], "Nineteen of the twenty-eight dependencies are a reconstruction, because the manuscript does not list them."),
+        ("3.2.4 Logical decomposition", "Seventeen functions and twenty-eight dependencies in `bridge/eic/field.py`, drawn in the guide", [FIELD + "the_diagram", FIELD + "the_guide_draws"], "Nineteen of the twenty-eight dependencies are a reconstruction, because the manuscript does not list them."),
         ("3.2.5 Design solution", "`07_Workspace/README.md` describes the design; the code is its definition", ["!design_described"], ""),
         ("3.2.6 Product implementation", "`bridge/eic/`", [SECOND], ""),
         ("3.2.7 Product integration", "One registry entry serves the page, HTTP and models", [DOOR + "both_entries_are_offered_everywhere", SKILLS, "test_mcp.StdioTests.test_"], ""),

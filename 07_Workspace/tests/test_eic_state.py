@@ -5,6 +5,7 @@ Run from 07_Workspace with python -m unittest discover -s tests -p test_eic_stat
 import ast
 import os
 import random
+import re
 import sqlite3
 import unittest
 from decimal import Decimal as D
@@ -279,6 +280,13 @@ class Functions(unittest.TestCase):
     def test_the_diagram_has_seventeen_functions_and_twenty_eight_dependencies(self):
         self.assertEqual((len(FUNCTIONS), len(set(EDGES)), len(STATED) + len(SUPPOSED)), (17, 28, 28))
         self.assertTrue(all(a in FUNCTIONS and b in FUNCTIONS and a != b for a, b in EDGES))
+
+    def test_the_guide_draws_the_dependencies_the_code_has(self):
+        guide = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+        drawn = next(part for part in guide.split("```mermaid")[1:] if "meta-learning" in part.split("```")[0]).split("```")[0]
+        name = dict(re.findall(r"^\s*(\w+)\[([^\]]+)\]$", drawn, re.M))
+        arrows = lambda kind: {(name[a], name[b]) for a, b in re.findall(rf"^\s*(\w+) {re.escape(kind)} (\w+)$", drawn, re.M)}
+        self.assertEqual((set(name.values()), arrows("-->"), arrows("-.->")), (set(FUNCTIONS), set(STATED), set(SUPPOSED)))
 
     def test_shortage_in_one_function_weakens_those_that_depend_on_it(self):
         well, short = Field().observe(self.healthy()), Field().observe(self.healthy(evidence=(0.2, 0.5, 2.0, 0.5, 0.0)))

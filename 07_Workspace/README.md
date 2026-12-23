@@ -18,6 +18,71 @@ Every request enters one [shared state](bridge/eic/state.py) that survives resta
 
 One [controller](bridge/eic/mind.py) runs continuously on that state. On every pass its functions propose work: read the request, look for a method, explore without learned habits, test a candidate, use another skill, answer, ask for evidence, recheck an old answer, practise, or retrain its own judgement. Each proposal is weighed by its learned chance of success, its cost and what the rest of the system needs, has to pass three gates (someone is not kept waiting, not too much is unproven at once, there is a way back), and is then compared with what really happened. No sequence of steps is written down anywhere.
 
+```mermaid
+flowchart TD
+    person([You, a program or a model]) -- request, examples, data, outcome --> state[(Shared state)]
+    state --> controller{<b>Anticipate and plan</b><br/>controller weighs all<br/>possible work}
+    controller --> observe[<b>Observe and explain</b><br/>recognise the kind,<br/>read its structure,<br/>name what is missing]
+    controller --> learn[<b>Learn and revise</b><br/>search, explore,<br/>adapt, practise,<br/>retune]
+    controller --> verify[<b>Restore and verify</b><br/>test, audit,<br/>recheck, withdraw]
+    controller --> deliver[<b>Deliver and assess</b><br/>answer, use a skill,<br/>ask]
+    observe & learn & verify & deliver --> compare[what happened, set against what was expected]
+    compare --> state
+    deliver -- answer or question --> person
+```
+
+The governing diagram of the [manuscript](../01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf) (Figure 2) names seventeen functions and twenty-eight dependencies between them. EIC measures how much each function is asked to do and how much it can, and lets a shortage in one weaken those that rely on it. That shifts what is worth doing next. The solid arrows are stated in the manuscript. The dotted ones are a reconstruction, because it gives their number and not the list. Every strength is a starting guess that experience revises.
+
+```mermaid
+flowchart TD
+    perception[perception]
+    memory[memory]
+    knowledge[knowledge]
+    reasoning[reasoning]
+    causal_model[causal model]
+    planning[planning]
+    learning[learning]
+    meta_learning[meta-learning]
+    verification[verification]
+    action_delivery[action delivery]
+    resources[resources]
+    coordination[coordination]
+    environment[environment]
+    recovery[recovery]
+    governance[governance]
+    care_infrastructure[care infrastructure]
+    evidence[evidence]
+    resources --> learning
+    resources --> verification
+    resources --> reasoning
+    evidence --> causal_model
+    evidence --> verification
+    care_infrastructure --> action_delivery
+    coordination --> action_delivery
+    recovery --> learning
+    recovery --> memory
+    perception -.-> evidence
+    perception -.-> reasoning
+    memory -.-> knowledge
+    memory -.-> perception
+    knowledge -.-> reasoning
+    knowledge -.-> planning
+    reasoning -.-> planning
+    reasoning -.-> knowledge
+    causal_model -.-> planning
+    planning -.-> coordination
+    learning -.-> knowledge
+    learning -.-> meta_learning
+    meta_learning -.-> learning
+    verification -.-> knowledge
+    verification -.-> governance
+    action_delivery -.-> environment
+    environment -.-> evidence
+    governance -.-> action_delivery
+    care_infrastructure -.-> resources
+```
+
+
 | Part | What it does |
 | --- | --- |
 | [pathway](bridge/eic/pathway.py) | The one door. It takes the request, examples, data, corrections and how long the person will wait |
