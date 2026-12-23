@@ -5,13 +5,14 @@ rows where it is known. `Space` builds expressions from short to long and keeps 
 behaviour; `Bank` finds the ones that meet a goal. `Numeric` does the same for arithmetic and conditions with arrays, far faster.
 """
 import hashlib
-from collections import Counter, OrderedDict
+from collections import Counter
 from decimal import Decimal
 from functools import lru_cache
 from heapq import heappop, heappush
-from itertools import islice
+from itertools import count, islice
 from math import log2
 from time import monotonic
+from weakref import WeakSet
 
 import numpy as np
 
@@ -19,7 +20,8 @@ from .language import FAULTS, FNS, OPS, Steps, Undefined, attempt, bits, build, 
 from .values import near, typeof, weight
 
 LONG = 1500
-MASS = 8_000_000        # stored items per bank; keeps one investigation within a few hundred megabytes
+MASS = 8_000_000        # stored items in one space
+ROOM = 80_000_000       # stored items in one process, about 800 megabytes
 
 
 LEAST = 10              # rows a search always looks at, however much each one says
@@ -196,7 +198,7 @@ class Space:
     def __init__(self, names, kinds, columns, consts, costs, prices, library, signatures, leaves=(), cap=250000):
         self.prices, self.library, self.signatures = prices, library, signatures
         self.levels, self.seen, self.level, self.total, self.cap = {}, {}, 0, 0, cap
-        self.tried, self.plan, self.mass, self.users = 0, None, 0, []
+        self.tried, self.plan, self.mass, self.users, self.used = 0, None, 0, [], 0
         self.work, self.late, self.filling = None, [], False        # what a time limit interrupted, and entries found by other means
         width = len(columns[0]) if columns else 1
         for n, column in zip(names, columns):
@@ -371,23 +373,44 @@ class Space:
 
 
 class Shelf:
-    """Explored spaces kept for reuse within one investigation, least recently used dropped first."""
+    """Explored spaces kept for reuse within one investigation.
 
-    def __init__(self, room=24_000_000, most=60):
-        self.held, self.room, self.most = OrderedDict(), room, most
+    All investigations in a process share one allowance. What has gone unused longest is dropped first,
+    whichever investigation it belongs to, and is explored again if anyone still needs it.
+    """
+    every, clock = WeakSet(), count()
+
+    def __init__(self):
+        self.held = {}
+        Shelf.every.add(self)
 
     def take(self, key, make):
         space = self.held.get(key)
         if space is None:
             space = self.held[key] = make()
-        else:
-            self.held.move_to_end(key)
-        while len(self.held) > self.most or len(self.held) > 4 and sum(s.mass for s in self.held.values()) > self.room:
-            _, old = self.held.popitem(last=False)
-            for bank in old.users:
-                bank.space = None           # it is explored again if anyone still needs it
-            old.users = []
+        space.used = next(Shelf.clock)
+        self.trim()
         return space
+
+    @staticmethod
+    def trim(most=400):
+        spaces = [(s.used, s.mass, shelf, key) for shelf in list(Shelf.every) for key, s in shelf.held.items()]
+        mass, number = sum(s[1] for s in spaces), len(spaces)
+        if mass <= ROOM and number <= most:
+            return
+        for _, size, shelf, key in sorted(spaces, key=lambda s: s[0])[:-4]:
+            old = shelf.held.pop(key)
+            for bank in old.users:
+                bank.space = None
+            old.users = []
+            mass, number = mass - size, number - 1
+            if mass <= 0.9 * ROOM and number <= 0.9 * most:
+                return
+
+    def clear(self):
+        for space in self.held.values():
+            space.users = []
+        self.held.clear()
 
 
 class Bank:
@@ -430,8 +453,12 @@ class Bank:
     full = property(lambda self: self.open().full)
 
     def grow(self, deadline, top=26):
-        done = self.open().grow(deadline, top)
+        space = self.open()
+        before, space.used = space.mass, next(Shelf.clock)
+        done = space.grow(deadline, top)
         self.compare()
+        if self.shelf is not None and space.mass > before + 20000:
+            self.shelf.trim()
         return done
 
     def add(self, kind, price, values, expr):

@@ -56,11 +56,13 @@ class Request(Inputs):
     project: str = PROJECT
     request: str | None = Field(default=None, max_length=60000, title="What do you need?", description="Write the request in your own words, with whatever facts it depends on.")
     examples: list[Example] = Field(default_factory=list, max_length=400, description="Worked examples of the same kind of request, if you have any.")
-    data: dict[str, JsonValue] | None = Field(default=None, description="Structured data the request refers to.")
+    data: dict[str, JsonValue] | None = Field(default=None, description="Structured data the request refers to, or that a skill asked for.")
     regarding: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$", title="Earlier request", description="The id of an earlier request, to look at it again, answer its question or report what happened.")
     outcome: Outcome | None = Field(default=None, description="What really happened with the answer to the earlier request.")
     settle: bool = Field(default=False, description="Answer the earlier request with the best method so far, even if it is not yet well supported.")
     wait_seconds: float = Field(default=20, ge=0, le=300, description="How long to wait before returning. Work continues afterwards either way.")
+    within_seconds: float | None = Field(default=None, ge=0, le=3600, description="How long you are prepared to wait in all, if that is longer than this call. EIC answers or says what is missing before then. "
+                                                                              "Sent about an earlier request with nothing else, it asks EIC to go on looking for that long.")
     public_sources: bool = Field(default=False, description="Allow this request to be sent to public data services when one fits.")
 
     @model_validator(mode="after")
@@ -85,18 +87,20 @@ def words(view):
 
 def request(args):
     m = mind(args.project)
-    examples = [(e.request, e.answer) for e in args.examples]
+    examples, times = [(e.request, e.answer) for e in args.examples], {"wait": args.wait_seconds, "within": args.within_seconds}
     if args.regarding:
         if args.outcome:
             view = m.report(args.regarding, args.outcome.correct, args.outcome.answer)
         if examples:
-            view = m.teach(args.regarding, examples, args.wait_seconds)
+            view = m.teach(args.regarding, examples, **times)
+        elif args.data is not None:
+            view = m.supply(args.regarding, args.data, args.public_sources, **times)
         elif args.settle:
-            view = m.settle_for(args.regarding, args.wait_seconds)
+            view = m.settle_for(args.regarding, **times)
         elif not args.outcome or view["status"] == "open":
-            view = m.follow(args.regarding, args.wait_seconds)
+            view = m.follow(args.regarding, **times)
     else:
-        view = m.ask(args.request, examples, args.wait_seconds, args.data, args.public_sources)
+        view = m.ask(args.request, examples, data=args.data, public=args.public_sources, **times)
     basis = view["basis"] or {}
     limits = list(basis.get("limitations", []))
     if view["status"] == "delivered" and not basis.get("skill"):

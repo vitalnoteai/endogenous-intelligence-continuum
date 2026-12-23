@@ -1,0 +1,268 @@
+"""What EIC is required to do, and whether it has been shown to do it.
+
+    python evaluation/assurance.py          (from 07_Workspace)
+
+Every line of ASSURANCE.md names the tests and measurements behind it. This program runs those tests
+now, reads the held-out measurements in results/analysis.json, and works out each status from them.
+A line with a known gap can never be more than partly shown, and a line without a check is open.
+"""
+import gzip
+import json
+import re
+import subprocess
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+HOME = HERE.parent
+sys.path.insert(0, str(HOME))
+
+ASK, SKILLS, DOOR, FAULTS = (f"test_eic_request.{part}.test_" for part in ("Asking", "Skills", "Door", "Faults"))
+STATE, TRUST, FIELD = "test_eic_state.Shared.test_", "test_eic_state.Trust.test_", "test_eic_state.Functions.test_"
+WAYS, DRAFT, JUDGE = "test_eic_learning.Mechanisms.test_", "test_eic_learning.Precedent.test_", "test_eic_learning.Judgement.test_"
+SECOND = "test_eic_interpreters.Interpreters.test_"
+
+# The brief, in its own words. Names ending in "." stand for every test that starts that way; names after "?" are measured questions.
+REQUIREMENTS = [
+    ("Every request must enter a shared, persistent state that establishes what the user means, what they need, what is currently true, what must change, and how success will be determined",
+     [ASK + "the_state_says_what_is_meant_needed_true_to_change_and_how_success_is_judged", STATE + "a_request_outlives_the_process", STATE + "changes_made_together",
+      DOOR + "a_whole_exchange_over_http_survives_a_restart"]),
+    ("A continuous controller that can dynamically access, combine and coordinate every available mechanism",
+     [JUDGE + "every_tactic_can_be_reached", SKILLS + "data_that_fits_a_skill", SKILLS + "every_skill_is_the_first_choice", SKILLS + "a_skill_that_fails", FIELD, ASK + "people_waiting_now", ASK + "a_person_waiting"]),
+    ("Identify the missing knowledge, representation, reasoning process or capability",
+     [ASK + "each_kind_of_gap_is_called_what_it_is", ASK + "names_the_fact_it_was_never_told", ASK + "a_request_laid_out_like_no_example", SKILLS + "plain_words", ASK + "no_wait_ends"]),
+    ("Investigate, experiment, construct alternatives, independently verify them, apply the successful discovery and resume the original request",
+     [ASK + "learns_from_examples_and_returns_to_the_same_request", SECOND, DRAFT + "a_misleading_precedent_is_never_accepted", "?honesty"]),
+    ("Reality continuously informs its understanding", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test", ASK + "a_corrected_example_counts_as_news"]),
+    ("Previous experiences inform subsequent requests", [DRAFT + "a_proved_rule_is_adapted", JUDGE + "a_new_project_inherits", "?reuse", "?experience"]),
+    ("Every mechanism can contribute whenever relevant", [WAYS, JUDGE + "every_tactic_can_be_reached", SKILLS + "every_skill_is_the_first_choice"]),
+    ("Intelligence develops through learning, experimentation and discovery", [JUDGE + "learned_judgement_moves_effort", JUDGE + "self_set_problems_are_sound", "?discovery", "?experience"]),
+    ("Independent exploration remains available when learned strategies fail", [JUDGE + "poisoned_judgement", "?independence"]),
+    ("Successful discoveries become reusable capabilities after qualification", ["test_eic_learning.Library.test_", DRAFT + "a_proved_rule_is_adapted", "?reuse"]),
+    ("Failed predictions and outcomes drive corrective learning", [ASK + "a_wrong_answer_costs", ASK + "a_rule_that_is_usually_right", ASK + "a_rule_no_better_than_guessing", TRUST, "?correction"]),
+    ("Every delivered result is evaluated against the user's actual objective", [ASK + "learns_from_examples", ASK + "a_method_claims_no_more_than_it_was_tested_on", ASK + "a_rule_that_explains_most_cases", DOOR + "a_person_can_settle", "?honesty", "?calibration"]),
+    ("The entire system trains together and undergoes independent evaluation through the ordinary user pathway", ["!trained_together", "?discovery"]),
+    ("Do not hardcode solutions, anticipated reasoning sequences, benchmark answers or permanent intelligence strategies", ["!nothing_about_the_benchmark_in_the_code", JUDGE + "new_lessons_revise", JUDGE + "poisoned_judgement"]),
+    ("Discover how to accomplish things its engineers never explicitly taught it", ["?discovery", "?honesty"]),
+]
+
+GAP_ISO = "Only secondary descriptions of ISO/IEC 25059 could be read, not the standard itself. "
+STANDARDS = {
+    "NASA NPR 7123.1D, the seventeen common technical processes": ("Tailored to a one-person software project, as section 2.2.2 allows. "
+        "[Text of chapter 3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=Chapter3).", [
+        ("3.2.2 Stakeholder expectations", "The brief, quoted line by line in the first table", ["#requirements"], ""),
+        ("3.2.3 Technical requirements", "Each line of the brief is tied to tests or measurements with a pass mark", ["#requirements"], ""),
+        ("3.2.4 Logical decomposition", "Seventeen functions and twenty-eight dependencies in `bridge/eic/field.py`", [FIELD + "the_diagram"], "Nineteen of the twenty-eight dependencies are a reconstruction, because the manuscript does not list them."),
+        ("3.2.5 Design solution", "`07_Workspace/README.md` describes the design; the code is its definition", ["!design_described"], ""),
+        ("3.2.6 Product implementation", "`bridge/eic/`", [SECOND], ""),
+        ("3.2.7 Product integration", "One registry entry serves the page, HTTP and models", [DOOR + "both_entries_are_offered_everywhere", SKILLS, "test_mcp.StdioTests.test_"], ""),
+        ("3.2.8 Product verification", "Every test listed here, run by this program", ["#tests"], ""),
+        ("3.2.9 Product validation", "Held-out kinds of request, asked over HTTP as a person would", ["?discovery", "?honesty"], "Validated on text puzzles with checkable answers, not yet on the work of real users."),
+        ("3.2.10 Product transition", "`requirements.txt`, start-up instructions and upgrade of older states", [STATE + "a_state_begun_by_an_earlier_version"], ""),
+        ("3.2.11 Technical planning", "`evaluation/README.md`, committed before the held-out kinds were opened", ["!protocol_committed"], ""),
+        ("3.2.12 Requirements management", "This table is regenerated from the tests, so a requirement cannot drift from its evidence", ["#requirements"], ""),
+        ("3.2.13 Interface management", "Typed inputs and results in `bridge/contracts.py`", [DOOR + "the_entry_checks_what_it_is_given"], ""),
+        ("3.2.14 Technical risk management", "Worker limits, withdrawal of failed methods, people served first", [ASK + "a_wrong_answer_costs", ASK + "people_waiting_now", "test_eic_learning.Memory.test_"], ""),
+        ("3.2.15 Configuration management", "Git history and the release inventory", ["!release_inventory"], ""),
+        ("3.2.16 Technical data management", "One SQLite state per project, local to the machine", [STATE], ""),
+        ("3.2.17 Technical assessment", "Results of the held-out runs, kept with their settings", ["!results_kept"], ""),
+        ("3.2.18 Decision analysis", "Seven questions with pass marks fixed beforehand", ["!protocol_committed", "!results_kept"], ""),
+    ]),
+    "ISO/IEC 25059:2023, quality characteristics specific to AI systems": (GAP_ISO + "The list follows [iso25000.com](https://iso25000.com/index.php/en/iso-25000-standards/iso-25059) and "
+        "[arc42](https://quality.arc42.org/standards/iso-25059), which disagree on where intervenability belongs.", [
+        ("Functional correctness", "Share of held-out requests answered correctly, and how often tested answers are right", ["?honesty", "?discovery"], ""),
+        ("Functional adaptability", "Learns from new examples and outcomes while running", [ASK + "later_examples_take", ASK + "learns_from_examples", "?correction"], ""),
+        ("Robustness", "Uneven typing, layouts never met, broken parts, misleading experience", ["test_eic_learning.Wording.test_", ASK + "a_request_laid_out_like_no_example", FAULTS, JUDGE + "poisoned_judgement", "?independence"], ""),
+        ("Transparency", "Every answer shows its method, evidence, rivals and record", [ASK + "the_state_says", ASK + "a_rule_that_is_usually_right", "?calibration"], ""),
+        ("User controllability", "The person can settle, correct, supply data or refuse outside sources", [DOOR + "a_person_can_settle", SKILLS + "a_refuted_skill_answer", SKILLS + "plain_words"], ""),
+        ("Intervenability", "Work can be stopped at any time and picked up again", [STATE + "a_request_outlives", DOOR + "a_whole_exchange_over_http_survives"], "There is no button that halts one investigation. Stopping the program halts them all."),
+        ("Societal and ethical risk mitigation", "Runs on one machine; outside services need the person's consent for each request", [DOOR + "outside_services_need_consent"], "No study of effects on people has been made."),
+    ]),
+    "NIST AI RMF 1.0, the subcategories this work touches": ("[Core text](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). NIST published a draft successor, "
+        "[SI RMF 2.0](https://www.nist.gov/itl/ai-risk-management-framework), on 9 December 2026. This table uses version 1.0.", [
+        ("GOVERN 1.4 and 1.5", "Transparent procedures, reviewed again", ["#requirements"], "Reviewed only by the project itself."),
+        ("MAP 1.1 and 2.1", "Purpose, users and methods are written down", ["!design_described"], ""),
+        ("MAP 2.2", "Limits of the system's knowledge are stated with every answer", [ASK + "says_so_when_it_cannot", ASK + "names_the_fact_it_was_never_told", ASK + "a_method_claims_no_more_than_it_was_tested_on", "?calibration"], ""),
+        ("MAP 2.3", "The test design was fixed before the test", ["!protocol_committed"], ""),
+        ("MAP 3.5", "A person confirms or corrects each answer", [ASK + "a_wrong_answer_costs", DOOR + "a_person_can_settle"], ""),
+        ("MEASURE 1.3", "Tasks and scoring come from an outside package", ["!results_kept"], "Nobody outside the project has assessed EIC."),
+        ("MEASURE 2.1 and 2.3", "Test sets, metrics and tools are documented; the test uses the ordinary entry", ["!protocol_committed", "!results_kept"], ""),
+        ("MEASURE 2.4 and MANAGE 4.1", "Each method's record is kept and checked while in service", [ASK + "later_examples_take", ASK + "evidence_that_arrives_during_a_test"], ""),
+        ("MEASURE 2.5", "Valid and reliable beyond the conditions it was built in, and says when a request leaves them", ["?discovery", "?honesty", TRUST + "a_method_is_doubted_where_its_examples_never_went"], "Shown for text puzzles only."),
+        ("MEASURE 2.6", "Fails safely: says what is missing, never calls an untested answer tested, and one fault stops nothing else", [ASK + "says_so_when_it_cannot", ASK + "a_rule_that_explains_most_cases", FAULTS, "?honesty"], ""),
+        ("MEASURE 2.7", "Security and resilience", [DOOR + "only_the_local_page", "test_eic_learning.Memory.test_", SKILLS + "a_skill_that_fails"], "No outside security review."),
+        ("MEASURE 2.8 and 2.9", "Methods are written in plain words and can be inspected", [ASK + "the_state_says", DOOR + "a_whole_exchange_over_http"], ""),
+        ("MEASURE 2.10", "Everything stays on the machine unless the person allows a request to go out", [DOOR + "outside_services_need_consent", JUDGE + "a_new_project_inherits"], ""),
+        ("MEASURE 2.11", "Fairness and harmful bias", [], "Not assessed. EIC learns whatever rule its examples follow, including an unfair one."),
+        ("MEASURE 2.12", "Environmental impact", [], "Not measured. Training and tests ran on four processor cores without a graphics card."),
+        ("MEASURE 3.3", "People can report problems and see them acted on", [ASK + "a_wrong_answer_costs", SKILLS + "a_refuted_skill_answer"], ""),
+        ("MEASURE 4.3", "Improvement and decline are measured from reported outcomes", [TRUST, "?correction"], ""),
+        ("MANAGE 1.1", "Go or no-go: does it achieve its purpose?", ["?discovery", "?honesty", "?calibration"], ""),
+        ("MANAGE 2.3", "Response to risks not seen before", [ASK + "a_rule_no_better_than_guessing", SKILLS + "a_skill_that_fails"], ""),
+        ("MANAGE 2.4", "Methods that fail are taken out of trust with everything that rested on them", [ASK + "a_wrong_answer_costs", ASK + "a_rule_no_better_than_guessing"], ""),
+        ("MANAGE 4.2 and 4.3", "Corrections improve later answers and are recorded", ["?correction", ASK + "a_wrong_answer_costs"], ""),
+    ]),
+}
+
+
+# ---------------------------------------------------------------- checks that are neither tests nor measurements
+
+def git(*args):
+    done = subprocess.run(["git", "-C", str(HOME.parent), *args], capture_output=True, text=True)
+    return done.stdout if done.returncode == 0 else None
+
+
+def runs():
+    return {name: json.loads((HERE / "results" / f"{name}.json").read_text()) for name in ("trained", "blank", "misled") if (HERE / "results" / f"{name}.json").exists()}
+
+
+def results_kept():
+    """All three conditions ran on every held-out kind, and say with what settings and code."""
+    held = set(json.loads((HERE / "split.json").read_text())["held_out"])
+    return len(runs()) == 3 and all({s["family"] for s in r["sessions"]} == held and r["settings"].get("commit") and not r["summary"]["errors"] for r in runs().values())
+
+
+def protocol_committed():
+    """The questions, pass marks and choice of kinds are the same now as in the commit the held-out runs were made from."""
+    files = [HERE / n for n in ("analyse.py", "split.json", "evaluate.py")]
+    return bool(runs()) and all(git("show", f"{r['settings'].get('commit')}:{f.relative_to(HOME.parent)}") == f.read_text() for r in runs().values() for f in files)
+
+
+def trained_together():
+    """One training run, through the ordinary entry, moved every learner: judgement, trust, forecasts, couplings and methods."""
+    seed = HOME / "bridge/eic/seed.json.gz"
+    if not seed.exists():
+        return False
+    held = json.loads(gzip.decompress(seed.read_bytes()))
+    about = held["about"]
+    return bool(about["requests met"] and about["judgements adopted"] and about["outcomes seen"] and about["methods proved"] and held["trust"]
+                and held["field"]["updates"] and any(k.startswith("attempt") for k in held["hazard"]) and held["precedents"])
+
+
+def nothing_about_the_benchmark_in_the_code():
+    """No kind of request used for testing is named in EIC's code, and no operation or tactic is called after one."""
+    from bridge.eic.language import FNS, OPS
+    from bridge.eic.solve import TACTICS
+    kinds = [k for part in json.loads((HERE / "split.json").read_text()).values() if isinstance(part, list) for k in part]
+    code = "\n".join(f.read_text(encoding="utf-8").lower() for f in (HOME / "bridge/eic").glob("*.py"))
+    told = {k for k in kinds if len(k) > 3 and re.search(rf"\b{re.escape(k)}\b|\b{re.escape(k.replace('_', ' '))}\b", code)}
+    return not told and not set(kinds) & (set(OPS) | set(FNS) | set(TACTICS))
+
+
+def design_described():
+    """The guide names every module of the system."""
+    guide = (HOME / "README.md").read_text(encoding="utf-8")
+    return all(f"`{f.stem}`" in guide or f"{f.stem}.py" in guide for f in (HOME / "bridge/eic").glob("[!_]*.py"))
+
+
+def release_inventory():
+    return subprocess.run([sys.executable, str(HOME.parent / "04_Reproduction/verify_release.py")], capture_output=True).returncode == 0
+
+
+# ---------------------------------------------------------------- working out each status
+
+class Kept(unittest.TestResult):
+    def __init__(self):
+        super().__init__()
+        self.passed = set()
+
+    def addSuccess(self, test):
+        self.passed.add(test.id().removeprefix("tests."))
+
+
+def gather(suite):
+    for t in suite:
+        yield from gather(t) if isinstance(t, unittest.TestSuite) else [t]
+
+
+class Evidence:
+    def __init__(self):
+        wanted = {c.split(".")[0] for c in self.named() if c[0] not in "?!#"}
+        tests = list(gather(unittest.defaultTestLoader.loadTestsFromNames([f"tests.{m}" for m in sorted(wanted)])))
+        self.tests = {t.id().removeprefix("tests."): t for t in tests}
+        chosen = {t for c in self.named() if c[0] not in "?!#" for t in self.matching(c)}
+        kept = Kept()
+        unittest.TestSuite([self.tests[t] for t in sorted(chosen)]).run(kept)
+        broken = {t.id().removeprefix("tests.").split(" ")[0] for t, _ in kept.failures + kept.errors}
+        self.passed, self.ran, self.broken = kept.passed - broken, chosen, {t for t in chosen if t not in kept.passed or t in broken}
+        found = HERE / "results/analysis.json"
+        self.measured = json.loads(found.read_text()) if found.exists() else {}
+        self.held = {}
+
+    @staticmethod
+    def named():
+        yield from (c for _, checks in REQUIREMENTS for c in checks)
+        yield from (c for _, rows in STANDARDS.values() for _, _, checks, _ in rows for c in checks)
+
+    def matching(self, name):
+        return [t for t in self.tests if t.startswith(name)]
+
+    def holds(self, check):
+        """True, False, or None when there is nothing to judge by."""
+        if check[0] == "?":
+            return self.measured[check[1:]]["supported"] if check[1:] in self.measured else None
+        if check[0] == "!":
+            if check not in self.held:
+                self.held[check] = globals()[check[1:]]()
+            return self.held[check]
+        if check == "#requirements":
+            return all(checks for _, checks in REQUIREMENTS)
+        if check == "#tests":
+            return not self.broken
+        found = self.matching(check)
+        return all(t in self.passed for t in found) if found else None
+
+    def status(self, checks, gap=""):
+        verdicts = [self.holds(c) for c in checks]
+        if not checks or all(v is None for v in verdicts):
+            return "Open"
+        if False in verdicts:
+            return "Not shown"
+        return "Partly shown" if gap or None in verdicts else "Shown"
+
+    def because(self, checks):
+        """The evidence behind a status, in a few words."""
+        tests = {t for c in checks if c[0] not in "?!#" for t in self.matching(c)}
+        words = [f"{len(tests & self.passed)} of {len(tests)} tests pass"] if tests else []
+        for c in checks:
+            if c[0] == "?":
+                words.append(f"{c[1:]}: {'supported' if self.holds(c) else 'not measured' if self.holds(c) is None else 'not supported'}")
+            elif c[0] == "!":
+                words.append(f"{c[1:].replace('_', ' ')}: {'yes' if self.holds(c) else 'no'}")
+        return "; ".join(words) or "computed here"
+
+
+def report(e):
+    commit = (git("rev-parse", "--short", "HEAD") or "?").strip()
+    states = [e.status(c) for _, c in REQUIREMENTS]
+    out = ["# What EIC must do, and what has been shown", "",
+           f"Written by `python evaluation/assurance.py` on {date.today():%d %B %Y}, code at `{commit}`. It ran {len(e.ran)} tests, of which {len(e.ran) - len(e.broken)} passed, and read the held-out "
+           "measurements in `results/`. Nothing in the status column is typed in by hand.", "",
+           f"Of the {len(states)} lines of the brief, {states.count('Shown')} are shown, {states.count('Partly shown')} partly, {states.count('Not shown')} not shown and {states.count('Open')} open.", "",
+           "## The brief", "", "| What was asked | Evidence | Status |", "| --- | --- | --- |"]
+    out += [f"| {text} | {e.because(checks)} | {s} |" for (text, checks), s in zip(REQUIREMENTS, states)]
+    out += ["", "## Seven questions, with pass marks fixed before the held-out kinds were opened", "", "| Question | Pass mark | Found | Answer |", "| --- | --- | --- | --- |"]
+    for name, f in e.measured.items():
+        found = "; ".join(f"{k.replace('_', ' ')} {v}" for k, v in f.items() if k not in ("question", "bar", "supported"))
+        out.append(f"| {f['question']} | {f['bar'].capitalize()} | {found} | {'Yes' if f['supported'] else 'No'} |")
+    if not e.measured:
+        out.append("| Not measured yet | | | |")
+    for name, (note, rows) in STANDARDS.items():
+        out += ["", f"## {name}", "", note, "", "| Clause | How it is met | Evidence | Status | What is missing |", "| --- | --- | --- | --- | --- |"]
+        out += [f"| {clause} | {how} | {e.because(checks) if checks else 'none'} | {e.status(checks, gap)} | {gap} |" for clause, how, checks, gap in rows]
+    if e.broken:
+        out += ["", "## Tests that failed", "", *(f"* `{t}`" for t in sorted(e.broken))]
+    return "\n".join(out) + "\n", states
+
+
+if __name__ == "__main__":
+    evidence = Evidence()
+    unknown = [c for c in evidence.named() if c[0] not in "?!#" and not evidence.matching(c)]
+    if unknown:
+        sys.exit(f"No such test: {unknown}")
+    text, states = report(evidence)
+    (HERE / "ASSURANCE.md").write_text(text, encoding="utf-8")
+    print(text.split("\n")[4], f"{len(evidence.broken)} tests failed.")
+    sys.exit(bool(evidence.broken))

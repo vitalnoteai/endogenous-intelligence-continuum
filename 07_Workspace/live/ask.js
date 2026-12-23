@@ -18,6 +18,9 @@ async function send(skill, body) {
   return data.result.data;
 }
 
+// Each request stays with the project it was asked in, whichever project is open now.
+const about = (item, body) => send('eic.request', { project: item.project, regarding: item.id, ...body });
+
 function shown(rows) {
   return rows.map((r) => r.map((v) => v.trim())).filter((r) => r[0] && r[1]);
 }
@@ -47,8 +50,10 @@ function reply(item, open) {
   if (item.error) return `<p role="alert" class="amber">${esc(item.error)}</p>`;
   if (!v || v.status === 'open')
     return `<p class="line mint working">${icon('Loader')}<span>${esc(v?.change?.missing && v.change.missing !== 'Nothing: a tested method already exists.' ? 'Working it out. ' + v.change.missing : 'Reading your request…')}</span></p>`;
-  if (v.status === 'waiting')
-    return `<p>${esc(v.question)}</p>` + (open ? editor('teach', talk.rows) + `<div class="row">${btn('teach', 'Teach EIC', 'Send', 'primary')}${v.guess ? btn('settle', 'Answer with the best guess', '', 'stroke') : ''}</div>` : '');
+  if (v.status === 'waiting') {
+    const fits = skills.find((s) => s.name === v.wanted?.skill), broken = v.gap?.includes('fault');
+    return `<p>${esc(v.question)}</p>` + (open ? editor('teach', talk.rows) + `<div class="row">${btn('teach', 'Teach EIC', 'Send', 'primary')}${v.guess ? btn('settle', 'Answer with the best guess', '', 'stroke') : ''}${broken || v.truth?.['examples known'] >= 4 ? btn('goOn', broken ? 'Try again' : 'Keep looking', '', 'stroke') : ''}${fits ? btn('choose', 'Open ' + fits.title, 'Plug', 'stroke', fits.name) : ''}</div>` : '');
+  }
   const long = v.answer.length > 90 || v.answer.includes('\n');
   let out = `<div class="said ${long ? 'long' : ''}">${esc(v.answer) || '<i>(an empty answer)</i>'}</div><div class="row marks">${tag(item)}</div>`;
   if (v.note && v.status !== 'confirmed') out += `<p class="hint">${esc(v.note)}</p>`;
@@ -106,7 +111,7 @@ async function recall() {
   try {
     talk.inside = await send('eic.state', {});
     if (!talk.items.length) {
-      talk.items = talk.inside.recent.map((r) => ({ id: r.id, text: r.text, view: null, stub: r })).reverse();
+      talk.items = talk.inside.recent.map((r) => ({ id: r.id, project: currentProject, text: r.text, view: null, stub: r })).reverse();
       talk.at = -1;
       if (talk.items.length) await openItem(talk.items.length - 1);
     }
@@ -122,19 +127,28 @@ async function openItem(index) {
   tab = 'Request';
   if (item && item.id && !item.view) {
     for (const other of talk.items) if (other.stub && !other.view) other.view = { status: other.stub.status, answer: other.stub.answer, question: other.stub.question, confidence: other.stub.confidence, verified: other.stub.verified };
-    item.view = await send('eic.request', { regarding: item.id, wait_seconds: 0 });
+    item.view = await about(item, { wait_seconds: 0 });
   }
   redraw(true);
   if (item?.view?.status === 'open') follow(item);
 }
 
+// EIC goes on working after it has asked a question, so the page goes on looking.
 async function follow(item) {
-  const started = Date.now();
-  while (item.view?.status === 'open' && Date.now() - started < 600000) {
-    item.view = await send('eic.request', { regarding: item.id, wait_seconds: 5 });
-    redraw();
+  const started = Date.now(), turn = (item.turn = (item.turn || 0) + 1);
+  let last = JSON.stringify(item.view);
+  while (['open', 'waiting'].includes(item.view?.status) && Date.now() - started < 900000) {
+    const open = item.view.status === 'open';
+    if (!open) await new Promise((next) => setTimeout(next, 3000));
+    if (item.turn !== turn) return;
+    const view = await about(item, { wait_seconds: open ? 5 : 0 });
+    if (item.turn !== turn) return;
+    item.view = view;
+    if (JSON.stringify(view) === last) continue;
+    last = JSON.stringify(view);
+    if (item === here()) keepRows();
+    redraw(!['open', 'waiting'].includes(view.status) && item === here());
   }
-  redraw(item === here());
 }
 
 async function act(item, work) {
@@ -155,7 +169,7 @@ function ask(event) {
   const text = el('say').value.trim();
   if (!text) return el('say').focus();
   const examples = shown([...document.querySelectorAll('#first .pair')].map((p) => [...p.querySelectorAll('textarea')].map((t) => t.value)));
-  const item = { text, view: null };
+  const item = { text, project: currentProject, view: null };
   talk.items.push(item);
   talk.at = talk.items.length - 1;
   talk.rows = [['', ''], ['', ''], ['', '']];
@@ -164,7 +178,7 @@ function ask(event) {
   el('say').value = '';
   el('ahead').open = false;
   redraw(true);
-  act(item, () => send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), wait_seconds: 1 }));
+  act(item, () => send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), wait_seconds: 1, within_seconds: 90 }));
 }
 
 function keepRows() {
@@ -255,11 +269,16 @@ function askAction(action, value, control) {
       talk.rows = [['', ''], ['', ''], ['', '']];
       item.view = { ...item.view, status: 'open', change: { missing: 'Learning from your examples.' } };
       redraw();
-      act(item, () => send('eic.request', { regarding: item.id, examples, wait_seconds: 1 }));
+      act(item, () => about(item, { examples, wait_seconds: 1, within_seconds: 90 }));
       return true;
     }
     case 'settle':
-      act(item, () => send('eic.request', { regarding: item.id, settle: true, wait_seconds: 5 }));
+      act(item, () => about(item, { settle: true, wait_seconds: 5, within_seconds: 30 }));
+      return true;
+    case 'goOn':
+      item.view = { ...item.view, status: 'open', change: { missing: 'Going on with the search.' } };
+      redraw();
+      act(item, () => about(item, { wait_seconds: 1, within_seconds: 90 }));
       return true;
     case 'wrong':
       talk.wrong = item.id;
@@ -272,7 +291,7 @@ function askAction(action, value, control) {
       const truth = action === 'tellWrong' ? el('truth').value.trim() : '';
       if (action === 'tellWrong' && !truth) return el('truth').focus(), true;
       talk.wrong = null;
-      act(item, () => send('eic.request', { regarding: item.id, outcome: { correct: action === 'right', answer: truth || null }, wait_seconds: 1 }));
+      act(item, () => about(item, { outcome: { correct: action === 'right', answer: truth || null }, wait_seconds: 1 }));
       return true;
     }
     case 'tab':

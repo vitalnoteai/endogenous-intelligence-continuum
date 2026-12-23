@@ -23,7 +23,9 @@ OPEN = {"[": "]", "(": ")", "{": "}"}
 
 
 MARK = "\u00a7"
-LABEL = re.compile(r"(^|\n|[^\W\d_]+[ ]?)(\d+)(?=[.):])", re.M)
+LABEL = re.compile(r"(?<!\d)\d++(?=[.):])")
+LETTER = re.compile(r"[^\W\d_]")
+PLACES = 3          # in a request, items that always number this many or fewer each have their own meaning
 
 
 class Mismatch(ValueError):
@@ -35,11 +37,14 @@ def relabel(text):
     runs = {}
     for m in LABEL.finditer(text):
         after = text[m.end():m.end() + 1]
-        if after == "." and text[m.end() + 1:m.end() + 2].isdigit():
+        if after == "." and text[m.end() + 1:m.end() + 2].isdigit() or len(m.group()) > 9:
             continue
-        head = m.group(1).strip("\n") if m.group(1).strip() else "\n" if m.start(2) == 0 or text[m.start(2) - 1] == "\n" else None
+        end = begin = m.start() - (text[m.start() - 1:m.start()] == " ")        # the word before the number, if one stands there
+        while begin and LETTER.match(text, begin - 1):
+            begin -= 1
+        head = text[begin:m.start()] if begin < end else "\n" if m.start() == 0 or text[m.start() - 1] == "\n" else None
         if head is not None:
-            runs.setdefault((head, after), []).append((m.start(2), m.end(2), int(m.group(2))))
+            runs.setdefault((head, after), []).append((m.start(), m.end(), int(m.group())))
     cuts = []
     for spots in runs.values():
         first = spots[0][2]
@@ -547,6 +552,31 @@ def _swap(kind, leaf):
     return leaf if kind is not None else None
 
 
+def spaced(text):
+    """Fixed wording as a pattern that forgives extra spaces and line breaks between its words."""
+    return "".join(r"\s++" if i % 2 else re.escape(piece) for i, piece in enumerate(re.split(r"(?<=\S)(\s+)(?=\S)", text)))
+
+
+def layout(parts):
+    """One pattern for fixed wording with fields between.
+
+    Each stretch of wording is taken where it first fits and never reconsidered, because a later place
+    would only leave less text for what follows. Time therefore grows with the length of the text, and
+    no text, however repetitive, can hold up its reader.
+    """
+    ends = isinstance(parts[-1], str)
+    pieces = [spaced(p.rstrip() if ends and i == len(parts) - 1 else p) if isinstance(p, str) else rf"\s*({p.pattern})\s*" if p.pattern != Node.pattern else None
+              for i, p in enumerate(parts)]
+    stretches, lead = [[]], r"\s*+" * (not isinstance(parts[0], str))
+    for piece in pieces:
+        if piece is None:
+            stretches.append(["(.*?)"])
+        else:
+            stretches[-1].append(piece)
+    *first, last = ["".join(s) for s in stretches]
+    return re.compile(lead + "".join(f"(?>{s})" for s in first) + ("(.*)" if last == "(.*?)" else last) + r"\Z", re.S)
+
+
 class Record(Node):
     """Fixed wording with varying fields between."""
     name = "record"
@@ -557,11 +587,10 @@ class Record(Node):
         self.single = len(self.fields) == 1
         self.kind = self.fields[0].kind if self.single else ("tup", *(f.kind for f in self.fields))
         self.size = 6 + sum(4 + cost(p) if isinstance(p, str) else p.size for p in parts)
-        pattern = "".join(re.escape(p) if isinstance(p, str) else rf"\s*({p.pattern})\s*" if p.pattern != Node.pattern else "(.*?)" for p in parts)
-        self.regex = re.compile(r"\s*" * (not isinstance(parts[0], str)) + pattern + r"\s*\Z", re.S)
+        self.regex = layout(parts)
 
     def split(self, s):
-        m = self.regex.match(s)
+        m = self.regex.match(s.rstrip())
         if not m:
             raise Mismatch("different wording")
         return m.groups()
@@ -590,11 +619,15 @@ def divide(s, sep):
 
 
 class Sequence(Node):
-    """Items of one form divided by a separator."""
+    """Items of one form divided by a separator.
+
+    arity: how many there are in every text of the kind, if that is settled. usual: how many there were
+    in the few texts a structure is being sought on, which only says what it costs to state their number.
+    """
     name = "sequence"
 
-    def __init__(self, sep, item, arity=None):
-        self.sep, self.item, self.arity = sep, item, arity
+    def __init__(self, sep, item, arity=None, usual=None):
+        self.sep, self.item, self.arity, self.usual = sep, item, arity, usual
         self.kind = ("list", item.kind)
         self.size = 5 + cost(sep) + item.size
 
@@ -602,7 +635,10 @@ class Sequence(Node):
         return divide(s, self.sep)
 
     def parse(self, s):
-        return tuple(self.item.parse(clean(self.item, x)) for x in self.cut(s))
+        pieces = self.cut(s)
+        if self.arity and self.arity <= PLACES and len(pieces) != self.arity:
+            raise Mismatch("a different number of items")       # each has its own meaning here, so none may be dropped
+        return tuple(self.item.parse(clean(self.item, x)) for x in pieces)
 
     def show(self, value):
         return self.sep.join(self.item.show(v) for v in value)
@@ -763,7 +799,7 @@ def measure(node, strings):
     if isinstance(node, Sequence):
         split = [node.cut(s) for s in strings]
         pooled = tuple(clean(node.item, p) for x in split for p in x)
-        return measure(node.item, pooled) + (3 if node.arity else sum(1 + 1.5 * log2(len(x) + 1) for x in split))
+        return measure(node.item, pooled) + (3 if node.arity or node.usual else sum(1 + 1.5 * log2(len(x) + 1) for x in split))
     if isinstance(node, Either):
         piles = [[] for _ in node.forms]
         for s in strings:
@@ -822,7 +858,7 @@ class Inference:
     def record(self, distinct, depth):
         """Fixed wording around varying fields."""
         sample = distinct[:32]
-        seqs = [tokens(s) for s in sample]
+        seqs = [tuple(" " if t.isspace() and t != "\n" else t for t in tokens(s)) for s in sample]     # one space or two, the wording is the same
         if sum(map(len, seqs)) > 60000:
             return None
         best, made = None, set()
@@ -949,7 +985,7 @@ class Inference:
                 continue
             arity = len(split[0]) if len({len(x) for x in split}) == 1 else None
             pooled = tuple(p.strip() for x in split for p in x)
-            made = Sequence(sep, self.best(pooled, depth + 1), arity)
+            made = Sequence(sep, self.best(pooled, depth + 1), usual=arity)
             labelled = labelled or label and not isinstance(made.item, Text)
             if sep == " ":
                 made.size += 6 * sum(p[-1:] in ".;:!?," and len(p) > 1 for p in pooled)
@@ -1045,7 +1081,7 @@ def answers(strings, seconds=1.0, like=None):
     distinct = sorted(set(strings))
     out = []
     if like is not None and not scalar(tuple(distinct)):
-        out += [n for n in layouts(like) if not single(n, distinct)]
+        out += [n for n in map(unfixed, layouts(like)) if not single(n, distinct)]
     if len(distinct) == 2 and not all(WHOLE.fullmatch(s) for s in distinct):
         yes = next((s for s in distinct if s.strip().lower() in ("true", "yes", "valid", "on", "possible", "t", "y")), distinct[1])
         out.append(Flag(yes, next(s for s in distinct if s != yes)))
@@ -1065,6 +1101,15 @@ def answers(strings, seconds=1.0, like=None):
     return kept
 
 
+def unfixed(node):
+    """The same structure without fixed lengths. In an answer every item means the same, however many there are."""
+    if isinstance(node, Sequence):
+        return Sequence(node.sep, unfixed(node.item))
+    if isinstance(node, Record):
+        return Record([p if isinstance(p, str) else unfixed(p) for p in node.parts])
+    return Either([unfixed(f) for f in node.forms]) if isinstance(node, Either) else node
+
+
 def exact(node, strings):
     try:
         if isinstance(node, Real):
@@ -1075,7 +1120,7 @@ def exact(node, strings):
 
 
 def tune(node, values, strings):
-    """Choose the number format under which computed values print as the examples do."""
+    """Choose the number style under which computed values print as the examples do."""
     reals = _reals(node)
     if not reals:
         return all(_safe(node, v) == s for v, s in zip(values, strings))
@@ -1122,8 +1167,15 @@ def usable(kind):
     return kind in ("int", "dec", "bool", "str")
 
 
-def flatten(node, values, hint=""):
-    """Typed columns found in parsed values: [(type, column, label)]."""
+def blank(kind):
+    """The value standing for "not stated" in each kind."""
+    if isinstance(kind, tuple):
+        return tuple(blank(k) for k in kind[1:]) if kind[0] == "tup" else ()
+    return {"int": 0, "dec": Decimal(0), "str": "", "bool": False}.get(kind, "")
+
+
+def flatten(node, values, hint="", empty=blank):
+    """Typed columns found in parsed values: [(type, column, label)]. empty: what stands for a quantity the wording leaves out."""
     out = []
     if isinstance(node, Fixed):
         return out
@@ -1133,7 +1185,7 @@ def flatten(node, values, hint=""):
             if isinstance(part, str):
                 before = part
             else:
-                out += flatten(part, values if node.single else [v[index] for v in values], label(before) or hint)
+                out += flatten(part, values if node.single else [v[index] for v in values], label(before) or hint, empty)
                 index += 1
         return out
     if isinstance(node, Sequence):
@@ -1146,7 +1198,7 @@ def flatten(node, values, hint=""):
                 out += _table(form, picked, tag)
             return out
         out += _table(item, rows, hint or "items")
-        if node.arity and node.arity <= 3 and out:
+        if node.arity and node.arity <= PLACES and out:
             kind, column, _ = out[0]
             for j in range(node.arity):
                 out.append((kind[1], [row[j] for row in column], f"{hint or 'item'} {j + 1}"))
@@ -1158,7 +1210,7 @@ def flatten(node, values, hint=""):
         slots, order = {}, []
         for i, form in enumerate(node.forms):
             nth = Counter()
-            for kind, column, tag in flatten(form, [v[1] for v in values if v[0] == i], hint):
+            for kind, column, tag in flatten(form, [v[1] for v in values if v[0] == i], hint, empty):
                 key = (kind, nth[kind])
                 nth[kind] += 1
                 if key not in slots:
@@ -1167,7 +1219,7 @@ def flatten(node, values, hint=""):
                 slots[key][0][i] = iter(column)
         for key in order:
             held, tag = slots[key]
-            out.append((key[0], [next(held[v[0]]) if v[0] in held else blank(key[0]) for v in values], tag or hint))
+            out.append((key[0], [next(held[v[0]]) if v[0] in held else empty(key[0]) for v in values], tag or hint))
         return out
     kind = fill(node.kind)
     if usable(kind):
@@ -1177,13 +1229,6 @@ def flatten(node, values, hint=""):
             if usable(k):
                 out.append((k, [v[j] for v in values], f"{hint} part {j + 1}".strip()))
     return out
-
-
-def blank(kind):
-    """The value standing for "not stated" in each kind."""
-    if isinstance(kind, tuple):
-        return tuple(blank(k) for k in kind[1:]) if kind[0] == "tup" else ()
-    return {"int": 0, "dec": Decimal(0), "str": "", "bool": False}.get(kind, "")
 
 
 def trim(value, kind):
@@ -1213,6 +1258,19 @@ def _table(item, rows, hint):
     return out
 
 
+def settled(node, values):
+    """The same structure, with the number of items in a list fixed wherever it never varied in all these values."""
+    if isinstance(node, Sequence):
+        sizes = {len(v) for v in values}
+        return Sequence(node.sep, settled(node.item, [x for v in values for x in v]), sizes.pop() if len(sizes) == 1 else None)
+    if isinstance(node, Record):
+        columns = iter([values] if node.single else [[v[i] for v in values] for i in range(len(node.fields))])
+        return Record([p if isinstance(p, str) else settled(p, next(columns)) for p in node.parts])
+    if isinstance(node, Either):
+        return Either([settled(f, [v[1] for v in values if v[0] == i]) for i, f in enumerate(node.forms)])
+    return node
+
+
 class Reading:
     """A reusable way of turning one kind of request into typed variables."""
 
@@ -1221,7 +1279,11 @@ class Reading:
         if isinstance(self.node, Fixed):
             self.node = Record([Text()])
         self.keep = None
-        self.sample = list(texts)
+        # A few texts that fit no common structure must not cost the others theirs.
+        self.sample = [t for t in texts if reads(self.node, tidy(t))]
+        if len(self.sample) < max(1, 0.6 * len(texts)):
+            self.node, self.sample = Record([Text()]), list(texts)
+        self.node = settled(self.node, [self.node.parse(tidy(t)) for t in self.sample])
 
     def raw(self, texts):
         """The varying stretches as written, for notation other mechanisms may understand."""
@@ -1256,6 +1318,34 @@ class Reading:
                     self.keep.append((i, kind))
         found = self.found(texts)
         return [(f"v{n + 1}", kind, [trim(coerce(v, kind), kind) for v in found[i][1]], found[i][2]) for n, (i, kind) in enumerate(self.keep)]
+
+    def unstated(self, text):
+        """Names of the quantities that the wording of this text has no place for."""
+        try:
+            found = flatten(self.node, [self.node.parse(tidy(text))], empty=lambda kind: None)
+        except (ValueError, LookupError):
+            return set()
+        return {f"v{n + 1}" for n, (i, _) in enumerate(self.keep) if i < len(found) and found[i][1][0] is None}
+
+    def misfit(self, text):
+        """Where a text follows the wording but holds something else than it should: [(label, type wanted, what stands there)]."""
+        if not isinstance(self.node, Record):
+            return []
+        out, before = [], ""
+        try:
+            pieces = iter(Record([p if isinstance(p, str) else Text() for p in self.node.parts]).split(tidy(text)))
+        except Mismatch:
+            return []
+        for part in self.node.parts:
+            if isinstance(part, str):
+                before = part
+                continue
+            piece = next(pieces).strip()
+            try:
+                part.parse(piece)
+            except ValueError:
+                out.append((label(before), part.kind, piece))
+        return out
 
     def wording(self):
         return wording(self.node)

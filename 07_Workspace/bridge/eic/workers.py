@@ -50,7 +50,7 @@ def investigate(task):
                                     words=task["words"], floor=1.0 if explore else 0.25, precedents=() if explore else task.get("precedents", ()))
         solver.passes = 0
         while len(KEPT) > 6:
-            KEPT.popitem(last=False)
+            KEPT.popitem(last=False)[1].shelf.clear()
     KEPT.move_to_end(key)
     reflect.SECONDS[0] = 1.2
     start, seconds = monotonic(), task["seconds"]
@@ -158,13 +158,28 @@ def apply(task):
 
 
 def read(task):
-    """Find the structure of a kind of request, and state its goal from the examples."""
+    """Find the structure of a kind of request, and state its goal from the examples.
+
+    The structure of the kind comes from its examples. A waiting request laid out like none of them may
+    widen it for the search made on its behalf, as long as nothing that is needed gets lost by that.
+    """
     from . import understand as U
-    meaning = U.Meaning.load(task["reading"]) if task["reading"] else None
-    if meaning is None or any(meaning.facts(t) is None for t in task["texts"]):
-        meaning = U.Meaning.learn(task["texts"])
-    goals = U.goals(meaning, task["examples"], task["others"]) if len(task["examples"]) >= 2 else []
-    return {"reading": meaning.state(), "goals": [(U.freeze(form), goal) for form, goal in goals]}
+    held, shown, waiting = task["reading"], list(task["texts"]), task["waiting"]
+    if len(shown) < 4:                          # too few to show a structure by themselves
+        shown, waiting = shown + task["asked"], []
+    own = U.Meaning.load(held) if held and len(shown) < 2 * held.get("from", 1) else None
+    if own is None or any(own.facts(t) is None for t in shown):
+        own, held = U.Meaning.learn(shown), {"from": len(shown)}
+    used, (known, needs) = own, task["method"] or (None, None)
+    known = U.Meaning.load(known) if known else own
+    for text in waiting[:3]:
+        if own.facts(text) is None:
+            wider = U.Meaning.learn(shown + [text])
+            if U.widens(wider, known, shown, text, needs):
+                used = wider
+                break
+    goals = U.goals(used, task["examples"], task["others"]) if len(task["examples"]) >= 2 else []
+    return {"own": {**own.state(), "from": held.get("from", 1)}, "reading": used.state(), "goals": [(U.freeze(form), goal) for form, goal in goals]}
 
 
 def compress(task):
@@ -299,9 +314,12 @@ class Crew:
         """Free workers. The first is kept for short work, so an answer never queues behind an investigation."""
         return [w for w in (self.workers if short else self.workers[1:]) if not w.busy]
 
-    def press(self, owner):
-        """A controller sharing these workers has someone waiting."""
-        self.pressed[owner] = monotonic()
+    def press(self, owner, waiting=True):
+        """A controller says whether someone is waiting on it. A claim lapses by itself if it is not renewed."""
+        if waiting:
+            self.pressed[owner] = monotonic()
+        else:
+            self.pressed.pop(owner, None)
 
     def wanted(self, owner):
         """Is someone waiting on another controller that shares these workers?"""

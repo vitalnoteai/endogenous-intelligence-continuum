@@ -19,7 +19,7 @@ Project memory is kept in the folder named by `EIC_STATE_DIR`, or in `~/.eic/con
 
 ## Ask EIC
 
-The entry is `eic.request`. The first call needs only your request. The reply holds an answer, or a question that says what is missing. Reply with the request's `id` in `regarding`, together with `examples`, an `outcome`, or `settle` to accept the best guess.
+The entry is `eic.request`. The first call needs only your request. The reply holds an answer, or a question that says what is missing. Reply with the request's `id` in `regarding`, together with `examples`, `data` for a skill it named, an `outcome`, or `settle` to accept the best guess. `wait_seconds` is how long one call may take. `within_seconds` is how long you are prepared to wait in all, over several calls: EIC then keeps looking for a better method instead of stopping at the first doubtful one. Sent about an earlier request with nothing else, it asks EIC to go on looking for that long. Set `public_sources` only if this request may be sent to an outside data service.
 
 ```bash
 curl -s http://127.0.0.1:8714/api/skills/eic.request -H 'Content-Type: application/json' -d '{"request": "What is the least common multiple of 12 and 18?"}'

@@ -51,6 +51,8 @@ def execute(name: str, arguments: dict, *, allow_public: bool = False) -> dict:
         issue = exc.errors(include_input=False, include_url=False)[0]
         field = ".".join(map(str, issue["loc"])) or "Input"
         raise ValueError(f"{field}: {issue['msg']}") from None
+    if getattr(args, "public_sources", False) and not allow_public:     # a request may not open a door its caller was not given
+        raise PermissionError("This connection may not use public data services.")
     fingerprint = digest(args.model_dump(mode="json"))
     try:
         result = Result.model_validate(skill.run(args)).model_dump(mode="json")

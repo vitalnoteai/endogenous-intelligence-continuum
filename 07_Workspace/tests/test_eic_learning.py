@@ -8,13 +8,14 @@ import json
 import math
 import os
 import random
+import time
 import unittest
 from decimal import Decimal as D
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bridge.eic import learning, practice, second, steps, tactics, trust  # noqa: F401  (tactics registers itself)
+from bridge.eic import learning, practice, search, second, steps, tactics, trust, understand as U  # noqa: F401  (tactics registers itself)
 from bridge.eic.language import attempt
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
@@ -151,6 +152,65 @@ class Precedent(unittest.TestCase):
         self.assertEqual((part.known, part.size), (5, 5))
 
 
+class Wording(unittest.TestCase):
+    """People do not type evenly. One odd example must not cost a whole kind of request its structure."""
+
+    def read(self, change):
+        rng = random.Random(4)
+        pairs = [(rng.randint(1, 60), rng.randint(1, 60)) for _ in range(12)]
+        texts = [change(i, f"Blend {a} parts of brine with {b} parts of syrup and give the reading.") for i, (a, b) in enumerate(pairs)]
+        meaning = U.Meaning.learn(texts)
+        numbers = [[v for _, k, v, _ in meaning.facts(t) or () if k == "int"][:2] for t in texts]
+        return sum(n == [a, b] for n, (a, b) in zip(numbers, pairs))
+
+    def test_uneven_spacing_and_wording_leave_the_facts_readable(self):
+        for name, change in (("doubled space", lambda i, t: t.replace(" with", "  with") if i % 4 == 0 else t), ("typing slip", lambda i, t: t.replace("parts of syrup", "part of syrup") if i == 3 else t),
+                             ("hard space", lambda i, t: t.replace(" with", "\u00a0with") if i % 4 == 0 else t), ("no full stop", lambda i, t: t[:-1] if i % 4 == 0 else t),
+                             ("politeness", lambda i, t: "Please " + t[0].lower() + t[1:] if i % 4 == 0 else t)):
+            with self.subTest(name):
+                self.assertEqual(self.read(change), 12)
+
+    def test_no_text_can_hold_up_the_reader(self):
+        """The controller reads every request itself, so a repetitive or enormous one must not take it more than a moment."""
+        meaning = U.Meaning.learn([f"Say '{w}' to {n}, then add {i} and {i * 7} to the list of {n}." for i, (w, n) in enumerate((("ab", "Bo"), ("cde", "Al"), ("f g", "Cy"), ("h", "Di")))])
+        size, wording = 60000, "".join(meaning.wording())
+        hostile = [wording * (size // len(wording)) + "~", "A" * size, "7" * size, "a" + " " * size + "b", "[" * size, "a1" * (size // 2), "to the list of " * 4000 + "?", ", " * 30000]
+        began = time.monotonic()
+        for text in hostile:
+            meaning.facts(text)
+        self.assertLess(time.monotonic() - began, 2)
+
+    def test_items_with_a_place_of_their_own_are_never_dropped(self):
+        meaning = U.Meaning.learn([f"Load: {a}, {b}" for a, b in ((3, 4), (15, 6), (27, 81), (9, 10))])
+        self.assertIsNotNone(meaning.facts("Load: 5, 6"))
+        self.assertIsNone(meaning.facts("Load: 5, 6, 7"))
+        self.assertIsNone(meaning.facts("Load: 5"))
+
+    def test_a_structure_gives_way_to_a_new_layout_only_if_nothing_needed_is_lost(self):
+        shown = [f"Blend {a} parts of brine with {b} parts of syrup and give the reading." for a, b in ((3, 14), (15, 9), (26, 5), (35, 8), (9, 7), (9, 32))]
+        own = U.Meaning.learn(shown)
+        first, second = [n for n, k, _ in own.shape if k == "int"]
+        def widens(text, used=None):
+            return U.widens(U.Meaning.learn(shown + [text]), own, shown, text, used)
+        self.assertTrue(widens("Blend 4 parts of brine with 6 parts of syrup and 5 parts of brine, give the reading."))
+        self.assertFalse(widens("Blend some parts of brine with 3 parts of syrup and give the reading."))       # the first amount would no longer be a number
+        self.assertFalse(widens("Blend 4 parts of brine and give the reading."))
+        self.assertTrue(widens("Blend 4 parts of brine and give the reading.", [first]))                        # which is no loss to a method that never uses the second
+        self.assertFalse(widens("Blend 4 parts of brine and give the reading.", [second]))
+
+    def test_a_list_has_a_fixed_length_only_if_no_text_says_otherwise(self):
+        """The search for a structure looks at a few texts. What it concludes about lengths has to hold for all of them."""
+        rng = random.Random(2)
+        texts = ["Load: " + ", ".join(str(rng.randint(10, 99)) for _ in range(5 if i == 17 else 2)) for i in range(30)]
+        meaning = U.Meaning.learn(texts)
+        self.assertEqual([len(next(v for _, k, v, _ in meaning.facts(t) if k == ("list", "int"))) for t in texts], [5 if i == 17 else 2 for i in range(30)])
+
+    def test_text_that_fits_nothing_is_set_aside(self):
+        meaning = U.Meaning.learn(["Blend 3 parts.", "Blend 14 parts.", "Blend 5 parts.", "Blend 60 parts."])
+        self.assertEqual([v for _, _, v, _ in meaning.facts("Blend 8 parts.")], [8])
+        self.assertIsNone(meaning.facts("Is it raining?"))
+
+
 class Judgement(unittest.TestCase):
     def test_learned_judgement_moves_effort_without_ruling_anything_out(self):
         rng = random.Random(5)
@@ -239,6 +299,28 @@ class Trust(unittest.TestCase):
         self.assertAlmostEqual(share, 0.5)
         self.assertEqual(set(everyone), {"8", "9"})
         self.assertGreater(trust.blend([("8", 20, 1.0), ("9", 44, 1.0)])[1], 0.95)
+
+
+class Memory(unittest.TestCase):
+    """A worker keeps several unfinished investigations. Together they must fit in it."""
+
+    def goal(self, seed, rule):
+        rng = random.Random(seed)
+        a, b = ([rng.randint(1, 40) for _ in range(20)] for _ in "ab")
+        return Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [rule(x, y) for x, y in zip(a, b)], "int", (("int", 1, 3), ("int", 2, 4)))
+
+    def test_unfinished_work_shares_one_allowance_and_goes_on_after_losing_its_place(self):
+        with patch.object(search, "ROOM", 1):
+            first, rule = Solver(), self.goal(1, lambda x, y: x * y - x + 2)
+            first.bank(first.node(rule), 1e18, 6)
+            begun = first.node(rule).bank.space
+            self.assertGreater(begun.level, 0)
+            others = [Solver() for _ in range(5)]
+            for i, s in enumerate(others):
+                s.bank(s.node(self.goal(i + 2, lambda x, y: x % y)), 1e18, 6)
+            self.assertEqual(sum(len(s.shelf.held) for s in (first, *others)), 4)       # the four used last
+            self.assertIsNone(first.node(rule).bank.space)
+            self.assertTrue(first.solve(rule, 10))                                      # what was dropped is explored again
 
 
 class Library(unittest.TestCase):

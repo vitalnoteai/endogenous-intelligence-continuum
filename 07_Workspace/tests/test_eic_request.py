@@ -3,20 +3,23 @@
 The controller and its worker processes are the real ones. Nothing is stubbed.
 Run from 07_Workspace with python -m unittest discover -s tests -p test_eic_request.py.
 """
+import json
 import os
 import random
 import tempfile
 import time
 import unittest
-from unittest.mock import patch
+from collections import Counter
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
 from bridge import registry
-from bridge.eic import pathway, understand as U
+from bridge.eic import mechanisms, pathway, understand as U
 from bridge.eic.language import substitute
 from bridge.eic.mind import Brief, Mind
+from bridge.eic.state import State
 from bridge.eic.values import unpack
 from bridge.eic.workers import JOBS, Crew, apply
 from bridge.server import app
@@ -28,7 +31,9 @@ def dose(rng, rule, low=2, high=60):
     return f"Blend {a} parts of brine with {b} parts of syrup and give the reading.", str(rule(a, b))
 
 
-class Asking(unittest.TestCase):
+class Session(unittest.TestCase):
+    """A controller with real workers and an empty state."""
+
     @classmethod
     def setUpClass(cls):
         cls.home, cls.before = tempfile.TemporaryDirectory(), os.environ.get("EIC_STATE_DIR")
@@ -53,6 +58,70 @@ class Asking(unittest.TestCase):
     def shown(self, rule, count=16, **limits):
         return list(dict(dose(self.rng, rule, **limits) for _ in range(count)).items())
 
+
+class Faults(Session):
+    """A part that fails on one thing must cost that thing its turn, and nothing else."""
+
+    def setUp(self):
+        super().setUp()
+        self.rule = lambda a, b: a * b + a
+        text, right = dose(self.rng, self.rule)
+        self.assertEqual(self.mind.ask(text, self.shown(self.rule), wait=40)["answer"], right)
+
+    def serves(self):
+        text, right = dose(self.rng, self.rule)
+        began, view = time.monotonic(), self.mind.ask(text, wait=20)
+        self.assertEqual((view["status"], view["answer"]), ("delivered", right))
+        self.assertLess(time.monotonic() - began, 8)
+
+    def test_a_request_that_breaks_the_reader_is_set_aside_and_can_be_tried_again(self):
+        real = U.Meaning.facts
+
+        def facts(meaning, text):
+            if "Decant" in text:
+                raise RuntimeError("the reader broke")
+            return real(meaning, text)
+
+        with patch.object(U.Meaning, "facts", facts):
+            bad = self.mind.ask("Decant 3 casks at 4 bar.", wait=10)
+            self.assertEqual((bad["status"], bad["gap"]), ("waiting", ["fault"]))
+            self.assertIn("the reader broke", bad["question"])
+            for _ in range(3):
+                self.serves()
+        again = self.mind.follow(bad["id"], 10, within=10)
+        self.assertEqual((again["id"], again["gap"]), (bad["id"], ["knowledge"]))      # read this time, and the question is now about the request
+
+    def test_a_result_that_cannot_be_used_does_not_hold_up_the_next(self):
+        real, broken = Mind.deliver, []
+
+        def deliver(mind, request, *rest):
+            if not broken or request["id"] in broken:
+                broken.append(request["id"])
+                raise ValueError("nothing came of it")
+            return real(mind, request, *rest)
+
+        with patch.object(Mind, "deliver", deliver):
+            text, _ = dose(self.rng, self.rule)
+            bad = self.mind.ask(text, wait=10)
+            self.assertEqual((bad["status"], bad["gap"], broken), ("waiting", ["fault"], [bad["id"]]))
+            self.serves()
+
+    def test_a_function_that_always_fails_leaves_the_others_working(self):
+        for name in ("rechecking", "measure", "gates"):
+            def always(mind, *_):
+                raise KeyError(name)
+            always.__name__ = name
+            with self.subTest(name), patch.object(Mind, name, always):
+                self.mind.measured = (0.0, self.mind.measured[1])       # due for a fresh measurement, however fast the answers come
+                for _ in range(2):
+                    self.serves()
+        faults = self.mind.state.find("event", "action='fault'")
+        tried = Counter(e["subject"] for e in faults)
+        self.assertEqual(set(tried), {"rechecking", "snapshot", "gates"}, [e["observed"] for e in faults if e["subject"] not in ("rechecking", "snapshot", "gates")])
+        self.assertLess(max(tried.values()), 4)             # it waits longer each time instead of failing on every pass
+
+
+class Asking(Session):
     def test_learns_from_examples_and_returns_to_the_same_request(self):
         rule = lambda a, b: 3 * a + b
         text, right = dose(self.rng, rule)
@@ -92,6 +161,40 @@ class Asking(unittest.TestCase):
             seen = self.mind.ask("Blend 70 parts of brine with 66 parts of syrup and give the reading.", wait=10)["answer"]
         self.assertEqual(seen, "90")
         self.assertEqual(self.mind.ask("Blend 9 parts of brine with 11 parts of syrup and give the reading.", wait=20)["answer"], "20")
+
+    def test_the_state_says_what_is_meant_needed_true_to_change_and_how_success_is_judged(self):
+        rule = lambda a, b: a + 2 * b
+        asked = self.mind.ask("Blend 7 parts of brine with 20 parts of syrup and give the reading.", wait=20)
+        self.assertEqual(asked["change"]["type"], "knowledge")
+        self.assertIsNone(asked["meaning"]["facts"] or None)                        # nothing to compare it with yet, so nothing is claimed
+        done = self.mind.teach(asked["id"], self.shown(rule), wait=40)
+        kept = State(self.project).get("request", asked["id"])                      # as another process would find it
+        for view in (done, kept):
+            self.assertEqual([f["value"] for f in view["meaning"]["facts"] if f["type"] == "whole number"], ["7", "20"])
+            self.assertEqual(view["need"]["result"], "whole number")
+            self.assertEqual(view["truth"]["examples known"], 16)
+            self.assertEqual(view["truth"]["facts"], view["meaning"]["facts"])
+            self.assertIn("ready to be judged", view["change"]["missing"])
+            self.assertRegex(view["success"]["judged by"][0], r"agreement with \d+ worked examples kept out of the search")
+
+    def test_each_kind_of_gap_is_called_what_it_is(self):
+        """Knowledge, representation, reasoning and capability lead to different questions."""
+        state, pairs = self.mind.state, [(self.rng.randint(1, 60), self.rng.randint(1, 60)) for _ in range(12)]
+        text = lambda a, b: f"Blend {a} parts of brine with {b} parts of syrup and give the reading."
+        def gap(shown, asked=text(3, 4), **found):
+            kid = state.add("kind", title="t", words=[], gap=[], spent=20.0)
+            self.mind.learn_examples(kid, shown, "worked example", withheld=False)
+            rid = state.add("request", text=asked, kind=kid, status="open")
+            self.turn("reading")
+            state.memo(f"findings:{kid}", found)
+            return self.mind.diagnose(state.get("request", rid), state.get("kind", kid), self.mind.brief(kid))["type"]
+        self.assertEqual(gap([]), "knowledge")
+        self.assertEqual(gap([(text(a, b), str(self.rng.randint(0, 10 ** 6))) for a, b in pairs], goals=40), "capability")
+        self.assertEqual(gap([(text(a, b), str(a + b)) for a, b in pairs], partial=0.7), "reasoning")
+        self.assertEqual(gap([(text(a, b), str(a + b)) for a, b in pairs], asked="What comes of brine and syrup, blended?"), "representation")
+        self.assertEqual(gap([(text(a, b), str(a + b)) for a, b in pairs], fault="KeyError: 'x'"), "fault")
+        # The answer depends on a doubled space, which this reader takes for uneven typing.
+        self.assertEqual(gap([(text(a, b).replace(" with", space + "with"), str(a + b + more)) for a, b in pairs[:6] for space, more in ((" ", 0), ("  ", 5))]), "representation")
 
     def put(self, program, shown, status="qualified", **record):
         """Enter a method for these examples by hand, so that what follows depends on nothing but the evidence. The loop does not run."""
@@ -167,6 +270,54 @@ class Asking(unittest.TestCase):
         view = self.mind.settle_for(view["id"], wait=30)
         self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", right, False))
         self.assertAlmostEqual(view["confidence"], 15 / 22, places=2)
+
+    def test_a_request_laid_out_like_no_example_is_read_afresh_and_nothing_in_it_is_ignored(self):
+        def tally(count):
+            loads = [self.rng.randint(2, 30) for _ in range(count)]
+            return "Stack these crates and give the load: " + ", ".join(map(str, loads)), str(sum(loads))
+        text, right = tally(2)
+        self.assertEqual(self.mind.ask(text, list({tally(2) for _ in range(14)}), wait=40)["answer"], right)
+        text, right = tally(3)                              # every example held two crates, this holds three
+        view = self.mind.ask(text, wait=20)
+        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", right, False))
+        self.assertIn("3 items", view["note"])
+
+    def test_a_method_claims_no_more_than_it_was_tested_on(self):
+        rule = lambda a, b: 3 * a + b
+        self.assertTrue(self.mind.ask(dose(self.rng, rule)[0], self.shown(rule), wait=40)["verified"])
+        more = self.mind.ask("Blend 4 parts of brine with 6 parts of syrup and 5 parts of brine, give the reading.", wait=30)
+        self.assertEqual((more["status"], more["answer"], more["guess"]), ("waiting", None, "18"))
+        self.assertIn("5 parts of brine", more["question"])         # it says what it cannot place, rather than leaving it out in silence
+        settled = self.mind.settle_for(more["id"], wait=30)
+        self.assertEqual((settled["answer"], settled["verified"]), ("18", False))
+        self.assertLess(settled["confidence"], 0.6)
+        self.assertIn("5 parts of brine", settled["note"])
+        vague = self.mind.ask("Blend some parts of brine with 3 parts of syrup and give the reading.", wait=30)
+        self.assertEqual((vague["status"], vague["gap"]), ("waiting", ["knowledge"]))
+        self.assertIn("'some'", vague["question"])
+        text, right = dose(self.rng, rule)
+        plain = self.mind.ask(text, wait=30)
+        self.assertEqual((plain["answer"], plain["verified"], plain["note"]), (right, True, None))
+
+    def test_no_search_is_spent_on_a_request_that_fits_no_structure(self):
+        state, (kid, _) = self.mind.state, self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b))
+        rid = state.add("request", text="Blend 4 parts of brine and give the reading.", kind=kid, status="open", need={}, deadline=time.time() + 60)
+        self.assertTrue(list(self.mind.reading()))
+        self.turn("reading")
+        self.assertEqual([*self.mind.reading(), *self.mind.investigating()], [])
+        self.turn("asking")
+        self.assertEqual((state.get("request", rid)["status"], self.mind.view(rid)["gap"]), ("waiting", ["representation"]))
+
+    def test_a_layout_met_later_gets_a_search_of_its_own(self):
+        """What was spent on the kind before says nothing about a search with a new structure."""
+        state, (kid, _) = self.mind.state, self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b))
+        self.turn("reading")
+        state.set("kind", kid, spent=99.0)
+        state.add("request", text="Blend 4 parts of brine with 6 parts of syrup and 5 parts of brine, give the reading.", kind=kid, status="open", need={}, deadline=time.time() + 60)
+        self.mind.briefs.clear()
+        self.turn("reading")
+        self.assertEqual(state.get("kind", kid)["spent"], 0)
+        self.assertEqual({w.action for w in self.mind.investigating()}, {"attempt", "explore"})
 
     def test_later_examples_take_a_method_they_contradict_out_of_trust(self):
         """Nobody reports a wrong answer here. The new examples alone must be enough."""
@@ -263,6 +414,9 @@ class Asking(unittest.TestCase):
         self.assertEqual(list(scholar.improving()), [])
         self.assertIn("practise", scholar.gates())
         self.assertFalse(self.mind.yielding())
+        self.mind.state.db.execute("UPDATE request SET status='delivered'")
+        self.mind.gates()
+        self.assertTrue(list(scholar.improving()))          # and it goes on as soon as nobody waits
 
     def test_says_so_when_it_cannot_and_keeps_the_request(self):
         noise = [(f"What came of drum {i}?", str(self.rng.randint(0, 10 ** 6))) for i in self.rng.sample(range(1000), 12)]
@@ -274,6 +428,54 @@ class Asking(unittest.TestCase):
             view = self.mind.follow(view["id"], 10)
         self.assertEqual(view["status"], "waiting")
         self.assertTrue(view["question"])
+
+
+class Skills(Session):
+    """The project's other skills, reached through the same request."""
+    CSV = "month,sales\nJan,3\nFeb,5\nMar,4\n"
+
+    def used(self):
+        return [e["observed"]["success"] for e in self.mind.state.find("event", "action='use skill'")]
+
+    def test_data_that_fits_a_skill_gets_that_skills_own_result(self):
+        for text, data in (("Compare these two versions.", {"before": "Give 5 mg.\nRepeat once.", "after": "Give 10 mg.\nRepeat once."}), ("Profile this CSV.", {"csv_text": self.CSV}),
+                           ('Draw it as a bar chart: {"title": "Sales", "csv_text": "month,sales\\nJan,3\\nFeb,5\\n"}', None)):
+            view = self.mind.ask(text, wait=30, data=data)
+            with self.subTest(text=text):
+                self.assertEqual(view["status"], "delivered", view["question"])
+                own = registry.execute(view["basis"]["skill"], data or {"title": "Sales", "csv_text": "month,sales\nJan,3\nFeb,5\n"})["result"]
+                self.assertEqual((view["answer"], view["basis"]["data"]), (own["summary"], own["data"]))
+                self.assertFalse(view["verified"])
+
+    def test_plain_words_bring_up_the_skill_and_the_data_it_needs(self):
+        view = self.mind.ask("Make a bar chart of our monthly sales", wait=20)
+        self.assertEqual((view["status"], view["wanted"]["skill"]), ("waiting", "artifact.chart"))
+        self.assertIn("title, csv_text", view["question"])
+        view = self.mind.supply(view["id"], {"title": "Sales"}, wait=20)
+        self.assertEqual(view["status"], "waiting")
+        self.assertIn("its data: csv_text.", view["question"])
+        view = self.mind.supply(view["id"], {"title": "Sales", "csv_text": self.CSV}, wait=20)
+        self.assertEqual((view["status"], view["basis"]["skill"]), ("delivered", "artifact.chart"))
+
+    def test_a_skill_that_fails_is_tried_once_and_its_reason_is_passed_on(self):
+        view = self.mind.ask("Make a bar chart of our monthly sales", data={"title": "Sales", "csv_text": "month\nJan\n"}, wait=20)
+        self.assertEqual(view["status"], "waiting")
+        self.assertIn("needs two populated columns", view["question"])
+        self.assertEqual(self.used(), [False])
+
+    def test_a_refuted_skill_answer_is_not_given_again(self):
+        view = self.mind.ask("Profile this CSV.", data={"csv_text": self.CSV}, wait=20)
+        first = view["basis"]["skill"]
+        self.mind.report(view["id"], False)
+        view = self.mind.follow(view["id"], 20)
+        self.assertTrue(view["status"] == "waiting" or view["basis"]["skill"] != first, view)
+        self.assertEqual(self.mind.state.memo(f"skill:{first}")["wrong"], 1)
+
+    def test_every_skill_is_the_first_choice_for_its_own_description(self):
+        for name, skill in mechanisms.catalog().items():
+            if not any(f.is_required() for f in skill.inputs.model_fields.values()):
+                with self.subTest(skill=name):
+                    self.assertEqual(mechanisms.offers(f"{skill.title}. {skill.description}", {"data": {}, "public": True}, self.mind.state)[0][0], name)
 
 
 class Door(unittest.TestCase):
@@ -329,6 +531,21 @@ class Door(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(Exception) as caught:
                 registry.execute("eic.request", bad)
             self.assertNotIsInstance(caught.exception, (AttributeError, TypeError, KeyError))
+
+    def test_outside_services_need_consent_from_the_person_and_from_whoever_opened_the_connection(self):
+        where = {"start": "2026-01-01", "end": "2026-01-02"}
+        named = lambda need: {name for name, _, _ in mechanisms.offers("Find recent earthquakes", need, Mock(memo=lambda *a: None, project="p"))}
+        self.assertNotIn("public.earthquakes", named({"data": where}))
+        self.assertIn("public.earthquakes", named({"data": where, "public": True}))
+        self.assertIn("permission to contact earthquake.usgs.gov", mechanisms.near("Find recent earthquakes", {"data": where})[2])
+        with self.assertRaises(PermissionError):                                    # as for a model that was connected without outside access
+            registry.execute("eic.request", {"request": "Find recent earthquakes", "data": where, "public_sources": True})
+
+    def test_only_the_local_page_and_programs_on_this_machine_can_use_the_door(self):
+        client, body = TestClient(app, base_url="http://localhost"), {"project": "door", "request": "x", "wait_seconds": 0}
+        for headers, status in (({"Origin": "http://elsewhere.example"}, 403), ({"Host": "elsewhere.example"}, 400), ({"Content-Type": "text/plain"}, 415), ({"Content-Length": "9000000"}, 413)):
+            with self.subTest(headers=headers):
+                self.assertEqual(client.post("/api/skills/eic.request", content=json.dumps(body), headers={"Content-Type": "application/json", **headers}).status_code, status)
 
     def test_both_entries_are_offered_everywhere(self):
         self.assertEqual([s["name"] for s in registry.catalog()][:2], ["eic.request", "eic.state"])

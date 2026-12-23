@@ -77,7 +77,7 @@ class Meaning(R.Reading):
         """Typed quantities stated by one request: [(name, kind, value, label)], or None if it does not fit."""
         try:
             return [(n, k, c[0], tag) for n, k, c, tag in self.columns([text])]
-        except (R.Mismatch, ValueError, ArithmeticError, TypeError):
+        except (ValueError, ArithmeticError, TypeError, LookupError, RecursionError):       # whatever the reason, it does not fit
             return None
 
 
@@ -176,6 +176,24 @@ def matches(form, given, value):
         return near(form.parse(given.strip()), value)
     except (R.Mismatch, ValueError, TypeError, ArithmeticError):
         return False
+
+
+def widens(wide, narrow, texts, text, used=None):
+    """Does a wider reading take in one more text without losing what is needed? used: names of the needed quantities, or all of them.
+
+    Each one must still be drawn from the other texts, by itself or as one place in a list, and stated by the new text too.
+    """
+    if wide.facts(text) is None:
+        return False
+    texts = [t for t in texts if narrow.facts(t) is not None]
+    try:
+        drawn = wide.columns(texts)
+    except R.Mismatch:
+        return False
+    carriers = {repr(tuple(v[j] for v in c)): n for n, _, c, _ in drawn for j in (2, 1, 0) if all(isinstance(v, tuple) and len(v) > j for v in c)}
+    carriers.update((repr(tuple(c)), n) for n, _, c, _ in reversed(drawn))
+    needed = {carriers.get(repr(tuple(c))) for n, _, c, tag in narrow.columns(texts) if (n in used if used else not tag.endswith(("as written", "form", "forms")))}
+    return None not in needed and not needed & wide.unstated(text)
 
 
 def telling(facts):

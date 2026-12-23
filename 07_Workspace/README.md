@@ -20,19 +20,25 @@ One [controller](bridge/eic/mind.py) runs continuously on that state. On every p
 
 | Part | What it does |
 | --- | --- |
-| [reading](bridge/eic/reading.py), [understand](bridge/eic/understand.py) | Finds the structure shared by requests of one kind and separates facts from wording |
+| [pathway](bridge/eic/pathway.py) | The one door. It takes the request, examples, data, corrections and how long the person will wait |
+| [reading](bridge/eic/reading.py), [understand](bridge/eic/understand.py) | Finds the structure shared by requests of one kind and separates facts from wording, even when some are typed unevenly |
+| [language](bridge/eic/language.py), [values](bridge/eic/values.py) | The small operations and kinds of value every method is made of. Nothing in them is a solution to a task |
 | [search](bridge/eic/search.py), [solve](bridge/eic/solve.py), [tactics](bridge/eic/tactics.py), [steps](bridge/eic/steps.py), [constrain](bridge/eic/constrain.py), [latent](bridge/eic/latent.py) | Builds methods from small operations, from the goal downward and from the facts upward |
+| [reflect](bridge/eic/reflect.py) | Lets an answer contain a small investigation of its own, for requests that carry their own examples |
+| [workers](bridge/eic/workers.py) | Does the heavy thinking in separate processes with a limit on memory and time, and keeps unfinished investigations to go on with |
 | [precedent](bridge/eic/precedent.py), [learning](bridge/eic/learning.py) | Reuses earlier methods, repairs one part of a method that nearly works, and names pieces that several methods share |
 | [inherited](bridge/eic/inherited.py), [mechanisms](bridge/eic/mechanisms.py) | Puts EIC's earlier learners and skills to work inside the same search |
 | [second](bridge/eic/second.py), [trust](bridge/eic/trust.py) | Runs every method through a second, separately written interpreter, and learns from outcomes how much to believe it |
 | [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Learns where searching pays, from real work and from problems EIC sets itself |
 | [field](bridge/eic/field.py) | Seventeen functions and their dependencies. A shortage in one weakens those that rely on it, and shifts what is worth doing next |
 
+When a request sounds like something one of the individual skills does, EIC uses that skill if you gave it the data, and otherwise tells you what the skill needs. A service outside this computer is only contacted if you allow it for that request.
+
 When an answer turns out wrong, say so. The method loses its standing, every answer that rested on it goes back for checking, its closest rivals are examined next, and the corrected case becomes evidence. If the method is still clearly better than guessing, it may go on answering under the label fallible, with its real error rate, until something better passes the tests.
 
 ## Measuring it
 
-[evaluate.py](evaluation/evaluate.py) never imports EIC. It holds conversations over HTTP the way a person would, with tasks and scoring from [reasoning-gym](https://github.com/open-thought/reasoning-gym), which knows nothing about EIC. The [split](evaluation/split.json) keeps 53 kinds of task that were never used while building.
+[evaluate.py](evaluation/evaluate.py) never imports EIC. It holds conversations over HTTP the way a person would, with tasks and scoring from [reasoning-gym](https://github.com/open-thought/reasoning-gym), which knows nothing about EIC. The [split](evaluation/split.json) keeps 53 kinds of task that were never used while building. The [protocol](evaluation/README.md) fixes the questions and pass marks beforehand, and [ASSURANCE.md](evaluation/ASSURANCE.md) lists every requirement with the tests and measurements behind it.
 
 ```bash
 python -m unittest discover -s tests -p "test_*.py"

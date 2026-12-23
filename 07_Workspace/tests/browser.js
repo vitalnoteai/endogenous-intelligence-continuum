@@ -16,8 +16,9 @@ async function conversation(page) {
   await page.fill('#say', ask(12, 18)); await page.keyboard.press('Enter');
   await page.waitForSelector('#teach', { timeout: 20000 });
   check(true, 'an unknown request asks for worked examples');
-  for (let i = 0; i < 7; i++) await page.click('[data-action=moreRows]:not(form *)');
-  const pairs = [[4, 6], [10, 15], [7, 3], [8, 12], [9, 6], [21, 14], [5, 11], [16, 24], [30, 45], [13, 26]];
+  // Enough examples that only the right rule fits them all.
+  const pairs = [[4, 6], [10, 15], [7, 3], [8, 12], [9, 6], [21, 14], [5, 11], [16, 24], [30, 45], [13, 26], [18, 27], [22, 33], [40, 15], [9, 24], [28, 42], [6, 35], [17, 4], [50, 20], [12, 32], [36, 27]];
+  for (let i = 3; i < pairs.length; i++) await page.click('[data-action=moreRows]:not(form *)');
   for (const [i, [a, b]] of pairs.entries()) {
     await page.fill(`#teach [data-row="${i}"][data-side="0"]`, ask(a, b));
     await page.fill(`#teach [data-row="${i}"][data-side="1"]`, String(lcm(a, b)));
@@ -34,6 +35,10 @@ async function conversation(page) {
   await page.fill('#say', ask(14, 35)); await page.keyboard.press('Enter');
   await page.waitForFunction(n => document.querySelectorAll('.said').length > n, before, { timeout: 30000 });
   check((await page.locator('.said').last().textContent()).includes('70'), 'a later request after a reload needs no teaching');
+  await page.fill('#say', 'Make a bar chart of our monthly sales'); await page.keyboard.press('Enter');
+  await page.click('.turn.now [data-action=choose]', { timeout: 20000 });
+  check((await page.textContent('#thread h1')).includes('Bar chart'), 'plain words lead to the skill that fits');
+  await page.click('[data-action=ask]'); await page.waitForSelector('#say');
 }
 
 async function skill(page, name, width) {
@@ -62,6 +67,7 @@ async function skill(page, name, width) {
     await Promise.all([[1440, 900], [390, 844]].map(async ([width, height]) => {
       const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 800 }), errors = [];
       page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+      page.on('response', async r => r.status() >= 400 && errors.push(`${r.url()} ${r.request().postData()} -> ${await r.text().catch(() => '')}`.slice(0, 400)));
       await page.goto(origin);
       if (width > 800) await conversation(page);
       else await page.waitForSelector('#say');
@@ -70,7 +76,7 @@ async function skill(page, name, width) {
         await skill(page, name, width);
         if (shots) await page.screenshot({ path: path.join(shots, `${name}-${width}.png`) });
       }
-      check(!errors.length, `${width} no errors in the page ${errors.join(' | ').slice(0, 300)}`);
+      check(!errors.length, `${width} no errors in the page ${errors.join(' | ').slice(0, 900)}`);
     }));
   } finally {
     if (browser) await browser.close();

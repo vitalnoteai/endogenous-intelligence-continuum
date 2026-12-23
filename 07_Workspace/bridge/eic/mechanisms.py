@@ -6,6 +6,7 @@ when its wording matches the skill's description well enough and its fields can 
 """
 import json
 import re
+from collections import Counter
 
 from pydantic import ValidationError
 
@@ -35,6 +36,36 @@ def profile(skill):
     return set(words(" ".join([skill.name.replace(".", " ").replace("_", " "), skill.title, skill.description, *skill.capabilities])))
 
 
+def spread_of(every):
+    """In how many skills each word occurs. A word that few skills use says more."""
+    return Counter(w for s in every.values() for w in profile(s))
+
+
+def near(text, need):
+    """The skill whose title a request echoes, with what it still lacks: (name, title, [field: problem]), or None.
+
+    This only ever becomes a suggestion to the person, so a loose match does no harm.
+    """
+    every, asked = catalog(), set(words(text))
+    spread, best = spread_of(every), None
+    for name, skill in every.items():
+        head, both = asked & set(words(f"{skill.title} {name.replace('.', ' ').replace('_', ' ')}")), asked & profile(skill)
+        score = sum(1 / spread[w] for w in both) + sum(1 / spread[w] for w in head)
+        if head and score >= 1 and len(both) >= 0.15 * len(asked) and (best is None or score > best[0]):
+            best = (score, name, skill)
+    if best is None:
+        return None
+    _, name, skill = best
+    try:
+        skill.inputs.model_validate(attached(text, need) or {})
+        lacking = []
+    except ValidationError as error:
+        lacking = [".".join(map(str, e["loc"])) + ("" if e["type"] == "missing" else f" ({e['msg']})") for e in error.errors(include_input=False, include_url=False)]
+    if skill.destination and not need.get("public"):
+        lacking.append(f"permission to contact {skill.destination}")
+    return name, skill.title, [x for x in lacking if x and x != "project"]
+
+
 def record(state, name):
     return state.memo(f"skill:{name}") or {"right": 0, "wrong": 0, "words": {}}
 
@@ -53,10 +84,7 @@ def offers(text, need, state):
     if data is None:
         return []
     every = catalog()
-    spread = {}
-    for s in every.values():
-        for w in profile(s):
-            spread[w] = spread.get(w, 0) + 1
+    spread = spread_of(every)
     for name, skill in every.items():
         if skill.destination and not need.get("public"):
             continue

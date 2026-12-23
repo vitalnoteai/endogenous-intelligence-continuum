@@ -1,10 +1,15 @@
 """Keep what a trained project learned about learning, for new projects to start from.
 
     python seed.py <project directory or state.sqlite3> [--out bridge/eic/seed.json.gz]
+    python seed.py bridge/eic/seed.json.gz --mislead --out misled.json.gz
 
 Taken along: judgement about where effort pays, how far evidence of each kind can be trusted, time
 estimates, named parts, and proved methods as drafts. Left behind: every request, example and answer,
 and any method that holds learned facts.
+
+--mislead turns a trained judgement against itself: what experience favours is put last and what it
+disfavours first, and no earlier method is passed on. It exists only to test whether EIC still finds
+its way when what it learned is wrong.
 """
 import argparse
 import gzip
@@ -44,12 +49,21 @@ def seed(path):
                       "requests met": one("SELECT count(*) FROM request"), "methods proved": one("SELECT count(*) FROM capability WHERE status='qualified'")}}
 
 
+def mislead(held):
+    policy = held["policy"]
+    turned = {**policy, "op_weights": [[-w for w in row] for row in policy["op_weights"][:-1]] + policy["op_weights"][-1:], "tactic_weights": [[-w for w in row] for row in policy["tactic_weights"]]}
+    return {**held, "policy": turned, "precedents": [], "about": {**held["about"], "misled on purpose": True}}
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("state", type=Path)
     p.add_argument("--out", type=Path, default=HOME / "bridge/eic/seed.json.gz")
+    p.add_argument("--mislead", action="store_true", help="turn an exported seed's judgement against itself")
     a = p.parse_args()
-    source = a.state if a.state.is_file() else next(iter(sorted(a.state.rglob("state.sqlite3"))))
-    held = seed(source)
+    if a.mislead:
+        held = mislead(json.loads(gzip.decompress(a.state.read_bytes())))
+    else:
+        held = seed(a.state if a.state.is_file() else next(iter(sorted(a.state.rglob("state.sqlite3")))))
     a.out.write_bytes(gzip.compress(json.dumps(held, separators=(",", ":"), sort_keys=True).encode(), 9, mtime=0))
     print(json.dumps({**held["about"], "drafts kept": len(held["precedents"]), "parts": len(held["operations"]), "bytes": a.out.stat().st_size}, indent=1))

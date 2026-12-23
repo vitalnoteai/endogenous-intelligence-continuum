@@ -10,6 +10,7 @@ import argparse
 import json
 import random
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -115,7 +116,7 @@ def session(family, a):
             out["fresh"] = score(fresh)
             if again and a.outcomes and out["fresh"]["right"] < len(fresh):
                 learn = score(fresh, tell=True)     # the same requests again, now saying what was right
-                time.sleep(a.quick)
+                time.sleep(a.reflect)
                 out["after"] = {**score(again), "told": learn["asked"]}
     except Exception as error:
         out["error"] = f"{type(error).__name__}: {error}"[:300]
@@ -125,6 +126,12 @@ def session(family, a):
     line += f"  after {out['after']['right']}/{out['after']['asked']}" if out["after"] else ""
     print(line, "|", (out.get("method") or out["error"] or (out["questions"][-1]["text"] if out["questions"] else ""))[:a.show], flush=True)
     return out
+
+
+def commit():
+    """The commit this workspace is at, and whether it has been changed since."""
+    ask = lambda *words: subprocess.run(["git", "-C", str(HERE.parent), *words], capture_output=True, text=True).stdout.strip()
+    return ask("rev-parse", "HEAD") + (" with changes" if ask("status", "--porcelain", "--", ".") else "")
 
 
 def main():
@@ -137,10 +144,12 @@ def main():
     p.add_argument("--fresh", type=int, default=20)
     p.add_argument("--seconds", type=float, default=60, help="how long a session waits for a first answer")
     p.add_argument("--quick", type=float, default=8, help="how long to wait for each later answer")
+    p.add_argument("--reflect", type=float, default=30, help="how long to leave it alone with reported outcomes before testing again")
     p.add_argument("--together", type=int, default=2, help="sessions in progress at once")
     p.add_argument("--seed", type=int, default=2024)
     p.add_argument("--outcomes", action="store_true", help="after the clean test, report outcomes and test again on new requests")
     p.add_argument("--show", type=int, default=120)
+    p.add_argument("--commit", default=commit(), help="the code the server runs. Read from git when it is not given")
     p.add_argument("--out")
     a = p.parse_args()
     split = json.loads((HERE / "split.json").read_text())

@@ -2,12 +2,14 @@
 
 Run from 07_Workspace with python -m unittest discover -s tests -p test_eic_state.py.
 """
+import ast
 import os
 import random
 import sqlite3
 import unittest
 from decimal import Decimal as D
 from math import exp
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
@@ -62,6 +64,18 @@ class Shared(unittest.TestCase):
         self.assertEqual(self.state.get("capability", cid)["seen"], 0)
 
 
+class Source(unittest.TestCase):
+    def test_no_name_is_defined_twice(self):
+        """A second function of the same name silently replaces the first, and nothing else complains."""
+        root, twice = Path(__file__).resolve().parents[1], []
+        for path in (p for folder in ("bridge", "translator", "evaluation", "tests") for p in (root / folder).rglob("*.py")):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for scope in [tree] + [n for n in ast.walk(tree) if isinstance(n, (ast.ClassDef, ast.FunctionDef))]:
+                names = [n.name for n in scope.body if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and not any(isinstance(d, ast.Attribute) for d in n.decorator_list)]
+                twice += [f"{path.relative_to(root)}: {n}" for n in set(names) if names.count(n) > 1]
+        self.assertEqual(twice, [])
+
+
 class Trust(unittest.TestCase):
     def test_outcomes_teach_which_evidence_deserves_belief(self):
         """In this made-up world only hard tests predict being right. The weights have to find that out."""
@@ -81,6 +95,28 @@ class Trust(unittest.TestCase):
         self.assertTrue(0.6 < once < before)
         self.assertLess(often, 0.1)
         self.assertAlmostEqual(trust.chance(trust.refit([(x, 1)] * 190 + [(x, 0)] * 10), x), 0.95, delta=0.01)
+
+    def test_a_method_is_doubted_where_its_examples_never_went(self):
+        n = lambda a, b, tail="": [("v1", "int", a, "blend"), ("v2", "str", b, "with"), ("v3", "str", tail, "of syrup"), ("v4", ("list", "int"), (a, a + 1), "loads")]
+        scope = trust.scope([n(i, "brine" if i % 2 else "whey") for i in range(12)])
+        level = lambda told: trust.beyond(scope, told)[0]
+        self.assertEqual(level(n(5, "whey")), 0)
+        self.assertEqual(level(n(777, "brine")), 0)                                 # every example had another number, so a new one is no news
+        self.assertEqual(level(n(5, "tar")), 0.5)                                   # two names kept coming back, and this is neither
+        self.assertEqual(level(n(5, "whey", "and 5 parts of brine")), 1.0)          # a quantity where there never was one
+        self.assertEqual(level(n(5, "whey", "please")), 0.5)
+        self.assertEqual(level([*n(5, "whey")[:3], ("v4", ("list", "int"), (5, 6, 7), "loads")]), 0.5)
+        self.assertIn("3 items for “loads”, and the examples hold 2", trust.beyond(scope, [("v4", ("list", "int"), (5, 6, 7), "loads")])[1][0])
+        self.assertEqual(level([("v2", "str", "brine", "with as written"), ("v2", "str", "tar", "with as written")]), 0)
+
+    def test_outcomes_decide_how_much_going_beyond_the_examples_costs(self):
+        """It may turn out to matter less than feared. It may never count in favour of an answer."""
+        known, new = trust.facts(20, 100, 18), trust.facts(20, 100, 18, strange=1.0)
+        self.assertLess(trust.chance(trust.START, new), 0.6)
+        self.assertGreater(trust.chance(trust.refit([(known, 1)] * 40 + [(new, 1)] * 40), new), 0.85)
+        self.assertEqual(trust.refit([(known, 0)] * 40 + [(new, 1)] * 40)[5], 0)
+        self.assertEqual(len(trust.refit([(known[:5], 1)] * 6)), 6)                 # records from before this was measured still count
+        self.assertAlmostEqual(trust.shift(trust.chance(trust.START, known), trust.START[5]), trust.chance(trust.START, new))
 
     def test_limits_on_the_weights_hold_without_distorting_the_rest(self):
         """Longer methods did better in this world. The weight may not say so, and belief must still match the rate seen."""
