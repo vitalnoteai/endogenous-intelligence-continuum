@@ -21,8 +21,7 @@ from . import mechanisms, trust, understand as U
 from .constrain import lawful
 from .cover import ENOUGH, forked
 from .field import Field, recovery, service, stability
-from .language import attempt, describe, free
-from .learning import signature
+from .language import describe, free
 from .state import NOTHING, State
 from .values import pack, unpack
 from .workers import Crew
@@ -34,6 +33,7 @@ LIKE = 0.6                          # likeness of wording needed to treat a requ
 SURE = 0.6                          # below this, evidence is worth more than an early answer
 FALLIBLE = 0.75                     # the same, for a method already known to be wrong sometimes
 TESTED = 0.8                        # an answer is called tested only when its method passed every test and EIC is at least this sure of it
+SLOW = 0.5                          # seconds the controller may take over one step of its own. Whatever takes longer belongs with a worker
 GRACE = 4.0                         # seconds a waiting person gives the search for something better than a fallible method
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
 DONE = ("delivered", "confirmed", "refuted", "recheck")
@@ -90,6 +90,7 @@ class Mind:
         self.fresh = {"lessons": 0, "programs": 0, "failed": 0.0}
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
         self.at, self.faults = None, {}             # what is in hand, and what has failed: {thing: (times, set aside until)}
+        self.slowest = {}                           # the longest each kind of step has held everyone up
 
     # ================================================== the person's side
 
@@ -371,16 +372,18 @@ class Mind:
         self.cycles += 1
         finished = [f for f in list(self.running) if f.done()]
         for future in finished:
-            work = self.running.pop(future)
+            work, since = self.running.pop(future), monotonic()
             self.at = work.subject
             self.conclude(work, future)
+            self.lap(f"conclude {work.action}", since)
         self.at = "snapshot"
         margins, options = self.snapshot() if self.able(self.at) else self.measured[1], []
         for propose in (self.recognising, self.reading, self.auditing, self.delivering, self.testing, self.using_skills, self.investigating,
                         self.asking, self.rechecking, self.improving):
-            self.at = propose.__name__
+            self.at, since = propose.__name__, monotonic()
             if self.able(self.at):
                 options.extend(propose())
+            self.lap(propose.__name__, since)
         self.at = "gates"
         closed = self.gates() if self.able(self.at) else {"practise", "tune", "compress", "explore"}
         for w in options:
@@ -393,6 +396,7 @@ class Mind:
             w.before, w.started, self.at = margins, monotonic(), w.subject
             if w.task is None:
                 self.settle(w, w.finish(None))
+                self.lap(w.action, w.started)
                 began += 1
                 continue
             future = self.crew.submit(w.task, w.key, short=w.short)
@@ -406,6 +410,13 @@ class Mind:
         if self.cycles % 300 == 0:
             self.remember()
         return began + len(finished)
+
+    def lap(self, step, since):
+        """Everyone waits while the controller does something itself, so it keeps account of what takes long."""
+        took = monotonic() - since
+        self.slowest[step] = max(took, self.slowest.get(step, 0.0))
+        if took > SLOW:
+            self.state.event("slow step", step, observed={"seconds": round(took, 2)})
 
     def hasten(self):
         """Investigations in progress wrap up when events have overtaken them, or when someone wants to hear what they have so far."""
@@ -1031,7 +1042,8 @@ class Mind:
                     seconds = min(seconds, max(1.0, left - PARTING - 1))
                 words = [w for w in (kind["words"] or []) if len(w) > 2][:60]
                 key = f"{kid}|{action}|{base['version']}|{len(base['library'])}|{brief.stamp}"
-                task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "seconds": seconds, "explore": explore, "words": words,
+                task = {"do": "investigate", "key": key, "goals": [g for _, g in brief.goals], "forms": [U.freeze(f) for f, _ in brief.goals],
+                        "answers": [a for _, a in brief.train], "seconds": seconds, "explore": explore, "words": words,
                         "precedents": [] if explore else self.precedents(kid, kind["words"]), **base}
                 proposed += 1
                 yield Work(action, kid, lambda out, b=brief, a=action: self.investigated(b, a, out), task, seconds,
@@ -1073,18 +1085,16 @@ class Mind:
 
     def propose(self, brief, found, status):
         """Enter methods that explain every example as candidates to be tested, unless they have been, on all that is known."""
-        library, c = self.library()[0], self.ability(brief.kind)
+        c = self.ability(brief.kind)
         held = {repr(unpack(t["program"])) for t in self.state.find("capability", "kind=? AND (status IN ('candidate','rejected') OR seen>=?)", (brief.kind, brief.latest))
                 if t["reading"] == brief.reading}
         if c and c["reading"] == brief.reading:
             held |= {repr(unpack(p)) for p in (c["program"], *(p for p, _ in c["rivals"] or []))}
-        for i, expr, size, how, rate in found:
+        for i, expr, size, how, rate, form in found:
             if repr(expr) in held:
                 continue
-            form, goal = brief.goals[i]
-            U.fitted(form, goal, expr, [a for _, a in brief.train], library)
-            self.state.add("capability", kind=brief.kind, status=status, program=expr, form=U.freeze(form), reading=brief.reading, how=list(how),
-                           bits=size, evidence=goal.evidence(), passed=0, tested=0, anew=int(expr[0] == "like_these"), seen=brief.latest,
+            self.state.add("capability", kind=brief.kind, status=status, program=expr, form=form, reading=brief.reading, how=list(how),
+                           bits=size, evidence=brief.goals[i][1].evidence(), passed=0, tested=0, anew=int(expr[0] == "like_these"), seen=brief.latest,
                            note=f"rate {rate:.2f}" if rate < 1 else None)
 
     def take_lessons(self, lessons, source, weight, kind=None):
@@ -1578,7 +1588,8 @@ class Mind:
             lessons = [(r["looks"], r["used"], r["tactic"], r["weight"]) for r in rows]
             first = self.state.policy(1)
             prior = first["body"] if first and (first["report"] or {}).get("source") == "seed" else None
-            yield Work("tune", "fit", self.fitted_policy, {"do": "fit", "lessons": lessons, "prior": prior, "seconds": 30}, 6.0, 0.3)
+            yield Work("tune", "fit", self.fitted_policy, {"do": "fit", "lessons": lessons, "prior": prior, "seconds": 30, "exam": 24, "seed": self.rng.randrange(10 ** 9),
+                                                           "memory": self.remembered(), **base}, 6.0, 0.3)
         if sum(w.action == "practise" for w in self.running.values()) < max(1, self.crew.size - 1):
             seed = self.rng.randrange(10 ** 9)
             yield Work("practise", f"set {seed}", self.practised, {"do": "practise", "seed": seed, "seconds": 3, "memory": self.remembered(), **base}, 3.0, 0.05)
@@ -1598,10 +1609,10 @@ class Mind:
         self.take_lessons(out["lessons"], "practice", 1.0)
         return out["solved"] >= 0.5 * max(1, out["tried"])
 
-    def fitted_policy(self, body):
+    def fitted_policy(self, made):
         """A new judgement is adopted only if it beats the present one on the same goals and clock."""
-        self.fresh["lessons"] = 0
-        policy, base, goals = self.state.policy(), self.base(), self.exam()
+        self.fresh["lessons"], body = 0, made["policy"]
+        policy, base, goals = self.state.policy(), self.base(), self.solved() + made["goals"]
         version = self.state.count("policy") + 1
         old = {"do": "trial", "goals": goals, "seconds": 0.6, **base}
         new = {**old, "policy": body, "version": f"{self.name}:{version}"}
@@ -1637,56 +1648,26 @@ class Mind:
             future.add_done_callback(lambda _: self._notify())
         return True
 
-    def exam(self, size=36):
-        """Goals for comparing judgements: solved real ones, and freshly set ones neither side trained on."""
-        from . import practice
+    def solved(self, most=12):
+        """Real goals that have been met, with the words of their requests."""
         out = []
-        for c in self.state.find("capability", "status='qualified'", order="seq DESC", limit=12):
+        for c in self.state.find("capability", "status='qualified'", order="seq DESC", limit=most):
             brief = self.briefs.get(c["kind"])
             if brief and brief.goals:
                 out.append((brief.goals[0][1], (self.state.get("kind", c["kind"])["words"] or [])[:60]))
-        rng, library = random.Random(self.rng.randrange(10 ** 9)), self.library()
-        composer, end = practice.Composer(rng, library=library[0], signatures=library[1]), monotonic() + 2
-        memory = self.remembered()
-        while len(out) < size and monotonic() < end:
-            made = practice.problem(rng, composer, memory)
-            if made and practice.count_nodes(practice.shortest(*made)) >= 5:
-                out.append((made[0], []))
         return out
 
     def compressed(self, parts):
         """Name a shared piece of several proven programs so later programs can use it as one step."""
         self.fresh["programs"] = 0
-        library, _ = self.library()
-        samples, kept = self.samples(), 0
-        for name, names, body, gain, uses in parts:
-            form = next((f for f in (signature(names, body, envs, library) for envs in samples(names, body)) if f), None)
-            if form is None:
-                continue
+        for name, names, body, gain, uses, form in parts:
             while self.state.get("operation", name):
                 name = f"part{int(re.sub(r'[^0-9]', '', name) or 0) + 1}"
             self.state.add("operation", name=name, created=str(time()), form=[pack(form[0]), pack(form[1])], body=[list(names), pack(body)],
                            phrase=describe(body)[:300], uses=uses, status="active")
             self.state.event("part named", name, observed={"what": describe(body)[:300], "bits saved": round(gain, 1), "uses": uses})
-            kept += 1
         self.lib = None
-        return kept > 0
-
-    @staticmethod
-    def samples():
-        """Argument values for a candidate part, drawn from kinds that occur in real goals."""
-        from .practice import invent_column
-        rng = random.Random(1)
-        kinds = ("int", "str", ("list", "int"), ("list", "str"), ("list", ("list", "int")), "dec", "bool", ("list", ("tup", "int", "int")), ("list", ("list", "str")))
-
-        def options(names, body):
-            for _ in range(160):
-                chosen = [rng.choice(kinds) for _ in names]
-                columns = [invent_column(k, 6, rng) for k in chosen]
-                envs = [dict(zip(names, row)) for row in zip(*columns)]
-                if sum(attempt(body, e, None, 20000)[0] for e in envs) >= 3:
-                    yield envs
-        return options
+        return bool(parts)
 
     # ================================================== looking inside
 
@@ -1707,7 +1688,7 @@ class Mind:
                 "capabilities": {k: s.count("capability", "status=?", (k,)) for k in ("qualified", "provisional", "fallible", "withdrawn", "rejected", "replaced")},
                 "shared parts": [{"name": o["name"], "what": o["phrase"], "uses": o["uses"]} for o in s.find("operation", "status='active'", order="created")],
                 "judgement": {"version": policy.get("version", 0), "report": policy.get("report")}, "trust": [round(w, 3) for w in self.weights],
-                "forecast error": round(self.brier(), 3), "functions": self.field.report(), "recent": self.recent(),
+                "forecast error": round(self.brier(), 3), "slowest steps": {k: round(v, 3) for k, v in sorted(list(self.slowest.items()), key=lambda t: -t[1])[:5]}, "functions": self.field.report(), "recent": self.recent(),
                 "gates": self.last_gates, "working on": [self.telling(w) for w in list(self.running.values())]}
 
     def telling(self, work):

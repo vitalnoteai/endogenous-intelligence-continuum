@@ -130,7 +130,7 @@ class Testing(unittest.TestCase):
             mind, kid, brief = self.open(say(3, 4), [(say(a, b), str(a + b)) for a, b in pairs])
             goal = brief.goals[0][1]
             a, b = (("var", n) for n in goal.names if goal.kinds[n] == "int")
-            mind.propose(brief, [(0, ("add", a, b), 12.0, ("compose",), 1.0)], "candidate")
+            mind.propose(brief, [(0, ("add", a, b), 12.0, ("compose",), 1.0, U.freeze(brief.goals[0][0]))], "candidate")
             mind.learn_examples(kid, news, "worked example", withheld=False)
             self.carry_out(mind.testing(), kid)
             found = mind.state.find("capability", "kind=?", (kid,))[-1]
@@ -151,7 +151,7 @@ class Testing(unittest.TestCase):
         solver = Solver(only={fill_blanks.__name__})
         found = min(solver.solve(goal, 5), key=lambda s: s.bits)
         self.assertEqual({law[:2] for law in constrain.core(found.expr)[1][2]} & {("row", "exactly"), ("column", "exactly")}, {("row", "exactly"), ("column", "exactly")})
-        mind.propose(brief, [(0, found.expr, found.bits, found.how, found.rate)], "candidate")
+        mind.propose(brief, [(0, found.expr, found.bits, found.how, found.rate, U.freeze(brief.goals[0][0]))], "candidate")
         self.carry_out(mind.testing(), kid)
         method = mind.ability(kid)
         self.assertEqual(method["passed"], method["tested"])

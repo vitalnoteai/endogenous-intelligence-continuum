@@ -4,6 +4,7 @@ When the same shape keeps appearing inside different successful programs, naming
 program that needs it shorter, and shorter programs are found sooner. A part is proposed only if the
 whole collection of programs becomes shorter once the part itself is paid for.
 """
+import random
 from collections import Counter
 
 from .language import attempt, bits, children, count_nodes, free, with_children
@@ -106,6 +107,18 @@ def compress(programs, library, signatures, most=3):
         if len(out) >= most:
             break
     return out
+
+
+def settings(names, body, library, tries=160):
+    """Argument values on which a new part gives results, of kinds that occur in real goals."""
+    from .practice import invent_column
+    rng = random.Random(1)
+    kinds = ("int", "str", ("list", "int"), ("list", "str"), ("list", ("list", "int")), "dec", "bool", ("list", ("tup", "int", "int")), ("list", ("list", "str")))
+    for _ in range(tries):
+        columns = [invent_column(k, 6, rng) for k in [rng.choice(kinds) for _ in names]]
+        envs = [dict(zip(names, row)) for row in zip(*columns)]
+        if sum(attempt(body, e, library, 20000)[0] for e in envs) >= 3:
+            yield envs
 
 
 def signature(names, body, samples, library):

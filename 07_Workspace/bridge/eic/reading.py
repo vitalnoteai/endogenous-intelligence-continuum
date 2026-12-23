@@ -1120,7 +1120,7 @@ def exact(node, strings):
 
 def tune(node, values, strings):
     """Choose the number style under which computed values print as the examples do."""
-    reals = _reals(node)
+    reals = real_fields(node)
     if not reals:
         return all(_safe(node, v) == s for v, s in zip(values, strings))
     for form in reals[0].forms():
@@ -1140,15 +1140,15 @@ def _safe(node, value):
         return None
 
 
-def _reals(node):
+def real_fields(node):
     if isinstance(node, Real):
         return [node]
     if isinstance(node, Record):
-        return [r for f in node.fields for r in _reals(f)]
+        return [r for f in node.fields for r in real_fields(f)]
     if isinstance(node, Sequence):
-        return _reals(node.item)
+        return real_fields(node.item)
     if isinstance(node, Notation) and node.leaf:
-        return _reals(node.leaf)
+        return real_fields(node.leaf)
     return []
 
 

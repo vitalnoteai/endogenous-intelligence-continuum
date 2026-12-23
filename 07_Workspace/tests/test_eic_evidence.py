@@ -459,8 +459,8 @@ class Time(ByHand):
             self.mind.running.clear()
 
     def test_a_worker_wraps_up_when_told_and_goes_on_where_it_was(self):
-        goal = U.goals(U.Meaning.learn([q for q, _ in self.puzzle()]), self.puzzle(), [])[0][1]
-        task = {"do": "investigate", "key": "riddle", "goals": [goal], "seconds": 30, "explore": True, "words": [], "library": {}, "signatures": {}, "policy": None, "version": "none"}
+        form, goal = U.goals(U.Meaning.learn([q for q, _ in self.puzzle()]), self.puzzle(), [])[0]
+        task = {"do": "investigate", "key": "riddle", "goals": [goal], "forms": [U.freeze(form)], "answers": [a for _, a in self.puzzle()], "seconds": 30, "explore": True, "words": [], "library": {}, "signatures": {}, "policy": None, "version": "none"}
         crew = Crew(2)
         self.addCleanup(crew.close)
         began, future = time.monotonic(), crew.submit(task, "riddle")
@@ -476,6 +476,28 @@ class Time(ByHand):
         self.assertGreaterEqual(again["goals"], out["goals"])
         self.assertGreater(sum(again["effort"].values()), sum(out["effort"].values()))
 
+
+    def test_the_controller_leaves_running_methods_to_the_workers(self):
+        """Everyone waits while the controller runs something. A method that learns anew from every case takes a second for each."""
+        kid, rid = self.waiting()
+        slow = [w for w in self.mind.investigating()][0]
+        rule = ("like_these", *A)
+        with patch("bridge.eic.language.evaluate", side_effect=AssertionError("the controller ran a method")), patch("bridge.eic.understand.attempt", side_effect=AssertionError("the controller ran a method")):
+            self.mind.settle_for(rid, wait=0)
+            slow.finish(self.result(guesses=[(0, rule, 12.0, ("reflect",), 0.3, slow.task["forms"][0])], cut=True))
+        self.assertEqual([c["program"] for c in self.state.find("capability", "kind=? AND status='candidate'", (kid,))], [pack(rule)])
+
+    def test_the_way_answers_are_written_comes_from_the_worker(self):
+        say = "Halve {} metres of rope.".format
+        examples = [(say(n), f"{n / 2:.1f}") for n in range(3, 40, 3)]
+        kid = self.state.add("kind", title="halves", words=["rope"], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, examples, "worked example", withheld=False)
+        rid = self.asked(kid, say(8))
+        self.turn("reading")
+        work = next(iter(self.mind.investigating()))
+        work.finish(JOBS["investigate"]({**work.task, "seconds": 10}))
+        self.turn("testing", "delivering")
+        self.assertEqual(self.mind.view(rid)["answer"], "4.0")
 
 class Experience(ByHand):
     """What outcomes teach about how far evidence can be trusted."""

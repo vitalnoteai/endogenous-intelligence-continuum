@@ -59,7 +59,7 @@ def judge(task):
 
 def investigate(task):
     """Spend a slice of effort on the possible forms of one goal. Told to wrap up, it reports how far it got."""
-    from . import practice, precedent, reflect, search, tactics
+    from . import practice, precedent, reflect, search, tactics, understand as U
     from .solve import Solver
     key, explore = task["key"], task.get("explore", False)
     judgement = judge(task)
@@ -94,7 +94,9 @@ def investigate(task):
     solver.passes += 1
     lead = solver.node(goals[0])
     nearly = [] if found else [(i, expr, size, how, share) for i, goal in enumerate(goals[:2]) for expr, size, how, share in precedent.closest(solver, goal)]
-    return {"found": found, "guesses": guesses, "nearly": nearly, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
+    until = monotonic() + 1.5
+    styled = lambda rules: [(*rule, U.freeze(U.fitted(U.thaw(task["forms"][rule[0]]), goals[rule[0]], rule[1], task["answers"], task["library"], until))) for rule in rules]
+    return {"found": styled(found), "guesses": styled(guesses), "nearly": styled(nearly), "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
             "goals": len(solver.nodes), "seconds": min(seconds, monotonic() - start) if cut else seconds, "cut": cut,
             "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
@@ -131,9 +133,17 @@ def practise(task):
 
 
 def fit(task):
+    """A new judgement from what was learned, and freshly set goals to compare it on, which neither side has trained on."""
+    from . import practice
     from .policy import Policy
     prior = Policy.load(task["prior"]) if task.get("prior") else None
-    return Policy().fit([(f, u, t, w) for f, u, t, w in task["lessons"]], prior=prior).state()
+    body, rng = Policy().fit([(f, u, t, w) for f, u, t, w in task["lessons"]], prior=prior).state(), random.Random(task["seed"])
+    composer, goals, end = practice.Composer(rng, library=task["library"], signatures=task["signatures"]), [], monotonic() + 4
+    while len(goals) < task["exam"] and monotonic() < end:
+        made = practice.problem(rng, composer, task["memory"])
+        if made and practice.count_nodes(practice.shortest(*made)) >= 5:
+            goals.append((made[0], []))
+    return {"policy": body, "goals": goals}
 
 
 def trial(task):
@@ -210,8 +220,14 @@ def read(task):
 
 
 def compress(task):
-    from .learning import compress as shorten
-    return shorten(task["programs"], task["library"], task["signatures"])
+    """Pieces that several proven methods share, each with the kinds of value it takes and gives."""
+    from .learning import compress as shorten, settings, signature
+    out, library = [], task["library"]
+    for part in shorten(task["programs"], library, task["signatures"]):
+        names, body = part[1:3]
+        form = next((f for f in (signature(names, body, envs, library) for envs in settings(names, body, library)) if f), None)
+        out += [(*part, form)] if form else []
+    return out
 
 
 def native(task):

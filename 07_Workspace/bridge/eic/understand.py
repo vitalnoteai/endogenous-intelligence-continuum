@@ -9,6 +9,7 @@ import re
 from collections import Counter
 from decimal import Decimal
 from math import log
+from time import monotonic
 
 from . import reading as R
 from .language import attempt
@@ -169,9 +170,15 @@ def _parsed(form, answer):
         return None                             # not even written like a right answer
 
 
-def fitted(form, goal, program, answers, library=None):
-    """Choose the number style that makes computed values print as the examples do."""
-    R.tune(form, [attempt(program, goal.env(r), library, 400000)[1] for r in range(goal.known)], list(answers)[:goal.known])
+def fitted(form, goal, program, answers, library=None, until=1e18):
+    """Choose the number style that makes computed values print as the examples do. Forms without such numbers leave nothing to choose."""
+    if R.real_fields(form):
+        values = []
+        for r in range(goal.known):
+            if values and monotonic() > until:
+                break
+            values.append(attempt(program, goal.env(r), library, 400000)[1])
+        R.tune(form, values, list(answers)[:len(values)])
     return form
 
 
