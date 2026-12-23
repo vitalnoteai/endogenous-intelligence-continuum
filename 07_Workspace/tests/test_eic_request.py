@@ -36,14 +36,15 @@ class Session(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.home, cls.before = tempfile.TemporaryDirectory(), os.environ.get("EIC_STATE_DIR")
-        os.environ["EIC_STATE_DIR"] = cls.home.name
+        cls.home = tempfile.TemporaryDirectory()
+        cls.held = patch.dict(os.environ, {"EIC_STATE_DIR": cls.home.name, "EIC_SEED": "none"})     # what experience adds is measured elsewhere
+        cls.held.start()
         cls.crew = Crew(3)
 
     @classmethod
     def tearDownClass(cls):
         cls.crew.close()
-        os.environ.pop("EIC_STATE_DIR") if cls.before is None else os.environ.update(EIC_STATE_DIR=cls.before)
+        cls.held.stop()
         cls.home.cleanup()
 
     def setUp(self):
@@ -325,6 +326,11 @@ class Asking(Session):
         text, right = dose(self.rng, rule)
         plain = self.mind.ask(text, wait=30)
         self.assertEqual((plain["answer"], plain["verified"], plain["note"]), (right, True, None))
+        self.mind.state.set("capability", self.mind.state.find("capability", "status='qualified'")[0]["id"], right=500)
+        text, right = dose(self.rng, rule)                          # five hundred right answers to ordinary requests
+        self.assertGreater(self.mind.ask(text, wait=30)["confidence"], 0.98)
+        again = self.mind.ask("Blend 7 parts of brine with 2 parts of syrup and 9 parts of brine, give the reading.", wait=30)
+        self.assertEqual((again["status"], again["guess"]), ("waiting", "23"))      # say nothing about one it cannot place
 
     def test_no_search_is_spent_on_a_request_that_fits_no_structure(self):
         state, (kid, _) = self.mind.state, self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b))

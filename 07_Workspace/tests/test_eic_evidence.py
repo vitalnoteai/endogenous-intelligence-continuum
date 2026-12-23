@@ -763,6 +763,11 @@ class Experience(ByHand):
         found = trust.findings([("m1", near, 1)] * 30 + [("m1", far, 0)] * 5 + [("m2", near, 0)])
         self.assertEqual(sorted((round(right, 2), round(weight, 2)) for _, right, weight in found), [(0.0, 1.0), (0.0, 1.0), (1.0, 1.0)])
 
+    def test_what_an_earlier_version_learned_about_evidence_is_kept_and_its_idea_of_distance_is_not(self):
+        """It used to subtract from the log odds, so a long record of ordinary answers could drown any warning."""
+        self.state.memo("trust", [-0.4, 0.5, 0.9, -0.8, -0.5, -3.9])
+        self.assertEqual(self.open().weights, [-0.4, 0.5, 0.9, -0.8, -0.5, *trust.START[5:]])
+
     def test_the_guesses_give_way_once_enough_methods_were_judged(self):
         """One rule that fails twelve times says a lot about that rule and little about evidence in general."""
         x = trust.facts(20, 100, 18)

@@ -85,7 +85,7 @@ class Mind:
         self.field = Field(self.state.memo("field"))
         self.hazard = self.state.memo("hazard") or {}
         held = self.state.memo("trust") or []
-        self.weights = [*held, *trust.START[len(held):]]
+        self.weights = held if len(held) == len(trust.START) else [*held[:5], *trust.START[len(held[:5]):]]
         self.running, self.lock = {}, RLock()
         self.wake, self.heard = Condition(), 0      # heard: how often there was news. Never touch the state while holding wake: whoever brings news may hold the state
         self.briefs, self.scopes, self.told, self.rng, self.idle, self.met = {}, {}, OrderedDict(), random.Random(seed), idle, {}
@@ -1030,14 +1030,14 @@ class Mind:
     def confidence(self, c, x, strange):
         """Chance of being right: what its evidence is worth, corrected by its own record so far. Once it has been wrong, its record alone.
 
-        All of that was earned on requests like the examples, so a request beyond them lowers it.
+        All of that was earned on requests like the examples. How far it reaches beyond them is a separate record.
         """
-        p, weight = self.rate(c) if x is None else trust.chance(self.weights, (*x[:5], 0.0)), 4.0
+        p, weight = self.rate(c) if x is None else trust.chance(self.weights, x[:5]), 4.0
         if c["anew"] and c["tested"]:           # judged by its rate, not by one rule
             p = (c["passed"] + 1) / (c["tested"] + 2)
         if x is not None:
             p = (weight * p + c["right"]) / (weight + c["right"] + c["wrong"])
-        return trust.shift(p, self.weights[5] * strange) if strange else p
+        return p * trust.reach(self.weights, strange)
 
     def learn_trust(self):
         """Every verdict on an answer teaches how far such evidence can be trusted."""

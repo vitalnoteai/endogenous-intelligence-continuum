@@ -5,13 +5,16 @@ and with how surprising the unseen answers were that it got right. How strongly 
 count is not assumed: every reported outcome refits the weights, starting from cautious guesses.
 
 A method is only known to work for requests like those it was tested on. `scope` says what its examples
-covered and `beyond` how a request departs from that.
+covered and `beyond` how a request departs from that. How often methods that hold also reach that far is
+a record of its own: success with ordinary requests, however long, says nothing about it.
 """
 from collections import Counter
 from math import exp, log, log1p, log2
 
-START = (-0.6, 0.45, 0.75, -0.8, -0.5, -4.0)    # base, margin, surprise, learned anew each time, second route disagreed, request beyond the examples
-HOLD = 1.0                                  # how firmly the starting guesses are held (precision of the prior)
+START = (-0.6, 0.45, 0.75, -0.8, -0.5,      # base, margin, surprise, learned anew each time, second route disagreed
+         0.8, 0.5)                          # how often a method that holds also reaches a request somewhat unlike its examples, and one that states what none of them did
+HOLD = 1.0                                  # how firmly the first five guesses are held (precision of the prior)
+REACHED = 3.0                               # and the last two, as the number of findings each is worth
 FEW = 5                                     # methods that must have been judged before the guesses give way at all
 
 
@@ -88,24 +91,23 @@ def beyond(scope, told):
     return worst, said[:3]
 
 
-def shift(p, by):
-    """A chance moved by so much on the scale of log odds."""
-    p = min(1 - 1e-9, max(1e-9, p))
-    return 1 / (1 + (1 - p) / p * exp(-by))
+def reach(weights, strange):
+    """How often a method that is right about requests like its examples is also right about one this far from them."""
+    return 1.0 if not strange else weights[5] if strange < 1 else weights[6]
 
 
 def chance(weights, x):
-    z = sum(w * v for w, v in zip(weights, x))
-    return 1 / (1 + exp(-max(-30.0, min(30.0, z))))
+    z = sum(w * v for w, v in zip(weights[:5], x))
+    return reach(weights, x[5] if len(x) > 5 else 0.0) / (1 + exp(-max(-30.0, min(30.0, z))))
 
 
 def findings(trials):
     """What judged answers have to teach: [(facts, right, how much it counts)] from (method, facts, right).
 
-    However often one method is judged, that is one finding about its evidence, and one more for its
-    requests beyond the examples. Counting every answer would let a single method outvote all others.
+    However often one method is judged, that is one finding about its evidence, and one more for each
+    distance beyond its examples. Counting every answer would let a single method outvote all others.
     """
-    group = lambda method, x: (method, len(x) > 5 and x[5] > 0)
+    group = lambda method, x: (method, x[5] if len(x) > 5 else 0.0)
     count = Counter(group(m, x) for m, x, _ in trials)
     mass = Counter()
     for m, x, right in trials:
@@ -114,15 +116,28 @@ def findings(trials):
 
 
 def refit(rows, start=START):
+    """What the outcomes so far say about evidence, and then about reach.
+
+    rows: (facts, right) or (facts, right, how much it counts). Requests like the examples teach what the
+    evidence is worth. The others are compared with what that would have promised: a method that was as
+    good there as at home reaches all the way, and none is expected to do better.
+    """
+    rows = [((*x, *(0.0,) * (6 - len(x))), right, sum(much) if much else 1.0) for x, right, *much in rows]     # older records say less
+    w, far = _evidence([(x[:5], right, much) for x, right, much in rows if not x[5]], start[:5]), []
+    for first, level in zip(start[5:], (0.5, 1.0)):
+        there = [(chance(w, x[:5]), right, much) for x, right, much in rows if x[5] == level]
+        far.append(min(1.0, (REACHED * first + sum(right * much for _, right, much in there)) / (REACHED + sum(p * much for p, _, much in there))))
+    return [*w, far[0], min(far)]
+
+
+def _evidence(rows, start):
     """Logistic regression by Newton steps, pulled toward the starting guesses. A step that would fit worse is shortened.
 
-    rows: (facts, right) or (facts, right, how much it counts). More compression or a harder test may never
-    count against a method. Learning anew, a second route that disagreed or a request beyond the examples
-    may never count for it. Those limits hold during the fit, so that the other weights take up what a
-    limited one may not express.
+    More compression or a harder test may never count against a method. Learning anew or a second route
+    that disagreed may never count for it. Those limits hold during the fit, so that the other weights
+    take up what a limited one may not express.
     """
-    rows = [((*x, *(0.0,) * (len(start) - len(x))), right, sum(much) if much else 1.0) for x, right, *much in rows]     # older records say less
-    signs, w, pinned = (0, 1, 1, -1, -1, -1), list(start), set()
+    signs, w, pinned = (0, 1, 1, -1, -1), list(start), set()
     while True:
         w = _fit(rows, start, w, pinned)
         crossed = {i for i, v in enumerate(w) if v * signs[i] < 0}
