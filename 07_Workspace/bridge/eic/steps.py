@@ -195,7 +195,7 @@ def study(solver, node, deadline):
             node.partial = max(node.partial, len(right) / goal.known)
             if wrong and s.doubt(wrong, right):
                 continue
-            if not ready:
+            if not ready or search.past(deadline - 0.01):       # a try without time would count against a step
                 break
             key = min(ready, key=lambda k: (s.tries[k], -sum(j == len(s.read[r]) - 1 for r, j, _ in ready[k]), -len(ready[k])))
             if s.learn(solver, key, ready[key], min(deadline - monotonic(), 0.25 * 1.5 ** min(9, s.tries[key]))):

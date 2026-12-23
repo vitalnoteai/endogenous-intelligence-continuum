@@ -38,7 +38,9 @@ A method is only called tested for requests like the ones it was tested on. If y
 
 You can stop the work on any request, or tell EIC how much longer to look. What it learned on the way is kept.
 
-When an answer turns out wrong, say so. If you know the right one, it becomes evidence. If you only know that it is wrong, that is kept too: EIC never gives that answer again, and asks for cases like it. The method loses its standing, and the answers that rested on it are shown as in doubt until they have been worked out again. If the method is still clearly better than guessing, it may go on answering under the label fallible, with its real error rate, until something better passes the tests.
+When an answer turns out wrong, say so. If you know the right one, it becomes evidence. If you only know that it is wrong, that is kept too: EIC never gives that answer again, and asks for cases like it. The method loses its standing, and the answers that rested on it are shown as in doubt until they have been worked out again. The method may go on answering under the label fallible, with its real error rate, until something explains the known cases better. All known cases decide that together, so a few bad reports in a row do not undo a rule that is usually right. If always giving the commonest answer explains them just as well, EIC says that it has found no rule, and gives the commonest answer only if you ask for its best guess.
+
+The next search starts from the method that failed, with the cases that speak against it in view, and beside it another search starts from nothing.
 
 Rules compete by total length: the rule itself, plus what it costs to spell out every known case it gets wrong or leaves open. A longer rule that explains one odd case has to save more than it adds, so a single surprise does not turn a sound rule into a contrived one. Two or three do, if they share a cause. Until then EIC tells you when the two would answer differently.
 

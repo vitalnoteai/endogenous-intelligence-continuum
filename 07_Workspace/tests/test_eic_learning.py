@@ -23,7 +23,7 @@ from bridge.eic import constrain, learning, practice, precedent, search, second,
 from bridge.eic.language import attempt, free
 from bridge.eic.policy import Policy
 from bridge.eic.search import Goal
-from bridge.eic.solve import TACTICS, Solver
+from bridge.eic.solve import TACTICS, Solver, Tactic
 from bridge.eic.state import State
 from bridge.eic.values import near
 
@@ -247,6 +247,30 @@ class Precedent(unittest.TestCase):
         self.assertTrue(found, solver.faults)
         self.assertEqual([attempt(found[0].expr, {"s": s, "k": k}) for s, k in (("hgfedc", 6), ("abcd", 2))], [(True, "cde-54"), (True, "dcb-14")])
 
+    def test_a_rule_that_came_close_has_to_beat_the_commonest_answer(self):
+        a, b = list(range(1, 17)), [20 + i for i in range(16)]
+        goal = Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [9 if x % 4 else x + y for x, y in zip(a, b)], "int")
+        solver, total, product = Solver(), ("add", ("var", "a"), ("var", "b")), ("mul", ("var", "a"), ("var", "b"))
+        solver.node(goal).memory["nearly"] = [(4, total), (0, product)]
+        self.assertEqual([(rule, how, share) for rule, _, how, share in precedent.closest(solver, goal)],
+                         [(("const", 9), ("approximation",), 0.75), (total, ("approximation",), 0.25)])          # a rule that is hardly ever right is not mentioned
+        solver, rare = Solver(), Goal(("a", "b"), {"a": "int", "b": "int"}, {"a": a, "b": b}, [x + y for x, y in zip(a, b)], "int")
+        self.assertEqual(precedent.closest(solver, rare), [])           # there is no commonest answer
+
+    def test_a_found_rule_keeps_only_what_the_cases_need(self):
+        goal = self.goal(lambda s, k: s[:k] if k > 3 else s[::-1])
+        s, k = ("var", "s"), ("var", "k")
+        needed = ("choose", ("less", ("const", 3), k), ("take", s, k), ("reverse", s))
+        one = ("quot", ("add", k, ("const", 1)), ("add", k, ("const", 1)))                       # always 1
+        padded = ("choose", ("both", ("less", ("const", 3), ("mul", k, one)), ("less", ("const", 0), ("count", s))),
+                  ("take", ("join", s, ("take", s, ("const", 0))), k), ("reverse", ("reverse", ("reverse", s))))
+        self.assertTrue(goal.holds(padded)[0])
+        self.assertEqual(search.trimmed(goal, padded, seconds=20), needed)
+        self.assertEqual(search.trimmed(goal, needed, seconds=20), needed)
+        begun = time.monotonic()
+        self.assertTrue(goal.holds(search.trimmed(goal, padded, seconds=0.0))[0])                # out of time, it is still a rule for every case
+        self.assertLess(time.monotonic() - begun, 0.5)
+
     def test_splitting_by_situation_keeps_only_new_cases_that_belong(self):
         """A new case whose amount is blank must not erase rules for cases where it is stated."""
         rows = {"n": [8, 9, 12, 20, 30, 7, 5, 9], "d": [2, 3, 4, 5, 6, 0, 0, 0], "f": [0, 0, 0, 0, 0, 1, 1, 1]}
@@ -365,6 +389,37 @@ class Judgement(unittest.TestCase):
                 self.assertFalse(state.endow())
                 self.assertIsNone(state.policy())
                 state.close()
+
+    def test_a_tactic_is_given_up_only_if_it_had_time(self):
+        """The last turn of a slice is often cut to nothing. Whoever gets no time shows nothing by coming back empty-handed."""
+        goal, double, turns = Goal(("a",), {"a": "int"}, {"a": list(range(1, 9))}, [2 * a for a in range(1, 9)], "int"), ("add", ("var", "a"), ("var", "a")), []
+
+        def patient(solver, node, deadline):
+            turns.append(node.rounds.get("patient", 0))
+            while not search.past(deadline):
+                time.sleep(0.001)
+            if turns[-1] == 3:                                          # the fourth time it is given its due
+                yield search.Solution(double, 10)
+
+        def brief(solver, node, deadline):
+            if deadline - time.monotonic() > 0.015:
+                yield search.Solution(double, 10)
+
+        def silent(solver, node, deadline):
+            return ()
+
+        with patch.dict(TACTICS, {f.__name__: Tactic(f.__name__, lambda g: True, f, "", frozenset()) for f in (patient, brief, silent)}):
+            for name in ("patient", "brief"):
+                solver = Solver(only={name})
+                for _ in range(20):
+                    self.assertEqual(solver.solve(goal, 0.004), [])
+                self.assertEqual((solver.node(goal).closed, solver.node(goal).done), (set(), False), name)
+                self.assertEqual([s.expr for s in solver.solve(goal, 3)], [double], name)
+            self.assertEqual(turns[:21], [0] * 21)                      # and it goes no deeper for turns it never had
+            solver, began = Solver(only={"silent"}), time.monotonic()
+            self.assertEqual(solver.solve(goal, 5), [])
+            self.assertTrue(solver.node(goal).done)                     # it had time and nothing to say
+            self.assertLess(time.monotonic() - began, 1)
 
     def test_every_tactic_can_be_reached(self):
         self.assertGreaterEqual(len(TACTICS), 20)

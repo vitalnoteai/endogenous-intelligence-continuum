@@ -12,7 +12,7 @@ from math import log
 from time import monotonic
 
 from . import reading as R
-from .language import attempt
+from .language import attempt, free, substitute
 from .search import Goal
 from .values import near, plain, unpack, word
 
@@ -131,6 +131,23 @@ def rebind(reading, text):
         return [(name, kind, int(n) if kind == "int" else Decimal(n), "") for (name, kind), n in zip(needs, numbers)]
     except (ValueError, ArithmeticError):
         return None
+
+
+def carried(program, old, new, texts, most=40):
+    """A rule found under an earlier reading of the same requests, in the quantities of this one. None if they do not carry over.
+
+    Each quantity the rule uses is matched to one that has the same value in every request both readings understand.
+    """
+    if old.state() == new.state():
+        return program
+    both = [(a, b) for a, b in (({n: (k, v) for n, k, v, _ in m.facts(t) or ()} for m in (old, new)) for t in texts[:most]) if a and b]
+    names = {}
+    for need in free(program):
+        same = [n for n in both[0][1] if all(need in a and b.get(n) == a[need] for a, b in both)] if len(both) >= 3 else []
+        if not same:
+            return None
+        names[need] = ("var", need if need in same else same[0])
+    return substitute(program, names)
 
 
 # ---------------------------------------------------------------- goals

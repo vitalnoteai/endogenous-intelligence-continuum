@@ -34,7 +34,7 @@ function tag(item) {
   if (v.basis?.standing === 'told') return `<span class="tag good">${icon('CircleCheck', 14)}You gave this answer</span>`;
   if (v.status === 'recheck' || v.basis?.standing === 'withdrawn') return `<span class="tag warn">${icon('CircleAlert', 14)}In doubt · ${percent(v.confidence)} sure</span>`;
   if (v.verified) return `<span class="tag good">${icon('BadgeCheck', 14)}Tested method · ${percent(v.confidence)} sure</span>`;
-  return `<span class="tag warn">${icon('CircleAlert', 14)}Provisional · ${percent(v.confidence)} sure</span>`;
+  return `<span class="tag warn">${icon('CircleAlert', 14)}${v.basis?.standing === 'guess' ? 'Only a guess' : 'Provisional'} · ${percent(v.confidence)} sure</span>`;
 }
 
 function editor(id, rows) {
@@ -332,7 +332,7 @@ function requestPanel() {
     block('What you need', v.need?.result ? `<p>${esc(capital(v.need.result))}</p>` : '') +
     block('What must change', v.change ? `<p>${esc(v.change.missing)}</p>` : '') +
     block('How success is judged', v.success ? '<ul>' + v.success['judged by'].map((s) => `<li>${esc(capital(s))}</li>`).join('') + '</ul>' : '') +
-    block('Method', b.standing === 'told' ? `<p>${esc(b.method)}</p>` : b.method ? `<p class="equation">${esc(b.method)}</p><dl class="pairsOf"><dt>Checks it had never seen</dt><dd>${b['examples passed']} of ${b['examples withheld']} passed</dd>
+    block('Method', b.standing === 'told' || b.standing === 'guess' ? `<p>${esc(b.method)}</p>` : b.method ? `<p class="equation">${esc(b.method)}</p><dl class="pairsOf"><dt>Checks it had never seen</dt><dd>${b['examples passed']} of ${b['examples withheld']} passed</dd>
       <dt>Second interpreter</dt><dd>${b['second interpreter agrees'] ? 'Reached the same answer' : 'Did not confirm the answer'}</dd>
       <dt>Your reports so far</dt><dd>${b['right so far']} right, ${b['wrong so far']} wrong</dd></dl>` : b.skill ? `<p>Used the skill ${esc(b.skill)}.</p>` : '')
   );

@@ -216,7 +216,6 @@ def lift(solver, node, deadline):
             break
         if done.get(expr, 0) >= level or price > 13:
             continue
-        done[expr] = level
         small, names, cases = inner_bank(solver, goal, bank, values, kind,
                                          min(deadline, monotonic() + 0.4 * max(0.0, deadline - monotonic()) + 0.02), level)
         if small is None:
@@ -243,6 +242,8 @@ def lift(solver, node, deadline):
                         yield Solution(made, price + p + extra)
                 if len(bank.hits) > start + 4:
                     break
+        if not past(deadline):
+            done[expr] = level                      # looked through to this depth, not merely begun
         yield from (Solution(e, p) for p, e in bank.hits[start:])
         start = len(bank.hits)
     bank.grow(deadline, max(bank.level + 1, 14))
@@ -303,7 +304,7 @@ def each(solver, node, deadline):
         likely = lambda t: t[0] - 3 * _resemblance(t[1], bank.target)
         new = sorted((c for c in found if c[2] not in {k[2] for k in known}), key=likely)
         known = sorted([*known, *new[:3 if known else 7]], key=likely)
-        node.memory["each"] = known, bank.level
+        node.memory["each"] = known, 0 if past(deadline) else bank.level        # a list that was cut short is completed next time
     name, index = fresh(goal, "x", "i")
     subs = []
     for price, values, expr, kind in known:
@@ -520,7 +521,7 @@ def _trials(y, start, up, given):
 def in_turn(node, name, items, first, deadline):
     """The likeliest starting point first and most often, the others in between, each looked into more deeply every time."""
     visits = node.memory.setdefault(name, Counter())
-    while items and not past(deadline):
+    while items and not past(deadline - 0.01):           # a visit needs time to be one
         _, item = min(enumerate(items), key=lambda t: t[0] + visits[t[1][2]])
         if visits[item[2]] > 12:
             return

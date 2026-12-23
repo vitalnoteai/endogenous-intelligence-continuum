@@ -21,7 +21,8 @@ from . import mechanisms, trust, understand as U
 from .constrain import lawful
 from .cover import ENOUGH, forked
 from .field import Field, recovery, service, stability
-from .language import describe, free
+from .language import bits, describe, free
+from .precedent import FAINT
 from .state import NOTHING, State
 from .values import pack, unpack
 from .workers import Crew
@@ -61,6 +62,7 @@ class Brief:
         self.test = [(r["question"], r["answer"]) for r in rows if r["withheld"]]
         self.denied = [(r["question"], r["answer"]) for r in state.denied(kind["id"])]
         self.reading, self.goals, self.method, self.passes = kind["reading"], None, None, Counter()
+        self.drafts = {}                        # rules that came close, by method, in the quantities of this reading
 
     @staticmethod
     def mark(state, kid):
@@ -727,7 +729,8 @@ class Mind:
                 brief.method = c and c["id"]
                 method = c and (c["reading"], free(unpack(c["program"])))
                 task = {"do": "read", "texts": shown, "asked": asked, "waiting": waiting, "method": method, "examples": brief.train, "others": [q for q, _ in brief.test] + asked,
-                        "must": self.unanswered(brief, c), "reading": self.state.get("kind", kid)["reading"], "seconds": 6}
+                        "must": self.unanswered(brief, c), "reading": self.state.get("kind", kid)["reading"], "seconds": 6,
+                        "drafts": [(t["id"], t["reading"], unpack(t["program"])) for t in self.came_close(kid)]}
                 yield Work("read", kid, lambda out, b=brief: self.read(b, out), task, 0.6, worth[kid], 0.95, short=True)
 
     def unanswered(self, brief, c):
@@ -745,7 +748,7 @@ class Mind:
         own, brief.reading = json.loads(json.dumps([out["own"], out["reading"]]))   # in the form the state keeps, so that they can be compared
         if any({**reading, "from": 0} != {**held, "from": 0} for reading in (own, brief.reading)):
             self.state.set("kind", brief.kind, reading=own, spent=0.0)              # seen in a new way, the search starts afresh
-        brief.goals = [(U.thaw(form), goal) for form, goal in out["goals"]]
+        brief.goals, brief.drafts = [(U.thaw(form), goal) for form, goal in out["goals"]], out["drafts"]
         if self.briefs.get(brief.kind) is not brief:
             return False
         self.reassess(brief)
@@ -772,7 +775,7 @@ class Mind:
             brief, ability = self.brief(r["kind"]), self.ability(r["kind"])
             form = brief.goals[0][0] if brief.goals else U.thaw(ability["form"]) if ability else None
             change = ("Nothing: a tested method already exists." if ability and ability["status"] == "qualified" else
-                      "The present method is wrong in some cases. A better one is being looked for." if ability and ability["status"] == "fallible" else
+                      "The present method is wrong in some cases. A better one is being looked for." if ability and ability["status"] == "fallible" and not self.blind(ability) else
                       "A method for this kind of request has to be found and tested." if brief.known >= 2 else
                       "The rule behind this kind of request is unknown. Worked examples would reveal it.")
             success = {"judged by": [f"agreement with {len(brief.test)} worked examples kept out of the search" if brief.test else "agreement with every worked example",
@@ -796,13 +799,26 @@ class Mind:
         right, cases = self.record_of(c)
         return (right + 1) / (cases + 2)
 
-    def useful(self, c):
-        """Is a method that is sometimes wrong still clearly better than always giving the commonest answer?"""
+    @staticmethod
+    def blind(c):
+        """Is this no rule at all, but the commonest answer, given whatever is asked? It serves as a guess where nothing better is known."""
+        return c["how"] == ["approximation"] and not free(unpack(c["program"]))
+
+    def usual(self, c):
+        """The commonest answer to requests of this kind, in the form that a method gives its answers: what a rule with exceptions has to beat."""
         answers = Counter(e["answer"].strip() for e in self.state.examples(c["kind"]))
-        return self.rate(c) >= max(0.25, max(answers.values(), default=0) / max(1, sum(answers.values())) + 0.1)
+        answer, often = answers.most_common(1)[0] if answers else ("", 0)
+        if often < 2 or often < FAINT * sum(answers.values()):
+            return None
+        try:
+            return "const", U.thaw(c["form"]).parse(answer)
+        except (ValueError, U.R.Mismatch):
+            return None
 
     def bar(self, c):
-        """How sure a method must be of an answer before giving it, rather than asking for more examples."""
+        """How sure a method must be of an answer before giving it, rather than asking for more examples. A guess that ignores the request is only given when asked for."""
+        if self.blind(c):
+            return 2.0
         enough = self.brief(c["kind"]).known >= 40
         return (0.5 if enough else FALLIBLE) if c["status"] == "fallible" else 0 if enough else SURE
 
@@ -905,7 +921,7 @@ class Mind:
                     return self.doubt(request, f"the better one, which would answer {text[:80]!r}, is not sure of it here" if text != request["answer"] else "the better one gives the same answer without being sure of it here")
                 self.state.set("request", request["id"], basis={**(request["basis"] or {}), **basis})
                 self.pose(request, {"type": "knowledge", "detail": clash, "wanted": {"examples": 4, "similar": True, "choices": [text, *others][:4] if others else None}} if clash
-                          else self.unsure(c, [text, *others], sure, how))
+                          else self.unsure(request, c, [text, *others], sure, how))
                 return True
             notes = ["This answer replaces an earlier one that rested on a rule later found to be wrong."] if again and text != request["answer"] else []
             if clash:
@@ -914,6 +930,8 @@ class Mind:
                 notes.append(f"Another rule that also fits every example would answer {others[0][:80]!r}.")
             if clash:
                 pass
+            elif basis["standing"] == "guess":
+                notes.append("Only a guess: this is the commonest answer so far, right in {:.0f} of {:.0f} cases whatever they said. I have not found the rule.".format(*self.record_of(now)))
             elif c["status"] == "fallible":
                 notes.append("Not always right: this method got {:.0f} of the {:.0f} cases right that it was tested on. I am still looking for a better one.".format(*self.record_of(now)))
             elif c["status"] != "qualified":
@@ -940,7 +958,8 @@ class Mind:
         answer, share, every = trust.blend([(t[0], t[1], 1.0) for t in (fallible and [t for t in told[1:] if t] or heard)])
         every += [t[0] for t in heard if t[0] not in every]
         _, size, program, agreed, others, used = next(t for t in heard if t[0] == answer)
-        (strange, how), clash, lead = self.beyond(request, c, facts), None, told[0]
+        blind = self.blind(c)
+        (strange, how), clash, lead = (0.0, []) if blind else self.beyond(request, c, facts), None, told[0]
         if fallible and (lead is None or lead[0] != answer):
             right, cases = self.record_of(c)
             strange, clash = 1.0, self.exception(c, wrong) if wrong else (
@@ -957,8 +976,9 @@ class Mind:
             strange, how = max(0.5 if used else 1.0, strange), [*how, f"it turns on a part of the method that {'only one example' if used else 'no example'} has put to use"]
         x = None if fallible else trust.facts(size, c["evidence"], c["surprise"], c["anew"], not agreed, strange)
         names = {n: f"[{tag}]" if tag else n for n, _, _, tag in facts}
-        basis = {"method": describe(unpack(program), names, self.library()[0])[:1200], "found by": c["how"], "examples passed": c["passed"], "examples withheld": c["tested"],
-                 "second interpreter agrees": agreed, "right so far": c["right"], "wrong so far": c["wrong"], "rival answers": every[1:4], "standing": c["status"],
+        method = "The commonest answer so far, whatever the request says." if blind else describe(unpack(program), names, self.library()[0])[:1200]
+        basis = {"method": method, "found by": c["how"], "examples passed": c["passed"], "examples withheld": c["tested"],
+                 "second interpreter agrees": agreed, "right so far": c["right"], "wrong so far": c["wrong"], "rival answers": every[1:4], "standing": "guess" if blind else c["status"],
                  "evidence facts": x, "beyond": how, "guess": answer, "clash": clash}
         return answer, round(self.confidence(c, x, strange) * share, 3), every[1:4], how, basis
 
@@ -1078,15 +1098,15 @@ class Mind:
         c, settling = self.ability(kid), self.settling(kid)
         if settling and c is None:
             self.propose(brief, out["guesses"], "candidate")
-        if settling or 0 < self.left(kid) < PARTING + 2 or self.state.get("kind", kid)["spent"] >= self.patience(brief.known):
-            # Nothing explains everything, so see how far the nearest rules reach.
+        if settling or self.left(kid) < PARTING + 2 or self.state.get("kind", kid)["spent"] >= self.patience(brief.known):
+            # Nothing explains everything, so see how far the nearest rules reach, unless someone would rather wait for more.
             self.propose(brief, [n for n in out["nearly"] if c is None or c["status"] == "fallible" and n[4] > self.rate(c) and n[1] != unpack(c["program"])], "candidate")
         return None if out["cut"] else False
 
     def propose(self, brief, found, status):
-        """Enter methods that explain every example as candidates to be tested, unless they have been, on all that is known."""
+        """Enter methods as candidates to be tested, unless they have been, on all that is known."""
         c = self.ability(brief.kind)
-        held = {repr(unpack(t["program"])) for t in self.state.find("capability", "kind=? AND (status IN ('candidate','rejected') OR seen>=?)", (brief.kind, brief.latest))
+        held = {repr(unpack(t["program"])) for t in self.state.find("capability", "kind=? AND (status='candidate' OR seen>=?)", (brief.kind, brief.latest))
                 if t["reading"] == brief.reading}
         if c and c["reading"] == brief.reading:
             held |= {repr(unpack(p)) for p in (c["program"], *(p for p, _ in c["rivals"] or []))}
@@ -1119,7 +1139,7 @@ class Mind:
                 continue                                            # the method in service answers for what is new first
             meaning, candidates = U.Meaning.load(reading), [c for c in candidates if c["reading"] == reading][:6]
             since = min(c["seen"] or 0 for c in candidates)         # the search answered for everything up to here
-            beside = old is not None and old["reading"] == reading and not old["anew"]          # it stands the same test
+            beside = old is not None and not old["anew"] and (old["reading"] == reading or self.blind(old))         # it stands the same test
             every = beside or any(c["how"] == ["approximation"] for c in candidates)
             shown = [(q, a) for i, (q, a) in enumerate(brief.train) if i < 12 or every or brief.entered[q] > since][-90:]
             rows = [(q, a, "withheld") for q, a in brief.test] + [(q, a, "denied") for q, a in brief.denied] + [(q, a, "shown") for q, a in shown]
@@ -1133,6 +1153,7 @@ class Mind:
 
         A rule in service with known exceptions goes on leading as long as it is shorter, exceptions spelled out,
         than any rule without them. Whatever makes the other longer has then not been paid for by a single case.
+        A guess that ignores the request gives way to any of them.
         """
         kid, seen, old = brief.kind, [a for _, a in brief.train], self.ability(brief.kind)
         mine = candidates[0] if old is not None and candidates[0]["id"] == old["id"] else None
@@ -1153,7 +1174,7 @@ class Mind:
             old = self.ability(kid)
             mine = {**mine, "status": "fallible", "rivals": []} if old and old["id"] == mine["id"] else None
         if new:
-            leader = min(new + [mine] * (mine is not None and not all(c["anew"] for c in new)), key=lambda c: (c["anew"], self.length(c)))
+            leader = min(new + [mine] * (mine is not None and not self.blind(mine) and not all(c["anew"] for c in new)), key=lambda c: (c["anew"], self.length(c)))
             standing = self.install(brief, leader, new + [mine] * bool(mine and not mine["misses"]), rows, out[candidates.index(leader)] if leader in candidates else ())
         else:
             leader, standing = None, old["status"] if mine and not mine["misses"] else self.make_do(brief, [c for c in candidates if c is not mine], old, mine)
@@ -1166,7 +1187,7 @@ class Mind:
     def examine(self, c, rows, results, seen):
         """How one method did on every case it has to explain, and on those that no search had seen."""
         form, program, record = U.thaw(c["form"]), unpack(c["program"]), Counter()
-        surprised = 0.0
+        surprised, blind = 0.0, self.blind(c)
         for (_, facts, answer, how), (ok, value, same, others, _) in zip(rows, results):
             fine = self.verdict(program, form, facts, answer, ok, value, others, how == "denied")
             record["checked"] += how != "denied" and ok is not None
@@ -1176,7 +1197,7 @@ class Mind:
             if fine is None:
                 continue
             record["misses"] += not fine                        # examples that came after the search count as well
-            if how == "withheld":
+            if how == "withheld" or blind and how == "shown":       # a guess that looks at no request was fitted to none
                 record["tested"], record["passed"] = record["tested"] + 1, record["passed"] + fine
                 surprised += trust.surprise(answer, seen) if fine else 0.0
         # Every known case that the rule leaves open has to be spelled out beside it. Of one that it gets wrong, no more may be known than that.
@@ -1233,12 +1254,12 @@ class Mind:
                 break
 
     def make_do(self, brief, candidates, old, mine):
-        """No candidate explains everything. One that is usually right may still serve, as long as it is called fallible.
+        """No candidate explains everything. The one that explains most in the fewest words may still serve, as long as it is called fallible.
 
         mine: the method in service, if it stood the same test. Then length decides between them, else their records do.
         """
         kid = brief.kind
-        best = min((c for c in candidates if c["steady"] and not c["anew"] and self.useful(c)), key=self.length, default=None)
+        best = min((c for c in candidates if c["steady"] and not c["anew"] and self.rate(c) >= FAINT), key=self.length, default=None)
         if best is None or old and (old["status"] != "fallible" and not old["anew"]
                                     or (self.length(mine) <= self.length(best) if mine else self.rate(old) >= self.rate(best))):
             return "rejected"
@@ -1287,7 +1308,8 @@ class Mind:
             wrong = [r for (r, _), v in zip(rows, mine) if v is False]
             if wrong and not c["anew"]:
                 self.state.event("contradicted", c["id"], {"holds": now["status"] != "fallible"}, {"holds": False, "new evidence": len(rows), "against": len(wrong)})
-                self.state.set("evidence", wrong[0]["id"], withheld=0)
+                if not self.blind(c):
+                    self.state.set("evidence", wrong[0]["id"], withheld=0)      # what exposed a wrong rule becomes material for the next search
                 self.demote(c, f"contradicted by {len(wrong)} of {len(rows)} newer examples")
         self.learn_trust()
         return True
@@ -1364,15 +1386,20 @@ class Mind:
                 continue
             yield Work("ask", r["id"], lambda _, r=r, k=kind, b=brief: self.pose(r, self.diagnose(r, k, b)), worth=1.0, chance=0.9)
 
-    def unsure(self, c, answers, sure, how):
-        """A method exists, but the evidence behind it is thin, or this request lies outside it."""
-        n = self.brief(c["kind"]).known
+    def unsure(self, request, c, answers, sure, how):
+        """A method exists, but the evidence behind it is thin, or this request lies outside it. If all there is is a rule with exceptions, say what is missing for a better one."""
+        brief = self.brief(c["kind"])
+        n = brief.known
+        if c["status"] == "fallible":
+            right, cases = self.record_of(c)
+            text = (f"The commonest answer so far is {answers[0][:80]!r}, right in {right:.0f} of {cases:.0f} cases whatever they said, so all I could give you is that guess." if self.blind(c) else
+                    f"My best rule so far got {right:.0f} of the {cases:.0f} cases right that it was tested on, so I would not rely on its answer here: {answers[0][:80]!r}.")
+            gap = self.diagnose(request, self.state.get("kind", c["kind"]), brief) if n >= 4 and brief.goals is not None else {"type": "knowledge", "detail": "", "wanted": {"examples": max(6, n)}}
+            return {**gap, "detail": f"{gap['detail']} {text}".strip()}
         if how:
             return {"type": "knowledge", "detail": f"I have a method for this kind of request, but I cannot rely on it for yours, because {'; '.join(how)}.",
                     "wanted": {"examples": 4, "similar": True}}
-        if c["status"] == "fallible":
-            text = "My best rule so far got {:.0f} of the {:.0f} cases right that it was tested on, so I would not rely on its answer here: {!r}.".format(*self.record_of(c), answers[0][:80])
-        elif len(answers) > 1:
+        if len(answers) > 1:
             text = f"Two rules fit everything you have shown me, and they disagree on your request: {answers[0][:80]!r} or {answers[1][:80]!r}."
         else:
             text = f"I have a rule that fits all {n} examples, but I am only {sure:.0%} sure of it, because so few examples could fit by coincidence."
@@ -1501,20 +1528,25 @@ class Mind:
         self.state.db.execute("UPDATE request SET status='recheck' WHERE kind=? AND capability IS NOT NULL AND status='delivered' AND id!=?", (kid, but))
 
     def demote(self, capability, why, but=""):
-        """A method was wrong. It is withdrawn, or kept and called fallible if it is still clearly better than guessing.
+        """A method was wrong. It stays in service, now called fallible, until something explains the known cases in fewer words.
 
-        Either way the search opens again, and the rivals that explained as much as it did are examined
-        next, against all that is known now.
+        A few bad reports in a row say little, so all that is known decides, whatever order it came in. The
+        search opens again, and the rivals that explained as much as the method did are examined next, as is
+        the commonest answer, which any rule with exceptions has to beat. Only a method that is hardly ever
+        right, or one that found a new rule for each case, is withdrawn at once.
         """
         with self.state.together():
             c = self.state.get("capability", capability["id"])
             if c["status"] not in SERVING:
                 return
-            standing = "fallible" if not c["anew"] and self.useful(c) else "withdrawn"
+            standing, usual = "withdrawn" if c["anew"] or self.rate(c) < FAINT else "fallible", self.usual(c)
             self.state.set("capability", c["id"], status=standing, rivals=[], note=why)
-            for program, size in c["rivals"] or []:
+            rows = [(program, size, c["how"]) for program, size in c["rivals"] or []]
+            if usual and usual != unpack(c["program"]) and not self.state.count("capability", "kind=? AND status='candidate'", (c["kind"],)):
+                rows.append((usual, bits(usual), ["approximation"]))
+            for program, size, how in rows:
                 self.state.add("capability", kind=c["kind"], status="candidate", program=program, form=c["form"], reading=c["reading"],
-                               how=c["how"], bits=size, evidence=c["evidence"], passed=0, tested=0, anew=0, seen=0)
+                               how=how, bits=size, evidence=c["evidence"], passed=0, tested=0, anew=0, seen=0)
         self.flag(c["kind"], "improve")
         self.state.event(standing, c["id"], observed={"why": why, "record": self.record_of(c)})
         if c["status"] == "fallible":
@@ -1567,11 +1599,15 @@ class Mind:
         near = sorted((p for p in self.proofs[1] if p[0] != kid), key=lambda p: -len(p[1] & mine) / (1 + len(p[1] | mine)))
         return [p[2] for p in near[:most]]
 
-    def drafts(self, brief, most=6):
+    def came_close(self, kid, most=6):
         """Rules that came close for this very kind of request, best record first. What is wrong with them is often one part."""
-        held = [c for c in self.state.find("capability", "kind=? AND status IN ('fallible','withdrawn','rejected') AND NOT anew", (brief.kind,), "seq DESC", 40) if c["reading"] == brief.reading]
-        held.sort(key=lambda c: (c["status"] != "fallible", -self.rate(c)))
-        return [(U.thaw(c["form"]).kind, unpack(c["program"])) for c in held[:most]]
+        held = self.state.find("capability", "kind=? AND status IN ('fallible','withdrawn','rejected') AND NOT anew", (kid,), "seq DESC", 40)
+        return sorted((c for c in held if not self.blind(c)), key=lambda c: (c["status"] != "fallible", -self.rate(c)))[:most]
+
+    def drafts(self, brief):
+        """The rules that came close, in the quantities of the reading the search goes by."""
+        held = [(U.thaw(c["form"]).kind, brief.drafts.get(c["id"]) or c["reading"] == brief.reading and unpack(c["program"])) for c in self.came_close(brief.kind)]
+        return [(kind, program) for kind, program in held if program]
 
     def restless(self):
         """Is self-directed work allowed right now?"""

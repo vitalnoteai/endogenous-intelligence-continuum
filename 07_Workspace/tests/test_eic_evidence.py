@@ -16,10 +16,10 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from bridge.eic import cover, pathway, second, trust, understand as U
-from bridge.eic.language import substitute
+from bridge.eic.language import attempt, substitute
 from bridge.eic.mind import TESTED, Brief, Mind
 from bridge.eic.state import State
-from bridge.eic.values import pack
+from bridge.eic.values import pack, unpack
 from bridge.eic.workers import JOBS, Crew
 
 SAY = "Blend {} parts of brine with {} parts of syrup and give the reading.".format
@@ -512,6 +512,127 @@ class Drafts(ByHand):
         for status, expected in (("fallible", [draft]), ("rejected", [draft]), ("replaced", []), ("candidate", [])):
             self.state.set("capability", c, status=status)
             self.assertEqual(self.mind.drafts(self.mind.brief(kid)), expected, status)
+
+    def test_a_rule_that_failed_is_not_lost_when_its_kind_is_read_afresh(self):
+        """The first orders all came from one town. Once others appear, the town is a quantity of its own and every later one gets another name."""
+        order = "An order from {} holds {} crates and {} drums. How many pieces are that?".format
+        first = self.shown(lambda a, b: a + b, 10, say=lambda a, b: order("Bristol", a, b))
+        kid, c = self.method(SUM, first, status="fallible")
+        old = dict(self.names)
+        towns = ("Leeds", "York", "Bristol", "Exeter")
+        later = [(order(towns[i % 4], a, b), str(a + b + (5 if i % 4 == 1 else 0))) for i, (a, b) in enumerate((i + 3, 2 * i + 4) for i in range(16))]
+        self.mind.learn_examples(kid, later, "worked example")
+        self.asked(kid, order("Leeds", 61, 62))
+        self.turn("reading")
+        brief = self.mind.brief(kid)
+        self.assertNotEqual(brief.reading, self.state.get("capability", c)["reading"])
+        (kind, program), = self.mind.drafts(brief)
+        self.assertNotEqual(program, substitute(SUM, old))
+        self.assertEqual(attempt(program, {n: v for n, _, v, _ in U.Meaning.load(brief.reading).facts(order("York", 40, 2))}), (True, 42))
+        self.assertEqual([w.task["own"] for w in self.mind.investigating() if not w.task["explore"]], [[(kind, program)]])
+        lost = U.Meaning.learn([order(t, 7, 7) for t in towns])                                # nothing in it says how many crates there are
+        self.assertIsNone(U.carried(SUM, U.Meaning.load(brief.reading), lost, [q for q, _ in later]))
+
+
+class Weak(ByHand):
+    """Nothing explains every case. A rule with exceptions, or the commonest answer, is still better than silence, as long as it is called what it is."""
+
+    RULE = ("choose", ("less", ("const", 30), SUM), ("const", 7), ("const", 4))
+    weigh = staticmethod(lambda a, b: 7 if a + b > 30 else 4)
+
+    def told(self, kid, text, right, answer=None):
+        rid = self.served(kid, text)
+        if self.state.get("request", rid)["status"] != "delivered":
+            self.state.amend("request", rid, "need", settle=time.time())
+            self.state.set("request", rid, status="open")
+            self.turn("delivering")
+        self.mind.report(rid, right, answer)
+        self.turn("auditing", "testing")
+        return rid
+
+    def test_the_order_of_the_reports_does_not_decide_whether_a_rule_stays(self):
+        """Four bad reports come first in one case and last in the other. What is known in the end is the same."""
+        ends = []
+        for order in (1, -1):
+            kid, c = self.method(self.RULE, self.shown(self.weigh, 14), passed=2, tested=2, bits=40)
+            reports = [(SAY(a, a + 3), False, "4" if 2 * a + 3 > 30 else "7") for a in (5, 9, 21, 26)] + [(SAY(a, a + 4), True, None) for a in range(7, 23)]
+            for report in reports[::order]:
+                self.told(kid, *report)
+            now = self.state.get("capability", c)
+            ends.append((now["status"], self.mind.record_of(now), self.mind.ability(kid)["id"] == c))
+        self.assertEqual(ends, [("fallible", (18, 22), True)] * 2)
+
+    def test_a_rule_that_explains_less_than_the_commonest_answer_gives_way_to_it(self):
+        shown = [(q, "4" if i % 6 else "7") for i, (q, _) in enumerate(self.shown(self.weigh, 30))]
+        kid, c = self.method(self.RULE, shown, passed=1, tested=1, bits=40)
+        self.told(kid, SAY(28, 29), False, "4")
+        self.assertEqual(self.state.get("capability", c)["status"], "withdrawn")
+        guess = self.mind.ability(kid)
+        self.assertEqual((guess["status"], unpack(guess["program"]), self.mind.record_of(guess)), ("fallible", ("const", 4), (26, 31)))
+        self.assertTrue(self.mind.blind(guess))
+        rid = self.asked(kid, SAY(3, 11), deadline=time.time() + 1)     # however often it was right, it is not given out as an answer to this request
+        self.turn("reading", "delivering")
+        view = self.mind.view(rid)
+        self.assertEqual((view["status"], view["answer"], view["guess"], view["verified"]), ("waiting", None, "4", False))
+        self.assertIn("The commonest answer so far is '4', right in 26 of 31 cases whatever they said", view["question"])
+        self.state.amend("request", rid, "need", settle=time.time())    # unless the person asks for it
+        self.state.set("request", rid, status="open")
+        self.turn("delivering")
+        view = self.mind.view(rid)
+        self.assertEqual((view["answer"], view["basis"]["standing"], view["confidence"], view["verified"]), ("4", "guess", round(27 / 33, 3), False))
+        self.assertIn("Only a guess", view["note"])
+        self.assertFalse([x for x in pathway.finish(view).limitations if "worked out from examples" in x])
+
+    def test_a_guess_gives_way_to_any_rule_that_explains_every_case(self):
+        """Even to one of 90 bits, where the guess and its two exceptions come to fewer than 30: the guess explains nothing."""
+        shown = [(q, "7" if i in (3, 17) else "4") for i, (q, _) in enumerate(self.shown(self.weigh, 30))]
+        first, second = (tuple(map(int, U.R.re.findall(r"\d+", shown[i][0]))) for i in (3, 17))
+        kid, guess = self.method(("const", 4), shown, status="fallible", how=["approximation"], bits=8)
+        pair = lambda t: ("both", ("same", A, ("const", t[0])), ("same", B, ("const", t[1])))
+        exact = ("choose", pair(first), ("const", 7), ("choose", pair(second), ("const", 7), ("const", 4)))
+        exact = self.method(exact, shown, status="candidate", kid=kid, bits=90, passed=0, tested=0, seen=0)[1]
+        self.turn("testing")
+        self.assertEqual([self.state.get("capability", c)["status"] for c in (guess, exact)], ["withdrawn", "provisional"])
+
+    def test_a_rule_that_is_hardly_ever_right_is_withdrawn(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: a + b), passed=2, tested=2)
+        for more, standing in ((8, "fallible"), (16, "withdrawn")):
+            self.mind.learn_examples(kid, self.shown(lambda a, b: a * b, more, high=90, seed=more), "worked example")
+            self.turn("auditing")
+            self.assertEqual(self.state.get("capability", c)["status"], standing, self.mind.record_of(self.state.get("capability", c)))
+        self.assertIsNone(self.mind.ability(kid))
+
+    def test_a_better_near_miss_is_considered_at_once_unless_someone_would_rather_wait(self):
+        kid, c = self.method(SUM, self.shown(lambda a, b: min(a + b, 40), high=50), status="fallible", passed=1, tested=4)
+        rid = self.asked(kid, SAY(3, 4))
+        self.turn("reading")
+        brief = self.mind.brief(kid)
+        near = (0, substitute(CAPPED, self.names), 30.0, ("approximation",), 0.9, U.freeze(brief.goals[0][0]))
+        out = {"found": [], "guesses": [], "nearly": [near], "lessons": [], "faults": [], "lacking": None, "partial": 0.9, "effort": {}, "goals": 1, "done": False, "cut": False, "seconds": 1.5}
+        entered = lambda: self.state.count("capability", "kind=? AND status='candidate'", (kid,))
+        self.mind.investigated(brief, "attempt", out)
+        self.assertEqual(entered(), 0)                      # someone has half a minute left, and an exact rule may still turn up
+        self.state.set("request", rid, status="waiting", deadline=time.time() - 5)
+        self.mind.investigated(brief, "attempt", out)
+        self.assertEqual(entered(), 1)
+
+    def test_a_near_miss_is_examined_again_once_more_is_known(self):
+        kid, _ = self.method(SUM, self.shown(lambda a, b: a + b), status="replaced")
+        self.asked(kid, SAY(3, 4))
+        self.turn("reading")
+        brief = self.mind.brief(kid)
+        near = (0, substitute(CAPPED, self.names), 30.0, ("approximation",), 0.9, U.freeze(brief.goals[0][0]))
+        entered = lambda: self.state.count("capability", "kind=? AND status='candidate'", (kid,))
+        self.mind.propose(brief, [near], "candidate")
+        self.mind.propose(brief, [near], "candidate")
+        self.assertEqual(entered(), 1)
+        self.state.db.execute("UPDATE capability SET status='rejected', seen=? WHERE status='candidate'", (brief.latest,))
+        self.mind.propose(brief, [near], "candidate")
+        self.assertEqual(entered(), 0)                      # nothing has changed since it was examined
+        self.mind.learn_examples(kid, [(SAY(80, 81), "90")], "worked example")
+        self.turn("reading")
+        self.mind.propose(self.mind.brief(kid), [near], "candidate")
+        self.assertEqual(entered(), 1)
 
 
 class Experience(ByHand):

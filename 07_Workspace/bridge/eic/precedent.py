@@ -12,20 +12,12 @@ from itertools import count, islice, product
 from math import log2
 from time import monotonic
 
-from .language import FNS, OPS, SPECIAL, attempt, bits, children, constant_bits, free, substitute, with_children
-from .search import Solution, agree, past
+from .language import FNS, OPS, SPECIAL, attempt, bits, children, constant_bits, free, put, spots, substitute
+from .search import AMOUNTS, Solution, agree, kind_of, leaves, past
 from .solve import shares, tactic
-from .values import typeof
 
 STEPS = 20000
-AMOUNTS = (*range(-1, 37), 50, 60, 90, 100, 180, 360, 1000)
-
-
-def kind_of(value):
-    try:
-        return typeof(value)
-    except TypeError:                       # items that have no common kind
-        return None
+FAINT = 0.2             # a rule right in fewer than one case in five is not worth mentioning
 
 
 def alike():
@@ -40,35 +32,6 @@ def alike():
 
 STANDINS = alike()
 SINGLE = [n for n, f in OPS.items() if any(len(a) == 1 for a, _ in f.forms)]
-
-
-def spots(expr, bound=frozenset(), path=()):
-    """Every place in a program, with the names bound there."""
-    yield path, expr, bound
-    if expr[0] in SPECIAL:
-        return
-    inner = bound | set(expr[1]) if expr[0] == "fn" else bound
-    for i, k in enumerate(children(expr)):
-        yield from spots(k, inner, (*path, i))
-
-
-def put(expr, path, new):
-    if not path:
-        return new
-    kids = list(children(expr))
-    kids[path[0]] = put(kids[path[0]], path[1:], new)
-    return with_children(expr, kids)
-
-
-def leaves(goal, kind):
-    """Quantities and amounts of one kind, likelier ones first."""
-    out = [("var", n) for n in goal.names if goal.kinds[n] == kind]
-    stated = [c[1] for c in goal.consts if c[0] == kind]
-    if kind == "int":
-        stated += [a for a in AMOUNTS if a not in stated]
-    elif kind == "bool":
-        stated = [True, False]
-    return out + [("const", v) for v in stated]
 
 
 def changes(solver, node, expr):
@@ -178,16 +141,18 @@ def closest(solver, goal, most=3):
     """The rules that came nearest without explaining every case, with the share each gets right: (rule, size, how, share).
 
     An exception costs as many bits as its answer and its place in the list, so a rule does not come
-    out ahead by growing special cases.
+    out ahead by growing special cases. Always giving the commonest answer stands the same test. It is
+    no rule at all, and so it is what a rule with exceptions has to beat.
     """
     node, held, toll = solver.node(goal), {}, goal.evidence() / goal.known + log2(goal.known + 1)
-    drafts = [e for _, e in node.memory.get("nearly", ())]
+    usual, often = Counter(goal.out).most_common(1)[0]
+    drafts = [("const", usual)] * (often > 1) + [e for _, e in node.memory.get("nearly", ())]
     for name in ("adapting", "repairing"):
         drafts += [d[2] for d in node.memory[name].drafts[:4]] if name in node.memory else []
     for expr in drafts:
         if expr[0] not in SPECIAL and repr(expr) not in held:
             held[repr(expr)] = (expr, bits(expr), ("approximation",), sum(marks(goal, expr, range(goal.known), solver.library)) / goal.known)
-    return sorted((h for h in held.values() if h[3] > 0.2), key=lambda h: h[1] + (1 - h[3]) * goal.known * toll)[:most]
+    return sorted((h for h in held.values() if h[3] >= FAINT), key=lambda h: h[1] + (1 - h[3]) * goal.known * toll)[:most]
 
 
 def desk_of(node, name):

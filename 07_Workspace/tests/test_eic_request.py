@@ -250,14 +250,6 @@ class Asking(Session):
         self.assertEqual([state.get("request", r)["status"] for r in (early, third)], ["delivered", "delivered"])
         self.assertEqual(self.mind.view(third)["answer"], "11")
 
-    def test_a_rule_no_better_than_guessing_is_withdrawn(self):
-        kid, cid = self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b, 12, high=30), passed=2, tested=2)
-        for a, b in ((40, 41), (42, 43), (44, 45), (46, 47), (48, 49), (50, 51), (52, 53), (54, 55), (56, 57), (58, 59)):
-            self.mind.learn_examples(kid, [(f"Blend {a} parts of brine with {b} parts of syrup and give the reading.", str(a * b))], "worked example")
-        self.turn("auditing")
-        self.assertEqual(self.mind.state.get("capability", cid)["status"], "withdrawn")
-        self.assertIsNone(self.mind.ability(kid))
-
     def test_a_rule_that_explains_most_cases_is_offered_as_a_guess(self):
         """Nothing explains the exceptions. The nearest rule is offered for what it is, and never called tested."""
         shown = self.shown(lambda a, b: a + b, 20)

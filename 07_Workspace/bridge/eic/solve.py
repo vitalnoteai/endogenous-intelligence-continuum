@@ -8,8 +8,8 @@ from collections import Counter
 from time import monotonic
 
 from .constrain import core, lawful
-from .language import FAULTS, _wording, attempt, free
-from .search import ENOUGH, Bank, Shelf, _bulk, agree, past
+from .language import FAULTS, _wording, attempt, bits, free
+from .search import Bank, Shelf, Solution, _bulk, agree, past, trimmed
 
 FLOOR = 0.25            # share of effort that ignores what has been learned
 TACTICS = {}
@@ -35,7 +35,7 @@ class Node:
 
     def __init__(self, goal):
         self.goal, self.bank = goal, None
-        self.solutions, self.spent, self.rounds, self.closed = [], {}, {}, set()
+        self.solutions, self.spent, self.rounds, self.idle, self.closed = [], {}, {}, {}, set()
         self.guesses, self.last, self.partial, self.time, self.memory, self.done = [], {}, 0.0, 0.0, {}, False
 
     def best(self):
@@ -144,10 +144,13 @@ class Solver:
                     self.faults.append((name, f"{type(error).__name__}: {error}"[:300]))
                 used = monotonic() - before
                 node.spent[name] = node.spent.get(name, 0.0) + max(used, 0.002)
-                node.rounds[name] = node.rounds.get(name, 0) + 1
-                node.last[name] = used
-                if not found and not ENOUGH[0] and node.rounds[name] >= (4 if used < 0.001 else 30 if used < 0.03 else 99):
-                    node.closed.add(name)          # deeper passes cost nothing, so there is nothing left to try
+                if found or not past(limit) or limit < end:             # a turn cut short by the end of the slice was no turn, and shows nothing
+                    node.rounds[name] = node.rounds.get(name, 0) + 1
+                    node.last[name] = used
+                if found or limit - before >= 0.02:
+                    node.idle[name] = 0 if found or past(limit) else node.idle.get(name, 0) + 1
+                    if node.idle[name] >= (4 if used < 0.001 else 30 if used < 0.03 else 99):
+                        node.closed.add(name)      # it had time and stopped by itself again and again, so there is nothing left to try
                 self.log.append((goal.digest, name, used, bool(found)))
         finally:
             self.depth -= 1
@@ -164,9 +167,9 @@ class Solver:
             total = sum(learned.get(n, 0.0) for n in names) or 1.0
             node.memory["shares"] = {n: (1 - self.floor) * learned.get(n, 1.0 if not learned else 0.0) / (total if learned else size)
                                      + self.floor / size for n in names}
-        if not node.rounds and "compose" in node.memory["shares"]:
+        if not node.spent and "compose" in node.memory["shares"]:
             return "compose", 0.03                 # one quick look for something short, whatever judgement says
-        if "adapt" not in node.rounds and "adapt" in node.memory["shares"] and (self.proved or self.precedents or self.own):
+        if "adapt" not in node.spent and "adapt" in node.memory["shares"] and (self.proved or self.precedents or self.own):
             return "adapt", 0.05                   # and one at whether something already known nearly fits
         for name, share in node.memory["shares"].items():
             if name in node.closed:
@@ -206,6 +209,12 @@ class Solver:
             return False
         if not goal.answers(solution.expr, self.library):
             return False
+        if self.depth <= 1 and solution.bits > 24 and node.memory.get("trimming", 0.0) < 0.5 + 0.1 * node.time:
+            began, short = monotonic(), trimmed(goal, solution.expr, self.library)
+            node.memory["trimming"] = node.memory.get("trimming", 0.0) + monotonic() - began
+            solution = Solution(short, solution.bits - bits(solution.expr) + bits(short), solution.how, solution.rate)
+            if any(s.expr == short for s in node.solutions):
+                return False
         if solution.bits > goal.evidence() + (14 if self.depth > 1 else 0):
             node.guesses.append(solution)           # more program than evidence: a conjecture, not a finding
             return False

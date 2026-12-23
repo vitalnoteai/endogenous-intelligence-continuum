@@ -15,8 +15,8 @@ from weakref import WeakSet
 
 import numpy as np
 
-from .language import FAULTS, OPS, Steps, attempt, build, evaluate, match
-from .values import near, weight
+from .language import FAULTS, OPS, Steps, attempt, bits, build, children, evaluate, free, match, put, spots
+from .values import near, typeof, weight
 
 ENOUGH = [False]            # set while a search is under way, when whoever asked for it wants what there is so far
 
@@ -179,6 +179,62 @@ class Solution:
 
     def __repr__(self):
         return f"<{self.bits:.0f} bits {self.expr}>"
+
+
+AMOUNTS = (*range(-1, 37), 50, 60, 90, 100, 180, 360, 1000)
+
+
+def kind_of(value):
+    try:
+        return typeof(value)
+    except TypeError:                       # items that have no common kind
+        return None
+
+
+def leaves(goal, kind):
+    """Quantities and amounts of one kind, likelier ones first."""
+    out = [("var", n) for n in goal.names if goal.kinds[n] == kind]
+    stated = [c[1] for c in goal.consts if c[0] == kind]
+    if kind == "int":
+        stated += [a for a in AMOUNTS if a not in stated]
+    elif kind == "bool":
+        stated = [True, False]
+    return out + [("const", v) for v in stated]
+
+
+def stands_for(e):
+    """The parts of an operation that are of the same kind as its result, so that one of them can take its place."""
+    kids = children(e)
+    forms = OPS[e[0]].forms if e[0] in OPS else ()
+    return [k for i, k in enumerate(kids) if k[0] != "fn" and (any(len(a) == len(kids) and a[i] == r for a, r in forms) or e[0] in ("keep", "order"))]
+
+
+def trimmed(goal, expr, library=None, seconds=0.3, steps=20000):
+    """The same rule without what makes no difference to any known case. Of two rules that explain as much, the shorter is likelier."""
+    end = monotonic() + seconds
+    told = lambda e: sum(v is not None for v in goal.predict(e, library, steps))
+    asked, again = told(expr), True
+
+    def shorter(e, bound):
+        yield from stands_for(e)
+        if not set(free(e)) & bound:
+            values = (attempt(e, goal.env(r), library, steps) for r in range(min(4, goal.known)))
+            kind = next((kind_of(v) for ok, v in values if ok), None)
+            yield from (new for new in leaves(goal, kind) if kind and bits(new) < bits(e))
+
+    while again:
+        again = False
+        for path, e, bound in sorted(spots(expr), key=lambda t: -bits(t[1])):       # the largest parts first
+            for new in shorter(e, bound) if e[0] not in ("var", "const", "fn") else ():
+                if past(end):
+                    return expr
+                made = put(expr, path, new)
+                if goal.holds(made, library, steps)[0] and goal.answers(made, library) and told(made) >= asked:
+                    expr, again = made, True
+                    break
+            if again:
+                break
+    return expr
 
 
 # ---------------------------------------------------------------- expressions by increasing length

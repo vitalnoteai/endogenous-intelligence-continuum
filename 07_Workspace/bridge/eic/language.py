@@ -1044,6 +1044,24 @@ def with_children(e, kids):
     return (e[0], *kids)
 
 
+def spots(expr, bound=frozenset(), path=()):
+    """Every place in a program, with the names bound there."""
+    yield path, expr, bound
+    if expr[0] in SPECIAL:
+        return
+    inner = bound | set(expr[1]) if expr[0] == "fn" else bound
+    for i, k in enumerate(children(expr)):
+        yield from spots(k, inner, (*path, i))
+
+
+def put(expr, path, new):
+    if not path:
+        return new
+    kids = list(children(expr))
+    kids[path[0]] = put(kids[path[0]], path[1:], new)
+    return with_children(expr, kids)
+
+
 def substitute(expr, names):
     """Replace variables by expressions."""
     if expr[0] == "var":

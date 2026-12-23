@@ -216,7 +216,9 @@ def read(task):
                 used = wider
                 break
     goals = U.goals(used, task["examples"], task["others"], task.get("must")) if len(task["examples"]) >= 2 else []
-    return {"own": {**own.state(), "from": held.get("from", 1)}, "reading": used.state(), "goals": [(U.freeze(form), goal) for form, goal in goals]}
+    drafts = [(which, U.carried(program, U.Meaning.load(reading), used, shown)) for which, reading, program in task.get("drafts", ())]
+    return {"own": {**own.state(), "from": held.get("from", 1)}, "reading": used.state(), "goals": [(U.freeze(form), goal) for form, goal in goals],
+            "drafts": {which: program for which, program in drafts if program}}
 
 
 def compress(task):
