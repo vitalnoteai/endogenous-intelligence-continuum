@@ -7,6 +7,8 @@ for a record. A string also behaves as a sequence of one-character strings.
 from decimal import Decimal, Context, ROUND_HALF_EVEN
 
 MATH = Context(prec=28, rounding=ROUND_HALF_EVEN)
+ROUGH = Context(prec=20, rounding=ROUND_HALF_EVEN)
+WIDE = Context(prec=99)             # for writing numbers down, where no digit may be lost
 SCALARS = ("int", "dec", "bool", "str")
 
 
@@ -67,27 +69,38 @@ def fill(kind, default="int"):
     return (kind[0], *(fill(k, default) for k in kind[1:])) if isinstance(kind, tuple) else kind
 
 
-def near(a, b):
-    """Equality for results. Decimals agree when they match at the coarser stated precision."""
-    if a is b:
+def near(value, stated):
+    """Does a computed result say what was stated?
+
+    People round what they state, so a decimal result may differ by what that rounding hides. It may not
+    be the coarser of the two: 33.6 is no way of saying 33.634, and a rule that ignores a small amount is wrong.
+    """
+    if value is stated:
         return True
-    if isinstance(a, tuple) and isinstance(b, tuple):
-        return len(a) == len(b) and all(map(near, a, b))
-    if isinstance(a, Decimal) or isinstance(b, Decimal):
-        if isinstance(a, (bool, str, tuple)) or isinstance(b, (bool, str, tuple)):
+    if isinstance(value, tuple) and isinstance(stated, tuple):
+        return len(value) == len(stated) and all(map(near, value, stated))
+    if isinstance(value, Decimal) or isinstance(stated, Decimal):
+        if isinstance(value, (bool, str, tuple)) or isinstance(stated, (bool, str, tuple)):
             return False
-        a, b = Decimal(a), Decimal(b)
+        a, b = Decimal(value), Decimal(stated)
         if a == b:
             return True
         if not (a.is_finite() and b.is_finite()):
             return False
-        gap = abs(a - b)
-        # A rounded statement of the same number is the same number.
-        places = min(-a.as_tuple().exponent, -b.as_tuple().exponent)
-        if places >= 1 and gap <= Decimal(1).scaleb(-places) * Decimal("0.500001"):
-            return True
-        return gap <= max(abs(a), abs(b)) * Decimal("1e-9")
-    return type(a) is type(b) and a == b
+        gap, places = abs(a - b), -b.as_tuple().exponent
+        return places >= 1 and gap <= Decimal(1).scaleb(-places) * Decimal("0.500001") or gap <= max(abs(a), abs(b)) * Decimal("1e-9")
+    return type(value) is type(stated) and value == stated
+
+
+def cleaned(value):
+    """The number a long division was on its way to. 500 / 3 * 6 leaves 999.9999999999999999999999998, and means 1000."""
+    rough = ROUGH.plus(value)
+    if rough == value and rough.same_quantum(value):        # it never had more than twenty digits
+        return value
+    short = rough.normalize(ROUGH)
+    if len(short.as_tuple().digits) > 14:
+        return value
+    return short if short.as_tuple().exponent <= 0 else Decimal(int(short))
 
 
 def weight(value):

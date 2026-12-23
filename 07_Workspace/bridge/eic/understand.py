@@ -30,8 +30,10 @@ def freeze(node):
     if name == "Either":
         return ["Either", [freeze(f) for f in node.forms]]
     if name == "Notation":
-        return ["Notation", node.kind, node.style, freeze(node.leaf) if node.leaf else None]
-    if name in ("Whole", "Real"):
+        return ["Notation", node.kind, node.style, freeze(node.leaf) if node.leaf else None, freeze(node.real) if node.real and node.real is not node.leaf else None]
+    if name == "Real":
+        return [name, node.form, node.comma, node.places, node.short]
+    if name == "Whole":
         return [name, node.form]
     if name == "Flag":
         return ["Flag", node.yes, node.no]
@@ -47,7 +49,7 @@ def thaw(data):
     if name == "Either":
         return R.Either([thaw(f) for f in data[1]])
     if name == "Notation":
-        return R.Notation(unpack(data[1]), unpack(data[2]), thaw(data[3]) if data[3] else None)
+        return R.Notation(unpack(data[1]), unpack(data[2]), thaw(data[3]) if data[3] else None, thaw(data[4]) if data[4:] and data[4] else None)
     return {"Whole": R.Whole, "Real": R.Real, "Flag": R.Flag, "Fixed": R.Fixed}.get(name, lambda *a: R.Text())(*data[1:])
 
 
@@ -172,7 +174,7 @@ def goals(meaning, examples, waiting=(), must=None):
     out = []
     for form in R.answers([a for _, a in rows], like=meaning.node)[:3]:
         try:
-            wanted = [form.parse(a) for _, a in rows]
+            wanted = [form.parse(R.plainly(a)) for _, a in rows]
         except (R.Mismatch, ValueError, ArithmeticError):
             continue
         wrong = {len(rows) + i: tuple(v for v in (_parsed(form, a) for a in must[q]) if v is not None) for i, (q, _) in enumerate(open_) if q in must}
@@ -182,20 +184,20 @@ def goals(meaning, examples, waiting=(), must=None):
 
 def _parsed(form, answer):
     try:
-        return form.parse(answer.strip())
+        return form.parse(R.plainly(answer).strip())
     except (R.Mismatch, ValueError, ArithmeticError):
         return None                             # not even written like a right answer
 
 
 def fitted(form, goal, program, answers, library=None, until=1e18):
     """Choose the number style that makes computed values print as the examples do. Forms without such numbers leave nothing to choose."""
-    if R.real_fields(form):
+    if "Real" in repr(freeze(form)):
         values = []
         for r in range(goal.known):
             if values and monotonic() > until:
                 break
             values.append(attempt(program, goal.env(r), library, 400000)[1])
-        R.tune(form, values, list(answers)[:len(values)])
+        R.tune(form, values, [R.plainly(a).strip() for a in list(answers)[:len(values)]])
     return form
 
 
@@ -207,12 +209,12 @@ def wording(form, value):
 
 
 def matches(form, given, value):
-    """Does a computed value say the same as a given answer?"""
-    shown = wording(form, value)
-    if shown is not None and shown.strip() == given.strip():
-        return True
+    """Would the person who gave this answer accept what EIC would write? What counts is the text they would get to see."""
+    shown, given = wording(form, value), R.plainly(given).strip()
+    if shown is None or shown.strip() == given:
+        return shown is not None
     try:
-        return near(form.parse(given.strip()), value)
+        return near(form.parse(shown.strip()), form.parse(given))
     except (R.Mismatch, ValueError, TypeError, ArithmeticError):
         return False
 

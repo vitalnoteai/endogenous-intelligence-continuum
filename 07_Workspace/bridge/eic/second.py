@@ -98,7 +98,29 @@ def _ranged(v):
     fits = v.is_finite() and -60 <= v.adjusted() <= 60 if isinstance(v, Decimal) else abs(v) <= 10 ** 30
     if not fits:
         raise Fault("range")
-    return v
+    return _settled(v) if isinstance(v, Decimal) else v
+
+
+def _settled(v):
+    """Cut off a tail of noughts or nines that reaches from the fifteenth digit to the twentieth. Only a long division leaves one."""
+    sign, digits, power = v.as_tuple()
+    tail, after = digits[14:20], digits[20:]
+    if not after:
+        return v
+    beyond = Decimal((0, after, -len(after)))                       # what follows the twentieth digit, in units of that digit
+    up = beyond > Decimal("0.5") or beyond == Decimal("0.5") and digits[19] % 2
+    if set(tail) == {0} and not up:
+        whole = int("".join(map(str, digits[:14])))
+    elif set(tail) == {9} and up:
+        whole = int("".join(map(str, digits[:14]))) + 1
+    else:
+        return v
+    power += len(digits) - 14
+    while power > 0:
+        whole, power = whole * 10, power - 1
+    while power < 0 and not whole % 10:
+        whole, power = whole // 10, power + 1
+    return Decimal((sign, tuple(int(d) for d in str(whole)), power))
 
 
 def _sorted(xs):
@@ -180,12 +202,20 @@ def _spell(s):
     """Text cut into (True, words) and (False, number) pieces, character by character."""
     out, i, start = [], 0, 0
     solid = lambda c: c.isalnum() or c in "_."
+    three = lambda k: s[k:k + 1] == "," and len(s[k + 1:k + 4]) == 3 and all(c.isdecimal() for c in s[k + 1:k + 4])
     while i < len(s):
-        j = i + (s[i] == "-")
+        j = i + (s[i] in "-\u2212")
         if j < len(s) and s[j].isdecimal() and not (i and solid(s[i - 1])):
             k = j
             while k < len(s) and s[k].isdecimal():
                 k += 1
+            wide = k
+            while three(wide):                      # groups of three digits belong to one number
+                wide += 4
+            if wide > k and k - j <= 3 and s[j] != "0":
+                while wide > k and s[wide:wide + 1].isdecimal():
+                    wide -= 4                       # the last group has more than three digits, so it is no group
+                k = wide
             if k + 1 < len(s) and s[k] == "." and s[k + 1].isdecimal():
                 k += 1
                 while k < len(s) and s[k].isdecimal():
@@ -225,12 +255,16 @@ def _calculate(text):
             return
         b, a = out.pop(), out.pop()
         if mark == "/":
-            out.append(a // b if type(a) is int and type(b) is int and b and not a % b else _decimal(lambda x, y: x / y)(a, b))
+            out.append(a // b if type(a) is int and type(b) is int and b and not a % b else _ranged(_decimal(lambda x, y: x / y)(a, b)))
+        elif mark in ("**", "^") and b != int(b):
+            if a < 0 or abs(b) > 200:
+                raise Fault("power")
+            out.append(_ranged(_decimal(lambda x, y: x ** y)(a, b)))
         elif mark in ("**", "^"):
             out.append(_power(a if type(b) is int and b >= 0 else Decimal(a), int(b)))
         else:
-            out.append({"+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "//": lambda: a // b, "%": lambda: a % b,
-                        "<<": lambda: a << b, ">>": lambda: a >> b, "&": lambda: a & b, "|": lambda: a | b}[mark]())
+            out.append(_ranged({"+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "//": lambda: a // b, "%": lambda: a % b,
+                                "<<": lambda: a << b, ">>": lambda: a >> b, "&": lambda: a & b, "|": lambda: a | b}[mark]()))
 
     while i < len(text):
         c = text[i]
@@ -281,6 +315,17 @@ def _calculate(text):
     return out[0]
 
 
+def _nearest(a, n):
+    """Rounded the way people round: what lies exactly half way goes away from nought."""
+    size = abs(a) * 10 ** n
+    whole = int(size) + (size - int(size) >= Decimal("0.5"))
+    return Decimal((int(a < 0), tuple(int(d) for d in str(whole)), -n))
+
+
+def _said(w):
+    return Decimal("".join("-" if c == "\u2212" else c for c in w if c != ","))
+
+
 def _integral(v):
     if v != int(v):
         raise Fault("fraction")
@@ -293,11 +338,11 @@ def _region_cells(rows, spots):
 
 PLAIN = {
     "add": lambda a, b: _ranged(b + a), "sub": lambda a, b: _ranged(a + (-b)), "mul": lambda a, b: _ranged(b * a),
-    "quot": lambda a, b: _guard(b, lambda: divmod(a, b)[0]), "rem": _modulo, "div": _decimal(lambda a, b: a / b), "pow": _power,
-    "root": _decimal(lambda a: a.sqrt()), "size_of": lambda a: -a if a < 0 else a,
-    "exp": lambda a: _guard(-100 <= a <= 100, lambda: _decimal(lambda x: x.exp())(a)), "log": lambda a: _guard(a > 0, lambda: _decimal(lambda x: x.ln())(a)),
+    "quot": lambda a, b: _guard(b, lambda: divmod(a, b)[0]), "rem": _modulo, "div": lambda a, b: _ranged(_decimal(lambda x, y: x / y)(a, b)), "pow": _power,
+    "root": lambda a: _ranged(_decimal(lambda x: x.sqrt())(a)), "size_of": lambda a: -a if a < 0 else a,
+    "exp": lambda a: _guard(-100 <= a <= 100, lambda: _ranged(_decimal(lambda x: x.exp())(a))), "log": lambda a: _guard(a > 0, lambda: _ranged(_decimal(lambda x: x.ln())(a))),
     "lesser": lambda a, b: b if b < a else a, "greater": lambda a, b: b if b > a else a,
-    "round_to": lambda a, n: _guard(0 <= n <= 12, lambda: a.quantize(Decimal((0, (1,), -n)))),
+    "round_to": lambda a, n: _guard(0 <= n <= 12, lambda: _nearest(a, n)),
     "floor": lambda a: int(a) - (1 if a < 0 and a != int(a) else 0),
     "both_bits": lambda a, b: a & b, "either_bits": lambda a, b: a + b - (a & b), "odd_bits": lambda a, b: a + b - 2 * (a & b),
     "same": lambda a, b: not a != b, "less": lambda a, b: b > a, "no": lambda a: a is False,
@@ -327,7 +372,7 @@ PLAIN = {
     "around_edge": lambda g, r, c: tuple(_positions(g, r, c, 8, True)), "regions": _components, "cells": _region_cells,
     "regions_of": lambda g, v: tuple(c for c in _components(g) if all(g[y][x] == v for y, x in c)), "links": _reach,
     "route": _shortest, "tiles": _blocks, "wording": lambda s: "".join(w if k else "#" for k, w in _spell(s)),
-    "figures": lambda s: tuple(int(w) for k, w in _spell(s) if not k and "." not in w), "in_base": _numeral,
+    "figures": lambda s: tuple(_integral(_said(w)) for k, w in _spell(s) if not k), "in_base": _numeral,
     "from_base": lambda s, b: _guard(2 <= b <= 36 and "_" not in s, lambda: int(s, b)),
     "steps": lambda xs: _guard(len(xs) <= 200, lambda: tuple((tuple(xs[:i]), xs[i]) for i in range(1, len(xs)))),
 }

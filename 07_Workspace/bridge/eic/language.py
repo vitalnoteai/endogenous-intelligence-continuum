@@ -10,7 +10,7 @@ import re
 from decimal import Decimal, DivisionByZero, InvalidOperation
 from functools import lru_cache
 
-from .values import MATH
+from .values import MATH, cleaned
 
 BIG = 10 ** 30
 WIDE = 20000
@@ -37,7 +37,7 @@ class Op:
 
 
 OPS = {}
-NUMBERS = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\d.]*\d)")
+NUMBERS = re.compile(r"(?<![\w.])[-\u2212]?(?:[1-9]\d{0,2}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?(?![\d.]*\d)")
 
 
 def op(name, forms, phrase, bits=5, swap=False):
@@ -55,6 +55,7 @@ def number(value):
     if isinstance(value, Decimal):
         if not value.is_finite() or abs(value.adjusted()) > 60:
             raise Undefined("number out of range")
+        return cleaned(value)
     elif abs(value) > BIG:
         raise Undefined("number out of range")
     return value
@@ -108,21 +109,21 @@ def _pow(a, b):
 
 @op("root", [((D,), D), ((I,), D)], "square root of {0}", 9)
 def _root(a):
-    return MATH.sqrt(Decimal(a))
+    return number(MATH.sqrt(Decimal(a)))
 
 
 @op("exp", [((D,), D), ((I,), D)], "e to the power {0}", 12)
 def _exp(a):
     if abs(a) > 100:
         raise Undefined("power out of range")
-    return MATH.exp(Decimal(a))
+    return number(MATH.exp(Decimal(a)))
 
 
 @op("log", [((D,), D), ((I,), D)], "the natural logarithm of {0}", 12)
 def _log(a):
     if a <= 0:
         raise Undefined("logarithm of a number that is not positive")
-    return MATH.ln(Decimal(a))
+    return number(MATH.ln(Decimal(a)))
 
 
 @op("size_of", [((I,), I), ((D,), D)], "size of {0} without its sign", 7)
@@ -144,7 +145,7 @@ def _greater(a, b):
 def _round(a, b):
     if not 0 <= b <= 12:
         raise Undefined("places out of range")
-    return a.quantize(Decimal(1).scaleb(-b))
+    return a.quantize(Decimal(1).scaleb(-b), rounding="ROUND_HALF_UP")
 
 
 @op("floor", [((D,), I)], "{0} rounded down", 8)
@@ -503,13 +504,17 @@ def _signed(sign, a, b):
     if sign == "/":
         if isinstance(a, int) and isinstance(b, int) and b and a % b == 0:
             return a // b
-        return MATH.divide(Decimal(a), Decimal(b))
+        return number(MATH.divide(Decimal(a), Decimal(b)))
     if sign == "//":
         return a // b
     if sign == "%":
         return a % b
     if sign in ("**", "^"):
-        return _pow(a if isinstance(b, int) and b >= 0 else Decimal(a), int(b))
+        if b == int(b):
+            return _pow(a if isinstance(b, int) and b >= 0 else Decimal(a), int(b))
+        if a < 0 or abs(b) > 200:
+            raise Undefined("no such power")
+        return number(MATH.power(Decimal(a), b))
     if sign == "<<":
         if b > 200:
             raise Undefined("shift out of range")
@@ -677,7 +682,10 @@ def _wording(s):
 
 @op("figures", [((S,), (L, I))], "the whole numbers in {0}", 7)
 def _figures(s):
-    return tuple(int(x) for x in NUMBERS.findall(s) if "." not in x)
+    found = [Decimal(x.replace(",", "").replace("\u2212", "-")) for x in NUMBERS.findall(s)]
+    if any(x != int(x) for x in found):
+        raise Undefined("not all numbers in the text are whole")        # passing over one in silence would be worse than having no answer
+    return tuple(map(int, found))
 
 
 @op("in_base", [((I, I), S)], "{0} written in base {1}", 11)

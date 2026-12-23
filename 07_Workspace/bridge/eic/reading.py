@@ -7,13 +7,14 @@ here knows what any request is about.
 """
 import re
 from collections import Counter
-from decimal import Decimal, InvalidOperation
+from copy import deepcopy
+from decimal import ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from math import log2
 from os.path import commonprefix
 from time import monotonic
 
-from .values import coerce, fill, known, near, unify
+from .values import WIDE, cleaned, coerce, fill, known, near, unify
 
 NUMBER = r"0[xb][0-9a-fA-F]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:[eE][+-]?\d+)?|\d{1,4000}(?!\d)(?:[eE][+-]?\d+)?"       # anything longer is text
 TOKEN = re.compile(rf"(?<![\w)\]])[-+](?:{NUMBER})(?!\w|\.\d)|(?:{NUMBER})(?![^\W_]|\.\d|,\d{{3}}(?!\d))|[^\W\d_]+"
@@ -24,6 +25,11 @@ RUN = re.compile(r"[^\w]+")
 OPEN = {"[": "]", "(": ")", "{": "}"}
 
 
+GROUPED = re.compile(r"[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?")               # 1,200 or 1,200.50
+COMMA = re.compile(r"\d+,\d+|[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?")         # 12,5 or 1.234,50, and also 1,200 and 1.234 where commas are known to mark decimals
+STYLE = re.compile(r"(,?)([a-z]+)(\d*)(?::([a-z]+))?")
+ROUNDINGS = {None: ROUND_HALF_UP, "even": ROUND_HALF_EVEN, "down": ROUND_DOWN, "up": ROUND_UP}
+SAME = {0x2212: "-", 0xa0: " ", 0x202f: " ", 0x2009: " "}                 # a typographic minus and the spaces typesetters use
 MARK = "\u00a7"
 LABEL = re.compile(r"(?<!\d)\d++(?=[.):])")
 LETTER = re.compile(r"[^\W\d_]")
@@ -32,6 +38,32 @@ PLACES = 3          # in a request, items that always number this many or fewer 
 
 class Mismatch(ValueError):
     """A string does not follow the inferred structure."""
+
+
+def plainly(text):
+    """The same text with the minus and the spaces a keyboard has."""
+    return text.translate(SAME)
+
+
+def amount(text, comma=False):
+    """The value of a number as people write it.
+
+    Commas that leave groups of three digits only group them. Any other single comma marks decimals, so
+    "12,5" is twelve and a half and never 125. "1,200" could be either. comma says that the numbers
+    beside it use the comma for decimals.
+    """
+    sign, body = re.match(r"([-+]?)(.*)", text, re.S).groups()
+    body = body.rstrip(",")
+    if GROUPED.fullmatch(body) and not (comma and body.count(",") == 1 and "." not in body):
+        body = body.replace(",", "")
+    elif "," in body or body.count(".") > 1 or comma and COMMA.fullmatch(body):
+        if not COMMA.fullmatch(body):
+            raise Mismatch("not a number")
+        body = body.replace(".", "").replace(",", ".")
+    try:
+        return Decimal(sign + body)
+    except InvalidOperation:
+        raise Mismatch("not a number") from None
 
 
 def relabel(text):
@@ -143,11 +175,11 @@ def literal(text, start=0):
     return group(start)
 
 
-def write(value, kind, style):
+def write(value, kind, style, real=None):
     sep, quote, rows = style
     if isinstance(kind, tuple):
         inner = kind[1:] if kind[0] == "tup" else [kind[1]] * len(value)
-        parts = [write(v, k, style) for v, k in zip(value, inner)]
+        parts = [write(v, k, style, real) for v, k in zip(value, inner)]
         nested = rows and kind[0] == "list" and isinstance(kind[1], tuple)
         joined = (sep.rstrip() + rows if nested else sep).join(parts)
         if kind[0] == "tup":
@@ -155,7 +187,7 @@ def write(value, kind, style):
         return "[" + joined + "]"
     if kind == "str":
         return quote + str(value) + quote
-    return str(value)
+    return real.show(value) if real and kind == "dec" else str(value)
 
 
 STYLES = [(s, q, r) for s in (", ", ",", " ") for q in ("'", '"', "") for r in ("", "\n ", "\n")]
@@ -430,13 +462,14 @@ class Whole(Node):
         try:
             if self.form in ("hex", "bin"):
                 return int(s, 0)
-            if self.form == "comma":
-                return int(s.replace(",", ""))
-            if not re.fullmatch(r"[-+]?\d+", s):
-                raise ValueError
-            return int(s)
-        except ValueError:
-            raise Mismatch("not a whole number") from None
+            if re.fullmatch(r"[-+]?\d+", s):
+                return int(s)
+            value = amount(s)
+            if "," in s and value == int(value):
+                return int(value)
+        except (ValueError, ArithmeticError):
+            pass
+        raise Mismatch("not a whole number")
 
     def show(self, value):
         if isinstance(value, Decimal):
@@ -456,35 +489,61 @@ class Whole(Node):
 
 
 class Real(Node):
+    """A number with decimals, and how such numbers are written in this place.
+
+    form: a style, the places it keeps and how it rounds, as in "fix2" or "upto3:even". comma: the comma
+    marks decimals. places: the most decimals any example showed. short: the examples leave out zeros
+    at the end, so that in "6.5", "7" and "8.25" the 7 is as exact as the others and means 7.00.
+    """
     pattern = r"[-+]?[\d.,]+(?:[eE][-+]?\d+)?"
     name, kind, size = "real", "dec", 4.0
 
-    def __init__(self, form="given"):
-        self.form = form
+    def __init__(self, form="given", comma=False, places=0, short=False):
+        self.form, self.comma, self.places, self.short = form, comma, places, short
 
     def parse(self, s):
-        try:
-            return Decimal(s.replace(",", ""))
-        except InvalidOperation:
-            raise Mismatch("not a number") from None
+        value = amount(s, self.comma)
+        return value.quantize(Decimal(1).scaleb(-self.places)) if self.short and -value.as_tuple().exponent < self.places else value
 
     def show(self, value):
-        value = Decimal(value)
-        if self.form.startswith("fix"):
-            return str(value.quantize(Decimal(1).scaleb(-int(self.form[3:]))))
-        if self.form == "float":
-            return str(float(value))
-        if self.form == "short":
-            text = format(value.normalize(), "f")
-            return text
-        if self.form.startswith("sig"):
-            return f"{value:.{int(self.form[3:])}e}"
-        if self.form == "whole":
-            return str(int(value)) if value == int(value) else format(value.normalize(), "f")
-        return str(value)
+        group, style, places, how = STYLE.fullmatch(self.form).groups()
+        value = cleaned(Decimal(value))
+        at = lambda k, how=None: value.quantize(Decimal(1).scaleb(-k), ROUNDINGS[how], WIDE)
+        if style in ("fix", "upto", "float") and places:
+            value = at(int(places), how)
+        elif style == "digits" and value:
+            value = at(int(places) - 1 - value.adjusted(), how)
+        elif style != "sig" and len(value.as_tuple().digits) > 16 and value.as_tuple().exponent < 0:      # it never ends, and nobody writes that down
+            value = at(self.places or 6) or at(2 - value.adjusted())
+        if style == "sig":
+            text = f"{value:.{int(places)}e}"
+        else:
+            value = value if value else abs(value)
+            if style not in ("fix", "given"):
+                value = value.normalize()
+            text = format(value, f"{group}f")
+            text += ".0" * (style == "float" and "." not in text)
+        return text.translate({44: ".", 46: ","}) if self.comma else text
 
-    def forms(self):
-        return ["given", "short", "float", "whole", *(f"fix{k}" for k in range(7)), *(f"sig{k}" for k in range(1, 6))]
+    def forms(self, strings):
+        """Ways of writing that might have produced these texts, the most regular first."""
+        point, group = (",", ".") if self.comma else (".", ",")
+        bodies = [s.lstrip("+-") for s in strings]
+        if any("e" in s.lower() for s in bodies):
+            return [f"sig{k}" for k in sorted({len(re.split("[eE]", s)[0].partition(point)[2]) for s in bodies})] + ["given"]
+        ends, group = [s.partition(point)[2] for s in bodies], "," * any(group in s for s in bodies)
+        tails, bare = [len(t) for t in ends], not any(t[-1:] == "0" for t in ends)         # bare: no zero stands where it could have been left out
+        k, digits = max(tails), max(len(re.sub(r"\D", "", s).lstrip("0")) for s in bodies)
+        exact, rounded = ["short", "given", "float"] if bare else ["given", "short", "float"], [f"upto{k}", f"float{k}", f"digits{max(1, digits)}"]
+        rounded = [f"fix{k}", *rounded] if len(set(tails)) > 1 else rounded
+        first = [f"fix{k}"] if len(set(tails)) == 1 else []
+        return [group + f for f in (*first, *exact, *rounded, *(f"{r}:{how}" for how in ("even", "down", "up") for r in (*first, *rounded)))]
+
+    def settle(self, strings):
+        """Note how exact the examples are."""
+        tails = [s.partition("," if self.comma else ".")[2] for s in strings if "e" not in s.lower()]
+        self.places = max(map(len, tails), default=0)
+        self.short = len(set(map(len, tails))) > 1 and not any(t[-1:] == "0" and t != "0" for t in tails)
 
     def bits(self, strings):
         return sum(2 + 3.33 * len(s) for s in strings)
@@ -512,8 +571,9 @@ class Notation(Node):
     """Bracket notation such as [1, 2] or [(0, 1), (2, 3)]."""
     name = "notation"
 
-    def __init__(self, kind, style, leaf=None):
+    def __init__(self, kind, style, leaf=None, real=None):
         self.kind, self.style, self.leaf, self.size = kind, style, leaf, 10.0
+        self.real = leaf if isinstance(leaf, Real) else real or (Real() if "dec" in repr(kind) else None)      # how the decimals in it are written
 
     def parse(self, s):
         value, kind, end = literal(s, 0)
@@ -540,7 +600,7 @@ class Notation(Node):
     def show(self, value):
         if self.leaf:
             return write(self._show_leaves(value, self.kind), _swap(self.kind, "str"), self.style)
-        return write(value, self.kind, self.style)
+        return write(value, self.kind, self.style, self.real)
 
     def _show_leaves(self, value, kind):
         if isinstance(kind, tuple):
@@ -702,6 +762,13 @@ def scalar(strings):
     if all(re.fullmatch(r"[-+]?[\d,]+", s) for s in strings):
         return Whole("comma")
     return Real()
+
+
+def commas(strings):
+    """Numbers with a decimal comma, if some of these cannot be anything else but a pair written without a space."""
+    if all(re.fullmatch(rf"[-+]?(?:\d+|{COMMA.pattern})", s) for s in strings) and any("," in s and not GROUPED.fullmatch(s.lstrip("+-")) for s in strings):
+        return Real(comma=True)
+    return None
 
 
 def bracketed(strings):
@@ -1016,10 +1083,10 @@ class Inference:
             columns = list(zip(*(shell.split(s) for s in strings)))
         except Mismatch:
             return None
-        fields = iter([Fixed(col[0]) if len(set(col)) == 1 and len(strings) > 1 else self.best(tuple(c.strip() for c in col), depth + 1)
-                       for col in columns])
+        parts, columns = joined(shell.parts, columns) if not depth else (shell.parts, columns)
+        fields = iter([Fixed(col[0]) if len(set(col)) == 1 and len(strings) > 1 else self.field(tuple(c.strip() for c in col), depth) for col in columns])
         merged = []
-        for p in shell.parts:
+        for p in parts:
             p = p if isinstance(p, str) else next(fields)
             p = p.text if isinstance(p, Fixed) else p
             if merged and isinstance(p, str) and isinstance(merged[-1], str):
@@ -1027,6 +1094,9 @@ class Inference:
             else:
                 merged.append(p)
         return Record(merged) if any(not isinstance(p, str) for p in merged) else None
+
+    def field(self, strings, depth):
+        return not depth and commas(strings) or self.best(strings, depth + 1)
 
     def sequences(self, strings, depth):
         """Repeated items, or a fixed number of differing fields, between separators."""
@@ -1073,8 +1143,26 @@ class Inference:
         return Either(forms)
 
 
+def joined(parts, columns):
+    """The same fields, with "12" and "5" on both sides of a bare comma as one. It may be a number, and if it is a pair, `flatten` still offers both halves."""
+    out, kept, index = [], [], 0
+    for p in parts:
+        if isinstance(p, str):
+            out.append(p)
+            continue
+        column, index = columns[index], index + 1
+        if out[-1:] == [","] and len(out) > 1 and not isinstance(out[-2], str) and all(re.fullmatch(r"[-+]?[\d.]*\d", a.lstrip()) and re.fullmatch(r"\d+", b.rstrip())
+                                                                                     for a, b in zip(kept[-1], column)):
+            out.pop()
+            kept[-1] = tuple(f"{a},{b}" for a, b in zip(kept[-1], column))
+        else:
+            out.append(p)
+            kept.append(column)
+    return out, kept
+
+
 def tidy(text):
-    return relabel(text.strip())
+    return relabel(plainly(text).strip())
 
 
 def infer(strings, seconds=3.0):
@@ -1143,16 +1231,17 @@ def single(node, strings):
 
 def answers(strings, seconds=1.0, like=None):
     """Structures able to reproduce every answer exactly, best first."""
-    strings = tuple(strings)
+    strings = tuple(map(plainly, strings))
     distinct = sorted(set(strings))
     out = []
     if like is not None and not scalar(tuple(distinct)):
-        out += [n for n in map(unfixed, layouts(like)) if not single(n, distinct)]
+        out += [n for n in map(unfixed, deepcopy(layouts(like))) if not single(n, distinct)]
     if len(distinct) == 2 and not all(WHOLE.fullmatch(s) for s in distinct):
         yes = next((s for s in distinct if s.strip().lower() in ("true", "yes", "valid", "on", "possible", "t", "y")), distinct[1])
         out.append(Flag(yes, next(s for s in distinct if s != yes)))
     if len(distinct) > 1 or scalar(tuple(distinct)):
         search = Inference(seconds)
+        out += [commas(strings)] if commas(strings) else []
         out.append(search.best(strings, 1))
         if isinstance(out[-1], Record):         # shared items may be coincidence: also offer the plain list
             lists = [n for n in search.sequences(strings, 1) if isinstance(n, Sequence)]
@@ -1164,6 +1253,8 @@ def answers(strings, seconds=1.0, like=None):
         if key not in kinds and exact(n, strings):
             kinds.add(key)
             kept.append(n)
+            for real, _, texts in decimals(n, [n.parse(s) for s in strings], strings):
+                real.settle(texts)
     return kept
 
 
@@ -1186,18 +1277,12 @@ def exact(node, strings):
 
 
 def tune(node, values, strings):
-    """Choose the number style under which computed values print as the examples do."""
-    reals = real_fields(node)
-    if not reals:
-        return all(_safe(node, v) == s for v, s in zip(values, strings))
-    for form in reals[0].forms():
-        for r in reals:
-            r.form = form
-        if all(_safe(node, v) == s for v, s in zip(values, strings)):
-            return True
-    for r in reals:
-        r.form = "given"
-    return False
+    """Write every number as the examples write it as often as possible. An example that does not follow the others changes nothing."""
+    for real, said, texts in decimals(node, values, strings):
+        def fits(form):
+            real.form = form
+            return sum(_safe(real, v) == t for v, t in zip(said, texts))
+        real.form = max(real.forms(texts), key=fits) if texts else real.form
 
 
 def _safe(node, value):
@@ -1207,16 +1292,36 @@ def _safe(node, value):
         return None
 
 
-def real_fields(node):
+def decimals(node, values, strings):
+    """[(field, values, the texts that state them)] for every field of an answer that holds numbers with decimals."""
+    rows = []
+    for v, s in zip(values, strings):
+        try:
+            rows.append((v, node.split(s) if isinstance(node, Record) else node.cut(s) if isinstance(node, Sequence) else node.parse(s) if isinstance(node, (Either, Notation)) else s))
+        except (Mismatch, ValueError, ArithmeticError):
+            pass
     if isinstance(node, Real):
-        return [node]
+        return [(node, [v for v, _ in rows], [s for _, s in rows])]
     if isinstance(node, Record):
-        return [r for f in node.fields for r in real_fields(f)]
+        rows = [((v,) if node.single else v, s) for v, s in rows if node.single or isinstance(v, tuple) and len(v) == len(s)]
+        return [found for i, f in enumerate(node.fields) for found in decimals(f, [v[i] for v, _ in rows], [clean(f, s[i]) for _, s in rows])]
     if isinstance(node, Sequence):
-        return real_fields(node.item)
-    if isinstance(node, Notation) and node.leaf:
-        return real_fields(node.leaf)
+        rows = [(v, s) for v, s in rows if isinstance(v, tuple) and len(v) == len(s)]
+        return decimals(node.item, [x for v, _ in rows for x in v], [clean(node.item, x) for _, s in rows for x in s])
+    if isinstance(node, Notation) and node.real:
+        pairs = [p for v, stated in rows for p in _leaves(v, stated)]
+        return [(node.real, [a for a, _ in pairs], [str(b) for _, b in pairs])]
     return []
+
+
+def _leaves(value, stated):
+    """The decimals at the same places of two values of one shape."""
+    if isinstance(stated, tuple):
+        if isinstance(value, tuple) and len(value) == len(stated):
+            for a, b in zip(value, stated):
+                yield from _leaves(a, b)
+    elif isinstance(stated, Decimal):
+        yield value, stated
 
 
 # ---------------------------------------------------------------- variables
@@ -1294,6 +1399,11 @@ def flatten(node, values, hint="", empty=blank):
     kind = fill(node.kind)
     if usable(kind):
         out.append((kind, list(values), hint))
+    if isinstance(node, Real) and node.comma:           # "3,5" may also be a pair
+        halves = [tuple(int(x) for x in str(v).split(".")) for v in values]
+        out.append((("list", "int"), halves, hint or "items"))
+        if all(len(h) == 2 for h in halves):
+            out += [("int", [h[j] for h in halves], f"{hint or 'item'} {j + 1}") for j in range(2)]
     if isinstance(kind, tuple) and kind[0] == "tup" and len(kind) > 1:
         for j, k in enumerate(kind[1:]):
             if usable(k):
