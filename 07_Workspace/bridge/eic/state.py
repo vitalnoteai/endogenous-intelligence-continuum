@@ -78,7 +78,7 @@ def now():
 
 
 def unfinished():
-    """Projects that were left with an open request, or with a mistake that nobody has thought over yet."""
+    """Projects that were left with an open request, with a mistake that nobody has thought over yet, or with two programs that nobody has compared."""
     out = []
     for path in sorted(directory("local").parent.glob("*/state.sqlite3")):
         try:
@@ -87,7 +87,7 @@ def unfinished():
             continue
         try:
             name = db.execute("SELECT body FROM memo WHERE key='project'").fetchone()
-            if name and db.execute("SELECT EXISTS(SELECT 1 FROM request WHERE status='open') OR EXISTS(SELECT 1 FROM insight WHERE status='to think over')").fetchone()[0]:
+            if name and db.execute("SELECT EXISTS(SELECT 1 FROM request WHERE status='open') OR EXISTS(SELECT 1 FROM insight WHERE status='to think over' OR status IN ('unproved','qualified') AND body LIKE '%\"apart\":[{%')").fetchone()[0]:
                 out.append(json.loads(name[0]))
         except sqlite3.Error:                       # the state of another program or an old version, which is brought up to date once somebody opens it
             pass
@@ -212,6 +212,8 @@ class State:
         with self.lock:
             row = self.db.execute(f"SELECT * FROM {table} WHERE {column}=?", (key,)).fetchone()
         return self._in(row) if row else None
+
+    ASKED = "(need IS NULL OR need NOT LIKE '%\"inner\":%')"          # requests that a person made, and not those that EIC has set itself on the way to an answer
 
     def find(self, table, where="1=1", values=(), order="seq", limit=None):
         with self.lock:

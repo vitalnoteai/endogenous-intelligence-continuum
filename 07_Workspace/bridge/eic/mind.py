@@ -19,7 +19,7 @@ from time import monotonic, time
 from uuid import uuid4
 
 from ..kit.engine import digest
-from . import mechanisms, trust, understand as U
+from . import instances, mechanisms, trust, understand as U
 from .constrain import lawful
 from .cover import ENOUGH, LATE, forked
 from .field import Field, recovery, service, stability
@@ -51,6 +51,11 @@ SERVING = ("qualified", "provisional", "fallible")      # standings in which a m
 SETTLED = (                         # an earlier request p that asked for one right answer, stood by itself, and whose right answer is known
     """(p.status='confirmed' OR p.status='refuted' AND p.outcome LIKE '%"answer":"%') AND (p.need IS NULL OR p.need NOT LIKE '%"files"%' AND (p.need LIKE '%"data":null%' OR p.need NOT LIKE '%"data"%'))"""
     f""" AND (p.meaning IS NULL OR p.meaning NOT LIKE '%"asks"%' OR p.meaning LIKE '%"one":true%' AND (length(p.text)>{STORY} OR p.meaning NOT LIKE '%"follows":true%'))""")
+
+
+def sort(action, stage):
+    """The sort of step under which it is counted how such steps went: what is done, and for which kind of work. Which step of a plan it was says nothing about that."""
+    return f"{action}|{re.sub('#(?:[0-9]+|again)$', '', stage)}"
 
 
 class Work:
@@ -190,6 +195,8 @@ class Mind:
                     w.over |= w.subject == rid or w.brief is not None and w.subject == request["kind"] and not self.left(w.subject)
                 self.state.db.execute("UPDATE question SET status='withdrawn' WHERE request=? AND status='open'", (rid,))
                 self.state.event("stopped", rid)
+                if within := self.inside(request):
+                    self.stop(within["id"])
             elif status != "stopped":
                 raise ValueError("There is nothing to stop. This request has been answered.")
         self.awaken()
@@ -236,6 +243,8 @@ class Mind:
                 self.learn_examples(kid, [(request["text"], given)], "outcome")
             if basis.get("skill"):
                 mechanisms.remember(self.state, basis["skill"], request["text"], bool(correct))
+            if shown := (request["need"] or {}).get("shown"):
+                self.taught(shown, (basis.get("result") or given) if correct else answer, basis.get("result") or given)
             if late:
                 for w in self.running.values():
                     w.over |= w.subject == rid
@@ -594,7 +603,7 @@ class Mind:
             self.state.event(work.action, str(work.subject), forecast, {"success": None}, round(seconds, 3))
             return
         success = bool(success)
-        slot = self.hazard.setdefault(f"{work.action}|{work.stage}", [0.0, 0.0, 0.0, 0.0])
+        slot = self.hazard.setdefault(sort(work.action, work.stage), [0.0, 0.0, 0.0, 0.0])
         slot[0], slot[1] = slot[0] + success, slot[1] + 1
         slot[2], slot[3] = slot[2] + (work.chance - success) ** 2, slot[3] + seconds
         primary = max(self.field.effect.get(work.action, {"coordination": 1}).items(), key=lambda t: t[1], default=("coordination", 1))[0]
@@ -607,9 +616,12 @@ class Mind:
             self.at = held
 
     def chance(self, work):
-        """Learned probability that this action achieves its purpose."""
-        s, n, *_ = self.hazard.get(f"{work.action}|{work.stage}", (0, 0))
-        prior = {"attempt": 0.3, "explore": 0.15, "apply skill": 0.3, "look up": 0.15}.get(work.action, 0.8)           # counted on practice: none of 18 different look-ups for questions had brought an answer. What happens on this machine soon outweighs it
+        """Learned probability that this action achieves its purpose: a first guess, moved by how such steps of thought went altogether, and moved again by those for the same kind of work."""
+        s, n, *_ = self.hazard.get(sort(work.action, work.stage), (0, 0))
+        prior = {"attempt": 0.3, "explore": 0.15, "apply skill": 0.3, "look up": 0.35}.get(work.action, 0.8)           # counted on practice questions: 11 of 31 look-ups brought an answer, and 10 of those were right. What happens on this machine soon outweighs it
+        if work.voice is not None:
+            every = [v for k, v in self.hazard.items() if k.split("|")[0] == work.action]
+            prior = (sum(v[0] for v in every) - s + 3 * prior) / (sum(v[1] for v in every) - n + 3)
         fade = exp(-0.5 * STAGES.index(int(work.stage))) if work.stage.isdigit() and int(work.stage) in STAGES else 1.0
         return (s + 3 * prior * fade) / (n + 3)
 
@@ -625,7 +637,7 @@ class Mind:
     def measure(self):
         """The seventeen functions, from counts of real work."""
         s, c, rate = self.state, self.crew, self.success
-        status = dict(s.db.execute("SELECT status, count(*) FROM request GROUP BY status").fetchall())
+        status = dict(s.db.execute(f"SELECT status, count(*) FROM request WHERE {s.ASKED} GROUP BY status").fetchall())
         standing = dict(s.db.execute("SELECT status, count(*) FROM capability GROUP BY status").fetchall())
         open_, right, wrong = status.get("open", 0), status.get("confirmed", 0), status.get("refuted", 0)
         unread = s.count("request", "status='open' AND kind IS NULL")
@@ -663,7 +675,7 @@ class Mind:
         return min(1.0, (sum(r[2] for r in self.hazard.values()) + 0.5) / (n + 2))
 
     def gates(self):
-        waiting = [(r["id"], 6, max(1, r["deadline"] - time())) for r in self.state.find("request", "status='open' AND deadline>?", (time(),))]
+        waiting = [(r["id"], 6, max(1, r["deadline"] - time())) for r in self.state.find("request", f"status='open' AND deadline>? AND {self.state.ASKED}", (time(),))]
         s = service(waiting, self.crew.size if self.crew else 1, 40)
         recent = "seq>(SELECT coalesce(max(seq),0) FROM event)-200"
         opened = self.state.count("event", f"action IN ('attempt','explore') AND observed LIKE '%true%' AND {recent}")
@@ -705,8 +717,9 @@ class Mind:
     def recognise(self, request):
         """Find the kind a request belongs to, or start a new one."""
         text, best = request["text"], None
-        examples = (request["need"] or {}).get("examples") or []
-        kinds, bare = self.state.find("kind", order="seq DESC"), not U.words(text)          # with nothing but figures and signs in it, only the layout can tell
+        need = request["need"] or {}
+        examples, inner = need.get("examples") or [], need.get("inner")
+        kinds, bare = [] if inner else self.state.find("kind", order="seq DESC"), not U.words(text)          # with nothing but figures and signs in it, only the layout can tell. What a rule is asked of never tells which rule is meant
         for k in kinds:
             if k["reading"]:
                 meaning = U.Meaning.load(k["reading"])
@@ -744,8 +757,52 @@ class Mind:
             self.state.set("request", request["id"], kind=kid, meaning=meaning)
             if examples:
                 self.learn_examples(kid, examples, "worked example")
+            elif not inner and not need.get("files") and (shown := instances.cases(text)):
+                self.set_inside(request, shown)
         self.describe_need(request["id"])
         return True
+
+    # ---- work that EIC sets itself inside a request
+
+    def set_inside(self, request, shown):
+        """The request itself shows how it is done and leaves one case open. The rule behind its examples becomes a piece of work of its own, and all that EIC has for finding and testing rules goes to work on it."""
+        rid = uuid4().hex
+        self.state.add("request", id=rid, text=shown["asked"], status="open", deadline=request["deadline"], need={"examples": [list(pair) for pair in shown["examples"]], "data": None, "public": False, "within": None, "inner": request["id"]})
+        self.state.amend("request", request["id"], "need", shown={"request": rid, "examples": [list(pair) for pair in shown["examples"]], "asked": shown["asked"], "said": shown.get("said") or ""})
+        self.state.event("examples seen", request["id"], observed={"added": len(shown["examples"])})
+
+    def inside(self, request):
+        """The work inside a request that still goes on."""
+        shown = (request["need"] or {}).get("shown")
+        found = shown and self.state.get("request", shown["request"])
+        return found if found and found["status"] in ("open", "waiting") else None
+
+    def set_by_itself(self, kid):
+        """Does nobody but EIC itself wait for this kind of request?"""
+        rows = self.state.find("request", "kind=? AND status IN ('open','waiting')", (kid,))
+        return bool(rows) and all((r["need"] or {}).get("inner") for r in rows)
+
+    def let_go(self, request, gap):
+        """Nobody is asked about a piece of work that EIC has set itself. First it takes the best there is, however uncertain, and if there is nothing, the request goes on without it."""
+        with self.state.together():
+            now = self._request(request["id"])
+            if now["status"] not in ("open", "waiting"):
+                return False
+            if not now["need"].get("settle") and self.ability(now["kind"]):
+                self.state.amend("request", now["id"], "need", settle=time())
+                return True
+            self.state.set("request", now["id"], status="stopped", deadline=0, change={"missing": gap["detail"], "type": gap["type"]})
+            self.thinking.ruled(now["need"]["inner"], None, None, gap["detail"])
+        return True
+
+    def taught(self, shown, right, wrong):
+        """What turned out right for the open case is one more example of the rule behind it, and what turned out wrong rules out the rule that gave it."""
+        inner = self.state.get("request", shown["request"])
+        if inner and inner["kind"] and right is not None:
+            self.learn_examples(inner["kind"], [(shown["asked"], str(right))], "outcome", withheld=False)
+        elif inner and inner["kind"] and wrong is not None and inner["answer"] == str(wrong):
+            self.deny(inner["kind"], shown["asked"], str(wrong))
+            self.state.set("request", inner["id"], status="open", deadline=time() + 20, answer=None, confidence=None, capability=None)
 
     def facts(self, request, reading):
         """The facts of a request under a given reading, or as they were bound when it was worded differently."""
@@ -1040,10 +1097,17 @@ class Mind:
         return True
 
     def answer(self, request, text, basis, sure, capability, note):
-        """Hand over an answer, and close what was still being asked about it."""
+        """Hand over an answer, and close what was still being asked or thought about it. Whatever still runs for it only takes strength from the next request."""
         self.state.set("request", request["id"], answer=text, status="delivered", capability=capability, basis=basis, confidence=sure, outcome=None, note=note or None,
                        change={"missing": "Nothing. The answer is ready to be judged."})
         self.state.db.execute("UPDATE question SET status='answered' WHERE request=? AND status='open'", (request["id"],))
+        for w in list(self.running.values()):
+            w.over |= w.voice is not None and w.subject == request["id"]
+        if within := self.inside(self._request(request["id"])):
+            self.stop(within["id"])
+        if whole := (request["need"] or {}).get("inner"):
+            found = basis.get("standing") != "guess" and not basis.get("clash")            # the commonest result, or a rule that some examples contradict, explains nothing
+            self.thinking.ruled(whole, text if found else None, sure if found else None, basis.get("method") if found else "No rule that EIC's own search can form explains all of them.")
 
     def deliver(self, request, c, facts, out):
         """Answer if enough speaks for the answer to this very request. If not, say what is in the way.
@@ -1650,7 +1714,7 @@ class Mind:
             kid, brief = r["kind"], self.brief(r["kind"])
             c = self.ability(kid)
             leaving = 0 < (r["deadline"] or 0) - time() < PARTING   # nobody's wait should end without a word about what is missing
-            if self.thinking.covers(r) and (brief.known < 3 or not leaving):
+            if self.thinking.covers(r) and (brief.known < 3 or not leaving) or self.inside(r) and not leaving:
                 continue                        # EIC can still find out for itself
             gap = self.lacking(r, c) if c and not self.silence(r, c) else None
             if gap:
@@ -1748,6 +1812,8 @@ class Mind:
 
     def pose(self, request, gap):
         """Tell the person what is missing, unless they have stopped the request or it has been answered meanwhile."""
+        if (request["need"] or {}).get("inner"):
+            return self.let_go(request, gap)
         need = gap.get("wanted") or {}
         wanted = max(2, min(40, need.get("examples", 6))) if gap["type"] != "fault" and not need.get("inside") else 0
         about = " like this one" if need.get("similar") else " that include it" if len(need.get("about") or ()) == 1 else " that include them" if need.get("about") else ""
@@ -2004,7 +2070,7 @@ class Mind:
 
     def recent(self, count=20):
         out = []
-        for r in self.state.find("request", order="seq DESC", limit=count):
+        for r in self.state.find("request", self.state.ASKED, order="seq DESC", limit=count):
             v = self.view(r["id"])
             out.append({"id": r["id"], "text": r["text"][:2000], "answer": v["answer"][:2000] if v["answer"] is not None else None,
                         **{k: v[k] for k in ("status", "confidence", "verified", "question")}, **{k: (v["basis"] or {}).get(k) for k in ("standing", "skill")}})
@@ -2015,7 +2081,7 @@ class Mind:
         policy = s.policy() or {}
         return {"running": {"code": CODE, "workers": self.crew.size if self.crew else self.size, "study seconds": self.idle},
                 "started from": (s.memo("endowed") or {}).get("seed", NOTHING),
-                "requests": {k: s.count("request", "status=?", (k,)) for k in ("open", "waiting", "delivered", "confirmed", "refuted", "recheck", "stopped")},
+                "requests": {k: s.count("request", f"status=? AND {s.ASKED}", (k,)) for k in ("open", "waiting", "delivered", "confirmed", "refuted", "recheck", "stopped")},
                 "kinds": s.count("kind"), "examples": s.count("evidence", "valid=1"),
                 "capabilities": {k: s.count("capability", "status=?", (k,)) for k in ("qualified", "provisional", "fallible", "withdrawn", "rejected", "replaced")},
                 "shared parts": [{"name": o["name"], "what": o["phrase"], "uses": o["uses"]} for o in s.find("operation", "status='active'", order="created")],
@@ -2031,7 +2097,7 @@ class Mind:
                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
                 "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
-                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "tell apart": "finding out what made the difference between two programs", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
+                "hypothesize": "writing down the rule behind the examples as a program", "follow examples": "working it out together with some of your examples whose answers are known", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "tell apart": "finding out what made the difference between two programs", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
                 "survey": "looking at what the files hold", "set a target": "settling how the results will be measured, before there are any", "calibrate": "checking whether the measure notices results that were spoiled on purpose", "compare": "holding the results of two methods against each other", "join": "letting every case keep the best result it has had", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}

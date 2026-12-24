@@ -14,6 +14,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from bridge.eic import courses as K, experience, program as P, projects as J, target as G  # noqa: E402
+from bridge.eic.state import unfinished  # noqa: E402
 from tests import test_eic_projects as works  # noqa: E402
 from tests import test_eic_thinking as base  # noqa: E402
 
@@ -186,8 +187,44 @@ class Treating(base.Talk):
         lesson, = self.mind.state.find("insight")
         self.assertRegex(lesson["text"], r"It fell from 1\.\d to 0 with this change: The stiffness was set to 1 by hand, and now it is fitted\.")
         before = len(self.told("write"))
-        self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
+        self.speak(plan={**works.PLANNED, "deliver": works.PLANNED["deliver"][:1]})             # not the same files are wanted, so the program itself does not serve
+        self.another(asks=works.BRIEF.split(", and `answer.json`")[0] + ".")
         self.assertIn(lesson["text"], self.told("write")[before])
+
+    def another(self, k=3.75, asks=works.BRIEF):
+        """The same work with another spring."""
+        rows = "x,force\n" + "\n".join(f"{x},{k * x}" for x in range(2, 9)) + "\n"
+        return self.mind.ask(f"{asks} This one is another spring.", wait=110, files=(("spring.csv", rows.encode()),))
+
+    def test_a_program_that_did_the_same_work_before_is_tried_first(self):
+        """The spring is another one, so its stiffness is as well. Nobody writes anything new, and nobody settles anew how the results are measured."""
+        self.speak(write=works.writer(RIGHT))
+        self.mind.report(self.work()["id"], True)
+        heard = len(self.voice.heard)
+        view = self.another()
+        self.assertEqual({p for p, *_ in self.voice.heard[heard:]}, {"plan", "report"})
+        self.assertAlmostEqual(self.stiffness(view), 3.75)
+        self.assertRegex(view["basis"]["method"], r"^The program that did the same kind of work before was run on your files, as it stands\. .* They read 0, .* The person has said that its results were right in earlier work of the same kind\.$")
+        self.assertIn("it did the same work before", view["basis"]["ground"])
+
+    def test_a_program_that_somebody_called_wrong_is_not_used_again(self):
+        self.speak(write=works.writer(RIGHT))
+        rid = self.work()["id"]
+        self.mind.report(rid, False, None, "The spring does not follow this law.")
+        self.mind.follow(rid, 110)
+        heard = len(self.voice.heard)
+        self.another()
+        self.assertIn("write", {p for p, *_ in self.voice.heard[heard:]})
+
+    def test_a_program_that_stops_with_the_new_data_is_handed_to_whoever_writes_the_next(self):
+        self.speak(write=works.writer(RIGHT.replace("def fit(t):\n", "def fit(t):\n    assert len(t) == 8, 'eight rows were expected'\n")))
+        self.mind.report(self.work()["id"], True)
+        before = len(self.told("write"))
+        self.speak(write=works.writer(RIGHT))
+        self.assertAlmostEqual(self.stiffness(self.another()), 3.75)
+        heard = self.told("write")[before]
+        self.assertRegex(heard, r"This program did the same work before with other data, and did it well there\. With these data it stopped: AssertionError: eight rows were expected")
+        self.assertNotIn("Choose a simpler way", heard)
 
     def test_two_programs_that_have_nothing_in_common_are_both_shown_without_the_words_of_their_writers(self):
         """What a program says about itself is often not what it does."""
@@ -206,23 +243,25 @@ class Treating(base.Talk):
 
     def test_what_made_the_difference_is_worked_out_from_the_two_programs(self):
         """Whoever writes a program tells what it is meant to do, and that mostly fits the one that failed as well. So the two are laid side by side once nobody waits, and the lesson says what decided it."""
-        self.speak(write=works.writer(WRONG, "I have looked at everything again.\n" + RIGHT), apart="WHY: The worse one sets the stiffness by hand and never looks at the data.\n\n**LESSON:** Fit every constant to the data,\nand never set one by hand.")
+        self.speak(write=works.writer(WRONG, "I have looked at everything again.\n" + RIGHT), apart="WHY: The worse one sets the stiffness by hand and never looks at the data.\n\n**Lessons:** Fit every constant to the data,\nand never set one by hand.")
         self.work()
         self.assertEqual(self.told("apart"), [])                # whoever waits comes first
+        self.assertIn(self.project, unfinished())               # and should EIC be switched off now, it is not forgotten
         self.mind.idle = 60.0
         self.mind.awaken()
-        self.settle(lambda: "What decided it" in self.mind.state.find("insight")[0]["text"], 20)
+        self.settle(lambda: "What decided" in self.mind.state.find("insight")[0]["text"], 20)
         lesson, = self.mind.state.find("insight")
-        head, decided, *rest = lesson["text"].split("\n")
-        self.assertEqual(decided, "What decided it: Fit every constant to the data, and never set one by hand.")
-        self.assertRegex(rest[0], r"It fell from 1\.\d to 0 with this change: I have looked at everything again\.")
+        head, decided = lesson["text"].split("\n")              # and it takes the place of "I have looked at everything again."
+        self.assertRegex(decided, r"^What decided whether it read 0 or 1\.\d: Fit every constant to the data, and never set one by hand\.$")
         self.assertEqual((lesson["body"]["why"], lesson["body"]["apart"]), ("The worse one sets the stiffness by hand and never looks at the data.", []))
+        self.assertNotIn(self.project, unfinished())
         heard, = self.told("apart")
         self.assertRegex(heard, r"(?s)<changed>\s+def fit\(t\):\n-    return 1\.0\n\+    return \(t\.force \* t\.x\)\.sum\(\) / \(t\.x \*\* 2\)\.sum\(\)\n")       # one was made from the other, so a program picks out what is new
         self.assertRegex(heard, r"Before, it read 1\.\d+, and now it reads 0\.")
         before = len(self.told("write"))
         self.mind.idle = 0.0
-        self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
+        self.speak(plan={**works.PLANNED, "deliver": works.PLANNED["deliver"][:1]})             # not the same files are wanted, so the program itself does not serve
+        self.another(asks=works.BRIEF.split(", and `answer.json`")[0] + ".")
         self.assertIn(decided, self.told("write")[before])
 
     WARD = "The data directory holds measurements of 24 springs. Find for each of them how stiff it is and where it rests.\n\nHand over `found.csv` with the columns `spring`, `k`, `rest`, one row per spring."
@@ -422,7 +461,7 @@ def measure():
         self.assertRegex(self.mind.state.find("insight")[0]["text"], r"This way got to 0: Fitted by least squares\.\nThis one only got to 0\.4\d*: Set by hand\.")
         self.assertNotIn("agreement", [s["how"] for s in view["steps"]])          # what has failed is no second opinion
         self.assertIn("it measures well", view["basis"]["ground"])
-        for part in ("Measured is how far the fitted forces lie from the measured ones. 0 would be perfect, and 1 is what a plain guess gets. These results read 0.",):
+        for part in ("Measured is how far the fitted forces lie from the measured ones. The reading is a share and has no unit: 0 would be perfect, and 1 is what a plain guess gets. These results read 0.", "<program>\nimport json\nimport pandas as pd\n"):
             self.assertIn(part, self.told("report")[-1])
         self.assertGreater(view["confidence"], 0.7)
 

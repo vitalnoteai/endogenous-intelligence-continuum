@@ -14,7 +14,7 @@ from difflib import SequenceMatcher, unified_diff
 from keyword import iskeyword
 from math import exp, log
 
-from . import backwards as B, program as P, sources as Q, thoughts as T
+from . import backwards as B, instances, program as P, sources as Q, thoughts as T
 from .understand import words
 
 TRIES = 4                           # programs written for one state of the evidence before EIC goes on without a rule
@@ -96,8 +96,8 @@ def agrees(got, right):
         return False
 
 
-def write_rule(model, rows, held, before, stop, seed=0):
-    """A program for the rule behind examples, mended with the cases it gets wrong. rows and held: [(request, answer)]; it is never told about held."""
+def write_rule(model, rows, held, before, stop, seed=0, said=""):
+    """A program for the rule behind examples, mended with the cases it gets wrong. rows and held: [(request, answer)]; it is never told about held. said: what the person who shows them says about them."""
     order = sorted(rows, key=lambda r: len(r[0]))[:SHOWN]
     shown, size = [], 0
     for q, a in order:
@@ -106,7 +106,7 @@ def write_rule(model, rows, held, before, stop, seed=0):
             break
         shown.append((q, a))
     told = "\n\n".join(f"<request>\n{q}\n</request>\nRight answer: {a}" for q, a in shown)
-    talk = [{"role": "system", "content": RULE}, {"role": "user", "content": told + ("\n\nIdeas that did not work:\n" + "\n".join(f"- {b}" for b in before) if before else "")}]
+    talk = [{"role": "system", "content": RULE}, {"role": "user", "content": (f"The person who shows these cases says: {said[:1200]}\n\n" if said else "") + told + ("\n\nIdeas that did not work:\n" + "\n".join(f"- {b}" for b in before) if before else "")}]
     best = None
     for attempt in range(3):
         said = model.say(talk, None, 1200, 0.2 if not seed and not attempt else 0.7, stop, 300, seed=seed * 11 + attempt)
@@ -128,6 +128,24 @@ def write_rule(model, rows, held, before, stop, seed=0):
             break
         talk = [*talk[:2], {"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"It is right in {right} of {len(rows)} cases. It fails here:\n{wrong}\n\nFind out why, and give the whole corrected program."}]
     return best
+
+
+def written(model, shown, before, stop, seed=0):
+    """The rule behind the examples in a request, written as a program, and what it gives for the open case. Where there are more than two examples, one is kept back. A program that misses any of them says nothing, and neither does one that only lists them."""
+    rows = [tuple(pair) for pair in shown["examples"]]
+    seen, held = instances.controls(shown, seed) if len(rows) > 2 else (rows, [])
+    out = write_rule(model, seen, held, before, stop, seed, shown.get("said") or "")
+    ok, value = False, None
+    if out["right"] == out["of"] and out.get("held right") == out.get("held") and not listed(out["program"], rows):
+        ran = P.run(out["program"], "solve", [(shown["asked"],)], seconds=15)
+        ok, value = ran["values"][0] if ran["ok"] else (False, None)
+    return {**out, "answer": str(value).strip() if ok and value is not None else None}
+
+
+def listed(source, rows):
+    """Does a program hold the cases themselves in place of a rule?"""
+    held = {n.value.strip() for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+    return any(given.strip() in held for given, _ in rows if len(given.strip()) > 1)
 
 
 def as_program(formula, values):
@@ -235,27 +253,15 @@ def reflect(model, request, answer, right, how, stop, remark=None):
                      T.shape(why={"type": "string", "maxLength": 240}, lesson={"type": "string", "maxLength": 320}), 220, 0.2, stop)
 
 
-def deeds(source):
-    """A program without the remarks of its writer. They tell what it was meant to do, and that is often not what it does."""
-    try:
-        tree = ast.parse(source)
-    except (SyntaxError, ValueError):
-        return source
-    for n in ast.walk(tree):
-        if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and ast.get_docstring(n, clean=False) is not None:
-            n.body = n.body[1:] or [ast.Pass()]
-    return ast.unparse(tree)
-
-
 def told_apart(model, request, pair, stop):
     """What made one program better than another, worked out from the two of them. What whoever wrote them says of them mostly fits both. If one was made from the other, a program picks out what was changed."""
-    (good, better), (bad, worse) = ((read, deeds(source)) for read, source in (pair["better"], pair["worse"]))
+    (good, better), (bad, worse) = ((read, P.deeds(source)) for read, source in (pair["better"], pair["worse"]))
     after, before = better.split("\n"), worse.split("\n")
     grown = SequenceMatcher(None, before, after, autojunk=False).ratio() >= 0.6
     second = T.tag("changed", "\n".join(line for line in unified_diff(before, after, n=2, lineterm="") if not line.startswith(("---", "+++", "@@")))) if grown else T.tag("worse", T.shown(worse, 9000))
     said = str(model.say(T.talk({**request, "need": {}}, APART.format(both=(SAME if grown else OTHER).format(good=good, bad=bad)), T.tag("better", T.shown(better, 9000)), second), None, T.THOUGHT + 300, 0.2, stop, think=T.THOUGHT))
-    parts = dict(re.findall(r"(?ms)^[\s*#]*(WHY|LESSON)[\s*]*:[\s*]*(.*?)(?=^[\s*#]*(?:WHY|LESSON)[\s*]*:|\Z)", said))
-    if len(parts) < 2 or not all(x.strip() for x in parts.values()):
+    parts = T.headed(said, "WHY", "LESSON")
+    if len(parts) < 2 or not all(parts.values()):
         raise ValueError("nothing was named that decided it")
     return {k.lower(): T.brief(" ".join(x.split()), 500) for k, x in parts.items()}
 
@@ -364,7 +370,7 @@ class Experience:
         return len(past) == 2 and all(p["status"] == "confirmed" for p in past) or any(t["status"] == "qualified" for t in (self.fitting(past[0]) if past else ()))
 
     def proposals(self, model):
-        asked = self.mind.unsolved()
+        asked = [k for k in self.mind.unsolved() if not self.mind.set_by_itself(k)]          # what is behind the examples in a request is weighed among the other tests for that request
         quiet = self.mind.restless() and not asked and not self.mind.yielding()
         for kid in self.mind.each([*asked, *([k for k in self.recurring() if self.rule(k) is None and self.mind.ability(k) is None] if quiet else [])], str):
             rows = self.state.examples(kid)
@@ -613,7 +619,7 @@ class Experience:
     def measured(self, request, ways, gains):
         """What a piece of work has shown by its own measure. Nobody has to say how it went for that, so it is there for the next one at once. ways: [(method, reading, program)], the best first. gains: [(what was changed, the reading before, the reading after, the program before, the program after)].
         What really made the difference is worked out from the programs once nobody waits any more."""
-        said, apart, short = [], [], lambda text: T.brief(text.strip(), 400)
+        said, apart, short = [], [], lambda text: T.brief(" ".join(text.split()), 400)
         if len(ways) > 1 and ways[0][1] < 0.8 * ways[1][1]:
             said.append(f"This way got to {ways[0][1]:.2g}: {short(ways[0][0])}\nThis one only got to {ways[1][1]:.2g}: {short(ways[1][0])}")
             apart.append({"better": ways[0][1:], "worse": ways[1][1:]})
@@ -626,9 +632,11 @@ class Experience:
                            status="unproved", body={"kind": request["kind"], "how": "measured while the work was done", "apart": apart})
 
     def decided(self, n, out):
-        """What made the difference between two programs belongs to the lesson, and in front of what their writer says of them."""
-        head, *rest = n["text"].split("\n")
-        self.state.set("insight", n["id"], text="\n".join([head, f"What decided it: {out['lesson']}", *rest]), body={**n["body"], "apart": n["body"]["apart"][1:], "why": " ".join(x for x in (n["body"].get("why"), out["why"]) if x)})
+        """What made the difference between two programs takes the place of what their writer says about it."""
+        (pair, *left), (head, *rest) = n["body"]["apart"], n["text"].split("\n")
+        good, bad = (f"{pair[k][0]:.2g}" for k in ("better", "worse"))
+        rest = [x for x in rest if not x.startswith((f"This one only got to {bad}: ", f"It fell from {bad} to {good} with this change: "))]
+        self.state.set("insight", n["id"], text="\n".join([head, f"What decided whether it read {good} or {bad}: {out['lesson']}", *rest]), body={**n["body"], "apart": left, "why": " ".join(x for x in (n["body"].get("why"), out["why"]) if x)})
         return True
 
     def steady(self, sure):
@@ -696,7 +704,7 @@ class Experience:
 
     def give_way(self, served, voices):
         """Whoever asks comes first. What is only of use later stops at once and goes on when nobody waits. A mistake is thought over to the end beside a request of just its kind, since the lesson may still reach it, as long as the model has a voice left for the request. voices: how many things the model can say at the same time."""
-        kinds, beside = {r["kind"] for r in served}, 0
+        kinds, beside = {r[key] for r in served for key in ("kind", "id")}, 0
         for w in self.mind.running.values():
             if w.action in ("make tool", "try tool", "tell apart") or w.action == "hypothesize" and w.subject not in kinds:
                 w.over = True
@@ -758,7 +766,7 @@ class Experience:
             again = T.write_program(model, request, meaning, meaning.get("asks") or "what the request asks for", 0, [out["lesson"]], stop)
             out["mended"] = bool(again.get("ok") and T.alike(T.brief(again["value"]), right, options))
         elif right:
-            text, bare, _ = T.by_itself(model, request, [out["lesson"]], stop)          # the same way as the next request of the kind will be answered
+            text, bare, *_ = T.by_itself(model, request, [out["lesson"]], stop)          # the same way as the next request of the kind will be answered
             out["mended"] = bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text)))
         return out
 

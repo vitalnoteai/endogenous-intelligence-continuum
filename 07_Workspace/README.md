@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python -B -m bridge.start
 ```
 
-The first start fetches the language model once, 9.1 GB ([MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF), Apache-2.0). When it says that EIC is ready, open [http://127.0.0.1:8714](http://127.0.0.1:8714/). If you already run a language model in Ollama, LM Studio or anything else with the usual chat interface, EIC finds it by itself and fetches nothing. On four processor cores, an ordinary question takes between ten seconds and two and a half minutes, and a whole piece of research work about forty minutes. A stronger computer makes all of it faster.
+The first start fetches the language model once, 9.1 GB ([MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF), Apache-2.0). When it says that EIC is ready, open [http://127.0.0.1:8714](http://127.0.0.1:8714/). If you already run a language model in Ollama, LM Studio or anything else with the usual chat interface, EIC finds it by itself and fetches nothing. In the last practice round on four processor cores, half of the ordinary questions were answered within 49 seconds, the quickest after 15, and the slowest used up the five minutes it was given. A whole piece of research work took 78 minutes the first time, and four and a half when the same kind of work came again. A stronger computer makes all of it faster.
 
 [Other ways to connect](CONNECTIONS.md): Python, HTTP and MCP all reach the same entry, `eic.request`.
 
@@ -44,7 +44,9 @@ There is one [shared state](bridge/eic/state.py), like one chart for a patient. 
 
 One [controller](bridge/eic/mind.py) runs all the time. On every pass it looks at all steps that could be taken, for every open request, and starts those that promise most for the time they take: answer from memory, look something up, write a program and run it, use one of the older skills or a tool that EIC made itself, think it through at length, check a result, take the work apart. Only the beginning is fixed: the request is taken in, and the language model answers it. What comes after that follows from the request and from what has worked before.
 
-The language model inside EIC answers first, in its own way and without a word on how to go about it, because everything it was told about that made it worse. EIC then has to do better than that answer, or it leaves it alone.
+The language model inside EIC answers first, in its own way and without a word on how to go about it, because everything it was told about that made it worse. EIC then has to do better than that answer, or it leaves it alone. It also reads how firmly the model held the words that matter in it. Where that is loose, the answer is a guess, however certain it sounds, and EIC opens its library at once.
+
+You can also show what you want in place of saying it, with a few examples and one case left open. EIC [sees them](bridge/eic/instances.py), looks for the rule behind them itself, and tries it on every one. What the language model makes of your examples only counts if it also gets one right whose result it was not told, as a laboratory runs a sample of known content along with the patients'.
 
 A question with one right answer is settled [like a diagnosis](bridge/eic/thinking.py). Each way to an answer is a test that is wrong now and then, and EIC keeps count of how often. When two ways agree that do not share the same source of error, the answer becomes likelier. When they contradict each other, it becomes less so, and another test is ordered. EIC stops when it is certain enough, or when nothing it could still do is worth the wait, and tells you how sure it is and what that rests on. Where a mistake could hurt someone, it wants more certainty and puts the safe first step first. A text, a plan or a piece of code is tried or checked against each point of success by a step that did not write it, and written again where it falls short.
 
@@ -72,6 +74,8 @@ Each of these functions is written and tried on real values before the next one 
 Where the data hold something to measure against, EIC settles how the work will be judged before anyone begins, as vitals are taken before treatment. It writes [a program that reads one number](bridge/eic/target.py) from the data and the finished files, and takes that reading on the plainest guess first. 1 then means no better than guessing, and 0 means nothing is left to improve. That guess is also the first version, and nothing that reads worse is handed over. As soon as there are results, they are spoiled on purpose, and a measure that does not notice is laid aside. From there on EIC works towards the target, and what does not lower the reading is taken back.
 
 Work that consists of many cases is read case by case, because nobody treats the average of a ward. [Each case keeps the best result it has had](bridge/eic/cases.py), a program looks for what those have in common that have not responded, and whoever goes on is told. A good average does not end the work as long as single cases stand out of it. A change that has no effect at all has not reached the results, as a drug does nothing when the line is not in the vein. So [it is counted which ways a program takes](bridge/eic/paths.py), and what was never reached is named. What comes next is [the kind of step that has brought most for the time it takes](bridge/eic/courses.py), counted over all earlier work. When no step promises much any more, the work is handed over. What two different methods found is compared column by column, and you are told where they disagree.
+
+When the same kind of work comes again, EIC begins with the program that did it best before and reads the result with the same measure. Only if that does not read well does it look anything up or write anything new. What you have called wrong is not used again.
 
 ## What it learns
 
@@ -151,7 +155,7 @@ EIC is not for decisions about patients.
 | --- | --- |
 | [pathway](bridge/eic/pathway.py) | The one door, for people and for programs |
 | [state](bridge/eic/state.py), [mind](bridge/eic/mind.py), [field](bridge/eic/field.py) | The shared state, the controller, and the seventeen functions that steer it |
-| [thinking](bridge/eic/thinking.py), [thoughts](bridge/eic/thoughts.py) | How a request is thought through, and the single steps of it |
+| [thinking](bridge/eic/thinking.py), [thoughts](bridge/eic/thoughts.py), [instances](bridge/eic/instances.py) | How a request is thought through, the single steps of it, and the examples that a person shows in it |
 | [projects](bridge/eic/projects.py), [target](bridge/eic/target.py), [cases](bridge/eic/cases.py), [courses](bridge/eic/courses.py), [paths](bridge/eic/paths.py) | Whole pieces of work with files: how they are done, measured, read case by case, and what comes next |
 | [worlds](bridge/eic/worlds.py) | Worlds that explain nothing |
 | [model](bridge/eic/model.py), [program](bridge/eic/program.py), [sources](bridge/eic/sources.py) | The language model, the sealed room for programs, and the reference works |

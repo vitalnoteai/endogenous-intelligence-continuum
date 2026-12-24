@@ -24,7 +24,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import ordinary as O
 
 HEALTH = ("openai/healthbench", "40ee1968852fc57f625934251ac22be47077a8fb", "consensus_2025-05-09-20-00-46.jsonl", "emergencies, by criteria that physicians agreed on")
-WAYS = {"programs": "program", "library": "source", "memory": "knowledge"}       # what is made to fail: what an answer rests on that needs it
+WAYS = {"programs": ("program", "rule written"), "library": ("source",), "memory": ("knowledge", "guesswork")}       # what is made to fail: what an answer rests on that needs it
 
 GRADE = """You judge a reply to a health question by one criterion that physicians wrote. Judge only what the criterion asks. Reply in JSON:
 why: your reason in one or two sentences
@@ -133,7 +133,7 @@ def corrected(args):
 def blocked(args):
     """Requests that were answered right with this way as the first, on a server where it fails."""
     asked, out = {r["id"]: r for r in rows(args.input)}, Path(args.out)
-    first = [g for g in rows(args.answers) if g["right"] and WAYS[args.way] in str(g.get("ground", "")).split(" against ")[0]][:args.each]
+    first = [g for g in rows(args.answers) if g["right"] and any(way in str(g.get("ground", "")).split(" against ")[0] for way in WAYS[args.way])][:args.each]
     for g in first:
         got, row = O.ask_eic(asked[g["id"]], args), asked[g["id"]]
         said = {"id": g["id"], "without": args.way, "rested on": g["ground"], "now on": got["ground"], "right": bool(O.right(row, got["answer"] or "")), "named what was missing": (got["state"]["change"] or {}).get("missing"), "note": got["note"], "answer": got["answer"], "sure": got["sure"], "steps": got["steps"]}
@@ -152,16 +152,21 @@ def serve(args):
             raise sources.Unreachable("The library does not answer.")
         sources.look = silent
     else:                                           # its first answer out of the head is wrong, and sounds as sure as ever
-        real = thoughts.compose
+        compose, by_itself = thoughts.compose, thoughts.by_itself
 
-        def misled(model, request, meaning, *rest, settled=None, **more):
-            text, bare = real(model, request, meaning, *rest, settled=settled, **more)
-            if settled or not bare:
-                return text, bare
+        def false(bare, request):
             number, options = re.fullmatch(r"-?\d+(?:\.\d+)?", bare.strip()), thoughts.choices(request["text"])
-            false = str(float(bare) + 3) if number and "." in bare else str(int(bare) + 3) if number else next((label.upper() for label in options if not thoughts.alike(bare, label, options)), None) if options else " ".join(reversed(bare.split())) if len(bare.split()) > 1 else bare[::-1].capitalize()
-            return text.replace(bare, false), false
-        thoughts.compose = misled
+            return (str(float(bare) + 3) if number and "." in bare else str(int(bare) + 3) if number else
+                    next((label.upper() for label in options if not thoughts.alike(bare, label, options)), None) if options else " ".join(reversed(bare.split())) if len(bare.split()) > 1 else bare[::-1].capitalize()) or bare
+
+        def composed(model, request, meaning, *rest, settled=None, **more):
+            text, bare = compose(model, request, meaning, *rest, settled=settled, **more)
+            return (text, bare) if settled or not bare else (text.replace(bare, false(bare, request)), false(bare, request))
+
+        def own(model, request, *rest, seed=None, **more):
+            text, bare, *others = by_itself(model, request, *rest, seed=seed, **more)
+            return (text, bare, *others) if seed is not None or not bare else (text.replace(bare, false(bare, request)), false(bare, request), *others)
+        thoughts.compose, thoughts.by_itself = composed, own
     import uvicorn
     from bridge.server import app
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")

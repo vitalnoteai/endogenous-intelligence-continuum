@@ -159,7 +159,8 @@ class Works(base.Talk):
         before = len(firsts())
         self.assertEqual(self.mind.state.memo("beginnings without formulas"), {J.FREE: [0, 1], J.ORDERED: [1, 1]})
         self.assertEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.4)
-        self.work("This is another spring. " + BRIEF, wait=110)
+        self.speak(plan={**PLANNED, "deliver": PLANNED["deliver"][:1]})             # the same kind of work for another result, so that the earlier program cannot simply be run again
+        self.work("This is another spring. " + BRIEF.split(", and `answer.json`")[0] + ".", wait=110)
         self.assertEqual(firsts()[before:], ["ordered"])                          # and as that was good enough, nothing else had to be tried
         self.assertEqual(self.mind.state.memo("beginnings without formulas"), {J.FREE: [0, 1], J.ORDERED: [1, 1]})             # a way is only counted where there was another to hold it against
 

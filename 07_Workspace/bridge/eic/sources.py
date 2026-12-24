@@ -77,7 +77,8 @@ def keys(text, most=7):
 
 
 def tokens(text):
-    return [w.lower() for w in WORD.findall(text)]
+    """The words of a text in small letters. The 20th match is match 20."""
+    return [re.sub(r"^(\d+)(?:st|nd|rd|th)$", r"\1", w.lower()) for w in WORD.findall(text)]
 
 
 STATED = re.compile(r"\S\s*[=≈≅∝]\s*(?![A-Za-z]{3,}\s+[a-z]{2,}\b)\S")          # a paragraph that writes out an equation, and not only what a letter stands for
@@ -181,12 +182,68 @@ def formula(node):
     return line
 
 
+class _Table:
+    """A table while it is read. Every row becomes a line that says of each value what it is. Much of what an encyclopedia knows stands nowhere else."""
+    BESIDE = re.compile(r"navbox|metadata|mbox|sidebar|\btoc\b|succession")          # tables that lead to other pages and say nothing themselves
+
+    def __init__(self, kind=""):
+        self.facts, self.heads, self.row, self.over, self.lines, self.outer, self.about, self.now = "infobox" in kind, [], None, {}, [], [], "", None
+
+    def cell(self, text):
+        """The end of a cell. One that stretches over several rows is said again in each of them."""
+        head, wide, tall = self.now
+        if self.row is None:
+            return
+        self.reach()
+        for _ in range(wide):
+            if tall > 1:
+                self.over[len(self.row)] = [tall - 1, (head, text)]
+            self.row.append((head, text))
+
+    def reach(self):
+        while (held := self.over.get(len(self.row))) and held[0]:
+            held[0] -= 1
+            self.row.append(held[1])
+
+    def end(self):
+        """The end of a row."""
+        if self.row is None:
+            return
+        self.reach()
+        row, self.row = [*self.row], None
+        alone = list(dict.fromkeys(text for _, text in row if text))
+        if len(row) > 1 and all(head for head, _ in row) and len(alone) > 1:
+            self.heads = [text for _, text in row]
+        elif self.heads and len(row) == len(self.heads):
+            pairs = dict.fromkeys((h, text) for h, (_, text) in zip(self.heads, row) if text)
+            self.lines.append("; ".join(f"{h}: {text}" if h and h != text else text for h, text in pairs))
+        elif len(alone) > 1 and row[0][0] and not row[-1][0]:
+            self.lines.append(f"{alone[0]}: {'; '.join(alone[1:])}")
+        elif alone:
+            self.lines.append("; ".join(alone))
+
+    def told(self):
+        """The lines, those of a box of facts drawn together."""
+        lines = [line[:600] for line in self.lines if len(line) > 8 or ": " in line]
+        if not self.facts:
+            return [f"{self.about}: {line}" if self.about else line for line in lines]
+        out = []
+        for line in lines:
+            if out and len(out[-1]) + len(line) < 400:
+                out[-1] += f"; {line}"
+            else:
+                out.append(line)
+        return out
+
+
 class _Text(HTMLParser):
-    """The paragraphs of a page, each with the heading above it."""
-    ASIDE, BLOCK = ("script", "style", "table", "figure", "nav", "footer"), ("h1", "h2", "h3", "h4", "p", "li", "dd")
+    """The paragraphs of a page, each with the heading above it, and the rows of its tables."""
+    ASIDE, BLOCK = ("script", "style", "figure", "nav", "footer"), ("h1", "h2", "h3", "h4", "p", "li", "dd")
+    BARE = ("References", "External links", "See also", "Notes", "Further reading", "Bibliography", "Sources")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
+        self.tables = []                            # those that are open: a table that is read, "layout" for one that only puts things side by side, None for one that is left out
         self.skip, self.head, self.section, self.part, self.out, self.math, self.raised, self.tag, self.listed = 0, False, "", [], [], [], [], "", False
 
     def handle_starttag(self, tag, attrs):
@@ -198,9 +255,73 @@ class _Text(HTMLParser):
             self.part += [] if self.skip else ["^"]
         elif tag in self.ASIDE:
             self.skip += 1
+        elif tag == "table":
+            self.table(dict(attrs))
+        elif tag in ("tr", "td", "th", "caption") and self.tables:
+            self.within(tag, dict(attrs))
+        elif tag in self.BLOCK and self.inside():
+            self.part.append(" , " if tag == "li" else " ")
         elif tag in self.BLOCK:
             self.flush()
             self.head, self.tag = tag[0] == "h", tag
+        elif tag in ("br", "div"):
+            self.part.append(" ")
+        elif "anchor" in (dict(attrs).get("class") or "").split():          # the name of a place in the text, which its reader finds in no other way
+            self.part.append(f" {re.sub(r'(?<=[a-z])(?=[0-9])|_', ' ', dict(attrs).get('id') or '')} ")
+
+    def inside(self):
+        """The table in one of whose cells the reader is, or None."""
+        return next((t for t in reversed(self.tables) if isinstance(t, _Table) and t.now), None)
+
+    def table(self, attrs):
+        kind = attrs.get("class") or ""
+        if _Table.BESIDE.search(kind):
+            self.skip += 1
+            self.tables.append(None)
+        elif attrs.get("role") in ("none", "presentation"):
+            self.tables.append("layout")
+        else:
+            if not self.inside():
+                self.flush()
+            self.tables.append(_Table(kind))
+
+    def within(self, tag, attrs):
+        """A row or a cell begins. One that was never closed ends here."""
+        t = self.tables[-1]
+        if not isinstance(t, _Table):
+            self.part.append(" ")
+            return
+        self.closed(t)
+        if tag == "tr":
+            t.end()
+            t.row = []
+        else:
+            size = lambda name: min(60, int(attrs[name])) if (attrs.get(name) or "").isdigit() else 1
+            t.now = ("caption" if tag == "caption" else tag == "th", max(1, size("colspan")), max(1, size("rowspan")))
+            t.outer, self.part = self.part, []
+
+    def closed(self, t):
+        """The end of a cell."""
+        if t.now:
+            text, self.part = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"(?:^|(?<=[:;,]))(?:\s*,)+|(?:\s*,)+\s*$", "", " ".join("".join(self.part).split()))).strip()[:300], t.outer
+            if t.now[0] == "caption":
+                t.about = text[:120]
+            else:
+                t.cell(text)
+            t.now = None
+
+    def finished(self):
+        """The end of a table. What stands in a table within a cell belongs to that cell."""
+        t = self.tables.pop() if self.tables else "layout"
+        if t is None:
+            self.skip = max(0, self.skip - 1)
+        elif t != "layout":
+            self.closed(t)
+            t.end()
+            if self.inside():
+                self.part.append(f" {'; '.join(t.told())} ")
+            elif self.section not in self.BARE:
+                self.out += [(f"[{self.section}] " if self.section else "") + line for line in t.told()]
 
     def handle_startendtag(self, tag, attrs):
         if self.math:
@@ -219,6 +340,14 @@ class _Text(HTMLParser):
             self.skip = max(0, self.skip - (self.raised.pop() if self.raised else 0))
         elif tag in self.ASIDE:
             self.skip = max(0, self.skip - 1)
+        elif tag == "table":
+            self.finished()
+        elif tag in ("tr", "td", "th", "caption") and self.tables and isinstance(t := self.tables[-1], _Table):
+            self.closed(t)
+            if tag == "tr":
+                t.end()
+        elif tag in (*self.BLOCK, "ul", "ol") and self.inside():
+            self.part.append(" ")
         elif tag in (*self.BLOCK, "ul", "ol", "details"):
             self.flush()
             self.tag = "" if tag in ("ul", "ol") else self.tag
@@ -238,7 +367,7 @@ class _Text(HTMLParser):
             self.out[-1] += f"{'' if self.out[-1].endswith((':', ',')) else ';'} {text}"
         elif self.head:
             self.section, self.head = text or self.section, False
-        elif len(text) > 25 and self.section not in ("References", "External links", "See also", "Notes", "Further reading", "Bibliography", "Sources"):
+        elif len(text) > 25 and self.section not in self.BARE:
             self.out.append((f"[{self.section}] " if self.section else "") + text)
 
 
@@ -355,6 +484,47 @@ def look(place, query, wanted="", most=3, stated=False):
     return [{**f, "title": html.unescape(f["title"]), "place": place, "searched": query} for f in found]
 
 
+CHOICE = re.compile(r"^\s*[(\[]?(?:[A-Za-z]|\d{1,2})[)\].:]\s+\S")            # a line that offers an answer to choose
+ASKS = re.compile(r"\?[\"”)]*$|^(?:who|whom|whose|what|which|when|where|why|how|(?:in|on|at|to|from|for|by|of|with|under|about) (?:what|which|whom?|whose))\b", re.I)          # a sentence that asks something. Not everybody writes the question mark
+
+
+END = r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\b(?:Dr|St|Mr|Ms|Jr|Sr|No|Lt|Mt|Ft|vs)\.)(?<!\b(?:Mrs|Gov|Gen|Rev|Col|Sen|Rep)\.)\s+(?=[A-Z0-9“\"(\[])"           # where a sentence ends. The points in U.S. and in M. S. Subbulakshmi end none
+
+
+def asking(text, most=8):
+    """The part of a request that says what it is about: the sentences that ask something, and those before them as long as there are few words to search for. The beginning if nothing is asked."""
+    told = [s.strip() for line in text.split("\n") if line.strip() and not CHOICE.match(line) for s in re.split(END, line)]
+    last = next((i for i, s in enumerate(told) if ASKS.search(s)), None)
+    if last is None:
+        return " ".join(told[:2])[:500]
+    out = [s for s in told[last:] if ASKS.search(s)]
+    while last and len(keys(" ".join(out), 40).split()) < most:
+        last -= 1
+        out.insert(0, told[last])
+    return " ".join(out)[-500:]
+
+
+def glance(text, most=3):
+    """A quick look into the books on this machine with the words of a request as they stand. It costs a few seconds and not a word of the language model, and says whether reading there is worth the time.
+
+    pages: what was found. share: how much of what the request says stands on the best page, rare words counting most. weight: how much that is by itself, as a page that shares nothing but common words with a request says nothing about it."""
+    asked = asking(text)
+    query, words = keys(discreet(asked), 8), set(tokens(keys(asked, 40)))
+    if not query or not shelf():
+        return {"pages": [], "share": 0.0, "weight": 0.0, "query": query}
+    pages, worth = look("library", query, asked, most), rarity(words)
+    held = [sum(worth[w] for w in words & set(tokens(f"{p['title']} {p['text']}"))) for p in pages]
+    return {"pages": pages, "share": round(max(held, default=0.0) / (sum(worth.values()) or 1.0), 3), "weight": round(max(held, default=0.0), 1), "query": query}
+
+
+def rarity(words):
+    """How much each word tells: the fewer pages of the largest book hold it, the more. A word that stands nowhere counts as the rarest there is."""
+    from libzim.search import Query, Searcher
+    with _reading:
+        book = max((b for _, b in shelf()), key=lambda b: b.article_count or 0)
+        return {w: log(1 + (book.article_count or 1) / max(1, Searcher(book).search(Query().set_query(w)).get_estimated_matches())) for w in words}
+
+
 def equations(query, wanted="", most=2):
     """What a reference work writes out about an equation or a constant: pages with the paragraphs that hold it and what its letters stand for. [] if there is none, or nothing answers."""
     for place in (p for p in places() if p in ("library", "encyclopedia")):
@@ -367,7 +537,7 @@ def equations(query, wanted="", most=2):
 
 
 def sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"(\[])|\n", text) if len(s.strip()) > 20]
+    return [s.strip() for s in re.split(END + r"|\n", text) if len(s.strip()) > 20]
 
 
 def carrying(finding, answer, passages, named=-1):

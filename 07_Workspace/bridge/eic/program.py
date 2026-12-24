@@ -16,7 +16,7 @@ import sys
 from importlib.util import find_spec
 from pathlib import Path
 
-MODULES = frozenset("abc array base64 binascii bisect calendar cmath collections copy dataclasses datetime decimal enum fractions functools graphlib hashlib heapq itertools json math "
+MODULES = frozenset("abc array ast base64 binascii bisect calendar cmath collections copy dataclasses datetime decimal enum fractions functools graphlib hashlib heapq itertools json math "
                     "numbers numpy operator random re scipy statistics string struct sympy textwrap time typing unicodedata zlib zoneinfo".split())
 BARRED = frozenset("open exec eval compile input breakpoint help exit quit globals locals vars getattr setattr delattr memoryview __import__ __builtins__ __loader__ __spec__".split())
 SPARED = frozenset("__init__ __name__ __main__ __repr__ __str__ __eq__ __lt__ __le__ __gt__ __ge__ __hash__ __len__ __iter__ __next__ __getitem__ __setitem__ __contains__ __call__ __add__ __sub__ "
@@ -270,6 +270,18 @@ def drawing(home):
         place.mkdir(parents=True, exist_ok=True)
         subprocess.run([sys.executable, "-I", "-B", "-c", "import matplotlib.font_manager"], env={**os.environ, "MPLCONFIGDIR": str(place), "MPLBACKEND": "Agg"}, capture_output=True, timeout=120)
     return str(place.resolve())
+
+
+def deeds(source):
+    """A program without the remarks of its writer. They tell what it was meant to do, and that is often not what it does."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return source
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and ast.get_docstring(n, clean=False) is not None:
+            n.body = n.body[1:] or [ast.Pass()]
+    return ast.unparse(tree)
 
 
 def run(source, call=None, inputs=(), seconds=10, memory=1_500_000_000, given=None, folder=None, name="program", shared=None, asked=None):

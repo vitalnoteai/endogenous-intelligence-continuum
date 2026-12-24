@@ -59,9 +59,22 @@ def held(pieces, field):
     return round(exp(total), 4)
 
 
+def firmness(pieces, words):
+    """How firmly a model held some words of its reply where they stand for the first time: the chance of their least likely part, as a chain is no stronger than its weakest link. None if they do not stand there.
+    What is said again later only repeats what was decided there, and always sounds certain."""
+    text, at, out = "".join(t for t, _ in pieces), 0, []
+    found = re.search(rf"(?<!\w){re.escape(words)}(?!\w)", text, re.I) if words else None
+    for token, chance in pieces if found else ():
+        if at < found.end() and at + len(token) > found.start() and re.search(r"\w", token):
+            out.append(chance)
+        at += len(token)
+    return round(exp(min(out)), 4) if out else None
+
+
 class Said(str):
-    """A reply, whether it was cut off because it had grown to the length that was allowed, and whether that was because it did not come to the point."""
+    """A reply, whether it was cut off because it had grown to the length that was allowed, and whether that was because it did not come to the point. pieces: its word parts, each with the logarithm of its chance, where that was asked for."""
     cut = aimless = False
+    pieces = ()
 
 
 class Model:
@@ -72,14 +85,18 @@ class Model:
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=SILENCE), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin=""):
         """One reply. seconds: how long it may be silent once it has begun to speak. How long it may speak follows from most and from the person, who waits only so long, because a slow machine is no fault of the reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
 
+        begin: the words with which a reply starts. The model gets them as if it had written them already, so it goes on from there and does not begin with its thoughts.
         until: the words with which a reply is over, or a function that says so of what has been written so far whenever a fence of a program is among the last of it.
-        odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say."""
+        odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say. True for a text: every word part comes back with its chance."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         body = {"messages": messages, "max_tokens": most, "temperature": heat, "stream": True, "stream_options": {"include_usage": True}}
+        begin = begin if self.local and not think else ""
+        if begin:
+            body["messages"] = [*messages, {"role": "assistant", "content": begin}]
         if self.name:
             body["model"] = self.name
         if seed is not None:
@@ -103,9 +120,9 @@ class Model:
         if shape:
             reply = loads(text)
         else:
-            reply = Said(text.strip())
-            reply.cut, reply.aimless = text.cut, text.aimless
-        return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds else reply
+            reply = Said((begin + text).strip())
+            reply.cut, reply.aimless, reply.pieces = text.cut, text.aimless, pieces if odds else ()
+        return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds and shape else reply
 
     def _stream(self, body, stop, seconds, pieces, soon=None, until=None):
         while not self.room.acquire(timeout=0.2):

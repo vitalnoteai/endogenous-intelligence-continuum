@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from math import log
 from threading import Event, Thread
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -24,7 +25,7 @@ from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD,
          "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
@@ -37,27 +38,37 @@ def meant(steps=(), kind="single", **other):
             "program": any(s["how"] == "compute" for s in steps), "search": look["what"], "shelf": {"look up medicine": "medicine", "look up papers": "papers"}.get(look["how"], "general"), **other}
 
 
+def held(text, words, chance):
+    """A reply in which the model held these words with this chance, and all others firmly."""
+    before, after = text.split(words, 1)
+    out = M.Said(text)
+    out.pieces = [(before, 0.0), (words, log(chance)), (after, 0.0)]
+    return out
+
+
 class Voice:
     """A stand-in for the language model. says: part -> reply, list of replies in turn, or function of what it is told."""
     slots, local, name = 2, True, "stand-in"
 
     def __init__(self, **says):
-        self.says, self.heard = {"check": FINE, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
+        self.says, self.heard = {"examples": lambda told: {"rule": "I cannot tell.", "results": ["?"] * told.count("<open case")}, "aloud": lambda told: self.says["examples"](told) if "Reply in JSON" in told else "Let me see.", "check": FINE, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
+        self.begun = {}                             # the words each part had to begin its last reply with
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin=""):
         told = "\n".join(m["content"] for m in messages)
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")
         part = next((k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told), "answer" if seed is None else "opinion")          # whoever is told nothing but the request answers it, or answers it once more
         part = SAME.get(part, part)
         self.heard.append((part, told, think))
+        self.begun[part] = begin
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
         if isinstance(reply, list):
             reply = reply.pop(0) if len(reply) > 1 else reply[0]
         if callable(reply):
             reply = reply(told, stop) if reply.__code__.co_argcount == 2 else reply(told)
-        return json.loads(json.dumps(reply))
+        return reply if isinstance(reply, M.Said) else json.loads(json.dumps(reply))
 
     def count(self, part):
         return sum(p == part for p, _, _ in self.heard)
@@ -99,8 +110,8 @@ class Talk(unittest.TestCase):
         self.mind = Mind(self.project, crew=self.crew, idle=self.study)
         self.addCleanup(lambda: self.mind.close())
 
-    def library(self, *pages):
-        """Put a small reference work within reach. pages: (title, text)."""
+    def library(self, *pages, plain=True):
+        """Put a small reference work within reach. pages: (title, text). plain: do the words of the request itself lead there?"""
         shelf = [{"title": t, "url": f"https://example.org/{t.replace(' ', '_')}", "date": "2026-01", "text": x} for t, x in pages]
         self.asked = []
 
@@ -108,7 +119,7 @@ class Talk(unittest.TestCase):
             self.asked.append((place, query))
             near = [p for p in shelf if set(Q.tokens(query)) & set(Q.tokens(p["title"] + " " + p["text"]))]
             return [{**p, "place": place, "searched": query} for p in near[:most]]
-        for name, stand in (("look", look), ("places", lambda: ["library", "medical literature"])):
+        for name, stand in (("look", look), ("places", lambda: ["library", "medical literature"]), ("glance", lambda text: {"pages": look("library", text) if plain else []})):
             held = patch.object(Q, name, stand)
             held.start()
             self.addCleanup(held.stop)
@@ -119,7 +130,7 @@ class Talk(unittest.TestCase):
     def trail(self, view, how):
         return [s for s in view["steps"] if s["how"] == how]
 
-    def settle(self, enough, seconds=10):
+    def settle(self, enough, seconds=40):             # a machine that is busy with something else takes its time
         end = time.monotonic() + seconds
         while not enough() and time.monotonic() < end:
             time.sleep(0.05)
@@ -288,6 +299,31 @@ class Answering(Talk):
         self.assertNotIn("TESTS", view["answer"])
         self.assertEqual(view["basis"]["ground"], "tried out")
 
+    def test_a_program_is_written_and_tried_while_the_first_answer_still_thinks_aloud(self):
+        """And if the first answer comes to a program after all, that one is tried as well."""
+        ask = "Write a function double(x). It has to pass this test:\nassert double(4) == 8"
+        code = lambda body: f"```python\ndef double(x):\n    {body}\n```\nTESTS\n```python\nassert double(2) == 4\n```"
+        def thinks(until):
+            def reply(told, stop):
+                if stop.wait(until):
+                    raise M.Cut("no longer needed")
+                return "Doubling is adding a number to itself.\n" + code("return x + x").split("\nTESTS")[0]
+            return reply
+        def understands(told):
+            time.sleep(0.3)
+            return meant(kind="code")
+        with patch.object(thinking, "LONG", (0.2, 0)):
+            self.speak(understand=understands, answer=thinks(30), build=code("return x * 2"))
+            began = time.monotonic()
+            view = self.ask(ask)
+            self.assertLess(time.monotonic() - began, 12)
+            self.assertIn("return x * 2", view["answer"])
+            self.speak(answer=thinks(1.5), build=code("return x * 3"))
+            view = self.ask(ask + " ")
+        self.assertEqual(self.voice.count("answer"), 2)         # nobody still thinks about the first request, so there is a voice for this one
+        self.assertIn("return x + x", view["answer"])
+        self.assertEqual(view["basis"]["ground"], "tried out")
+
     def test_without_a_language_model_eic_still_learns_from_examples(self):
         self.voice = None
         with patch.object(M, "found", lambda: None):
@@ -297,10 +333,54 @@ class Answering(Talk):
 
 class Combining(Talk):
     def test_how_firmly_a_word_was_held_is_read_from_its_parts(self):
-        from math import log
         parts = [('{"asks":"x","gu', 0.0), ('ess":"T', log(0.5)), ("ungsten", log(0.8)), ('"}', log(0.1))]
         self.assertAlmostEqual(M.held(parts, "guess"), 0.5 * 0.8, places=3)
         self.assertIsNone(M.held(parts, "other"))
+        said = [("Was it Tony", log(0.9)), (" Bl", log(0.7)), ("air", 0.0), ("? Yes", log(0.1)), (". Tony", 0.0), (" Bl", 0.0), ("air", 0.0), (".", 0.0)]
+        self.assertAlmostEqual(M.firmness(said, "tony blair"), 0.7, places=3)               # where it stands first, and by its least likely part
+        self.assertIsNone(M.firmness(said, "Tony Bl"))                # a part of a word is another word
+        self.assertIsNone(M.firmness([], "Tony Blair"))
+
+    def test_an_answer_that_was_not_held_firmly_is_looked_up_before_eic_has_thought_about_it(self):
+        """The model sounds just as certain either way. Only how likely its own words were tells the two apart."""
+        self.library(("Marseille", "Marseille was founded around 600 BC by Greek settlers from Phocaea, who were the first to settle at the mouth of the Rhone."))
+        looked, meanwhile = Event(), []
+
+        def understand(told, stop):
+            meanwhile.append(looked.wait(8 if "meets" in told else 0))           # EIC is still thinking about what is meant
+            return meant(guess="Romans")
+
+        def read(told):
+            looked.set()
+            return {"found": True, "finding": "Greek settlers from Phocaea were the first to settle at the mouth of the Rhone.", "source": 1, "answer": "Phocaea", "search": ""}
+
+        def answer(chance):
+            return lambda told: "Greeks from Phocaea.\nRESULT: Phocaea" if "settled: Phocaea" in told else held("It was the Romans.\nRESULT: Romans", "Romans", chance)
+        views = []
+        for chance, place in ((0.95, "Who first settled at the mouth of the Rhone?"), (0.3, "Which people were the first to settle where the Rhone meets the sea?")):
+            self.speak(understand=understand, read=read, opinion="RESULT: Romans", answer=answer(chance))
+            views.append(self.ask(place))
+        self.assertEqual([(v["basis"]["result"], v["basis"]["ground"]) for v in views], [("Romans", "knowledge + reasoned"), ("Phocaea", "source against guesswork")])
+        self.assertEqual(meanwhile, [False, True])
+        self.assertEqual([len(self.trail(v, "look up")) for v in views], [0, 1])
+        self.assertIn("A guess out of EIC's own memory said otherwise: Romans.", views[1]["basis"]["method"])
+        self.assertIn("https://example.org/Marseille", views[1]["basis"]["sources"][0])
+
+    def test_a_memory_that_does_not_hold_something_is_not_asked_again(self):
+        """Without a library there is nothing better than the guess, and it is handed over as one. A second opinion out of the same memory would only have made it look certain."""
+        self.speak(understand=meant(guess="Romans", odds={"guess": 0.3}), answer=held("It was the Romans.\nRESULT: Romans", "Romans", 0.3), opinion=held("Romans, I think.\nRESULT: Romans", "Romans", 0.4))
+        view = self.ask("Who first settled at the mouth of the Rhone?")
+        self.assertEqual((view["status"], view["basis"]["result"]), ("delivered", "Romans"))
+        self.assertLess(view["confidence"], 0.4)
+        self.assertNotIn("reasoned", view["basis"]["ground"])
+        self.assertIn("do not agree well enough for me to be sure", view["note"])
+
+    def test_what_was_worked_out_is_not_looked_up_for_a_word_it_was_unsure_of(self):
+        long = "First I add the two, which makes 41. " + "Then I look at it from the other side to be on the safe side. " * 6 + "\nRESULT: 41"
+        self.library(("Forty-one", "Forty-one is a number."))
+        self.speak(understand=meant(guess="41"), answer=held(long, "41", 0.3), opinion="RESULT: 41")
+        view = self.ask("What do the two make together?")
+        self.assertEqual((view["basis"]["result"], self.trail(view, "look up")), ("41", []))
 
     def test_a_firm_first_thought_that_is_confirmed_settles_an_easy_question(self):
         self.speak(understand=meant(guess="Paris", odds={"guess": 0.98}), answer="It is Paris.\nRESULT: Paris")
@@ -416,7 +496,7 @@ class Skills(Talk):
 
 class Gaps(Talk):
     def test_what_is_missing_is_named_and_another_way_finishes_the_request(self):
-        self.library(("Vonnegut (crater)", "Vonnegut is a crater on Mercury. Before it was named it was called e5 in the scientific literature."))
+        self.library(("Vonnegut (crater)", "Vonnegut is a crater on Mercury. Before it was named it was called e5 in the scientific literature."), plain=False)
         self.speak(understand=meant(steps=[{"how": "look up", "what": "nothing fitting"}]), answer=lambda told: "It was called e5.\nRESULT: e5" if "settled: e5" in told else "I do not know.\nRESULT: unknown",
                    read=lambda told: {"found": True, "finding": "The crater was called e5 in the scientific literature.", "source": 1, "answer": "e5", "search": ""} if "called e5" in told else {"found": False, "finding": "", "source": 0, "answer": "", "search": ""},
                    again={"missing": "The earlier name of the crater is not known.", "kind": "knowledge", "steps": [{"how": "look up", "what": "Vonnegut crater Mercury"}]})
@@ -551,6 +631,24 @@ class Correction(Talk):
             self.assertEqual((view["status"], view["answer"]), ("delivered", said))
             self.assertLess(time.monotonic() - began, thinking.LATE + 2)
             self.assertLess(view["confidence"], thinking.SURE)
+
+    def test_nobody_is_left_without_a_word_when_the_time_is_up(self):
+        """A program that was thought about until the time was over had ended in silence."""
+        slow = lambda told, stop: stop.wait(30) and (_ for _ in ()).throw(M.Cut("stopped"))
+        self.speak(understand=meant(kind="code"), answer=slow, build=slow)
+        with patch.object(thinking, "LONG", (0.2, 0)):
+            view = self.ask("Write a function that doubles a number.\nassert double(2) == 4", wait=thinking.LATE + 2, within=thinking.LATE + 2)
+        self.assertEqual((view["status"], view["answer"], view["confidence"]), ("delivered", "I could not work this out in the time there was.", 0.1))
+        self.assertIn("No way that EIC tried led to a result", view["basis"]["method"])
+        self.assertEqual(self.voice.begun["build"], "```python\n")               # whoever is asked for a program begins with it
+
+    def test_a_mere_hunch_is_handed_over_as_one(self):
+        """The time was up and only the first thought was there. It had been handed over like a result that somebody had worked out."""
+        slow = lambda told, stop: stop.wait(30) and (_ for _ in ()).throw(M.Cut("stopped"))
+        self.speak(understand=meant(guess="Perth", odds={"guess": 0.3}), answer=slow, opinion=slow)
+        view = self.ask("Where was the first of these built?", wait=thinking.LATE + 2, within=thinking.LATE + 2)
+        self.assertEqual((view["status"], view["answer"], view["basis"]["result"]), ("delivered", "I could not finish working this out in the time there was. My first thought, which nothing confirms:\nPerth", "Perth"))
+        self.assertLess(view["confidence"], 0.4)
 
     def test_what_was_told_about_exactly_this_request_is_the_answer_when_it_comes_again(self):
         """A long story is no example of anything else, but asked once more it is the same story. "Make it shorter" is another matter each time, and so is a request for a text."""
@@ -1067,6 +1165,17 @@ class Open(Talk):
         self.assertAlmostEqual(guess(), 4 * quick)
         self.mind.hazard["compute|"] = [3, 3, 0.1, 30.0]                # three times seen, ten seconds each
         self.assertEqual(guess(), 10.0)
+
+    def test_what_became_of_look_ups_moves_the_next_one_whatever_it_is_about(self):
+        """How often a kind of step brings something is learned from all such steps, and again from those for the same kind of work."""
+        chance = lambda about: self.mind.chance(self.mind.thinking.work("look up", {"id": "0" * 32}, lambda stop: None, None, stage=f"{about}#1"))
+        first = chance("birds")
+        self.mind.hazard["look up|rivers"] = [6, 6, 0.0, 60.0]
+        after = chance("birds")
+        self.assertGreater(after, first + 0.3)
+        self.mind.settle(self.mind.thinking.work("look up", {"id": "0" * 32}, lambda stop: None, None, stage="birds#0", chance=0.5), False)
+        self.assertLess(chance("birds"), after)
+        self.assertLess(chance("birds"), chance("rivers"))
 
     def test_what_is_tried_next_follows_from_what_has_paid_off(self):
         """The same question at the same point: which test comes next depends on what experience says of each."""

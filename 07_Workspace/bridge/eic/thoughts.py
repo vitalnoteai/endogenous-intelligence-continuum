@@ -8,9 +8,10 @@ import json
 import re
 from datetime import date
 from itertools import zip_longest
+from random import Random
 from textwrap import dedent, indent
 
-from . import model as M, program as P, sources as Q, understand as U
+from . import instances, model as M, program as P, sources as Q, understand as U
 
 SEEN = 14000                        # letters of a request shown to the model. Programs always get all of it
 SHORT = 1500                        # letters up to which a request is shorter than what the model is told to do with it
@@ -53,6 +54,14 @@ If something has to be worked out, show the main steps in a few lines before the
 """
 
 BARE = "What is the bare result of that? Reply with nothing but the result itself, such as the name, number, date, list or label of the choice, without a sentence around it. Reply \"none\" if my request has no single right answer, and \"unknown\" if you did not know it."
+
+ALOUD = """Your part: work out the result of every <open case> in the way that the examples show.
+"""
+
+EXAMPLES = """Your part: find out what happens in every <example>, then do the same with every <open case>. Reply in JSON:
+rule: how the result comes out of what is given, so exactly that somebody else could do it. Try it on every example before you settle on it. If it fails on one, look for another
+results: the result of every open case, in the order of their numbers, written exactly as the results in the examples are, with nothing around it
+"""
 
 MEND = """Your part: write a Python function `mend(text)` that takes a finished answer to this request and returns it with the faults named under <faults> put right, by exact work on the text: adding exact words, removing or replacing signs, changing capital letters, cutting, repeating, joining, numbering. Leave everything else as it is.
 At most 15 lines. Never copy the answer or the request into the function: `text` and the variable `request` hold them. Available: the standard library for computing. If a fault can only be put right by writing new content, return the text unchanged. Reply with the function only, in one ```python block.
@@ -141,6 +150,14 @@ def shown(text, most=SEEN):
 def tag(name, body, **more):
     marks = "".join(f' {k}="{v}"' for k, v in more.items())
     return f"<{name}{marks}>\n{body}\n</{name}>"
+
+
+def headed(said, *names):
+    """{heading: what stands under it}. LESSONS, **Lesson** and lesson are the same heading as LESSON, and what stands there twice counts the first time."""
+    head, out = lambda group: rf"^[\s*#_]*{group}{'|'.join(n.removesuffix('S') for n in names)})S?[\s*_]*:[\s*_]*", {}
+    for name, body in re.findall(rf"(?ims){head('(')}(.*?)(?={head('(?:')}|\Z)", said):
+        out.setdefault(next(n for n in names if n.removesuffix("S") == name.upper()), body.strip())
+    return out
 
 
 def head(request):
@@ -558,21 +575,22 @@ def understand(model, request, ways, lessons, works, stop):
     wishes, search = set(out["wishes"]), {"medicine": "look up medicine", "papers": "look up papers"}.get(out["shelf"], "look up")
     steps = [*([(f"skill {out['skill']}", out["asks"])] if out.get("skill") else []), *([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
              *([(search if search in ways else "look up", out["search"])] if out["search"].strip() and "look up" in ways else [])]
-    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": bool(out.get("follows")) and goes_on(out["asks"], request), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
+    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": bool(out.get("follows")) and not request["need"].get("shown") and goes_on(out["asks"], request), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 
 def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0, seed=None):
     """The language model's answer in its own way: the request as the person wrote it, room to think aloud, and not a word on how to go about it. Everything it was told about that has made it worse. This is what EIC has to do better than, so it comes first.
-    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers. Returns (text, bare result, whether it was cut short)."""
+    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers.
+    Returns (text, bare result, whether it was cut short, how firmly the model held the result: None if that cannot be told, as with the label of a choice)."""
     said = [x for q, a in request.get("earlier") or () for x in ({"role": "user", "content": shown(q, 1200)}, {"role": "assistant", "content": shown(a, 1800)})]
     known = [k for k in (data(request), findings(found), taught(lessons)) if k]
     said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *([w] if (w := wrong(request)) else [])])})
-    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed)
+    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed, odds=True)
     text, bare = result_of(reply)
     if bare is None and one() and not stop.is_set():
         bare = asked_for(model, said, text, stop)
-    return text or reply, bare, bool(getattr(reply, "cut", False))
+    return text or reply, bare, bool(getattr(reply, "cut", False)), 0.0 if bare == "" else None if not bare or choices(request["text"]) else M.firmness(getattr(reply, "pieces", ()), bare)
 
 
 def asked_for(model, said, text, stop):
@@ -611,10 +629,25 @@ def mend(model, request, text, faults, stop):
 
 def opinion(model, request, found, lessons, think, stop, seed=1):
     """The same request once more, by someone who has not seen the first answer and is not told how to go about it either. think: at length, and with everything that has been found out."""
-    text, bare, cut = by_itself(model, request, lessons, stop, found=found, think=THOUGHT if think else 0, seed=seed)
+    text, bare, cut, held = by_itself(model, request, lessons, stop, found=found, think=THOUGHT if think else 0, seed=seed)
     if not bare and (made := ran(text, {"request": request["text"], "data": (request["need"] or {}).get("data")})):
         return {"text": text, "bare": None, "cut": cut, "program": made[0], "value": made[1]}
-    return {"text": text, "bare": bare, "cut": cut}
+    return {"text": text, "bare": bare, "cut": cut, "held": None if think else held}
+
+
+def by_example(model, shown, turn, stop, aloud=False):
+    """The open case of a request that shows examples, worked out together with some of those examples, whose results are not told. What comes out for these says whether the rule was understood, as a laboratory lets samples of known content run along with the patients'. aloud: thought through in free words first, which takes longer."""
+    seen, held = instances.controls(shown, turn)
+    cases = [(given, None) for given in [shown["asked"]]] + held
+    Random(turn).shuffle(cases)
+    said = [{"role": "system", "content": f"{SELF}\n\n{ALOUD if aloud else EXAMPLES}"}, {"role": "user", "content": "\n\n".join(x for x in (
+        tag("what the person says", shown["said"][:2000]) if shown.get("said") else "", *(tag("example", f"{tag('given', given)}\n{tag('result', out)}") for given, out in seen),
+        *(tag("open case", given, number=i + 1) for i, (given, _) in enumerate(cases))) if x)}]
+    if aloud:
+        said += [{"role": "assistant", "content": model.say(said, None, OWN, 0.5, stop, 240, seed=turn)}, {"role": "user", "content": EXAMPLES.split(". ", 1)[1]}]
+    out = model.say(said, shape(rule={"type": "string", "maxLength": 900}, results={"type": "array", "items": {"type": "string", "maxLength": 3000}, "minItems": len(cases), "maxItems": len(cases)}), 1500, 0.2 if not turn else 0.7, stop, seed=turn)
+    known = [(given, right, got.strip()) for (given, right), got in zip(cases, out["results"]) if right is not None]
+    return {"rule": out["rule"], "result": next(got.strip() for (_, right), got in zip(cases, out["results"]) if right is None), "controls": known, "missed": [k for k in known if "".join(k[2].split()) != "".join(k[1].split()) and not (norm(k[2]) == norm(k[1]) and not any(c.isalpha() for c in k[1]))]}
 
 
 def write_program(model, request, meaning, what, turn, lessons, stop):
@@ -636,12 +669,14 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
 
 
 def build(model, request, meaning, success, lessons, faults, stop, first=None):
-    """Code for the person, tried out on tests and mended until it passes them. first: an answer that is there already, and only has to be tried."""
+    """Code for the person, tried out on tests and mended until it passes them. first: an answer that is there already, and only has to be tried.
+
+    The reply begins with the program. Somebody thinks aloud about the same request beside it, and what a test says of a quick attempt is worth more than a second person's thoughts."""
     stated = [l.strip() for l in request["text"].split("\n") if re.match(r"\s*assert\b", l)]
     known = f"An earlier version had these faults:\n{tag('earlier answer', faults['answer'])}\n" + "\n".join(f"- {f}" for f in faults["faults"]) if faults else ""
     said, best = talk(request, BUILD, goal(meaning, success), taught(lessons), known), None
     for attempt in range(4):
-        text = first if first and stated and blocks(first) and not attempt else model.say(said, None, 2200, 0.1 if not attempt else 0.4, stop, 300, seed=attempt)
+        text = first if first and stated and blocks(first) and not attempt else model.say(said, None, 2200, 0.1 if not attempt else 0.4, stop, 300, seed=attempt, begin="```python\n", until="\nTESTS" if stated else None)
         parts = re.split(r"(?m)^[\s*#_]*TESTS?[\s*_:]*$", text, maxsplit=1)
         code, tried = code_in(parts[0]), "\n".join(blocks(parts[1])) if len(parts) > 1 else ""
         if not blocks(parts[0]) or P.vet(code) and "SyntaxError" in P.vet(code) and not stated:
@@ -655,27 +690,27 @@ def build(model, request, meaning, success, lessons, faults, stop, first=None):
     return best
 
 
-def look_up(model, request, meaning, what, places, stop):
+def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5):
     """Search, read, and search on with what was found, as long as something is missing. A finding only counts if a program finds the passage that carries it.
 
-    The books on this machine come first. The encyclopedia outside is asked for what they do not hold."""
+    The books on this machine come first. The encyclopedia outside is asked for what they do not hold. ahead: pages that the words of the request itself have led to already."""
     passages, tried, silent, told, dialogue, quotes, asked, shut = [], [], [], {}, None, [], set(), set()
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
     named = lambda w: work and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
     work = bool(request.get("files"))
     form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 600 if work else 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
-    for turn in range(5):
+    for turn in range(rounds):
         query = Q.keys(Q.discreet(" ".join(w for w in what.split() if not named(w))))
         open_ = [p for p in places if (p, query.lower()) not in asked and p not in shut]
         here = [p for p in open_ if turn or p != "encyclopedia" or "library" not in places]
-        if not query or not here:
+        fresh = [] if turn else [*ahead]
+        if (not query or not here) and not fresh:
             break
-        tried += [query.lower()] if query.lower() not in tried else []
-        fresh = []
-        for place in here:
+        tried += [query.lower()] if query and query.lower() not in tried else []
+        for place in here if query else ():
             asked.add((place, query.lower()))
             try:
-                fresh += [p for p in Q.look(place, query, f"{what} {wanted}") if p["url"] not in {q["url"] for q in passages}]
+                fresh += [p for p in Q.look(place, query, f"{what} {wanted}") if p["url"] not in {q["url"] for q in [*passages, *fresh]}]
             except Q.Unreachable as error:
                 silent.append(str(error))
                 shut.add(place)
@@ -686,11 +721,11 @@ def look_up(model, request, meaning, what, places, stop):
                 what = " ".join(query.split()[:max(2, len(query.split()) // 2)])
             continue
         first = len(passages) + 1
-        turns = [[p for p in fresh if p["place"] == place] for place in here]
-        passages += [p for row in zip_longest(*turns) for p in row if p][:3 if len(here) == 1 else 4]            # every place has its say before one speaks twice
+        turns = [[p for p in fresh if p["place"] == place and p["searched"] == words] for place, words in dict.fromkeys((p["place"], p["searched"]) for p in fresh)]
+        passages += [p for row in zip_longest(*turns) for p in row if p][:3 if len(turns) == 1 else 4]           # every place has its say before one speaks twice
         new = "\n".join(tag("source", f"{p['title']} ({p['date']})\n{p['text']}", number=i) for i, p in enumerate(passages[first - 1:], first))
         if dialogue is None:
-            dialogue = talk(request, READ_FOR_WORK if work else READ, new, f"To find out: {what}")
+            dialogue = talk(request, READ_FOR_WORK if work else READ, new, f"To find out: {what or meaning.get('asks') or ''}")
         else:
             dialogue += [{"role": "assistant", "content": json.dumps(told, ensure_ascii=False)}, {"role": "user", "content": f"{new}\n\nMore sources, found with the words: {query}. Reply again in the same JSON form, using all sources so far."}]
         told = model.say(dialogue, form, 300, 0.1, stop)

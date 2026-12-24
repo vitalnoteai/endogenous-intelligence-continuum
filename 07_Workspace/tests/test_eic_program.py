@@ -22,6 +22,9 @@ class Computing(unittest.TestCase):
         self.assertAlmostEqual(run("import numpy as np\nfrom scipy import optimize\nanswer = float(optimize.brentq(lambda x: np.cos(x) - x, 0, 1))", seconds=20)["value"], 0.7390851, 6)
         self.assertEqual(run("import sympy as sp\nx = sp.symbols('x')\nanswer = str(sp.integrate(2 * x, (x, 0, 3)))", seconds=20)["value"], "9")
 
+    def test_a_value_written_as_text_can_be_read(self):
+        self.assertEqual(run("import ast\nanswer = ast.literal_eval('[3, (1, 2)]')[0]")["value"], 3)
+
     def test_a_program_that_takes_too_long_says_where_the_time_went(self):
         slow = "def cheap(k):\n    return k + 1\n\ndef dear(k):\n    return sum(i * i for i in range(k))\n\nprint('begun')\nwhile True:\n    cheap(1)\n    dear(60000)\n"
         out = run(slow, seconds=1)
@@ -53,7 +56,8 @@ class Nothing_else(unittest.TestCase):
                            "answer = ().__class__.__base__.__subclasses__()", "import numpy as np\nanswer = np.loadtxt('/etc/hostname', dtype=str).tolist()", f"import numpy as np\nnp.save({str(spot)!r}, [1])\nanswer = 1",
                            "import json\nanswer = json.codecs.open('/etc/passwd').read()", "import random\nanswer = random._os.system('id')", "import typing\nanswer = typing.sys.modules['os'].environ",
                            "import operator, typing\nanswer = operator.attrgetter('sys.modules')(typing)['os'].listdir('/')", "import sympy\nanswer = str(sympy.sympify(\"__import__('os').listdir('/')\"))",
-                           "import sympy\nanswer = str(sympy.sympify(\"__import__('os').popen('id').read()\"))", "import numpy as np\nanswer = np.ctypeslib.ctypes.CDLL(None).getpid()"):
+                           "import sympy\nanswer = str(sympy.sympify(\"__import__('os').popen('id').read()\"))", "import numpy as np\nanswer = np.ctypeslib.ctypes.CDLL(None).getpid()",
+                           "import ast\nanswer = ast.sys.modules['os'].listdir('/')"):
                 self.refused(source)
             self.assertEqual(os.listdir(folder), [])
 

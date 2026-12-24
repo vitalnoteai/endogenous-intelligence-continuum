@@ -63,7 +63,7 @@ class Reach(unittest.TestCase):
 
     def test_every_place_has_its_say_before_one_speaks_twice(self):
         def look(place, query, wanted="", most=3):
-            return [{"title": f"{place} {i}", "url": f"https://example.org/{place}{i}", "date": "2026", "text": f"Page {i} of {place}.", "place": place} for i in (1, 2, 3)]
+            return [{"title": f"{place} {i}", "url": f"https://example.org/{place}{i}", "date": "2026", "text": f"Page {i} of {place}.", "place": place, "searched": query} for i in (1, 2, 3)]
 
         class Voice:
             def say(self, dialogue, *a, **k):
@@ -170,6 +170,19 @@ class Evidence(unittest.TestCase):
         for i, words in Q.carrying("The Liao dynasty existed between 916 and 1125.", "1125", self.PAGES):
             self.assertIn(words, self.PAGES[i]["text"])
 
+    def test_the_points_in_a_name_end_no_sentence(self):
+        text = "The book was signed by M. S. Subbulakshmi and by U.S. President Eisenhower. Dr. Adams had turned 66 that day."
+        self.assertEqual(Q.sentences(text), [text[:75], text[76:]])
+
+    def test_what_a_request_is_about_stands_in_what_it_asks(self):
+        """The story before it and the choices behind it lead a search astray."""
+        story = "A 40-year-old man comes to the emergency department. He has had a fever since Monday and a rash on both arms. "
+        self.assertEqual(Q.asking(story + "Which of the following is the most likely cause of the rash?\nA. Measles\nB. A drug\n\nEnd with a line that holds only the final answer."),
+                         "He has had a fever since Monday and a rash on both arms. Which of the following is the most likely cause of the rash?")
+        self.assertEqual(Q.asking("Who was the inventor of the Barbie Doll\n\nEnd with a line that holds only the final answer, like this: Answer: …"), "Who was the inventor of the Barbie Doll")
+        self.assertEqual(Q.asking("In what year was U.S. President Eisenhower born, and where did he grow up?"), "In what year was U.S. President Eisenhower born, and where did he grow up?")
+        self.assertEqual(Q.asking("Write a poem on the sea. It has to rhyme. Leave out ships."), "Write a poem on the sea. It has to rhyme.")
+
     def test_names_lead_the_search(self):
         self.assertIn("Kurt Vonnegut", Q.names("What was the crater on Mercury named after Kurt Vonnegut called before?"))
 
@@ -222,6 +235,34 @@ class Library(unittest.TestCase):
         with patch.dict(os.environ, {"EIC_LIBRARY": self.folder.name}):
             self.assertEqual(Q.look("library", "Hodges metres mountain Alps", "How high is it?")[0]["title"], "Mont Blanc")
             self.assertEqual(Q.look("library", "Aconcagua Hodges nonsense", "What is it?")[0]["title"], "Aconcagua")
+
+
+class Tables(unittest.TestCase):
+    """Much of what an encyclopedia knows stands only in a table or in the box of facts beside the text."""
+    read = staticmethod(lambda page: Formulas.read(page))
+
+    def test_every_value_in_a_row_says_what_it_is(self):
+        out = self.read("<h2>Grades</h2><table class='wikitable'><caption>Strength of the acid</caption><tr><th>Share</th><th>Density</th><th>Name</th></tr>"
+                        "<tr><td rowspan='2'>29–32%</td><td>1.25</td><td>battery acid<sup class='reference'>[4]</sup></td></tr><tr><td>1.28</td><td><ul><li>filling acid</li><li>old acid</li></ul></td></tr></table><p>The strongest one is sold in drums of steel.</p>")
+        self.assertEqual(out, ["[Grades] Strength of the acid: Share: 29–32%; Density: 1.25; Name: battery acid", "[Grades] Strength of the acid: Share: 29–32%; Density: 1.28; Name: filling acid, old acid",
+                               "[Grades] The strongest one is sold in drums of steel."])
+
+    def test_a_box_of_facts_is_drawn_together(self):
+        self.assertEqual(self.read("<h1>Barbie</h1><table class='infobox'><tr><th colspan='2'>Barbie</th></tr><tr><th>Type</th><td>Fashion doll</td></tr><tr><th>Invented by</th><td><a>Ruth Handler</a></td></tr></table>"),
+                         ["[Barbie] Type: Fashion doll; Invented by: Ruth Handler"])
+
+    def test_a_table_that_only_puts_things_side_by_side_is_read_as_text(self):
+        """And the name of a place on the page is said, as nobody finds it in another way."""
+        out = self.read("<h2>Matches</h2><div><table role='none'><tr><td><span class='anchor' id='match20'></span> 22 April</td></tr></table><table role='none'><tr><td>Chennai won by 27 runs<br>M Chinnaswamy Stadium, Bangalore</td></tr></table></div><hr><p>Rain fell on the day before.</p>")
+        self.assertEqual(out[0], "[Matches] match 20 22 April Chennai won by 27 runs M Chinnaswamy Stadium, Bangalore")
+
+    def test_a_table_that_only_leads_to_other_pages_is_left_out(self):
+        self.assertEqual(self.read("<p>The river is long and it flows to the east.</p><table class='navbox'><tr><td>Other rivers of the same country</td></tr></table><p>It floods the land in every spring.</p>"),
+                         ["The river is long and it flows to the east.", "It floods the land in every spring."])
+
+    def test_a_table_within_a_cell_belongs_to_the_cell(self):
+        out = self.read("<table class='infobox'><tr><th>Career</th><td><table><tr><th>Team</th><td>Chennai</td></tr><tr><th>Runs</th><td>62</td></tr></table></td></tr><tr><th>Born</th><td>1986</td></tr></table>")
+        self.assertEqual(out, ["Career: Team: Chennai; Runs: 62; Born: 1986"])
 
 
 class Formulas(unittest.TestCase):
@@ -305,6 +346,13 @@ class Speaking(unittest.TestCase):
         with self.assertRaises(M.Silent):
             model.say("Say something.")
         self.assertEqual(len(asked), 4)             # without any thought before it, nothing is gained by asking again
+        REPLIES[-1].append({"delta": {"content": "x = 1"}})
+        self.assertEqual(model.say("Write a program.", begin="```python\n"), "```python\nx = 1")                 # it goes on from what it seems to have written already
+        self.assertEqual(asked[-1]["messages"], [{"role": "user", "content": "Write a program."}, {"role": "assistant", "content": "```python\n"}])
+        REPLIES[-1][:] = [{"delta": {"content": x}, "logprobs": {"content": [{"token": x, "logprob": at}]}} for x, at in (("It was ", 0.0), ("Lin", -1.6), ("d", 0.0), (".", 0.0))]
+        told = model.say("Who was it?", odds=True)                      # with a text, every word part comes back with its chance
+        self.assertEqual((told, asked[-1]["logprobs"], [x for x, _ in told.pieces]), ("It was Lind.", True, ["It was ", "Lin", "d", "."]))
+        self.assertAlmostEqual(M.firmness(told.pieces, "Lind"), 0.2, 2)
 
     def test_words_arrive_and_can_be_cut_off(self):
         import json
