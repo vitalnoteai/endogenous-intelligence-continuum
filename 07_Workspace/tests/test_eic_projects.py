@@ -197,6 +197,18 @@ class Works(base.Talk):
         self.assertIn("`force`, `loss` depend on each other in a circle, and no function works them out together", self.told("holes"))
         self.assertIn("`settle(stiffness, x)`", next(t for p, t, _ in self.voice.heard if p == "part"))
 
+    def test_what_works_for_one_case_is_written_before_what_goes_through_many(self):
+        text = BRIEF.replace("The law is `force=stiffness*x`.", "The law is `force=stiffness*x-loss`, where `loss=0.1*force` is lost on the way.")
+        turns = {"name": "settle", "call": "settle(stiffness, x, fit)", "takes": "stiffness: number; x: number; fit: function", "gives": "force and loss", "does": "goes round until nothing changes", "rules": [3]}
+        says = parted(program(), rules=((), (4,)))
+        says["outline"]["parts"][0] |= {"takes": "t: the whole table"}
+        self.speak(**{**says, "holes": {"parts": [turns]}})
+        self.work(text)
+        first = next(t for p, t, _ in self.voice.heard if p == "part")
+        self.assertIn("write the function `settle` of this program", first)
+        self.assertIn("settle(stiffness, x)", first)
+        self.assertNotIn("settle(stiffness, x, fit)", first)
+
     def test_the_second_person_is_not_shown_what_the_first_has_written_but_has_to_keep_the_call(self):
         self.speak(**parted(program(k="t.force.sum() / t.x.sum()")))
         self.work()
@@ -668,7 +680,7 @@ class Works(base.Talk):
         names = {"esat": {"what": "Saturation vapour pressure over water", "comes": "equation", "same": "none"}, "R": {"what": "gas constant", "comes": "constant", "same": "none"}}
         made = {"parts": [part("esat", "esat(T)", []), part("close", "close(p, T)", [1, 2]), part("main", "main()", [1, 2])], "statements": {"1": "The humidity is `h=1-vpd/esat(T)`.", "2": "`cf=p/(R*T)`"}, "names": names}
         self.assertEqual([J.wanting(made, p) for p in made["parts"]], [["Saturation vapour pressure over water equation"], ["gas constant"], []])
-        self.assertIn("- esat: Saturation vapour pressure over water, which `esat(T)` works out", J.ruled(made, made["parts"][1]))
+        self.assertIn("- esat: Saturation vapour pressure over water, which `esat(T)` works out", J.ruled(made, made["parts"][1], {}))
         made["parts"][0] |= {"name": "saturation_vapor_pressure", "call": "saturation_vapor_pressure(T)"}
         self.assertEqual([len(J.wanting(made, p)) for p in made["parts"]], [1, 1, 0])
         del made["parts"][0]                        # nobody is there for it, so whoever needs it looks it up

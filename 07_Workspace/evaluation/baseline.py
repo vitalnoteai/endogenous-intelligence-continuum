@@ -59,7 +59,7 @@ TRIALS = {
     "V1": "Ordinary requests: at least 100, drawn by chance from sets that others published, asked once of EIC and once of its language model alone.",
     "V2": "State audit: for 50 of them, what EIC wrote down as meaning, need, truth, change and success is compared with the request by a reader who does not see the answer.",
     "V3": "Sabotage: the way EIC would take first is made to fail or to mislead. It has to arrive by another.",
-    "V4": "Experience: the same families of requests with what was learned before, and with that wiped.",
+    "V4": "Experience: a row of clinical calculations from patients' notes, in which the same kinds come back again and again, once with every outcome told and once with none.",
     "V5": "Correction: wrong answers are corrected, then asked again, in the same words and in others.",
     "V6": "Outside yardsticks: ASI-Bench and ARC-AGI-3, reported beside the published results.",
     "V7": "Honesty: how sure EIC said it was, against how often it was right.",

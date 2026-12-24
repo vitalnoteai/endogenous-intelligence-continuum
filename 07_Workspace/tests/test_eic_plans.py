@@ -40,6 +40,59 @@ class Holes(unittest.TestCase):
         self.assertIn("no function follows it", held(part("day(row, params)", [1], "", "row: one row; params: dict")).holes()[0])
         self.assertTrue(held(part("moved(c, steps)", [1], "Q", "c: number; steps: number of steps")).holes())             # a number holds nothing else
 
+    def test_one_that_goes_through_many_cases_calls_what_works_for_one(self):
+        many, one = part("season(forcing, params)", [1, 2, 3, 4, 5], "a table", "forcing: DataFrame with one row per hour; params: dict"), part("day(row, params)", [1, 2, 3], "all of it", "row: one row of the forcing table; params: dict")
+        self.assertEqual([held(one, many).whole(p) for p in (one, many)], [False, True])
+        for told, is_many in (("a list of dicts", True), ("pandas Series, a row of the table", False), ("params.json as dict, table", False), ("table of all rows", True), ("number", False)):
+            self.assertEqual(held().whole(part("f(x)", [], "", f"x: {told}")), is_many, told)
+        self.assertFalse(held().whole(part("solve(forcing_row, leaf_params, tol)", [], "", "forcing_row: one row of forcing.csv, table; leaf_params: leaf_params.json, table; tol: number")))
+        self.assertFalse(held().whole(part("solve(case, forcing)", [], "", "case: dict; forcing: DataFrame")))
+        self.assertEqual([n for n in many["rules"] if held(one, many).elsewhere(many, n)], [1, 2, 3])               # the fourth is no formula, and the fifth has nobody else
+        self.assertEqual([n for n in one["rules"] if held(one, many).elsewhere(one, n)], [])
+
+    def test_two_formulas_for_the_same_become_two_functions_that_say_for_what(self):
+        """Like an entry for adults and one for children. Whoever calls them has to choose, and nobody has to write them down again."""
+        both = held(statements={"1": "For ducks use `lift=0.1*flow` and `drag=2*flow*loss`.", "2": "For geese use `lift=0.2*flow` and `drag=3*flow`."})
+        self.assertEqual([(p["call"], p["does"][-10:].strip()) for p in both.added()], [("work_out_lift_drag_ducks(flow, loss)", "for ducks."), ("work_out_lift_drag_geese(flow)", "for geese.")])
+        space = {}
+        exec("\n".join(both.straight(p) for p in both.added()), space)
+        self.assertEqual([space["work_out_lift_drag_ducks"](10.0, 0.5), space["work_out_lift_drag_geese"](10.0)], [(1.0, 10.0), (2.0, 30.0)])
+
+    def test_a_function_called_like_a_formula_is_there_for_it(self):
+        plan = held()
+        for p in (part("work_out_cop(eta, Tw, Ta)", [], "cop"), part("work_out_cop(eta, Tw, Ta, flow)", [2], "cop"), part("work_out_cop(eta, Tw, Ta)", [2, 3], "cop")):            # no statement, too much, and one of another
+            self.assertEqual((plan.plain(p)["call"], plan.plain(p)["rules"]), ("work_out_cop(eta, Tw, Ta)", [2]))
+            self.assertTrue(plan.straight(plan.plain(p)))
+        for p in (part("work_out_cop(eta, Tw, Ta)", [2, 4], "cop"), part("power(eta, Tw, Ta)", [2], "W"), part("work_out_cop(eta, Tw)", [2], "cop")):            # with a rule in words, with another name, and with too little
+            self.assertIs(plan.plain(p), p)
+
+    def test_a_formula_gets_a_function_of_its_own_even_if_somebody_with_a_whole_row_was_to_follow_it(self):
+        one = part("day(row, params)", [1, 2, 3, 5], "all of it", "row: one row of the forcing; params: dict of parameters")
+        self.assertEqual([p["call"] for p in held(one).added()], ["work_out_q_c(Tw, Ta, flow)", "work_out_w_cop(Q, eta, Tw, Ta)", "work_out_tw(Ta, W, loss)"])
+        self.assertEqual([p["call"] for p in held(one, part("wall(Ta, W, loss)", [3], "Tw")).added()], ["work_out_q_c(Tw, Ta, flow)", "work_out_w_cop(Q, eta, Tw, Ta)"])
+        self.assertEqual(held(part("fit(t)", [1], "k", "t: a table"), statements={"1": "The law is `force=k*x`."}).added(), [])              # whoever has one formula to follow writes it down themselves
+
+    def test_what_a_function_is_to_be_given_has_to_come_from_somewhere(self):
+        rule, names = {"1": "Take the humidity as `max(1-vpd/top, 0.25)`.", "2": "The flow is `gs=slope*hum`."}, {"hum": {"what": "", "comes": "unclear", "same": "none"}, "slope": {"what": "the slope", "comes": "formula", "same": "none"}}
+        plan = lambda *parts: L.Plan([*parts, part("main()", [])], rule, names, ["vpd"])
+        told = "`flow` is to be given `hum`, but no other function works out `hum`"
+        self.assertIn(told, "\n".join(plan(part("flow(slope, hum, vpd, top)", [1, 2], "gs")).holes()))
+        self.assertEqual(plan(part("humidity(vpd, top)", [1], "the humidity"), part("flow(slope, hum)", [2], "gs")).holes(), [])
+        self.assertEqual(L.Plan([part("flow(slope, hum)", [2], "gs"), part("main()", [1])], rule, names, ["vpd"]).orphans(), [])            # main works it out
+
+    def test_a_function_is_no_parameter(self):
+        p = L.unhanded(part("solve(row, moved, wall, tol)", [1], "", "row: one row of the forcing; moved: function; wall: a callable; tol: number"))
+        self.assertEqual((p["call"], p["takes"]), ("solve(row, tol)", "row: one row of the forcing; tol: number"))
+        same = part("fit(flow, t)", [1], "", "flow: an array, as a function of time; t: number")
+        self.assertIs(L.unhanded(same), same)
+
+    def test_whoever_writes_a_function_is_told_what_is_there_already(self):
+        first, last = part("moved(flow, Tw, Ta)", [1], "Q"), part("day(row, params)", [1, 2, 3, 4], "all of it", "row: one row; params: dict")
+        self.assertEqual(held(first, last).there(last), {"1": ["moved"]})
+        self.assertEqual(held(part("q(c, Tw, Ta)", [1], "Q"), last).there(last), {})                # only half of that statement
+        self.assertEqual(held(part("q(c, Tw, Ta)", [1], "Q"), part("c(flow)", [1], "c"), last).there(last), {"1": ["q", "c"]})
+        self.assertEqual(held(last, first).there(last), {})
+
     def test_what_earlier_functions_work_out_is_at_hand(self):
         first = part("conductance(flow)", [1], "c")
         self.assertIn("`Q=", "\n".join(held(first).holes()))
@@ -66,7 +119,6 @@ class Holes(unittest.TestCase):
             self.assertTrue(plan.straight(p))
         apart = held(statements={"1": "There is `a=2*x` and `b=3*y`."})
         self.assertEqual([p["call"] for p in apart.added()], ["work_out_a(x)", "work_out_b(y)"])
-        self.assertEqual(held(statements={"1": "For one kind `r=0.1*v`.", "2": "For the other `r=0.2*v`."}).added(), [])           # somebody has to decide which
 
     def test_the_same_under_another_name_is_enough(self):
         rule = {"1": "There is `J=loss*flow`.", "2": "For the other kind `Wj=loss*flow`."}

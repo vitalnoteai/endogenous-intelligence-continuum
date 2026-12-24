@@ -291,7 +291,7 @@ Reply in JSON: places: one entry for every one of them. statement: its number. f
 
 HOLES = """Your part: a program has held this plan against the request. This is what the plan does not do yet:
 {holes}
-Reply in JSON: parts: the functions that are missing for that, one to four, in the order in which they are needed. They can call the others and each other. A function that only has to be given more stands there once more, under its own name and with everything that it needs. For each one
+Reply in JSON: parts: the functions that are missing for that, one to four, in the order in which they are needed. They can call the others and each other. A function that only has to be given more stands there once more, under its own name and with everything that it needs. All others stay as they are and are not repeated. For each one
   call: its name with the names of its parameters, such as f(a, b). Whatever stands in its formulas is a parameter, a constant that the request names, or worked out by a function that it calls
   takes: what each parameter is, with its unit and whether it is a number, an array or a table, in at most thirty words
   gives: what it returns, in the same way
@@ -1112,7 +1112,9 @@ def filled(model, r, plan, method, parts, held, names, stop):
     columns = fields(r.get("files") or ())
     for left in (2, 1, 0):
         seen = L.Plan(list(parts.values()), held, names, columns)
-        parts = {q["name"]: q for p in parts.values() for q in [L.renamed(p, seen.used)]}
+        parts = {q["name"]: q for p in parts.values() for q in [L.renamed(L.unhanded(p), seen.used)]}
+        seen = L.Plan(list(parts.values()), held, names, columns)
+        parts = {name: p if name == "main" else seen.plain(p) for name, p in parts.items()}
         seen = L.Plan(list(parts.values()), held, names, columns)
         if moved := seen.moved():                   # a slip in the number of a statement
             for p in parts.values():
@@ -1123,10 +1125,14 @@ def filled(model, r, plan, method, parts, held, names, stop):
         if own := seen.added():                     # what a program can take over from the request is there at once
             parts = {**{p["name"]: p for p in own}, **parts}
             seen = L.Plan(list(parts.values()), held, names, columns)
+        for p in parts.values():                    # whoever goes through many cases calls what works for one
+            if p["name"] != "main" and seen.whole(p):
+                p["rules"] = [n for n in p["rules"] if not seen.elsewhere(p, n)]
+        seen = L.Plan(list(parts.values()), held, names, columns)
         holes = seen.holes()
         if not holes or not left:
             parts["main"]["rules"] += [n for n in dict.fromkeys(int(row.statement) for row, _, _ in seen.short()) if n not in parts["main"]["rules"]]          # what is still open is for the one that has everything
-            return dict(sorted(parts.items(), key=lambda i: i[0] == "main" or not seen.straight(i[1])))              # what needs nobody to write it comes first, so that all others can call it
+            return dict(sorted(parts.items(), key=lambda i: 3 if i[0] == "main" else 2 if seen.whole(i[1]) else 0 if seen.straight(i[1]) else 1))              # what needs nobody to write it comes first, and what goes through many cases last, so that it can call the others
         told = put(r, HOLES.format(holes="\n".join(holes)), goals(plan), T.tag("names", explained(names)) if names else "", T.tag("program", drawn({"method": method, "parts": parts.values()})))
         new, main = named(model.say(told, T.shape(parts=function_form(4)), 2200, 0.1 if left == 2 else 0.5, stop, SPEECH)["parts"], held), parts.pop("main")
         parts = {**parts, **{name: p for name, p in new.items() if name != "main"}, "main": main}              # one that stands there again keeps its place
@@ -1176,9 +1182,11 @@ def cited(passages):
     return [T.tag("source", f"{x['title']} ({x['date']})\n{x['text']}", number=i) for i, x in enumerate(passages, 1)]
 
 
-def ruled(made, p):
-    """What a function has to follow, and what the names in it stand for."""
-    rules, names = "\n".join(f"- {made['statements'][str(n)]}" for n in p["rules"]) or "- nothing in particular", made.get("names") or {}
+def ruled(made, p, r):
+    """What a function has to follow, which of it others work out already, and what the names in it stand for."""
+    done, names = L.Plan(made["parts"], made["statements"], made.get("names"), fields(r.get("files") or ())).there(p), made.get("names") or {}
+    called = lambda who: f" ({' and '.join(f'`{x}`' for x in who)} {'work' if len(who) > 1 else 'works'} this out already, so call {'them' if len(who) > 1 else 'it'}.)" if who else ""
+    rules = "\n".join(f"- {made['statements'][str(n)]}{called(done.get(str(n)))}" for n in p["rules"]) or "- nothing in particular"
     there = [q for q in made["parts"][:[q["name"] for q in made["parts"]].index(p["name"])]] if names else []
     names = explained({n: {**x, "call": next((q["call"] for q in there if meant(q, n, x["what"])), "")} for n, x in names.items()}, rules)
     return f"{rules}\nWhat the names in it stand for:\n{names}" if names else rules
@@ -1324,7 +1332,7 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
         return {"source": source, "trial": "", "printed": "", "replies": 0, "passages": [], "sources": [], "why": "A program has taken this over from your request as it stands there."}
     main, call, passages = p["name"] == "main", taken(first["source"], p["name"]) if first else None, first["passages"] if first else referred(made, p)
     then = MAIN.format(seconds=seconds, libraries=libraries) if main else PLAIN
-    said = put(r, PART.format(name=p["name"], piece=piece({**p, "call": call or p["call"]}), rules=ruled(made, p), signature=FIXED_CALL.format(call=call) if call else "" if main else OPEN_CALL, source=FROM_SOURCE if passages else "", then=then),
+    said = put(r, PART.format(name=p["name"], piece=piece({**p, "call": call or p["call"]}), rules=ruled(made, p, r), signature=FIXED_CALL.format(call=call) if call else "" if main else OPEN_CALL, source=FROM_SOURCE if passages else "", then=then),
                goals(plan), T.taught(lessons), T.tag("program", drawn(made)), T.tag("written", "\n\n".join(before) or "nothing yet"), *cited(passages))
     say, body, trial, printed, given, values, alias = lambda text: said.append({"role": "user", "content": text}), "", "", "", set(), {}, {x["same"]: n for n, x in (made.get("names") or {}).items() if x["same"] != "none"}
     alarm, anew, order = [], {}, [q["name"] for q in made["parts"]]            # what set off the alarm, and the earlier functions that were put right because of it
@@ -1515,7 +1523,7 @@ def decided(model, r, plan, made, p, one, two, stop):
     off = [unlike(x, made, text)[0] for x in (first, second)]
     if bool(off[0]) != bool(off[1]):                # a program can tell which of them does what the request says
         return {"source": second if off[0] else first, "why": f"The other one does not follow a formula of the request. {unlike_words(off[0] or off[1])[2:]}", "sources": (two if off[0] else one)["sources"]}
-    said = put(r, DECIDE.format(name=p["name"], piece=piece(p), rules=ruled(made, p), call=taken(first, p["name"]), input=seen_["input"], one=first, two=second, result_one=seen_["one"], result_two=seen_["two"]),
+    said = put(r, DECIDE.format(name=p["name"], piece=piece(p), rules=ruled(made, p, r), call=taken(first, p["name"]), input=seen_["input"], one=first, two=second, result_one=seen_["one"], result_two=seen_["two"]),
                goals(plan), T.tag("program", drawn(made)), *cited(one["passages"]))
     reply = model.say(said, None, DOUBT + 1500, 0.2, stop, SPEECH, think=DOUBT, until="\n```\n") + "\n```"
     source = T.code_in(reply)
