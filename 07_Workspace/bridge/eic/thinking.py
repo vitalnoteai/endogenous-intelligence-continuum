@@ -47,7 +47,7 @@ HOLD = 4.0                          # how many outcomes those first guesses are 
 SURE, SAFE, FAIR = 0.8, 0.9, 0.5    # certain enough to say; the same where a mistake could hurt someone; too unsure to stop looking
 ROUNDS = 3                          # times EIC looks for other ways before it says how far it got
 LATE = 8.0                          # seconds before an answer is due from which on EIC hands over what it has
-AIMLESS = 25.0                      # seconds after which a first answer to a question with one right answer has lost its way
+AIMLESS = 25.0, 300                 # seconds after which a first answer to a question with one right answer has lost its way, and word parts, for a machine that writes slowly
 WORDY = 120                         # words from which on such an answer is put more briefly before the person sees it
 PATIENCE = 2.0                      # a test that takes this many times as long as expected is called off, if there is a result that may well be right
 PRICE = 0.0012                      # how much more an answer has to be worth for each second that the person waits for it
@@ -360,13 +360,16 @@ class Thinking:
             return
         for w in mine:
             took, first = monotonic() - w.started, w.action == "compose" and w.stage == "first"
-            if first and took > AIMLESS or best and best["sure"] >= FAIR and w.action in FINDING and took > PATIENCE * max(w.seconds, 10.0):
+            if first and took > max(AIMLESS[0], AIMLESS[1] / self.pace()) or best and best["sure"] >= FAIR and w.action in FINDING and took > PATIENCE * max(w.seconds, 10.0):
                 w.over = True                       # whoever waits for a test that does not come back loses time and learns nothing
                 self.note(rid, *w.gone, "nothing", body={"error": "This took too long, so I went on without it.", "ground": "knowledge" if first else "thought" if w.action == "think" else None})
         if any(w.action in FINDING | {"compose", "reconsider"} for w in mine if not w.over):           # one test at a time, as each result decides whether the next is needed at all
             return
         if test := self.next_test(r, meaning, need, trail, mine, model):
             yield test
+            return
+        if thought and not any(f["way"] == "draft" and f["body"].get("ground") == "knowledge" for f in trail):
+            yield self.recalling(r, meaning, model)         # an answer has to be written in any case. Whoever writes it does not hear the first thought, and so checks it at no cost
             return
         if turn < (ROUNDS if self.idea(trail) or self.open(need) else 1) and (best is None or best["sure"] < FAIR):
             yield self.reconsidering(r, meaning, need, trail, model)
@@ -375,8 +378,13 @@ class Thinking:
 
     @staticmethod
     def idea(trail):
-        """Has any way come to a result, apart from a first thought?"""
-        return any(f["status"] == "found" and f["way"] != "guess" and f["body"].get("bare") for f in trail)
+        """Has any way come to a result by itself, apart from a first thought?"""
+        return any(f["status"] == "found" and f["way"] != "guess" and f["body"].get("bare") and not f["body"].get("repeats") for f in trail)
+
+    @staticmethod
+    def blank(trail):
+        """Has EIC thought about it and said that it does not know?"""
+        return any(f["way"] == "opinion" and f["status"] == "nothing" and not f["body"].get("error") for f in trail)
 
     @staticmethod
     def programs(need):
@@ -410,7 +418,7 @@ class Thinking:
         for name, _ in mechanisms.suited(r["text"], need):          # what EIC could do before is weighed like any other way, by how often it has helped
             if name not in gone and not any(w.action == "apply skill" for w in mine):
                 yield self.step(r, meaning, None, {"how": f"skill {name}", "what": meaning.get("asks") or "what the request asks for"}, model), "skill"
-        if not self.open(need) and not self.idea(trail):
+        if not self.open(need) and (not self.idea(trail) or self.blank(trail)):
             return                                  # nobody has an idea, and a fact that is not known cannot be thought up
         programs = self.programs(need)
         if (programs or self.learned("program", work) > GROUNDS["program"]) and tried["compute"] < 2 * (turn + 1):

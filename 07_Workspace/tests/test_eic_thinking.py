@@ -218,7 +218,7 @@ class Answering(Talk):
             stop.wait(20)
             raise M.Cut("called off")
         self.speak(answer=endless, opinion="RESULT: Paris", think=None)
-        with patch("bridge.eic.thinking.AIMLESS", 0.5):
+        with patch("bridge.eic.thinking.AIMLESS", (0.5, 0)):
             view = self.ask("What is the capital of France?")
         self.assertEqual(view["answer"], "It is Paris.")
         self.assertLess(view["seconds"] if "seconds" in view else 0, 15)
@@ -255,6 +255,13 @@ class Combining(Talk):
         self.speak(understand=meant(guess="Paris", odds={"guess": 0.98}), answer="It is Paris.\nRESULT: Paris")
         view = self.ask("What is the capital of France?")
         self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("opinion")), ("It is Paris.", "knowledge + sure thought", 0))
+
+    def test_a_firm_first_thought_is_never_the_last_word(self):
+        self.speak(understand=meant(guess="Lyon", odds={"guess": 0.98}), answer=lambda told: "It is Lyon.\nRESULT: Lyon" if "settled: Lyon" in told else "It is Paris.\nRESULT: Paris", opinion="RESULT: Paris")
+        with patch.object(thinking, "PRICE", 0.02):          # a slow machine, on which no further test seems to be worth its time
+            view = self.ask("Which city was the seat of the king?")
+        self.assertEqual(self.trail(view, "draft")[0]["result"], "Paris")
+        self.assertLess(view["confidence"], 0.8)
 
     def test_a_vague_first_thought_makes_eic_look_harder(self):
         looked = []
@@ -344,6 +351,16 @@ class Gaps(Talk):
                    read={"found": True, "finding": "The crater was called e5 in the scientific literature.", "source": 1, "answer": "e5", "search": ""}, check={"faults": ["It does not say the name."], "missing": "the name", "answered": False})
         self.assertEqual(self.ask("What was the crater Vonnegut called before?")["answer"], "It was called e5.")
         self.assertEqual(self.voice.count("check"), 0)
+
+    def test_a_fact_that_nobody_knows_is_not_thought_up(self):
+        self.library(("Pocket", "A pocket is a small bag that is sewn into clothing."))
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        self.speak(understand=meant(guess="milk", odds={"guess": 0.1}, steps=[{"how": "look up", "what": "note in pocket"}]), read=nothing, again={"missing": "What the note says.", "kind": "knowledge", "steps": [{"how": "look up", "what": "pocket note"}]},
+                   answer=lambda told: "I could not confirm it. Perhaps milk.\nRESULT: milk" if "The likeliest is milk" in told else "I do not know.\nRESULT: unknown", opinion="I do not know.\nRESULT: unknown")
+        view = self.ask("What is written on the note in my pocket?")
+        self.assertIn("could not confirm", view["answer"])
+        self.assertLess(view["confidence"], 0.5)
+        self.assertLessEqual(self.voice.count("opinion"), 1)            # whoever does not know it does not know it any better after thinking about it for longer
 
     def test_when_every_way_fails_it_says_so(self):
         self.speak(understand=meant(), again={"missing": "Nobody knows.", "kind": "knowledge", "steps": [{"how": "reason", "what": "think"}]},

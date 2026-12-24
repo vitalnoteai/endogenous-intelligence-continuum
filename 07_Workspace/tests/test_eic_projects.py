@@ -172,7 +172,8 @@ class Works(base.Talk):
     def test_every_function_gets_the_statements_it_has_to_follow_word_for_word(self):
         self.work()
         ruled = [t.split("word for word from the request:\n")[1].split("\nThe functions that are there")[0] for p, t, _ in self.voice.heard if p == "part"]
-        self.assertEqual(ruled[0], "- The law is `force=stiffness*x`.")
+        self.assertEqual(ruled[0].splitlines()[0], "- The law is `force=stiffness*x`.")
+        self.assertIn("- stiffness: stiffness of the spring", ruled[0])
         self.assertTrue(ruled[-1].startswith("- Hand over `fit.csv` with the columns `x`, `force`"))
 
     def test_a_rule_that_belongs_to_nobody_gets_an_owner(self):
@@ -573,8 +574,8 @@ class Works(base.Talk):
                     self.chosen[name] = told[0]["content"]
                     options = re.findall(r"(?m)^\d+\. (.*)$", told[0]["content"])
                     return {"which": next((i for i, x in enumerate(options, 1) if goes.get(name, ("something else",) * 3)[k["seed"]] in x), len(options))}
-                if J.HAVE[:60] in told[-1]["content"]:
-                    return {n: has.get(n, "") for n in form["properties"]}
+                if list(form["properties"]) == ["unit"]:
+                    return {"unit": has.get(told[-1]["content"].split("in which unit `")[1].split("`")[0], "")}
                 if "beside" in form["properties"]:                  # in which unit the formula needs it
                     name = told[0]["content"].split("formula need `")[1].split("`")[0]
                     self.needed[name] = [*self.needed.get(name, []), told[0]["content"]]
@@ -590,8 +591,7 @@ class Works(base.Talk):
         out = self.names(calls={"T": ("t_air_K - 273.15",) * 2, "m": ("m", "row['slope']"), "h_s": ("max(1 - vpd_Pa / esat(t_air_K), 0.25)", "result_1"), "vpd": ("vpd_Pa",) * 2, "A_mol": ("slope", "start"), "b0": ("0.01", "0.01"), "cs": ("cs", "p_pa")})
         self.assertEqual({n: (x["comes"], x["same"], x["what"]) for n, x in out.items() if n in ("T", "m", "cs", "h_s")}, {"T": ("files", "t_air_K", ""), "m": ("files", "slope", ""), "cs": ("files", "p_pa", ""), "h_s": ("formula", "none", "what `max(1-vpd/esat(T), 0.25)` gives")})
         self.assertIn("- m: which is slope\n", J.explained(out))
-        self.assertNotIn("A_mol", out)              # it came out in two ways, and a number is nobody's name. What is said of them afterwards is a word here
-        self.assertNotIn("b0", out)
+        self.assertEqual({out[n]["comes"] for n in ("A_mol", "b0")}, {"unclear"})              # it came out in two ways, and a number is nobody's name
         self.assertIn("def work_out_gs(m, A_mol, h_s, cs, p, b0):\n    return m*A_mol*h_s/cs*p+b0\n", self.asked.called)
         self.assertIn("result_1, which is Take the relative humidity as `max(1-vpd/esat(T), 0.25)`", self.asked.called)
         self.assertIn("- Certain already: T is t_air_K; m is slope", self.asked.heard[0])
@@ -608,6 +608,11 @@ class Works(base.Talk):
         self.assertNotIn("m", self.asked.chosen)
         self.assertIn("- A_mol: density of air or uptake of carbon, which is not certain, so go by the words of the request. No other name stands for these yet: `t_air_K`, `start`, `p_pa`, `uptake`, what `max(1-vpd/esat(T), 0.25)` gives", told)
         self.assertIn("- `gs=m*A_mol*h_s/cs*p+b0`: The conductance of the leaf.", self.asked.heard[0])
+        told = J.explained(self.names({"m": ("mass of air", "constant", "none"), "b0": ("resistance", "files", "vpd_Pa"), "A_mol": ("uptake of carbon", "formula", "h")}))
+        self.assertIn("- m: which is not certain, so go by the words of the request. No other name stands for these yet: `t_air_K`, `slope`, `start`, `p_pa`, `uptake`", told)       # no table knows this constant
+        self.assertIn("- b0: which is not certain", told)           # that column has another name in the formulas
+        self.assertIn("- A_mol: uptake of carbon, which is not certain", told)
+        self.assertEqual(self.names({"h_s": ("a word", "word", "none")})["h_s"]["comes"], "unclear")            # something is worked out with it, so it is no mere word
 
     def test_what_the_files_hold_in_another_unit_is_turned_into_what_the_formula_needs(self):
         first = {n: ("a slope or start", "word", "none") for n in "T"}
