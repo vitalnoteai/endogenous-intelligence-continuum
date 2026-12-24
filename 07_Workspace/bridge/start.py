@@ -90,7 +90,8 @@ def voice(say=print, wait=300):
         fetch(MODEL["url"], path, MODEL["bytes"], MODEL["sha256"], say)
     say("Starting the language model…")
     log = (home() / "models" / "server.log").open("w")
-    server = subprocess.Popen([program, "-m", str(path), "--host", "127.0.0.1", "--port", str(PORT), "--jinja", "-c", "32768", "-np", "2"], stdout=log, stderr=subprocess.STDOUT, start_new_session=os.name == "posix")
+    cores = os.cpu_count() or 0                     # one is left to the programs that EIC runs itself: on four cores the model writes as fast on three of them, and several times slower as soon as anything else shares its cores
+    server = subprocess.Popen([program, "-m", str(path), "--host", "127.0.0.1", "--port", str(PORT), "--jinja", "-c", "32768", "-np", "2", *(["-t", str(cores - 1)] if 2 < cores <= 8 else [])], stdout=log, stderr=subprocess.STDOUT, start_new_session=os.name == "posix")
     atexit.register(server.terminate)
     until = monotonic() + wait
     while monotonic() < until and server.poll() is None:

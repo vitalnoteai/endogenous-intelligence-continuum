@@ -7,14 +7,16 @@ import ast
 import base64
 import csv
 import json
+import re
 import sys
+import time
 import unittest
 from pathlib import Path
 
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "formulas": J.READ[:52], "names": J.NAMES[:44], "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
+base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "formulas": J.READ[:52], "names": J.NAMES[:44], "which": J.WHICH[:38], "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -75,7 +77,8 @@ def parted(source, second=None, rules=((3,), (4,)), trial=TRIAL, stiffness=("sti
         if last in ("\nIt gives:\n", "\nNow try it out."):
             return "FINE" if "gives" in last else trial
         return f"No units here.\n```python\n{parts_of(second if second and 'Others call it already' in told else source)[name]}\n```"
-    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part}
+    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part,
+            "full": lambda told: {n: {"what": f"the {n} of the spring", "unit": "N/m"} for n in re.findall(r"(?m)^- (\w+)$", told.split("would have to be measured:")[-1])}, "range": lambda told: {i: [0, 1000] for i in re.findall(r"(?m)^(\d+)\. ", told)}}
 
 
 def turns(voice):
@@ -280,19 +283,244 @@ class Works(base.Talk):
         self.assertIn("That is enough thought. Whatever is still open becomes a parameter at the end.", self.told("part", 1))
         self.assertIn("On the other hand …", self.told("part", 1))
 
+    # ---- zero and span
+
+    def test_what_every_case_left_at_zero_is_tried_with_an_ordinary_value_by_a_program(self):
+        """A gauge that reads zero correctly has not been checked yet."""
+        known, room = {"flow": {"what": "flow of air", "unit": "mol/s", "low": 0, "high": 5}, "uptake": {"what": "uptake", "unit": "umol/s", "low": 0, "high": 100}}, Path(self.mind.state.root) / "span"
+        (room / "work").mkdir(parents=True)
+        gives, trial = "def flow(uptake, row):\n    out = 3 * uptake + float(row['sun']) * 0.001\n    return out", "for sun in ('0.0', '0.0'):\n    print('flow', flow(0.0, {'sun': sun, 'rain': 0.0, 'dust': 0}))"
+        files = [["data/day.csv", "table with 9 rows and 3 columns:\n  sun: from 0 to 400, mean 100\n  rain: all 0\n  dust: text, 2 different, such as a, b", []]]
+        values, narrow = J.spanned(room, [], gives, trial, "flow", known, files)
+        self.assertEqual((values, narrow), ({"uptake": 10.0, "sun": 400.0}, "All cases are alike. dust is 0 in every case, so nothing that hangs on it has been tried. "))
+        out = J.run(room, [gives, *J.widened("flow", gives, trial, values)], "trial.py", {"text": "", "files": []}, 20)
+        self.assertEqual(out["last"].strip().split("\n")[-1], "One more case, as the first but with uptake = 10, sun = 400: out = 30.4")
+        self.assertIn("out comes out as 300.4", J.strange(out["last"].replace("30.4", "300.4"), {"out": known["flow"]})[0])
+
+    def test_lines_that_no_case_has_reached_are_named(self):
+        room = Path(self.mind.state.root) / "reach"
+        (room / "work").mkdir(parents=True)
+        gives = "def f(kind, x):\n    if kind == 'a':\n        y = 2 * x\n    elif kind == 'b':\n        y = 3 * x\n        for i in range(3):\n            y += i\n    else:\n        raise ValueError(kind)\n    return y"
+        self.assertEqual(J.spanned(room, [], gives, "print(f('a', 1.0), f('a', 2.0))", "f", {}, []), ({}, "No case has reached `y = 3 * x`. "))
+        self.assertEqual(J.spanned(room, [], gives, "print(f('a', 1.0), f('b', 2.0))", "f", {}, []), ({}, ""))
+        self.assertEqual(J.spanned(room, [], gives, "print(f('c', 1.0))", "f", {}, []), ({}, ""))              # it stops, and that is told anyway
+
+    def test_whoever_tries_out_only_one_branch_is_asked_for_the_other(self):
+        whole, asked = program(k="slope(t, 'all')").replace("def fit(t):", "def slope(t, how):\n    if how == 'all':\n        return (t.force * t.x).sum() / (t.x ** 2).sum()\n    k = t.force.iloc[0] / t.x.iloc[0]\n    if how == 'first':\n        k = k + 0 * t.x.iloc[0]\n    return k\n\ndef fit(t):"), []
+        usual = parted(whole, rules=((3,), (), (4,)))["part"]
+
+        def part(told, stop=None):
+            name, last = told.split("write the function `")[-1].split("`")[0], max(("Now try it out.", "It gives:"), key=told.rfind)
+            if name != "slope" or last not in told or "Others call it already" in told:
+                return usual(told)
+            if last == "It gives:":
+                asked.append(told)
+            how = "'first'" if last == "It gives:" and len(asked) == 1 else "'all'"
+            return "FINE" if len(asked) > 1 else f"```python\nimport pandas as pd\nt = pd.read_csv('data/spring.csv')\nprint('stiffness', slope(t, {how}))\n```"
+        self.speak(**{**parted(whole, rules=((3,), (), (4,))), "part": part})
+        self.assertEqual(self.work()["status"], "delivered")
+        self.assertIn("No case has reached `k = t.force.iloc[0] / t.x.iloc[0]`", asked[0])
+        self.assertEqual((len(asked), asked[1].count("A program has looked at what these cases cover")), (2, 1))          # it is said once
+
+    # ---- what is usual, and what sets off the alarm
+
+    def test_well_below_zero_where_nothing_below_zero_is_usual_sets_off_the_alarm_and_a_little_does_not(self):
+        known = {"uptake": {"what": "", "unit": "", "low": 0, "high": 50}, "change": {"what": "", "unit": "", "low": -5, "high": 5}}
+        self.assertEqual(list(J.beyond("uptake = -1.6, change = -4", known)), [])
+        self.assertEqual(list(J.beyond("uptake = -34, change = -4", known)), ["uptake"])
+
+    def test_a_value_far_outside_of_what_is_usual_is_pointed_out_with_its_range(self):
+        wrong, said, right = program(k="(t.force * t.x).sum() / (t.x ** 2).sum() * 1e6"), [], parts_of(program())["fit"]
+
+        def part(told, stop=None):
+            if "That is far beyond what is to be expected" in told.split("write the function ")[-1] and "`fit`" in told.split("write the function ")[-1][:8]:
+                said.append(told)
+                return f"The factor is wrong.\n```python\n{right}\n```"
+            return usual(told)
+        usual = parted(wrong, rules=((), (3, 4)))["part"]
+        self.speak(**{**parted(wrong, rules=((), (3, 4))), "part": part})
+        view = self.work()
+        self.assertEqual((view["status"], len(said)), ("delivered", 1))
+        self.assertIn("stiffness comes out as 2.5e+06, and the stiffness of the spring usually lies between 0 and 1000 N/m", said[0])
+        self.assertEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.5)
+
+    def test_what_stays_far_outside_is_told_to_the_reader_and_to_the_person(self):
+        self.speak(**parted(program(k="(t.force * t.x).sum() / (t.x ** 2).sum() * 1e6"), rules=((), (3, 4))))
+        view = self.work()
+        self.assertIn("That is far beyond what is to be expected: stiffness comes out as 2.5e+06", self.told("review"))
+        self.assertIn("stiffness comes out as 2.5e+06, and the stiffness of the spring usually lies between 0 and 1000 N/m", view["note"])
+
+    def test_the_range_is_asked_for_several_times_without_the_request_in_view(self):
+        self.speak()
+        self.work()
+        asked = [t for p, t, _ in self.voice.heard if p == "range"]
+        self.assertEqual(len(asked), 6)
+        self.assertNotIn("data/spring.csv", asked[0])
+        self.assertIn("1. the stiffness of the spring, in N/m", asked[0])
+
+    def test_what_is_handed_over_gets_a_range_as_wide_as_the_answers_lie_apart(self):
+        class Says:
+            asked, turn = [], 0
+
+            def say(self, told, form, *a, **k):
+                if "1" in form["properties"]:
+                    self.turn += 1
+                    return {"1": [[0.5, 2], [1e-6, 1e-5]][self.turn % 2], "2": [[0, 50], [-5, 60]][self.turn % 2], "3": [1, 10 ** 9 if self.turn == 4 else 30]}
+                self.asked += form["properties"]
+                return {n: {"what": n, "unit": "mol"} for n in form["properties"]}
+        says = Says()
+        plan = {"deliver": [{"file": "out.csv", "holds": "", "names": ["time", "A_sun", "A_shade", "B", "steps"], "rows": ""}], "rules": []}
+        out = J.limits(says, {"text": "The uptake is `A=min(a, b)-c`, with `c=d*e`, and the flux `B=A/d`.", "need": {}, "files": [["data/in.csv", "table with 3 rows and 1 columns:\n  time: from 0 to 2, mean 1", []]]}, plan, {}, None)
+        self.assertEqual(says.asked[:3], ["A", "B", "steps"])
+        self.assertEqual(says.turn, 6)
+        self.assertEqual({n: (x["low"], x["high"]) for n, x in out.items()}, {"A": (1e-6, 2), "B": (-5, 60), "steps": (1, 30)})
+
+    def test_an_experiment_finds_which_value_lies_behind_an_alarm(self):
+        """Nobody thinks about it: one value after the other is taken a hundred, a thousand or a million times larger or smaller."""
+        known, room = {"density": {"what": "density of air", "unit": "mol/m3", "low": 30, "high": 60}, "flow": {"what": "flow", "unit": "mol/s", "low": 0, "high": 5}}, Path(self.mind.state.root) / "room"
+        (room / "work").mkdir(parents=True)
+        held = "import csv\n\ndef constants():\n    return {'gas': 8.314e-3, 'pressure': 101325.0}"
+        gives = "def density(t, c):\n    d = c['pressure'] / (c['gas'] * t)\n    return d"
+        found = J.probed(room, [held, gives, "print('density', density(290.0, constants()), 'mol/m3')"], known, 10)
+        self.assertEqual([(i, where, factor) for i, where, _, factor, _ in found], [(0, "`8.314e-3` in `return {'gas': 8.314e-3, 'pressure': 101325.0}`", 1e3), (0, "`101325.0` in `return {'gas': 8.314e-3, 'pressure': 101325.0}`", 1e-3), (1, "`d = c['pressure'] / (c['gas'] * t)`", 1e-3), (1, "`return d`", 1e-3), (2, "`290.0` in `print('density', density(290.0, constants()), 'mol/m3')`", 1e3)])
+        said = J.suspects(found, ["`constants`", "this function", "the trial"])
+        self.assertIn("in `constants`, which is 0.008314 here: 1000 times as much", said)
+        self.assertEqual(J.probed(room, [held, gives, "print('density', 42.0)"], known, 10), [])
+
+    def test_the_experiment_reads_the_tables_that_a_whole_program_writes_and_ends_in_time(self):
+        known, room = {"rate": {"what": "rate", "unit": "1/s", "low": 1, "high": 9}}, Path(self.mind.state.root) / "room"
+        (room / "work").mkdir(parents=True)
+        source = "import pandas as pd\nstep = 4e-4\npd.DataFrame({'t': range(9), 'rate': [step * (i + 1) for i in range(9)]}).to_csv('out.csv', index=False)\nn = 12\nwhile n > 100:\n    n = n + 0.0\nprint('written')"
+        began = time.time()
+        (room / "work" / "out.csv").write_text("the results themselves")
+        found = J.probed(room, [source], {**known}, 10, True)
+        self.assertEqual((room / "work" / "out.csv").read_text(), "the results themselves")
+        self.assertEqual(found, [[0, "`step = 4e-4`", "0.0004", 1e3, []]])
+        self.assertLess(time.time() - began, 20)
+
+    def with_a_factor(self, number, repaired=None):
+        """The slip lies in a function that was finished before. repaired: how it is written anew when the alarm goes off."""
+        whole = program(k="factor() * (t.force * t.x).sum() / (t.x ** 2).sum()").replace("def fit(t):", f"def factor():\n    return {number}\n\ndef fit(t):")
+        says = parted(whole, rules=((), (3,), (4,)))
+        usual = says["part"]
+
+        def part(told, stop=None):
+            name, asked = told.split("write the function `")[-1].split("`")[0], max(("Now try it out.", "That is far beyond what is to be expected"), key=told.rfind)
+            if name == "factor" and told.rfind("Now try it out.") > told.rfind("That is not right yet"):
+                return "```python\nprint(factor())\n```"
+            if name == "fit" and "It gives:" in told and asked.startswith("That is far") and told.rfind("That is far") > told.rfind("it is no better") and "stiffness 2.5\n" not in told.split("It gives:")[-1]:
+                return f"The factor is wrong.\n```python\n{repaired}\n```"
+            return usual(told)
+        self.speak(**{**says, "part": part})
+        return self.work()
+
+    def test_a_fault_in_an_earlier_function_is_put_right_there(self):
+        view = self.with_a_factor("1e6", "def factor():\n    return 1.0")
+        self.assertEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.5)
+        self.assertIn("reply with that whole function corrected", next(t for p, t, _ in self.voice.heard if p == "part" and "That is far beyond" in t))
+        self.assertIn("Put right, because fit came out far beyond what is to be expected", str(view["steps"]))
+
+    def test_an_earlier_function_stays_as_it_is_if_the_change_puts_nothing_right(self):
+        view = self.with_a_factor("1e6", "def factor():\n    return 2e6")
+        self.assertEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.5e6)
+        self.assertIn("With this factor it is no better, so the old one stays.", "".join(t for p, t, _ in self.voice.heard if p == "part"))
+        self.assertIn("stiffness comes out as 2.5e+06", view["note"])
+
+    def test_only_what_is_far_outside_sets_off_the_alarm(self):
+        known = {"gs": {"what": "conductance", "unit": "mol", "low": 0.01, "high": 0.5}, "A": {"what": "uptake", "unit": "umol", "low": -5, "high": 50}, "R": {"what": "gas constant", "unit": "J/K", "low": 8.3, "high": 8.32}}
+        for text, names in (("gs=0.9 A=70", []), ("gs = 1358.1 mol", ["gs"]), ("R = 0.0083144598 kPa", ["R"]), ("gs = 0.0", []), ("  gs_sun: from 0 to 900, mean 300\n  A_sun: from -9 to 40, mean 12", ["gs_sun"]), ("gs: -0.2", []), ("gs: -99", ["gs"]), ("gs=1e-5", ["gs"]), ("flags = 12345", []), ("gs 1358.1 mol", ["gs"]), ("the gas constant R is needed 3 times", [])):
+            self.assertEqual([x.split()[0] for x in J.strange(text, known)], names, text)
+
+    def test_whoever_says_fine_has_finished_even_if_the_program_is_shown_again(self):
+        whole, asked = program(), []
+
+        def part(told, stop=None):
+            reply = usual(told)
+            if reply == "FINE":
+                asked.append(told)
+                return f"All of them fit.\n\nFINE.\n\n```python\n{parts_of(whole)['fit']}\n```"
+            return reply
+        usual = parted(whole)["part"]
+        self.speak(**{**parted(whole), "part": part})
+        self.assertEqual(self.work()["status"], "delivered")
+        self.assertEqual(len(asked), 1)
+
+    # ---- held against the formulas of the request
+
+    LAW = BRIEF.replace("The law is `force=stiffness*x`.", "The stiffness of a pair follows `k=0.7*force*w/x`, with a weight `w` of 1.")
+
+    def of_a_pair(self, line, better=None, second=None):
+        """A function that has to follow a formula of the request. better: what the writer makes of it when the two are shown side by side."""
+        whole = lambda k: program(k="pair(t.force.iloc[0], t.x.iloc[0], 1.0) / 0.7").replace("def fit(t):", f"def pair(force, x, w):\n    k = {k}\n    return k\n\ndef fit(t):")
+        says = parted(whole(line), second=second and whole(second), rules=((3,), (), (4,)))
+        usual, self.shown = says["part"], []
+
+        def part(told, stop=None):
+            name = told.split("write the function `")[-1].split("`")[0]
+            if name == "pair" and told.rfind("These do not give the same") > max(told.rfind("Now try it out."), told.rfind("It gives:")):
+                self.shown.append(told)
+                return f"One was missing.\n```python\n{parts_of(whole(better or line))['pair']}\n```"
+            if name == "pair" and told.rfind("Now try it out.") > told.rfind("It gives:"):
+                return "```python\nprint('k', pair(2.5, 1.0, 1.0))\n```"
+            return usual(told)
+        self.speak(**{**says, "part": part, "names": {"w": {"what": "weight of a pair", "comes": "formula", "same": "none"}}})
+        return self.work(self.LAW)
+
+    def test_a_function_that_leaves_out_a_term_of_its_formula_is_shown_both_side_by_side(self):
+        view = self.of_a_pair("0.7 * force * w / w", "0.7 * force * w / x")
+        self.assertIn("- The request says `k=0.7*force*w/x`, and here stands `k = 0.7 * force * w / w`.", self.shown[0])
+        self.assertEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.5)
+
+    def test_what_an_earlier_function_works_out_is_called_and_not_written_a_second_time(self):
+        whole = program(k="stiff(t.force.iloc[0], t.x.iloc[0], 1.0) / 0.7").replace("def fit(t):", "def pair(force, x, w):\n    k = 0.7 * force * w / x\n    return k\n\ndef stiff(force, x, w):\n    return pair(force, x, w)\n\ndef fit(t):")
+        says, told_ = parted(whole, rules=((3,), (3,), (), (4,))), []
+        usual = says["part"]
+
+        def part(told, stop=None):
+            name, last = told.split("write the function `")[-1].split("`")[0], max(("Now try it out.", "It gives:", "works out `k=0.7*force*w/x` already"), key=told.rfind)
+            if name in ("pair", "stiff") and last == "Now try it out." and last in told:
+                return f"```python\nprint('k', {name}(2.5, 1.0, 1.0))\n```"
+            if name == "stiff" and "works out `k=0.7*force*w/x` already" in told:
+                told_.append(told)
+            elif name == "stiff":
+                return "```python\ndef stiff(force, x, w):\n    k = 0.7 * force * w / x\n    return k\n```"
+            return usual(told) if last == "It gives:" or not told_ else f"```python\n{parts_of(whole)[name]}\n```"
+        self.speak(**{**says, "part": part, "names": {"w": {"what": "weight of a pair", "comes": "formula", "same": "none"}}})
+        view = self.work(self.LAW)
+        self.assertIn("`pair` works out `k=0.7*force*w/x` already.", told_[0])
+        self.assertEqual(self.made(view, "analysis.py").read_text().count("0.7 * force * w / x"), 1)
+
+    def test_who_stays_with_it_is_asked_twice_and_then_the_reader_and_the_person_are_told(self):
+        view = self.of_a_pair("0.7 * force * w / w")
+        self.assertEqual(sum("These do not give the same" in t.split("write the function")[-1] for t in self.shown[:2]), 2)
+        self.assertIn("A program has looked for the 1 formulas of the request in this program", self.told("review"))
+        self.assertIn("The request says `k=0.7*force*w/x`, and here stands `k = 0.7 * force * w / w`.", view["note"])
+
+    def test_a_program_decides_between_two_writers_if_only_one_follows_the_formula(self):
+        made = {"parts": [{"name": "pair", "rules": [1], "call": "pair(force, x, w)", "takes": "", "gives": "", "does": ""}], "statements": {"1": "It follows `k=0.7*force*w/x`."}, "names": {}}
+        one, two = ({"source": f"def pair(force, x, w):\n    k = {k}\n    return k", "sources": [], "passages": [], "differ": {"input": "", "one": "", "two": ""}} for k in ("0.7 * force / x", "0.7 * force * w / x"))
+        out = J.decided(None, {}, {}, made, made["parts"][0], one, two, None)
+        self.assertEqual(out["source"], two["source"])
+        self.assertIn("does not follow a formula of the request", out["why"])
+
     # ---- what the names in the formulas stand for
 
     TEXT = "Take the relative humidity as `max(1-vpd/esat(T), 0.25)`. Close the chain with `gs=m*A_mol*h_s/cs*p+b0`."
     HELD = [["data/air.csv", "table with 9 rows and 5 columns:\n  t_air_K: from 280 to 290\n  vpd_Pa: from 1 to 8\n  slope: all 7\n  start: all 1\n  p_pa: all 9", []]]
     READ = {"1": "This is the relative humidity at the surface.", "2": "The conductance of the leaf."}
 
-    def names(self, *replies):
+    def names(self, *replies, **goes):
         class Says:
-            heard = []
+            heard, chosen = [], {}
 
             def say(self, told, form, *a, **k):
                 if "1" in form["properties"]:
                     return Works.READ
+                if list(form["properties"]) == ["which"]:           # a choice between what is really there
+                    name = told[0]["content"].split("which of these is `")[1].split("`")[0]
+                    self.chosen[name] = told[0]["content"]
+                    options = re.findall(r"(?m)^\d+\. (.*)$", told[0]["content"])
+                    return {"which": next((i for i, x in enumerate(options, 1) if goes.get(name, ("something else",) * 3)[k["seed"]] in x), len(options))}
                 self.heard.append(told[-1]["content"])
                 given = replies[min(len(self.heard), len(replies)) - 1]
                 return {n: dict(zip(("what", "comes", "same"), given.get(n, ("a unit", "word", "none")))) for n in form["properties"]}
@@ -305,13 +533,21 @@ class Works(base.Talk):
         self.assertEqual({n: x["same"] for n, x in out.items() if n in first}, {"T": "t_air_K", "m": "slope", "b0": "start", "A_mol": "none", "cs": "none"})
         told = J.explained(out)
         self.assertIn("- m: slope, which is slope", told)
+        self.assertIn("1. Take the relative humidity as `max(1-vpd/esat(T), 0.25)`\n2. p_pa\n3. h\n4. something else", self.asked.chosen["A_mol"])             # what is open becomes a choice between what is really there
+        self.assertNotIn("m", self.asked.chosen)
         self.assertIn("- A_mol: density of air or uptake of carbon, which is not certain, so go by the words of the request", told)
         self.assertIn("- `gs=m*A_mol*h_s/cs*p+b0`: The conductance of the leaf.", self.asked.heard[0])
 
-    def test_a_result_without_a_name_goes_to_the_name_that_was_read_as_just_that(self):
-        out = self.names({"h_s": ("Relative humidity at the surface", "formula", "vpd_Pa"), "m": ("slope", "formula", "slope")})
-        self.assertIn("- h_s: Relative humidity at the surface, what `max(1-vpd/esat(T), 0.25)` gives, the request says how it is worked out", J.explained(out))
-        self.assertEqual(out["m"]["same"], "slope")
+    def test_a_result_without_a_name_goes_to_a_name_that_nobody_explains_if_most_say_so(self):
+        first = {"h_s": ("a factor of the slope", "formula", "none"), "m": ("slope", "formula", "slope"), "cs": ("surface pressure", "formula", "none")}
+        out = self.names(first, h_s=("something else", "max(1", "max(1"), cs=("max(1", "something else", "something else"))
+        self.assertIn("- h_s: what `max(1-vpd/esat(T), 0.25)` gives, the request says how it is worked out", J.explained(out))
+        self.assertIn("Take the relative humidity as `max(1-vpd/esat(T), 0.25)`.\nClose the chain with", self.asked.chosen["h_s"])
+        self.assertIn("In `gs=m*A_mol*h_s/cs*p+b0`, which of these is `h_s`?", self.asked.chosen["h_s"])
+        self.assertNotIn("m", self.asked.chosen)                        # what is explained already is not up for it
+        self.assertEqual((out["m"]["same"], out["cs"]["what"]), ("slope", "surface pressure"))
+        both = self.names(first, h_s=("max(1",) * 3, cs=("max(1",) * 3)
+        self.assertEqual((both["h_s"]["what"], both["cs"]["what"]), ("a factor of the slope", "surface pressure"))          # what two names claim belongs to neither
 
     def test_only_the_function_that_is_there_for_it_looks_an_equation_up(self):
         part = lambda name, call, rules, does="": {"name": name, "call": call, "takes": "", "gives": "", "does": does, "rules": rules}
@@ -331,6 +567,8 @@ class Works(base.Talk):
     def test_two_names_in_one_formula_cannot_be_the_same_thing(self):
         out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")})
         self.assertEqual({out[n]["comes"] for n in ("m", "b0")}, {"unclear"})
+        out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")}, b0=("start", "start", "something else"))
+        self.assertEqual((out["b0"]["same"], out["m"]["comes"]), ("start", "unclear"))
 
     def test_every_piece_is_run_before_the_next_one_is_written(self):
         one = "I fit a line through the origin.\n```python\nimport json\nimport pandas as pd\nt = pd.read_csv('data/spring.csv')\nk = float((t.force * t.x).sum() / (t.x ** 2).sum())\nprint('stiffness', k)\n```"
@@ -613,6 +851,17 @@ class Pieces(unittest.TestCase):
         told = J.told([["a", "x" * 5000, []], ["b", "short", []]], 1000)
         self.assertIn("b: short", told)
         self.assertLess(len(told), 1100)
+
+    def test_two_orders_in_one_line_are_two_statements_and_a_formula_stays_whole(self):
+        text = "- apply `n` and `b` to the capacity, but do not scale the intercept by `b`; take the leaf as warm as the air and the humidity as `max(1-v/e, 0.25)`.\n- use `f(a; bcdefghijklmnopqrst; uvw)` as it stands, and nothing else (that is; not even the other)."
+        self.assertEqual(list(J.statements(text)[1].values()), ["- apply `n` and `b` to the capacity, but do not scale the intercept by `b`;", "take the leaf as warm as the air and the humidity as `max(1-v/e, 0.25)`.", text.split("\n")[1]])
+
+    def test_whoever_takes_the_work_apart_is_told_what_each_formula_needs_and_what_has_to_be_solved_together(self):
+        told = J.ordered("Take `c=p/(8.3*T)` and the capacity `V=V25*2^T`.\n- With `A=V*C-r` close it as `C=c0-w*A_mol/c`.\n- The total is `t=A*area`, and the share `max(1-t/9, k)`.", {"A_mol": {"same": "A"}, "w": {"same": "none"}})
+        self.assertIn("- [3] what `max(1-t/9, k)` gives, from t, k\n- [1] c, V, from p, T, V25\n- [3] t, from A, area\nThese depend on each other in a circle", told)
+        self.assertTrue(told.endswith("- [2] A, C, from V, r, c0, w, A_mol, c\n</order>"), told)
+        self.assertNotIn("circle", J.ordered("`k=spec[\"k\"]`, `n=spec[\"n\"]`, `a=k*n`, `b=a/k`, `c=b+1`.", {}))               # where something stands is no formula for it
+        self.assertEqual(J.ordered("The law is `force=k*x`.", {}), "")
 
     def test_a_large_change_teaches_nothing_about_a_library(self):
         self.assertIsNone(J.changed("a\nb\nc\nd\ne", "1\n2\n3\n4\n5\n6\n7\n8"))

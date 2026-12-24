@@ -14,6 +14,7 @@ Every version gets a room of its own, so a step that is called off can spoil not
 shared state, so the controller weighs it like any other, and a restart loses none of them.
 """
 import ast
+import inspect
 import re
 import shutil
 from difflib import SequenceMatcher, unified_diff
@@ -23,7 +24,7 @@ from time import time
 
 from pyflakes import checker, messages
 
-from . import program as P, sources as Q, thoughts as T
+from . import formulas as F, program as P, sources as Q, thoughts as T
 from .model import Cut, Silent
 
 FILE = r"(?<![\w/.])(?:\./)?((?:[\w-]+/)*[\w-]+\.(?:csv|tsv|json|npy|npz|png|svg|pdf|md|txt|html|xlsx|parquet))(?![\w/])"
@@ -214,7 +215,7 @@ parts: the functions of the program in the order in which they are needed, at mo
   gives: what it returns, in the same way. For main: the files that it writes
   does: what it works out, in at most thirty words
   rules: the numbers of all statements that it has to follow
-Every formula and every rule of the request belongs to one of the functions. None is longer than thirty lines. Small formulas that are used together are one function, such as everything that follows from the same input. Every large step, such as solving, simulating, fitting or searching, is a function of its own that calls the smaller ones, so that main only reads the data, calls the others, prints the numbers that show whether the results are right, and writes every file.
+Every formula and every rule of the request belongs to one of the functions. None is longer than thirty lines. Small formulas that are used together are one function, such as everything that follows from the same input. Every large step, such as solving, simulating, fitting or searching, is a function of its own that calls the smaller ones and works out no formula itself, so that main only reads the data, calls the others, prints the numbers that show whether the results are right, and writes every file.
 """
 
 READ = """Your part: read these formulas of the request back, one after the other, as you would explain them to somebody who has to put them into a program:
@@ -236,6 +237,30 @@ Reply in JSON, with one entry for every name. what: what it stands for, in two t
   "word": it is a unit, an index or an ordinary word
 same: the column, the parameter or the result that comes closest to it
 """
+
+WHICH = """From the description of a calculation:
+{lines}
+In `{formula}`, which of these is `{name}`?
+{options}
+Reply in JSON: which: its number."""
+
+FULL = """Your part: say in full what each of these names in the request is, so that somebody who has not read the request knows exactly what would have to be measured:
+{names}
+Reply in JSON, with one entry for every name. what: the quantity by its full name, and of which thing, in three to nine words. unit: the unit in which it stands in the formulas or the files of the request, "" if it has none.
+"""
+
+RANGE = """Between which values do these quantities usually lie? Go by what has been measured or is known.
+{quantities}
+Reply in JSON, with one entry for every number: the smallest and the largest value that would not surprise an expert, in the unit given there."""
+
+ALARM = "That is far beyond what is to be expected: {strange}. Something is wrong by a large factor: the program, a value that goes into it, or a unit in one of them. Find out which.\n"
+
+WHERE = """A program has tried out what would bring this back to normal. Each of these changes would do it, alone:
+{rows}
+Which of these values cannot be right in the unit that is needed there? Change that one, and nothing only to make a number look usual.
+"""
+
+EARLIER = "If the fault lies in a function under <written>, reply with that whole function corrected, and nothing else.\n"
 
 PLACES = """Your part: these statements of the request belong to no function yet, so nobody would follow them:
 {over}
@@ -274,13 +299,27 @@ TRYING = """Now try it out. Reply with one ```python block of at most ten lines 
 
 TRIED = """It gives:
 {printed}
-Can these numbers be true? Write one short line for each kind of input and result: its size here, and the size that an expert would expect in this unit. If all of them fit, end with FINE. If not, name the cause, and reply with the whole corrected function, or with the corrected lines that try it out if the fault lies in these, in one ```python block."""
+{alarm}{narrow}Can these numbers be true? Write one short line for each kind of input and result: its size here, and the size that an expert would expect in this unit. If all of them fit, end with FINE. If not, name the cause, and reply with the whole corrected function, or with the corrected lines that try it out if the fault lies in these, in one ```python block."""
 
 STOPPED = """It stopped: {error}
 Find the cause. Reply with the whole corrected function if the fault lies in it, or else with the corrected lines that try it out, in one ```python block."""
 
 AMISS = """That is not right yet: {fault}
 Find the cause, and reply with the whole corrected function in one ```python block."""
+
+UNLIKE = """A program has held this against the formulas of the request, with many different values. These do not give the same:
+{pairs}
+Hold them against each other term by term, and reply with the whole corrected function in one ```python block. If it has to be as you wrote it, say why in one sentence, and write it again as it is."""
+
+TWICE = """`{name}` works out {formulas} already. Two versions of the same formula come apart sooner or later. Call `{name}` for it, and reply with the whole corrected function in one ```python block."""
+
+NARROW = """A program has looked at what these cases cover. {what}What was never tried can hide a fault. Before you end with FINE, reply with other lines that try it out, so that they cover this too. Where the files hold no such value, take the size that an expert would expect.
+"""
+
+ORDER = "What the formulas of the request work out, and everything that each of them needs for it, read by a program. A function that works these out takes just that:"
+RING = "These depend on each other in a circle, so they have to be solved together, by a function of its own that calls the ones that work them out:"
+
+UNFAITHFUL = "A program has held this against the formulas of the request, with many different values. These do not give the same:\n{pairs}\n"
 
 ENOUGH = """That is enough thought. Whatever is still open becomes a parameter at the end. Now reply with nothing but the ```python block{fine}."""
 
@@ -461,6 +500,16 @@ def placed(pieces, new):
     return [*("\n".join(x) for x in out), *(["\n".join(rest)] if rest else [])]
 
 
+def clauses(line):
+    """A line in its sentences, and those that hold two orders with a semicolon between them in both, or one of the two would end up with the wrong function."""
+    out, start = [], 0
+    for m in re.finditer(r"(?<=[.;])\s+(?=[A-Z`(])|(?<=;)\s+(?=[a-z])", line):
+        if line.count("`", 0, m.start()) % 2 == 0 and line.count("(", 0, m.start()) <= line.count(")", 0, m.start()):
+            out.append(line[start:m.start()])
+            start = m.end()
+    return [*out, line[start:]]
+
+
 def statements(text):
     """A request in numbered statements, so that each step can point to the ones it has to follow. Returns (the text with numbers, {number: statement})."""
     out, held, fenced, open_ = [], {}, False, False
@@ -480,7 +529,7 @@ def statements(text):
             told.append(line)
             continue
         parts = []
-        for x in re.split(r"(?<=[.;])\s+(?=[A-Z`(])", line.strip()):
+        for x in clauses(line.strip()):
             if parts and (len(x) < 25 or len(parts[-1]) < 25):
                 parts[-1] += " " + x
             else:
@@ -558,21 +607,375 @@ def glossary(model, r, plan, stop):
             out[n] = {**a, "same": "none"}
         else:
             out[n] = either(a, b)
-    for i, f in enumerate(here, 1):                 # what the request works out without giving it a name goes to the name that was read as just that
-        if not re.search(r"(?<![<>=!])=(?!=)", f):
-            for n in names:
-                if not stands(n, f) and len(words(one[n])) > 1 and words(one[n]) <= set(T.norm(read[str(i)]).split()) and out[n]["comes"] not in ("constant", "equation"):
-                    out[n] = {"what": f"{one[n]['what']}, what `{f}` gives", "comes": "formula", "same": "none"}
     for f in written:                               # two names in one formula that would be the same thing: one of them was misread
         for a, b in combinations([n for n in out if out[n]["same"] != "none" and stands(n, f)], 2):
             if out[a]["same"] == out[b]["same"]:
                 out[a], out[b] = either(one[a], two[a]), either(one[b], two[b])
+    rules, bare = statements(r["text"])[1].values(), [f for f in written if not re.search(r"(?<![<>=!])=(?!=)", f)]           # bare: what the request works out without giving it a name, like a sample without a label
+    votes = {}
+    for n in (n for n in names if out[n]["comes"] == "unclear" or bare and out[n]["same"] == "none" and out[n]["comes"] in ("files", "formula")):         # the choice between what is really there is easier than an open question
+        where = next(f for f in written if stands(n, f))
+        lines = list(dict.fromkeys(x for f in [*bare, where] for x in rules if f in x))
+        options = [*(f for f in bare if not stands(n, f)), *dict.fromkeys(x["same"] for x in (one[n], two[n]) if x["same"] != "none" and not any(out[m]["same"] == x["same"] and stands(m, where) for m in out if m != n))]
+        if options:
+            words_ = [next((f"{' '.join(x.split(f'`{o}`')[0].split()[-5:])} `{o}`" for x in lines if f"`{o}`" in x), o) for o in options]
+            told = WHICH.format(lines="\n".join(lines), formula=where, name=n, options="\n".join(f"{i}. {x}" for i, x in enumerate([*words_, "something else"], 1)))
+            votes[n] = [([*options, None])[model.say([{"role": "user", "content": told}], T.shape(which={"type": "integer", "enum": list(range(1, len(options) + 2))}), 20, 0.7 if turn else 0.1, stop, SPEECH, seed=turn)["which"] - 1] for turn in range(3)]
+    for o in dict.fromkeys(o for some in votes.values() for o in some if o):
+        first, *others = sorted(votes, key=lambda n: -votes[n].count(o))
+        if votes[first].count(o) > 1 and not (others and votes[others[0]].count(o) == votes[first].count(o)):            # what two names claim belongs to neither
+            out[first] = {"what": f"what `{o}` gives", "comes": "formula", "same": "none"} if o in bare else {**out[first], "comes": "formula" if o in worked else "files", "same": o}
     return {n: {**x, "what": x["what"].strip()} for n, x in out.items() if x["comes"] != "word"}
+
+
+FAR = 50.0                          # times beyond what is usual from which on a value sets off the alarm. Slips in units are a hundredfold and more, and what is usual is only roughly known
+OPINIONS = 3, 6, 90.0               # how often it is asked what is usual: at least, at most, and for how many seconds
+
+
+def limits(model, r, plan, names, stop):
+    """Between which values an expert expects the quantities of the request to lie: {name: {"what", "unit", "low", "high"}}.
+
+    It is asked before anything is worked out, and without the request in view, so that no number there leads astray, as reference ranges are set without looking at the patient. It is asked several times from the start, and the range is as wide as the answers lie apart: the less is known, the less sets off the alarm."""
+    given = {*fields(r.get("files") or ()), *(n for n, x in names.items() if x["comes"] == "files")}
+    worked = {name.lower(): name for name, _ in formulas(r["text"])[0]}             # gs_sun is a gs. Only what is handed over: whoever is asked for the range of everything in between mixes up what it is, and an alarm that is often wrong is heeded by nobody
+    asked = [n for n in dict.fromkeys(worked.get(n.lower()) or worked.get(n.split("_")[0].lower()) or n for d in plan["deliver"] for n in d["names"] if n not in given) if n not in given][:16]
+    if not asked:
+        return {}
+    full = T.shape(**{n: T.shape(what={"type": "string", "maxLength": 80}, unit={"type": "string", "maxLength": 24}) for n in asked})
+    form = T.shape(**{str(i): {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2} for i in range(1, len(asked) + 1)})
+    said, got, start = [], [], time()
+    for turn in range(OPINIONS[1]):
+        if turn >= OPINIONS[0] and time() - start > OPINIONS[2]:
+            break
+        heat = 0.7 if turn else 0.1
+        said.append(model.say(put(r, FULL.format(names="\n".join(f"- {n}" for n in asked)), goals(plan)), full, 40 * len(asked) + 60, heat, stop, SPEECH, seed=turn))
+        told = RANGE.format(quantities="\n".join(f"{i}. {said[-1][n]['what']}" + (f", in {said[-1][n]['unit']}" if said[-1][n]["unit"] else "") for i, n in enumerate(asked, 1)))
+        got.append(model.say([{"role": "user", "content": told}], form, 18 * len(asked) + 60, heat, stop, SPEECH, seed=turn))
+    out = {}
+    for i, n in enumerate(asked, 1):
+        lows, highs = (sorted(x) for x in zip(*(sorted(x[str(i)]) for x in got)))
+        cut = int(len(got) >= 5)                    # with enough answers, the one that lies farthest out on either side is left aside
+        if lows[cut] or highs[-1 - cut]:
+            out[n] = {**said[0][n], "low": lows[cut], "high": highs[-1 - cut]}
+    return out
+
+
+def beyond(text, known, far=FAR):
+    """The values in a printout, or in what was measured in a file, that lie far beyond what is usual: {name: (value, what is known of it)}."""
+    out, bare = {}, {n.lower(): x for n, x in known.items()}
+    number = r"(-?\d+\.?\d*(?:[eE][-+]?\d+)?)"
+    for name, *values in re.findall(rf"(?<![\w.])([A-Za-z]\w*)(?:\([^()\n]*\))?(?:\s*[=:]\s*|[ \t]+)(?:from {number} to {number}, mean {number}|(?:all |\[\s*)?{number})", text):
+        x = known.get(name) or bare.get(name.lower()) or bare.get(name.split("_")[0].lower())
+        value = float(next(v for v in values[::-1] if v)) if x else 0.0
+        if value and name not in out and (abs(value) > far * max(abs(x["low"]), abs(x["high"])) or abs(value) * far < x["low"] or value < -x["high"] / 5 <= 0 <= x["low"]):          # a little below zero may be right where nobody expects it, as with what a leaf gives off at night
+            out[name] = (value, x)
+    return out
+
+
+def strange(text, known):
+    """The same in words."""
+    return [f"{name} comes out as {value:.4g}, and {x['what']} usually lies between {x['low']:g} and {x['high']:g} {x['unit']}".rstrip() for name, (value, x) in list(beyond(text, known).items())[:4]]
+
+
+# Which single value, taken a hundred, a thousand or a million times larger or smaller, brings back to normal what is far beyond it? It is found out by trying, not by thinking about it.
+PROBE = r'''
+import ast, contextlib, glob, io, math, re, signal, sys, time, warnings
+import numpy as np
+import pandas as pd
+
+BEYOND
+
+class Late(Exception):
+    pass
+
+def late(*_):
+    raise Late()
+
+signal.signal(signal.SIGALRM, late)
+now, met, sites = [None, 1.0], {}, []
+
+def _at(i, v):
+    if isinstance(v, (bool, np.bool_)) or not (isinstance(v, (int, float, np.number)) or isinstance(v, (np.ndarray, pd.Series)) and v.dtype.kind in "fiu"):
+        return v
+    if i not in met or not np.any(met[i]):
+        met[i] = v
+    return v * now[1] if now[0] == i else v
+
+number = lambda n: isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool) or isinstance(n, ast.UnaryOp) and number(n.operand)
+
+class Mark(ast.NodeTransformer):
+    def __init__(self, piece, text):
+        self.piece, self.text, self.lines, self.whole = piece, text, text.split("\n"), None
+
+    def visit(self, node):
+        if isinstance(node, (ast.Assign, ast.AugAssign, ast.Return, ast.Expr)):           # not the whole line, which may hold several
+            self.whole = ast.get_source_segment(self.text, node).split("\n")[0]
+        return super().visit(node)
+
+    def site(self, node, part=None):
+        line = (self.whole or self.lines[node.lineno - 1]).strip()[:100]
+        sites.append((self.piece, f"{part} in `{line}`" if part and part != line else f"`{line}`"))
+        return ast.copy_location(ast.Call(ast.Name("_at", ast.Load()), [ast.Constant(len(sites) - 1), node], []), node)
+
+    def visit_Assign(self, node):
+        if not number(node.value):
+            node.value = self.visit(node.value)
+        if len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            node.value = self.site(node.value)
+        return node
+
+    def visit_Return(self, node):
+        if node.value is not None and not isinstance(node.value, (ast.Tuple, ast.List, ast.Dict)):
+            node.value = self.site(self.visit(node.value))
+        else:
+            self.generic_visit(node)
+        return node
+
+    def visit_Constant(self, node):
+        if not number(node) or isinstance(node.value, int) and abs(node.value) < 10 or node.value in (0.0, 1.0, 2.0, 0.5):
+            return node
+        return self.site(node, f"`{ast.get_source_segment(self.text, node)}`")
+
+    def visit_Subscript(self, node):
+        node.value = self.visit(node.value)
+        return node
+
+    def visit_JoinedStr(self, node):
+        return node
+
+    def visit_FunctionDef(self, node):
+        node.body = [self.visit(n) for n in node.body]
+        return node
+
+whole = ast.Module([], [])
+for i, piece in enumerate(pieces):
+    if i == len(pieces) - 1:
+        whole.body.append(ast.parse(f"print({mark!r})").body[0])
+    whole.body += ast.parse(piece).body if piece.startswith("# watched") else Mark(i, piece).visit(ast.parse(piece)).body
+code = compile(ast.fix_missing_locations(whole), "program", "exec")
+
+def tables():
+    out = []
+    for path in sorted(glob.glob("**/*.csv", recursive=True)):
+        if not path.startswith("data"):
+            t = pd.read_csv(path)
+            out += [f"{c}: from {v.min()} to {v.max()}, mean {v.mean()}" for c in t.columns if t[c].dtype.kind in "fiu" and (v := t[c].dropna()).size]
+    return "\n".join(out)
+
+def attempt(i=None, factor=1.0, most=0.0):
+    now[:], told = [i, factor], io.StringIO()
+    signal.setitimer(signal.ITIMER_REAL, most)
+    try:
+        with contextlib.redirect_stdout(told), warnings.catch_warnings(), np.errstate(all="ignore"):
+            warnings.simplefilter("ignore")
+            exec(code, {"__name__": "__main__", "__file__": "program", "_at": _at})
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        return told.getvalue().split(mark)[-1] + "\n" + (tables() if files else "")
+    except (Exception, SystemExit):
+        return None
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        if "matplotlib.pyplot" in sys.modules:
+            sys.modules["matplotlib.pyplot"].close("all")
+
+start, answer = time.time(), []
+first = attempt()
+once, alarms = time.time() - start, beyond(first or "", known)
+if alarms:
+    if "matplotlib.figure" in sys.modules:              # pictures take most of the time and say nothing here
+        sys.modules["matplotlib.figure"].Figure.savefig = lambda *a, **k: None
+    value, x = next(iter(alarms.values()))
+    high = max(abs(x["low"]), abs(x["high"]))
+    size = abs(math.log10(math.sqrt(max(x["low"], high / 1000) * high) / abs(value)))
+    there = sorted(i for i in met if np.size(met[i]) and np.any(met[i]))
+    for power in sorted((2, 3, 6), key=lambda p: abs(p - size)):
+        for i in there:
+            for factor in (10.0 ** power, 10.0 ** -power):
+                if time.time() - start > seconds:
+                    break
+                text = attempt(i, factor, 3 * once + 0.5)
+                if text and not beyond(text, {n: x for n, (_, x) in alarms.items()}, 3.0) and all(re.search(rf"(?<![\w.]){n}\b[^\n]*?\d", text) for n in alarms):
+                    m, more = met[i], beyond(text, known)                       # more: it takes something else beyond what is usual, as if there were a second fault
+                    was = f"{float(m):.6g}" if np.ndim(m) == 0 else f"{float(np.min(m)):.4g} to {float(np.max(m)):.4g}"
+                    answer.append([sites[i][0], sites[i][1], was, factor, [f"{n} {v:.4g}" for n, (v, _) in more.items()]])
+        if answer:
+            break
+    answer = [a for a in answer if len(a[4]) == min(len(b[4]) for b in answer)]
+'''
+
+
+def probed(folder, pieces, known, seconds, files=False):
+    """Which single value, a hundred, a thousand or a million times larger or smaller, would bring back to normal what set off the alarm: [[index of the piece, where, its value, factor, what would then be beyond normal]]."""
+    source = PROBE.replace("BEYOND", f"FAR = {FAR}\n\n{inspect.getsource(beyond)}")
+    room = Path(folder) / "probe"                   # a room of its own, or the files of the experiment would lie among the results
+    (room / "work").mkdir(parents=True, exist_ok=True)
+    if (Path(folder) / "data").exists():
+        (room / "data").symlink_to((Path(folder) / "data").resolve(), target_is_directory=True)
+    out = P.run(source, seconds=int(seconds) + 15, memory=ROOM, folder=room, given={"pieces": list(pieces), "known": known, "seconds": seconds, "files": files, "mark": SPLIT}, shared=Path(folder).resolve().parent)
+    shutil.rmtree(room)
+    return out["value"] if out["ok"] and isinstance(out.get("value"), list) else []
+
+
+def suspects(found, names=(), most=6):
+    """The same in words. names: what the pieces are called."""
+    rows = list(dict.fromkeys(f"- {where}{f' in {names[i]}' if i < len(names) else ''}, which is {was} here: {f'{factor:g}' if factor > 1 else f'1/{1 / factor:g}'} times as much{f' (but then {", ".join(then)} comes out)' if then else ''}" for i, where, was, factor, then in found))[:most]
+    return WHERE.format(rows="\n".join(rows)) if rows else ""
+
+
+# A gauge that reads zero correctly has not been checked yet: only a second, known value shows whether it reads right at all.
+# So what the lines that try out a function leave at zero in every case, and which steps they never reach, is found out by a program.
+SPAN = r'''
+import ast, contextlib, copy, io
+import numpy as np
+import pandas as pd
+
+tree, lines, reached, steps, cases = ast.parse(body), body.split("\n"), set(), [], []
+
+class Mark(ast.NodeTransformer):
+    def visit_FunctionDef(self, node):
+        node.body = self.block(node.body, None)
+        return node
+
+    def block(self, some, above):
+        """Every step says when it is reached. above: the step that has to be reached before."""
+        out = []
+        for n in some:
+            other = above is not None and len(some) == 1 and isinstance(n, ast.If) and lines[n.lineno - 1].strip().startswith("elif")
+            if not other:
+                out.append(ast.copy_location(ast.Expr(ast.Call(ast.Name("_hit", ast.Load()), [ast.Constant(n.lineno)], [])), n))
+                if not isinstance(n, (ast.Raise, ast.Pass, ast.Continue, ast.Break)) and not (isinstance(n, ast.Return) and (n.value is None or isinstance(n.value, ast.Constant))):
+                    steps.append((n.lineno, above))
+                above = n.lineno
+            for part in ("body", "orelse", "finalbody"):
+                inner = getattr(n, part, None)
+                if isinstance(inner, list) and inner:
+                    setattr(n, part, self.block(inner, above))
+            out.append(n)
+        return out
+
+def flat(v, name, out, deep=0):
+    if isinstance(v, str):
+        try:
+            v = float(v)
+        except ValueError:
+            return out
+    if isinstance(v, (bool, np.bool_)) or v is None:
+        return out
+    if isinstance(v, (int, float, np.number)):
+        out[name] = float(v)
+    elif isinstance(v, np.ndarray) and v.dtype.kind in "fiu" and v.size:
+        out[name] = float(np.max(np.abs(v)))
+    elif isinstance(v, pd.Series):
+        flat(v.to_dict(), name, out, deep)
+    elif isinstance(v, dict) and deep < 3:
+        for k, x in list(v.items())[:60]:
+            flat(x, str(k), out, deep + 1)
+    return out
+
+space = {"__name__": "one", "_hit": reached.add}
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(compile(before, "before", "exec"), space)
+    exec(compile(ast.fix_missing_locations(ast.Module([Mark().visit(n) if isinstance(n, ast.FunctionDef) else n for n in tree.body], [])), "body", "exec"), space)
+    plain, order = space[name], [a.arg for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name for a in n.args.args]
+    def watched(*a, **k):
+        if len(cases) < 60:
+            held = {}
+            for n, v in [*zip(order, a), *k.items()]:
+                flat(v, n, held)
+            cases.append(held)
+        return plain(*a, **k)
+    space[name] = watched
+    exec(compile(trial, "trial", "exec"), space)
+every = [n for n in cases[0] if all(n in c for c in cases)] if cases else []
+answer = {"cases": len(cases), "alike": len(cases) > 1 and all(c == cases[0] for c in cases) and bool(every), "zero": [n for n in every if all(c[n] == 0 for c in cases)],
+          "missed": list(dict.fromkeys(lines[n - 1].strip()[:110] for n, above in sorted(steps) if n not in reached and (above is None or above in reached)))[:4] if cases else []}
+'''
+
+# One more case, as the first one but with ordinary values in place of the zeros. It comes before the lines that try a function out, and its call after them.
+ONE_MORE = '''# watched
+import copy as _copy
+_seen, _plain = [], {name}
+
+def {name}(*a, **k):
+    _seen.append(_copy.deepcopy((a, k)))
+    return _plain(*a, **k)
+
+def _more(names, gives, **new):
+    def put(v, name):
+        if name in new and not isinstance(v, (dict, list, tuple)):
+            return type(v)(new[name]) if isinstance(v, str) else new[name] + 0 * v
+        if hasattr(v, "to_dict") and hasattr(v, "index"):
+            v = v.copy()
+            for k in v.index if v.ndim == 1 else ():
+                v[k] = put(v[k], str(k))
+            return v
+        return {{k: put(x, str(k)) for k, x in v.items()}} if isinstance(v, dict) else v
+    a, k = _copy.deepcopy(_seen[0])
+    a = [put(x, names[i] if i < len(names) else "") for i, x in enumerate(a)]
+    out = _plain(*a, **{{n: put(x, n) for n, x in k.items()}})
+    several = out if isinstance(out, dict) else dict(zip(gives, out)) if isinstance(out, (tuple, list)) and len(out) == len(gives) else {{gives[0]: out}}
+    print("One more case, as the first but with", ", ".join(f"{{n}} = {{x:g}}" for n, x in new.items()) + ":", "; ".join(f"{{n}} = {{x}}" for n, x in several.items()))
+'''
+
+
+def usual(name, known, files):
+    """An ordinary value of a quantity that is not zero: the largest one in the files, or one within the range that is known. None if nothing is known of it."""
+    for _, what, _ in files:
+        if m := re.search(rf"(?m)^\s*{re.escape(name)}: (?:all (\S+)|from (\S+) to (\S+), mean)", what):
+            return max((float(x) for x in m.groups() if x), key=abs) or None
+    bare = {n.lower(): x for n, x in known.items()}
+    if x := known.get(name) or bare.get(name.lower()) or bare.get(name.split("_")[0].lower()):
+        return (x["low"] * x["high"]) ** 0.5 if x["low"] > 0 else x["high"] / 10 or None
+
+
+def spanned(folder, before, body, trial, name, known, files):
+    """What the lines that try out a function do not show: ({what was left at zero: an ordinary value for it}, words for what cannot be put right without whoever wrote them)."""
+    out = P.run(SPAN, seconds=TRY, memory=ROOM, folder=folder, given={"before": "\n\n".join(before), "body": body, "trial": trial, "name": name})
+    seen = out.get("value") if out["ok"] else None
+    if not isinstance(seen, dict) or not seen["cases"]:
+        return {}, ""
+    zero = [n for n in seen["zero"] if n.isidentifier() and not any(re.search(rf"(?m)^\s*{re.escape(n)}: all 0(?:,|$)", what) for _, what, _ in files)]            # what is zero everywhere in the files may stay so
+    values = {n: v for n in zero if (v := usual(n, known, files))}
+    open_ = [n for n in zero if n not in values]
+    said = [*(["All cases are alike. "] if seen["alike"] else []), *([f"{', '.join(open_)} {'is' if len(open_) == 1 else 'are'} 0 in every case, so nothing that hangs on {'it' if len(open_) == 1 else 'them'} has been tried. "] if open_ else []), *([f"No case has reached {', '.join(f'`{x}`' for x in seen['missed'])}. "] if seen["missed"] else [])]
+    return values, "".join(said)
+
+
+def widened(name, body, trial, values):
+    """The pieces that try a function out: the lines that somebody wrote, and one more case with ordinary values in place of what they left at zero."""
+    if not values:
+        return [trial]
+    made = next(n for n in ast.parse(body).body if isinstance(n, ast.FunctionDef) and n.name == name)
+    given = next((n.value for n in ast.walk(made) if isinstance(n, ast.Return) and isinstance(n.value, ast.Tuple)), None)
+    gives = [n.id if isinstance(n, ast.Name) else f"value {i}" for i, n in enumerate(given.elts, 1)] if given else next(([n.value.id] for n in ast.walk(made) if isinstance(n, ast.Return) and isinstance(n.value, ast.Name)), [name])
+    rows = "\n".join(f"{n} = {v:.6g}" for n, v in values.items())
+    return [ONE_MORE.format(name=name), f"{trial}\n{rows}\n_more({[a.arg for a in made.args.args]!r}, {gives!r}, {', '.join(f'{n}={n}' for n in values)})"]
 
 
 def explained(names, text=None):
     """The same in words, for the names that stand in a text."""
     return "\n".join(f"- {n}: {x['what'].strip(' ,.;')}, {'which `' + x['call'] + '` works out' if x.get('call') else 'which is ' + x['same'] if x['same'] != 'none' else KINDS[x['comes']]}" for n, x in names.items() if text is None or re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text))
+
+
+def ordered(text, names):
+    """What the formulas of the request work out, what each of them needs for it, and what has to be solved together because it depends on itself in a circle: like a tray that is laid out by a list and not from memory."""
+    alias = {n: x["same"] for n, x in names.items() if x["same"] != "none"}
+    steps, held = F.order(text, alias), statements(text)[1]
+    if len(steps) < 3:
+        return ""
+    ring, rows, seen = {n for some, round_ in steps if round_ for n in some}, {False: [], True: []}, set()
+    for number, x in held.items():
+        for inside in (False, True):                # one statement can hold some of both
+            told = [(name, F.rests(words)) for name, words in F.works(x) if name and (name in ring) == inside]
+            if told:
+                gives, needs = list(dict.fromkeys(name for name, _ in told)), list(dict.fromkeys(n for _, on in told for n in on))
+                rows[inside].append((min(i for i, (some, _) in enumerate(steps) if set(some) & set(gives)), f"- [{number}] {', '.join(gives)}, from {', '.join(n for n in needs if n not in gives) or 'numbers alone'}"))
+        for name, words in F.works(x):
+            if not name and words not in seen:
+                seen.add(words)
+                rows[False].append((-1, f"- [{number}] what `{words}` gives, from {', '.join(F.rests(words))}"))
+    plain, round_ = (list(dict.fromkeys(x for _, x in sorted(rows[k], key=lambda i: i[0]))) for k in (False, True))
+    return T.tag("order", ORDER + "\n" + "\n".join([*plain, *([RING, *round_] if round_ else [])]))
 
 
 def named(parts, held, taken=()):
@@ -590,7 +993,7 @@ def outline(model, r, plan, found, lessons, stop):
     held, out, names = {str(n): x for n, x in statements(r["text"])[1].items()}, None, glossary(model, r, plan, stop)
     for attempt in range(2):
         try:
-            out = model.say(put(r, OUTLINE, goals(plan), T.tag("names", explained(names)) if names else "", T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(7)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
+            out = model.say(put(r, OUTLINE, goals(plan), T.tag("names", explained(names)) if names else "", ordered(r["text"], names), T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(7)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
             break
         except Silent:
             if attempt:
@@ -607,7 +1010,7 @@ def outline(model, r, plan, found, lessons, stop):
         places = {x["statement"]: x["function"] for x in model.say(told, form, 600, 0.1, stop, SPEECH)["places"]}
         for n in over:
             parts[places.get(n, "main")]["rules"].append(n)
-    return {"method": out["method"], "parts": list(parts.values()), "statements": held, "names": names}
+    return {"method": out["method"], "parts": list(parts.values()), "statements": held, "names": names, "limits": limits(model, r, plan, names, stop)}
 
 
 def drawn(made):
@@ -704,6 +1107,15 @@ def parted(source):
     return kept, "\n".join(ast.unparse(n) for n in [*brought, *inner]) if inner else ""
 
 
+def unlike(source, made, text):
+    """Where a program works something out otherwise than a formula of the request says: ([(formula, line)], [formulas that no line of it works out])."""
+    return F.compared(text, source, {x["same"]: n for n, x in (made.get("names") or {}).items() if x["same"] != "none"})
+
+
+def unlike_words(pairs):
+    return "\n".join(f"- The request says `{a}`, and here stands `{b}`." for a, b in pairs[:4])
+
+
 def amiss(source, made, p, call, r):
     """What a look at a function shows, before it is run: it is not there, it is called otherwise, or it does what another one is there for."""
     name = p["name"]
@@ -718,6 +1130,20 @@ def amiss(source, made, p, call, r):
         return f"{', '.join(twice)} {'is' if len(twice) == 1 else 'are'} there already, under <written>. Call what is there instead of writing it again."
     if copied := [x for x in looked_over(parted(source)[0], r)[1] if "copied" in x]:
         return f"{copied[0]} {'' if call else OPEN_CALL}"
+
+
+def mended(source, made, p):
+    """What a reply writes anew of the functions that are there already, and what is left of it: ({name: source}, source)."""
+    try:
+        tree, lines = ast.parse(source), source.split("\n")
+    except (SyntaxError, ValueError):
+        return {}, source
+    earlier = {q["name"] for q in made["parts"][:[q["name"] for q in made["parts"]].index(p["name"])]}
+    brought = "\n".join(ast.unparse(n) for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom)))
+    anew = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in earlier}
+    left = [n for n in tree.body if n not in anew.values() and not isinstance(n, (ast.Import, ast.ImportFrom)) and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))]
+    rest = "\n".join(x for i, x in enumerate(lines, 1) if not any(n.lineno <= i <= n.end_lineno for n in anew.values())) if left else ""
+    return {name: f"{brought}\n\n{ast.get_source_segment(source, n)}".strip() for name, n in anew.items()}, rest
 
 
 def large(source, p):
@@ -735,8 +1161,12 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
     then = MAIN.format(seconds=seconds, libraries=libraries) if main else PLAIN
     said = put(r, PART.format(name=p["name"], piece=piece({**p, "call": call or p["call"]}), rules=ruled(made, p), signature=FIXED_CALL.format(call=call) if call else "" if main else OPEN_CALL, source=FROM_SOURCE if passages else "", then=then),
                goals(plan), T.taught(lessons), T.tag("program", drawn(made)), T.tag("written", "\n\n".join(before) or "nothing yet"), *cited(passages))
-    say, body, trial, printed, given = lambda text: said.append({"role": "user", "content": text}), "", "", "", set()
-    for attempt in range(TRIALS):
+    say, body, trial, printed, given, values, alias = lambda text: said.append({"role": "user", "content": text}), "", "", "", set(), {}, {x["same"]: n for n, x in (made.get("names") or {}).items() if x["same"] != "none"}
+    alarm, anew, order = [], {}, [q["name"] for q in made["parts"]]            # what set off the alarm, and the earlier functions that were put right because of it
+    text, held_against, narrow, pointed = "\n".join(made["statements"][str(n)] for n in p["rules"]), 0, "", set()
+    for attempt in range(TRIALS + 3):
+        if attempt >= TRIALS and not alarm:         # what sets off the alarm gets more turns
+            break
         thought, again = PAUSE if first and not attempt else 0, len(given) < attempt         # whoever repeats themselves needs a push
         reply = model.say(said, None, thought + 1900, 0.6 if first or again else 0.1, stop, SPEECH, seed=attempt + (7 if first else 0), think=thought, until="\n```\n", soon=("```", TALK))
         if stop.is_set():
@@ -746,12 +1176,18 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
             said.append({"role": "assistant", "content": f"{reply} …"})
             say(ENOUGH.format(fine=", or with FINE if the function is right as it stands" if printed else ""))
             continue
-        if printed and "```" not in reply:          # it holds what it gives to be true
+        if printed and ("```" not in reply or not narrow and re.search(r"(?m)^\W*FINE\W*$", re.sub(r"(?s)```.*?(?:```|$)", "", reply))):          # it holds what it gives to be true
             break
         source = bare(T.code_in(f"{reply}\n```"), made, r)
         said.append({"role": "assistant", "content": f"{reply}\n```" if reply.count("```") % 2 else str(reply)})
-        good = not P.vet(source, True)
-        if body and good and not taken(source, p["name"]):
+        good, mends = not P.vet(source, True), {}
+        if good and before:
+            mends, rest = mended(source, made, p)
+            source = rest if mends else source      # what is there already does not have to be written again
+            mends = {name: x for name, x in mends.items() if body and alarm and taken(x, name) == taken(before[order.index(name)], name)}               # but the fault may lie in there
+        if mends and not parted(source)[1] and not taken(source, p["name"]):
+            pass                                    # nothing but the earlier function
+        elif body and good and not taken(source, p["name"]):
             trial = source                          # the lines that try it out
         elif fault := amiss(source, made, p, call, r):
             if getattr(reply, "cut", False) and not first and not p.get("whole"):
@@ -764,17 +1200,38 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
         else:
             body, own = parted(source)
             trial = own if own and not main else trial
+            if held_against < 2 and (pairs := unlike(body, made, text)[0]):
+                held_against += 1
+                say(UNLIKE.format(pairs=unlike_words(pairs)))
+                continue
+            if name_ := next((q for q, x in zip(order, before) if q not in pointed and (again_ := F.twice(text, {**anew}.get(q, x), body, alias))), None):
+                pointed.add(name_)
+                say(TWICE.format(name=name_, formulas=", ".join(f"`{x}`" for x in again_[:6])))
+                continue
         if main or first:
             break
         if not trial:
             say(TRYING.format(name=p["name"]))
             continue
-        ran = run(folder, [*before, body, trial], "trial.py", r, TRY)
+        there = [{**anew, **mends}.get(name, x) for name, x in zip(order, before)]
+        values, narrow = spanned(folder, there, body, trial, p["name"], made.get("limits") or {}, r.get("files") or ()) if exact(made, p) else ({}, "")
+        narrow, tries = "" if "narrow" in pointed else narrow, widened(p["name"], body, trial, values)
+        ran = run(folder, [*there, body, *tries], "trial.py", r, TRY)
+        if not ran["ok"] and values:                # the case that was added may not be possible
+            values, tries = {}, [trial]
+            ran = run(folder, [*there, body, trial], "trial.py", r, TRY)
+        now = strange(ran["last"], made.get("limits") or {}) if ran["ok"] else alarm
+        if mends and (not ran["ok"] or now):        # an earlier function is only changed if that puts things right
+            say(f"With this {' and '.join(mends)} it is no better, so the old one stays. {ran['error'] if not ran['ok'] else '; '.join(now) + '.'} Find the cause elsewhere, or reply with FINE if there is none.")
+            continue
+        anew, alarm = {**anew, **mends}, now
         printed = T.shown(ran["last"].strip(), 900) if ran["ok"] else ""
-        if ran["ok"] and (not printed or not exact(made, p)):
+        if ran["ok"] and (not printed or not alarm and not exact(made, p)):
             break
-        say(TRIED.format(printed=printed) if ran["ok"] else STOPPED.format(error=ran["error"]))
-    out = {"source": body, "trial": trial, "printed": printed, "replies": attempt + 1, "passages": passages, "sources": leaned(body, passages, r)}
+        cause = suspects(probed(folder, [*there, body, *tries], made["limits"], TRY / 2), [*(f"`{n}`" for n in order[:len(before)]), "this function", *["the trial"] * len(tries)]) if alarm else ""
+        pointed |= {"narrow"} if ran["ok"] and narrow else set()
+        say(TRIED.format(printed=printed, alarm=ALARM.format(strange="; ".join(alarm)) + cause + (EARLIER if before else "") if alarm else "", narrow=NARROW.format(what=narrow) if narrow else "") if ran["ok"] else STOPPED.format(error=ran["error"]))
+    out = {"source": body, "trial": "\n\n".join(widened(p["name"], body, trial, values)) if trial and not first and not main else trial, "printed": printed, "replies": attempt + 1, "passages": passages, "sources": leaned(body, passages, r), **({"anew": anew} if anew else {})}
     return {**out, "differ": compared(folder, before, first, body, p["name"])} if first else out
 
 
@@ -886,6 +1343,10 @@ def compared(folder, before, first, second, name):
 def decided(model, r, plan, made, p, one, two, stop):
     """What two people have written differently, held against the request once more, with more thought."""
     first, second, seen_ = one["source"], two["source"], two["differ"]
+    text = "\n".join(made["statements"][str(n)] for n in p["rules"])
+    off = [unlike(x, made, text)[0] for x in (first, second)]
+    if bool(off[0]) != bool(off[1]):                # a program can tell which of them does what the request says
+        return {"source": second if off[0] else first, "why": f"The other one does not follow a formula of the request. {unlike_words(off[0] or off[1])[2:]}", "sources": (two if off[0] else one)["sources"]}
     said = put(r, DECIDE.format(name=p["name"], piece=piece(p), rules=ruled(made, p), call=taken(first, p["name"]), input=seen_["input"], one=first, two=second, result_one=seen_["one"], result_two=seen_["two"]),
                goals(plan), T.tag("program", drawn(made)), *cited(one["passages"]))
     reply = model.say(said, None, DOUBT + 1500, 0.2, stop, SPEECH, think=DOUBT, until="\n```\n") + "\n```"
@@ -981,8 +1442,10 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             if broken and (put_right := changed(BETWEEN.join(broken[0]), BETWEEN.join(tries))):
                 slips.append((broken[1], *put_right))
             pieces, out, broken, wrong = list(tries), now, None, 0
-            missing = lacking(folder, plan)
-            say(WENT.format(printed=printed or "nothing", state=f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n"))
+            missing, alarm = lacking(folder, plan), strange(f"{printed}\n{told(seen(folder, '.', (name,)))}", plan.get("limits") or {})
+            pairs = [] if len(looked & {"formulas", "formulas again"}) > 1 else unlike(BETWEEN.join(pieces), plan, r["text"])[0]
+            looked |= {"formulas again" if "formulas" in looked else "formulas"} if pairs else set()
+            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else "")))
         else:
             broken, wrong, out = (list(tries), now["error"]), wrong + 1, out or now
             printed = f"Before that it printed:\n{printed}\n" if printed else ""
@@ -993,7 +1456,12 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
         return {**(out or {"ok": False, "error": "There was no program in the replies.", "out": "", "signs": [], "program": ""}), "method": method, "attempts": count, "slips": slips, "room": Path(folder).name}
     if broken or not out:                           # what is handed over is what ran last
         out = run(folder, pieces, name, r, seconds)
-    return {**out, **({"lacking": lacking(folder, plan), "results": seen(folder, ".", (name,))} if out["ok"] else {}), "method": method, "attempts": count, "slips": slips, "room": Path(folder).name}
+    if out["ok"]:
+        out = {**out, "lacking": lacking(folder, plan), "results": seen(folder, ".", (name,))}
+        out["strange"] = strange(told(out["results"], 20000), plan.get("limits") or {})
+        pairs, out["absent"] = unlike(out["program"], plan, r["text"])
+        out["unlike"], out["formulas"] = unlike_words(pairs).replace("- ", "", 1).split("\n- ") if pairs else [], len(F.read(r["text"]))
+    return {**out, "method": method, "attempts": count, "slips": slips, "room": Path(folder).name}
 
 
 def changed(old, new, most=3):
@@ -1005,13 +1473,22 @@ def changed(old, new, most=3):
 
 
 def judged(out):
-    """What speaks against a version of the work, in the order of its weight: it does not run, or files are missing or malformed."""
-    return (not out["ok"], len(out.get("lacking") or ()))
+    """What speaks against a version of the work, in the order of its weight: it does not run, files are missing or malformed, or it does something else than a formula of the request."""
+    return (not out["ok"], *(len(out.get(k) or ()) for k in ("lacking", "unlike")))
+
+
+def traced(out):
+    """What a program could make out about the formulas of the request in this version."""
+    n, unlike_, absent = out.get("formulas") or 0, out.get("unlike") or [], out.get("absent") or []
+    if not n:
+        return ""
+    said = [f"A program has looked for the {n} formulas of the request in this program and tried them out with many different values. {n - len(absent)} of them stand in it and give the same."]
+    return " ".join([*said, *([f"These do not: {' '.join(unlike_)}"] if unlike_ else []), *([f"It found no line that works out {', '.join(f'`{x}`' for x in rest[:8])}. That is only right if these data do not need it."] if (rest := [x for x in absent if not any(f"`{x}`" in u for u in unlike_)]) else [])])
 
 
 def review(model, r, plan, out, tried, stop, before=None):
     """What somebody finds who did not write the program. tried: changes that did not help. before: the version from which this one was made."""
-    material = [goals(plan), T.tag("program", T.shown(out["program"], 14000)), "\n".join(f"Seen in the program: {x}" for x in out.get("signs") or ()), T.tag("printed", T.shown(out["out"].strip(), 3000) or "nothing"), T.tag("results", told(out["results"], 5000)), f"What is wrong with the form: {'; '.join(out['lacking'])}" if out["lacking"] else "", "These changes were tried and did not help:\n" + "\n".join(f"- {x}" for x in tried) if tried else ""]
+    material = [goals(plan), T.tag("program", T.shown(out["program"], 14000)), "\n".join(f"Seen in the program: {x}" for x in out.get("signs") or ()), traced(out), T.tag("printed", T.shown(out["out"].strip(), 3000) or "nothing"), T.tag("results", told(out["results"], 5000)), f"What is wrong with the form: {'; '.join(out['lacking'])}" if out["lacking"] else "", ALARM.format(strange="; ".join(out["strange"])) if out.get("strange") else "", "These changes were tried and did not help:\n" + "\n".join(f"- {x}" for x in tried) if tried else ""]
     if before:
         lines = [x for x in unified_diff(before["program"].split("\n"), out["program"].split("\n"), lineterm="", n=1) if not x.startswith(("---", "+++", "@@"))]
         material += [T.tag("change", T.shown("\n".join(lines), 4000)), T.tag("before", T.shown(before["out"].strip(), 1500) + "\n" + told(before["results"], 2500))]
@@ -1116,7 +1593,7 @@ class Projects:
             if not doing:
                 yield t.work("understand", r, lambda stop: plan(model, r, t.lessons(r), stop), lambda out: self.planned(rid, out), stage="work", worth=4.0)
             return
-        goal = {k: need.get(k) or [] for k in ("deliver", "rules")}
+        goal = {**{k: need.get(k) or [] for k in ("deliver", "rules")}, **{k: next((f["body"].get(k) for f in reversed(trail) if f["way"] == "outline"), None) or {} for k in ("limits", "names")}}
         looks = list(t.planned(r, meaning, need, trail, mine, model))
         yield from looks
         if looks or doing:                          # one after the other, since the language model writes two things at once more slowly than one after the other
@@ -1153,7 +1630,7 @@ class Projects:
     @staticmethod
     def faults(version, seen_by):
         """What is known to be wrong with a version, the measured things first."""
-        return [*version["body"]["lacking"], *((seen_by["body"]["faults"] or ([] if seen_by["body"].get("sound") else [seen_by["body"]["verdict"]])) if seen_by else ())]
+        return [*version["body"]["lacking"], *(version["body"].get("unlike") or ()), *((seen_by["body"]["faults"] or ([] if seen_by["body"].get("sound") else [seen_by["body"]["verdict"]])) if seen_by else ())]
 
     def drafting(self, r, goal, trail, model, left):
         """The next step towards a first version: the work is taken apart, and every function is written, tried out on real values, written again by somebody else, and settled before the next one begins."""
@@ -1213,8 +1690,11 @@ class Projects:
             parts = [*made["parts"][:i], *out["split"], {**p, "whole": True}, *made["parts"][i + 1:]]
             self.outlined(rid, {**made, "parts": parts}, f"{p['name']} was too large to be checked at once. It gets {', '.join(q['name'] for q in out['split']) or 'no other function'} first.")
             return True
-        said = out.get("why") or (None if turn != SECOND else "It gives something else than the first." if out["differ"] else "It gives the same as the first.")
-        self.thinking.note(rid, "part", p["name"], step=turn, answer=said or out.get("printed") or None, body={**out, "turn": turn})
+        said, anew = out.get("why") or (None if turn != SECOND else "It gives something else than the first." if out["differ"] else "It gives the same as the first."), out.pop("anew", None) or {}
+        with self.state.together():
+            for name, source in anew.items():       # the cause lay in one that was finished before
+                self.thinking.note(rid, "part", name, step=LAST, answer=f"Put right, because {p['name']} came out far beyond what is to be expected with the one before.", body={"source": source, "turn": LAST, "sources": []})
+            self.thinking.note(rid, "part", p["name"], step=turn, answer=said or out.get("printed") or None, body={**out, "turn": turn})
         return True
 
     def surveyed(self, rid, files):
@@ -1302,7 +1782,7 @@ class Projects:
                                  "lessons": need.get("lessons") or [], "searched": [], "doubts": [why]}, 0.02, None, why)
                 return True
             body, seen_by = best["body"], next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == best["id"]), None)
-            faults, sound = self.faults(best, seen_by), bool(seen_by and seen_by["body"]["sound"])
+            faults, sound = [*self.faults(best, seen_by), *(f"{x}." for x in body.get("strange") or ())], bool(seen_by and seen_by["body"]["sound"])
             again = [f["body"]["differ"] for f in trail if f["way"] == "part" and f["body"]["turn"] == SECOND]
             twice, unlike = bool(again), sum(bool(x) for x in again)
             pattern = " + ".join(["a program for the whole work", *(["written twice"] if twice else []), *(["a reader accepts it"] if sound else [])])
