@@ -75,6 +75,7 @@ class Model:
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None):
         """One reply. seconds: how long it may be silent once it has begun to speak. How long it may speak follows from most and from the person, who waits only so long, because a slow machine is no fault of the reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
 
+        until: the words with which a reply is over, or a function that says so of what has been written so far whenever a fence of a program is among the last of it.
         odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
@@ -139,7 +140,7 @@ class Model:
                         parts.append((choice.get("delta") or {}).get("content") or "")
                         last = monotonic()
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
-                    if until and until in "".join(parts[-40:]):         # looked for here and not by the server, which would also find it in what the model writes down for itself while it thinks
+                    if until and ("```" in "".join(parts[-4:]) and until("".join(parts)) if callable(until) else until in "".join(parts[-40:])):         # looked for here and not by the server, which would also find it in what the model writes down for itself while it thinks
                         why = "stop"
                         break
         except (httpx.HTTPError, json.JSONDecodeError) as error:
@@ -151,7 +152,7 @@ class Model:
                 self.spent["read"] += usage.get("prompt_tokens") or 0
                 self.spent["written"] += usage.get("completion_tokens") or len(parts)       # whoever breaks off gets no account of it, and there is about one word part in each message
                 self.spent["seconds"] += monotonic() - began
-        text = Said("".join(parts).split(until)[0] if until else "".join(parts))
+        text = Said("".join(parts).split(until)[0] if until and not callable(until) else "".join(parts))
         text.cut, text.aimless = why in ("length", "aimless"), why == "aimless"
         if not text.strip():
             raise Empty("The model gave an empty reply.")

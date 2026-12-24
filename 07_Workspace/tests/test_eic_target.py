@@ -220,12 +220,15 @@ class Treating(base.Talk):
         self.assertTrue(all("force=2.0 * seen.x" in t and "Do better than that." in t for t in self.told("write")))
         self.assertIn("guess()", self.mind.thinking.piece(view["id"], "analysis.py").read_text())
 
-    def test_work_with_given_formulas_is_still_taken_apart_although_a_guess_is_there(self):
+    def test_work_with_given_formulas_is_taken_apart_if_the_first_program_does_not_get_it_right(self):
+        """What the writer does without any direction is measured first. Taking the work apart costs much more, and is there for what that leaves open."""
         with patch.object(J, "STATED", 1):
-            self.speak(**works.parted(works.program()))
+            self.speak(**{**works.parted(works.program()), "write": works.writer(HALF)})
             view = self.work()
         self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
-        self.assertIn("part", [s["how"] for s in view["steps"]])
+        ways = [s["how"] for s in view["steps"]]
+        self.assertGreater(ways.index("part"), ways.index("version", ways.index("version") + 1))         # after the plain guess and the first program
+        self.assertEqual(self.mind.state.memo("beginnings with formulas"), {J.FREE: [0, 1], J.PARTS: [1, 1]})
 
     def test_the_guess_is_all_there_is_if_nothing_runs(self):
         self.speak(write="```python\n1 / 0\n```", review=works.judged("It does nothing.", sound=False))
@@ -291,7 +294,7 @@ class Treating(base.Talk):
         self.assertIn("no file of results", G.blind(0.3, {}))
 
     def test_a_second_way_is_tried_and_the_better_reading_wins(self):
-        self.speak(write=lambda told, stop=None: (f"Fitted by least squares.\n{RIGHT}" if "Do it by another method" in told else f"Set by hand.\n{HALF}") if not any(x in told for x in works.TURNS.values()) else "FINISHED")
+        self.speak(how="Set by hand.", write=lambda told, stop=None: (f"Fitted by least squares.\n{RIGHT}" if "Do it by another method" in told else HALF) if not any(x in told for x in works.TURNS.values()) else "FINISHED")
         view = self.work()
         self.assertEqual(self.stiffness(view), 2.5)
         other = next(t for t in self.told("write") if "Do it by another method" in t)

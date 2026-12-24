@@ -18,7 +18,8 @@ from threading import Event
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"sources": T.READ_FOR_WORK, "plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE})
+base.PARTS.update({"sources": T.READ_FOR_WORK, "plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE, "how": J.HOW[:60], "free": "It is run once, alone, for at most"})
+base.SAME["free"] = "write"         # whoever writes the program, whether somebody directs them or not
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -95,10 +96,10 @@ def judged(*faults, better="none", verdict="The line explains every measurement.
 
 class Works(base.Talk):
     """The person hands over a goal and files. Here one formula in a request is enough to take the work apart."""
-    stated = 1
+    stated, begins, ways = 1, (J.PARTS, J.ORDERED, J.FREE), 1
 
     def setUp(self):
-        held = unittest.mock.patch.object(J, "STATED", self.stated)
+        held = unittest.mock.patch.multiple(J, STATED=self.stated, BEGINNINGS=self.begins, WAYS=self.ways)
         held.start()
         self.addCleanup(held.stop)
         super().setUp()
@@ -113,6 +114,41 @@ class Works(base.Talk):
 
     def made(self, view, name):
         return self.mind.thinking.piece(view["id"], name)
+
+    def begun(self, **settings):
+        """The work, begun in the ways that are in force and not in the one that a test is about."""
+        held = unittest.mock.patch.multiple(J, **{"BEGINNINGS": (J.FREE, J.PARTS, J.ORDERED), "STATED": 3, "WAYS": 3, **settings})
+        held.start()
+        self.addCleanup(held.stop)
+
+    def test_the_first_program_is_written_without_any_direction(self):
+        """What the language model does by itself is what EIC has to be better than, so it comes first and in full: the request, the files, and nothing on how to work."""
+        self.begun(WAYS=1)
+        self.speak(how="A line through the origin, fitted by least squares.")
+        view = self.work()
+        self.assertEqual(view["status"], "delivered")
+        first = turns(self.voice)[0]
+        self.assertTrue(first.endswith("Reply with the complete analysis.py in one ```python block. It is run once, alone, for at most 150 seconds."), first[-300:])
+        self.assertIn("Find the stiffness that explains them.", first)
+        self.assertFalse([x for x in (T.SELF, "Your part", "one row per measurement\n", "at most 150 lines") if x in first])
+        made, = [f["body"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"]
+        self.assertEqual((made["began"], made["method"]), (J.FREE, "A line through the origin, fitted by least squares."))
+
+    def test_the_way_that_measured_best_comes_first_the_next_time(self):
+        """Nobody writes into the code which way of working is the best one. It is counted, and the others keep their chance."""
+        guess = "def guess():\n    import json, pandas as pd\n    t = pd.read_csv('data/spring.csv')\n    t.assign(force=t.force.mean())[['x', 'force']].to_csv('fit.csv', index=False)\n    json.dump({'stiffness': 1.0}, open('answer.json', 'w'))"
+        measure = "def measure():\n    import pandas as pd\n    return float((pd.read_csv('fit.csv').force - pd.read_csv('data/spring.csv').force).abs().mean())"
+        self.begun(WAYS=2)
+        self.speak(measure=f"How far the fitted forces lie from the measured ones.\n```python\n{guess}\n\n{measure}\n```", how="Set by hand.",
+                   write=lambda told, stop=None: "FINISHED" if any(x in told for x in TURNS.values()) else program(k="2.0") if "It is run once, alone" in told else program(k="2.4"))
+        firsts = lambda: ["alone" if "It is run once, alone" in t else "ordered" for t in turns(self.voice) if not any(x in t for x in TURNS.values())]
+        view = self.work(wait=110)
+        self.assertEqual((view["status"], firsts()), ("delivered", ["alone", "ordered"]))
+        self.assertEqual(self.mind.state.memo("beginnings without formulas"), {J.FREE: [0, 1], J.ORDERED: [1, 1]})
+        self.assertEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.4)
+        self.work("This is another spring. " + BRIEF, wait=110)
+        self.assertEqual(firsts()[2:], ["ordered", "alone"])
+        self.assertEqual(self.mind.state.memo("beginnings without formulas"), {J.FREE: [0, 2], J.ORDERED: [2, 2]})
 
     def test_whoever_wrote_a_function_is_only_asked_again_where_a_program_has_found_something(self):
         """Asked every time whether the numbers can be true, they take right ones for wrong."""
@@ -948,6 +984,14 @@ class Pieces(unittest.TestCase):
 
     def look(self, source, text="Use 2.75 as the exponent."):
         return J.looked_over(source, {"text": text, "files": [["data/p.json", "JSON:\n  slope: 7.567\n  rows: 120\n  exponent: 2.75", []]]})
+
+    def test_a_reply_is_over_when_a_program_hands_over_everything(self):
+        """Whoever thinks aloud writes pieces before it, and after it would only say the same once more."""
+        over = J.whole({"deliver": [{"file": "analysis.py"}, {"file": "fit.csv"}, {"file": "out/answer.json"}]}, "analysis.py")
+        said = "It has to stand in one ```python block. A first try:\n```python\nimport json\n```\nNow the whole:\n```python\nimport json\nopen('fit.csv', 'w').write('')\njson.dump({}, open('out/answer.json', 'w'))\n"
+        self.assertEqual([over(said[:said.index("Now the whole")]), over(said), over(said + "```")], [False, False, True])
+        self.assertTrue(J.fenced(said + "```\nAnd so on.").endswith("open('out/answer.json', 'w'))"))
+        self.assertFalse(over(said + "print(\n```"))
 
     def test_what_a_reader_says_is_taken_apart(self):
         self.assertEqual(J.opinion(judged("fit() divides by x, and has to divide by x ** 2", "answer.json holds text\n  instead of a number", better="Fit an offset as well.", verdict="Not far.", sound=False, helped=False)),

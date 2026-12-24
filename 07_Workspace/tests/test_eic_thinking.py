@@ -25,6 +25,7 @@ from bridge.eic.workers import Crew
 
 PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
          "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
+SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
 
@@ -48,6 +49,7 @@ class Voice:
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")
         part = next(k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told)
+        part = SAME.get(part, part)
         self.heard.append((part, told, think))
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
         if isinstance(reply, list):
