@@ -32,7 +32,7 @@ FILE = r"(?<![\w/.])(?:\./)?((?:[\w-]+/)*[\w-]+\.(?:csv|tsv|json|npy|npz|png|svg
 KEPT = 7000                         # letters of what is known about the files that every step gets to see
 RUN, ROOM = 150, 3_000_000_000      # seconds that one run may take, and bytes of memory
 USUAL = ("numpy", "pandas", "scipy", "matplotlib", "sympy", "sklearn", "networkx")          # libraries that programs may use, as far as they are there
-PLOT, PAUSE, DOUBT, NEXT, SEEK, CARE = 900, 400, 900, 900, 600, 2000       # word parts it may think before it takes the work apart, before the second person writes a function, where two people disagree, before every step that changes a program, how much of that it may think before it names the cause, and before it judges the work of another
+PLOT, PAUSE, DOUBT, NEXT, CARE = 900, 400, 900, 900, 2000       # word parts it may think before it takes the work apart, before the second person writes a function, where two people disagree, before every step that changes a program, and before it judges the work of another
 OUTSET = 2500                               # and before it writes a whole program by itself
 PIECES, REPAIRS = 18, 8             # replies in which a program is written, and in which it is changed
 TRIALS, TRY = 7, 40                 # replies in which one function is written and tried out, and seconds that trying it out may take
@@ -386,40 +386,16 @@ Print the few numbers that show whether the results are right: how well they fit
 
 WENT = """It printed:
 {printed}
-{state}{then}"""
-
-NAMED = "the names of the functions that have to change, and write no program yet."          # what every message ends with that asks for a cause: first the finding and then the operation, so that nobody writes the whole program again to change three lines
-
-JUDGE = f"""Look at these numbers. Can they be true, and is every rule of the request kept? If everything is done and right, reply with FINISHED and nothing else. If something has to change, reply with one sentence that names the cause, and with {NAMED}"""
-
-ANEW = """Now write {what}, in one ```python block. It takes the place of the old one, the rest of the program stays as it is, and everything is run again."""
-
-IDLE = "Worked out or handed over in this program and never used: {idle}. Look whether one of them should have been used.\n"
-
-CONTROL = """Before you change anything on a guess, find out where the mistake sits, as a laboratory does with a sample whose value is known. Take the function that does the main work, and make a case for it whose right result you know, because you made it yourself: choose a result that is not a trivial one, and work out from it what goes into the function, in the same kind, size and form as the real data. Call the function on it, and print what it gives beside what it should give. At the very end print on a line of its own how far the two are apart, as a share of the size of what it should give: 0 if they are the same.
-Reply with nothing but this trial, in one ```python block of at most 25 lines. The functions of your program are there under their names, and nothing else of it has run."""
-
-TRIED = """The trial printed:
-{printed}
-{verdict}"""
-
-OFF = f"""What comes out is not what was put in, so the mistake sits in that function, unless it sits in the trial. Go through the function line by line with the numbers of this case, and look for the line after which they are no longer what they should be. If it was the trial that was wrong, reply with the whole corrected trial in one ```python block. If it is the function, reply with one sentence that names the cause, and with {NAMED}"""
-
-AGREES = f"""What comes out is what was put in, so this function does what it should in such a case. The mistake lies in what it is given, in what is done with its result, or in something that the real data have and this case did not. Reply with a harder trial, whole, in one ```python block, or with one sentence that names the cause, and with {NAMED}"""
-
-STOPPED = """The trial stopped: {error}
-{printed}If the cause lies in the trial, reply with the whole corrected trial in one ```python block. If it lies in the function, reply with the corrected function, whole."""
-
-KNOWN = "On the case that you made yourself, what comes out is now off by {off:.3g}, where 0 is right.\n"
+{state}Look at these numbers. Can they be true, and is every rule of the request kept? If something has to change, reply with one sentence that names the cause, and with what changes in one ```python block: a function that you write anew takes the place of the old one, and everything is run again. If everything is done and right, reply with FINISHED and nothing else."""
 
 BROKEN = """It stopped: {error}
-{printed}Find the cause. Reply with one sentence that names it, and with """ + NAMED
+{printed}Find the cause. Reply with every function that changes, each one whole, in one ```python block. What you leave out stays as it is."""
 
 UNREADABLE = """Python cannot read that program: {error}
 Write it once more, whole, in one ```python block, and close every bracket and every quote."""
 
 SLOW = """It was stopped, because it did not finish within {seconds} seconds on one processor core.
-{printed}Find out what takes so long and make it at least ten times faster: fewer or coarser steps, arrays instead of loops, a cheaper method. Reply with one sentence that says how, and with """ + NAMED
+{printed}Find out what takes so long and make it at least ten times faster: fewer or coarser steps, arrays instead of loops, a cheaper method. Reply with every function that changes, each one whole, in one ```python block. What you leave out stays as it is."""
 
 UNDONE = """Not yet. {what}
 Write what is still to be done in one ```python block. It is run after what is there already."""
@@ -431,7 +407,7 @@ NOTHING = """There was no program in that reply. Reply with one ```python block,
 
 BETTER = """The program ran through. Somebody who did not write it has looked at it and at the results:
 {faults}
-{change}Change it so that the results get better. When the results are right, reply with FINISHED and nothing else. Otherwise reply with one sentence that names the cause, and with """ + NAMED
+{change}Change it so that the results get better. Reply with one sentence that names the cause, and with every function that changes, each one whole, in one ```python block. What you leave out stays as it is, and everything is run again. When the results are right, reply with FINISHED and nothing else."""
 
 READING = """Somebody else measures the results, so that it does not rest on anybody's opinion: {what} 0 would be perfect, and 1 is what a plain guess gets. Now it reads {reading:.4g}{before}.{worse}
 """
@@ -440,7 +416,7 @@ STILL = " So {share:.0%} of the error of a plain guess is still in them."
 
 WORSE = " So these results are no better than those of somebody who has not done the work at all. That comes from a mistake in the program and not from something that could be refined. Go through what you do for one single case, step by step and with its real numbers, and look for the step that does something else than you meant."
 
-TITRATE = """There is time left, and the measure still reads {reading:.4g}.{worse} Find out what it suffers from most: look at where the results fit the data worst, and at what the method leaves out. If it reads worse after a change, the version from before is put back. Reply with FINISHED only if nothing more can be gained. Otherwise reply with one sentence that names it, and with """ + NAMED
+TITRATE = """There is time left, and the measure still reads {reading:.4g}.{worse} Find out what it suffers from most: look at where the results fit the data worst, and at what the method leaves out. Reply with one sentence that names it, and with every function that changes, each one whole, in one ```python block. If it reads worse then, the version from before is put back. Reply with FINISHED only if nothing more can be gained."""
 
 OTHERWISE = """Somebody else has already done this work in this way: {method}
 {reading}Do it by another method, one that rests on other assumptions or on another idea, so that the two can be held against each other."""
@@ -1658,47 +1634,6 @@ def run(folder, pieces, name, r, seconds=RUN):
     return {"ok": out["ok"], "error": out.get("error"), "out": "".join(parts), "last": parts[-1] if out["ok"] or len(parts) == len(pieces) else "", "signs": signs, "program": source}
 
 
-def forgotten(source):
-    """What a function works out or is handed and never uses, as "`name` in `function`". What was found and then forgotten is often the mistake itself."""
-    out = []
-    for work in ast.walk(ast.parse(source)):
-        if isinstance(work, ast.FunctionDef):
-            used = {n.id for n in ast.walk(work) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-            held = [e.id for n in ast.walk(work) if isinstance(n, ast.Assign) for t in n.targets for e in ast.walk(t) if isinstance(e, ast.Name) and isinstance(e.ctx, ast.Store)]
-            out += [f"`{x}` in `{work.name}`" for x in dict.fromkeys([*(a.arg for a in work.args.args), *held]) if x not in used and not x.startswith("_")]
-    return out
-
-
-def named_in(words, pieces):
-    """The functions of a program that somebody names. A name that is also a word counts only if it is written as a name."""
-    try:
-        names = [n.name for n in ast.parse(BETWEEN.join(pieces)).body if isinstance(n, ast.FunctionDef)]
-    except SyntaxError:
-        return []
-    return [n for n in names if re.search(rf"(?<!\w){n}(?!\w)" if "_" in n else rf"[`'\"]{n}\b|(?<!\w){n}\(", words)]
-
-
-def acts(code):
-    """Is a piece a trial, which does something by itself and leaves nothing behind, or a part of the program?"""
-    body = ast.parse(code).body
-    if any(getattr(n, "name", "") == "main" for n in body) or re.search(r"\bmain\(\)|\.(?:to_csv|to_json|save|savez|savez_compressed|savetxt|savefig|dump|write|write_text)\(", code):
-        return False
-    return any(isinstance(n, (ast.Expr, ast.For, ast.While, ast.With, ast.If, ast.Try)) and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)) for n in body)
-
-
-def on_control(folder, pieces, control, seconds=60):
-    """The functions of a program on a case whose right result is known: {"ok", "error", "out", "off"}. off: the last number that was printed, how far what came out lies from what was put in."""
-    source = f"{G.definitions(BETWEEN.join(pieces))}\n\n\n{control}"
-    if fault := P.vet(source, True):
-        return {"ok": False, "error": fault, "out": "", "off": None}
-    room = G.copied(folder, Path(folder) / "control")
-    out = P.run(source, seconds=seconds, memory=ROOM, folder=room)
-    shutil.rmtree(room, ignore_errors=True)
-    said = re.findall(r"(?<![\w.])[-+]?\d+\.?\d*(?:e[-+]?\d+)?|\bnan\b|\binf\b", (out["out"].strip().split("\n") or [""])[-1], re.I)
-    off = abs(float(said[-1])) if out["ok"] and said else None
-    return {"ok": out["ok"], "error": out.get("error"), "out": out["out"].strip(), "off": 1e9 if off is not None and not off < 1e9 else off}
-
-
 def standing(reading, aim):
     """What a reading means, in words. A bare number tells whoever hears it as little as a laboratory value without its usual range."""
     return "" if not aim.get("base") or reading <= GOOD else WORSE if reading >= 1 else STILL.format(share=reading)
@@ -1710,7 +1645,6 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
     libraries, seconds, name = ", ".join(m for m in USUAL if m in P.WITH_FILES), int(min(RUN, max(20, left() / 4))), called(r["text"])
     pieces, out, method, slips = [change["program"]] if change else [], None, "", []               # pieces: the program as it last ran through
     broken, wrong, looked, count = None, 0, set(), 0                    # the pieces that stopped last, what was new in them and why they stopped, how often in a row, what was pointed out already
-    control, off, asked, spoilt, firm = (change or {}).get("control"), None, bool((change or {}).get("control")), 0, None          # a case with a known result, how far off the program is on it, whether it was asked for, how often it did not run, and the state that did best on it although its reading is no better
     kept, idle, gains = None, 0, []                                     # the best state so far, {"reading", "pieces", "out"}, how many changes in a row have not lowered the reading, and the changes that clearly have
     if not talk:
         talk += put(r, WRITE.format(seconds=seconds, libraries=libraries), goals(plan), T.findings(found), T.taught(lessons))
@@ -1719,15 +1653,11 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
         if sum(len(m["content"]) for m in talk) > LONGEST or len(talk) < 3:
             talk[:] = [*talk[:2], {"role": "assistant", "content": f"```python\n{change['program']}\n```"}]
         say(BETTER.format(faults="\n".join(f"- {x}" for x in change["faults"]) or "- There is nothing wrong with the form.", change=f"What they would change: {change['change']}\n" if change["change"] else ""))
-    named, cause, steps, limit = None, "", 0, REPAIRS if change else PIECES         # the turn in which it said what is wrong, its words, and how many such turns there have been
-    for turn in range(2 * limit):
-        if turn - steps >= limit:
-            break
+    for turn in range(REPAIRS if change else PIECES):
         if sum(len(m["content"]) for m in talk) > LONGEST:                              # the dialogue has grown too long to be read again and again: it goes on from where things stand
             talk[2:-1] = [{"role": "assistant", "content": f"{method}\n\nThe program so far:\n```python\n{BETWEEN.join(broken[0] if broken else pieces)}\n```"}]
-        first, then = NAMED in talk[-1]["content"], named is not None and named == turn - 1
-        thought = OUTSET if len(talk) <= 2 else SEEK if first else NEXT - SEEK if then else NEXT
-        reply = f"{draft[0]}\n\n```python\n{draft[1]}\n```" if draft and len(talk) <= 2 else model.say(talk, None, thought + 3200, 0.2 if wrong < 3 else 0.6, stop, SPEECH, seed=turn, think=thought, until="```python\n" if first and "```" not in talk[-1]["content"][-700:] else "\n```\n")       # one piece, and not the next ones as well, which could only be guessed
+        thought = OUTSET if len(talk) <= 2 else NEXT
+        reply = f"{draft[0]}\n\n```python\n{draft[1]}\n```" if draft and len(talk) <= 2 else model.say(talk, None, thought + 3200, 0.2 if wrong < 3 else 0.6, stop, SPEECH, seed=turn, think=thought, until="\n```\n")       # one piece, and not the next ones as well, which could only be guessed
         reply = f"{reply}\n```" if reply.count("```") % 2 else str(reply)
         talk.append({"role": "assistant", "content": reply})
         if stop.is_set():
@@ -1737,10 +1667,7 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
         note(reply)
         if not found_pieces:
             missing = lacking(folder, plan) if out and out["ok"] else [out["error"] if out else "There is no program yet."]
-            if (pieces or broken) and words and "FINISHED" not in reply.upper() and named != turn - 1:           # it has said what is wrong. Now only that is written, and not the whole program once more
-                named, cause, steps = turn, words, steps + 1
-                say(ANEW.format(what=f"{' and '.join(f'`{x}`' for x in changing[:4])} anew, whole, and nothing else of the program" if (changing := named_in(words, broken[0] if broken else pieces)) else "every function that changes, each one whole, and nothing else of the program"))
-            elif "FINISHED" not in reply.upper():
+            if "FINISHED" not in reply.upper():
                 say(NOTHING)
             elif missing and "missing" not in looked:
                 looked |= {"missing"} if turn > PIECES - 4 else set()
@@ -1754,7 +1681,7 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             else:
                 break
             continue
-        code, count, words = T.code_in(reply), count + 1, cause if then else words
+        code, count = T.code_in(reply), count + 1
         new = T.stitched(model, code, stop)
         if new != code:
             talk[-1]["content"] = reply.replace(code, new)              # who writes it goes on from the mended version
@@ -1765,19 +1692,6 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             if wrong > MENDS or left() < CLOSING + 30:
                 break
             continue
-        if asked and pieces and not broken and spoilt < 3 and acts(new):       # a trial on a case with a known result, which is no part of the program
-            got = on_control(folder, pieces, new, min(60, seconds))
-            if stop.is_set():
-                raise Cut("no longer needed")
-            spoilt += not got["ok"]
-            if got["ok"]:
-                control, off = new, got["off"]
-                say(TRIED.format(printed=T.shown(got["out"], 1800) or "nothing", verdict=AGREES if off is not None and off <= GOOD else OFF))
-            elif spoilt > 2:
-                say(f"That trial is given up. {JUDGE}")
-            else:
-                say(STOPPED.format(error=got["error"], printed=f"Before that it printed:\n{T.shown(got['out'], 900)}\n" if got["out"] else ""))
-            continue
         ways, now, tries = [placed(broken[0] if broken else pieces, new), *([placed(pieces, new), [*pieces, new]] if pieces else [])], None, None
         for way in dict.fromkeys(map(tuple, ways)):                     # what it writes anew belongs where the old one stood. If that does not work, it comes last, as in a notebook
             got = run(folder, way, name, r, seconds)
@@ -1787,20 +1701,7 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
                 now, tries = got, way
             if got["ok"]:
                 break
-        mends, slow = [], r"It (?:was stopped|did not finish|ran out)|These names"
-        while not now["ok"] and len(mends) < 3 and not re.match(slow, now["error"] or "") and (one := T.patched(model, BETWEEN.join(tries), now["error"], stop)):       # a slip in one place needs no second operation
-            got = run(folder, [one[0]], name, r, seconds)
-            if stop.is_set():
-                raise Cut("no longer needed")
-            if not got["ok"] and got["error"].split(" (line")[0] == now["error"].split(" (line")[0]:
-                break
-            mends.append((now["error"], *one[1:]))
-            now, tries = got, [one[0]]
-        slips += mends
         printed = T.shown(now["last"].strip(), 1500)
-        if mends:
-            note("Written again, because it stopped there:\n\n" + "\n\n".join(f"```python\n{new}\n```" for _, _, new in mends))
-            printed = "\n".join([*(f"(It had stopped at `{was}`: {error.split(' (line')[0]} That place now reads `{new}`.)" for error, was, new in mends), printed])
         if now["ok"]:
             if broken and (put_right := changed(BETWEEN.join(broken[0]), BETWEEN.join(tries))):
                 slips.append((broken[1], *put_right))
@@ -1808,26 +1709,20 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             missing, alarm = lacking(folder, plan), strange(f"{printed}\n{told(seen(folder, '.', (name,)))}", plan.get("limits") or {})
             pairs = [] if len(looked & {"formulas", "formulas again"}) > 1 else unlike(BETWEEN.join(pieces), plan, r["text"])[0]
             looked |= {"formulas again" if "formulas" in looked else "formulas"} if pairs else set()
-            was, off = off, on_control(folder, pieces, control, min(60, seconds))["off"] if control else None
             read, before = None if missing or not aim else G.reading(G.copied(folder, Path(folder) / "measured"), aim, BETWEEN.join(pieces))[0], ""
             if read is not None:
                 if kept is None or read < kept["reading"] * GAIN:
                     before = f", and {kept['reading']:.4g} before this change" if kept else ""
                     if kept and read < 0.8 * kept["reading"] and words:
                         gains.append((T.brief(words, 400), kept["reading"], read))
-                    kept, idle, firm = {"reading": read, "pieces": list(pieces), "out": now, "off": off}, 0, None
+                    kept, idle = {"reading": read, "pieces": list(pieces), "out": now}, 0
                     looked.discard("finished")          # as long as it responds, the treatment goes on
                     G.copied(folder, Path(folder) / "kept")
-                elif off is not None and was is not None and off < 0.5 * was:         # a function has been put right on a case with a known result. That the reading is no lower for it means that there is one more mistake
-                    before, idle, firm = f", and {kept['reading']:.4g} before this change. The change stays all the same, since it brought the known case closer to its right result. So there is another mistake besides", 0, (list(pieces), now, off)
                 else:                               # what does not help is taken back, as with a drug that brings nothing
-                    before, idle = f". Before this change it was {kept['reading']:.4g}, so that version is put back. Try something else, or reply with FINISHED", idle + 1
-                    pieces, out, off = (list(firm[0]), *firm[1:]) if firm else (list(kept["pieces"]), kept["out"], kept["off"])
+                    before, idle, pieces, out = f". Before this change it was {kept['reading']:.4g}, so that version is put back. Try something else, or reply with FINISHED", idle + 1, list(kept["pieces"]), kept["out"]
                 if idle >= STALE:
                     break
-            find_out = read is not None and read > GOOD and not asked and aim.get("base") and left() > 3 * CLOSING
-            asked = asked or bool(find_out)
-            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (READING.format(what=aim["what"], reading=read, before=before, worse=standing(read, aim)) if read is not None else "") + (IDLE.format(idle=", ".join(idle_ones[:8])) if (alarm or read is not None and read > GOOD) and (idle_ones := forgotten(BETWEEN.join(pieces))) else "") + (KNOWN.format(off=off) if off is not None else "") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else ""), then=CONTROL if find_out else JUDGE))
+            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (READING.format(what=aim["what"], reading=read, before=before, worse=standing(read, aim)) if read is not None else "") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else "")))
         else:
             broken, wrong, out = (list(tries), now["error"]), wrong + 1, out or now
             printed = f"Before that it printed:\n{printed}\n" if printed else ""
@@ -1841,10 +1736,10 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
         shutil.move(Path(folder) / "kept" / "work", Path(folder) / "work")
         for room in ("kept", "measured"):
             shutil.rmtree(Path(folder) / room, ignore_errors=True)
-        out, off = {**kept["out"], "reading": kept["reading"]}, kept["off"]
+        out = {**kept["out"], "reading": kept["reading"]}
     elif broken or not out:                         # or else what ran last
         out = run(folder, pieces, name, r, seconds)
-    return {**(looked_at(out, r, plan, folder, name) if out["ok"] else out), "method": method, "attempts": count, "slips": slips, "gains": gains, "room": Path(folder).name, **({"control": control, "off": off} if control and off is not None else {})}
+    return {**(looked_at(out, r, plan, folder, name) if out["ok"] else out), "method": method, "attempts": count, "slips": slips, "gains": gains, "room": Path(folder).name}
 
 
 def looked_at(out, r, plan, folder, name):
@@ -2101,7 +1996,7 @@ class Projects:
         if start is None:
             self.talks.pop(rid, None)
         talk, found = self.talks.setdefault(rid, []), t.found(trail)[0]
-        order = {"program": start["body"]["program"], "faults": list(faults), "change": change, "control": start["body"].get("control")} if start else None
+        order = {"program": start["body"]["program"], "faults": list(faults), "change": change} if start else None
         made = [v for v in trail if v["way"] == "version"]
         before = [f"An earlier attempt did not work: {v['body'].get('method')}\nIt ended with: {v['body'].get('error')}\nChoose a simpler way." for v in made if v["status"] == "failed"][-1:] if start is None else []
         aim = next((f["body"] for f in reversed(trail) if f["way"] == "target"), None)
@@ -2295,7 +2190,6 @@ class Projects:
                 f"I wrote a program, ran it on your files and mended or changed it {runs - 1} times." if runs > 1 else "I wrote a program and ran it on your files.",
                 f"Every function was tried out on its own. {len(again)} that have to follow an exact rule were written twice, and {unlike or 'none'} of them did not give the same{' and had to be decided' if unlike else ''}." if twice else "",
                 f"Before there were any results I settled how they are measured: {aim['what']} 0 would be perfect and 1 is what a plain guess gets. They read {body['reading']:.3g}{', and spoiled on purpose ' + ', '.join('nothing at all' if x is None else f'{x:.3g}' for x in aim['spoiled'].values()) if aim.get('spoiled') else ''}." if aim.get("source") and body.get("reading") is not None else "",
-                f"On a case whose right result I had made myself, the main function was off by {body['off']:.2g}, where 0 is right." if body.get("off") is not None else "",
                 f"I did the work a second time by another method. {beside['answer']}" if beside else "",
                 f"A reader who did not write it says: {seen_by['body']['verdict']}" if seen_by else "") if x)
             text = said or f"The files are ready, but there was no time to write an account of them. The program printed:\n{T.shown(body['out'].strip(), 2500)}"

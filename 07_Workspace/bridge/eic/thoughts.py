@@ -238,17 +238,6 @@ def code_in(text):
     return max(found, key=len) if found else re.sub(r"^```(?:python|py)?|```$", "", text.strip()).strip()
 
 
-PATCH = """This program stopped in one place:
-```python
-{part}
-```
-It says: {error}
-It stands here:
-```python
-{around}
-```
-If the slip is in this place itself, such as a wrong name, a wrong form or a careless printed line, reply with only this place as it has to be, in one ```python block. If the cause lies further up, reply with ELSEWHERE."""
-
 STITCH = """Python cannot read this part of a program:
 ```python
 {part}
@@ -328,30 +317,6 @@ def stitched(model, source, stop, most=5):
                 if failed > 2:
                     return source
     return source
-
-
-def patched(model, source, error, stop, most=8):
-    """A program that stopped in one statement, with only that statement written again: (program, what it was, what it is now), or None if the cause lies elsewhere or this does not lead to a program."""
-    at = re.search(r"\(line (\d+)", error or "")
-    try:
-        tree, line = ast.parse(source), int(at[1]) if at else 0
-    except (SyntaxError, ValueError):
-        return None
-    here = [n for n in ast.walk(tree) if isinstance(n, ast.stmt) and not hasattr(n, "body") and n.lineno <= line <= n.end_lineno]
-    if not here or here[-1].end_lineno - here[-1].lineno >= most:
-        return None
-    lines, first, last = source.split("\n"), here[-1].lineno, here[-1].end_lineno
-    was = "\n".join(lines[first - 1:last])
-    reply = model.say([{"role": "user", "content": PATCH.format(part=dedent(was), error=error[:400], around="\n".join(lines[max(0, first - 12):last + 3]))}], None, 500, 0.1, stop)
-    new = dedent(code_in(reply)).strip("\n")
-    if "```" not in reply or not new.strip() or len(new.split("\n")) > last - first + 4 or new == dedent(was):
-        return None
-    tried = "\n".join([*lines[:first - 1], indent(new, was[:len(was) - len(was.lstrip())]), *lines[last:]])
-    try:
-        ast.parse(tried)
-    except (SyntaxError, ValueError):
-        return None
-    return tried, dedent(was), new
 
 
 PROGRAMS = r"```.*?(?:```|\Z)|<function-call>.*?(?:</function-call>|\Z)"      # where a reply holds a program and not words

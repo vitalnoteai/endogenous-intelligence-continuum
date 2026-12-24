@@ -111,8 +111,6 @@ class Instrument(unittest.TestCase):
 
         class Builder:
             def say(self, talk, *_, **__):
-                if talk[-1]["content"].startswith(J.T.PATCH[:34]):
-                    return "ELSEWHERE"
                 heard.append(talk[-1]["content"])
                 return replies.pop(0)
         out = G.proposed(Builder(), [{"role": "user", "content": "Propose a measure."}], self.bare, threading.Event())
@@ -120,16 +118,6 @@ class Instrument(unittest.TestCase):
         self.assertEqual(out["what"], "Measured is how far the fitted forces lie from the measured ones.")       # and not what was wrong with the program
         for said, why in zip(heard[1:], ("there is no function guess()", "AttributeError", "it gave 0 for a plain guess")):
             self.assertIn(f"It was tried out on a plain guess, and it stopped: {why}", said)
-
-    def test_an_instrument_with_one_slip_gets_one_line_anew(self):
-        slip, heard = GOOD.replace("seen.force - made.force", "seen.force - made.strength"), []
-
-        class Builder:
-            def say(self, talk, *_, **__):
-                heard.append(talk[-1]["content"])
-                return slip if len(heard) == 1 else "```python\nreturn float(((seen.force - made.force) ** 2).mean() ** 0.5)\n```"
-        out = G.proposed(Builder(), [{"role": "user", "content": "Propose a measure."}], self.bare, threading.Event())
-        self.assertEqual((out["source"], out["base"] > 0, len(heard)), (J.T.code_in(GOOD), True, 2))
 
     def test_functions_that_were_asked_for_need_no_plain_guess(self):
         self.assertEqual(G.baseline(self.bare(), "def measure():\n    return f(2)", True), (None, None))
@@ -209,20 +197,6 @@ class Treating(base.Talk):
         self.assertEqual(len(self.told("stitch")), 1)
         self.assertFalse(any("It stopped" in t for t in self.told("write")))
 
-    def test_a_slip_in_one_line_is_put_right_there_and_not_by_writing_everything_again(self):
-        """A program that was right stopped at a careless printed line, and mending it had taken three and a half minutes."""
-        slip = 'print("stiffness", [k, k].mean())'
-        self.speak(write=works.writer(RIGHT.replace('print("stiffness", k)', slip)), patch='```python\nprint("stiffness", k)\n```')
-        view = self.work()
-        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
-        self.assertEqual((len(self.told("patch")), any("\nIt stopped: " in t for t in self.told("write"))), (1, False))
-        self.assertIn("That place now reads `print(\"stiffness\", k)`", self.told("write")[-1])
-        self.assertEqual([x["now"] for x in self.mind.state.memo("slips").values()], ['print("stiffness", k)'])
-        self.speak(write=works.writer(RIGHT.replace('print("stiffness", k)', slip), broken=RIGHT), patch="ELSEWHERE")
-        view = self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
-        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
-        self.assertTrue(any("\nIt stopped: AttributeError" in t for t in self.told("write")))
-
     def test_a_program_that_nobody_can_read_is_replaced_and_not_kept(self):
         """It once stayed where it was, with every correction behind it, so that none of them could ever run."""
         line = 'print("stiffness", k)'
@@ -287,66 +261,6 @@ class Treating(base.Talk):
         asked = next(t for t in self.told("write") if "There is time left, and the measure still reads 0.4" in t)
         self.assertIn("never used: spare", asked.split("There is time left")[1])         # in the same breath, and not in a round of its own before it
         self.assertFalse(any("Look at this once more" in t for t in self.told("write")))
-
-    # ---- a case whose right result is known
-
-    KNOWN = "```python\nt = pd.DataFrame({'x': [1.0, 2.0, 5.0]})\nt['force'] = 3.0 * t.x\ngot = fit(t)\nprint('gives', got, 'and should give 3')\nprint(abs(got - 3.0) / 3.0)\n```"
-
-    def test_a_program_that_is_far_off_is_tried_on_a_case_with_a_known_result(self):
-        self.speak(write=works.writer(HALF, control=self.KNOWN, tried=f"The slope was set by hand.\n{RIGHT}"))
-        view = self.work()
-        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
-        self.assertTrue(any("The trial printed:\ngives 2.0 and should give 3\n0.333" in t and J.OFF in t for t in self.told("write")))
-        body = [f["body"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"][-1]
-        self.assertEqual((body["off"], "should give 3" in body["control"], "should give 3" in body["program"]), (0.0, True, False))        # the trial is no part of the program
-        self.assertIn("On a case whose right result I had made myself, the main function was off by 0", view["basis"]["method"])
-
-    def test_a_function_that_was_put_right_stays_although_another_mistake_hides_it(self):
-        """Two mistakes. With only the first one put right, the measure reads worse than before."""
-        right = "(t.force * t.x).sum() / (t.x ** 2).sum()"
-        both = works.program(k="2.0").replace("k = float(fit(t))", "k = float(fit(t)) * (0.9 if fit(t) == 2 else 0.2)")
-        fit = f"The slope was set by hand.\n```python\ndef fit(t):\n    return {right}\n```"
-        self.speak(write=works.writer(both, control=self.KNOWN, tried=fit, went=lambda told, stop=None: f"The result was made smaller afterwards.\n{RIGHT}" if "So there is another mistake besides" in told.split("It printed:")[-1] else "FINISHED"))
-        view = self.work()
-        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
-
-    def test_a_trial_that_stops_is_put_right_and_one_that_never_runs_is_given_up(self):
-        never = "```python\nprint(fit(nothing))\n```"
-        self.speak(write=works.writer(HALF, control=never, stopped=self.KNOWN, tried=RIGHT))
-        view = self.work()
-        self.assertEqual(self.stiffness(view), 2.5)
-        self.assertTrue(any("The trial stopped: NameError" in t for t in self.told("write")))
-        before = len(self.told("write"))
-        self.speak(write=works.writer(HALF, control=never, stopped=never, titrate=RIGHT))
-        view = self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
-        self.assertEqual(self.stiffness(view), 2.5)
-        self.assertEqual(max(t.count("The trial stopped") for t in self.told("write")[before:]), 2)
-
-    def test_what_counts_as_a_trial(self):
-        self.assertTrue(J.acts("x = 3\nprint(f(x))"))
-        for part in ("def f(x):\n    return 2 * x", "LIMIT = 3.5", 'import os\n"words"', "def main():\n    print(3)\nmain()", "if __name__ == '__main__':\n    main()", "t.to_csv('fit.csv')\nprint(3)"):
-            self.assertFalse(J.acts(part), part)
-
-    def test_first_the_cause_and_then_only_the_function_that_changes(self):
-        """The writer used to write the whole program again to change three lines."""
-        fit = "```python\ndef fit(t):\n    return (t.force * t.x).sum() / (t.x ** 2).sum()\n```"
-        self.speak(write=works.writer(HALF, titrate="The slope was set by hand in `fit`.", anew=fit))
-        view = self.work()
-        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
-        heard = self.told("write")
-        self.assertTrue(any("Now write `fit` anew, whole, and nothing else of the program, in one" in t for t in heard))
-        self.assertIn("with this change: The slope was set by hand in `fit`.", self.mind.state.find("insight")[0]["text"])
-
-    def test_what_was_worked_out_and_never_used_is_said_when_the_results_are_far_off(self):
-        """The program looked for the nearest neighbours and then never used them."""
-        lost = HALF.replace("def fit(t):\n", "def fit(t):\n    a, slope = t.x.mean(), (t.force * t.x).sum() / (t.x ** 2).sum()\n    b = a\n    print(b > 0)\n")
-        self.assertEqual(J.forgotten(lost.split("```python\n")[1].split("```")[0]), ["`slope` in `fit`"])
-        self.speak(write=works.writer(lost, control=RIGHT))
-        view = self.work()
-        self.assertEqual(self.stiffness(view), 2.5)
-        heard = [t.split("It printed:")[-1] for t in self.told("write") if "It printed:" in t]
-        self.assertIn("never used: `slope` in `fit`", heard[0])
-        self.assertNotIn("never used", heard[-1])          # and nobody is bothered with it when everything fits
 
     def test_as_long_as_changes_help_nobody_is_let_off(self):
         """Whoever writes it says after every change that it is finished. Two changes help, the third brings nothing, and that is the end of it."""

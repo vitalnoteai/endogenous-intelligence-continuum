@@ -44,7 +44,7 @@ if __name__ == "__main__":
 ```'''
 
 
-TURNS = {"unreadable": "\nPython cannot read that program: ", "went": "\nIt printed:\n", "control": "make a case for it whose right result you know", "tried": "\nThe trial printed:\n", "stopped": "\nThe trial stopped: ", "given up": "That trial is given up.", "anew": "\nNow write ", "broken": "\nIt stopped: ", "undone": "\nNot yet. ", "once": "Look at this once more", "nothing": "There was no piece of the program", "better": "The program ran through. Somebody", "titrate": "\nThere is time left, and"}
+TURNS = {"unreadable": "\nPython cannot read that program: ", "went": "\nIt printed:\n", "broken": "\nIt stopped: ", "undone": "\nNot yet. ", "once": "Look at this once more", "nothing": "There was no piece of the program", "better": "The program ran through. Somebody", "titrate": "\nThere is time left, and"}
 
 
 def writer(*first, **says):
@@ -53,7 +53,7 @@ def writer(*first, **says):
         turn = max(TURNS, key=lambda k: told.rfind(TURNS[k])) if any(x in told for x in TURNS.values()) else "first"
         done = told.count(TURNS["went"])
         given = says.get(turn, "FINISHED" if turn != "first" else first[0])
-        if turn in ("went", "control") and turn not in says and done < len(first):
+        if turn == "went" and "went" not in says and done < len(first):
             given = first[done]
         return given(told, stop) if callable(given) else given
     reply.first = first[0]

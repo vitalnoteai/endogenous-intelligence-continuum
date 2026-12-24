@@ -295,13 +295,6 @@ def proposed(model, asked, room, stop, functions=False, words=2600, think=1000, 
             return held if not turn else {"none": f"The measure that was tried does not work: {why}."}
         held["what"] = was = was or held["what"]        # what is measured stands in the first reply, and the later ones say what was wrong with the program
         held["base"], error = baseline(room(), held["source"], functions)
-        for _ in range(2):                              # a slip in one line is put right there, and only what goes deeper is gone over once more
-            if error is None or stop.is_set() or not (one := T.patched(model, held["source"], error, stop)):
-                break
-            base, further = baseline(room(), one[0], functions)
-            if further and further.split(" (line")[0] == error.split(" (line")[0]:
-                break
-            said, held["source"], held["base"], error = f"{was}\n\n```python\n{one[0]}\n```", one[0], base, further
         if error is None:
             return held
         why = error
