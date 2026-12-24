@@ -1,7 +1,7 @@
 """Trials V1, V4 and V5: questions that other people wrote, asked through EIC's ordinary entry and of its language model alone.
 
     python evaluation/ordinary.py draw --half development --each 3 --seed 1 --out asked.jsonl
-    python evaluation/ordinary.py course --half development --kinds 8 --each 6 --seed 1 --out course.jsonl
+    python evaluation/ordinary.py course [--bedside] --half development --kinds 8 --each 6 --seed 1 --out course.jsonl
     python evaluation/ordinary.py ask --in asked.jsonl --out eic.jsonl --url http://127.0.0.1:8787
     python evaluation/ordinary.py alone --in asked.jsonl --out alone.jsonl --model http://127.0.0.1:8820/v1 [--think]
     python evaluation/ordinary.py compare --out V1.json eic.jsonl alone.jsonl [more.jsonl ...]
@@ -10,7 +10,9 @@
 
 A course is a row of requests in which the same kinds come back again and again, mixed by chance. With --tell EIC hears after each answer
 whether it was right, and what would have been, and has some time to itself before the next request. Without it, EIC hears nothing.
-The two runs differ in nothing else, so the difference between them is what experience was worth.
+The two runs differ in nothing else, so the difference between them is what experience was worth. With --bedside the course is made of
+clinical calculations: a patient's note, and a score or a value to be worked out from it. Which calculations belong to which half is decided
+by a fingerprint of their name, so the final half holds other calculations than the ones used while EIC was built.
 
 Questions and keys come from public sets, downloaded at a pinned revision and drawn by chance. Half of each set, decided by
 a fingerprint of the question, is for development. The other half is only drawn once the code is finished. Scoring is done
@@ -47,6 +49,7 @@ SETS = {    # name: (dataset, revision, file, what it is about)
     "code": ("google-research-datasets/mbpp", "4bb6404fdc6cacfda99d4ac4205087b89d32030c", "full/test-00000-of-00001.parquet", "small programs"),
     "puzzles": ("reasoning-gym", "0.1.25", "", "puzzles made fresh, so nobody can have seen them"),
 }
+BEDSIDE = ("nsk7153/MedCalc-Bench-Verified", "58fc3de568bfc53a68f32327e58f60dc6eaa17f8", "test_data.csv", "scores and values worked out from patients' notes")          # for courses only
 LOGIC = ("boolean_expressions causal_judgement date_understanding disambiguation_qa formal_fallacies geometric_shapes hyperbaton logical_deduction_five_objects movie_recommendation multistep_arithmetic_two navigate "
          "object_counting penguins_in_a_table reasoning_about_colored_objects ruin_names snarks sports_understanding temporal_sequences tracking_shuffled_objects_five_objects web_of_lies word_sorting").split()
 
@@ -54,7 +57,7 @@ LOGIC = ("boolean_expressions causal_judgement date_understanding disambiguation
 # ---------------------------------------------------------------- questions
 
 def fetch(name, part="", cache=Path("cache")):
-    data, revision, file, _ = SETS[name]
+    data, revision, file, _ = BEDSIDE if name == "bedside" else SETS[name]
     file = file.format(part)
     held = cache / hashlib.sha256(f"{data}{revision}{file}".encode()).hexdigest()[:16]
     if not held.is_file():
@@ -114,11 +117,32 @@ def half(question):
     return "development" if hashlib.sha256(question.encode()).digest()[0] % 2 else "final"
 
 
-def course(which, kinds, each, seed):
-    """The same kinds of request again and again, mixed by chance: tasks in logic and language, and puzzles made fresh."""
+def course(which, kinds, each, seed, bedside=False):
+    """The same kinds of request again and again, mixed by chance: clinical calculations, or tasks in logic and language and puzzles made fresh."""
+    dice, pool = random.Random(f"course{seed}"), []
+    if bedside:
+        csv.field_size_limit(10 ** 8)
+        notes = {}
+        for r in fetch("bedside"):
+            if half(r["Calculator Name"]) == which and r["Output Type"] in ("decimal", "integer") and len(r["Patient Note"]) < 4500:
+                notes.setdefault(r["Calculator Name"], []).append((f"{r['Patient Note'].strip()}\n\n{r['Question'].strip()}{LAST}", [r["Lower Limit"], r["Upper Limit"]], "range", r["Ground Truth Answer"]))
+        pool = [(name, dice.sample(rows, each)) for name, rows in sorted(notes.items()) if len(rows) >= each]
+    else:
+        pool = puzzling(which, each, seed, dice)
+    dice.shuffle(pool)
+    left, out = [[name, list(rows)] for name, rows in pool[:kinds]], []
+    while left:
+        name, rows = one = dice.choice(left)
+        question, key, how, truth = rows.pop(0)
+        out.append({"id": f"{name}-{seed}-{each - len(rows) - 1}", "set": name, "question": question, "key": key, "how": how, "truth": truth})
+        left = [x for x in left if x is not one or rows]
+    return out
+
+
+def puzzling(which, each, seed, dice):
     import reasoning_gym as rg
     from reasoning_gym.factory import DATASETS
-    dice, pool = random.Random(f"course{seed}"), []
+    pool = []
     for part in LOGIC:
         rows = [r for r in fetch("logic", part) if half(r["input"] + LAST) == which]
         pool.append((part, [(r["input"] + LAST, [r["target"]], "text", r["target"]) for r in dice.sample(rows, min(each, len(rows)))]))
@@ -128,14 +152,7 @@ def course(which, kinds, each, seed):
             made = [(data[i]["question"] + LAST, {"kind": kind, "seed": seed, "size": each, "at": i}, "puzzle", str(data[i]["answer"])) for i in range(each)]
             if max(len(q) for q, *_ in made) < 1500:
                 pool.append((kind, made))
-    dice.shuffle(pool)
-    left, out = [[name, list(rows)] for name, rows in pool[:kinds]], []
-    while left:
-        name, rows = one = dice.choice(left)
-        question, key, how, truth = rows.pop(0)
-        out.append({"id": f"{name}-{seed}-{each - len(rows) - 1}", "set": name, "question": question, "key": key, "how": how, "truth": truth})
-        left = [x for x in left if x is not one or rows]
-    return out
+    return pool
 
 
 def draw(which, each, seed, sets):
@@ -168,6 +185,10 @@ def right(row, answer):
     if how == "number":
         told = [float(n.replace(",", "")) for n in re.findall(r"-?\d[\d,]*(?:\.\d+)?", final(answer))]
         return bool(told) and any(abs(t - float(key[0])) < 1e-6 * max(1, abs(float(key[0]))) for t in (told[-1], told[0]))
+    if how == "range":               # within the limits that come with the set, five per cent either way for a measured value and none for a score
+        told = [float(n.replace(",", "")) for n in re.findall(r"-?\d[\d,]*(?:\.\d+)?", final(answer).replace("−", "-"))]
+        low, high = sorted(map(float, key))
+        return bool(told) and any(low - 1e-9 <= t <= high + 1e-9 for t in (told[-1], told[0]))
     if how == "choice":
         said = final(answer)
         letter = re.match(r"\(?([A-J])\)?(?:[.):\s]|$)", said)
@@ -331,6 +352,7 @@ if __name__ == "__main__":
     p.add_argument("--model", default="http://127.0.0.1:8820/v1")
     p.add_argument("--think", action="store_true")
     p.add_argument("--kinds", type=int, default=8)
+    p.add_argument("--bedside", action="store_true")
     p.add_argument("--tell", action="store_true")
     p.add_argument("--pause", type=float, default=120)
     p.add_argument("--at-once", type=int, default=1)
@@ -338,7 +360,7 @@ if __name__ == "__main__":
     if a.do == "draw":
         Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in draw(a.half, a.each, a.seed, a.sets.split(","))))
     elif a.do == "course":
-        Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in course(a.half, a.kinds, a.each, a.seed)))
+        Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in course(a.half, a.kinds, a.each, a.seed, a.bedside)))
     elif a.do == "compare":
         compare(a.files, a.out)
     elif a.do == "learnt":

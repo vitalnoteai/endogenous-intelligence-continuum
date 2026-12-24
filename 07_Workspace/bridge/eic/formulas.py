@@ -335,6 +335,11 @@ def instead(words, given):
         return ""
 
 
+def stands_for(column, name):
+    """Does a formula mean this column by a name, because it has the same name or begins with it?"""
+    return column.lower() == name.lower() or len(name) > 1 and column.lower().startswith(name.lower() + "_")
+
+
 def rests(words):
     """The names that the right side of a formula needs, in the order in which they stand there."""
     return [n for n in dict.fromkeys(re.findall(r"(?<![\w.])[A-Za-z_]\w*", re.split(r"(?<![<>=!:])=(?!=)", words)[-1])) if n not in WORKS and n not in KNOWN]

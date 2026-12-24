@@ -18,7 +18,7 @@ from threading import Event
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
+base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -79,7 +79,7 @@ def parted(source, second=None, rules=((3,), (4,)), trial=TRIAL, stiffness=("sti
         if last in ("\nIt gives:\n", "\nNow try it out."):
             return "FINE" if "gives" in last else trial
         return f"No units here.\n```python\n{parts_of(second if second and 'Others call it already' in told else source)[name]}\n```"
-    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "call": {"call": "nothing"}, "lean": {"which": "A", "odds": {"which": 0.1}}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part,
+    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "call": {"call": "nothing"}, "holes": {"parts": []}, "lean": {"which": "A", "odds": {"which": 0.1}}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part,
             "full": lambda told: {n: {"what": f"the {n} of the spring", "unit": "N/m"} for n in re.findall(r"(?m)^- (\w+)$", told.split("would have to be measured:")[-1])}, "range": lambda told: {i: [0, 1000] for i in re.findall(r"(?m)^(\d+)\. ", told)}}
 
 
@@ -177,10 +177,25 @@ class Works(base.Talk):
         self.assertTrue(ruled[-1].startswith("- Hand over `fit.csv` with the columns `x`, `force`"))
 
     def test_a_rule_that_belongs_to_nobody_gets_an_owner(self):
-        self.speak(**{**parted(program(), rules=((), (4,))), "places": {"places": [{"statement": 3, "function": "fit"}]}})
-        self.work()
-        self.assertIn("[3] The law is `force=stiffness*x`.", self.told("places"))
-        self.assertIn("word for word from the request:\n- The law is `force=stiffness*x`.", self.told("part"))
+        self.speak(**{**parted(program(), rules=((3,), (5,))), "places": {"places": [{"statement": 4, "function": "fit"}]}})
+        self.work(BRIEF.replace("stiffness*x`.", "stiffness*x`. Never let the line start anywhere but at zero."))
+        self.assertIn("[4] Never let the line start anywhere but at zero.", self.told("places"))
+        self.assertIn("- Never let the line start anywhere but at zero.", self.told("part"))
+
+    def test_a_formula_that_nobody_follows_is_taken_over_by_a_program(self):
+        self.speak(**parted(program(), rules=((), (4,))))
+        view = self.work()
+        self.assertEqual((view["status"], [p for p, _, _ in self.voice.heard if p in ("holes", "places")]), ("delivered", []))              # so nobody has to be asked
+        self.assertIn("def work_out_force(stiffness, x):", self.told("part"))           # and whoever writes the others can call it
+        self.assertIn("force = stiffness * x", self.told("review"))
+
+    def test_what_a_plan_leaves_out_is_named_and_added(self):
+        text = BRIEF.replace("The law is `force=stiffness*x`.", "The law is `force=stiffness*x-loss`, where `loss=0.1*force` is lost on the way.")
+        turns = {"name": "settle", "call": "settle(stiffness, x)", "takes": "stiffness: number; x: an array", "gives": "force and loss", "does": "goes round until nothing changes", "rules": [3]}
+        self.speak(**{**parted(program(), rules=((), (4,))), "holes": {"parts": [turns]}})
+        self.work(text)
+        self.assertIn("`force`, `loss` depend on each other in a circle, and no function works them out together", self.told("holes"))
+        self.assertIn("`settle(stiffness, x)`", next(t for p, t, _ in self.voice.heard if p == "part"))
 
     def test_the_second_person_is_not_shown_what_the_first_has_written_but_has_to_keep_the_call(self):
         self.speak(**parted(program(k="t.force.sum() / t.x.sum()")))

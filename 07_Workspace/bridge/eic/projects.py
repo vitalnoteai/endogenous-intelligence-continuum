@@ -25,7 +25,7 @@ from time import time
 
 from pyflakes import checker, messages
 
-from . import formulas as F, program as P, sources as Q, thoughts as T, units as U
+from . import formulas as F, plans as L, program as P, sources as Q, thoughts as T, units as U
 from .model import Cut, Silent
 
 FILE = r"(?<![\w/.])(?:\./)?((?:[\w-]+/)*[\w-]+\.(?:csv|tsv|json|npy|npz|png|svg|pdf|md|txt|html|xlsx|parquet))(?![\w/])"
@@ -38,7 +38,7 @@ PIECES, REPAIRS = 18, 8             # replies in which a program is written, and
 TRIALS, TRY = 7, 40                 # replies in which one function is written and tried out, and seconds that trying it out may take
 TALK = 1800                         # letters after which whoever writes a function has to have come to the point
 LARGEST, LARGEST_MAIN = 45, 70      # lines of a function that can still be checked at once
-EXACT = re.compile(r"`[^`]*=[^`]*`|\$[^$]*=[^$]*\$|\b(?:must|should|do not|never|at least|at most|exactly|only)\b")         # statements that leave no choice
+EXACT = re.compile(r"(?i)`[^`]*=[^`]*`|\$[^$]*=[^$]*\$|\b(?:must|should|do not|never|at least|at most|exactly|only)\b")         # statements that leave no choice
 LEFT_OPEN = r"\b(?:placeholder|todo|fixme|dummy|stub|not implemented|for now|will be set|not used|hard-?coded|made up)\b"
 SPEECH = 1200                       # seconds that the language model may take for one reply. Small machines write a long program slowly
 MENDS, CHANGES = 5, 6               # times in a row that a piece may fail before the approach is given up, and improvements at most
@@ -210,7 +210,7 @@ harm: true only if a wrong result could really injure somebody or cost them much
 OUTLINE = """Your part: take this work apart, so that the program for it can be written and tried out one function after the other. Settle on the soundest method that can be carried out completely: a simple one done right is worth more than a clever one left unfinished.
 The statements of the request have numbers in brackets. Reply in JSON:
 method: how the work is done, in at most sixty words
-parts: the functions of the program in the order in which they are needed, at most seven, the last one called main. For each one
+parts: the functions of the program in the order in which they are needed, at most nine, the last one called main. For each one
   call: its name with the names of its parameters, such as f(a, b). Whatever stands in its formulas is a parameter, a constant that the request names, or worked out inside from these
   takes: what each parameter is, with its unit and whether it is a number, an array or a table, in at most thirty words
   gives: what it returns, in the same way. For main: the files that it writes
@@ -287,6 +287,16 @@ EARLIER = "If the fault lies in a function under <written>, reply with that whol
 PLACES = """Your part: these statements of the request belong to no function yet, so nobody would follow them:
 {over}
 Reply in JSON: places: one entry for every one of them. statement: its number. function: the name of the function that works out what it is about.
+"""
+
+HOLES = """Your part: a program has held this plan against the request. This is what the plan does not do yet:
+{holes}
+Reply in JSON: parts: the functions that are missing for that, one to four, in the order in which they are needed. They can call the others and each other. A function that only has to be given more stands there once more, under its own name and with everything that it needs. For each one
+  call: its name with the names of its parameters, such as f(a, b). Whatever stands in its formulas is a parameter, a constant that the request names, or worked out by a function that it calls
+  takes: what each parameter is, with its unit and whether it is a number, an array or a table, in at most thirty words
+  gives: what it returns, in the same way
+  does: what it works out, and which of the other functions it calls for that, in at most thirty words
+  rules: the numbers of all statements of the request that it has to follow
 """
 
 DIVIDE = """Your part: the function `{name}` has turned out too large to be written and checked at once. This is as far as somebody got:
@@ -565,7 +575,7 @@ def statements(text):
 
 def function_form(most):
     line = lambda n: {"type": "string", "maxLength": n}
-    return {"type": "array", "minItems": 1, "maxItems": most, "items": T.shape(call=line(160), takes=line(260), gives=line(220), does=line(240), rules={"type": "array", "maxItems": 14, "items": {"type": "integer"}})}
+    return {"type": "array", "minItems": 1, "maxItems": most, "items": T.shape(call=line(320), takes=line(400), gives=line(260), does=line(240), rules={"type": "array", "maxItems": 14, "items": {"type": "integer"}})}
 
 
 MATHS = frozenset("exp log ln log10 log2 sqrt sin cos tan arcsin arccos arctan asin acos atan atan2 sinh cosh tanh abs min max sum mean median std var prod int float round floor ceil sign det tr diag argmin argmax clip where pi np math and or not if else for in is of the dt dx dy dz".split())
@@ -609,12 +619,7 @@ def either(a, b):
 def unused(columns, written):
     """The columns and parameters that stand in no formula under their own name, or the beginning of it."""
     used = {n for f in written for n in re.findall(r"[A-Za-z_]\w*", f)}
-    return [c for c in columns if not any(stands_for(c, n) for n in used)]
-
-
-def stands_for(column, name):
-    """Does a formula mean this column by a name, because it has the same name or begins with it?"""
-    return column.lower() == name.lower() or len(name) > 1 and column.lower().startswith(name.lower() + "_")
+    return [c for c in columns if not any(F.stands_for(c, n) for n in used)]
 
 
 def called_with(model, text, names, columns, worked, written, bare, stop):
@@ -721,7 +726,7 @@ def units(model, r, plan, names, written, stop):
         near = [x for x in trees if {*F.names(x[1]), x[0]} & set(held)]
         near += [x for x in trees if x not in near and x[0] in {n for _, tree in near for n in F.names(tree)}]
         every = dict.fromkeys(n for name, tree in near for n in (*filter(None, [name]), *F.names(tree)) if n not in names)
-        stand = {n: c for n in every for c in [next((c for c in (*columns, *handed) if stands_for(c, n)), None)] if c}
+        stand = {n: c for n in every for c in [next((c for c in (*columns, *handed) if F.stands_for(c, n)), None)] if c}
         for s in list(dict.fromkeys([*held.values(), *stand.values()]))[:30]:             # one at a time. Asked for eight in one go, somebody leaves most of them empty
             have[s] = model.say(put(r, HAVE.format(name=s), goals(plan)), T.shape(unit={"type": "string", "maxLength": 30}), 40, 0.1, stop, SPEECH)["unit"]
         constants = {n: c[2] for n, x in names.items() if (m := re.search(r"`scipy\.constants\.(\w+)`", x["what"])) and (c := U.constant(m[1]))}
@@ -1102,13 +1107,38 @@ def named(parts, held, taken=()):
     return out
 
 
+def filled(model, r, plan, method, parts, held, names, stop):
+    """The functions of a plan after a program has held them against the request, and what was missing has been added. Before a round begins, somebody looks whether everything on the list is on the tray."""
+    columns = fields(r.get("files") or ())
+    for left in (2, 1, 0):
+        seen = L.Plan(list(parts.values()), held, names, columns)
+        parts = {q["name"]: q for p in parts.values() for q in [L.renamed(p, seen.used)]}
+        seen = L.Plan(list(parts.values()), held, names, columns)
+        if moved := seen.moved():                   # a slip in the number of a statement
+            for p in parts.values():
+                p["rules"] = [n for n in p["rules"] if str(n) not in moved or seen.follows(p, str(n))]
+            for n, name in moved.items():
+                parts[name]["rules"].append(int(n))
+            seen = L.Plan(list(parts.values()), held, names, columns)
+        if own := seen.added():                     # what a program can take over from the request is there at once
+            parts = {**{p["name"]: p for p in own}, **parts}
+            seen = L.Plan(list(parts.values()), held, names, columns)
+        holes = seen.holes()
+        if not holes or not left:
+            parts["main"]["rules"] += [n for n in dict.fromkeys(int(row.statement) for row, _, _ in seen.short()) if n not in parts["main"]["rules"]]          # what is still open is for the one that has everything
+            return dict(sorted(parts.items(), key=lambda i: i[0] == "main" or not seen.straight(i[1])))              # what needs nobody to write it comes first, so that all others can call it
+        told = put(r, HOLES.format(holes="\n".join(holes)), goals(plan), T.tag("names", explained(names)) if names else "", T.tag("program", drawn({"method": method, "parts": parts.values()})))
+        new, main = named(model.say(told, T.shape(parts=function_form(4)), 2200, 0.1 if left == 2 else 0.5, stop, SPEECH)["parts"], held), parts.pop("main")
+        parts = {**parts, **{name: p for name, p in new.items() if name != "main"}, "main": main}              # one that stands there again keeps its place
+
+
 def outline(model, r, plan, found, lessons, stop, now=lambda words: None):
     """The work taken apart into functions, each with the statements of the request that it has to follow."""
     held, out, names = {str(n): x for n, x in statements(r["text"])[1].items()}, None, glossary(model, r, plan, stop, now)
     now("taking the work apart into functions that can be tried out one by one")
     for attempt in range(2):
         try:
-            out = model.say(put(r, OUTLINE, goals(plan), T.tag("names", explained(names)) if names else "", ordered(r["text"], names), T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(7)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
+            out = model.say(put(r, OUTLINE, goals(plan), T.tag("names", explained(names)) if names else "", ordered(r["text"], names), T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(9)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
             break
         except Silent:
             if attempt:
@@ -1118,6 +1148,11 @@ def outline(model, r, plan, found, lessons, stop, now=lambda words: None):
         return {"method": out["method"], "parts": [], "statements": {}}
     main = parts.pop("main", None) or {"name": "main", "gives": "the files", "does": "Reads the data, calls the others and writes every file.", "rules": []}
     parts["main"] = {**main, "call": "main()", "takes": ""}
+    now("holding the plan against your request")
+    parts = filled(model, r, plan, out["method"], parts, held, names, stop)
+    for p in parts.values():                        # in which unit a formula needs what it is given is known, whatever the plan says about it
+        if turned := [f"`{x['turned']}`" for n, x in names.items() if x.get("turned") and n in L.given(p)]:
+            p["takes"] = f"{p['takes'].strip().rstrip('.')}. Here {' and '.join(turned)}."
     given = {n for p in parts.values() for n in p["rules"]}
     if over := [int(n) for n, x in held.items() if int(n) not in given and EXACT.search(x)][:12]:          # what belongs to nobody would be forgotten
         form = T.shape(places={"type": "array", "minItems": len(over), "maxItems": len(over), "items": T.shape(statement={"type": "integer", "enum": over}, function={"type": "string", "enum": list(parts)})})
@@ -1285,6 +1320,8 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
     """One function of the program, tried out on real values. before: the functions that are there already. first: what the first person has written, if this is the second one, who is not shown it and thinks it through.
 
     Returns {"source", "trial": lines that try it out, "printed"}, for the second one also {"differ": where the two do not give the same}, or {"split": the functions that have to come before it} if it is too large."""
+    if not first and p["name"] != "main" and (source := L.Plan(made["parts"], made["statements"], made.get("names"), fields(r.get("files") or ())).straight(p)):
+        return {"source": source, "trial": "", "printed": "", "replies": 0, "passages": [], "sources": [], "why": "A program has taken this over from your request as it stands there."}
     main, call, passages = p["name"] == "main", taken(first["source"], p["name"]) if first else None, first["passages"] if first else referred(made, p)
     then = MAIN.format(seconds=seconds, libraries=libraries) if main else PLAIN
     said = put(r, PART.format(name=p["name"], piece=piece({**p, "call": call or p["call"]}), rules=ruled(made, p), signature=FIXED_CALL.format(call=call) if call else "" if main else OPEN_CALL, source=FROM_SOURCE if passages else "", then=then),
