@@ -14,11 +14,11 @@ SIZE = {CHANGE: 2900, READER: 4300}                 # word parts that such a ste
 AFRESH = 7000                       # and the same for work that is begun again
 
 
-def gain(before, after):
-    """How far a step has lowered a reading. Half as much error counts the same wherever it began."""
+def gain(before, after, floor=FLOOR):
+    """How far a step has lowered a reading. Half as much error counts the same wherever it began. floor: below this, one reading is as good as another."""
     if before is None or after is None:
         return 0.0
-    return min(MOST, max(0.0, log(max(before, FLOOR) / max(after, FLOOR))))
+    return min(MOST, max(0.0, log(max(before, floor) / max(after, floor))))
 
 
 def hope(here):

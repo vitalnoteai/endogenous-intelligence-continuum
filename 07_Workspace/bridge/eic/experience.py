@@ -10,6 +10,7 @@ import ast
 import json
 import re
 from collections import Counter
+from difflib import SequenceMatcher, unified_diff
 from keyword import iskeyword
 from math import exp, log
 
@@ -38,6 +39,16 @@ why: what went wrong, in one sentence
 lesson: what to do next time, in one or two sentences. If a program has shown how the right answer comes about, name the formula with its constants, or the rule, word for word
 """
 
+
+APART = """Your part: find out what decided it. Two programs did the same work, and both were measured in the same way against the same data. 0 would be perfect, and 1 is what a plain guess gets. {both}
+Reply with these two parts and nothing else:
+WHY: in one sentence, which step goes wrong in the worse one, and what it does there instead of what it should.
+LESSON: in one or two sentences, for somebody who has similar work to do with other data: what to do at such a step, and what never to do. No names from these programs.
+"""
+OTHER = """The <better> one reads {good:.2g}, and the <worse> one {bad:.2g}.
+Much is different in them, and most of it does not matter. Take the worse one, go through it step by step with a single case in your mind, and look for the step that makes it fail. Then see what the better one does there."""
+SAME = """It is one program before and after a change. Before, it read {bad:.2g}, and now it reads {good:.2g}. <better> is how it stands now. <changed> shows what was changed: lines with a minus went, and lines with a plus came.
+Some of these changes make no difference. Take each by itself, think of what it does to a case that went wrong before, and find the one that decided it."""
 
 VALUES = """Your part: say what people use for exactly this, and write down the values that it rests on. The <answer> turned out wrong, so think of other ways as well. Reply in JSON:
 knows: which formula, rule or definition people use for exactly what is asked, in one to three short sentences and with its constants. If there are several versions, name them all with their constants
@@ -222,6 +233,31 @@ def spanned(cases):
 def reflect(model, request, answer, right, how, stop, remark=None):
     return model.say(T.talk(request, REFLECT, T.tag("answer", T.shown(answer, 3000)), f"How it was come by:\n{how}", f"The right answer: {right}" if right else "The right answer is not known, only that this one is wrong.", f"The person says: {T.shown(remark, 1000)}" if remark else ""),
                      T.shape(why={"type": "string", "maxLength": 240}, lesson={"type": "string", "maxLength": 320}), 220, 0.2, stop)
+
+
+def deeds(source):
+    """A program without the remarks of its writer. They tell what it was meant to do, and that is often not what it does."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return source
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and ast.get_docstring(n, clean=False) is not None:
+            n.body = n.body[1:] or [ast.Pass()]
+    return ast.unparse(tree)
+
+
+def told_apart(model, request, pair, stop):
+    """What made one program better than another, worked out from the two of them. What whoever wrote them says of them mostly fits both. If one was made from the other, a program picks out what was changed."""
+    (good, better), (bad, worse) = ((read, deeds(source)) for read, source in (pair["better"], pair["worse"]))
+    after, before = better.split("\n"), worse.split("\n")
+    grown = SequenceMatcher(None, before, after, autojunk=False).ratio() >= 0.6
+    second = T.tag("changed", "\n".join(line for line in unified_diff(before, after, n=2, lineterm="") if not line.startswith(("---", "+++", "@@")))) if grown else T.tag("worse", T.shown(worse, 9000))
+    said = str(model.say(T.talk({**request, "need": {}}, APART.format(both=(SAME if grown else OTHER).format(good=good, bad=bad)), T.tag("better", T.shown(better, 9000)), second), None, T.THOUGHT + 300, 0.2, stop, think=T.THOUGHT))
+    parts = dict(re.findall(r"(?ms)^[\s*#]*(WHY|LESSON)[\s*]*:[\s*]*(.*?)(?=^[\s*#]*(?:WHY|LESSON)[\s*]*:|\Z)", said))
+    if len(parts) < 2 or not all(x.strip() for x in parts.values()):
+        raise ValueError("nothing was named that decided it")
+    return {k.lower(): T.brief(" ".join(x.split()), 500) for k, x in parts.items()}
 
 
 def signature(source):
@@ -418,8 +454,12 @@ class Experience:
     def studying(self, model):
         """While nobody waits: think over mistakes, make tools of programs that worked, and try them out under supervision, one case at a time."""
         yield from self.reflecting(model)
-        if not self.mind.restless() or self.mind.yielding() or any(w.action in ("make tool", "try tool") for w in self.mind.running.values()):
+        if not self.mind.restless() or self.mind.yielding() or any(w.action in ("make tool", "try tool", "tell apart") for w in self.mind.running.values()):
             return
+        for n in self.mind.each(self.state.find("insight", "status IN ('unproved','qualified')", order="seq DESC", limit=8)):
+            if n["body"].get("apart") and self.mind.able(n["id"]) and (r := self.state.get("request", n["request"])):
+                yield self.thinking.work("tell apart", {"id": n["id"]}, lambda stop, n=n, r=r: told_apart(model, r, n["body"]["apart"][0], stop), lambda out, n=n: self.decided(n, out), worth=0.6)
+                return
         trainees = list(self.mind.each(self.state.find("tool", "kind IS NULL AND status='in training'", order="seq DESC", limit=4)))
         for t in trainees:
             for p, right in self.known(t)[:1]:      # what really happened comes first
@@ -571,15 +611,25 @@ class Experience:
             w.over |= w.subject == request["id"]
 
     def measured(self, request, ways, gains):
-        """What a piece of work has shown by its own measure. Nobody has to say how it went for that, so it is there for the next one at once. ways: [(method, reading)], the best first. gains: [(what was changed, the reading before, the reading after)]."""
-        said, short = [], lambda text: T.brief(text.strip(), 400)
+        """What a piece of work has shown by its own measure. Nobody has to say how it went for that, so it is there for the next one at once. ways: [(method, reading, program)], the best first. gains: [(what was changed, the reading before, the reading after, the program before, the program after)].
+        What really made the difference is worked out from the programs once nobody waits any more."""
+        said, apart, short = [], [], lambda text: T.brief(text.strip(), 400)
         if len(ways) > 1 and ways[0][1] < 0.8 * ways[1][1]:
             said.append(f"This way got to {ways[0][1]:.2g}: {short(ways[0][0])}\nThis one only got to {ways[1][1]:.2g}: {short(ways[1][0])}")
-        said += [f"It fell from {before:.2g} to {after:.2g} with this change: {short(what)}" for what, before, after in sorted(gains, key=lambda g: g[2] / g[1])[:2]]
+            apart.append({"better": ways[0][1:], "worse": ways[1][1:]})
+        for what, before, after, *programs in sorted(gains, key=lambda g: g[2] / g[1])[:2]:
+            said.append(f"It fell from {before:.2g} to {after:.2g} with this change: {short(what)}")
+            apart += [{"better": [after, programs[1]], "worse": [before, programs[0]]}] if programs else []
         if said:
             meaning = request["meaning"] or {}
             self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text="\n".join([f"While I did this work, I measured the results: {T.brief(meaning.get('asks') or request['text'], 200)} 0 would have been perfect, and 1 is a plain guess.", *said]),
-                           status="unproved", body={"kind": request["kind"], "how": "measured while the work was done"})
+                           status="unproved", body={"kind": request["kind"], "how": "measured while the work was done", "apart": apart})
+
+    def decided(self, n, out):
+        """What made the difference between two programs belongs to the lesson, and in front of what their writer says of them."""
+        head, *rest = n["text"].split("\n")
+        self.state.set("insight", n["id"], text="\n".join([head, f"What decided it: {out['lesson']}", *rest]), body={**n["body"], "apart": n["body"]["apart"][1:], "why": " ".join(x for x in (n["body"].get("why"), out["why"]) if x)})
+        return True
 
     def steady(self, sure):
         """A certainty put right by the running difference between what EIC said and what turned out, as a reflex holds blood pressure at its set point."""
@@ -648,7 +698,7 @@ class Experience:
         """Whoever asks comes first. What is only of use later stops at once and goes on when nobody waits. A mistake is thought over to the end beside a request of just its kind, since the lesson may still reach it, as long as the model has a voice left for the request. voices: how many things the model can say at the same time."""
         kinds, beside = {r["kind"] for r in served}, 0
         for w in self.mind.running.values():
-            if w.action in ("make tool", "try tool") or w.action == "hypothesize" and w.subject not in kinds:
+            if w.action in ("make tool", "try tool", "tell apart") or w.action == "hypothesize" and w.subject not in kinds:
                 w.over = True
             elif w.action in ("lay out", "reflect") and not w.over:
                 n = self.state.get("insight", w.subject)

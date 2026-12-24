@@ -54,7 +54,7 @@ PATIENCE = 2.0                      # a test that takes this many times as long 
 PRICE = 0.0012                      # how much more an answer has to be worth for each second that the person waits for it
 LENGTH = {                          # word parts that a step mostly has to write. What that means in seconds depends on the machine, and experience takes over after a few times
     "understand": 130, "compose": 130, "opinion": 300, "prove": 450, "think": 1800, "check": 130, "build": 600, "compute": 550, "look up": 220, "apply skill": 300, "use tool": 60, "mend": 200, "reconsider": 130,
-    "prepare tests": 400, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "make tool": 900, "try tool": 400, "hypothesize": 900}
+    "prepare tests": 400, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "hypothesize": 900}
 PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
 ELSE = "\x00another result"          # stands for a result that nobody has come to yet
 APART = {"explore world"}           # steps that need no language model and run in a process of their own
@@ -367,7 +367,10 @@ class Thinking:
         long = first and monotonic() - first.started > max(LONG[0], LONG[1] / self.pace())             # whoever is still thinking about the first answer is not stopped, but nobody waits for them any longer
         if any(w.action in FINDING | {"compose", "reconsider"} for w in mine if not w.over and not (long and w is first)):           # one test at a time, as each result decides whether the next is needed at all
             return
-        if test := self.next_test(r, meaning, need, trail, mine, model):
+        test = self.next_test(r, meaning, need, trail, mine, model)
+        if not test and not looked:                 # what could hurt someone is looked up in any case, however seldom that has brought anything so far
+            test = next((w for w in self.planned(r, meaning, need, trail, mine, model) if w.action == "look up" and w.seconds <= self.left(r, need)), None)
+        if test:
             yield test
             return
         if first:
@@ -429,7 +432,9 @@ class Thinking:
         if (programs or self.learned("program", work) > GROUNDS["program"]) and tried["compute"] < 2 * (turn + 1):
             yield self.computing(r, meaning, None, {**(programs[-1] if programs else {"how": "compute", "what": "what the request asks for"}), "other": tried["compute"]}, model), "program"
         if tried["opinion"] < 1 + turn:
-            yield self.work("opinion", r, lambda stop: T.opinion(model, r, [], self.lessons(r), False, stop, seed=1 + turn), lambda out: self.thought(rid, out, "unfinished" if out["cut"] else "reasoned"), stage=work), "reasoned"
+            second = self.work("opinion", r, lambda stop: T.opinion(model, r, [], self.lessons(r), False, stop, seed=1 + turn), lambda out: self.thought(rid, out, "unfinished" if out["cut"] else "reasoned"), stage=work)
+            second.seconds = max(second.seconds, self.as_long(rid, mine) or 0.0)
+            yield second, "reasoned"
         lines = self.lines(r, trail)
         if lines and programs and tried["prove"] < 1 + turn:
             results = [c["result"] for c in weigh(lines, T.choices(r["text"]))][:4]
@@ -437,10 +442,25 @@ class Thinking:
         if "thought" not in [f["body"].get("ground") for f in trail if f["body"]]:
             yield self.work("think", r, lambda stop: T.opinion(model, r, found, self.lessons(r), True, stop), lambda out: self.thought(rid, out, "thought"), stage=work, gone=("opinion", "at length", None)), "thought"
 
+    def as_long(self, rid, mine):
+        """How long a second opinion takes at least: as long as the first answer did, since it is the same request to the same model. If that one is still being written, as long as those took in the end that were not finished by then either.
+        Whoever has the same training puzzles over it just as long, and then another sort of test is worth more."""
+        first = next((w for w in mine if w.stage == "first"), None)
+        if not first:
+            return next((e["seconds"] for e in self.state.find("event", "action='compose' AND subject=?", (rid,), "seq", 1)), None)
+        spent = monotonic() - first.started
+        past = sorted(e["seconds"] for e in self.state.find("event", "action='compose' AND seconds>?", (spent,), "seq DESC", 200))
+        return past[len(past) // 2] if len(past) >= 5 else 2 * spent
+
+    @staticmethod
+    def left(r, need):
+        """Seconds until the answer has to be there."""
+        return (r["deadline"] or 0) - time() - LATE if need.get("within") else 1e9
+
     def next_test(self, r, meaning, need, trail, mine, model):
         """The test that is expected to change the decision most for each second it takes. None if no test is worth the time."""
         lines, options, best, most = self.lines(r, trail), T.choices(r["text"]), None, PRICE * (0.3 if meaning.get("harm") else 1.0)
-        left, program = (r["deadline"] or 0) - time() - LATE if need.get("within") else 1e9, self.computable(need, trail, options)
+        left, program = self.left(r, need), self.computable(need, trail, options)
         for w, ground in self.further(r, meaning, need, trail, mine, model):
             if w.seconds > left:                    # it would not be back in time
                 continue
@@ -645,6 +665,10 @@ class Thinking:
                 for f in self.trail(rid):
                     if f["way"] == "draft":
                         self.state.set("finding", f["id"], status="nothing", body={**f["body"], "error": "This was written without what we had said before.", "ground": None})
+            elif out["kind"] != "single":           # whoever has answered already was asked for the bare result before anybody knew that there is none, and "unknown" then does not mean that a fact is missing
+                for f in self.trail(rid):
+                    if f["way"] == "draft" and f["body"].get("bare") is not None:
+                        self.state.set("finding", f["id"], body={**f["body"], "bare": None})
             if out["kind"] == "single" and out["guess"].strip() and out.get("odds") is not None:
                 self.note(rid, "guess", answer=out["guess"].strip(), body={"bare": out["guess"].strip(), "odds": out["odds"], "ground": next(name for least, name in THOUGHTS if out["odds"] >= least)})
         return True

@@ -609,7 +609,7 @@ class Mind:
     def chance(self, work):
         """Learned probability that this action achieves its purpose."""
         s, n, *_ = self.hazard.get(f"{work.action}|{work.stage}", (0, 0))
-        prior = {"attempt": 0.3, "explore": 0.15, "apply skill": 0.3}.get(work.action, 0.8)
+        prior = {"attempt": 0.3, "explore": 0.15, "apply skill": 0.3, "look up": 0.15}.get(work.action, 0.8)           # counted on practice: none of 18 different look-ups for questions had brought an answer. What happens on this machine soon outweighs it
         fade = exp(-0.5 * STAGES.index(int(work.stage))) if work.stage.isdigit() and int(work.stage) in STAGES else 1.0
         return (s + 3 * prior * fade) / (n + 3)
 
@@ -2031,7 +2031,7 @@ class Mind:
                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
                 "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
-                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
+                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "tell apart": "finding out what made the difference between two programs", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
                 "survey": "looking at what the files hold", "set a target": "settling how the results will be measured, before there are any", "calibrate": "checking whether the measure notices results that were spoiled on purpose", "compare": "holding the results of two methods against each other", "join": "letting every case keep the best result it has had", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}

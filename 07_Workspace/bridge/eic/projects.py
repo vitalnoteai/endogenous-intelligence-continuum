@@ -47,7 +47,7 @@ SPEECH = 1200                       # seconds that the language model may take f
 MENDS, CHANGES = 5, 6               # times in a row that a piece may fail before the approach is given up, and improvements at most
 STATED = 3                          # formulas from which on a request says itself how the work is done
 GOOD, GAIN = 0.02, 0.99             # a reading that needs no further treatment, and how much lower one has to be to count as better
-LONGEST = 34000                     # letters of a dialogue with whoever writes the program, before it begins afresh from the last version
+LONGEST = 24000                     # letters of a dialogue with whoever writes the program, before it begins afresh from the last version. The longer it is, the slower the model writes: four words a second in one of 34000, seven in one of 15000
 
 LOOK = r'''
 import csv, json, os, re
@@ -425,6 +425,7 @@ BETTER = """The program ran through. Somebody who did not write it has looked at
 READING = """Somebody else measures the results, so that it does not rest on anybody's opinion: {what} 0 would be perfect, and 1 is what a plain guess gets. Now it reads {reading:.4g}{before}.{worse}
 """
 
+HIDDEN = " On average that is good, and the average hides those cases that have not responded. They are what is left to do."
 STILL = " So {share:.0%} of the error of a plain guess is still in them."
 
 NOTHING_CAME = ". That is the same as before this change, to the last digit, so nothing of what you changed reaches the results. The version from before is put back. Find out where it gets lost, or reply with FINISHED"
@@ -454,6 +455,8 @@ SAME = "They say the same about: {same}. They say something else about: {differ}
 
 BESIDE = "The same work was also done by another method, and a program held the results of the two against each other. {said} Where they differ, at least one of them is wrong."
 
+MEASURED = "A program has measured these results against the data and found nothing wrong with them, so leave the rest as it is. What it cannot see is {unseen}. Look only at that: how is it worked out, and does it mean what the request asks for?"
+
 REVIEW = """Your part: judge this work as a strict expert who did not do it. Under <program> is the program, under <printed> what it said, under <results> what is really in the files it wrote.
 Go through the request rule by rule, formula by formula and column by column. For each one find the place in the program that does it, and see whether it does exactly that: the same formula, the same units and signs, the right quantity in the right column. Then look at the results: can these numbers be true, and do they answer the goal?
 Reply with these four parts and nothing else:
@@ -466,7 +469,7 @@ SOUND: "yes" if an expert would accept this work as it is, otherwise "no".
 HELPED = """HELPED: under <change> stands what was changed last, and under <before> what the results were until then. "yes" if the work has come closer to what the request demands, "no" if it was better before.
 """
 
-REPORT = """Your part: tell the person what came of their request, in at most 180 words and plain language. First the answer to their goal, with the main numbers and their units. Then, in two or three sentences, how it was found. Then what is uncertain or weak. Only state what stands in the material above. No headings, no praise, and no list of the files, which they get separately.
+REPORT = """Your part: tell the person what came of their request, in at most 180 words and plain language. First the answer to their goal, with the main numbers and their units, and how good the results are by what was measured, if anything was. Then, in two or three sentences, how it was found, the way it was done in the end. Then what is uncertain or weak. Only state what stands in the material above. No headings, no praise, and no list of the files, which they get separately.
 """
 
 
@@ -576,7 +579,9 @@ def placed(pieces, new):
     made = lambda tree: {n.name for n in tree.body if isinstance(n, defs)}
     acts = lambda n: isinstance(n, ast.If) or isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)
     fixed = lambda n: n.targets[0].id if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) and not any(isinstance(x, (ast.Name, ast.Call)) for x in ast.walk(n.value)) else None
-    for i, tree in enumerate(held):                 # the whole of an earlier piece, written once more
+    for i, tree in enumerate(held):                 # the whole of an earlier piece, written once more. One long function alone is not the whole of it, however many lines it has: without what calls it nothing would run
+        if any(map(acts, tree.body)) and not any(map(acts, fresh.body)):
+            continue
         if SequenceMatcher(None, lines(pieces[i]), lines(new), autojunk=False).ratio() >= 0.6 or made(tree) and len(made(tree) & made(fresh)) >= 0.5 * len(made(tree)) and any(map(acts, tree.body)) and any(map(acts, fresh.body)):
             return [*pieces[:i], new, *pieces[i + 1:]]
     first = lambda n: min([n.lineno, *(d.lineno for d in getattr(n, "decorator_list", ()))]) - 1
@@ -1663,6 +1668,28 @@ def ways_of(out):
     return "\n" + TAKEN.format(ways="\n".join(f"- {x}" for x in out["ways"])) if out.get("ways") else ""
 
 
+def settled(reading, each=()):
+    """Does this need no further treatment? A good average can hide single cases that have not responded at all, as on a ward where the mean blood pressure is normal."""
+    return reading <= GOOD and C.responded(list(each)) is None
+
+
+def proven(version, aim, r, plan):
+    """(does this version read well on an instrument that has noticed spoiled results, and is nothing else known to be wrong with it?, the files that the instrument does not look at)."""
+    body, name, seen_ = version["body"], called(r["text"]), (aim or {}).get("sees") or ()
+    good = bool(seen_) and body.get("reading") is not None and settled(body["reading"], body.get("each") or ()) and not any(body.get(k) for k in ("plain", "lacking", "unlike", "strange"))
+    return good, [d["file"] for d in plan.get("deliver") or () if d["file"] not in seen_ and d["file"].rsplit("/", 1)[-1] != name]
+
+
+def measured(version, aim, r, plan):
+    """What the measurement says about a version, for whoever tells the person."""
+    body, unseen = version["body"], proven(version, aim, r, plan)[1]
+    if body.get("reading") is None or not (aim or {}).get("what"):
+        return ""
+    each = list(body.get("each") or ())
+    return " ".join(x for x in (f"{aim['what']} 0 would be perfect, and 1 is what a plain guess gets. These results read {body['reading']:.3g}.", C.told(each).strip() or (f"It was read for every one of the {len(each)} cases by itself, and none of them stands out." if each else ""),
+                                f"It does not notice when something is wrong with {', '.join(unseen)}." if unseen else "") if x)
+
+
 def standing(reading, aim):
     """What a reading means, in words. A bare number tells whoever hears it as little as a laboratory value without its usual range."""
     return "" if not aim.get("base") or reading <= GOOD else WORSE if reading >= 1 else STILL.format(share=reading)
@@ -1772,9 +1799,9 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             elif missing and "missing" not in looked:
                 looked |= {"missing"} if turn > PIECES - 4 else set()
                 say(UNDONE.format(what=" ".join(f"{x}." for x in missing)))
-            elif kept and low > GOOD and "finished" not in looked and left() > 3 * CLOSING and worth(changes):            # what is measured comes before what only looks odd
+            elif kept and not settled(low, floor or kept["reading"].each) and "finished" not in looked and left() > 3 * CLOSING and worth(changes):            # what is measured comes before what only looks odd
                 looked |= {"finished", "signs"}
-                say(TITRATE.format(reading=kept["reading"], worse="".join([standing(kept["reading"], aim), *(f" {x}" for x in out["signs"]), ways_of(out)])))
+                say(TITRATE.format(reading=kept["reading"], worse="".join([standing(kept["reading"], aim) or HIDDEN, *(f" {x}" for x in out["signs"]), ways_of(out)])))
             elif (odd := [*out["signs"], *out.get("ways", ())]) and "signs" not in looked:
                 looked.add("signs")
                 say(ONCE.format(what=" ".join(odd)))
@@ -1814,16 +1841,17 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             if read is not None:
                 each, others = list(read.each) if joint else [], list(stand.each) if joint and stand is not None else []
                 value = C.mean(C.merged(others, each)) if len(others) == len(each) > 0 else float(read)          # where other versions have dealt with some cases already, this one is worth what it adds
+                least = C.allowed(floor, K.FLOOR)           # what the cases reach that respond already, so that it counts if another one does
                 floor = C.merged(floor, each) if len(floor) in (0, len(each)) else floor
                 was, low = low, min(x for x in (low, value, C.mean(floor) if floor else None) if x is not None)
-                brought = K.gain(was, low) if was is not None and low < was * GAIN else 0.0
-                changes += [(K.CHANGE, max(brought, K.gain(kept["worth"], value) if value < kept["worth"] * GAIN else 0.0))] if kept else []           # as long as it responds, the treatment goes on
+                brought = K.gain(was, low, least) if was is not None and low < was * GAIN else 0.0
+                changes += [(K.CHANGE, max(brought, K.gain(kept["worth"], value, least) if value < kept["worth"] * GAIN else 0.0))] if kept else []           # as long as it responds, the treatment goes on
                 course.append((K.CHANGE if kept else None, brought, round(time() - since, 1)))
                 since = time()
                 if kept is None or value < kept["worth"] * GAIN:
                     before = f", and {kept['reading']:.4g} before this change" if kept else ""
                     if kept and read < 0.8 * kept["reading"] and words:
-                        gains.append((T.brief(words, 400), kept["reading"], float(read)))
+                        gains.append((T.brief(words, 400), kept["reading"], float(read), BETWEEN.join(kept["pieces"]), BETWEEN.join(pieces)))
                     if kept and floor and low < value * GAIN:           # the one before it was better for some cases, and they keep that
                         beside.append(kept)
                     kept = {"reading": read, "worth": value, "pieces": list(pieces), "out": now, "words": words}
@@ -1839,7 +1867,7 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
                     pieces, out = list(kept["pieces"]), kept["out"]
                 if changes and not worth(changes):
                     break
-            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (READING.format(what=aim["what"], reading=read, before=before, worse=standing(read, aim) + (TOGETHER.format(reading=low) if stand is not None and floor else "")) + responses(G.whole(floor) if floor else read, folder) + (ways_of(now) if read > GOOD else "") if read is not None else "") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else "")))
+            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (READING.format(what=aim["what"], reading=read, before=before, worse=standing(read, aim) + (TOGETHER.format(reading=low) if stand is not None and floor else "")) + responses(G.whole(floor) if floor else read, folder) + ("" if settled(read, read.each) else ways_of(now)) if read is not None else "") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else "")))
         else:
             broken, wrong, out = (list(tries), now["error"]), wrong + 1, out or now
             printed = f"Before that it printed:\n{printed}\n" if printed else ""
@@ -1890,11 +1918,14 @@ def traced(out):
     return " ".join([*said, *([f"These do not: {' '.join(unlike_)}"] if unlike_ else []), *([f"It found no line that works out {', '.join(f'`{x}`' for x in rest[:8])}. That is only right if these data do not need it."] if (rest := [x for x in absent if not any(f"`{x}`" in u for u in unlike_)]) else [])])
 
 
-def review(model, r, plan, out, tried, stop, before=None, beside=None):
-    """What somebody finds who did not write the program. tried: changes that did not help. before: the version from which this one was made. beside: what came of holding it against a version made by another method."""
+def review(model, r, plan, out, tried, stop, before=None, beside=None, unseen=()):
+    """What somebody finds who did not write the program. tried: changes that did not help. before: the version from which this one was made. beside: what came of holding it against a version made by another method.
+    unseen: the files that nobody has measured yet, if everything else has been measured and is good."""
     material = [goals(plan), C.told(out.get("each") or ()), T.tag("program", T.shown(out["program"], 14000)), "\n".join([*(f"Seen in the program: {x}" for x in out.get("signs") or ()), *(f"Counted while it ran: {x}" for x in out.get("ways") or ())]), traced(out), T.tag("printed", T.shown(out["out"].strip(), 3000) or "nothing"), T.tag("results", told(out["results"], 5000)), f"What is wrong with the form: {'; '.join(out['lacking'])}" if out["lacking"] else "", ALARM.format(strange="; ".join(out["strange"])) if out.get("strange") else "", "These changes were tried and did not help:\n" + "\n".join(f"- {x}" for x in tried) if tried else ""]
     if beside:
         material.append(BESIDE.format(said=beside))
+    if unseen:
+        material.append(MEASURED.format(unseen=", ".join(unseen)))
     if before:
         lines = [x for x in unified_diff(before["program"].split("\n"), out["program"].split("\n"), lineterm="", n=1) if not x.startswith(("---", "+++", "@@"))]
         material += [T.tag("change", T.shown("\n".join(lines), 4000)), T.tag("before", T.shown(before["out"].strip(), 1500) + "\n" + told(before["results"], 2500))]
@@ -1910,9 +1941,9 @@ def opinion(said):
     return {"faults": faults, "change": "" if none(change) else change[:600], "verdict": " ".join(parts.get("VERDICT", "").split())[:400] or " ".join(said.split())[:400], "sound": bool(re.match(r"\W*yes\b", parts.get("SOUND", ""), re.I)) and not faults, "worse": bool(re.match(r"\W*no\b", parts.get("HELPED", ""), re.I))}
 
 
-def report(model, r, plan, out, doubts, stop):
-    """What the person is told."""
-    material = [T.tag("method", out.get("method") or ""), T.tag("printed", T.shown(out["out"].strip(), 3000) or "nothing"), T.tag("results", told(out["results"], 4000)), T.tag("doubts", "\n".join(f"- {d}" for d in doubts)) if doubts else ""]
+def report(model, r, plan, out, doubts, stop, read=""):
+    """What the person is told. read: what the measurement says."""
+    material = [T.tag("method", out.get("method") or ""), T.tag("changed", "\n".join(f"- {words} (it read {was:.3g} before and {now:.3g} afterwards)" for words, was, now, *_ in out.get("gains") or ())) if out.get("gains") else "", T.tag("measured", read) if read else "", T.tag("printed", T.shown(out["out"].strip(), 3000) or "nothing"), T.tag("results", told(out["results"], 4000)), T.tag("doubts", "\n".join(f"- {d}" for d in doubts)) if doubts else ""]
     return model.say(put(r, REPORT, *material), None, 500, 0.3, stop, SPEECH)
 
 
@@ -2028,7 +2059,7 @@ class Projects:
             yield t.work("calibrate", r, lambda stop: self.tried_out(model, r, goal, t.found(trail)[0], aim, lead, versions, stop), lambda out: self.calibrated(rid, lead, out), stage="work", worth=3.0)
         elif step := self.next(r, best, versions, goal, left, apart):
             yield self.writing(r, goal, trail, model, left, lead, [], "") if step == K.CHANGE else self.beginning(r, goal, trail, model, left, apart, step.removeprefix(AGAIN))
-        elif (some := self.union(best, versions, r, goal)) and best["body"]["reading"] > GOOD and not any({v["id"] for v in some} == set(v["body"].get("of") or ()) for v in versions):
+        elif (some := self.union(best, versions, r, goal)) and not settled(best["body"]["reading"], best["body"]["each"]) and not any({v["id"] for v in some} == set(v["body"].get("of") or ()) for v in versions):
             took = min(60 + 2 * sum(v["body"].get("ran") or 30 for v in some), max(20, left() - CLOSING))
             yield t.work("join", r, lambda stop: together(r, goal, self.room(rid), [v["body"] for v in some], aim, took), lambda out: self.carried(rid, {**out, "of": [v["id"] for v in some]}, None, "every case keeps the best result it has had"), took / 2, worth=3.0, chance=0.8, gone=("version", None, None))
         elif (other := self.beside(best, versions)) and self.held(trail, best, other) is None:
@@ -2039,11 +2070,13 @@ class Projects:
             seen_by = next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == best["id"]), None)
             over = bool(best["body"].get("of")) or not self.worthwhile(r, best, versions, K.READER, left) if best["body"].get("reading") is not None else len(made) > CHANGES or len(tried) >= TRIES
             over |= bool(tried and tried[-1]["status"] == "nothing")          # nothing: whoever writes it does not see the fault, and that is told
-            if seen_by is None and left() > 2 * CLOSING or not over and tried and tried[-1]["seq"] > seen_by["seq"]:
+            good, unseen = proven(best, aim, r, goal)
+            over |= good                            # what has been measured and is good is not changed because somebody would have done it differently
+            if seen_by is None and left() > 2 * CLOSING and (unseen or not good) or not over and tried and tried[-1]["seq"] > seen_by["seq"]:
                 before = [f"{v['body'].get('change') or 'something else'}: {DIDNT.get(v['status'], 'files were missing')}" for v in tried]
                 start = next((v["body"] for v in versions if v["id"] == best["body"].get("from")), None)
                 beside = self.held(trail, best, other)
-                yield t.work("check", r, lambda stop: review(model, r, goal, best["body"], before, stop, start, beside and beside["answer"]), lambda out: self.reviewed(rid, best, out), stage="work", worth=2.0)
+                yield t.work("check", r, lambda stop: review(model, r, goal, best["body"], before, stop, start, beside and beside["answer"], unseen if good else ()), lambda out: self.reviewed(rid, best, out), stage="work", worth=2.0)
                 return
             faults = self.faults(best, seen_by)
             if over or not faults or left() < 2 * CLOSING:
@@ -2078,9 +2111,11 @@ class Projects:
 
     @staticmethod
     def beside(best, versions):
-        """The best finished version that was made in another way than this one."""
+        """The best finished version that was made in another way than this one. If it reads far worse, it says nothing about this one: nobody asks somebody for a second opinion whose own treatment has failed."""
         own = Projects.begun_as(best, versions) if best else set()
-        return Projects.best([v for v in versions if v["status"] == "found" and not v["body"]["lacking"] and not v["body"].get("plain") and own.isdisjoint(Projects.begun_as(v, versions))]) if best else None
+        other = Projects.best([v for v in versions if v["status"] == "found" and not v["body"]["lacking"] and not v["body"].get("plain") and own.isdisjoint(Projects.begun_as(v, versions))]) if best else None
+        far = other and best["body"].get("reading") is not None and (other["body"].get("reading") or 0) > max(GOOD, C.GAP * best["body"]["reading"])
+        return None if far else other
 
     @staticmethod
     def union(best, versions, r, goal):
@@ -2126,7 +2161,7 @@ class Projects:
             took = max([CLOSING, *(v["body"].get("took") or 0 for v in begun_)])
             return AGAIN + self.beginnings(apart and goal["deliver"], begun_)[0] if best and best["body"].get("reading") is None and len(begun_) < WAYS and left() > 1.5 * took + 2 * CLOSING else None
         lead = self.best([v for v in versions if not v["body"].get("plain") and not v["body"].get("of")])
-        if whole_ <= GOOD or lead is None:          # and what will not run at all has had its attempts
+        if settled(whole_, whole_.each or best["body"].get("each") or ()) or lead is None:          # and what will not run at all has had its attempts
             return None
         ran = 2 * sum(v["body"].get("ran") or 0 for v in self.union(best, versions, r, goal) or ())            # putting them together takes time as well
         open_ = not lead["body"].get("done") and not any(v["body"].get("from") == lead["id"] and (v["status"] == "nothing" or v["body"].get("done")) for v in versions)          # nobody is asked again who sees nothing more to change
@@ -2234,7 +2269,8 @@ class Projects:
     def reporting(self, r, best, trail, model):
         goal, seen_by = {k: (r["need"] or {}).get(k) or [] for k in ("deliver", "rules")}, next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == best["id"]), None)
         r.setdefault("files", next((f["body"]["files"] for f in trail if f["way"] == "survey"), []))
-        return self.thinking.work("report", r, lambda stop: report(model, r, goal, best["body"], self.faults(best, seen_by), stop), lambda out: bool(self.thinking.note(r["id"], "draft", None, answer=out.strip(), body={"of": best["id"], "ground": "tried out", "from": [], "repeats": True})), worth=3.0)
+        aim = next((f["body"] for f in reversed(trail) if f["way"] == "target"), None)
+        return self.thinking.work("report", r, lambda stop: report(model, r, goal, best["body"], self.faults(best, seen_by), stop, measured(best, aim, r, goal)), lambda out: bool(self.thinking.note(r["id"], "draft", None, answer=out.strip(), body={"of": best["id"], "ground": "tried out", "from": [], "repeats": True})), worth=3.0)
 
     # ---- what came of it
 
@@ -2360,7 +2396,7 @@ class Projects:
 
     def reviewed(self, rid, version, out):
         faults = [x for x in out["faults"] if x.strip()]
-        if out["worse"] and version["body"].get("from"):            # the one before it lies ready again
+        if out["worse"] and version["body"].get("from") and version["body"].get("reading") is None:            # the one before it lies ready again. Where something is measured, that decides
             with self.state.together():
                 self.state.set("finding", version["id"], status="worse")
                 if best := self.best([f for f in self.thinking.trail(rid) if f["way"] == "version"]):
@@ -2401,12 +2437,14 @@ class Projects:
             beside = self.held(trail, best, self.beside(best, [f for f in trail if f["way"] == "version"]))
             same, differ = (beside["body"][k] for k in ("same", "differ")) if beside else ([], {})
             faults = [*(["Nothing that I tried was better than the plainest way that came to mind, so the files come from that one."] if body.get("plain") else []), *self.faults(best, seen_by), *(f"{x}." for x in body.get("strange") or ()), *([f"Another method gave something else for {'; '.join(f'{k} ({x})' for k, x in list(differ.items())[:6])}."] if differ else [])]
-            sound = bool(seen_by and seen_by["body"]["sound"])
+            aim = next((f["body"] for f in reversed(trail) if f["way"] == "target"), {})
+            well, unseen = proven(best, aim, request, {k: need.get(k) or [] for k in ("deliver", "rules")})
+            faults += [f"My measurement does not notice when something is wrong with {', '.join(unseen)}. That part has only been read through."] if well and unseen else []
+            sound = bool(seen_by and seen_by["body"]["sound"]) or well and not unseen
             again = [f["body"]["differ"] for f in trail if f["way"] == "part" and f["body"]["turn"] == SECOND]
             twice, unlike = bool(again), sum(bool(x) for x in again)
             agreed = len(same) / (len(same) + len(differ)) if same else 0.0
-            pattern = " + ".join(["the plainest guess" if body.get("plain") else "a program for the whole work", *(["written twice"] if twice else []), *(["another method agrees"] if agreed >= 0.9 else []), *(["a reader accepts it"] if sound else [])])
-            aim = next((f["body"] for f in reversed(trail) if f["way"] == "target"), {})
+            pattern = " + ".join(["the plainest guess" if body.get("plain") else "a program for the whole work", *(["written twice"] if twice else []), *(["another method agrees"] if agreed >= 0.9 else []), *(["a reader accepts it"] if sound else []), *(["it measures well"] if well else [])])
             parts = {f["what"]: f["body"] for f in trail if f["way"] == "part"}           # the latest of every function
             sources = [x for f in trail if f["way"] == "look up" and f["status"] == "found" for x in f["body"]["sources"]] + [x for b in parts.values() for x in b.get("sources") or ()]
             runs = sum(f["body"].get("attempts") or 0 for f in trail if f["way"] == "version")
@@ -2419,8 +2457,8 @@ class Projects:
                 f"A reader who did not write it says: {seen_by['body']['verdict']}" if seen_by else "") if x)
             text = said or f"The files are ready, but there was no time to write an account of them. The program printed:\n{T.shown(body['out'].strip(), 2500)}"
             self.mind.answer(request, text, {"standing": "thought out", "ground": pattern, "method": method.strip(), "sources": list(dict.fromkeys(f"{x['title']} ({x['date']}) {x['url']}" for x in sources)) or ["Project memory"], "result": None, "lines": [],
-                             "checked": {"by": "a reader who did not write the program", "passed": sound} if seen_by else None, "lessons": need.get("lessons") or [], "searched": [], "doubts": faults},
-                             round(self.thinking.experience.usual(pattern, 0.05 if body.get("plain") else 0.2 + 0.15 * twice + 0.3 * agreed + 0.25 * sound), 3), None, "What is weak in it: " + " ".join(faults[:4]) if faults else None)
+                             "checked": {"by": "a reader who did not write the program", "passed": bool(seen_by["body"]["sound"])} if seen_by else {"by": "a measurement that was settled before there were any results, and that has noticed spoiled ones", "passed": True} if well else None, "lessons": need.get("lessons") or [], "searched": [], "doubts": faults},
+                             round(self.thinking.experience.usual(pattern, 0.05 if body.get("plain") else 0.2 + 0.15 * twice + 0.3 * max(agreed, well) + 0.25 * sound), 3), None, "What is weak in it: " + " ".join(faults[:4]) if faults else None)
             self.talks.pop(rid, None)
             self.whose.pop(rid, None)
             if aim.get("source") and body.get("reading") is not None:
@@ -2429,5 +2467,5 @@ class Projects:
                     self.state.set("finding", v["id"], body={**v["body"], "counted": True})
                 read = sorted((v["body"] for v in trail if v["way"] == "version" and v["body"].get("reading") is not None and not v["body"].get("plain") and (v["id"] == best["id"] or not v["body"].get("from"))), key=lambda b: b["reading"])
                 self.weighed(trail, stated(request["text"]))
-                self.thinking.experience.measured(request, [(b["method"], b["reading"]) for b in read if b.get("method")], [g for v in trail if v["way"] == "version" for g in v["body"].get("gains") or ()])
+                self.thinking.experience.measured(request, [(b["method"], b["reading"], b.get("program") or "") for b in read if b.get("method")], [g for v in trail if v["way"] == "version" for g in v["body"].get("gains") or ()])
         return True

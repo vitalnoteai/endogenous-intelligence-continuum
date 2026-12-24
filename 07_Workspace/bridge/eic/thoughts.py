@@ -10,7 +10,7 @@ from datetime import date
 from itertools import zip_longest
 from textwrap import dedent, indent
 
-from . import model as M, program as P, sources as Q
+from . import model as M, program as P, sources as Q, understand as U
 
 SEEN = 14000                        # letters of a request shown to the model. Programs always get all of it
 SHORT = 1500                        # letters up to which a request is shorter than what the model is told to do with it
@@ -534,6 +534,13 @@ def stated(result, text, options=None):
 
 # ---------------------------------------------------------------- the steps
 
+def goes_on(asks, request):
+    """Does a request really go on from the exchange before it? Then it cannot be put into words without borrowing some from there, or it is only a few words long. The model takes most requests for such ones,
+    and whoever believes it works from the chart of the patient before."""
+    before, own = (request.get("earlier") or ())[-1:], set(U.words(request["text"]))
+    return len(own) <= 3 or bool(set(U.words(asks)) & set(U.words(" ".join(x for pair in before for x in pair))) - own - {"using"})
+
+
 def understand(model, request, ways, lessons, works, stop):
     """What is meant, needed, known and missing, and which ways are open. The order in which they are gone is for the controller to decide."""
     line, told = lambda most: {"type": "string", "maxLength": most}, sentences(request["text"])
@@ -551,7 +558,7 @@ def understand(model, request, ways, lessons, works, stop):
     wishes, search = set(out["wishes"]), {"medicine": "look up medicine", "papers": "look up papers"}.get(out["shelf"], "look up")
     steps = [*([(f"skill {out['skill']}", out["asks"])] if out.get("skill") else []), *([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
              *([(search if search in ways else "look up", out["search"])] if out["search"].strip() and "look up" in ways else [])]
-    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": out.get("follows", False), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
+    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": bool(out.get("follows")) and goes_on(out["asks"], request), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 

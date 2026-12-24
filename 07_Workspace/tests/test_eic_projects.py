@@ -1051,6 +1051,14 @@ class Pieces(unittest.TestCase):
         new = "def main():\n    print('new', a())\n\ndef a():\n    return 7\n\ndef b():\n    return 8\n\nmain()"
         self.assertEqual(J.placed([self.OLD], new), [new])
 
+    def test_a_long_function_takes_its_own_place_and_not_that_of_the_whole_program(self):
+        """It makes up most of the lines. Once the rest was gone with the old one, nothing called it any more, and the program printed nothing."""
+        long = "def a(x):\n" + "\n".join(f"    x += {i}" for i in range(40)) + "\n    return x"
+        rest = "\n\ndef main():\n    print(a(1))\n\nif __name__ == '__main__':\n    main()"
+        now, = J.placed([long + rest], long.replace("x += 7", "x += 8"))
+        self.assertEqual(now, long.replace("x += 7", "x += 8") + rest)
+        self.assertEqual(J.placed([long + rest], long.replace("x += 7", "x += 8") + rest), [now])
+
     def test_a_piece_that_cannot_be_read_is_put_last_so_that_its_fault_is_reported(self):
         self.assertEqual(J.placed(["x = 1"], "y = ("), ["x = 1", "y = ("])
         self.assertEqual(J.placed(["x = 1", "y = ("], "y = 2"), ["x = 1", "y = 2"])        # what nobody can read does not stand in the way of its correction

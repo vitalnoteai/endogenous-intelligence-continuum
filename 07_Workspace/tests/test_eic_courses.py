@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bridge.eic import courses as K  # noqa: E402
+from bridge.eic import cases as C, courses as K  # noqa: E402
 
 AFRESH = "the work begun again"
 KINDS = [AFRESH, K.CHANGE]
@@ -48,6 +48,7 @@ class Courses(unittest.TestCase):
         self.assertAlmostEqual(K.gain(0.8, 0.4), K.gain(0.2, 0.1))
         self.assertEqual((K.gain(0.2, 0.3), K.gain(None, 0.3), K.gain(0.004, 0.0)), (0.0, 0.0, 0.0))
         self.assertEqual(K.gain(1.0, 0.0), K.MOST)
+        self.assertGreater(K.gain(0.0008, 0.0004, C.allowed([0.0002] * 40 + [0.003] * 10, K.FLOOR)), 0.6)          # where the others show that more is possible, small numbers count as well
 
 
 if __name__ == "__main__":

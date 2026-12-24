@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bridge.eic import courses as K, program as P, projects as J, target as G  # noqa: E402
+from bridge.eic import courses as K, experience, program as P, projects as J, target as G  # noqa: E402
 from tests import test_eic_projects as works  # noqa: E402
 from tests import test_eic_thinking as base  # noqa: E402
 
@@ -189,6 +189,42 @@ class Treating(base.Talk):
         self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
         self.assertIn(lesson["text"], self.told("write")[before])
 
+    def test_two_programs_that_have_nothing_in_common_are_both_shown_without_the_words_of_their_writers(self):
+        """What a program says about itself is often not what it does."""
+        one = '"""Fits the law."""\nimport json\n\ndef fit(t):\n    """Least squares over all points."""\n    return 1.0      # fitted to the data\n\nprint(fit(None))'
+        two = "from numpy import polyfit\nrows = [line.split(',') for line in open('data/spring.csv')][1:]\nx, y = zip(*[(float(a), float(b)) for a, b in rows])\nprint(polyfit(x, y, 1)[0])"
+        self.speak(apart=["I am not sure.", "WHY: It returns a fixed number.\nLESSON: Look at the data."])
+        for expected in (None, {"why": "It returns a fixed number.", "lesson": "Look at the data."}):
+            try:
+                out = experience.told_apart(self.voice, {"text": "Find the stiffness."}, {"better": [0.01, two], "worse": [1.2, one]}, threading.Event())
+            except ValueError:
+                out = None
+            self.assertEqual(out, expected)
+        heard = self.told("apart")[0]
+        self.assertIn("The <better> one reads 0.01, and the <worse> one 1.2.", heard)
+        self.assertIn("<worse>\nimport json\n\ndef fit(t):\n    return 1.0\nprint(fit(None))\n</worse>", heard)
+
+    def test_what_made_the_difference_is_worked_out_from_the_two_programs(self):
+        """Whoever writes a program tells what it is meant to do, and that mostly fits the one that failed as well. So the two are laid side by side once nobody waits, and the lesson says what decided it."""
+        self.speak(write=works.writer(WRONG, "I have looked at everything again.\n" + RIGHT), apart="WHY: The worse one sets the stiffness by hand and never looks at the data.\n\n**LESSON:** Fit every constant to the data,\nand never set one by hand.")
+        self.work()
+        self.assertEqual(self.told("apart"), [])                # whoever waits comes first
+        self.mind.idle = 60.0
+        self.mind.awaken()
+        self.settle(lambda: "What decided it" in self.mind.state.find("insight")[0]["text"], 20)
+        lesson, = self.mind.state.find("insight")
+        head, decided, *rest = lesson["text"].split("\n")
+        self.assertEqual(decided, "What decided it: Fit every constant to the data, and never set one by hand.")
+        self.assertRegex(rest[0], r"It fell from 1\.\d to 0 with this change: I have looked at everything again\.")
+        self.assertEqual((lesson["body"]["why"], lesson["body"]["apart"]), ("The worse one sets the stiffness by hand and never looks at the data.", []))
+        heard, = self.told("apart")
+        self.assertRegex(heard, r"(?s)<changed>\s+def fit\(t\):\n-    return 1\.0\n\+    return \(t\.force \* t\.x\)\.sum\(\) / \(t\.x \*\* 2\)\.sum\(\)\n")       # one was made from the other, so a program picks out what is new
+        self.assertRegex(heard, r"Before, it read 1\.\d+, and now it reads 0\.")
+        before = len(self.told("write"))
+        self.mind.idle = 0.0
+        self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
+        self.assertIn(decided, self.told("write")[before])
+
     WARD = "The data directory holds measurements of 24 springs. Find for each of them how stiff it is and where it rests.\n\nHand over `found.csv` with the columns `spring`, `k`, `rest`, one row per spring."
     SPRINGS = "spring,x,force\n" + "\n".join(f"s{i},{x},{round((2 + i % 7 / 7) * (x - (i > 11)), 6)}" for i in range(24) for x in range(2, 8)) + "\n"
     ONE = """```python
@@ -232,6 +268,19 @@ def measure():
             self.assertIn(part, told)
         self.assertIn("2 ways of doing it, and every case keeps the result that fits its data best.", self.mind.state.find("insight")[0]["text"])
         self.assertIn("way_2", self.mind.thinking.piece(view["id"], "analysis.py").read_text())
+
+    def test_a_good_average_does_not_hide_the_cases_that_have_not_responded(self):
+        """Two springs of 24 rest somewhere else. The average reads as good as can be wished for, and the two of them are still wrong."""
+        few = "spring,x,force\n" + "\n".join(f"s{i},{x},{round((2 + i % 7 / 7) * (x - 0.3 * (i > 21)), 6)}" for i in range(24) for x in range(2, 8)) + "\n"
+        first, then = (self.ONE.replace("REST", rest) for rest in ("0.0", "0.3"))
+        self.speak(plan={**works.PLANNED, "deliver": [{"file": "found.csv", "holds": "stiffness and rest of every spring", "names": ["spring", "k", "rest"], "rows": ""}]}, measure=self.EACH, how="Every spring is held to rest at the same place.",
+                   write=works.writer(first, titrate=f"Some rest somewhere else.\n{then}", went="FINISHED"))
+        view = self.mind.ask(self.WARD, wait=110, files=(("springs.csv", few.encode()),))
+        made = [f["body"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version" and not f["body"].get("plain")]
+        self.assertTrue(1e-6 < made[0]["reading"] <= J.GOOD, made[0]["reading"])
+        self.assertIn("the average hides those cases that have not responded", next(t for t in self.told("write") if "There is time left, and the measure" in t))
+        found = [x.split(",") for x in self.mind.thinking.piece(view["id"], "found.csv").read_text().split()[1:]]
+        self.assertEqual([float(rest) for *_, rest in found], [0.3 * (i > 21) for i in range(24)])
 
     def test_a_change_that_helps_some_cases_and_harms_others_is_not_lost(self):
         """Taken back as a whole, it would have cost the twelve springs that it had got right."""
@@ -371,6 +420,11 @@ def measure():
         other = next(t for t in self.told("write") if "Do it by another method" in t)
         self.assertRegex(other, r"Its results read 0\.4\d*, where 0 would be perfect")
         self.assertRegex(self.mind.state.find("insight")[0]["text"], r"This way got to 0: Fitted by least squares\.\nThis one only got to 0\.4\d*: Set by hand\.")
+        self.assertNotIn("agreement", [s["how"] for s in view["steps"]])          # what has failed is no second opinion
+        self.assertIn("it measures well", view["basis"]["ground"])
+        for part in ("Measured is how far the fitted forces lie from the measured ones. 0 would be perfect, and 1 is what a plain guess gets. These results read 0.",):
+            self.assertIn(part, self.told("report")[-1])
+        self.assertGreater(view["confidence"], 0.7)
 
     def test_where_two_methods_differ_the_reader_and_the_person_hear_it(self):
         self.speak(measure="NONE\nNothing.", write=lambda told, stop=None: (HALF if "Do it by another method" in told else RIGHT) if not any(x in told for x in works.TURNS.values()) else "FINISHED")

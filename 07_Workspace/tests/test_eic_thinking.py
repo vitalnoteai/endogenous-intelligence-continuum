@@ -12,6 +12,7 @@ import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Event, Thread
+from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -24,7 +25,7 @@ from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
 PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
-         "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
+         "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
@@ -248,6 +249,30 @@ class Answering(Talk):
         view = self.ask("How many people live there?")
         self.assertEqual(view["answer"], "About 2 million")
         self.assertEqual(sum(f["way"] == "draft" and f["status"] == "found" and "Of which" in (f["answer"] or "") for f in self.mind.thinking.trail(view["id"])), 0)
+
+    def test_a_new_question_is_not_taken_for_a_continuation(self):
+        """The model calls nearly everything one. Whoever believes it drops a good answer, and reads the next patient's request in the light of the last one's."""
+        self.speak(answer="Paris\nRESULT: Paris", opinion="Paris\nRESULT: Paris")
+        self.ask("What is the capital of France?")
+        said = (("What is the boiling point of ethanol at sea level pressure?", "Find the boiling point of ethanol", False), ("How big is that city compared with Berlin and Madrid?", "Compare the size of Paris with Berlin and Madrid", True),
+                ("Now shorter.", "Shorten the answer", True), ("Calculate the corrected sodium of this patient using the Hillier equation.", "Compute the corrected sodium using the Hillier equation", False))
+        for text, asks, goes_on in said:
+            with self.subTest(text):
+                self.speak(understand=meant(follows=True, asks=asks))
+                view = self.ask(text)
+                self.assertEqual(view["meaning"]["follows"], goes_on)
+                if not goes_on:
+                    self.assertEqual([f["status"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "draft"][:1], ["found"])
+
+    def test_a_text_that_was_there_before_the_request_was_understood_is_no_missing_fact(self):
+        """It was asked for its bare result before anybody knew that a text has none, and said that it did not know."""
+        def slowly(told):
+            time.sleep(0.6)
+            return meant(kind="text", form="a piece of advice")
+        text = "Tell of the one day that has changed you most, and leave out everything that has nothing to do with it."
+        self.speak(understand=slowly, answer=text, bare="unknown", opinion="I know no more than that about it, and I would have to ask somebody who does.\nRESULT: unknown")
+        view = self.ask("I want to write an essay about my first year. Do you have any advice?")
+        self.assertEqual((view["status"], view["answer"], self.voice.count("opinion"), self.voice.count("again")), ("delivered", text, 0, 0))
 
     def test_a_text_is_written_and_checked(self):
         self.speak(understand=meant(kind="text", form="a letter"), answer="Dear neighbour, the party starts at eight.\nRESULT: none")
@@ -1052,6 +1077,20 @@ class Open(Talk):
             trail = [{"id": "a", "way": "draft", "status": "found", "answer": "3", "what": None, "step": None, "body": {"bare": "3", "ground": "knowledge"}}]
             wanted[good] = self.mind.thinking.next_test(r, r["meaning"], r["need"], trail, [], self.voice).action
         self.assertEqual(wanted, {"program": "compute", "reasoned": "opinion"})
+
+    def test_a_second_opinion_takes_as_long_as_the_first_answer(self):
+        """It is the same request to the same model. Where the first answer drags on, a test of another sort comes before a second opinion."""
+        r = {"id": "0" * 32, "text": "How many?", "need": {"steps": [{"how": "compute", "what": "it", "turn": 0}], "turn": 0}, "meaning": {"one": True, "work": "general"}, "success": {}, "kind": None}
+        trail = [{"id": "a", "way": "guess", "status": "found", "answer": "3", "what": None, "step": None, "body": {"bare": "3", "ground": "vague thought"}}]
+        step = lambda age: SimpleNamespace(action="compose", stage="first", started=time.monotonic() - age, over=False)
+        after = {age: self.mind.thinking.next_test(r, r["meaning"], r["need"], trail, [step(age)], self.voice).action for age in (1.0, 60.0)}
+        self.assertEqual(after, {1.0: "opinion", 60.0: "compute"})
+        self.assertAlmostEqual(self.mind.thinking.as_long(r["id"], [step(30.0)]), 60.0, delta=1.0)
+        for seconds in (5.0, 9.0, 90.0, 110.0, 150.0, 400.0, 500.0):          # what became of those that had been at it for thirty seconds
+            self.mind.state.event("compose", "x", {}, {"success": True}, seconds)
+        self.assertEqual(self.mind.thinking.as_long(r["id"], [step(30.0)]), 150.0)
+        self.mind.state.event("compose", r["id"], {}, {"success": True}, 12.0)
+        self.assertEqual(self.mind.thinking.as_long(r["id"], []), 12.0)
 
     def test_a_settled_result_is_read_back_before_it_is_handed_over(self):
         """A program found the moves, and whoever writes the answer puts them into something that nobody asked for. That is noticed, and written anew."""

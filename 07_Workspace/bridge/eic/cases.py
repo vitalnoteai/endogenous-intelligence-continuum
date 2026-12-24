@@ -7,6 +7,7 @@ import ast
 from textwrap import indent
 
 GAP, SMALL = 2.0, 0.25              # how many times more those have to read who have not responded, and how much of a plain guess may be left in those who have
+TINY = 1e-5                         # as little of a plain guess's error as this is no difference between cases any more, but only how the numbers were rounded
 CUT = (".npy", ".csv", ".json")     # files whose contents can be taken apart into cases
 
 KEEPER = '''"""Several ways of doing this work, one after the other. Every case keeps the result that fits its data best."""
@@ -246,9 +247,15 @@ def responded(each):
     order = sorted(range(len(each)), key=lambda i: each[i])
     if len(order) < 4:
         return None
-    floor = 1e-9 + 1e-3 * each[order[-1]]           # below this, one reading is as good as the other
+    floor = max(TINY, 1e-3 * each[order[-1]])           # below this, one reading is as good as the other
     k = next((i for i, (a, b) in enumerate(zip(order, order[1:]), 1) if i > 1 and each[b] + floor >= GAP * (each[a] + floor)), None)
     return sorted(order[:k]) if k and each[order[k - 1]] <= SMALL else None
+
+
+def allowed(each, most):
+    """What these data allow a case to read, as those show that have responded, but at most this."""
+    good = responded(each)
+    return max(1e-9, min(most, sum(each[i] for i in good) / len(good))) if good else most
 
 
 def told(each, most=8):
