@@ -517,28 +517,35 @@ def build(model, request, meaning, success, lessons, faults, stop, first=None):
 
 
 def look_up(model, request, meaning, what, places, stop):
-    """Search, read, and search on with what was found, as long as something is missing. A finding only counts if a program finds the passage that carries it."""
-    passages, tried, silent, told, dialogue, quotes = [], [], [], {}, None, []
+    """Search, read, and search on with what was found, as long as something is missing. A finding only counts if a program finds the passage that carries it.
+
+    The books on this machine come first. The encyclopedia outside is asked for what they do not hold."""
+    passages, tried, silent, told, dialogue, quotes, asked, shut = [], [], [], {}, None, [], set(), set()
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
     form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
-    for _ in range(4):
+    for turn in range(5):
         query = Q.keys(Q.discreet(what))
-        if not query or query.lower() in tried:
+        open_ = [p for p in places if (p, query.lower()) not in asked and p not in shut]
+        here = [p for p in open_ if turn or p != "encyclopedia" or "library" not in places]
+        if not query or not here:
             break
-        tried.append(query.lower())
+        tried += [query.lower()] if query.lower() not in tried else []
         fresh = []
-        for place in places:
+        for place in here:
+            asked.add((place, query.lower()))
             try:
                 fresh += [p for p in Q.look(place, query, f"{what} {wanted}") if p["url"] not in {q["url"] for q in passages}]
             except Q.Unreachable as error:
                 silent.append(str(error))
+                shut.add(place)
             if stop.is_set():
                 raise M.Cut("no longer needed")
         if not fresh:
-            what = " ".join(query.split()[:max(2, len(query.split()) // 2)])
+            if len(open_) == len(here):             # nobody is left who could be asked with the same words
+                what = " ".join(query.split()[:max(2, len(query.split()) // 2)])
             continue
         first = len(passages) + 1
-        passages += fresh[:3 if len(places) == 1 else 4]
+        passages += fresh[:3 if len(here) == 1 else 4]
         new = "\n".join(tag("source", f"{p['title']} ({p['date']})\n{p['text']}", number=i) for i, p in enumerate(passages[first - 1:], first))
         if dialogue is None:
             dialogue = talk(request, READ, new, f"To find out: {what}")

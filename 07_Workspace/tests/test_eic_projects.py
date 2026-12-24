@@ -240,6 +240,26 @@ class Works(base.Talk):
             self.work()
         self.assertEqual((self.voice.count("names"), asked.call_count), (2, 0))
 
+    def test_a_function_that_comes_back_together_with_its_trial_is_tried_out(self):
+        whole, tried = program(), []
+
+        def part(told, stop=None):
+            if told.rfind("\nNow try it out.") > max(told.rfind("\nIt gives:\n"), told.rfind("write the function `")):
+                tried.append(told)
+                name = told.split("write the function `")[-1].split("`")[0]
+                return f"```python\n{parts_of(whole)[name]}\n\nfor name in ['spring.csv']:\n    print('stiffness', fit(pd.read_csv('data/' + name)))\n```"
+            return usual(told)
+        usual = parted(whole)["part"]
+        self.speak(**{**parted(whole), "part": part})
+        view = self.work()
+        self.assertEqual((view["status"], len(tried)), ("delivered", 1), [t[-300:] for t in tried])
+        self.assertIn("stiffness 2.5", next(s for s in view["steps"] if s["how"] == "part")["result"])
+
+    def test_the_function_and_the_lines_that_try_it_out_are_told_apart(self):
+        kept, tried = J.parted("import json\nSCALE = 3\n\ndef f(params):\n    return params['a'] * SCALE\n\nparams = json.load(open('data/p.json'))\nfor k in range(3):\n    print(k, f(params))")
+        self.assertEqual(kept, "import json\nSCALE = 3\n\ndef f(params):\n    return params['a'] * SCALE")
+        self.assertEqual(tried, "import json\nparams = json.load(open('data/p.json'))\nfor k in range(3):\n    print(k, f(params))")
+
     def test_whoever_goes_round_in_circles_is_told_to_write_the_function_now(self):
         whole, said = program(), []
 

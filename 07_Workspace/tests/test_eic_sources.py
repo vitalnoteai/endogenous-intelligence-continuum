@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import httpx
+
 from bridge.eic import model as M, sources as Q, thoughts as T
 
 try:
@@ -47,6 +49,60 @@ class Discretion(unittest.TestCase):
             self.assertEqual(Q.places(), [])
         with patch.dict(os.environ, {"EIC_LOOKUP": "library", "EIC_LIBRARY": "/nowhere"}):
             self.assertEqual(Q.places(), [])
+
+
+class Reach(unittest.TestCase):
+    """The books on this machine come first, and the world outside is asked for what they do not hold."""
+
+    def search(self, held, outside, replies):
+        self.asked = []
+
+        def look(place, query, wanted="", most=3):
+            self.asked.append((place, query))
+            pages = {"library": held, "encyclopedia": outside}[place]
+            if pages is None:
+                raise Q.Unreachable("nobody answers")
+            return [{"title": t, "url": f"https://example.org/{t}", "date": "2026", "text": x, "place": place, "searched": query} for t, x in pages]
+
+        class Voice:
+            def say(self, *a, **k):
+                return {"found": False, "finding": "", "source": 0, "answer": "", "search": "", **(replies.pop(0) if len(replies) > 1 else replies[0])}
+        with patch.object(Q, "look", look):
+            return T.look_up(Voice(), {"text": "What was the crater called before?", "need": {}, "meaning": {}}, {"asks": "the earlier name"}, "Vonnegut crater", ["library", "encyclopedia"], __import__("threading").Event())
+
+    CRATER = [("Vonnegut (crater)", "Before it was named, the crater Vonnegut was referred to as e5 in the literature.")]
+    AUTHOR = [("Kurt Vonnegut", "A crater on Mercury has been named in honour of Vonnegut.")]
+    FOUND = {"found": True, "finding": "The crater Vonnegut was referred to as e5.", "source": 2, "answer": "e5"}
+
+    def test_what_the_library_holds_is_not_asked_outside(self):
+        out = self.search(self.CRATER, self.AUTHOR, [{**self.FOUND, "source": 1}])
+        self.assertEqual((out["found"], self.asked), (True, [("library", "Vonnegut crater")]))
+
+    def test_what_the_library_does_not_say_is_asked_outside_with_the_same_words(self):
+        out = self.search(self.AUTHOR, self.CRATER, [{}, self.FOUND])
+        self.assertEqual((out["found"], out["bare"], self.asked), (True, "e5", [("library", "Vonnegut crater"), ("encyclopedia", "Vonnegut crater")]))
+
+    def test_an_empty_library_sends_the_whole_search_outside(self):
+        out = self.search([], self.CRATER, [{**self.FOUND, "source": 1}])
+        self.assertEqual((out["found"], self.asked[-1]), (True, ("encyclopedia", "Vonnegut crater")))
+
+    def test_who_does_not_answer_is_not_asked_again(self):
+        out = self.search(self.AUTHOR, None, [{"search": "names of craters"}, {"search": "Mercury geology"}, {}])
+        self.assertFalse(out["found"])
+        self.assertEqual([p for p, _ in self.asked].count("encyclopedia"), 1)
+        self.assertEqual(out["silent"], ["nobody answers"])
+
+    def test_a_place_that_has_had_enough_is_left_alone(self):
+        calls = []
+
+        def get(url, **k):
+            calls.append(url)
+            return httpx.Response(429, request=httpx.Request("GET", url))
+        with patch.object(Q.httpx, "get", get), patch.dict(Q._closed, clear=True):
+            for _ in range(3):
+                with self.assertRaises(Q.Unreachable):
+                    Q.get("https://busy.example/api")
+        self.assertEqual(len(calls), 1)
 
 
 class Evidence(unittest.TestCase):

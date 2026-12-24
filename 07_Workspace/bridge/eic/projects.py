@@ -685,10 +685,23 @@ def bare(source, made, r):
 
 
 def parted(source):
-    """(the function with what it needs, the lines that try it out)"""
+    """(the function with what it needs, the lines that try it out). The two may come in one piece, with or without a line that keeps them apart."""
     tree, lines = ast.parse(source), source.split("\n")
-    trial = [n for n in tree.body if isinstance(n, ast.If) and "__name__" in ast.dump(n.test)]
-    return "\n".join(x for i, x in enumerate(lines, 1) if not any(n.lineno <= i <= n.end_lineno for n in trial)).strip(), "\n".join(ast.unparse(x) for n in trial for x in n.body)
+    made = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))]
+    needed = set()
+    for n in made:
+        seen = [m for m in ast.walk(n) if isinstance(m, ast.Name)]
+        needed |= {m.id for m in seen if isinstance(m.ctx, ast.Load)} - {m.id for m in seen if isinstance(m.ctx, ast.Store)} - {a.arg for a in ast.walk(n) if isinstance(a, ast.arg)}
+    brought, trial = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))], []
+    for n in tree.body:
+        if n in made or n in brought or isinstance(n, (ast.Assign, ast.AnnAssign)) and needed & {m.id for m in ast.walk(n) if isinstance(m, ast.Name) and isinstance(m.ctx, ast.Store)}:
+            continue
+        if not made and isinstance(n, ast.Assign) or isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant):
+            continue
+        trial.append(n)
+    kept = "\n".join(x for i, x in enumerate(lines, 1) if not any(n.lineno <= i <= n.end_lineno for n in trial)).strip()
+    inner = [m for n in trial for m in (n.body if isinstance(n, ast.If) and "__name__" in ast.dump(n.test) else [n])]
+    return kept, "\n".join(ast.unparse(n) for n in [*brought, *inner]) if inner else ""
 
 
 def amiss(source, made, p, call, r):
@@ -722,12 +735,13 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
     then = MAIN.format(seconds=seconds, libraries=libraries) if main else PLAIN
     said = put(r, PART.format(name=p["name"], piece=piece({**p, "call": call or p["call"]}), rules=ruled(made, p), signature=FIXED_CALL.format(call=call) if call else "" if main else OPEN_CALL, source=FROM_SOURCE if passages else "", then=then),
                goals(plan), T.taught(lessons), T.tag("program", drawn(made)), T.tag("written", "\n\n".join(before) or "nothing yet"), *cited(passages))
-    say, body, trial, printed = lambda text: said.append({"role": "user", "content": text}), "", "", ""
+    say, body, trial, printed, given = lambda text: said.append({"role": "user", "content": text}), "", "", "", set()
     for attempt in range(TRIALS):
-        thought = PAUSE if first and not attempt else 0
-        reply = model.say(said, None, thought + 1900, (0.1, 0.6)[bool(first)], stop, SPEECH, seed=attempt + (7 if first else 0), think=thought, until="\n```\n", soon=("```", TALK))
+        thought, again = PAUSE if first and not attempt else 0, len(given) < attempt         # whoever repeats themselves needs a push
+        reply = model.say(said, None, thought + 1900, 0.6 if first or again else 0.1, stop, SPEECH, seed=attempt + (7 if first else 0), think=thought, until="\n```\n", soon=("```", TALK))
         if stop.is_set():
             raise Cut("no longer needed")
+        given.add(str(reply))
         if getattr(reply, "aimless", False):        # it goes round in circles
             said.append({"role": "assistant", "content": f"{reply} …"})
             say(ENOUGH.format(fine=", or with FINE if the function is right as it stands" if printed else ""))

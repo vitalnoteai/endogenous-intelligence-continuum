@@ -27,7 +27,8 @@ PLACES = {
     "scientific papers": "arXiv: physics, mathematics, computer science and engineering papers",
     "library": "the encyclopedia kept on this machine",
 }
-_last, _lock = {}, Lock()
+_last, _closed, _lock = {}, {}, Lock()
+REST = 600.0                        # seconds in which a place that has had enough of our questions is left alone, unless it names a longer time
 
 
 class Unreachable(RuntimeError):
@@ -38,6 +39,8 @@ def get(url, **params):
     """One polite request at a time to each place."""
     host = url.split("/")[2]
     with _lock:
+        if _closed.get(host, 0.0) > monotonic():
+            raise Unreachable(f"{host} wants to be left alone for a while")
         ready = max(monotonic(), _last.get(host, 0.0) + 0.35)
         _last[host] = ready
     sleep(max(0.0, ready - monotonic()))
@@ -45,6 +48,9 @@ def get(url, **params):
         reply = httpx.get(url, params=params, headers=AGENT, timeout=12, follow_redirects=True)
         reply.raise_for_status()
     except httpx.HTTPStatusError as error:
+        if error.response.status_code in (429, 503):
+            wait = error.response.headers.get("retry-after", "")
+            _closed[host] = monotonic() + max(REST, float(wait) if wait.isdigit() else 0.0)
         raise Unreachable(f"{host} answered {error.response.status_code}") from None
     except httpx.HTTPError:
         raise Unreachable(f"{host} could not be reached") from None
@@ -73,6 +79,7 @@ def tokens(text):
 
 
 STATED = re.compile(r"\S\s*[=≈≅∝]\s*(?![A-Za-z]{3,}\s+[a-z]{2,}\b)\S")          # a paragraph that writes out an equation, and not only what a letter stands for
+FILLED = re.compile(r"[=≈]\s*[^=≈\n]{0,80}?\d*\.\d+")                          # one whose numbers stand in it, so that something can be worked out with it
 
 
 def best(paragraphs, wanted, most=2600, stated=False):
@@ -84,7 +91,7 @@ def best(paragraphs, wanted, most=2600, stated=False):
     seen = Counter(w for d in docs for w in d.keys() & asked)
     score = [sum(log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * sum(d.values()) / long)) for w in asked & d.keys()) for d in docs]
     if stated:
-        score = [x * (2.5 if STATED.search(p) else 0.4) for x, p in zip(score, paragraphs)]
+        score = [x * (0.4 if not STATED.search(p) else 4.0 if FILLED.search(p) else 2.5) for x, p in zip(score, paragraphs)]
     else:
         score[0] += 0.5                                     # an opening says what the whole is about
     kept, size = set(), 0
@@ -291,23 +298,23 @@ def library(query, wanted, most, stated=False):
                 page.flush()
                 if page.out:
                     out.append(({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else ""}, page.out))
-    ranked = weigh([[f"{about['title']}. {p}" for p in parts if not stated or STATED.search(p)] for about, parts in out], asked)
+    ranked = weigh([[f"{about['title']}. {p}" for p in parts if not stated or STATED.search(p)] for about, parts in out], asked, stated)
     return [{**out[i][0], "text": best(out[i][1], asked, 1100, stated)} for i in ranked[:most]]
 
 
-def weigh(pages, wanted):
-    """The order of pages by their best paragraphs: rare words of what is wanted count most."""
+def weigh(pages, wanted, stated=False):
+    """The order of pages by their best paragraphs: rare words of what is wanted count most. stated: an equation is wanted, and one that holds its numbers counts more."""
     asked, docs = set(tokens(keys(wanted, 40))), [[Counter(tokens(p)) for p in page] for page in pages]
     n, seen = sum(map(len, docs)) or 1, Counter(w for page in docs for d in page for w in d.keys() & asked)
     worth = {w: log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) for w in asked}
-    score = [max((sum(worth[w] for w in asked & d.keys()) for d in page), default=0.0) for page in docs]
+    score = [max((sum(worth[w] for w in asked & d.keys()) * (1.3 if stated and FILLED.search(p) else 1.0) for p, d in zip(page, words)), default=0.0) for page, words in zip(pages, docs)]
     return sorted(range(len(pages)), key=lambda i: -score[i])
 
 
 def places():
     """Where EIC may look things up now."""
     allowed, own = os.environ.get("EIC_LOOKUP", "").strip().lower(), ["library"] if shelf() else []
-    return [] if allowed == "none" else own if allowed == "library" else [*(own or ["encyclopedia"]), "medical literature"]
+    return [] if allowed == "none" else own if allowed == "library" else [*own, "encyclopedia", "medical literature"]
 
 
 SEARCH = {"library": library, "encyclopedia": encyclopedia, "medical literature": medical, "scientific papers": papers}
@@ -327,11 +334,13 @@ def look(place, query, wanted="", most=3, stated=False):
 
 def equations(query, wanted="", most=2):
     """What a reference work writes out about an equation or a constant: pages with the paragraphs that hold it and what its letters stand for. [] if there is none, or nothing answers."""
-    place = next((p for p in places() if p in ("library", "encyclopedia")), None)
-    try:
-        return [f for f in look(place, query, wanted, most + 1, stated=True) if STATED.search(f["text"])][:most] if place else []
-    except Unreachable:
-        return []
+    for place in (p for p in places() if p in ("library", "encyclopedia")):
+        try:
+            if found := [f for f in look(place, query, wanted, most + 1, stated=True) if STATED.search(f["text"])][:most]:
+                return found
+        except Unreachable:
+            pass
+    return []
 
 
 def sentences(text):

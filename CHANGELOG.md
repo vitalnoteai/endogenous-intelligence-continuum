@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### EIC does what people ask of it
+
+- EIC understands ordinary language. A language model that runs on your own computer reads every request, and EIC writes down what is meant, what is needed, what is known, what is missing and what a right answer has to fulfil before it answers. `python -B -m bridge.start` fetches the model once and starts everything. Before this, EIC asked for worked examples whatever it was asked.
+- Several ways lead to an answer: what EIC knows, the library on your computer, medical literature, programs that it writes and runs, the older skills, tools it has made. The [controller](07_Workspace/bridge/eic/mind.py) starts those that promise most for the time they take, and settles between their results the way a diagnosis is settled, by how much each kind of evidence has been worth so far. Every answer is checked by a step that did not write it.
+- Whole pieces of work. Hand EIC files and a goal, and it measures the files, works out what the names in your formulas stand for, looks up what you took for granted, takes the work apart, writes and tries out one function after the other, lets a second writer do the ones that carry a formula, has the result read by somebody who did not make it, and hands over every file with an account ([projects.py](07_Workspace/bridge/eic/projects.py)).
+- EIC learns from every outcome. Told that something was wrong, it works out why, tries the lesson on the old request and on others, and keeps it only if it helps. A program that solved a request becomes a tool after tests on other cases, works under supervision first, and loses its standing when it fails.
+- Unknown worlds. EIC can be put into a world where nobody says what the buttons do or what the goal is, and works that out by its own experiments ([worlds.py](07_Workspace/bridge/eic/worlds.py)).
+- Programs that EIC writes run in a sealed process: no network, no files but their own, limits on time and memory.
+- [ENGINEERING.md](07_Workspace/ENGINEERING.md) leads from every line of the brief to a requirement with a pass mark, to the part that carries it and to a trial with questions from outside. It replaces `evaluation/ASSURANCE.md`, in which the builder's own tests could close a line.
+- The page shows what EIC is doing while it works, with every source and every program, and lets you correct, stop or switch it off.
+
+### Before that: rules learned from examples
+
 - EIC is now one continuously operating system (`07_Workspace/bridge/eic/`). Every request enters one persistent state through `eic.request`, over the page, HTTP, MCP or Python. One controller weighs all available work on every pass, learns missing methods from examples, tests them on examples kept aside and with a second interpreter, applies them and returns to the request that needed them. Reported outcomes take methods out of trust, change how much evidence is worth and retrain its judgement.
 - A new project starts with what EIC learned on the 52 development kinds of request (`bridge/eic/seed.json.gz`, 45 kB): where searching pays, how far to trust a method, and the shape of sixteen proven methods, without words, decimals or numbers above 99 from anyone's examples. `EIC_SEED=none` starts it blank.
 - The evaluation on 53 kinds of request that had been kept aside ran once, with commit `9c617aa`. EIC solved 6 of them completely and did not pass the mark for learning new kinds beyond simple guessing. Five kinds were never asked, because the package gives no model answers for them and the runner had not been checked for that. [REPORT.md](07_Workspace/REPORT.md) has the numbers, the causes that three experiments afterwards pointed to, and the faults still open.
