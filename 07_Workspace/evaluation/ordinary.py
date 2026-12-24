@@ -36,15 +36,15 @@ HOME = Path(__file__).resolve().parent.parent
 LAST = "\n\nEnd with a line that holds only the final answer, like this: Answer: …"
 HUB = "https://huggingface.co/datasets"
 SETS = {    # name: (dataset, revision, file, what it is about)
-    "trivia": ("mandarjoshi/trivia_qa", "main", "rc.nocontext/validation-00000-of-00001.parquet", "general knowledge"),
-    "facts": ("google/simpleqa-verified", "main", "simpleqa_verified.csv", "hard facts"),
-    "sums": ("openai/gsm8k", "main", "main/test-00000-of-00001.parquet", "everyday arithmetic in words"),
-    "fields": ("TIGER-Lab/MMLU-Pro", "main", "data/test-00000-of-00001.parquet", "fourteen fields, from law to engineering"),
-    "clinic": ("GBaker/MedQA-USMLE-4-options", "main", "phrases_no_exclude_test.jsonl", "clinical cases"),
-    "wishes": ("google/IFEval", "main", "ifeval_input_data.jsonl", "writing under exact instructions"),
-    "logic": ("lukaemon/bbh", "main", "{}/test-00000-of-00001.parquet", "logic, language and dates"),
-    "reading": ("hotpotqa/hotpot_qa", "main", "distractor/validation-00000-of-00001.parquet", "questions about several texts"),
-    "code": ("google-research-datasets/mbpp", "main", "full/test-00000-of-00001.parquet", "small programs"),
+    "trivia": ("mandarjoshi/trivia_qa", "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f", "rc.nocontext/validation-00000-of-00001.parquet", "general knowledge"),
+    "facts": ("google/simpleqa-verified", "0dc97e0d28d8233463e005cdc4475cc2a13ba2dc", "simpleqa_verified.csv", "hard facts"),
+    "sums": ("openai/gsm8k", "740312add88f781978c0658806c59bc2815b9866", "main/test-00000-of-00001.parquet", "everyday arithmetic in words"),
+    "fields": ("TIGER-Lab/MMLU-Pro", "b189ec765aa7ed75c8acfea42df31fdae71f97be", "data/test-00000-of-00001.parquet", "fourteen fields, from law to engineering"),
+    "clinic": ("GBaker/MedQA-USMLE-4-options", "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18", "phrases_no_exclude_test.jsonl", "clinical cases"),
+    "wishes": ("google/IFEval", "966cd89545d6b6acfd7638bc708b98261ca58e84", "ifeval_input_data.jsonl", "writing under exact instructions"),
+    "logic": ("lukaemon/bbh", "982bb89fd79532a8ac676a61fc42eb1aeec63f99", "{}/test-00000-of-00001.parquet", "logic, language and dates"),
+    "reading": ("hotpotqa/hotpot_qa", "1908d6afbbead072334abe2965f91bd2709910ab", "distractor/validation-00000-of-00001.parquet", "questions about several texts"),
+    "code": ("google-research-datasets/mbpp", "4bb6404fdc6cacfda99d4ac4205087b89d32030c", "full/test-00000-of-00001.parquet", "small programs"),
     "puzzles": ("reasoning-gym", "0.1.25", "", "puzzles made fresh, so nobody can have seen them"),
 }
 LOGIC = ("boolean_expressions causal_judgement date_understanding disambiguation_qa formal_fallacies geometric_shapes hyperbaton logical_deduction_five_objects movie_recommendation multistep_arithmetic_two navigate "
@@ -248,12 +248,12 @@ def asking(args, how, who):
         except Exception as error:          # a question that broke counts as wrong, and says why
             got = {"answer": None, "broke": f"{type(error).__name__}: {error}"[:300]}
         got = {"id": row["id"], "set": row["set"], "who": who, "seconds": round(time.time() - began, 1), **got}
-        got["right"] = bool(right(row, got["answer"] or ""))
+        got["right"] = bool(right(row, got["answer"] or "")) if row["how"] != "criteria" else None       # criteria in words are judged afterwards, by a reader
         if args.tell and got.get("request") and (got["answer"] is not None or row.get("truth") or isinstance(row["key"], list)):
             got["thought over"] = tell(row, got, args)
         with out.open("a") as sheet:
             sheet.write(json.dumps(got, ensure_ascii=False) + "\n")
-        print(f"{'right' if got['right'] else 'WRONG'} {got['id']:14} {got['seconds']:6}s {str(got.get('ground', '')):15} {final(got['answer'] or '')[:70]!r}  key {str(row['key'])[:60]!r}", flush=True)
+        print(f"{'right' if got['right'] else 'given' if got['right'] is None else 'WRONG'} {got['id']:14} {got['seconds']:6}s {str(got.get('ground', '')):15} {final(got['answer'] or '')[:70]!r}  key {str(row['key'])[:60]!r}", flush=True)
     with ThreadPoolExecutor(args.at_once) as pool:
         list(pool.map(one, (r for r in rows if r["id"] not in done)))
 

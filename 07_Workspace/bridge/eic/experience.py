@@ -7,6 +7,7 @@ examples exist, the rule behind them is written down as a program and tried on e
 has led to a right result. All of them keep a score and lose their standing when they fail.
 """
 import ast
+import json
 from collections import Counter
 from math import exp, log
 
@@ -15,6 +16,7 @@ from .understand import words
 
 TRIES = 4                           # programs written for one state of the evidence before EIC goes on without a rule
 PASSES = 2                          # requests it was not made from that a tool has to solve before it stands on its own
+DRILLS = 3                          # requests EIC makes up for a tool in training. After that it waits for real ones
 SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
 NEAR = 0.3                          # share of its rare words that a request must have in common with an earlier one to be reminded of it
 
@@ -104,16 +106,22 @@ def call(source, name, arguments, seconds=10):
 
 
 def make_tool(model, request, program, value, stop):
-    """Make a program general. For the request it was made from it still has to give the same."""
-    source, cases = T.generalize(model, request, program, stop)
-    made = signature(source)
-    if not made or not cases:
-        return {"why": "It could not be made general."}
-    name, fields, about, said = made
-    ok, own = call(source, name, cases[0]["arguments"])
-    if not ok or not T.same(own, value):
-        return {"why": f"On the request it was made from it gives {str(own)[:200]} and not {str(value)[:200]}."}
-    return {"name": name, "fields": fields, "about": about, "said": said, "source": source, "cases": cases[1:]}
+    """Make a program general. For the request it was made from it still has to give the same, and where it does not it is mended."""
+    drafts, wrong = T.generalize(model, request, program, stop), None
+    while True:
+        try:
+            source, arguments = drafts.send(wrong)
+        except StopIteration:
+            return {"why": wrong}
+        made = signature(source)
+        if not made or arguments is None:
+            wrong = "There has to be one Python function with a docstring in one block, and one JSON object with its arguments in another."
+            continue
+        name, fields, about, said = made
+        ok, own = call(source, name, arguments)
+        if ok and T.same(own, value):
+            return {"name": name, "fields": fields, "about": about, "said": said, "source": source}
+        wrong = f"With the arguments {json.dumps(arguments, ensure_ascii=False)[:300]} it gives {str(own)[:300]} and not {str(value)[:300]}."
 
 
 def try_real(model, tool, request, right, use, stop):
@@ -130,8 +138,11 @@ def try_real(model, tool, request, right, use, stop):
     return {"passed": passed, "result": mine}
 
 
-def try_made_up(model, tool, case, stop):
-    """A tool on a request that was made up for the purpose, against programs that know nothing of it."""
+def try_made_up(model, tool, request, stop):
+    """A tool on a request that is made up for the purpose, against programs that know nothing of it."""
+    case = T.case(model, request, tool, [c["request"] for c in tool["body"]["cases"] if not c.get("of")], stop)
+    if case is None:
+        return {"passed": None, "result": None, "request": "", "why": "No request could be made up."}
     ok, mine = call(tool["source"], tool["name"], case["arguments"])
     votes = []
     for turn in (0, 1):
@@ -140,7 +151,7 @@ def try_made_up(model, tool, case, stop):
             votes.append(T.same(mine, other["value"]) or ok and T.alike(T.brief(mine), T.brief(other["value"])))
         if votes and votes[-1]:
             break
-    return {"passed": True if votes and votes[-1] else False if len(votes) == 2 else None, "result": T.brief(mine)}
+    return {"passed": True if votes and votes[-1] else False if len(votes) == 2 else None, "result": T.brief(mine), "request": str(case["request"])}
 
 
 class Experience:
@@ -275,8 +286,9 @@ class Experience:
             yield self.thinking.work("make tool", {"id": f["id"]}, lambda stop, f=f, r=r: make_tool(model, r, f["body"]["program"], f["body"]["value"], stop), lambda out, f=f, r=r: self.made(f, r, out), worth=0.5)
             return
         for t in trainees:
-            for case in [c for c in t["body"]["cases"] if "passed" not in c][:1]:
-                yield self.thinking.work("try tool", {"id": t["id"]}, lambda stop, t=t, case=case: try_made_up(model, t, case, stop), lambda out, t=t, case=case: self.tried_on(t["id"], out, request=case["request"]), worth=0.4)
+            origin = self.state.get("request", t["body"].get("from") or "")
+            if origin and sum(not c.get("of") for c in t["body"]["cases"]) < DRILLS:
+                yield self.thinking.work("try tool", {"id": t["id"]}, lambda stop, t=t, r=origin: try_made_up(model, t, r, stop), lambda out, t=t: self.tried_on(t["id"], out, request=out["request"]), stage="made up", worth=0.4)
                 return
 
     def known(self, tool):
@@ -293,9 +305,8 @@ class Experience:
             t = self.state.get("tool", tid)
             if not t or t["status"] != "in training":
                 return False
-            cases = [c for c in t["body"]["cases"] if of or c.get("request") != request or "passed" in c]
             passed = t["passed"] + (out["passed"] is True)
-            self.state.set("tool", tid, passed=passed, tested=t["tested"] + 1, body={**t["body"], "cases": [*cases, {"request": T.shown(str(request), 1500), "of": of, "passed": out["passed"], "result": out["result"]}]},
+            self.state.set("tool", tid, passed=passed, tested=t["tested"] + 1, body={**t["body"], "cases": [*t["body"]["cases"], {"request": T.shown(str(request), 1500), "of": of, "passed": out["passed"], "result": out["result"]}]},
                            status="withdrawn" if out["passed"] is False else "qualified" if passed >= PASSES else "in training")
             self.state.event("tool tried", t["name"], observed={"passed": out["passed"], "real": bool(of), "why": out.get("why")})
         return bool(out["passed"])
@@ -308,9 +319,9 @@ class Experience:
             if good:
                 name = out["name"] if not self.tool(out["name"]) else f"{out['name']}_{self.state.count('tool', 'kind IS NULL') + 1}"
                 source = out["source"] if name == out["name"] else out["source"].replace(f"def {out['name']}(", f"def {name}(")
-                known = Counter(words(" ".join([out["about"], out["said"], request["text"], *(str(c["request"]) for c in out["cases"])])))
+                known = Counter(words(" ".join([out["about"], out["said"], request["text"]])))
                 self.state.add("tool", kind=None, name=name, about=out["about"], source=source, status="in training", passed=0, tested=0, made=1, words=[w for w, _ in known.most_common(60)],
-                               body={"said": out["said"], "fields": out["fields"], "cases": out["cases"], "from": request["id"]})
+                               body={"said": out["said"], "fields": out["fields"], "cases": [], "from": request["id"]})
             self.state.event("tool", out.get("name") or "none", observed={"in training": good, "why": out.get("why")})
         return good
 

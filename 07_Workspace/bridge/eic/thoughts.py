@@ -101,9 +101,12 @@ FILL = """Your part: fill in the inputs of a tool from the request. Reply with o
 """
 
 TOOL = """Your part: turn the <program>, which has solved this request, into a tool for all requests of the same kind. Write one Python function with a clear name and simple parameters (numbers, texts, lists) that hold everything that can differ from request to request. The first line of its docstring says what it does and for what, in at most twenty words; the next lines say what each parameter means, with its unit. It returns the result and prints nothing.
-Reply with the function in one ```python block, and after it one ```json block with a list of four sets of arguments: first the one for this request, then three for other requests of this kind that you make up, each different in what matters. Each entry has two fields:
-"request": the request in plain words, with all its numbers
-"arguments": an object with the function's parameters
+Reply with the function in one ```python block, and after it one ```json block: an object with the arguments of the function for this request.
+"""
+
+CASE = """Your part: make up another request of the same kind as this one, small, and different in what matters, and say what a tool needs to know for it. Reply with one JSON object:
+"request": the request in plain words, with everything that has to be known to work it out
+"arguments": an object with the inputs of the tool for it
 """
 
 TEXT, LIST = {"type": "string"}, lambda most, long=160: {"type": "array", "items": {"type": "string", "maxLength": long}, "maxItems": most}
@@ -226,15 +229,29 @@ def code_in(text):
     return max(found, key=len) if found else re.sub(r"^```(?:python|py)?|```$", "", text.strip()).strip()
 
 
+PROGRAMS = r"```.*?(?:```|\Z)|<function-call>.*?(?:</function-call>|\Z)"      # where a reply holds a program and not words
+
+
+def ran(said, given):
+    """A thought that came out as a program is run, since that is what it is good for. Returns (program, result), or None."""
+    for source in [*blocks(said), *re.findall(r"<function-call>\s*(.*?)\s*</function-call>", said, re.S)]:
+        if re.search(r"(?m)^\s*(?:def|import|from|for|while)\b", source):
+            out = P.run(source, given=given)
+            value = out["value"] if out.get("value") is not None else (out.get("out") or "").strip().split("\n")[-1]
+            if out["ok"] and value not in (None, "", "None"):
+                return source, value
+    return None
+
+
 def result_of(text):
-    """An answer without its last line for EIC, and the bare result from that line: None if there is no single one, "" if it is not known."""
+    """An answer without its last line for EIC, and the bare result from that line: None if there is no single one, "" if it is not known. A reply that was cut off has not come to its result."""
     lines, bare = text.rstrip().split("\n"), None
     marked = [i for i, l in enumerate(lines) if re.match(r"[\s>*_`#-]*RESULT[\s*_`]*:", l)]
     if marked:
         bare = re.sub(r"^[\s>*_`#-]*RESULT[\s*_`]*:", "", lines[marked[-1]]).strip().strip("*_`\"“”").strip()
         lines = [l for i, l in enumerate(lines) if i not in marked]
-    else:                                       # forgotten: a short last line usually says it
-        last = next((l for l in reversed(lines) if l.strip()), "")
+    elif not getattr(text, "cut", False):       # forgotten: a short last line usually says it, unless it belongs to a program
+        last = next((l for l in reversed(re.sub(PROGRAMS, "", text, flags=re.S).split("\n")) if l.strip()), "")
         said = re.sub(r"^[\s>*_`#-]*(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:?[\s*_`]*", "", last, flags=re.I).strip().strip("*_`\"“”.").strip()
         bare = said if said != last.strip() and len(said.split()) <= 12 or len(last.split()) <= 4 else None
     if bare is not None:
@@ -269,11 +286,13 @@ def norm(text):
 
 
 def choices(text):
-    """The choices a request offers, by label: {"b": "aspirin"}. Empty if it offers none."""
+    """The choices a request offers, by label: {"b": "aspirin"}, or by number if they have no labels. Empty if it offers none."""
     found = re.findall(r"(?m)^\s*[(\[]?([A-Za-z]|\d{1,2})[)\].:]\s+(\S.*?)\s*$", text)
     labels = {label.lower(): norm(said) for label, said in found}
-    order = sorted(labels)
-    return labels if len(labels) >= 2 and order[0] in ("a", "1") else {}
+    if len(labels) >= 2 and min(labels) in ("a", "1"):
+        return labels
+    listed = re.search(r"(?mi)^\s*(?:options|choices)\s*:\s*((?:\n\s*[-*•]\s+\S.*){2,})", text)
+    return {str(i): norm(said) for i, said in enumerate(re.findall(r"(?m)^\s*[-*•]\s+(\S.*?)\s*$", listed[1]), 1)} if listed else {}
 
 
 def offered(bare, options):
@@ -282,6 +301,7 @@ def offered(bare, options):
 
 
 NOT = {"not", "no", "non", "never", "false", "neither", "invalid", "without", "cannot"}
+EITHER = {"yes", "no", "true", "false", "valid", "invalid", "correct", "incorrect", "right", "wrong", "possible", "impossible"}       # whoever answers with one of these had two answers to choose from
 
 
 def alike(a, b, options=None):
@@ -338,6 +358,64 @@ def holds(value, answer):
     return True
 
 
+def literals(text):
+    """The lists and objects written out in a text, the outermost only."""
+    out, at = [], 0
+    while (start := re.search(r"[\[{]", text[at:])):
+        at += start.start()
+        depth, quote, end = 0, None, None
+        for i in range(at, len(text)):
+            c = text[i]
+            if quote:
+                quote = None if c == quote and text[i - 1] != "\\" else quote
+            elif c == '"' or c == "'" and (not text[i - 1].isalnum()):
+                quote = c
+            elif c in "[{":
+                depth += 1
+            elif c in "]}":
+                depth -= 1
+                if not depth:
+                    end = i + 1
+                    break
+        value = literal(text[at:end]) if end else None
+        if isinstance(value, (list, dict)):
+            out.append(value)
+        at = end if value is not None else at + 1
+    return out
+
+
+def literal(text):
+    """The value that a text writes out, or the text itself."""
+    for read in (json.loads, ast.literal_eval):
+        try:
+            value = read(text.strip())
+            return list(value) if isinstance(value, (tuple, set)) else value
+        except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+            continue
+    return text
+
+
+def stated(result, text, options=None):
+    """Does an answer hand a settled result over as it is? It is read back from the answer alone, as an order is that was given by word of mouth. A list stays that list, in its order, and is not put into something else."""
+    value = literal(result) if isinstance(result, str) else result
+    if isinstance(value, (list, dict)):
+        there, inside = literals(text), lambda v: any(same(value, x) or inside(x) for x in (v.values() if isinstance(v, dict) else v) if isinstance(x, (list, dict)))
+        if any(same(value, v) for v in there):
+            return True
+        if any(inside(v) or len(v) == len(value) > 1 for v in there):
+            return False
+        flat = lambda v: [y for x in (v.values() if isinstance(v, dict) else v) for y in flat(x)] if isinstance(v, (list, dict)) else [v]
+        words, at = f" {norm(text)} ", 0
+        for part in flat(value):
+            at = words.find(f" {norm(part)} ", at)
+            if at < 0:
+                return False
+        return True
+    options, words = options or {}, f" {norm(text)} "
+    names = {norm(result), *((label, said) if (label := norm(result)[:1]) in options and (said := options[label]) else ())}
+    return any(n and f" {n} " in words for n in names) or isinstance(value, (int, float)) and holds(value, text) or alike(result_of(text)[1] or "", result, options)
+
+
 # ---------------------------------------------------------------- the steps
 
 def understand(model, request, ways, lessons, works, stop):
@@ -360,19 +438,24 @@ def understand(model, request, ways, lessons, works, stop):
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 
-def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None):
-    """An answer for the person. The model gets the request in the person's own words, as it does best what it is asked plainly. Returns (text, bare result)."""
+def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None, result=None):
+    """An answer for the person. The model gets the request in the person's own words, as it does best what it is asked plainly. Returns (text, bare result).
+    settled: what is to be said about the result. result: the result itself, which has to stand in the answer unchanged."""
     said = [{"role": "system", "content": f"{ANSWER}{day()}"}]
     for q, a in request.get("earlier") or ():
         said += [{"role": "user", "content": shown(q, 1200)}, {"role": "assistant", "content": shown(a, 1800)}]
     known = [k for k in (data(request), findings(found) and f"What has been looked up or calculated. Where it differs from what you believe, it is right:\n{findings(found)}", taught(lessons)) if k]
-    after = f"The result is settled: {settled}. State it as the answer and give the reason in one to three sentences, unless the request asks for more." if settled else ""
-    said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *(x for x in (wrong(request), after) if x)])})
+    said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *(x for x in (wrong(request), settled) if x)])})
     if faults:
         said += [{"role": "assistant", "content": faults["answer"]}, {"role": "user", "content": "That does not do what I asked for:\n" + "\n".join(f"- {f}" for f in faults["faults"]) + "\nWrite the whole answer anew so that every one of these points is put right, and reply with nothing but the new answer."}]
     text, bare = result_of(model.say(said, None, 1800, 0.3 if not faults else 0.6, stop, 240, seed=seed))
     if settled:
-        return text, bare or settled
+        options = choices(request["text"])
+        if result is not None and not stated(result, text, options):
+            said += [{"role": "assistant", "content": text}, {"role": "user", "content": f"The result does not stand in it as it is. It is this, and nothing else: {result}\nWrite the answer anew with exactly this result, in the form that I asked for."}]
+            text = result_of(model.say(said, None, 1800, 0.1, stop, 240, seed=seed))[0]
+            text = text if stated(result, text, options) else str(result)       # rather the bare result than one that has been changed on the way
+        return text, result or bare
     if bare is None and meaning.get("one", True) and not stop.is_set():         # the answer is for the person, so EIC asks for the bare result afterwards
         bare = result_of("RESULT: " + model.say([*said, {"role": "assistant", "content": text}, {"role": "user", "content": BARE}], None, 160, 0.0, stop).strip().split("\n")[0])[1]
     return text, bare
@@ -388,19 +471,21 @@ def mend(model, request, text, faults, stop):
 
 def opinion(model, request, found, lessons, think, stop, seed=1):
     """The same question thought through again, apart from the first answer. think: at length."""
-    said = model.say(talk(request, OPINION + MARK, findings(found), taught(lessons)), None, THOUGHT + 700 if think else 700, 0.6, stop, 420 if think else 180, think=THOUGHT if think else 0, seed=seed)
+    said = model.say(talk(request, OPINION + MARK, findings(found), taught(lessons)), None, THOUGHT + 700 if think else 500, 0.6, stop, 420 if think else 180, think=THOUGHT if think else 0, seed=seed)
     text, bare = result_of(said)
+    if not bare and (made := ran(said, {"request": request["text"], "data": (request["need"] or {}).get("data")})):
+        return {"text": text, "bare": None, "program": made[0], "value": made[1]}
     return {"text": text, "bare": bare}
 
 
 def write_program(model, request, meaning, what, turn, lessons, stop):
     """A program, run and mended once or twice if it breaks."""
     data = "The variable `data` holds the data that came with it." if (request["need"] or {}).get("data") is not None else ""
-    other = "" if not turn else "Someone else is solving this as well. Take another way than the one that comes to mind first, so that the two results can be compared."
+    other = "" if not turn else "Someone else is solving this as well, to compare the results. Read the request anew and write your program as simply and directly as you can."
     said = talk(request, PROGRAM, taught(lessons), f"{data}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
     given, out = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}
     for attempt in range(3):
-        source = code_in(model.say(said, None, 1600, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt))
+        source = code_in(model.say(said, None, 1100 if not turn else 800, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt))
         out = P.run(source, given=given)
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
@@ -534,11 +619,26 @@ def reconsider(model, request, meaning, success, tried, ways, stop):
 
 
 def generalize(model, request, program, stop):
-    """A tool made from a program that solved one request, with cases to try it on."""
-    said = model.say(talk(request, TOOL, tag("program", program)), None, 1600, 0.2, stop, 240)
-    source, cases = code_in(said), blocks(said, "json")
+    """Tools made from a program that solved one request, as (reply, function, arguments for this request), each better than the one before: whoever takes them says what was wrong with the last."""
+    said = talk(request, TOOL, tag("program", program))
+    for attempt in range(3):
+        reply = model.say(said, None, 1400, 0.1 if not attempt else 0.4, stop, 240, seed=attempt)
+        code, held = re.split(r"```json", reply, maxsplit=1)[0], blocks(reply, "json")
+        try:
+            arguments = json.loads(held[-1]) if held else None
+        except ValueError:
+            arguments = None
+        wrong = yield code_in(code), arguments if isinstance(arguments, dict) else None
+        said += [{"role": "assistant", "content": reply}, {"role": "user", "content": f"That did not work: {wrong}\nFind out why, and reply with the whole corrected function and the arguments."}]
+
+
+def case(model, request, tool, before, stop):
+    """Another request of the kind a tool was made for, with what the tool needs to know for it. None if none comes out."""
+    known = "Do not take one of these again:\n" + "\n".join(f"- {b}" for b in before) if before else ""
     try:
-        listed = json.loads(cases[-1]) if cases else []
-    except ValueError:
-        listed = []
-    return source, [c for c in listed if isinstance(c, dict) and isinstance(c.get("arguments"), dict) and c.get("request")][:4]
+        made = M.loads(model.say(talk(request, CASE, f"Tool: {tool['body']['said']}\nInputs: {json.dumps(tool['body']['fields'], ensure_ascii=False)}", known), None, 500, 0.8, stop, seed=len(before)))
+    except M.Cut:
+        raise
+    except Exception:                           # no JSON came out
+        return None
+    return made if isinstance(made, dict) and made.get("request") and isinstance(made.get("arguments"), dict) else None

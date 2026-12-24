@@ -54,6 +54,11 @@ def held(pieces, field):
     return round(exp(total), 4)
 
 
+class Said(str):
+    """A reply, and whether it was cut off because it had grown to the length that was allowed."""
+    cut = False
+
+
 class Model:
     def __init__(self, url, name="", key="", slots=2):
         self.url, self.name, self.key, self.slots = url.rstrip("/"), name, key, max(1, slots)
@@ -83,14 +88,18 @@ class Model:
             body.update(logprobs=True, top_logprobs=1)
         pieces = []
         text = self._stream(body, stop or Event(), seconds, pieces)
-        reply = loads(text) if shape else text.strip()
+        if shape:
+            reply = loads(text)
+        else:
+            reply = Said(text.strip())
+            reply.cut = text.cut
         return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds else reply
 
     def _stream(self, body, stop, seconds, pieces):
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
-        began, parts, usage = monotonic(), [], {}
+        began, parts, usage, why = monotonic(), [], {}, None
         try:
             with self.http.stream("POST", f"{self.url}/chat/completions", json=body) as reply:
                 if reply.status_code != 200:
@@ -107,6 +116,7 @@ class Model:
                         raise Silent(str(piece["error"])[:300])
                     usage = piece.get("usage") or usage
                     for choice in piece.get("choices") or ():
+                        why = choice.get("finish_reason") or why
                         parts.append((choice.get("delta") or {}).get("content") or "")
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
         except (httpx.HTTPError, json.JSONDecodeError) as error:
@@ -118,7 +128,8 @@ class Model:
                 self.spent["read"] += usage.get("prompt_tokens") or 0
                 self.spent["written"] += usage.get("completion_tokens") or 0
                 self.spent["seconds"] += monotonic() - began
-        text = "".join(parts)
+        text = Said("".join(parts))
+        text.cut = why == "length"
         if not text.strip():
             raise Silent("The model gave an empty reply.")
         return text

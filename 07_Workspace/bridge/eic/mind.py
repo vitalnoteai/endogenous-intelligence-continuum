@@ -51,7 +51,7 @@ SERVING = ("qualified", "provisional", "fallible")      # standings in which a m
 
 class Work:
     """One proposed action."""
-    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again", "voice", "stop")
+    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again", "voice", "stop", "gone")
 
     def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None, voice=None):
         self.voice, self.stop = voice, Event()                      # what is said to the language model, beside the workers, and how it is cut short
@@ -60,6 +60,7 @@ class Work:
         self.before, self.started, self.value = None, 0.0, 0.0
         self.brief, self.over, self.told = brief, False, False      # the evidence it rests on; whether it should end now; whether its worker knows
         self.again = 0.0                                            # seconds to be done once more, because its worker is another one than before
+        self.gone = None                                            # how a step of thought is noted if it is called off
 
     @property
     def task(self):
