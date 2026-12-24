@@ -28,7 +28,8 @@ from .margins import bounds, numbers
 from .model import Cut, Silent
 from .precedent import FAINT
 from .state import CODE, NOTHING, State
-from .thinking import APART, Thinking
+from .experience import STORY
+from .thinking import APART, ASKED_BEFORE, NEW, Thinking
 from .values import pack, unpack
 from .workers import Crew
 
@@ -219,7 +220,7 @@ class Mind:
             self.state.set("request", rid, outcome=outcome, status="confirmed" if correct else "refuted")
             if cid:
                 self.count(rid, cid, basis.get("evidence facts"), correct)
-            if not kid or (request["need"] or {}).get("data"):
+            if not kid or (request["need"] or {}).get("data") or (request["meaning"] or {}).get("recognised") == ASKED_BEFORE and len(request["text"]) > STORY:
                 pass                                        # the wording alone does not settle the answer, so there is no example in it
             elif not correct and answer is None:
                 self.deny(kid, request["text"], given)
@@ -727,7 +728,7 @@ class Mind:
             if now["kind"] or now["status"] != "open" or ((now["need"] or {}).get("examples") or []) != examples:
                 return False                        # the person said more meanwhile, so this is looked at again
             if best is None:
-                kid, how, facts = self.state.add("kind", title=U.title(text), words=sorted(U.tally([text])), gap=[], spent=0.0), "new kind of request", None
+                kid, how, facts = self.state.add("kind", title=U.title(text), words=sorted(U.tally([text])), gap=[], spent=0.0), NEW, None
             meaning = {"kind": U.title(text) if best is None else best[0]["title"], "recognised": how, "facts": U.telling(facts)}
             if bound:
                 meaning["bound"] = [[n, pack(k), pack(v), tag] for n, k, v, tag in bound]

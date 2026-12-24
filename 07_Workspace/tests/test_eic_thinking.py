@@ -23,7 +23,7 @@ from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
 PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
-         "rule": experience.RULE, "reflect": experience.REFLECT}
+         "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
 
@@ -487,6 +487,89 @@ class Correction(Talk):
         self.voice.heard.clear()
         self.ask("How heavy is a patient of 90 pounds in kilograms?")
         self.assertTrue(any("Look at the unit before calculating with a weight." in told for _, told, _ in self.voice.heard))
+
+
+    def settle(self, enough, seconds=10):
+        end = time.monotonic() + seconds
+        while not enough() and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertTrue(enough())
+
+    @staticmethod
+    def rests_on(told):
+        """The two values of whichever patient the request is about."""
+        sodium, sugar = next(pair for pair in ((116, 1010), (149, 380), (128, 455), (125, 390)) if str(pair[1]) in told.split("<request>")[-1].split("</request>")[0])
+        return {"knows": "Something is added for the sugar.", "values": [{"name": "Na", "what": "sodium in mmol/l", "value": sodium}, {"name": "glucose", "what": "blood sugar in mg/dl", "value": sugar}]}
+
+    def test_a_wrong_number_is_looked_into_by_experiment(self):
+        """Whoever hears a result always finds a reason for it. So several explanations are tried out, and a program sees which one gives the right number."""
+        ways = [{"pick": 0, "ways": [{"does": x, "formula": f} for x, f in some]} for some in (
+            (("The answer itself", "137.84 + 0"), ("Adds 1.6 for every 100", "Na + 1.6 * (glucose - 100) / 100"), ("Not a formula", "Na +")),
+            (("Adds 2 for every 100", "Na + 2 * (glucose - 100) / 100"), ("Adds something for every unit of sugar above 100", "Na + c * (glucose - 100)")))]
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the corrected value"}], asks="Calculate corrected sodium by Hillier"), answer="130.56\nRESULT: 130.56", opinion="RESULT: 130.56", values=self.rests_on, explain=ways,
+                   program=lambda told: "```python\nanswer = 116 + 0.024 * (1010 - 100)\n```" if "0.024 for every" in told else "```python\nanswer = 116 + 1.6 * (1010 - 100) / 100\n```",
+                   reflect=lambda told: {"why": "It took another factor.", "lesson": "Add 0.024 for every unit of sugar above 100."} if "above 100: Na + 0.024 * (glucose - 100)" in told else {"why": "?", "lesson": "?"})
+        first = self.ask("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?")
+        self.mind.report(first["id"], False, "137.84")
+        self.settle(lambda: self.mind.state.count("insight", "status='qualified'"))
+        self.assertEqual([(n["text"], n["status"]) for n in self.mind.state.find("insight")], [("Add 0.024 for every unit of sugar above 100.", "qualified")])
+        self.assertAlmostEqual(self.mind.state.find("finding", "way='found out'")[0]["body"]["value"], 137.84)
+        self.assertEqual([("Na + 1.6 * (glucose - 100) / 100 gives 130.56" in told, "Na + gives SyntaxError" in told) for part, told, _ in self.voice.heard if part == "explain"], [(False, False), (True, True)])
+        self.voice.heard.clear()
+        self.ask("An old farmer was found asleep in the barn by a neighbour. The laboratory says glucose 640 and Na 121. Please give the corrected value.")
+        told = next(told for part, told, _ in self.voice.heard if part == "program")
+        self.assertIn("glucose = 1010\nanswer = Na + 0.024 * (glucose - 100)", told)          # what was found out for one patient is at hand for the next
+        self.assertIn("Add 0.024 for every unit", told)
+
+    def at_the_bedside(self, **says):
+        """Somebody who always answers 120, and knows no formula unless told otherwise."""
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the corrected value"}], asks="Calculate corrected sodium by Hillier"), answer="120\nRESULT: 120", opinion="RESULT: 120", program="```python\nanswer = 120\n```",
+                   **{"values": self.rests_on, "explain": {"pick": 0, "ways": [{"does": "Nothing", "formula": "Na + 1"}]}, "fill": lambda told: f"```json\n{json.dumps({v['name']: v['value'] for v in self.rests_on(told)['values']})}\n```", **says})
+
+    def test_a_few_right_answers_prove_a_formula_and_it_becomes_a_tool(self):
+        """Nobody knows the formula, neither the model nor a book. A few outcomes are enough to find it by calculating backwards."""
+        self.at_the_bedside()
+        for n, (text, right) in enumerate((("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?", "137.84"), ("An old farmer was found asleep in the barn by a neighbour. The laboratory says glucose 380 and Na 149. Please give the corrected value.", "155.72"),
+                                           ("Sugar 455 and sodium 128 in a man of forty who drinks a lot and is tired. What is the corrected value?", "136.52")), 1):
+            self.assertEqual(self.mind.state.count("tool", "kind IS NULL"), 0)                  # one number proves nothing
+            self.mind.report(self.ask(text)["id"], False, right)
+            self.settle(lambda: self.mind.state.count("insight", "text IS NOT NULL") == n)
+        self.settle(lambda: self.mind.state.count("tool", "kind IS NULL AND status='qualified'"))
+        tool = self.mind.state.find("tool", "kind IS NULL")[0]
+        self.assertIn("return Na + 0.024 * (glucose - 100)", tool["source"])
+        self.assertIn("glucose: blood sugar in mg/dl", tool["body"]["said"])
+        self.assertIn("Na + 0.024 * (glucose - 100), with Na: sodium in mmol/l; glucose: blood sugar in mg/dl. A program found this by calculating backwards from what turned out to be right, and it gives the right answer in 3 of 3 cases", self.mind.state.find("insight", "status='qualified'")[0]["text"])
+        self.assertIn("131.96", self.ask("The ambulance brings a girl of nine who has lost weight and drinks from the tap all day. Her sodium is 125, her sugar 390. The corrected value?")["answer"])
+
+    def test_what_somebody_knew_before_leads_to_the_calculation(self):
+        """One outcome with five digits fits a dozen short calculations. The program lays them out, and whoever knows about the matter sees which one is meant."""
+        self.at_the_bedside(values=lambda told: {**self.rests_on(told), "knows": "Katz adds 1.6 for every 100 mg/dl of sugar above 100, Hillier 2.4."}, explain=lambda told: {"pick": int(re.search(r"(\d+)\. Na \+ 0\.024 \* \(glucose - 100\)", told)[1]), "ways": [{"does": "Nothing", "formula": "Na + 1"}]})
+        self.mind.report(self.ask("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?")["id"], False, "137.84")
+        self.settle(lambda: self.mind.state.count("insight", "text IS NOT NULL"))
+        self.assertIn("glucose = 1010\nanswer = Na + 0.024 * (glucose - 100)", self.mind.state.find("finding", "way='found out'")[0]["body"]["program"])
+        self.assertEqual(self.mind.state.count("tool", "kind IS NULL AND status='qualified'"), 0)       # it still has to show itself on another patient
+        self.assertNotIn("137.84", next(told for part, told, _ in self.voice.heard if part == "values"))
+
+    def test_the_same_is_asked_again_in_another_story(self):
+        same = "Calculate corrected sodium for hyperglycemia using Hillier 1999 equation"
+        self.assertTrue(T.same_ask(same, "Calculate the corrected sodium using the Hillier 1999 equation for hyperglycemia"))
+        self.assertFalse(T.same_ask("Calculate corrected QT interval using Hodges Formula", "Calculate corrected QT interval using Framingham Formula"))
+        self.assertFalse(T.same_ask("Name the capital of France", "Name the capital of Peru"))
+        self.assertFalse(T.same_ask("Work out the price of three tickets", "Work out the weight of three patients"))
+
+    def test_two_questions_about_one_patient_are_two_kinds_of_request(self):
+        """The story is the same, and what is asked is not. What was learned for the one is not taken for the other."""
+        story = " ".join(f"On day {i} the {w} was noted by the team on the ward and written into the chart of the patient." for i, w in enumerate("fever cough pallor thirst nausea rash tremor headache oedema cramp dizziness fatigue".split(), 1))
+        self.speak(understand=lambda told: meant(asks="Calculate the HOMA-IR score" if "HOMA" in told.split("</earlier>")[-1] else "Calculate the corrected sodium by Hillier"), answer="1\nRESULT: 1", opinion="RESULT: 1")
+        views = [self.ask(f"{story} {q}") for q in ("What is the HOMA-IR score?", "What is the corrected sodium by the Hillier equation?")]
+        views.append(self.ask("Somebody else came in today after a fall in the garden. What is the HOMA-IR score of this person?"))
+        kinds = [self.mind.state.get("request", v["id"])["kind"] for v in views]
+        self.assertEqual((kinds[0] == kinds[1], kinds[0] == kinds[2]), (False, True))
+        self.assertEqual([v["meaning"]["recognised"] for v in views], [thinking.NEW, thinking.NEW, thinking.ASKED_BEFORE])
+
+    def test_a_rounded_number_says_the_same(self):
+        for a, b, same in (("132.4 mEq/L", "132.42", True), ("1.32", "1.31852", True), ("7", "7.4", False), ("0.2", "0.25", False), ("12", "13", False), ("493.7", "493.74963", True), ("1984", "1985", False)):
+            self.assertEqual(T.alike(a, b), same, (a, b))
 
 
 class Tools(Talk):

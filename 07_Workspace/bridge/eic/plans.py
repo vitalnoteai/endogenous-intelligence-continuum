@@ -46,10 +46,10 @@ def unhanded(p):
 class Plan:
     """The functions of a plan, and what of the formulas of the request reaches each of them.
 
-    parts: the functions in their order. held: {number: statement}. names: what the names in the formulas stand for. columns: what stands in the files."""
-    def __init__(self, parts, held, names=None, columns=()):
+    parts: the functions in their order. held: {number: statement}. names: what the names in the formulas stand for. columns: what stands in the files. values: {column: what the files say about it}."""
+    def __init__(self, parts, held, names=None, columns=(), values=None):
         self.parts, self.main = [[p for p in parts if (p["name"] == "main") == last] for last in (False, True)]
-        self.held, self.names, self.columns = held, names or {}, list(columns)
+        self.held, self.names, self.columns, self.values = held, names or {}, list(columns), values or {}
         self.alias = {n: x["same"] for n, x in self.names.items() if x["same"] != "none"}
         self.rules = {str(n): [Row(str(n), name, words, [m for m in F.rests(words) if m != name], ast.dump(tree)) for name, words, tree in F.read(x) if not (isinstance(tree, ast.Name) and "[" in words)] for n, x in held.items()}
         self.rows = [row for rows in self.rules.values() for row in rows]
@@ -136,7 +136,7 @@ class Plan:
         """Functions for formulas that no function can work out, as far as they are nothing but these formulas: one for each chain of a statement. Nobody has to write them, so nobody has to be asked for them either."""
         out, chains = [], []
         varied = lambda row: any(x.name == row.name and x.statement != row.statement and x.same != row.same for x in self.rows)
-        seen = [p for p in self.parts if not self.known[p["name"]][2] or sum(len(self.rules.get(str(n), ())) for n in p["rules"]) < 2]
+        seen = [p for p in self.parts if not self.chosen(p) and (not self.known[p["name"]][2] or sum(len(self.rules.get(str(n), ())) for n in p["rules"]) < 2)]          # who has to choose calls the version that holds
         for row, _, _ in self.short(seen):          # also what is only believed of a function that is given a row or a table and has several formulas to follow
             if row.name and len({x.same for x in self.rows if x.name == row.name and x.statement == row.statement}) == 1:
                 linked = [c for c in chains if c[0].statement == row.statement and any(row.name in x.needs or x.name in row.needs or varied(row) and varied(x) for x in c)]
@@ -173,6 +173,32 @@ class Plan:
         if not others:
             return []
         return [w for w in dict.fromkeys(lead(n)) if w.lower() not in {x.lower() for m in others for x in lead(m)}][:2] or [f"statement {n}".replace(" ", "_")]
+
+    def chosen(self, p):
+        """({statement: the word for the kind of case it holds for}, the column that says which kind this is), if a function has to choose between two versions of a formula. A table of doses for adults and for children is of no use to somebody who is not told the age."""
+        said = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9]*", f"{p['name'].replace('_', ' ')} {p['does']} {p['gives']} {p.get('takes') or ''}")}
+        for name in self.results:
+            rows = {row.statement: row for row in self.rows if row.name == name}
+            if len({row.same for row in rows.values()}) < 2 or not any(str(n) in rows for n in p["rules"]):
+                continue
+            kinds = {n: next((w for w in self.kind(n, {name: row}) if " " not in w and "_" not in w), None) for n, row in rows.items()}
+            if all(n in map(str, p["rules"]) or w and w.lower() in said for n, w in kinds.items()):
+                for c, x in self.values.items():
+                    if any(w and re.search(rf"(?i)(?<!\w){re.escape(w)}(?!\w)", x) for w in kinds.values()):
+                        return kinds, c
+        return None
+
+    def choosing(self, p):
+        """A function that has to choose between two versions of a formula is also given what decides, and follows both statements."""
+        found = self.chosen(p)
+        if not found or p["name"] == "main":
+            return p
+        kinds, column = found
+        rules = [*p["rules"], *(int(n) for n in kinds if n not in map(str, p["rules"]))]
+        if self.reaches(p)[2] or any(g.lower() == column.lower() for g in given(p)):
+            return {**p, "rules": rules}
+        told = f"{column}: says which of the formulas holds, {' or '.join(f'`{w}`' for w in kinds.values() if w)}"
+        return {**p, "rules": rules, "call": f"{p['name']}({', '.join([*given(p), column])})", "takes": "; ".join(x for x in ((p.get("takes") or "").strip(" ;"), told) if x)}
 
     def elsewhere(self, p, n):
         """Is every formula of a statement worked out by functions for one case? Then one that goes through many has to call these, and not to do it again."""

@@ -686,6 +686,17 @@ class Works(base.Talk):
         del made["parts"][0]                        # nobody is there for it, so whoever needs it looks it up
         self.assertEqual(J.wanting(made, made["parts"][0]), ["Saturation vapour pressure over water equation", "gas constant"])
 
+
+    def test_whoever_has_to_choose_hears_which_version_holds_when(self):
+        """A dose table for adults and children is no use if nobody passes on the age."""
+        files = [["data/ward.json", "json, 2 entries\n    weight: 70\n    patients: \"children\"", 60]]
+        made = {"statements": {"1": "For adults: `dose=5*w`.", "2": "For children: `dose=0.1*w*k`."}, "names": {},
+                "parts": [{"name": "dosing", "call": "dosing(w, k, patients)", "takes": "", "gives": "dose", "does": "", "rules": [1, 2]}, {"name": "main", "call": "main()", "takes": "", "gives": "", "does": "", "rules": [1, 2]}]}
+        self.assertEqual(J.values(files), {"patients": '"children"'})
+        told = J.ruled(made, made["parts"][0], {"files": files})
+        self.assertIn("Only one of these versions holds at a time, and `patients` says which: the one for `adults`, the one for `children`.", told)
+        self.assertNotIn("Only one of these versions", J.ruled(made, made["parts"][1], {"files": files}))
+
     def test_a_function_that_nobody_has_defined_is_an_equation_to_be_found(self):
         out = self.names({"esat": ("saturation vapour pressure", "files", "vpd_Pa")})
         self.assertEqual((out["esat"]["comes"], out["esat"]["same"]), ("equation", "none"))

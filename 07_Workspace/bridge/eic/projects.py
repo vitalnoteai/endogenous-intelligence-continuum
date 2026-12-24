@@ -586,6 +586,11 @@ def fields(files):
     return [n for n in dict.fromkeys(n.strip() for _, what, _ in files for n in re.findall(r"(?m)^\s+([A-Za-z_][^:\n]{0,40}): ", what)) if n != "first row"][:60]
 
 
+def values(files):
+    """{column or parameter: what the files say about it}, where that is a word and not a number."""
+    return {n.strip(): x.strip() for _, what, _ in files for n, x in re.findall(r"(?m)^\s+([A-Za-z_][^:\n]{0,40}): (.*)$", what) if n.strip() in fields(files) and not re.match(r"(?:from |all |array |\d+ numbers|[-+]?\d)", x.strip())}
+
+
 def formulas_in(text):
     return [x for pair in re.findall(r"`([^`\n]+)`|\$([^$\n]+)\$", text) for x in pair if re.search(r"[=*^]|\w\s*/\s*\w|\w\(.*[-+*/].*\)", x) and not re.fullmatch(FILE, x.strip())]
 
@@ -1109,26 +1114,27 @@ def named(parts, held, taken=()):
 
 def filled(model, r, plan, method, parts, held, names, stop):
     """The functions of a plan after a program has held them against the request, and what was missing has been added. Before a round begins, somebody looks whether everything on the list is on the tray."""
-    columns = fields(r.get("files") or ())
+    columns, said = fields(r.get("files") or ()), values(r.get("files") or ())
+    look = lambda: L.Plan(list(parts.values()), held, names, columns, said)
     for left in (2, 1, 0):
-        seen = L.Plan(list(parts.values()), held, names, columns)
+        seen = look()
         parts = {q["name"]: q for p in parts.values() for q in [L.renamed(L.unhanded(p), seen.used)]}
-        seen = L.Plan(list(parts.values()), held, names, columns)
-        parts = {name: p if name == "main" else seen.plain(p) for name, p in parts.items()}
-        seen = L.Plan(list(parts.values()), held, names, columns)
+        seen = look()
+        parts = {name: p if name == "main" else seen.choosing(seen.plain(p)) for name, p in parts.items()}
+        seen = look()
         if moved := seen.moved():                   # a slip in the number of a statement
             for p in parts.values():
                 p["rules"] = [n for n in p["rules"] if str(n) not in moved or seen.follows(p, str(n))]
             for n, name in moved.items():
                 parts[name]["rules"].append(int(n))
-            seen = L.Plan(list(parts.values()), held, names, columns)
+            seen = look()
         if own := seen.added():                     # what a program can take over from the request is there at once
             parts = {**{p["name"]: p for p in own}, **parts}
-            seen = L.Plan(list(parts.values()), held, names, columns)
+            seen = look()
         for p in parts.values():                    # whoever goes through many cases calls what works for one
             if p["name"] != "main" and seen.whole(p):
                 p["rules"] = [n for n in p["rules"] if not seen.elsewhere(p, n)]
-        seen = L.Plan(list(parts.values()), held, names, columns)
+        seen = look()
         holes = seen.holes()
         if not holes or not left:
             parts["main"]["rules"] += [n for n in dict.fromkeys(int(row.statement) for row, _, _ in seen.short()) if n not in parts["main"]["rules"]]          # what is still open is for the one that has everything
@@ -1184,9 +1190,12 @@ def cited(passages):
 
 def ruled(made, p, r):
     """What a function has to follow, which of it others work out already, and what the names in it stand for."""
-    done, names = L.Plan(made["parts"], made["statements"], made.get("names"), fields(r.get("files") or ())).there(p), made.get("names") or {}
+    plan, names = L.Plan(made["parts"], made["statements"], made.get("names"), fields(r.get("files") or ()), values(r.get("files") or ())), made.get("names") or {}
+    done = plan.there(p)
     called = lambda who: f" ({' and '.join(f'`{x}`' for x in who)} {'work' if len(who) > 1 else 'works'} this out already, so call {'them' if len(who) > 1 else 'it'}.)" if who else ""
     rules = "\n".join(f"- {made['statements'][str(n)]}{called(done.get(str(n)))}" for n in p["rules"]) or "- nothing in particular"
+    if p["name"] != "main" and (found := plan.chosen(p)):
+        rules += f"\n- Only one of these versions holds at a time, and `{found[1]}` says which: " + ", ".join(f"the one for `{w}`" if w else "the other one" for w in found[0].values()) + ". Look at it first, work out that one only, and never take something of both."
     there = [q for q in made["parts"][:[q["name"] for q in made["parts"]].index(p["name"])]] if names else []
     names = explained({n: {**x, "call": next((q["call"] for q in there if meant(q, n, x["what"])), "")} for n, x in names.items()}, rules)
     return f"{rules}\nWhat the names in it stand for:\n{names}" if names else rules

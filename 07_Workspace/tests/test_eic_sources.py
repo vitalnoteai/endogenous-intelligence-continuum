@@ -121,7 +121,7 @@ class Evidence(unittest.TestCase):
             self.assertIn(words, self.PAGES[i]["text"])
 
     def test_names_lead_the_search(self):
-        self.assertIn("Kurt Vonnegut", Q.trials("crater named vonnegut mercury", "What was the crater on Mercury named after Kurt Vonnegut called before?"))
+        self.assertIn("Kurt Vonnegut", Q.names("What was the crater on Mercury named after Kurt Vonnegut called before?"))
 
 
 @unittest.skipIf(Creator is None, "libzim is not installed")
@@ -166,6 +166,12 @@ class Library(unittest.TestCase):
         self.assertEqual((found[0]["title"], found[0]["date"], found[0]["place"]), ("Aconcagua", "2026-05", "library"))
         self.assertIn("6961 metres", found[0]["text"])
         self.assertNotIn("alert", found[0]["text"])
+
+    def test_a_word_that_no_page_holds_does_not_hide_the_right_page(self):
+        """The books list only pages that hold every word. One name too many, and nothing was found at all."""
+        with patch.dict(os.environ, {"EIC_LIBRARY": self.folder.name}):
+            self.assertEqual(Q.look("library", "Hodges metres mountain Alps", "How high is it?")[0]["title"], "Mont Blanc")
+            self.assertEqual(Q.look("library", "Aconcagua Hodges nonsense", "What is it?")[0]["title"], "Aconcagua")
 
 
 class Formulas(unittest.TestCase):

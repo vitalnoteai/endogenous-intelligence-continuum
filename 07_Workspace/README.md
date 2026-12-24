@@ -70,7 +70,7 @@ Each function is written and tried on real values before the next one begins, th
 Tell EIC what became of an answer, with the buttons below it or as `outcome`. [What is kept](bridge/eic/experience.py):
 
 - **How often each way has been right**, overall and for each kind of work. That moves what EIC tries first and how sure it says it is.
-- **Lessons.** When an answer was wrong, EIC goes back over the steps, says what it takes for the cause and what it should have done, and tries the same request again with that lesson. A lesson that does not lead to the right answer is thrown away.
+- **Lessons.** When an answer was wrong, EIC goes back over the steps, says what it takes for the cause and what it should have done, and tries the same request again with that lesson. A lesson that does not lead to the right answer is thrown away. If you tell it the right number, [a program calculates backwards](bridge/eic/backwards.py): it looks for the short calculation that leads from the numbers in your request to the right answer. One right answer usually leaves several open, and EIC then tries out what it knows and what its library says. Two or three of the same kind mostly leave one, and that becomes a tool, although nobody has told EIC the formula.
 - **Tools.** A program that solved a request is made more general and first works under supervision. It stands on its own after it has solved requests it was not made from. One failure takes it out of service again.
 - **Rules from examples.** Give EIC worked examples of something it cannot do, and it looks for the rule behind them, tests it on examples that it kept aside, and says so if it finds none.
 

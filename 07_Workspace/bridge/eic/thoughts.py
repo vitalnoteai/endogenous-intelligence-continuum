@@ -304,6 +304,24 @@ NOT = {"not", "no", "non", "never", "false", "neither", "invalid", "without", "c
 EITHER = {"yes", "no", "true", "false", "valid", "invalid", "correct", "incorrect", "right", "wrong", "possible", "impossible"}       # whoever answers with one of these had two answers to choose from
 
 
+def close(x, y):
+    """Do two written numbers say the same? One of them may be given with fewer places than the other."""
+    a, b = float(x), float(y)
+    if abs(a - b) <= 1e-6 * max(1.0, abs(a)):
+        return True
+    places = [len(v.partition(".")[2]) for v in (x, y)]
+    return places[0] != places[1] and abs(a - b) <= 0.5001 * 10.0 ** -min(places) and abs(a - b) <= 0.005 * max(abs(a), abs(b))
+
+
+def same_ask(a, b):
+    """Do two requests ask for the same, only about something else? Names, abbreviations and figures have to agree: a corrected QT interval by Hodges is not the one by Framingham."""
+    split = lambda x: re.findall(r"\w[\w-]*", x)
+    marks = lambda x, other: {w.lower() for w in split(x)[1:] if re.search(r"[A-Z\d]", w)} - set(split(other))          # "Formula" is no name where the other one writes "formula"
+    words = lambda x: {w for w in re.findall(r"\w+", x.lower()) if len(w) > 2 and w not in ("the", "and", "for", "from", "with", "using", "their")}
+    m, n, v, w = marks(a, b), marks(b, a), words(a), words(b)
+    return bool(v and w) and (m <= n or n <= m) and bool(m) == bool(n) and len(v & w) >= 0.6 * len(v | w)
+
+
 def alike(a, b, options=None):
     """Do two bare results name the same thing, however they are put?"""
     options = options or {}
@@ -321,7 +339,7 @@ def alike(a, b, options=None):
     number = r"-?\d+(?:\.\d+)?"
     m, n = re.findall(number, norm(a)), re.findall(number, norm(b))
     if m and n:
-        if len(m) != len(n) or any(abs(float(x) - float(y)) > 1e-6 * max(1, abs(float(x))) for x, y in zip(m, n)):
+        if len(m) != len(n) or not all(map(close, m, n)):
             return False
         if len(m) == 1:
             return True

@@ -18,7 +18,7 @@ from itertools import combinations
 from math import erf, log, prod
 from time import monotonic, time
 
-from . import mechanisms, model as M, sources as Q, thoughts as T, worlds as W
+from . import mechanisms, model as M, sources as Q, thoughts as T, understand as U, worlds as W
 from .experience import Experience
 from .projects import Projects
 
@@ -45,6 +45,7 @@ BESIDE = 0.7                        # by how much less a result out of that memo
 FINDING = {"look up", "compute", "apply skill", "use tool", "opinion", "think", "prove"}
 HOLD = 4.0                          # how many outcomes those first guesses are worth
 SURE, SAFE, FAIR = 0.8, 0.9, 0.5    # certain enough to say; the same where a mistake could hurt someone; too unsure to stop looking
+NEW, ASKED_BEFORE = "new kind of request", "asks for the same as an earlier one"          # how the kind of a request was recognised
 ROUNDS = 3                          # times EIC looks for other ways before it says how far it got
 LATE = 8.0                          # seconds before an answer is due from which on EIC hands over what it has
 AIMLESS = 25.0, 300                 # seconds after which a first answer to a question with one right answer has lost its way, and word parts, for a machine that writes slowly
@@ -624,6 +625,9 @@ class Thinking:
         with self.state.together():
             if not self.going(rid):
                 return False
+            if kin := self.kindred(rid, out["asks"]):
+                self.state.set("request", rid, kind=kin[0])
+                self.state.amend("request", rid, "meaning", kind=self.state.get("kind", kin[0])["title"], recognised=kin[1])
             criteria = [c for c in out["success"] if c.strip()] or ["It answers what was asked, and it is right."]
             self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], one=out["kind"] == "single", follows=out["follows"])
             self.state.amend("request", rid, "need", result=out["form"], format=None, steps=self.plan([*([{"how": "build", "what": out["asks"]}] if out["kind"] == "code" and not any(s["how"] == "build" for s in out["steps"]) else []), *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
@@ -634,6 +638,19 @@ class Thinking:
             if out["kind"] == "single" and out["guess"].strip() and out.get("odds") is not None:
                 self.note(rid, "guess", answer=out["guess"].strip(), body={"bare": out["guess"].strip(), "odds": out["odds"], "ground": next(name for least, name in THOUGHTS if out["odds"] >= least)})
         return True
+
+    def kindred(self, rid, asks):
+        """(the kind that asks for the same, how it was recognised), if its wording has not told already. People are sorted by what brings them here, and not by the story of their lives."""
+        r = self.mind._request(rid)
+        new, story = (r["meaning"] or {}).get("recognised") == NEW, self.experience.same_story(r)
+        if not (new or story) or (r["need"] or {}).get("data") is not None or T.choices(r["text"]):
+            return None                             # "choose the right answer" says nothing about what is asked
+        asked = self.state.find("request", "id!=? AND kind IS NOT NULL AND meaning LIKE '%\"asks\"%'", (rid,), "seq DESC", 300)
+        kin = next((p["kind"] for p in sorted(asked, key=lambda p: p["kind"] != r["kind"]) if T.same_ask(asks, p["meaning"]["asks"]) and not self.mind.ability(p["kind"])), None)         # a rule that reads the wording is only for that wording
+        if kin or new:
+            return kin and (kin, ASKED_BEFORE)
+        other = any(p["kind"] == r["kind"] for p in asked)          # the same story with another question is another matter
+        return self.state.add("kind", title=U.title(r["text"]), words=sorted(U.tally([r["text"]])), gap=[], spent=0.0) if other else r["kind"], NEW
 
     def ordered(self, rid, orders):
         """A kind of request that EIC has handled rightly again and again needs no new work-up: what it means and how to go about it is known, and only the facts of this one differ."""

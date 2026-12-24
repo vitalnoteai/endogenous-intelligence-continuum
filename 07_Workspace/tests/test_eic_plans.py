@@ -168,6 +168,18 @@ class Straight(unittest.TestCase):
         two = {"1": "For one kind `r=0.1*v`, for the other `r=0.2*v`."}
         self.assertIsNone(held(part("r(v)", [1], "r"), statements=two).straight(part("r(v)", [1], "r")))
 
+    def test_who_chooses_between_two_versions_is_told_what_decides(self):
+        """Two writers who are both not told the age of the patient make the same mistake, and checking one against the other finds nothing."""
+        held = {"1": "For adults: `dose=5*w`.", "2": "For children: `dose=0.1*w*k`.", "3": "Then `rate=dose/t`."}
+        parts = [part("dosing(w, k)", [1], "dose: number", "w: weight, number; k: factor, number", "Works out the dose for adults and for children."), part("work_out_rate(dose, t)", [3], "rate: number", "dose: number; t: time, number"), part("main()", [], "the files")]
+        seen = L.Plan(parts, held, {}, ["w", "k", "t", "patients"], {"patients": "children"})
+        now = seen.choosing(seen.plain(parts[0]))
+        self.assertEqual((now["call"], now["rules"]), ("dosing(w, k, patients)", [1, 2]))
+        self.assertIn("patients: says which of the formulas holds, `adults` or `children`", now["takes"])
+        self.assertEqual([p["name"] for p in L.Plan([now, *parts[1:]], held, {}, ["w", "k", "t", "patients"], {"patients": "children"}).added()], ["work_out_dose_adults", "work_out_dose_children"])
+        self.assertEqual(seen.choosing(parts[1]), parts[1])
+        self.assertEqual(L.Plan(parts, held, {}, ["w", "k", "t"], {}).choosing(parts[0]), parts[0])         # nothing in the files says it
+
     def test_a_function_is_never_called_like_a_name_in_the_formulas(self):
         one = L.renamed(part("cop(eta, Tw, Ta)", [2], "cop, a number"), held().used)
         self.assertEqual((one["name"], one["call"]), ("work_out_cop", "work_out_cop(eta, Tw, Ta)"))

@@ -11,6 +11,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
+from heapq import heappop, heappush
 from html.parser import HTMLParser
 from math import log
 from pathlib import Path
@@ -263,32 +264,53 @@ def names(text):
     return sorted({r for r in runs if len(r) > 2 and not r.isdigit()}, key=lambda r: -len(r))
 
 
-def trials(query, wanted):
-    """Ever simpler ways to put a search, for books that only list pages holding every word."""
-    words = query.split()
-    out = [query, *[" ".join(words[:n]) for n in (4, 3, 2) if len(words) > n]]
-    called = names(f"{query}. {wanted}")[:4]
-    out += [" ".join(called[:2]), *called] if called else []
-    return list(dict.fromkeys(t for t in out if t))
+def called(book, words):
+    """Pages that are called like a run of the search words, the longest runs first."""
+    out = []
+    for n in range(min(5, len(words)), 0, -1):
+        for i in range(len(words) - n + 1):
+            run = " ".join(words[i:i + n])
+            for title in dict.fromkeys((run, run[0].upper() + run[1:])) if n > 1 or len(run) > 3 and run[0].isupper() else ():
+                if book.has_entry_by_title(title):
+                    page = book.get_entry_by_title(title)
+                    out.append(page.get_redirect_entry().path if page.is_redirect else page.path)
+    return list(dict.fromkeys(out))
+
+
+def holding(book, words, enough=8, each=4, most=40):
+    """Pages that hold as much as possible of what the search words say. A book only lists the pages that hold every one of them, so words are left out until there are enough, beginning with those that stand on many pages and say the least."""
+    from libzim.search import Query, Searcher
+
+    def hits(some, n):
+        found = Searcher(book).search(Query().set_query(" ".join(some)))
+        many = found.get_estimated_matches()
+        return many, [getattr(hit, "path", hit) for hit in found.get_results(0, n)] if many and n else []
+    worth = {w: log(1 + (book.article_count or 1) / n) for w in words if (n := hits([w], 0)[0])}
+    start = tuple(w for w in words if w in worth)
+    open_, seen, out = [(-sum(worth.values()), start)] if start else [], {start}, []
+    while open_ and len(set(out)) < enough and most:
+        _, now = heappop(open_)
+        found, most = hits(now, each)[1], most - 1
+        out += found
+        for less in {tuple(x for x in now if x != w) for w in now} - seen if len(found) < each and len(now) > 1 else ():
+            seen.add(less)
+            heappush(open_, (-sum(worth[x] for x in less), less))
+    return list(dict.fromkeys(out))
 
 
 def library(query, wanted, most, stated=False):
     """Pages whose title or text fits the search words, from every book here. Of all pages found, those that say most about what is wanted."""
-    from libzim.search import Query, Searcher
     from libzim.suggestion import SuggestionSearcher
     out, titles, asked = [], set(), f"{query} {wanted}"
     with _reading:
         for path, book in shelf():
             found, dated = [], re.search(r"(\d{4}-\d{2})", path.stem)
-            for trial in trials(query, wanted):
-                for look, n in ((lambda: SuggestionSearcher(book).suggest(trial), 1), (lambda: Searcher(book).search(Query().set_query(trial)), 3)):
-                    try:
-                        found += [getattr(hit, "path", hit) for hit in look().get_results(0, n)]
-                    except RuntimeError:
-                        pass
-                if len(dict.fromkeys(found)) >= 8:
-                    break
-            for where in list(dict.fromkeys(found))[:10]:
+            for look in (lambda: called(book, query.split())[:4], lambda: holding(book, query.split()), lambda: [getattr(hit, "path", hit) for name in names(f"{query}. {wanted}")[:3] for hit in SuggestionSearcher(book).suggest(name).get_results(0, 1)]):
+                try:
+                    found += look()
+                except RuntimeError:
+                    pass
+            for where in list(dict.fromkeys(found))[:12]:
                 item = book.get_entry_by_path(where).get_item()
                 if item.title in titles or "html" not in item.mimetype:
                     continue
