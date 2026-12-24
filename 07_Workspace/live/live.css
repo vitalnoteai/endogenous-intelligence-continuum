@@ -548,3 +548,20 @@ aside button {
 .said.written > :last-child { margin-bottom: 0; }
 pre.code { overflow-x: auto; margin: 0 0 8px; padding: 10px; border: 1px solid rgba(127, 127, 127, .3); border-radius: 8px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
 .known blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid rgba(127, 127, 127, .4); font-size: 13px; }
+
+.made {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.made a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#attached {
+  margin: 6px 2px 0;
+}

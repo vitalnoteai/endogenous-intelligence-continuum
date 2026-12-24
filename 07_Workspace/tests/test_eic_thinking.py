@@ -42,7 +42,7 @@ class Voice:
         self.says, self.heard = {"check": FINE, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None):
         told = "\n".join(m["content"] for m in messages)
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")
@@ -269,7 +269,8 @@ class Combining(Talk):
         self.library(("Aconcagua", "Aconcagua is a mountain in Argentina. It is the highest mountain in the Western Hemisphere at 6961 metres."))
         self.speak(understand=meant(steps=[{"how": "look up", "what": "highest mountain Western Hemisphere"}]), answer="Aconcagua\nRESULT: Aconcagua",
                    read={"found": True, "finding": "Aconcagua is the highest mountain in the Western Hemisphere.", "source": 1, "answer": "Aconcagua", "search": ""})
-        view = self.ask("Which peak is the highest in the Western Hemisphere?")
+        with patch.dict(thinking.GROUNDS, {"source": 0.7}):          # not enough by itself
+            view = self.ask("Which peak is the highest in the Western Hemisphere?")
         self.assertEqual(view["basis"]["ground"], "knowledge + source")
         self.assertGreater(view["confidence"], 0.9)
         self.assertIn("https://example.org/Aconcagua", view["basis"]["sources"][0])

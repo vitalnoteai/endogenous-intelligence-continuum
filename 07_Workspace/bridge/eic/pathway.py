@@ -4,10 +4,14 @@ Say what you want. If the system does not know how, it says what is missing. Sho
 back to work on the same request. When the answer is wrong, say so, and it learns from that.
 """
 import atexit
+import binascii
 import os
+import re
+from base64 import b64decode
+from pathlib import PurePosixPath
 from threading import Lock
 
-from pydantic import Field, JsonValue, model_validator
+from pydantic import Field, JsonValue, field_validator, model_validator
 
 from ..contracts import Inputs, Result, Skill
 from .mind import Mind
@@ -50,6 +54,28 @@ class Outcome(Inputs):
     remark: str | None = Field(default=None, max_length=4000, description="What was wrong or good about it, in your own words.")
 
 
+class File(Inputs):
+    name: str = Field(min_length=1, max_length=200, description="Its name, with folders if it has any, such as measurements/day1.csv.")
+    base64: str = Field(max_length=40_000_000, description="Its contents in base64.")
+
+    @field_validator("name")
+    @classmethod
+    def plain(cls, name):
+        name = name.removeprefix("./").removeprefix("data/")
+        if not name or name.startswith("/") or "\\" in name or "\0" in name or ":" in name or any(p.startswith(".") for p in PurePosixPath(name).parts):
+            raise ValueError("Use a plain name such as measurements/day1.csv.")
+        return name
+
+    @field_validator("base64")
+    @classmethod
+    def readable(cls, body):
+        try:
+            b64decode(body, validate=True)
+        except (binascii.Error, ValueError):
+            raise ValueError("This is not base64.") from None
+        return body
+
+
 PROJECT = Field(default="local", pattern=r"^[A-Za-z0-9_-]{1,48}$", title="Project", description="Requests in one project share memory, methods and evidence.")
 
 
@@ -57,13 +83,14 @@ class Request(Inputs):
     project: str = PROJECT
     request: str | None = Field(default=None, max_length=60000, title="What do you need?", description="Write the request in your own words, with whatever facts it depends on.")
     examples: list[Example] = Field(default_factory=list, max_length=400, description="Worked examples of the same kind of request, if you have any.")
+    files: list[File] = Field(default_factory=list, max_length=400, title="Files", description="Files to work with. EIC finds them under data/, and keeps the files it makes for you with the request.")
     data: dict[str, JsonValue] | None = Field(default=None, description="Structured data the request refers to, or that a skill asked for.")
     regarding: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$", title="Earlier request", description="The id of an earlier request, to look at it again, answer its question or report what happened.")
     outcome: Outcome | None = Field(default=None, description="What really happened with the answer to the earlier request.")
     settle: bool = Field(default=False, description="Answer the earlier request with the best method so far, even if it is not yet well supported.")
     stop: bool = Field(default=False, description="Stop working on the earlier request. What it taught is kept, and you can take it up again later.")
     wait_seconds: float = Field(default=20, ge=0, le=300, description="How long to wait before returning. Work continues afterwards either way.")
-    within_seconds: float | None = Field(default=None, ge=0, le=3600, description="How long you are prepared to wait in all, if that is longer than this call. EIC answers or says what is missing before then. "
+    within_seconds: float | None = Field(default=None, ge=0, le=14400, description="How long you are prepared to wait in all, if that is longer than this call. EIC answers or says what is missing before then. "
                                                                               "Sent about an earlier request with nothing else, it asks EIC to go on looking for that long.")
     public_sources: bool = Field(default=False, description="Allow this request to be sent to public data services when one fits.")
 
@@ -73,11 +100,22 @@ class Request(Inputs):
             raise ValueError("Write a request, or name an earlier one.")
         if self.regarding and self.request:
             raise ValueError("Send either a new request or a reply about an earlier one.")
+        if self.files and self.regarding:
+            raise ValueError("Files belong to a new request.")
+        if len({f.name for f in self.files}) < len(self.files):
+            raise ValueError("Two files have the same name.")
         if self.outcome and not self.regarding:
             raise ValueError("An outcome belongs to an earlier request.")
         if self.stop and (not self.regarding or self.examples or self.outcome or self.settle or self.data is not None):
             raise ValueError("Stopping concerns an earlier request, and nothing else can be sent with it.")
         return self
+
+
+def piece(project, rid, name):
+    """Where a file lies that was made for a request, or None."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", project) or not re.fullmatch(r"[a-f0-9]{32}", rid):
+        return None
+    return mind(project).thinking.piece(rid, name)
 
 
 def words(view):
@@ -113,7 +151,7 @@ def request(args):
         elif not args.outcome or view["status"] == "open":
             view = m.follow(args.regarding, **times)
     else:
-        view = m.ask(args.request, examples, data=args.data, public=args.public_sources, **times)
+        view = m.ask(args.request, examples, data=args.data, public=args.public_sources, files=[(f.name, b64decode(f.base64)) for f in args.files], **times)
     return finish(view)
 
 

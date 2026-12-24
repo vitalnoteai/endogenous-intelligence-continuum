@@ -130,13 +130,15 @@ class Mind:
 
     # ================================================== the person's side
 
-    def ask(self, text, examples=(), wait=20.0, data=None, public=False, within=None):
+    def ask(self, text, examples=(), wait=20.0, data=None, public=False, within=None, files=()):
         """Enter a request. Returns its view when answered, when a question arises, or when the wait ends.
 
-        within: how long the person is prepared to wait in all, when that is longer than this call.
+        within: how long the person is prepared to wait in all, when that is longer than this call. files: [(name, contents)] that it is about.
         """
-        rid = self.state.add("request", text=text, status="open", deadline=time() + max(within or wait, 5),
-                             need={"examples": [[q, a] for q, a in examples], "data": data, "public": public, "within": within})
+        rid = uuid4().hex
+        self.thinking.lay_out(rid, files)
+        self.state.add("request", id=rid, text=text, status="open", deadline=time() + max(within or wait, 5),
+                       need={"examples": [[q, a] for q, a in examples], "data": data, "public": public, "within": within, **({"files": sorted(name for name, _ in files)} if files else {})})
         self.awaken()
         return self.follow(rid, wait)
 
@@ -291,7 +293,7 @@ class Mind:
         return {"id": rid, "status": r["status"], "answer": r["answer"], "steps": self.thinking.story(rid), "doing": doing, "confidence": sure, "basis": basis or None, "outcome": r["outcome"],
                 "meaning": r["meaning"], "need": {k: v for k, v in (r["need"] or {}).items() if k not in ("examples", "settle", "turn", "again", "lessons", "measurable")}, "truth": r["truth"],
                 "change": r["change"], "success": r["success"], "question": q["text"] if q else None, "gap": q["gap"] if q else None,
-                "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": note,
+                "wanted": q["body"] if q else None, "guess": (r["basis"] or {}).get("guess"), "note": note, "files": self.thinking.handed(r),
                 "verified": self.proven(r)}
 
     def proven(self, r):
@@ -2017,5 +2019,6 @@ class Mind:
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
                 "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
-                "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from"}
+                "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
+                "survey": "looking at what the files hold", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}
         return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")

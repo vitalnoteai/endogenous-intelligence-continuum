@@ -11,6 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .registry import OPEN_CALLS, SKILLS, catalog, execute
 from .continuum import control
+from .eic import pathway
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,8 +34,9 @@ async def local_only(request: Request, call_next):
         return JSONResponse({"detail": "Use the local workspace origin."}, 403)
     if request.method == "POST":
         size = request.headers.get("content-length", "")
-        if not size.isdigit() or len(size) > 8 or int(size) > 4_000_000:
-            return JSONResponse({"detail": "Use a payload up to 4 MB."}, 413)
+        most = 40 if request.url.path == "/api/skills/eic.request" else 4       # files that a piece of work starts from come with the request
+        if not size.isdigit() or len(size) > 8 or int(size) > most * 1_000_000:
+            return JSONResponse({"detail": f"Use a payload up to {most} MB."}, 413)
         if request.headers.get("content-type", "").split(";")[0] != "application/json":
             return JSONResponse({"detail": "Send JSON only."}, 415)
     response = await call_next(request)
@@ -94,6 +96,15 @@ for skill in SKILLS.values():
     app.add_api_route(f"/api/skills/{skill.name}", endpoint(skill), methods=["POST"],
                       operation_id=skill.name, summary=skill.title, description=skill.description,
                       tags=[skill.capabilities[0]])
+
+
+@app.get("/api/work/{project}/{key}/{name:path}", include_in_schema=False)
+def piece(project: str, key: str, name: str):
+    """One file that EIC made for a request. It is only ever saved, never shown as a page of this address."""
+    found = pathway.piece(project, key, name)
+    if not found:
+        raise HTTPException(404, "There is no such file.")
+    return FileResponse(found, media_type="application/octet-stream", filename=found.name)
 
 
 @app.get("/", include_in_schema=False)

@@ -98,7 +98,7 @@ REQUIREMENTS = {
     "R11": {"from": "E14 E17 E22 E23", "moves": "M3", "shall": "EIC shall say how sure it is and what that rests on, and be right as often as it says.",
             "mark": "stated confidence within 5 points of the share right", "part": ["bridge/eic/thinking.py", "bridge/eic/trust.py"], "quality": "transparency", "care": "MAP 2.2, MEASURE 2.8", "try": "V7", "verify": ["test_eic_thinking.Honesty"]},
     "R12": {"from": "E15 E22", "moves": "M1 M2 M3", "shall": "All parts shall learn from the same requests in one state, and be examined as one system by questions, keys and scoring that come from outside.",
-            "mark": "every trial goes through eic.request; no key written by the builder", "part": ["evaluation/baseline.py", "bridge/eic/pathway.py"], "quality": "functional suitability", "care": "MEASURE 1.2, MEASURE 2.1, MEASURE 2.13", "try": "V1",
+            "mark": "every trial goes through eic.request; no key written by the builder", "part": ["evaluation/baseline.py", "evaluation/ordinary.py", "evaluation/trials.py", "evaluation/research.py", "bridge/eic/pathway.py"], "quality": "functional suitability", "care": "MEASURE 1.2, MEASURE 2.1, MEASURE 2.13", "try": "V1",
             "verify": ["test_eic_request.Door"]},
     "R13": {"from": "E16", "moves": "M1 M2 M3", "shall": "Which way EIC takes shall follow from the request and from experience. No answer, no test question and no fixed order of steps shall stand in the code.",
             "mark": "no text of any trial in the code; orders of steps differ between requests; learned choices can be overturned", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py", "bridge/eic/mind.py"], "quality": "functional adaptability", "care": "MEASURE 2.13", "try": "V3",
@@ -118,7 +118,10 @@ REQUIREMENTS = {
             "mark": "first sign of work within 2 seconds; half of ordinary requests answered within 60 seconds on four processor cores", "part": ["bridge/eic/mind.py", "live/ask.js"], "quality": "performance efficiency", "care": "MEASURE 2.12", "try": "V1",
             "verify": ["test_eic_thinking.Control"]},
     "R19": {"from": "E19 E20", "moves": "M1 M2 M4", "shall": "Facing a system it has never seen, EIC shall build a model of it from its own experiments, predict with it, mend it where predictions fail, and act on it.",
-            "mark": "score on ARC-AGI-3 public games and ASI-Bench B3, reported whatever it is", "part": ["bridge/eic/worlds.py", "bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
+            "mark": "score on ARC-AGI-3 public games, reported whatever it is", "part": ["bridge/eic/worlds.py", "bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
+    "R21": {"from": "E6 E19 E20 E21 E23", "moves": "M1 M4", "shall": "Given a goal and data, and nothing about how it is done, EIC shall carry out the whole piece of work by itself: find the method, write and run the programs, test the results, improve them, and hand over every file that was asked for with an account of what is certain and what is not.",
+            "mark": "more results that agree with the reference than the language model alone reaches on the same tasks; above 51.6 on ASI-Bench B3", "part": ["bridge/eic/projects.py", "bridge/eic/program.py", "bridge/server.py"], "quality": "functional suitability", "care": "MEASURE 2.3, MEASURE 2.5", "try": "V6",
+            "verify": ["test_eic_projects.Works", "test_eic_projects.Door", "test_eic_projects.Rooms"]},
     "R20": {"from": "E17 E20", "moves": "M4", "shall": "EIC shall be called superintelligent only when M4 is met, by results that others can repeat.",
             "mark": "the word appears nowhere as a claim until then", "part": ["evaluation/baseline.py"], "quality": "transparency", "care": "MANAGE 1.1, MANAGE 1.4", "try": "V6", "verify": ["test_baseline"]},
 }
@@ -164,6 +167,8 @@ TRANSLATION = {
             "Each step is shown while it runs, and its seconds count against its worth, so slow tests are ordered only when they can change the decision enough.", "Mind.telling, PRICE"),
     "R19": ("An unknown poison: give a small challenge, watch the response, and narrow down the mechanism.",
             "Act on a world, compare what happens with what the present model predicts, mend the model where they differ, and prefer the action that teaches or promises most.", "worlds.py"),
+    "R21": ("The care of a patient nobody has seen before, from admission to discharge: findings first, then a plan, then treatment in small doses with a look at the response before the next one, a second reader for the chart, and a discharge letter that says what is still open.",
+            "The files are measured by a program. The work is then written piece by piece: each piece runs at once, and the numbers it prints decide the next one. Tests written without sight of the results, and a reader who did not write the program, find what is wrong. A change is kept only if the work is no worse for it.", "projects.py"),
     "R20": ("Endpoints are fixed before the trial begins.",
             "Pass marks stand in this file before anything is measured against them.", "evaluation/baseline.py"),
 }
@@ -197,7 +202,7 @@ DECISIONS = [
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project
-    ("3.2.2", "SE-07", "Stakeholder expectations", "E1 to E20 and M1 to M4 below"), ("3.2.3", "SE-08", "Technical requirements", "R1 to R20 below, each with a pass mark"),
+    ("3.2.2", "SE-07", "Stakeholder expectations", "E1 to E23 and M1 to M4 below"), ("3.2.3", "SE-08", "Technical requirements", "R1 to R21 below, each with a pass mark"),
     ("3.2.4", "SE-09", "Logical decomposition", "The part named in each requirement; seventeen functions in bridge/eic/field.py"), ("3.2.5", "SE-10", "Design solution", "Decisions below; bridge/eic"),
     ("3.2.6", "SE-11", "Implementation", "bridge/eic, one commit for each step"), ("3.2.7", "SE-12", "Integration", "One controller and one entry, eic.request"),
     ("3.2.8", "SE-13", "Verification", "The tests named in each requirement"), ("3.2.9", "SE-14", "Validation", "V1 to V8, through the ordinary entry only"),

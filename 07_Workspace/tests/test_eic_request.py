@@ -622,9 +622,10 @@ class Door(unittest.TestCase):
 
     def test_only_the_local_page_and_programs_on_this_machine_can_use_the_door(self):
         client, body = TestClient(app, base_url="http://localhost"), {"project": "door", "request": "x", "wait_seconds": 0}
-        for headers, status in (({"Origin": "http://elsewhere.example"}, 403), ({"Host": "elsewhere.example"}, 400), ({"Content-Type": "text/plain"}, 415), ({"Content-Length": "9000000"}, 413)):
+        for headers, status in (({"Origin": "http://elsewhere.example"}, 403), ({"Host": "elsewhere.example"}, 400), ({"Content-Type": "text/plain"}, 415), ({"Content-Length": "41000000"}, 413)):
             with self.subTest(headers=headers):
                 self.assertEqual(client.post("/api/skills/eic.request", content=json.dumps(body), headers={"Content-Type": "application/json", **headers}).status_code, status)
+        self.assertEqual(client.post("/api/skills/eic.state", content="{}", headers={"Content-Type": "application/json", "Content-Length": "9000000"}).status_code, 413)      # only requests with files may be large
 
     def test_both_entries_are_offered_everywhere(self):
         self.assertEqual([s["name"] for s in registry.catalog()][:2], ["eic.request", "eic.state"])

@@ -20,6 +20,7 @@ from time import monotonic, time
 
 from . import mechanisms, model as M, sources as Q, thoughts as T, worlds as W
 from .experience import Experience
+from .projects import Projects
 
 WAYS = {                            # how an answer can be come by, in the words the model chooses from
     "know": "write it from general knowledge: explanations, advice, texts, ideas, opinions. Not for facts that can be looked up",
@@ -52,11 +53,10 @@ PATIENCE = 2.0                      # a test that takes this many times as long 
 PRICE = 0.0012                      # how much more an answer has to be worth for each second that the person waits for it
 LENGTH = {                          # word parts that a step mostly has to write. What that means in seconds depends on the machine, and experience takes over after a few times
     "understand": 130, "compose": 130, "opinion": 300, "prove": 450, "think": 1800, "check": 130, "build": 600, "compute": 550, "look up": 220, "apply skill": 300, "use tool": 60, "mend": 200, "reconsider": 130,
-    "prepare tests": 400, "reflect": 250, "make tool": 900, "try tool": 400, "hypothesize": 900}
+    "prepare tests": 400, "survey": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "make tool": 900, "try tool": 400, "hypothesize": 900}
 PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
 ELSE = "\x00another result"          # stands for a result that nobody has come to yet
 APART = {"explore world"}           # steps that need no language model and run in a process of their own
-LONG = 3000                         # letters from which on a request is read once and not by two steps at a time
 
 
 def together(a, b, among=0):
@@ -127,7 +127,8 @@ class Thinking:
 
     def __init__(self, mind):
         self.mind, self.state, self.pool = mind, mind.state, None
-        self.experience = Experience(self)
+        self.experience, self.projects = Experience(self), Projects(self)
+        self.lay_out, self.handed, self.piece = self.projects.lay_out, self.projects.handed, self.projects.piece
 
     # ---- what there is to work with
 
@@ -213,7 +214,9 @@ class Thinking:
                 w.over |= w.voice is not None and w.subject in left
             waiting = awaited
         for r in waiting:
-            if self.covers(r) and not any(True for _ in self.mind.skills_for(r)):
+            if (r["need"] or {}).get("files"):
+                yield from self.projects.steps(r, model) if self.covers(r) else ()
+            elif self.covers(r) and not any(True for _ in self.mind.skills_for(r)):
                 known, rule = self.state.examples(r["kind"]), self.experience.rule(r["kind"])
                 shown = sum(e["source"] == "worked example" for e in known) >= 3 and self.experience.trying(r["kind"])
                 if shown or rule and not ((r["basis"] or {}).get("rules tried") or {}).get(rule["id"]):
@@ -267,12 +270,8 @@ class Thinking:
             if "understand" not in doing:
                 r["earlier"] = self.earlier(r)
                 yield self.work("understand", r, lambda stop, r=dict(r): T.understand(model, r, self.ways(r), [*self.lessons(r), *self.experience.records()], self.works(), stop), lambda out: self.understood(rid, out), worth=4.0)
-            tools = [w for w, _ in self.at_hand(r, meaning, need, trail, mine, model)]          # a tool for just this is better than a first answer out of the head, so it is used before EIC has thought about anything
-            if tools or "use tool" in doing:
-                yield from tools[:1]
-            elif len(r["text"]) <= LONG and "compose" not in doing and not any(f["way"] == "draft" for f in trail):       # a first answer straight away, as one line of evidence
-                plain = {k: v for k, v in r.items() if k != "earlier"}
-                yield self.work("compose", r, lambda stop: T.compose(model, plain, {}, [], [], None, self.lessons(r), stop), lambda out: self.drafted(rid, out, "knowledge", first=True), stage="first")
+            if "use tool" not in doing:             # a tool for just this is used before EIC has thought about anything
+                yield from [w for w, _ in self.at_hand(r, meaning, need, trail, mine, model)][:1]
             return
         if need.get("again"):
             if "reconsider" not in doing:
@@ -347,23 +346,23 @@ class Thinking:
         for c in rivals:
             c["sure"] = self.experience.steady(c["sure"])
         best, harm = rivals[0] if rivals else None, meaning.get("harm")
-        for w in mine:
-            w.over |= w.action == "compose" and w.stage == "first" and monotonic() - w.started > AIMLESS
         if self.late(r):
             for w in mine:
                 w.over = True
             yield self.work("deliver", r, None, lambda _: self.closing(rid, rivals), 0.05, worth=4.0, chance=0.99)
             return
         looked = not harm or not Q.places() or any(f["way"] == "look up" for f in trail)
-        if best and best["sure"] >= (SAFE if harm else SURE) and looked:
+        thought = best and all(line["ground"].endswith("thought") and line["ground"] != "thought" for line in best["lines"])        # a first thought is never the last word
+        if best and best["sure"] >= (SAFE if harm else SURE) and looked and not thought:
             for w in mine:
                 w.over |= w.action in FINDING | {"reconsider"}      # settled, so the other tests are called off
             yield from self.saying(r, meaning, need, trail, doing, rivals, model)
             return
         for w in mine:
-            if best and best["sure"] >= FAIR and w.action in FINDING and monotonic() - w.started > PATIENCE * max(w.seconds, 10.0):
+            took, first = monotonic() - w.started, w.action == "compose" and w.stage == "first"
+            if first and took > AIMLESS or best and best["sure"] >= FAIR and w.action in FINDING and took > PATIENCE * max(w.seconds, 10.0):
                 w.over = True                       # whoever waits for a test that does not come back loses time and learns nothing
-                self.note(rid, *w.gone, "nothing", body={"error": "This took too long, so I went on without it.", "ground": "thought" if w.action == "think" else None})
+                self.note(rid, *w.gone, "nothing", body={"error": "This took too long, so I went on without it.", "ground": "knowledge" if first else "thought" if w.action == "think" else None})
         if any(w.action in FINDING | {"compose", "reconsider"} for w in mine if not w.over):           # one test at a time, as each result decides whether the next is needed at all
             return
         if test := self.next_test(r, meaning, need, trail, mine, model):
@@ -405,6 +404,8 @@ class Thinking:
         for w in self.planned(r, meaning, need, trail, mine, model):
             yield w, self.standing(self.experience.tool(w.stage.split("#")[-1])) if w.action == "use tool" else {"look up": "source", "compute": "program"}.get(w.action, "skill")
         yield from self.at_hand(r, meaning, need, trail, mine, model)
+        if not any(f["way"] == "draft" and f["body"].get("ground") == "knowledge" for f in trail):
+            yield self.recalling(r, meaning, model), "knowledge"
         gone = {f["what"] for f in trail if f["way"] == "skill"} | {s["how"].split(" ", 1)[-1] for s in steps if s["how"].startswith("skill ")}
         for name, _ in mechanisms.suited(r["text"], need):          # what EIC could do before is weighed like any other way, by how often it has helped
             if name not in gone and not any(w.action == "apply skill" for w in mine):
@@ -558,6 +559,10 @@ class Thinking:
         return self.work("compute", r, lambda stop: T.write_program(model, r, meaning, s["what"], s.get("other", 0), [*self.lessons(r), *self.experience.programs(r)], stop), lambda out: self.computed(r["id"], i, s, out),
                          stage=f"{meaning.get('work', '')}#{'again' if i is None else i}", worth=2.0 * self.learned("program", meaning.get("work")), gone=("compute", s["what"], i))
 
+    def recalling(self, r, meaning, model):
+        """The answer that comes to mind, without anything that has been found out. So it is evidence of its own."""
+        return self.work("compose", r, lambda stop: T.compose(model, r, {}, [], [], None, self.lessons(r), stop), lambda out: self.drafted(r["id"], out, "knowledge", first=True), stage="first", gone=("draft", None, None))
+
     def composing(self, r, meaning, trail, faults, model, settled=None, ground=None, own=False, result=None):
         """An answer written from what was found. own: it reads a result out of findings that do not name one, and so is evidence itself."""
         found, rests = self.found(trail)
@@ -620,10 +625,6 @@ class Thinking:
             self.note(rid, "understanding", out["asks"], body={"steps": out["steps"]})
             if out["kind"] == "single" and out["guess"].strip() and out.get("odds") is not None:
                 self.note(rid, "guess", answer=out["guess"].strip(), body={"bare": out["guess"].strip(), "odds": out["odds"], "ground": next(name for least, name in THOUGHTS if out["odds"] >= least)})
-            if out["follows"]:                      # the first answer was written without what went before
-                self.state.db.execute("UPDATE finding SET status='dropped' WHERE request=? AND way='draft'", (rid,))
-                for w in self.mind.running.values():
-                    w.over |= w.subject == rid and w.action == "compose"
         return True
 
     def ordered(self, rid, orders):
@@ -744,7 +745,7 @@ class Thinking:
         text, bare = out
         with self.state.together():
             request = self.mind._request(rid)
-            if request["status"] != "open" or not text or first and (request["meaning"] or {}).get("follows"):
+            if request["status"] != "open" or not text:
                 return False
             self.note(rid, "draft", None, answer=text, body={"bare": bare, "ground": ground, "from": list(used), "settled": settled, "repeats": not first and not own})
         return True

@@ -61,7 +61,7 @@ class Nothing_else(unittest.TestCase):
         import sys
         from bridge.eic import program
         for source, hoped in (("import subprocess; answer = subprocess.run(['id'], capture_output=True).returncode", 0), ("import socket; s = socket.socket(); answer = 'open'", "open"), ("import os; answer = os.fork() >= 0", True)):
-            order = {"source": source, "call": None, "inputs": [], "seconds": 5, "modules": [], "memory": 1_000_000_000, "most": 100, "given": {}}
+            order = {"source": source, "call": None, "inputs": [], "seconds": 5, "modules": [], "memory": 1_000_000_000, "most": 100, "given": {}, "largest": 0, "name": "program"}
             done = subprocess.run([sys.executable, "-I", "-c", program.INSIDE.replace("sys.addaudithook(guard)", "")], input=json.dumps(order), capture_output=True, text=True, timeout=20)
             told = json.loads(done.stdout.strip().split("\n")[-1])
             if sys.platform.startswith("linux"):

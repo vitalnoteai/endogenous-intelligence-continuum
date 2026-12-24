@@ -72,8 +72,11 @@ def tokens(text):
     return [w.lower() for w in WORD.findall(text)]
 
 
-def best(paragraphs, wanted, most=2600):
-    """The paragraphs that say most about what is wanted, in their own order."""
+STATED = re.compile(r"\S\s*[=≈]\s*\S.*?[\d(/^*+−]")            # a paragraph that writes out an equation
+
+
+def best(paragraphs, wanted, most=2600, stated=False):
+    """The paragraphs that say most about what is wanted, in their own order. stated: an equation is wanted, so those that write one out come first."""
     asked, docs = set(tokens(wanted)), [Counter(tokens(p)) for p in paragraphs]
     if not docs:
         return ""
@@ -81,6 +84,7 @@ def best(paragraphs, wanted, most=2600):
     seen = Counter(w for d in docs for w in d.keys() & asked)
     score = [sum(log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * sum(d.values()) / long)) for w in asked & d.keys()) for d in docs]
     score[0] += 0.5                                         # an opening says what the whole is about
+    score = [x * (2.5 if STATED.search(p) else 0.4) for x, p in zip(score, paragraphs)] if stated else score
     kept, size = set(), 0
     for i in sorted(range(n), key=lambda i: -score[i]):
         if size and size + len(paragraphs[i]) > most:
@@ -92,7 +96,7 @@ def best(paragraphs, wanted, most=2600):
     return "\n".join(paragraphs[i][:most] for i in sorted(kept))
 
 
-def encyclopedia(query, wanted, most):
+def encyclopedia(query, wanted, most, stated=False):
     api = "https://en.wikipedia.org/w/api.php"
     hits = get(api, action="query", list="search", srsearch=query, srlimit=most, format="json").json()["query"]["search"]
     out = []
@@ -105,7 +109,7 @@ def encyclopedia(query, wanted, most):
             elif len(line.strip()) > 1 and section not in ("References", "External links", "See also", "Notes", "Further reading", "Bibliography", "Sources"):
                 paragraphs.append((f"[{section}] " if section else "") + line.strip())
         if paragraphs:
-            out.append({"title": page["title"], "url": page.get("fullurl", ""), "date": (page.get("touched") or "")[:10], "text": best(paragraphs, f"{query} {wanted}")})
+            out.append({"title": page["title"], "url": page.get("fullurl", ""), "date": (page.get("touched") or "")[:10], "text": best(paragraphs, f"{query} {wanted}", stated=stated)})
     return out
 
 
@@ -130,34 +134,98 @@ def papers(query, wanted, most):
              "text": " ".join((e.findtext(space + "summary") or "").split())[:2600]} for e in feed.iter(space + "entry")]
 
 
+ACCENTS = {"^": "hat", "ˆ": "hat", "¯": "bar", "‾": "bar", "―": "bar", "˙": "dot", "¨": "ddot", "~": "tilde", "˜": "tilde", "→": "vec", "⃗": "vec"}
+
+
+def formula(node):
+    """A formula of a page (MathML) in one line that means the same: fractions, powers, indices and roots keep their place. node: (tag, [text or node])."""
+    tag, held = node
+    if tag in ("mi", "mn", "mo", "mtext", "ms"):
+        text = "".join(x for x in held if isinstance(x, str)).strip().replace("\u2061", "").replace("\u2062", "*").replace("\u2063", "")
+        return f" {text} " if tag == "mo" and text in "=<>≤≥≈≅∝+-−×⋅·→∈" and text else text
+    told = [formula(x) for x in held if not isinstance(x, str)]
+    tight = lambda x: x.strip() if re.fullmatch(r"\s*(?:[^\W_]+|\d+\.?\d*|\(.*\)|.)\s*", x) and x.count("(") <= 1 else f"({x.strip()})"
+    if tag == "mfrac" and len(told) == 2:
+        return f"{tight(told[0])}/{tight(told[1])}"
+    if tag in ("msup", "msub", "munder", "mover") and len(told) == 2:
+        if tag == "mover" and told[1].strip() in ACCENTS:
+            return f"{ACCENTS[told[1].strip()]}({told[0].strip()})"
+        return f"{tight(told[0])}{'^' if tag in ('msup', 'mover') else '_'}{tight(told[1])}"
+    if tag in ("msubsup", "munderover") and len(told) == 3:
+        return f"{tight(told[0])}_{tight(told[1])}^{tight(told[2])}"
+    if tag == "msqrt":
+        return f"sqrt({''.join(told).strip()})"
+    if tag == "mroot" and len(told) == 2:
+        return f"root({told[0].strip()}, {told[1].strip()})"
+    if tag == "mtable":
+        return "; ".join(t.strip() for t in told)
+    if tag == "mtr":
+        return " ".join(t.strip() for t in told)
+    if tag == "mspace":
+        return " "
+    line, last = "", ""
+    for x in told:                                  # names of several letters stay apart from what stands beside them
+        apart = last and x and last[-1].isalnum() and x[0].isalpha() and (re.search(r"[^\W\d_]{2,}$", last) or re.match(r"[^\W\d_]{2,}", x) or re.search(r"[_^]\w+$", last))
+        line, last = line + (f" {x}" if apart else x), x
+    return line
+
+
 class _Text(HTMLParser):
     """The paragraphs of a page, each with the heading above it."""
-    ASIDE, BLOCK = ("script", "style", "sup", "table", "figure", "nav", "footer"), ("h1", "h2", "h3", "h4", "p", "li", "dd")
+    ASIDE, BLOCK = ("script", "style", "table", "figure", "nav", "footer"), ("h1", "h2", "h3", "h4", "p", "li", "dd")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.skip, self.head, self.section, self.part, self.out = 0, False, "", [], []
+        self.skip, self.head, self.section, self.part, self.out, self.math, self.raised, self.tag, self.listed = 0, False, "", [], [], [], [], "", False
 
     def handle_starttag(self, tag, attrs):
-        if tag in self.ASIDE:
+        if self.math or tag == "math":
+            self.math.append((tag, []))
+        elif tag == "sup":                          # the marks of footnotes are left out, and powers are not
+            self.raised.append("reference" in (dict(attrs).get("class") or ""))
+            self.skip += self.raised[-1]
+            self.part += [] if self.skip else ["^"]
+        elif tag in self.ASIDE:
             self.skip += 1
         elif tag in self.BLOCK:
             self.flush()
-            self.head = tag[0] == "h"
+            self.head, self.tag = tag[0] == "h", tag
+
+    def handle_startendtag(self, tag, attrs):
+        if self.math:
+            self.math[-1][1].append((tag, []))
 
     def handle_endtag(self, tag):
-        if tag in self.ASIDE:
+        if self.math:
+            while len(self.math) > 1 and self.math[-1][0] != tag:       # one that was never closed
+                self.math[-2][1].append(self.math.pop())
+            node = self.math.pop()
+            if self.math:
+                self.math[-1][1].append(node)
+            elif not self.skip:
+                self.part.append(f" {' '.join(formula(node).split())} ")
+        elif tag == "sup":
+            self.skip = max(0, self.skip - (self.raised.pop() if self.raised else 0))
+        elif tag in self.ASIDE:
             self.skip = max(0, self.skip - 1)
         elif tag in (*self.BLOCK, "ul", "ol", "details"):
             self.flush()
+            self.tag = "" if tag in ("ul", "ol") else self.tag
 
     def handle_data(self, data):
-        if not self.skip:
+        if self.math:
+            self.math[-1][1].append(data)
+        elif not self.skip:
             self.part.append(data)
 
     def flush(self):
-        text, self.part = " ".join("".join(self.part).split()), []
-        if self.head:
+        text, self.part = re.sub(r"\s+([,.;:)])", r"\1", " ".join("".join(self.part).split())), []
+        if not text:
+            return
+        self.listed = self.tag in ("li", "dd") and bool(self.out) and (self.listed or bool(re.search(r"\b(?:where|with|here|in which)\b[^.]{0,40}[:,]?$", self.out[-1])))
+        if self.listed and len(text) < 200:         # what the letters of a formula stand for belongs to the formula
+            self.out[-1] += f"{'' if self.out[-1].endswith((':', ',')) else ';'} {text}"
+        elif self.head:
             self.section, self.head = text or self.section, False
         elif len(text) > 25 and self.section not in ("References", "External links", "See also", "Notes", "Further reading", "Bibliography", "Sources"):
             self.out.append((f"[{self.section}] " if self.section else "") + text)
@@ -195,7 +263,7 @@ def trials(query, wanted):
     return list(dict.fromkeys(t for t in out if t))
 
 
-def library(query, wanted, most):
+def library(query, wanted, most, stated=False):
     """Pages whose title or text fits the search words, from every book here. Of all pages found, those that say most about what is wanted."""
     from libzim.search import Query, Searcher
     from libzim.suggestion import SuggestionSearcher
@@ -221,8 +289,8 @@ def library(query, wanted, most):
                 page.flush()
                 if page.out:
                     out.append(({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else ""}, page.out))
-    ranked = weigh([[f"{about['title']}. {p}" for p in parts] for about, parts in out], asked)
-    return [{**out[i][0], "text": best(out[i][1], asked, 1100)} for i in ranked[:most]]
+    ranked = weigh([[f"{about['title']}. {p}" for p in parts if not stated or STATED.search(p)] for about, parts in out], asked)
+    return [{**out[i][0], "text": best(out[i][1], asked, 1100, stated)} for i in ranked[:most]]
 
 
 def weigh(pages, wanted):
@@ -243,16 +311,25 @@ def places():
 SEARCH = {"library": library, "encyclopedia": encyclopedia, "medical literature": medical, "scientific papers": papers}
 
 
-def look(place, query, wanted="", most=3):
-    """[{"title", "url", "date", "text"}] from one place."""
+def look(place, query, wanted="", most=3, stated=False):
+    """[{"title", "url", "date", "text"}] from one place. stated: an equation is wanted."""
     query = discreet(query)
     if not query:
         return []
     try:
-        found = SEARCH[place](query, wanted, most)
+        found = SEARCH[place](query, wanted, most, **({"stated": True} if stated else {}))
     except (KeyError, ValueError, TypeError, ET.ParseError):
         raise Unreachable(f"The {place} sent something I could not read") from None
     return [{**f, "title": html.unescape(f["title"]), "place": place, "searched": query} for f in found]
+
+
+def equations(query, wanted="", most=2):
+    """What a reference work writes out about an equation or a constant: pages with the paragraphs that hold it and what its letters stand for. [] if there is none, or nothing answers."""
+    place = next((p for p in places() if p in ("library", "encyclopedia")), None)
+    try:
+        return [f for f in look(place, query, wanted, most + 1, stated=True) if STATED.search(f["text"])][:most] if place else []
+    except Unreachable:
+        return []
 
 
 def sentences(text):

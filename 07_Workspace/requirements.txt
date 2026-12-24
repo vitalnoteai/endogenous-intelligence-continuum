@@ -1,9 +1,12 @@
 fastapi==0.162.2
 httpx==0.29.0
 libzim==4.1.0
+matplotlib==3.11.2
 mcp==2.4.0
 numpy==2.5.4
+pandas==3.1.1
 pydantic==2.14.4
+pyflakes==4.1.0
 scipy==1.18.1
 sympy==1.14.0
 uvicorn==0.54.0

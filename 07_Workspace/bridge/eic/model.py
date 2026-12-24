@@ -67,8 +67,8 @@ class Model:
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=300), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None):
-        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers.
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None):
+        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words.
 
         odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say."""
         if isinstance(messages, str):
@@ -78,6 +78,8 @@ class Model:
             body["model"] = self.name
         if seed is not None:
             body["seed"] = seed
+        if until:
+            body["stop"] = [until]
         if self.local:
             body["chat_template_kwargs"] = {"enable_thinking": bool(think)}
             if think:
@@ -108,7 +110,10 @@ class Model:
                     if stop.is_set():
                         raise Cut("no longer needed")
                     if monotonic() - began > seconds:
-                        raise Silent("The model took too long.")
+                        if body.get("response_format") or not any(parts):
+                            raise Silent("The model took too long.")
+                        why = "length"          # what was written until then is kept
+                        break
                     if not line.startswith("data:") or line[5:].strip() == "[DONE]":
                         continue
                     piece = json.loads(line[5:])

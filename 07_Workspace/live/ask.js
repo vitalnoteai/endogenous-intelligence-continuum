@@ -63,7 +63,7 @@ function written(text) {
 }
 
 // What EIC has done for a request so far, one line for each step, in the order in which it happened.
-const DID = { understanding: 'Understood', 'look up': 'Looked up', compute: 'Wrote and ran a program', tool: 'Used a tool it made', skill: 'Used a skill', draft: 'Wrote an answer', opinion: 'Worked it out again, step by step', prove: 'Tested the result against your request', explore: 'Tried out how it works', mend: 'Put faults right', guess: 'First thought', check: 'Checked the answer', measure: 'Measured the answer', gap: 'Found what is missing' };
+const DID = { survey: 'Measured what the files hold', outline: 'Took the work apart', part: 'Wrote a function and tried it out', version: 'Wrote, ran and mended the program for the whole work', understanding: 'Understood', 'look up': 'Looked up', compute: 'Wrote and ran a program', tool: 'Used a tool it made', skill: 'Used a skill', draft: 'Wrote an answer', opinion: 'Worked it out again, step by step', prove: 'Tested the result against your request', explore: 'Tried out how it works', mend: 'Put faults right', guess: 'First thought', check: 'Checked the answer', measure: 'Measured the answer', gap: 'Found what is missing' };
 function trail(v) {
   const said = (s) => {
     const about = s.how === 'check' || s.how === 'measure' ? (s.status === 'passed' ? 'It holds.' : (s.faults || []).join(' ')) : s.how === 'draft' ? s.result || '' : [s.what, s.result && s.how !== 'understanding' ? '→ ' + s.result : s.status === 'nothing' ? '→ nothing found' : s.status === 'failed' ? '→ it did not work' : ''].filter(Boolean).join(' ');
@@ -95,6 +95,7 @@ function reply(item, open) {
   const long = v.answer.length > 90 || v.answer.includes('\n');
   const thought = v.basis?.standing === 'thought out';
   let out = `<div class="said ${long ? 'long' : ''}${thought ? ' written' : ''}">${(thought ? written(v.answer) : esc(v.answer)) || '<i>(an empty answer)</i>'}</div><div class="row marks">${tag(item)}${thought ? `<span class="hint">${esc(v.basis.method)}</span>` : ''}</div>`;
+  out += handed(item);
   if (v.note && v.status !== 'confirmed') out += `<p class="hint">${esc(v.note)}</p>`;
   if (open && ['delivered', 'recheck'].includes(v.status))
     out += talk.wrong === item.id
@@ -119,7 +120,8 @@ function converse() {
   el('thread').innerHTML = `<div id="talk" role="log" aria-live="polite">${conversation()}</div>
     <form class="draft talkBox" id="inputs"><label class="hidden" for="say">Your request</label>
     <textarea id="say" rows="2" maxlength="60000" placeholder="Write a request"></textarea>
-    <div class="talkFoot"><details id="ahead"><summary>Add worked examples</summary>${editor('first', [['', ''], ['', '']])}</details>
+    <p class="hint" id="attached" hidden></p>
+    <div class="talkFoot"><label class="stroke tiny fileButton">${icon('Paperclip', 15)}Attach files<input type="file" id="attach" multiple></label><details id="ahead"><summary>Add worked examples</summary>${editor('first', [['', ''], ['', '']])}</details>
     <button class="primary" id="submit" type="submit" title="Stays on this computer">${icon('Send', 16)}Ask</button></div></form>`;
   el('inputs').onsubmit = ask;
   el('say').onkeydown = (e) => {
@@ -178,7 +180,7 @@ async function openItem(index) {
 async function follow(item) {
   const started = Date.now(), turn = (item.turn = (item.turn || 0) + 1);
   let last = JSON.stringify(item.view);
-  while (['open', 'waiting'].includes(item.view?.status) && Date.now() - started < 900000) {
+  while (['open', 'waiting'].includes(item.view?.status) && Date.now() - started < (item.long || item.view.need?.files ? HOUR + 300 : 900) * 1000) {
     const open = item.view.status === 'open';
     if (!open) await new Promise((next) => setTimeout(next, 3000));
     if (item.turn !== turn) return;
@@ -206,12 +208,31 @@ async function act(item, work) {
   }
 }
 
-function ask(event) {
+const base64 = (file) => new Promise((done, failed) => {
+  const reader = new FileReader();
+  reader.onload = () => done(reader.result.slice(reader.result.indexOf(',') + 1));
+  reader.onerror = () => failed(new Error(`${file.name} could not be read.`));
+  reader.readAsDataURL(file);
+});
+const size = (n) => (n < 1000 ? n + ' bytes' : n < 1e6 ? Math.round(n / 1000) + ' kB' : (n / 1e6).toFixed(1) + ' MB');
+const HOUR = 3600;
+
+function named() {
+  const files = [...el('attach').files];
+  el('attached').hidden = !files.length;
+  el('attached').textContent = files.length ? `${files.map((f) => f.name).slice(0, 6).join(', ')}${files.length > 6 ? ` and ${files.length - 6} more` : ''}. EIC works on this for up to an hour. You can leave this page and come back.` : '';
+}
+
+// The files that EIC made. They can only be saved, since nothing that a program wrote is opened as a page of this address.
+const handed = (item) => (item.view.files?.length ? `<ul class="made">${item.view.files.map((f) => `<li><a download href="/api/work/${encodeURIComponent(item.project)}/${item.id}/${f.name.split('/').map(encodeURIComponent).join('/')}">${icon('Download', 15)}${esc(f.name)}</a> <span class="hint">${size(f.bytes)}</span></li>`).join('')}</ul>` : '');
+
+async function ask(event) {
   event.preventDefault();
-  const text = el('say').value.trim();
+  const text = el('say').value.trim(), chosen = [...el('attach').files];
   if (!text) return el('say').focus();
+  if (chosen.reduce((sum, f) => sum + f.size, 0) > 28e6) return notice('Attach at most 28 MB at a time.');
   const examples = shown([...document.querySelectorAll('#first .pair')].map((p) => [...p.querySelectorAll('textarea')].map((t) => t.value)));
-  const item = { text, project: currentProject, view: null };
+  const item = { text, project: currentProject, view: null, long: chosen.length > 0 };
   talk.items.push(item);
   talk.at = talk.items.length - 1;
   talk.rows = [['', ''], ['', ''], ['', '']];
@@ -219,8 +240,13 @@ function ask(event) {
   tab = 'Request';
   el('say').value = '';
   el('ahead').open = false;
+  el('attach').value = '';
+  named();
   redraw(true);
-  act(item, () => send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), wait_seconds: 1, within_seconds: 300 }));
+  act(item, async () => {
+    const files = await Promise.all(chosen.map(async (f) => ({ name: f.name, base64: await base64(f) })));
+    return send('eic.request', { request: text, examples: examples.map(([request, answer]) => ({ request, answer })), files, wait_seconds: 1, within_seconds: files.length ? HOUR : 300 });
+  });
 }
 
 function keepRows() {
@@ -255,6 +281,7 @@ function readPairs(text, name) {
 }
 
 document.addEventListener('change', async (event) => {
+  if (event.target.id === 'attach') return named();
   if (event.target.id !== 'pairFile' || !event.target.files.length) return;
   const file = event.target.files[0], box = event.target.closest('form') ? 'first' : 'teach';
   try {
