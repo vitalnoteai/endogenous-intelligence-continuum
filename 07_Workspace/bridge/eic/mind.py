@@ -48,6 +48,9 @@ PRACTICE = 8000                     # lessons from practice worth having. Judgem
 AWAITED = 0.3                       # seconds that work someone waits for may stand in line before a search pauses for it
 AHEAD = 30.0                        # seconds of work by which such answers may run ahead of what others are looking for
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
+SETTLED = (                         # an earlier request p that asked for one right answer, stood by itself, and whose right answer is known
+    """(p.status='confirmed' OR p.status='refuted' AND p.outcome LIKE '%"answer":"%') AND (p.need IS NULL OR p.need NOT LIKE '%"files"%' AND (p.need LIKE '%"data":null%' OR p.need NOT LIKE '%"data"%'))"""
+    f""" AND (p.meaning IS NULL OR p.meaning NOT LIKE '%"asks"%' OR p.meaning LIKE '%"one":true%' AND (length(p.text)>{STORY} OR p.meaning NOT LIKE '%"follows":true%'))""")
 
 
 class Work:
@@ -1009,7 +1012,8 @@ class Mind:
 
     def delivering(self):
         """Action: answer whatever can be answered now."""
-        told = [r for r in self.queue("AND EXISTS(SELECT 1 FROM evidence e WHERE e.kind=request.kind AND e.question=request.text AND e.valid=1)", 12) if not (r["need"] or {}).get("data")]
+        told = [r for r in self.queue(f"AND (EXISTS(SELECT 1 FROM evidence e WHERE e.kind=request.kind AND e.question=request.text AND e.valid=1) OR EXISTS(SELECT 1 FROM request p WHERE p.text=request.text AND p.id!=request.id AND {SETTLED}))", 12)
+                if not (r["need"] or {}).get("data") and not (r["need"] or {}).get("files")]
         for r in self.each(told):
             yield Work("deliver", r["id"], lambda _, r=r: self.recall(r), worth=3.0, chance=0.99)
         for r, c, facts in self.each(self.ready(), lambda t: t[0]["id"]):
@@ -1021,10 +1025,13 @@ class Mind:
         with self.state.together():
             request = self._request(request["id"])
             rows = self.state.find("evidence", "kind=? AND question=? AND valid=1", (request["kind"], request["text"]), "seq DESC", 1)
-            if not rows or request["status"] not in ("open", "waiting", "recheck"):
+            before = self.state.find("request p", f"p.text=? AND p.id!=? AND {SETTLED}", (request["text"], request["id"]), "seq DESC", 1)        # a long story is no example of anything else, but asked once more it is the same story
+            if not (rows or before) or request["status"] not in ("open", "waiting", "recheck"):
                 return False
-            source = "when you reported what was right" if rows[0]["source"] == "outcome" else "in a worked example"
-            self.answer(request, rows[0]["answer"], {"standing": "told", "method": f"You gave this answer yourself, {source}."}, None, None, f"You gave this answer yourself, {source}.")
+            right = rows[0]["answer"] if rows else before[0]["answer"] if before[0]["status"] == "confirmed" else before[0]["outcome"]["answer"]
+            source = "when you reported what was right" if not rows or rows[0]["source"] == "outcome" else "in a worked example"
+            said = f"You gave this answer yourself, {source}." if rows or before[0]["status"] == "refuted" else "You asked exactly this before, and said that this answer was right."
+            self.answer(request, right, {"standing": "told", "method": said}, None, None, said)
         return True
 
     def answer(self, request, text, basis, sure, capability, note):
@@ -2019,8 +2026,8 @@ class Mind:
                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
                 "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
-                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
+                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
-                "survey": "looking at what the files hold", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}
+                "survey": "looking at what the files hold", "set a target": "settling how the results will be measured, before there are any", "calibrate": "checking whether the measure notices results that were spoiled on purpose", "compare": "holding the results of two methods against each other", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}
         return (work.now or done.get(work.action, work.action)) + (f": {kind['title']}" if kind else "")

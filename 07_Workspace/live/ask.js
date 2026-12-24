@@ -427,7 +427,7 @@ function understoodPanel(v, m, b) {
 // What outcomes have taught: how far each way is trusted now, lessons that proved themselves, tools and standing practice.
 function learntBlocks(e) {
   if (!e) return '';
-  const standing = { qualified: 'Proved on the same case', unproved: 'Not proved yet', 'to think over': 'Being thought over', 'set aside': 'Did not help, not used', withdrawn: 'Withdrawn' };
+  const standing = { qualified: 'Proved on the same case', unproved: 'Not proved yet', 'to think over': 'Being thought over', 'set aside': 'Did not help, not used', explained: 'Covered by another lesson', withdrawn: 'Withdrawn' };
   return (
     block('How far it trusts each way', e.ways.length ? table(e.ways.map((w) => ({ way: capital(w.way), right: `${w.right} of ${w.of}`, 'trusted before': percent(w['trusted before']), now: percent(w['trusted now']) }))) : '<p class="hint">No outcome has been reported yet. Tell EIC whether its answers were right, and this changes with each of them.</p>') +
     block('Lessons from mistakes', e.lessons.length ? '<ul>' + e.lessons.map((l) => `<li>${esc(l.lesson)} <span class="hint">${esc(standing[l.standing] || l.standing)}</span></li>`).join('') + '</ul>' : '') +

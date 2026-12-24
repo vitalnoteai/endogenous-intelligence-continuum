@@ -54,7 +54,7 @@ PATIENCE = 2.0                      # a test that takes this many times as long 
 PRICE = 0.0012                      # how much more an answer has to be worth for each second that the person waits for it
 LENGTH = {                          # word parts that a step mostly has to write. What that means in seconds depends on the machine, and experience takes over after a few times
     "understand": 130, "compose": 130, "opinion": 300, "prove": 450, "think": 1800, "check": 130, "build": 600, "compute": 550, "look up": 220, "apply skill": 300, "use tool": 60, "mend": 200, "reconsider": 130,
-    "prepare tests": 400, "survey": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "make tool": 900, "try tool": 400, "hypothesize": 900}
+    "prepare tests": 400, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "make tool": 900, "try tool": 400, "hypothesize": 900}
 PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
 ELSE = "\x00another result"          # stands for a result that nobody has come to yet
 APART = {"explore world"}           # steps that need no language model and run in a process of their own
@@ -227,9 +227,8 @@ class Thinking:
                     r["earlier"] = self.earlier(r)
                 yield from self.moves(r, model)
         yield from self.experience.proposals(model)
-        if any(self.covers(r) for r in waiting):
-            for w in self.mind.running.values():        # what is only of use later makes room for whoever waits
-                w.over |= w.action in ("make tool", "try tool")
+        if served := [r for r in waiting if self.covers(r)]:
+            self.experience.give_way(served, getattr(model, "slots", 1))
         else:
             yield from self.experience.studying(model)
 
@@ -662,7 +661,7 @@ class Thinking:
             asks = next((s for s in reversed(told) if s.rstrip("\"'”)").endswith("?")), told[0] if told else request["text"][:110])
             self.state.amend("request", rid, "meaning", **{**orders["meaning"], "asks": T.shown(asks, 200)})
             self.state.amend("request", rid, "need", result=orders["form"], format=None, steps=[{**s, "turn": 0} for s in orders["steps"]], turn=0, measurable=False)
-            self.state.set("request", rid, truth={"facts": [], "still unknown": []}, change={"missing": f"Nothing new. I have been right with {orders['right']} of {orders['n']} requests like this one, so I go the way that worked."},
+            self.state.set("request", rid, truth={"facts": [], "still unknown": []}, change={"missing": f"Nothing new. {orders['practice']}"},
                            success={"criteria": [s for s in told if s in orders["criteria"]] or orders["criteria"][:1], "judged by": orders["judged by"]})
             self.note(rid, "understanding", "as with earlier requests of this kind", body={"steps": orders["steps"], "from": orders["from"]})
         return True

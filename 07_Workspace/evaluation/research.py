@@ -38,6 +38,22 @@ def call(url, body=None, seconds=60, patience=0):
             time.sleep(3)
 
 
+def spoken(url, body, seconds):
+    """What a language model says, word by word as it comes, so that a slow machine loses nothing. When the time is up, what is there counts."""
+    until, said = time.time() + seconds, []
+    order = urllib.request.Request(url, data=json.dumps({**body, "stream": True}).encode(), headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(order, timeout=600) as reply:           # reading a long request takes a while before the first word
+            for line in reply:
+                if line.startswith(b"data: {"):
+                    said.append((json.loads(line[6:])["choices"] or [{}])[0].get("delta", {}).get("content") or "")
+                if time.time() > until:
+                    break
+    except TimeoutError:
+        pass
+    return "".join(said)
+
+
 def task(folder, name):
     """(text, files) of one task, as a person would hand it over."""
     home = next(iter(sorted(Path(folder).glob(f"{name}*"))))
@@ -84,7 +100,7 @@ def alone(args):
             shown.append(f"data/{f['name']} ({len(body)} bytes)" + ("" if b"\0" in body[:2000] else ":\n" + body[:900].decode("utf-8", "replace")))
         order = f"{text}\n\nThe files in data/:\n\n" + "\n\n".join(shown) + (f"\n\n… and {len(files) - 12} more" if len(files) > 12 else "") + "\n\nReply with the complete analysis.py in one ```python block. It is run once, alone, for at most 150 seconds."
         body = {"messages": [{"role": "user", "content": order}], "max_tokens": 10000 if args.think else 6000, "temperature": 0.2, "chat_template_kwargs": {"enable_thinking": bool(args.think)}, **({"reasoning_budget_tokens": args.think} if args.think else {})}
-        said = json.loads(call(f"{args.model}/chat/completions", body, args.patience))["choices"][0]["message"]["content"]
+        said = spoken(f"{args.model}/chat/completions", body, args.patience)
         source = max(re.findall(r"```(?:python|py)?[^\n]*\n(.*?)(?:```|\Z)", said, re.S), key=len, default=said)
         room = Path(args.out).resolve() / name / "room"
         for f in files:

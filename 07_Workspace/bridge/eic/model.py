@@ -16,6 +16,7 @@ import httpx
 OFF = "none"                        # EIC_MODEL_URL=none: work without a language model on purpose
 HERE = ("http://127.0.0.1:8820/v1", "http://127.0.0.1:8080/v1", "http://127.0.0.1:11434/v1", "http://127.0.0.1:1234/v1")     # where such servers usually listen
 AGAIN = 20.0                        # seconds before looking for a model again when none was found
+SILENCE = 900.0                     # seconds without a word after which the model counts as gone. A small machine may read a long request for minutes before it says the first one
 
 
 class Silent(RuntimeError):
@@ -65,10 +66,10 @@ class Model:
         self.local = bool(re.match(r"https?://(127\.0\.0\.1|localhost|\[::1\])[:/]", self.url + "/"))
         self.room, self.lock = BoundedSemaphore(self.slots), Lock()
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
-        self.http = httpx.Client(timeout=httpx.Timeout(20, read=300), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
+        self.http = httpx.Client(timeout=httpx.Timeout(20, read=SILENCE), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None):
-        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
+        """One reply. seconds: how long it may be silent once it has begun to speak. How long it may speak follows from most and from the person, who waits only so long, because a slow machine is no fault of the reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
 
         odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say."""
         if isinstance(messages, str):
@@ -101,7 +102,7 @@ class Model:
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
-        began, parts, usage, why = monotonic(), [], {}, None
+        began, parts, usage, why, last = monotonic(), [], {}, None, None
         try:
             with self.http.stream("POST", f"{self.url}/chat/completions", json=body) as reply:
                 if reply.status_code != 200:
@@ -109,7 +110,7 @@ class Model:
                 for line in reply.iter_lines():
                     if stop.is_set():
                         raise Cut("no longer needed")
-                    if monotonic() - began > seconds:
+                    if last and monotonic() - last > seconds:
                         if body.get("response_format") or not any(parts):
                             raise Silent("The model took too long.")
                         why = "length"          # what was written until then is kept
@@ -128,6 +129,7 @@ class Model:
                     for choice in piece.get("choices") or ():
                         why = choice.get("finish_reason") or why
                         parts.append((choice.get("delta") or {}).get("content") or "")
+                        last = monotonic()
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
         except (httpx.HTTPError, json.JSONDecodeError) as error:
             raise Silent(f"The model could not be reached: {type(error).__name__}") from None

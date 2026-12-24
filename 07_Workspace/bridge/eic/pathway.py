@@ -15,6 +15,7 @@ from pydantic import Field, JsonValue, field_validator, model_validator
 
 from ..contracts import Inputs, Result, Skill
 from .mind import Mind
+from .state import unfinished
 from .workers import Crew
 
 _minds, _crew, _lock = {}, [], Lock()
@@ -28,6 +29,12 @@ def mind(project):
                 _crew.append(Crew(int(os.environ.get("EIC_WORKERS", 0)) or None))
             _minds[project] = Mind(project, crew=_crew[0], idle=float(os.environ.get("EIC_STUDY_SECONDS", 600)))
         return _minds[project]
+
+
+def resume():
+    """After a restart, take up what was left unfinished, without waiting for somebody to ask for it."""
+    for project in unfinished():
+        mind(project).start()
 
 
 def close():

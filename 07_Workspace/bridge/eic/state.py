@@ -62,6 +62,7 @@ CREATE INDEX IF NOT EXISTS insight_status ON insight(status);
 CREATE INDEX IF NOT EXISTS finding_request ON finding(request, seq);
 CREATE INDEX IF NOT EXISTS request_kind ON request(kind, status);
 CREATE INDEX IF NOT EXISTS request_status ON request(status, deadline);
+CREATE INDEX IF NOT EXISTS request_text ON request(text);
 CREATE INDEX IF NOT EXISTS evidence_order ON evidence(kind, valid, seq);
 CREATE INDEX IF NOT EXISTS evidence_question ON evidence(kind, question);
 CREATE INDEX IF NOT EXISTS evidence_mark ON evidence(kind, seq, valid, withheld);
@@ -76,6 +77,25 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def unfinished():
+    """Projects that were left with an open request, or with a mistake that nobody has thought over yet."""
+    out = []
+    for path in sorted(directory("local").parent.glob("*/state.sqlite3")):
+        try:
+            db = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5)
+        except sqlite3.Error:
+            continue
+        try:
+            name = db.execute("SELECT body FROM memo WHERE key='project'").fetchone()
+            if name and db.execute("SELECT EXISTS(SELECT 1 FROM request WHERE status='open') OR EXISTS(SELECT 1 FROM insight WHERE status='to think over')").fetchone()[0]:
+                out.append(json.loads(name[0]))
+        except sqlite3.Error:                       # the state of another program or an old version, which is brought up to date once somebody opens it
+            pass
+        finally:
+            db.close()
+    return out
+
+
 class State:
     def __init__(self, project):
         root = directory(project)
@@ -87,6 +107,8 @@ class State:
         self.db.execute("PRAGMA synchronous=NORMAL")
         self.depth, self.judgement = 0, None
         self._begin()
+        if self.memo("project") != project:
+            self.memo("project", project)           # the folder does not say it
 
     def _begin(self):
         """Create the tables. One begun by an earlier version is given the columns it lacks."""

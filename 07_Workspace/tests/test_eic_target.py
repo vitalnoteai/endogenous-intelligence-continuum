@@ -1,0 +1,279 @@
+"""Treating to a target: what the results are measured by, whether the instrument can be trusted, and what its reading does to the work.
+
+The voice is a stand-in again. The instruments and the work are real programs that run in their sealed rooms.
+"""
+import json
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from bridge.eic import program as P, projects as J, target as G  # noqa: E402
+from tests import test_eic_projects as works  # noqa: E402
+from tests import test_eic_thinking as base  # noqa: E402
+
+GOOD = '''Measured is how far the fitted forces lie from the measured ones.
+```python
+import json
+import pandas as pd
+
+def guess():
+    seen = pd.read_csv("data/spring.csv")
+    seen.assign(force=seen.force.mean())[["x", "force"]].to_csv("fit.csv", index=False)
+    json.dump({"stiffness": 1.0}, open("answer.json", "w"))
+
+def measure():
+    seen, made = pd.read_csv("data/spring.csv"), pd.read_csv("fit.csv")
+    return float(((seen.force - made.force) ** 2).mean() ** 0.5)
+```'''
+BLIND = '''Measured is how sure the work is of itself.
+```python
+def guess():
+    open("fit.csv", "w").write("x,force\\n")
+
+def measure():
+    return 0.3
+```'''
+WRONG, HALF, RIGHT = works.program(k="1.0"), works.program(k="2.0"), works.program()
+
+
+class Instrument(unittest.TestCase):
+    """The reading itself, without anybody who writes."""
+
+    def setUp(self):
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        self.room = Path(home.name) / "versions" / "1"
+        (Path(home.name) / "data").mkdir()
+        (Path(home.name) / "data" / "spring.csv").write_text(works.ROWS)
+        self.room.mkdir(parents=True)
+        (self.room / "data").symlink_to(Path(home.name) / "data", target_is_directory=True)
+
+    def finished(self, said):
+        source = J.T.code_in(said)
+        self.assertTrue(P.run(source, folder=self.room, seconds=30)["ok"])
+        return source
+
+    def test_a_better_result_reads_lower(self):
+        read = [G.reading(self.room, {"source": J.T.code_in(GOOD)}, self.finished(x))[0] for x in (WRONG, HALF, RIGHT)]
+        self.assertGreater(read[0], read[1])
+        self.assertAlmostEqual(read[2], 0)
+
+    def test_an_instrument_has_to_notice_spoiled_results(self):
+        source = self.finished(HALF)
+        for said, blind in ((GOOD, False), (BLIND, True)):
+            measure = {"source": J.T.code_in(said)}
+            others = G.spoiled(self.room, measure, ["fit.csv", "answer.json", "picture.png"], source)
+            self.assertEqual(set(others), {"fit.csv", "answer.json"})
+            self.assertEqual(bool(G.blind(G.reading(self.room, measure, source)[0], others)), blind)
+        self.assertEqual(G.sees(0.2, {"fit.csv": 1.4, "answer.json": 0.2, "other.csv": None}), ["fit.csv", "other.csv"])
+
+    def test_what_is_tried_out_does_not_touch_the_work(self):
+        source = self.finished(RIGHT)
+        before = {p.name: p.read_bytes() for p in (self.room / "work").iterdir() if p.is_file()}
+        G.spoiled(self.room, {"source": J.T.code_in(GOOD)}, ["fit.csv", "answer.json"], source)
+        self.assertEqual({p.name: p.read_bytes() for p in (self.room / "work").iterdir() if p.is_file()}, before)
+        self.assertFalse((self.room / "spoiled").exists())
+
+    def test_a_function_that_was_asked_for_is_tried_out_and_spoiled_as_well(self):
+        source, measure = self.finished(RIGHT), "import pandas as pd\n\ndef measure():\n    t = pd.read_csv('data/spring.csv')\n    return abs(float(fit(t)) * t.x - t.force).mean()"
+        self.assertEqual(G.called(measure, source), ["fit"])
+        self.assertAlmostEqual(G.reading(self.room, {"source": measure}, source)[0], 0)
+        self.assertIn("fit()", G.sees(0.0, G.spoiled(self.room, {"source": measure}, [], source)))
+
+    def bare(self):
+        room = self.room.parent / f"bare{len(list(self.room.parent.iterdir()))}"
+        (room / "work").mkdir(parents=True)
+        (room / "data").symlink_to(self.room.parents[1] / "data", target_is_directory=True)
+        return room
+
+    def test_every_reading_is_a_share_of_what_a_plain_guess_gets(self):
+        """The baseline is taken before anybody has worked, by an instrument that never saw a result."""
+        source = J.T.code_in(GOOD)
+        base, why = G.baseline(self.bare(), source)
+        self.assertGreater(base, 0)
+        self.assertIsNone(why)
+        aim, plain = {"source": source, "base": base}, self.bare()
+        self.assertTrue(P.run(f"{source}\nguess()", folder=plain, seconds=30)["ok"])
+        self.assertAlmostEqual(G.reading(plain, aim)[0], 1)
+        self.finished(HALF)
+        self.assertLess(G.reading(self.room, aim)[0], 0.5)
+
+    def test_an_instrument_that_stops_is_mended_before_the_work_begins(self):
+        """The words of whoever builds it, with one fault after the other. Each one is found on the plain guess."""
+        source = J.T.code_in(GOOD)
+        heard, replies = [], [GOOD.replace("def guess", "def other"), GOOD.replace("seen.force - made.force", "seen.force - made.strength"), GOOD.replace("return float(((seen", "return 0 * float(((seen"), GOOD.replace("Measured is how far", "The cause was a zero. Now it says how far")]
+
+        class Builder:
+            def say(self, talk, *_, **__):
+                heard.append(talk[-1]["content"])
+                return replies.pop(0)
+        out = G.proposed(Builder(), [{"role": "user", "content": "Propose a measure."}], self.bare, threading.Event())
+        self.assertEqual((out["source"], out["base"] > 0), (source, True))
+        self.assertEqual(out["what"], "Measured is how far the fitted forces lie from the measured ones.")       # and not what was wrong with the program
+        for said, why in zip(heard[1:], ("there is no function guess()", "AttributeError", "it gave 0 for a plain guess")):
+            self.assertIn(f"It was tried out on a plain guess, and it stopped: {why}", said)
+
+    def test_functions_that_were_asked_for_need_no_plain_guess(self):
+        self.assertEqual(G.baseline(self.bare(), "def measure():\n    return f(2)", True), (None, None))
+        self.assertEqual(G.baseline(self.bare(), "def measure():\n    return 1.0")[1], "there is no function guess()")
+
+    def test_why_there_is_no_reading_is_said(self):
+        self.finished(RIGHT)
+        for body, why in (("1 / 0", "ZeroDivisionError"), ("float('nan')", "nan instead of a number"), ("-3.0", "cannot be below 0")):
+            value, error = G.reading(self.room, {"source": f"def measure():\n    return {body}"})
+            self.assertIsNone(value)
+            self.assertIn(why, error)
+
+
+    def test_two_versions_are_held_against_each_other_column_by_column(self):
+        other = self.room.parent / "2"
+        shutil.copytree(self.room, other, symlinks=True)
+        first, self.room = self.room, other
+        self.finished(HALF)
+        self.room = first
+        self.finished(RIGHT)
+        said = G.agreement(first, other, ["fit.csv", "answer.json", "picture.png"])
+        self.assertIsNone(said["fit.csv: x"])
+        self.assertEqual(said["answer.json: stiffness"], "typically 0.5 apart, where the values are around 2.25")
+        self.assertEqual(set(G.agreement(first, first, ["fit.csv", "answer.json"]).values()), {None})
+        self.assertFalse((first / "beside").exists())
+
+
+class Treating(base.Talk):
+    """A whole piece of work whose results are measured."""
+
+    def speak(self, **says):
+        super().speak(**{**({} if hasattr(self, "voice") else {"plan": works.PLANNED, "write": works.writer(works.program()), "review": works.judged(), "report": "The spring has a stiffness of 2.5.", "measure": GOOD}), **says})
+
+    def work(self, wait=110, **more):
+        return self.mind.ask(works.BRIEF, wait=wait, files=(("spring.csv", works.ROWS.encode()),), **more)
+
+    def stiffness(self, view):
+        return json.loads(self.mind.thinking.piece(view["id"], "answer.json").read_text())["stiffness"]
+
+    def told(self, part):
+        return [t for p, t, _ in self.voice.heard if p == part]
+
+    def test_the_target_is_settled_before_there_are_results_and_stands_in_the_state(self):
+        view = self.work()
+        ways = [s["how"] for s in view["steps"]]
+        self.assertLess(ways.index("target"), ways.index("version"))
+        self.assertIn("a measure that was settled before there were any results: Measured is how far the fitted forces lie from the measured ones.", view["success"]["judged by"])
+        self.assertIn("With results spoiled on purpose it reads", [s.get("result") for s in view["steps"] if s["how"] == "target"][-1])
+
+    def test_the_writer_hears_the_reading_and_goes_on_until_it_is_low(self):
+        self.speak(write=works.writer(WRONG, HALF, RIGHT))
+        view = self.work()
+        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
+        heard = "\n".join(self.told("write"))
+        self.assertRegex(heard, r"1 is what a plain guess gets\. Now it reads 1\.\d+\.")
+        self.assertRegex(heard, r"Now it reads 0\.4\d*, and 1\.\d+ before this change\.")
+
+    def test_a_line_that_cannot_be_read_is_mended_without_writing_the_program_again(self):
+        line = 'print("stiffness", k)'
+        self.speak(write=works.writer(RIGHT.replace(line, line[:-1])), stitch=f"```python\n{line}\n```")
+        view = self.work()
+        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
+        self.assertEqual(len(self.told("stitch")), 1)
+        self.assertFalse(any("It stopped" in t for t in self.told("write")))
+
+    def test_a_program_that_nobody_can_read_is_replaced_and_not_kept(self):
+        """It once stayed where it was, with every correction behind it, so that none of them could ever run."""
+        line = 'print("stiffness", k)'
+        self.speak(write=works.writer(RIGHT.replace(line, line[:-1]), unreadable=RIGHT), stitch="```python\nprint(\n```")
+        view = self.work()
+        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
+        self.assertEqual(sum("Python cannot read that program: SyntaxError: '(' was never closed" in t[-400:] for t in self.told("write")), 1)
+
+    def test_a_perfect_reading_needs_no_second_opinion(self):
+        view = self.work()
+        self.assertEqual([(f["what"], bool(f["body"].get("plain"))) for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"], [("the plainest way that came to mind", True), (None, False)])
+
+    def test_the_plain_guess_is_handed_over_if_nothing_reads_better(self):
+        """The usual treatment is what a new one has to be better than. Here the plain guess is nearly right, and two programs are far off."""
+        near = GOOD.replace("force=seen.force.mean()", "force=2.0 * seen.x").replace('{"stiffness": 1.0}', '{"stiffness": 2.0}')
+        self.speak(measure=near, write=works.writer(WRONG))
+        view = self.work()
+        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.0))
+        self.assertEqual(view["basis"]["doubts"][0], "Nothing that I tried was better than the plainest way that came to mind, so the files come from that one.")
+        self.assertLess(view["confidence"], 0.2)
+        self.assertTrue(all("force=2.0 * seen.x" in t and "Do better than that." in t for t in self.told("write")))
+        self.assertIn("guess()", self.mind.thinking.piece(view["id"], "analysis.py").read_text())
+
+    def test_a_better_program_takes_its_place_and_an_unfinished_one_does_as_well(self):
+        """A guess of nothing but averages is complete, and real work with a gap in it is still worth more."""
+        some = [{"id": i, "seq": i, "status": "found", "body": {"ok": True, "lacking": lacking, "reading": reading, "plain": i == 0}} for i, (lacking, reading) in enumerate((([], 1.0), (["fit.csv is missing"], None), ([], 0.7), ([], 1.2)))]
+        best = lambda *n: J.Projects.best([some[i] for i in n])["id"]
+        self.assertEqual([best(0), best(0, 1), best(0, 2), best(0, 3), best(0, 1, 3), best(0, 2, 3)], [0, 1, 2, 0, 0, 2])
+
+    def test_what_makes_the_reading_worse_is_taken_back(self):
+        self.speak(write=works.writer(RIGHT, WRONG))
+        view = self.work()
+        self.assertEqual(self.stiffness(view), 2.5)
+        self.assertTrue(any("so that version is put back" in t for t in self.told("write")))
+
+    def test_who_wants_to_stop_early_is_asked_for_one_more_change(self):
+        self.speak(write=works.writer(HALF, titrate=RIGHT))
+        view = self.work()
+        self.assertEqual(self.stiffness(view), 2.5)
+        self.assertTrue(any("There is time left, and the measure still reads 0.4" in t for t in self.told("write")))
+
+    def test_a_blind_instrument_is_sent_back_and_then_laid_aside(self):
+        self.speak(measure=BLIND)
+        view = self.work()
+        self.assertEqual(view["status"], "delivered")
+        asked = [t for t in self.told("measure") if "it should have given clearly more" in t]
+        self.assertEqual(len(asked), G.MEND)
+        self.assertIn("The measure that was tried could not be trusted: it does not notice when the results are spoiled.", [s.get("result") for s in view["steps"] if s["how"] == "target"][-1])
+
+    def test_an_instrument_that_was_laid_aside_is_not_used_again(self):
+        """Neither for the second version nor for choosing between the two."""
+        self.speak(measure=BLIND, write=works.writer(HALF, RIGHT))
+        view = self.work()
+        after = [t for t in self.told("write") if "Do it by another method" in t]
+        self.assertTrue(after)
+        self.assertFalse([t for t in after if "Now it reads" in t])
+        self.assertEqual([f["body"].get("reading") for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"], [None, None, None])
+
+    def test_what_cannot_be_tried_out_is_not_trusted(self):
+        self.assertIn("no file of results", G.blind(0.3, {}))
+
+    def test_a_second_way_is_tried_and_the_better_reading_wins(self):
+        self.speak(write=lambda told, stop=None: (RIGHT if "Do it by another method" in told else HALF) if not any(x in told for x in works.TURNS.values()) else "FINISHED")
+        view = self.work()
+        self.assertEqual(self.stiffness(view), 2.5)
+        other = next(t for t in self.told("write") if "Do it by another method" in t)
+        self.assertRegex(other, r"Its results read 0\.4\d*, where 0 would be perfect")
+
+    def test_where_two_methods_differ_the_reader_and_the_person_hear_it(self):
+        self.speak(measure="NONE\nNothing.", write=lambda told, stop=None: (HALF if "Do it by another method" in told else RIGHT) if not any(x in told for x in works.TURNS.values()) else "FINISHED")
+        view = self.work()
+        self.assertIn("agreement", [s["how"] for s in view["steps"]])
+        self.assertIn("answer.json: stiffness (typically 0.5 apart, where the values are around 2.25)", self.told("review")[0])
+        self.assertIn("I did the work a second time by another method. They say the same about: fit.csv: x.", view["basis"]["method"])
+        self.assertTrue(any(d.startswith("Another method gave something else for") for d in view["basis"]["doubts"]))
+
+    def test_two_methods_that_agree_make_eic_surer(self):
+        """A version alone, two that differ, and two that agree."""
+        sure = []
+        for first, second in ((RIGHT, HALF), (RIGHT, RIGHT)):
+            self.speak(measure="NONE\nNothing.", write=lambda told, stop=None: (second if "Do it by another method" in told else first) if not any(x in told for x in works.TURNS.values()) else "FINISHED")
+            view = self.mind.ask(f"{works.BRIEF} This is attempt {len(sure)}.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
+            sure.append(view["confidence"])
+        self.assertLess(sure[0], sure[1])
+        self.assertIn("another method agrees", view["basis"]["ground"])
+
+    def test_without_a_measure_the_work_is_judged_as_before(self):
+        self.speak(measure="NONE\nThese data hold nothing to measure by.")
+        view = self.work()
+        self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.5))
+        self.assertEqual([s.get("result") for s in view["steps"] if s["how"] == "target"], ["These data hold nothing to measure by."])
+
+
+if __name__ == "__main__":
+    unittest.main()

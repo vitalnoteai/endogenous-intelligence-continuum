@@ -1,6 +1,7 @@
 """Loopback-only interface to the workspace registry for a single user."""
 from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Thread
 
 from anyio import to_thread
 from fastapi import FastAPI, HTTPException, Request
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 async def many_may_wait(_):
     """A call for an answer spends its time waiting. Many may do so at once without holding up a stop, a report or an answer that is ready."""
     to_thread.current_default_thread_limiter().total_tokens = OPEN_CALLS
+    Thread(target=pathway.resume, daemon=True, name="eic-resume").start()
     yield
 
 

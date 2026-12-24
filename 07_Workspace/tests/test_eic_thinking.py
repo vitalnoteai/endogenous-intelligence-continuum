@@ -19,11 +19,12 @@ import numpy as np
 
 from bridge.eic import experience, model as M, pathway, sources as Q, thinking, thoughts as T, worlds as W
 from bridge.eic.mind import Mind
+from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
 PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
-         "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
+         "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
 
@@ -114,6 +115,12 @@ class Talk(unittest.TestCase):
 
     def trail(self, view, how):
         return [s for s in view["steps"] if s["how"] == how]
+
+    def settle(self, enough, seconds=10):
+        end = time.monotonic() + seconds
+        while not enough() and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertTrue(enough())
 
 
 class Weighing(unittest.TestCase):
@@ -472,6 +479,22 @@ class Correction(Talk):
             self.assertLess(time.monotonic() - began, thinking.LATE + 2)
             self.assertLess(view["confidence"], thinking.SURE)
 
+    def test_what_was_told_about_exactly_this_request_is_the_answer_when_it_comes_again(self):
+        """A long story is no example of anything else, but asked once more it is the same story. "Make it shorter" is another matter each time, and so is a request for a text."""
+        long = "A 72-year-old woman was admitted for surgery. " + "Her history was unremarkable, and she took no medicines at home. " * 12 + "What is her free water deficit?"
+        other = "Paramedics brought in a man of 48 after a fall in his workshop. " + "He was awake, his pupils were equal and he remembered everything. " * 12 + "What is his free water deficit?"
+        self.speak(understand=lambda told: meant(follows=True) if "deficit" in told else meant(kind="text", follows="shorter" in told), answer=lambda told: "0.9 kg\nRESULT: 0.9 kg" if "deficit" in told else "Done.\nRESULT: none", opinion="RESULT: 0.9 kg")
+        self.ask(other)
+        for text, told, again in ((long, (False, "0.79714"), "0.79714"), ("Make it shorter.", (True,), None), ("Write a line about rain.", (True,), None)):
+            with self.subTest(text[:20]):
+                self.mind.report(self.ask(text)["id"], *told)
+                view = self.ask(text)
+                self.assertEqual((view["basis"] or {}).get("standing") == "told", again is not None)
+                if again:
+                    self.assertEqual((view["answer"], view["note"], self.mind.state.count("evidence")), (again, "You gave this answer yourself, when you reported what was right.", 0))
+        view = self.ask(long + " ")
+        self.assertNotEqual((view["basis"] or {}).get("standing"), "told")
+
     def test_a_remark_in_plain_words_reaches_the_next_try(self):
         self.speak(understand=meant(kind="text"), answer=lambda told: "Dear Anna, welcome.\nRESULT: none" if "You forgot her name" in told else "Welcome.\nRESULT: none")
         first = self.ask("Write a greeting for Anna.")
@@ -489,16 +512,44 @@ class Correction(Talk):
         self.assertTrue(any("Look at the unit before calculating with a weight." in told for _, told, _ in self.voice.heard))
 
 
-    def settle(self, enough, seconds=10):
-        end = time.monotonic() + seconds
-        while not enough() and time.monotonic() < end:
-            time.sleep(0.05)
-        self.assertTrue(enough())
+    def test_whoever_asks_comes_first_and_the_mistake_is_thought_over_afterwards(self):
+        """A lesson is worth nothing to somebody who waits for something else meanwhile. So thinking over a mistake stops when they come in, and goes on once they have their answer."""
+        begun, stopped, waited = Event(), Event(), []
+        def reflect(told, stop):
+            begun.set()
+            if not waited:
+                waited.append(stop.wait(15))
+                stopped.set()
+                raise M.Cut("no longer needed")
+            return {"why": "It was a guess.", "lesson": "Look at the map."}
+        self.speak(understand=meant(), answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon", reflect=reflect)
+        self.mind.report(self.ask("Which town lies on the river?")["id"], False, "Paris")
+        self.assertTrue(begun.wait(10))
+        self.assertEqual(self.ask("How many legs do three spiders and two ants have together, all counted?")["answer"], "Lyon")
+        self.assertEqual((waited, stopped.is_set()), ([True], True))
+        self.settle(lambda: self.mind.state.count("insight", "text='Look at the map.'"))
+
+    def test_a_mistake_is_thought_over_beside_a_request_of_its_kind(self):
+        begun, go, waited = Event(), Event(), []
+        def reflect(told, stop):
+            begun.set()
+            waited.append(go.wait(15) and not stop.is_set())
+            return {"why": "It was a guess.", "lesson": "Look at the map."}
+        def answer(told):
+            go.set()
+            return "Lyon\nRESULT: Lyon"
+        self.speak(understand=meant(), answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon", reflect=reflect)
+        self.mind.report(self.ask("Which town lies on river 12?")["id"], False, "Paris")
+        self.assertTrue(begun.wait(10))
+        self.speak(answer=answer)
+        self.ask("Which town lies on river 14?")
+        self.settle(lambda: waited)
+        self.assertEqual(waited[0], True)
 
     @staticmethod
     def rests_on(told):
         """The two values of whichever patient the request is about."""
-        sodium, sugar = next(pair for pair in ((116, 1010), (149, 380), (128, 455), (125, 390)) if str(pair[1]) in told.split("<request>")[-1].split("</request>")[0])
+        sodium, sugar = next(pair for pair in ((116, 1010), (149, 380), (128, 455), (125, 390), (131, 610)) if str(pair[1]) in told.split("<request>")[-1].split("</request>")[0])
         return {"knows": "Something is added for the sugar.", "values": [{"name": "Na", "what": "sodium in mmol/l", "value": sodium}, {"name": "glucose", "what": "blood sugar in mg/dl", "value": sugar}]}
 
     def test_a_wrong_number_is_looked_into_by_experiment(self):
@@ -538,8 +589,63 @@ class Correction(Talk):
         tool = self.mind.state.find("tool", "kind IS NULL")[0]
         self.assertIn("return Na + 0.024 * (glucose - 100)", tool["source"])
         self.assertIn("glucose: blood sugar in mg/dl", tool["body"]["said"])
-        self.assertIn("Na + 0.024 * (glucose - 100), with Na: sodium in mmol/l; glucose: blood sugar in mg/dl. A program found this by calculating backwards from what turned out to be right, and it gives the right answer in 3 of 3 cases", self.mind.state.find("insight", "status='qualified'")[0]["text"])
+        self.assertIn("Na + 0.024 * (glucose - 100), with Na: sodium in mmol/l; glucose: blood sugar in mg/dl. A program found this by calculating backwards from what turned out to be right, and it gives the right answer in 3 of 3 cases. These had Na ", self.mind.state.find("insight", "status='qualified'")[0]["text"])
         self.assertIn("131.96", self.ask("The ambulance brings a girl of nine who has lost weight and drinks from the tap all day. Her sodium is 125, her sugar 390. The corrected value?")["answer"])
+
+    def test_the_charts_of_all_patients_are_laid_out_before_anybody_explains(self):
+        """Three mistakes are waiting. Each alone would have to be explained by somebody, and side by side a program sees what they have in common."""
+        go = Event()
+        self.at_the_bedside(values=lambda told, stop: self.rests_on(told) if go.wait(15) else {})
+        asked = [(self.ask(text)["id"], right) for text, right in (("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?", "137.84"), ("An old farmer was found asleep in the barn. The laboratory says glucose 380 and Na 149. Please give the corrected value.", "155.72"),
+                                                                   ("Sugar 455 and sodium 128 in a man of forty who drinks a lot. What is the corrected value?", "136.52"))]
+        for rid, right in asked:
+            self.mind.report(rid, False, right)
+        go.set()
+        self.settle(lambda: self.mind.state.count("tool", "kind IS NULL AND status='qualified'") and not self.mind.state.count("insight", "status='to think over'"))
+        self.assertEqual([p for p, _, _ in self.voice.heard if p in ("values", "explain", "reflect")], ["values"] * 3)
+        self.assertEqual(sorted(n["status"] for n in self.mind.state.find("insight")), ["explained", "explained", "qualified"])      # one lesson and one tool, not three
+        self.assertEqual(self.mind.state.count("tool", "kind IS NULL"), 1)
+
+    def test_a_tested_tool_for_just_this_saves_the_work_up(self):
+        """What is asked and how to go about it is known, so only the values of this patient have to be read. As long as the tool has not passed its tests, there is no shortcut."""
+        self.at_the_bedside(rule="```python\ndef follow(text):\n    return None\n```")
+        for text, right in (("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?", "137.84"), ("Mr Brown came in sleepy, sodium 149, sugar 380. What is his corrected sodium?", "155.72"), ("Mrs Clark came in shaking, sodium 128, sugar 455. What is her corrected sodium?", "136.52")):
+            before = self.voice.count("understand")
+            self.mind.report(self.ask(text)["id"], False, right)
+            self.assertEqual(self.voice.count("understand"), before + 1)
+        self.settle(lambda: self.mind.state.count("tool", "kind IS NULL AND status='qualified'"))
+        self.voice.heard.clear()
+        view = self.ask("Mr Dunn came in thirsty, sodium 125, sugar 390. What is his corrected sodium?")
+        self.assertIn("131.96", view["answer"])
+        self.assertEqual([p for p, _, _ in self.voice.heard if p in ("understand", "program", "opinion")], [])
+        self.assertEqual(view["meaning"]["asks"], "What is his corrected sodium?")
+        self.mind.report(view["id"], False, "140.26")       # wrong for once. It still holds for the others, so the tool is kept, but it has to earn its standing again and there is no shortcut any more
+        self.assertEqual([(t["status"], t["passed"], t["tested"]) for t in self.mind.state.find("tool", "kind IS NULL")], [("in training", 3, 4)])
+        self.settle(lambda: not self.mind.state.count("insight", "status='to think over'"))
+        self.voice.heard.clear()
+        self.ask("Mrs Eady came in weak, sodium 131, sugar 610. What is her corrected sodium?")
+        self.assertEqual(self.voice.count("understand"), 1)
+        self.assertEqual([experience.standing(*x) for x in ((1, 0), (2, 0), (2, 1), (3, 1), (6, 1), (4, 2), (9, 2), (10, 2))],
+                         ["in training", "qualified", "withdrawn", "in training", "qualified", "withdrawn", "in training", "qualified"])
+
+    def test_one_case_that_does_not_fit_is_named_and_not_hidden(self):
+        """Three patients follow a calculation and one does not. The lesson says so, and the tool made of it is not yet trusted on its own."""
+        self.at_the_bedside()
+        for text, right in (("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?", "137.84"), ("Mr Brown came in sleepy, sodium 149, sugar 380. What is his corrected sodium?", "155.72"),
+                            ("Mrs Clark came in shaking, sodium 128, sugar 455. What is her corrected sodium?", "121.3"), ("Mr Dunn came in thirsty, sodium 125, sugar 390. What is his corrected sodium?", "131.96")):
+            self.mind.report(self.ask(text)["id"], False, right)
+            self.settle(lambda: not self.mind.state.count("insight", "status='to think over'"))
+        self.assertIn("it gives the right answer in 3 of 4 cases. It does not fit where Na was 128, glucose was 455 and 121.3 was right", self.mind.state.find("insight", "status='qualified'")[0]["text"])
+        self.assertEqual([(t["status"], t["passed"], t["tested"]) for t in self.mind.state.find("tool", "kind IS NULL")], [("in training", 3, 4)])
+
+    def test_a_value_that_was_read_wrongly_is_found_out(self):
+        """The calculation is known, and it does not give what was right. Before anybody doubts it, a program sees whether another number of the request would have given it."""
+        self.at_the_bedside(values=lambda told: {**self.rests_on(told), "values": [{**v, "value": 133 if v["value"] == 131 else v["value"]} for v in self.rests_on(told)["values"]]}, reflect=lambda told: {"why": "x", "lesson": "Take the latest value." if "is 131, which stands in the request, and not 133" in told else "?"})
+        for text, right in (("Mrs Abel came in confused, sodium 116, sugar 1010. What is her corrected sodium?", "137.84"), ("Mr Brown came in sleepy, sodium 149, sugar 380. What is his corrected sodium?", "155.72"), ("Mrs Clark came in shaking, sodium 128, sugar 455. What is her corrected sodium?", "136.52"),
+                            ("Mrs Eady came in weak, sodium 133 last week and 131 today, sugar 610, age 64. What is her corrected sodium?", "143.24")):
+            self.mind.report(self.ask(text)["id"], False, right)
+            self.settle(lambda: not self.mind.state.count("insight", "status='to think over'"))
+        self.assertEqual(self.mind.state.find("insight", order="seq DESC")[0]["text"], "Take the latest value.")
 
     def test_what_somebody_knew_before_leads_to_the_calculation(self):
         """One outcome with five digits fits a dozen short calculations. The program lays them out, and whoever knows about the matter sees which one is meant."""
@@ -643,6 +749,27 @@ class Tools(Talk):
         self.assertEqual([(t["status"], t["passed"], t["tested"]) for t in made], [("qualified", 2, 2)])
         self.assertEqual({c["request"] for c in made[0]["body"]["cases"] if c.get("passed")}, {"What is 3 times 4?", "What is 5 times 6?"})
 
+    def test_no_rule_is_looked_for_where_eic_gets_it_right_anyway(self):
+        """While nobody waits, EIC looks for the rule behind requests that keep coming. What it has mastered needs none, and a mistake says that it has not."""
+        product = lambda told: "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:]))
+        self.speak(understand=meant(), answer=product, opinion=product, rule="```python\ndef follow(text):\n    return None\n```")
+        for a, b in ((3, 4), (5, 6), (7, 8), (12, 9)):
+            self.mind.report(self.ask(f"What is {a} times {b}?")["id"], True)
+        time.sleep(1.5)
+        self.assertEqual(self.voice.count("rule"), 0)
+        self.mind.report(self.ask("What is 9 times 11?")["id"], False, "98")
+        self.settle(lambda: self.voice.count("rule"))
+
+    def test_an_answer_that_was_accepted_is_no_proof_against_a_more_exact_one(self):
+        """Somebody called 10000 right for 100 times 101. A tool that says 10100 is not given up for that."""
+        self.speak(understand=meant(), answer="10000\nRESULT: 10000", opinion="RESULT: 10000")
+        rid = self.ask("What is 100 times 101?")["id"]
+        self.mind.report(rid, True)
+        fill = lambda told: json.dumps(dict(zip(("first", "second"), map(int, re.findall(r"What is (\d+) times (\d+)", told)[-1]))))
+        _, made = self.solve(self.GOOD, confirm=True, fill=fill, opinion="RESULT: unknown", answer=lambda told: "42\nRESULT: 42" if re.search("(settled|likeliest is)[: ]+42", told) else "I do not know.\nRESULT: unknown")
+        self.assertEqual([(t["status"], t["passed"]) for t in made], [("qualified", 2)])
+        self.assertEqual([(c["passed"], c["result"]) for c in made[0]["body"]["cases"] if c.get("of") == rid], [(None, "10100")])
+
     def test_a_tool_for_this_kind_of_request_is_used_at_once(self):
         """Nobody has to think of it: neither the first look, which names no way here, nor a person."""
         self.solve(self.GOOD)
@@ -728,6 +855,29 @@ class Harm(Talk):
             view = self.ask(f"Which moves leave {4 + harm} litres in a jug before the bomb goes off?")
             self.assertEqual(view["meaning"]["harm"], harm)
             self.assertEqual(any(s["how"].startswith("look up") for s in view["need"]["steps"]), harm)
+
+
+class Stitching(unittest.TestCase):
+    """A program that cannot be read because of a line or two gets these lines written again, and nothing else."""
+    source = "import math\n\ndef area(r):\n    x = math.pi * (r ** 2\n    return x\n\ndef main():\n    for r in (1, 2):\n        print('area', area(r)\n    print('done')\n"
+
+    def mend(self, *replies, source=None):
+        voice = Voice(stitch=list(replies))
+        return T.stitched(voice, source or self.source, None), [told for _, told, _ in voice.heard]
+
+    def test_one_line_after_the_other_is_closed(self):
+        out, told = self.mend("```python\nx = math.pi * (r ** 2)\nreturn x\n```", "```python\n        print('area', area(r))\n    print('done')\n```")
+        self.assertEqual(out, self.source.replace("(r ** 2\n", "(r ** 2)\n").replace("area(r)\n", "area(r))\n"))
+        self.assertEqual(len(told), 2)
+        self.assertIn("```python\nx = math.pi * (r ** 2\nreturn x\n```\nIt says: invalid syntax, at `return x`", told[0])
+        self.assertIn("```python\nprint('area', area(r)\n```\nIt says: '(' was never closed", told[1])
+
+    def test_what_cannot_be_closed_is_left_to_whoever_wrote_it(self):
+        out, told = self.mend("```python\nx = (\n```")
+        self.assertEqual((out, len(told)), (self.source, 3))
+
+    def test_nobody_is_asked_about_a_program_that_can_be_read(self):
+        self.assertEqual(self.mend("```python\npass\n```", source="x = 1"), ("x = 1", []))
 
 
 class Ordering(unittest.TestCase):
@@ -954,6 +1104,23 @@ class Restart(Talk):
         self.mind = Mind(self.project, crew=self.crew)
         self.mind.start()
         self.assertEqual(self.mind.follow(rid, 20)["answer"], "Paris")
+
+
+    def test_unfinished_thinking_goes_on_by_itself_when_eic_is_started_again(self):
+        """Nobody asks for anything and nobody opens a page."""
+        self.speak(understand=meant(), answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon", reflect=lambda told, stop: stop.wait(30) and (_ for _ in ()).throw(M.Cut("stopped")))
+        self.assertNotIn(self.project, unfinished())
+        self.mind.report(self.ask("Which town lies on the river?")["id"], False, "Paris")
+        self.mind.close()
+        self.assertIn(self.project, unfinished())
+        self.speak(reflect={"why": "It was a guess.", "lesson": "Look at the map."})
+        with patch.dict(pathway._minds, clear=True), patch.object(pathway, "_crew", [self.crew]):
+            pathway.resume()
+            self.mind = pathway.mind(self.project)
+            self.settle(lambda: self.mind.state.count("insight", "text='Look at the map.'"))
+            for m in pathway._minds.values():
+                m.close()
+        self.assertNotIn(self.project, unfinished())
 
 
 class Control(Talk):

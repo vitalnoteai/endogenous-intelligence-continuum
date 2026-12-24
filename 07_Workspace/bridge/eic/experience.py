@@ -13,8 +13,6 @@ from collections import Counter
 from keyword import iskeyword
 from math import exp, log
 
-import numpy as np
-
 from . import backwards as B, program as P, sources as Q, thoughts as T
 from .understand import words
 
@@ -22,6 +20,7 @@ TRIES = 4                           # programs written for one state of the evid
 PASSES = 2                          # requests it was not made from that a tool has to solve before it stands on its own
 DRILLS = 3                          # requests EIC makes up for a tool in training. After that it waits for real ones
 SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
+SLACK = 0.05                        # how far from an answer that a person accepted another number may lie without contradicting it
 STORY = 600                         # letters from which on two requests may be alike for the story around them and not for what is asked
 NEAR = 0.3                          # share of its rare words that a request must have in common with an earlier one to be reminded of it
 
@@ -41,7 +40,7 @@ lesson: what to do next time, in one or two sentences. If a program has shown ho
 
 VALUES = """Your part: say what people use for exactly this, and write down the values that it rests on. The <answer> turned out wrong, so think of other ways as well. Reply in JSON:
 knows: which formula, rule or definition people use for exactly what is asked, in one to three short sentences and with its constants. If there are several versions, name them all with their constants
-values: the numbers from the request that it rests on, the most important first, and nothing that has nothing to do with it. One to six, each with
+values: the numbers from the request that it rests on, the most important first, and nothing that has nothing to do with it. If people work it out in another way for one group than for others, such as for women, say as well whether this case belongs to that group. One to seven, each with
   name: a short name such as heart_rate
   what: what it is and in which unit, in at most ten words
   value: the number itself. For something that is there or is not there 1 or 0{used}"""
@@ -68,7 +67,8 @@ NONE_OF_THEM = """None of them gives {right}:
 {gave}
 Which comes nearest, and what accounts for the rest? Reply in the same JSON form with other ways that have not been tried yet."""
 
-LAW = """{asks}: {formula}, with {names}. A program found this by calculating backwards from what turned out to be right, and it gives the right answer in {n} of {n} cases."""
+LAW = """{asks}: {formula}, with {names}. A program found this by calculating backwards from what turned out to be right, and it gives the right answer in {right} of {n} cases.{but} These had {span}, so be less sure of it where this is different."""
+BUT = """ It does not fit where {values} and {right} was right: either a value was read wrongly there, or something else holds for such a case."""
 
 
 def agrees(got, right):
@@ -136,32 +136,53 @@ def as_tool(asks, formula, names):
     return {"name": made[0], "fields": made[1], "about": made[2], "said": made[3], "source": source.replace("\\", "")} if made else None
 
 
-def fudged(formula, held):
-    """Does a constant stand in a formula that was only made to fit? A round number has few digits, and one with many stands in the request or in a source."""
-    return any(isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and B.digits(n.value) > 3 and f"{n.value:g}" not in held for n in ast.walk(ast.parse(formula, mode="eval")))
+def fudged(formula, held, values):
+    """Was a formula only made to fit? A round number has few digits, and one with many stands in the request or in a source. Whoever writes the numbers of this one case into it in place of their names has explained nothing."""
+    parts = list(ast.walk(ast.parse(formula, mode="eval")))
+    return not any(isinstance(n, ast.Name) and n.id in values for n in parts) or any(isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and B.digits(n.value) > 3 and f"{n.value:g}" not in held for n in parts)
 
 
-def explained(model, request, answer, right, how, stop, source="", read="", before=()):
-    """How a right answer comes about: {"values", "names"} and, if it was found, {"idea", "program", "value", "formula", "bits"}.
+def standing(passed, failed):
+    """What a tool may do. Two passes let it stand on its own. After a failure it has to earn that again with more of them, and one that fails nearly half as often as it passes is given up."""
+    return "withdrawn" if failed and passed <= 2 * failed else "qualified" if passed >= PASSES * (1 + 2 * failed) else "in training"
 
-    First a program calculates backwards from all right answers of this kind that are known. If that proves nothing, the model says what it knows, and the program tries it out. A program decides, since whoever hears a result afterwards always finds a reason for it.
+
+def failures(tool):
+    return sum(c["passed"] is False for c in tool["body"]["cases"])
+
+
+def line(most):
+    return {"type": "string", "maxLength": most}
+
+
+def told_wrong(answer, how, source):
+    """The answer that was wrong, and how it was come by."""
+    return T.tag("answer", T.shown(answer, 600 if source else 2000)), f"It came from this program:\n```python\n{source}\n```" if source and len(source) < 2500 else f"How it was come by:\n{how}"
+
+
+def laid_out(model, request, answer, how, stop, source="", read="", before=()):
+    """The values that a right answer rests on, and what is known about it: {"values", "names", "knows"}. Whoever writes this has only heard that the answer was wrong, so nothing in it is bent to fit the right one.
     source: the program that gave the wrong answer. read: what a reference work says about what was asked. before: [(names, values, right)] of earlier requests of this kind."""
-    line = lambda most: {"type": "string", "maxLength": most}
-    came = f"It came from this program:\n```python\n{source}\n```" if source and len(source) < 2500 else f"How it was come by:\n{how}"
-    wrong, used = T.tag("answer", T.shown(answer, 600 if source else 2000)), {n: f"{what} ({values.get(n):g})" for names, values, _ in before for n, what in names.items() if n in values}
+    (wrong, came), used = told_wrong(answer, how, source), {n: f"{what} ({values.get(n):g})" for names, values, _ in before for n, what in names.items() if n in values}
     out = model.say(T.talk(request, VALUES.format(used=USED.format(names="\n".join(f"- {n}: {x}" for n, x in used.items())) if used else ""), read, wrong, came),
-                    T.shape(knows=line(420), values={"type": "array", "minItems": 1, "maxItems": 6, "items": T.shape(name={"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,29}$"}, what=line(80), value={"type": "number"})}), 560, 0.1, stop)
-    knows = T.shown(out.get("knows") or "", 420)
+                    T.shape(knows=line(420), values={"type": "array", "minItems": 1, "maxItems": 7, "items": T.shape(name={"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,29}$"}, what=line(80), value={"type": "number"})}), 560, 0.1, stop)
     given = {v["name"]: v for v in out.get("values") or () if not iskeyword(v["name"]) and v["name"] not in B.KNOWN and v["name"] != "c"}
-    values, names = {n: v["value"] for n, v in given.items()}, {n: " ".join(v["what"].split()) for n, v in given.items()}
-    cases = [*((v, r) for _, v, r in before), (values, right)]
-    held, goal, says = {"values": values, "names": names}, B.written(right), B.named(f"{knows} {read}")         # none of this was written by somebody who knew the right answer
+    return {"values": {n: v["value"] for n, v in given.items()}, "names": {n: " ".join(v["what"].split()) for n, v in given.items()}, "knows": T.shown(out.get("knows") or "", 420)}
+
+
+def explained(model, request, held, answer, right, how, stop, source="", read="", before=()):
+    """How a right answer comes about: {"idea", "program", "value", "formula", "bits"}, or {} if that was not found. held: the values that it rests on.
+
+    First a program calculates backwards from all right answers of this kind that are known. If that proves nothing, the model says what it knows, and the program tries it out. A program decides, since whoever hears a result afterwards always finds a reason for it."""
+    values, names, knows = held["values"], held["names"], held.get("knows") or ""
+    cases, (wrong, came) = [*((v, r) for _, v, r in before), (values, right)], told_wrong(answer, how, source)
+    goal, says = B.written(right), B.named(f"{knows} {read}")           # none of this was written by somebody who knew the right answer
     if not values or goal is None:
-        return held
-    short = [(b, f) for b, f in B.best(cases, 12, stop, says) if B.worth(f, cases[-1:])[0] > -np.inf]
+        return {}
+    short = [(b, f) for b, f in B.best(cases, 12, stop, says) if B.fits(f, *cases[-1])]
     if len(cases) == 1:                             # one outcome proves nothing. What rests on all the values that matter comes first
         short.sort(key=lambda x: -sum(bool(re.search(rf"(?<!\w){n}(?!\w)", x[1])) for n in names))
-    made = lambda formula, idea, bits: {**held, "idea": T.shown(f"{idea}: {formula}", 300), "formula": formula, "program": as_program(formula, values), "value": B.worth(formula, cases[-1:])[1], "bits": round(max(bits, -99.0), 1)}
+    made = lambda formula, idea, bits: {"idea": T.shown(f"{idea}: {formula}", 300), "formula": formula, "program": as_program(formula, values), "value": B.worth(formula, cases[-1:])[1], "bits": round(max(bits, -99.0), 1)}
     if len(cases) > 1 and short and short[0][0] >= B.PROVED:
         return made(short[0][1], f"Calculated backwards from {len(cases)} right answer{'s' * (len(cases) > 1)}", short[0][0])
     form = T.shape(pick={"type": "integer", "enum": list(range(len(short) + 1))}, ways={"type": "array", "minItems": 1, "maxItems": 5, "items": T.shape(does=line(120), formula=line(160))})
@@ -177,11 +198,17 @@ def explained(model, request, answer, right, how, stop, source="", read="", befo
             ways.append((T.shown(knows, 160), short[out["pick"] - 1][1]))
         for does, formula in ways:
             value = B.worth(formula, cases[-1:])[1]
-            if isinstance(value, float) and T.alike(T.brief(value), right) and not fudged(formula, free):
+            if isinstance(value, float) and B.fits(formula, values, right) and not fudged(formula, free, values):
                 return made(formula, does, B.worth(formula, cases, says)[0])
             seen[formula] = f"{value:.6g}" if isinstance(value, float) else value
         said = [*said[:2], {"role": "assistant", "content": json.dumps(out, ensure_ascii=False)}, {"role": "user", "content": NONE_OF_THEM.format(right=right, gave="\n".join(f"- {x} gives {value}" for x, value in seen.items()))}]
-    return held
+    return {}
+
+
+def spanned(cases):
+    """Between which values the cases lay from which something was learned. What was found on men alone may not hold for women."""
+    known = {n: [v[n] for v in cases if n in v] for n in cases[-1]}
+    return ", ".join(f"{n} {min(x):g} to {max(x):g}" if min(x) < max(x) else f"{n} always {x[0]:g}" for n, x in known.items())
 
 
 def reflect(model, request, answer, right, how, stop, remark=None):
@@ -235,6 +262,8 @@ def try_real(model, tool, request, right, use, stop):
     mine, passed = T.brief(out["value"]), None
     if T.alike(mine, right, T.choices(request["text"])):
         passed = True
+    elif request["status"] == "confirmed" and T.within(mine, right, SLACK):
+        passed = None                       # somebody called EIC's own answer right, and did not say how closely they looked. This is no proof against a result beside it
     else:
         holds = dict(zip(("mine", "right"), T.prove(model, request, [mine, right], stop)["holds"] or (None, None)))
         passed = holds["mine"] if holds["right"] and holds["mine"] is not None else False
@@ -285,6 +314,11 @@ class Experience:
         with self.state.lock:
             return [r[0] for r in self.state.db.execute("SELECT kind FROM evidence WHERE valid=1 AND kind IS NOT NULL GROUP BY kind HAVING count(*)>=3 ORDER BY max(seq) DESC LIMIT ?", (most,))]
 
+    def mastered(self, kid):
+        """Is there nothing left to find out about a kind of request? Its last two outcomes were right, or a tool that was made for it stands on its own."""
+        past = self.state.find("request", "kind=? AND status IN ('confirmed','refuted')", (kid,), "seq DESC", 2)
+        return len(past) == 2 and all(p["status"] == "confirmed" for p in past) or any(t["status"] == "qualified" for t in (self.fitting(past[0]) if past else ()))
+
     def proposals(self, model):
         asked = self.mind.unsolved()
         quiet = self.mind.restless() and not asked and not self.mind.yielding()
@@ -299,7 +333,7 @@ class Experience:
                         yield self.thinking.work("apply rule", r, lambda stop, r=r, rule=rule: P.run(rule["source"], "solve", [(r["text"],)], seconds=15), lambda out, r=r, rule=rule: self.applied(r["id"], rule, out), 0.3, worth=3.0)
                 continue
             held = self.tried(kid)
-            if held["n"] < TRIES and not self.mind.busy("hypothesize", kid) and (left or self.mind.restless()):
+            if held["n"] < TRIES and not self.mind.busy("hypothesize", kid) and (left or self.mind.restless()) and not self.mastered(kid):
                 train, aside = [(e["question"], e["answer"]) for e in rows if not e["withheld"]], [(e["question"], e["answer"]) for e in rows if e["withheld"]]
                 if len(train) >= 2:
                     yield self.thinking.work("hypothesize", {"id": kid}, lambda stop, t=train, a=aside, h=held: write_rule(model, t, a, h["ideas"], stop, h["n"]), lambda out, kid=kid, h=held: self.hypothesized(kid, h, out),
@@ -417,16 +451,18 @@ class Experience:
         return [(p, right) for p in past if p["id"] not in tried and (right := self.result(p))]
 
     def tried_on(self, tid, out, of=None, request=""):
-        """One case more for a tool in training. Enough passes and it stands on its own, one failure and it is given up."""
+        """One case more for a tool in training."""
         with self.state.together():
             t = self.state.get("tool", tid)
             if not t or t["status"] != "in training":
                 return False
-            passed = t["passed"] + (out["passed"] is True)
-            self.state.set("tool", tid, passed=passed, tested=t["tested"] + 1, body={**t["body"], "cases": [*t["body"]["cases"], {"request": T.shown(str(request), 1500), "of": of, "passed": out["passed"], "result": out["result"]}]},
-                           status="withdrawn" if out["passed"] is False else "qualified" if passed >= PASSES else "in training")
+            self.tally(t, {"request": T.shown(str(request), 1500), "of": of, "passed": out["passed"], "result": out["result"]})
             self.state.event("tool tried", t["name"], observed={"passed": out["passed"], "real": bool(of), "why": out.get("why")})
         return bool(out["passed"])
+
+    def tally(self, tool, case, **more):
+        body, passed = {**tool["body"], "cases": [*tool["body"]["cases"], case][-60:]}, tool["passed"] + (case["passed"] is True)
+        self.state.set("tool", tool["id"], passed=passed, tested=tool["tested"] + 1, body=body, status=standing(passed, failures({"body": body})), **more)
 
     def made(self, f, request, out):
         """A new tool begins under supervision: what it says counts for no more than a fresh program, until it has solved enough requests it was not made from."""
@@ -459,8 +495,7 @@ class Experience:
                 right, n = held.get(line["ground"], (0, 0))
                 held[line["ground"]] = (right + good, n + 1)
             if line.get("tool") and (t := self.state.get("tool", line["tool"])):
-                real = {"passed": t["passed"] + 1, "tested": t["tested"] + 1, **({"status": "qualified"} if t["passed"] + 1 >= PASSES else {})} if t["status"] == "in training" else {}
-                self.state.set("tool", t["id"], right=t["right"] + good, wrong=t["wrong"] + (not good), **(real if good else {"status": "withdrawn"}))
+                self.tally(t, {"request": T.shown(request["text"], 1500), "of": request["id"], "passed": bool(good), "result": line["result"]}, right=t["right"] + good, wrong=t["wrong"] + (not good))
         self.state.memo("grounds", grounds)
         self.state.memo("records", records)
         if meaning.get("one") and request["confidence"]:                # the error of the forecast moves all later ones
@@ -493,19 +528,24 @@ class Experience:
         return (4.0 * (0.75 if passed else 0.3) + right) / (4.0 + n)
 
     def orders(self, request):
-        """How requests of this kind have been handled rightly before: at least twice, and not wrongly since. None if there is no such practice."""
+        """How requests of this kind have been handled rightly before: at least twice, and not wrongly since, or with a tool that has since been made for them and has passed its tests. None if there is no such practice."""
         if not request["kind"] or (request["need"] or {}).get("data") is not None or (request["need"] or {}).get("not") or self.same_story(request):
             return None
         past = [p for p in self.state.find("request", "kind=? AND status IN ('confirmed','refuted') AND id!=?", (request["kind"], request["id"]), "seq DESC", 12) if (p["basis"] or {}).get("standing") == "thought out" and (p["meaning"] or {}).get("asks")]
-        run = [p for i, p in enumerate(past) if all(q["status"] == "confirmed" for q in past[:i + 1])]
-        if len(run) < 2 or (run[0]["meaning"] or {}).get("follows") or (run[0]["need"] or {}).get("measurable"):
+        run, fit = [p for i, p in enumerate(past) if all(q["status"] == "confirmed" for q in past[:i + 1])], self.fitting(request)[:1]
+        proven = fit[0] if fit and fit[0]["status"] == "qualified" else None
+        if len(run) < 2 and not proven:
+            return None
+        run = run or past[:1]
+        if not run or (run[0]["meaning"] or {}).get("follows") or (run[0]["need"] or {}).get("measurable"):
             return None
         ways = Counter(line["ground"] for p in run for line in p["basis"].get("lines") or () if line["for"])
-        tools = [f"tool {t['name']}" for t in self.fitting(request)[:1]]
+        tools = [f"tool {t['name']}" for t in fit]
         steps = [{"how": how, "what": "what the request asks for"} for how, was in ((*((t, True) for t in tools), ("compute", ways["program"] and not tools), ("reason", ways["reasoned"]))) if was] or [{"how": "know", "what": "what the request asks for"}]
-        last = run[0]
+        last, right, n = run[0], sum(p["status"] == "confirmed" for p in past), len(past)
+        practice = f"I made a tool for just this. It has been right {proven['passed']} of {proven['passed'] + failures(proven)} times, so I use it." if proven else f"I have been right with {right} of {n} requests like this one, so I go the way that worked."
         return {"meaning": {k: last["meaning"].get(k) for k in ("purpose", "work", "harm", "one", "follows")}, "form": (last["need"] or {}).get("result"), "steps": steps, "criteria": (last["success"] or {}).get("criteria") or [],
-                "judged by": (last["success"] or {}).get("judged by") or [], "right": sum(p["status"] == "confirmed" for p in past), "n": len(past), "from": [p["id"] for p in run]}
+                "judged by": (last["success"] or {}).get("judged by") or [], "practice": practice, "from": [p["id"] for p in run]}
 
     def shown(self, request, known, most=2400):
         """Solved requests to put beside this one, the likest first, as many as can be read quickly."""
@@ -538,34 +578,65 @@ class Experience:
 
     # ---- lessons from mistakes
 
+    def give_way(self, served, voices):
+        """Whoever asks comes first. What is only of use later stops at once and goes on when nobody waits. A mistake is thought over to the end beside a request of just its kind, since the lesson may still reach it, as long as the model has a voice left for the request. voices: how many things the model can say at the same time."""
+        kinds, beside = {r["kind"] for r in served}, 0
+        for w in self.mind.running.values():
+            if w.action in ("make tool", "try tool") or w.action == "hypothesize" and w.subject not in kinds:
+                w.over = True
+            elif w.action in ("lay out", "reflect") and not w.over:
+                n = self.state.get("insight", w.subject)
+                beside += 1
+                w.over = beside >= voices or n is None or n["body"].get("kind") not in kinds
+
     def reflecting(self, model):
-        """Mistakes not yet thought over."""
-        for n in self.mind.each(self.state.find("insight", "status='to think over'", limit=4)):
+        """Mistakes not yet thought over. The values of every case come first, and then what follows from them, since two charts side by side often show what one never would."""
+        rows = self.state.find("insight", "status='to think over'", limit=4)
+        bare = {n["id"]: n["body"].get("kind") for n in rows if self.mind.able(n["id"]) and "held" not in n["body"] and (r := self.state.get("request", n["request"])) and self.number(r, n)}
+        for n in self.mind.each(rows):
             request = self.state.get("request", n["request"])
-            if request and not self.mind.busy("reflect", n["id"]):
+            if not request or self.mind.busy("reflect", n["id"]) or self.mind.busy("lay out", n["id"]) or n["id"] not in bare and n["body"].get("kind") in bare.values():
+                continue
+            if n["id"] in bare:             # a step of its own, so that it is not lost if somebody comes in with a new request
+                yield self.thinking.work("lay out", {"id": n["id"]}, lambda stop, n=n, r=request: self.lay_out(model, r, n, stop), lambda out, n=n: self.state.set("insight", n["id"], body={**n["body"], "held": out}) or True, worth=0.6)
+            else:
                 yield self.thinking.work("reflect", {"id": n["id"]}, lambda stop, n=n, r=request: self.think_over(model, r, n, stop), lambda out, n=n: self.learned(n, out), worth=0.6)
+
+    @staticmethod
+    def number(request, n):
+        """Is the right answer a number that something can be calculated back from?"""
+        right = n["body"]["right"]
+        return bool(right and not T.choices(request["text"]) and len(right) < 60 and re.search(r"\d", right))
+
+    def wrote(self, request):
+        """The program that gave the answer, if there was one."""
+        return next((f["body"].get("program") for f in reversed(self.thinking.trail(request["id"])) if f["way"] == "compute" and f["status"] == "found"), None) or ""
+
+    def lay_out(self, model, request, n, stop):
+        try:
+            return laid_out(model, request, n["body"]["wrong"], self.course(request["id"]) or n["body"]["how"], stop, self.wrote(request), self.read_up(request), self.side_by_side(n))
+        except ValueError:
+            return {}                               # nothing usable came of it
 
     def think_over(self, model, request, n, stop):
         """Work out what went wrong, by experiment where a program can try out what gives the right answer. Then see whether knowing it would have led there."""
         right, before, how, options = n["body"]["right"], n["body"].get("no help"), self.course(request["id"]) or n["body"]["how"], T.choices(request["text"])
-        shown = n["body"].get("shown")
-        if not shown and not before and right and not options and len(right) < 60 and re.search(r"\d", right):
+        shown, held = n["body"].get("shown"), n["body"].get("held") or {}
+        if not shown and not before and held.get("values"):
             try:
-                wrote = [f["body"].get("program") for f in self.thinking.trail(request["id"]) if f["way"] == "compute" and f["status"] == "found"]
-                shown = explained(model, request, n["body"]["wrong"], right, how, stop, (wrote or [""])[-1] or "", self.read_up(request), self.side_by_side(n))
+                shown = explained(model, request, held, n["body"]["wrong"], right, how, stop, self.wrote(request), self.read_up(request), self.side_by_side(n))
             except (SyntaxError, ValueError):
                 pass                                # nothing that runs came of it
-        held = {k: shown[k] for k in ("values", "names")} if shown else {}
-        if shown and "formula" not in shown:
-            shown = None
-        cases = len(self.side_by_side(n)) + 1
-        if shown and cases > 1 and shown["bits"] >= B.PROVED:       # several outcomes say the same, and no words are needed to believe them
-            asks = (request["meaning"] or {}).get("asks") or "What was asked"
-            law = LAW.format(asks=asks, formula=shown["formula"], names="; ".join(f"{k}: {x}" for k, x in held["names"].items() if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", shown["formula"])), n=cases)
-            return {"why": f"The right answers follow another calculation than mine: {shown['formula']}.", "lesson": law, "mended": True, "shown": shown, "tool": as_tool(asks, shown["formula"], held["names"]), "held": held}
-        remark = "\n".join(x for x in (n["body"].get("remark"), f"A program has shown that this gives the right answer: {shown['idea']}\n```python\n{shown['program']}\n```" if shown else None,
+        cases = [*((v, r) for _, v, r in self.side_by_side(n)), (held.get("values"), right)]
+        if shown and len(cases) > 1 and shown["bits"] >= B.PROVED:  # several outcomes say the same, and no words are needed to believe them
+            asks, off = self.asked(request, n), [c for c in cases if not B.fits(shown["formula"], *c)]
+            law = LAW.format(asks=asks, formula=shown["formula"], names="; ".join(f"{k}: {x}" for k, x in held["names"].items() if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", shown["formula"])), right=len(cases) - len(off), n=len(cases), span=spanned([v for v, _ in cases if (v, _) not in off]),
+                             but="".join(BUT.format(values=", ".join(f"{k} was {x:g}" for k, x in v.items()), right=r) for v, r in off))
+            return {"why": f"The right answers follow another calculation than mine: {shown['formula']}.", "lesson": law, "mended": True, "shown": shown, "tool": as_tool(asks, shown["formula"], held["names"])}
+        slip = [] if shown else self.slipped(request, n)
+        remark = "\n".join(x for x in (n["body"].get("remark"), f"A program has shown that this gives the right answer: {shown['idea']}\n```python\n{shown['program']}\n```" if shown else None, *slip,
                                        f"This lesson was tried and did not help, so the cause lies elsewhere: {before}" if before else None) if x)
-        out = {**reflect(model, request, n["body"]["wrong"], right, how, stop, remark), **({"shown": shown} if shown else {}), "held": held}
+        out = {**reflect(model, request, n["body"]["wrong"], right, how, stop, remark), **({"shown": shown} if shown else {})}
         if right and shown:                         # what took a program to find is tried with a program
             meaning = request["meaning"] or {}
             again = T.write_program(model, request, meaning, meaning.get("asks") or "what the request asks for", 0, [out["lesson"]], stop)
@@ -574,6 +645,23 @@ class Experience:
             text, bare = T.compose(model, request, {}, [], [], None, [out["lesson"]], stop)
             out["mended"] = bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text)))
         return out
+
+    def slipped(self, request, n):
+        """The calculation is known from other cases of this kind and does not fit this one. Then one value may have been read wrongly, and a program finds out which."""
+        held, right = n["body"].get("held") or {}, n["body"]["right"]
+        laws = [m["body"]["shown"]["formula"] for m in self.state.find("insight", "id!=? AND status='qualified'", (n["id"],), "seq DESC", 400) if n["body"].get("kind") and m["body"].get("kind") == n["body"]["kind"] and (m["body"].get("shown") or {}).get("bits", 0) >= B.PROVED]
+        if not laws or not held.get("values") or not B.written(right) or B.fits(laws[0], held["values"], right):
+            return []
+        numbers = [float(x.replace(",", "")) for x in re.findall(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])\d+(?:\.\d+)?", request["text"])]
+        found = B.misread(laws[0], held["values"], right, numbers)
+        return [f"In other cases the right answer followed from {laws[0]}. A program has shown that it does here as well if {name} ({held['names'].get(name, name)}) is {x:g}, which stands in the request, and not {held['values'][name]:g}. So the calculation was right, and the wrong value was taken." for name, x in found[:1]]
+
+    def asked(self, request, n):
+        """What requests of this kind ask for: as EIC has understood this one, or another of its kind, or else its last question word for word."""
+        kind = n["body"].get("kind")
+        others = [self.state.get("request", m["request"]) for m in self.state.find("insight", "id!=?", (n["id"],), "seq DESC", 400) if m["body"].get("kind") == kind] if kind else []
+        questions = [s for s in re.split(r"(?<=[.?!])\s+", request["text"]) if s.rstrip().endswith("?")]
+        return next((asks for r in (request, *others) if r and (asks := (r["meaning"] or {}).get("asks"))), T.shown((questions or [request["text"]])[-1], 200))
 
     def side_by_side(self, n):
         """[(what the names mean, the values, the right answer)] of earlier mistakes with requests of the same kind."""
@@ -598,24 +686,40 @@ class Experience:
     def learned(self, n, out):
         """A lesson counts once it has been seen to lead to the right answer. One that did not help is set aside, and the cause is looked for once more."""
         mended, again = out.get("mended"), "no help" not in n["body"]
-        body, shown = {**n["body"], "why": out["why"], "mended": mended, **({"no help": out["lesson"]} if mended is False else {}), **({"held": out["held"]} if out.get("held") else {})}, out.get("shown")
+        body, shown = {**n["body"], "why": out["why"], "mended": mended, **({"no help": out["lesson"]} if mended is False else {})}, out.get("shown")
         if shown and "shown" not in body:           # a program that gives the right answer after all may become a tool, like any other that solved a request
             body["shown"] = shown
             found = self.thinking.note(n["request"], "found out", shown["idea"], answer=T.brief(shown["value"]), body={"program": shown["program"], "value": shown["value"], "bare": T.brief(shown["value"])})
             if out.get("tool"):
-                self.discovered(n, out["tool"], found)
+                self.discovered(n, out["tool"], found, shown["formula"])
+                self.settles(n, shown["formula"])
         self.state.set("insight", n["id"], text=out["lesson"], status="qualified" if mended else "unproved" if mended is None else "to think over" if again else "set aside", body=body)
         return bool(mended)
 
-    def discovered(self, n, tool, found):
-        """A formula that several known outcomes prove becomes a tool at once. It has been tried on them all, so it stands on its own once there are enough."""
+    def discovered(self, n, tool, found, formula):
+        """A formula that several known outcomes prove becomes a tool at once. It has been tried on them all, so it stands on its own once there are enough, unless one of them speaks against it."""
         request, body = self.state.get("request", n["request"]), n["body"]
-        kin = [m["request"] for m in self.state.find("insight", "id!=?", (n["id"],), "seq DESC", 400) if m["body"].get("kind") == body.get("kind") and (m["body"].get("held") or {}).get("values") and m["body"].get("right")][:5]
-        if self.made({"id": found}, request, tool):
-            t = self.state.find("tool", "kind IS NULL", order="seq DESC", limit=1)[0]
-            cases = [{"request": T.shown(self.state.get("request", rid)["text"], 1500), "of": rid, "passed": True, "result": None} for rid in kin]
-            self.state.set("tool", t["id"], passed=len(cases) + 1, tested=len(cases) + 1, status="qualified" if len(cases) + 1 >= PASSES else "in training", body={**t["body"], "cases": cases})
-            self.state.event("tool tried", t["name"], observed={"passed": True, "real": True, "why": f"found by calculating backwards from {len(cases) + 1} right answers"})
+        kin = [m for m in self.state.find("insight", "id!=?", (n["id"],), "seq DESC", 400) if m["body"].get("kind") == body.get("kind") and (m["body"].get("held") or {}).get("values") and m["body"].get("right")][:5]
+        held = self.fitting(request)
+        for t in held:                              # one tool for one kind of request: what was found from more cases replaces what was found from fewer
+            if t["body"].get("formula") not in (None, formula):
+                self.state.set("tool", t["id"], status="withdrawn")
+        t = next((t for t in held if t["body"].get("formula") == formula), None)
+        if t or self.made({"id": found}, request, tool):
+            t = t or self.state.find("tool", "kind IS NULL", order="seq DESC", limit=1)[0]
+            cases = [{"request": T.shown(self.state.get("request", m["request"])["text"], 1500), "of": m["request"], "passed": B.fits(formula, m["body"]["held"]["values"], m["body"]["right"]), "result": None} for m in kin]
+            right = sum(c["passed"] for c in cases) + 1
+            self.state.set("tool", t["id"], passed=right, tested=len(cases) + 1, status=standing(right, len(cases) + 1 - right), body={**t["body"], "cases": cases, "formula": formula})
+            self.state.event("tool tried", t["name"], observed={"passed": True, "real": True, "why": f"found by calculating backwards. It gives the right answer in {right} of {len(cases) + 1} cases"})
+
+    def settles(self, n, formula):
+        """One calculation explains every mistake that it puts right. Nobody has to think those over one by one any more, and what was believed about them before is replaced."""
+        for m in self.state.find("insight", "id!=? AND status IN ('to think over','qualified','unproved')", (n["id"],), "seq DESC", 400):
+            b = m["body"]
+            if b.get("kind") == n["body"].get("kind") and (b.get("held") or {}).get("values") and b.get("right") and B.fits(formula, b["held"]["values"], b["right"]):
+                self.state.set("insight", m["id"], status="explained", body={**b, "why": f"The same calculation explains it as another mistake of this kind: {formula}."})
+                for w in self.mind.running.values():
+                    w.over |= w.action == "reflect" and w.subject == m["id"]
 
     # ---- recalling
 

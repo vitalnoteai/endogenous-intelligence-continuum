@@ -48,6 +48,25 @@ class Backwards(unittest.TestCase):
         self.assertGreater(bits, B.PROVED)
         self.assertAlmostEqual(B.worth(formula, rows[4:])[1], float(rows[4][1]), delta=0.02)
 
+    def test_a_group_with_a_constant_of_its_own_is_found(self):
+        """The same calculation for all, and one number in it is another one for some of them: a factor, a summand, or something that only counts for them. Two of each group are enough, and three where there are three terms."""
+        for name, n, law in (("factor", 4, lambda a, b, g: (0.6 if g else 0.5) * a * (b - 40)), ("summand", 4, lambda a, b, g: (31 if g else 24) + 1.7 * a), ("summand among three", 6, lambda a, b, g: (31 if g else 24) + 1.7 * a - b),
+                             ("only for some", 4, lambda a, b, g: a * b / 7 * (1 if g else 0.85))):
+            with self.subTest(name):
+                rows = [({"a": x, "b": y, "g": float(g)}, f"{law(x, y, g):.3f}") for x, y, g in ((62.3, 118.1, 1), (97.4, 77.7, 0), (81.9, 141.6, 1), (45.2, 93.8, 0), (133.7, 64.9, 1), (71.6, 109.3, 0), (55.5, 101.3, 1), (88.8, 70.1, 0))]
+                bits, formula = B.best(rows[:n])[0]
+                self.assertGreater(bits, B.PROVED)
+                self.assertIn("if g else", formula)
+                for row, right in rows[n:]:
+                    self.assertAlmostEqual(B.worth(formula, [(row, right)])[1], float(right), delta=0.05)
+
+    def test_a_group_does_not_make_accidents_into_proofs(self):
+        dice, sure = random.Random(8), 0
+        for turn in range(16):
+            rows = [({**{name: round(dice.uniform(20, 160), 1) for name in "abc"}, "g": float(i % 2)}, f"{dice.uniform(10, 200):.2f}") for i in range(2 + turn % 4)]
+            sure += any(bits >= B.PROVED for bits, _ in B.best(rows))
+        self.assertEqual(sure, 0)
+
     def test_a_constant_that_nobody_knows_is_worked_out(self):
         rows = cases(LAWS["a + 1.7 * (b - 40)"][0], 2, 1)
         self.assertEqual(B.solved("a + c * (b - 40)", rows), "a + 1.7 * (b - 40)")

@@ -7,6 +7,7 @@ import ast
 import json
 import re
 from datetime import date
+from textwrap import dedent, indent
 
 from . import model as M, program as P, sources as Q
 
@@ -229,6 +230,87 @@ def code_in(text):
     return max(found, key=len) if found else re.sub(r"^```(?:python|py)?|```$", "", text.strip()).strip()
 
 
+STITCH = """Python cannot read this part of a program:
+```python
+{part}
+```
+It says: {error}
+The part stands here:
+```python
+{around}
+```
+Write the part again, so that it does what it was meant to do. Reply with nothing but what takes its place, in one ```python block."""
+
+
+def left_open(lines, before):
+    """The line on which the innermost bracket was opened that is still open when a line begins, or None. Python complains about the line after the one where something is missing."""
+    held, quote = [], ""
+    for i, line in enumerate(lines[:before - 1], 1):
+        at = 0
+        while at < len(line):
+            if quote:
+                at += 1 if line[at] == "\\" else 0
+                if line.startswith(quote, at):
+                    at, quote = at + len(quote) - 1, ""
+            elif line[at] == "#":
+                break
+            elif line[at] in "\"'":
+                quote = line[at] * (3 if line.startswith(line[at] * 3, at) else 1)
+                at += len(quote) - 1
+            elif line[at] in "([{":
+                held.append(i)
+            elif line[at] in ")]}" and held:
+                held.pop()
+            at += 1
+        quote = quote if len(quote) == 3 else ""
+    return held[-1] if held else None
+
+
+def stitched(model, source, stop, most=5):
+    """A program that cannot be read because of single lines, with only these lines written again: one stitch, and not the whole wound opened once more. If that does not close it, the program comes back as it was."""
+    now, failed = source, 0
+    for _ in range(most):
+        try:
+            ast.parse(now)
+            return now
+        except IndentationError:                    # here the layout is wrong and not a line
+            return source
+        except (SyntaxError, ValueError) as error:
+            lines, first, last = now.split("\n"), getattr(error, "lineno", None), getattr(error, "end_lineno", None)
+            if not first or first > len(lines) or not lines[first - 1].strip():
+                return source
+            last = min(max(first, last or first), first + 3, len(lines))
+            began = left_open(lines, first)
+            at_fault, first = first, began if began and last - began < 7 else first
+            said = f"{error.msg}" + (f", at `{at}`" if (at := lines[at_fault - 1][max(0, (error.offset or 1) - 1):][:40].strip()) else "")
+        part, before, after = "\n".join(lines[first - 1:last]), lines[max(0, first - 5):first - 1], lines[last:last + 4]
+        asked = STITCH.format(part=dedent(part), error=said, around="\n".join([*before, *lines[first - 1:last], *after]))
+        reply = model.say([{"role": "user", "content": asked}], None, 500, 0.1 + 0.5 * bool(failed), stop, seed=failed)
+        new, bare = dedent(code_in(reply)).strip("\n").split("\n"), lambda some: [x.strip() for x in some]
+        for k in range(min(len(before), len(new) - 1), 0, -1):          # what stands around it is often written along
+            if bare(new[:k]) == bare(before[-k:]):
+                new = new[k:]
+                break
+        for k in range(min(len(after), len(new) - 1), 0, -1):
+            if bare(new[-k:]) == bare(after[:k]):
+                new = new[:-k]
+                break
+        edge = lines[first - 1][:len(lines[first - 1]) - len(lines[first - 1].lstrip())]
+        tried = "\n".join([*lines[:first - 1], indent(dedent("\n".join(new)), edge), *lines[last:]])
+        try:
+            ast.parse(tried)
+            return tried
+        except (SyntaxError, ValueError) as error:
+            end, further = first - 1 + len(new), getattr(error, "lineno", None) or 0
+            if further > end and not first <= (left_open(tried.split("\n"), further) or 0) <= end:
+                now, failed = tried, 0              # that one is closed, and the next one is further down
+            else:
+                failed += 1
+                if failed > 2:
+                    return source
+    return source
+
+
 PROGRAMS = r"```.*?(?:```|\Z)|<function-call>.*?(?:</function-call>|\Z)"      # where a reply holds a program and not words
 
 
@@ -311,6 +393,12 @@ def close(x, y):
         return True
     places = [len(v.partition(".")[2]) for v in (x, y)]
     return places[0] != places[1] and abs(a - b) <= 0.5001 * 10.0 ** -min(places) and abs(a - b) <= 0.005 * max(abs(a), abs(b))
+
+
+def within(a, b, part):
+    """Are two bare results single numbers that differ by no more than this part of them?"""
+    m, n = ([float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", norm(v))] for v in (a, b))
+    return len(m) == len(n) == 1 and abs(m[0] - n[0]) <= part * max(abs(m[0]), abs(n[0]))
 
 
 def same_ask(a, b):
@@ -503,7 +591,7 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
     said = talk(request, PROGRAM, taught(lessons), f"{data}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
     given, out = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}
     for attempt in range(3):
-        source = code_in(model.say(said, None, 1100 if not turn else 800, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt))
+        source = stitched(model, code_in(model.say(said, None, 1100 if not turn else 800, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt)), stop)
         out = P.run(source, given=given)
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
@@ -540,9 +628,10 @@ def look_up(model, request, meaning, what, places, stop):
     The books on this machine come first. The encyclopedia outside is asked for what they do not hold."""
     passages, tried, silent, told, dialogue, quotes, asked, shut = [], [], [], {}, None, [], set(), set()
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
+    named = lambda w: bool(request.get("files")) and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
     form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
     for turn in range(5):
-        query = Q.keys(Q.discreet(what))
+        query = Q.keys(Q.discreet(" ".join(w for w in what.split() if not named(w))))
         open_ = [p for p in places if (p, query.lower()) not in asked and p not in shut]
         here = [p for p in open_ if turn or p != "encyclopedia" or "library" not in places]
         if not query or not here:

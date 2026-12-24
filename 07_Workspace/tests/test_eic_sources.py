@@ -54,7 +54,7 @@ class Discretion(unittest.TestCase):
 class Reach(unittest.TestCase):
     """The books on this machine come first, and the world outside is asked for what they do not hold."""
 
-    def search(self, held, outside, replies):
+    def search(self, held, outside, replies, text="What was the crater called before?", **more):
         self.asked = []
 
         def look(place, query, wanted="", most=3):
@@ -68,11 +68,20 @@ class Reach(unittest.TestCase):
             def say(self, *a, **k):
                 return {"found": False, "finding": "", "source": 0, "answer": "", "search": "", **(replies.pop(0) if len(replies) > 1 else replies[0])}
         with patch.object(Q, "look", look):
-            return T.look_up(Voice(), {"text": "What was the crater called before?", "need": {}, "meaning": {}}, {"asks": "the earlier name"}, "Vonnegut crater", ["library", "encyclopedia"], __import__("threading").Event())
+            return T.look_up(Voice(), {"text": text, "need": {}, "meaning": {}, **more}, {"asks": "the earlier name"}, "Vonnegut crater", ["library", "encyclopedia"], __import__("threading").Event())
 
     CRATER = [("Vonnegut (crater)", "Before it was named, the crater Vonnegut was referred to as e5 in the literature.")]
     AUTHOR = [("Kurt Vonnegut", "A crater on Mercury has been named in honour of Vonnegut.")]
     FOUND = {"found": True, "finding": "The crater Vonnegut was referred to as e5.", "source": 2, "answer": "e5"}
+
+    def test_the_files_of_a_request_are_not_looked_for_in_a_library(self):
+        """They are at hand and a program reads them. A word with a dot in it stays a word where no files came along."""
+        text, next_ = "Work out the shift for each pair in data/pairs/00/source.npy. How do Node.js streams work?", [{"search": "data/pairs/00/source.npy Node.js shift"}, {"search": "data/pairs/00/source.npy"}, {"search": "further words"}]
+        self.search(self.AUTHOR, self.CRATER, next_, text, files=[("data/pairs/00/source.npy", "numbers", [])])
+        self.assertEqual(self.asked, [("library", "Vonnegut crater"), ("library", "shift"), ("encyclopedia", "shift")])
+        self.assertEqual(next_, [{"search": "further words"}])      # both replies were heard, and the second left nothing to look for
+        self.search(self.AUTHOR, [], [{"search": "Node.js streams"}], text)
+        self.assertIn(("library", "Node.js streams"), self.asked)
 
     def test_what_the_library_holds_is_not_asked_outside(self):
         out = self.search(self.CRATER, self.AUTHOR, [{**self.FOUND, "source": 1}])

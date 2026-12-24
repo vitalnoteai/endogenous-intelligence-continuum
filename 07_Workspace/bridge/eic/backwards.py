@@ -16,7 +16,7 @@ from math import cbrt, ceil, exp, floor, isfinite, log, log2, log10, pi, sqrt
 import numpy as np
 
 DIGIT, PROVED, FITS = log2(10), 14.0, -7.0
-LARGE = 60000                       # how many things with a shifted value are tried
+LARGE = 250000                      # how many things with a shifted value are tried
 ROUND = sorted({m * 10 ** e for e in range(4) for m in range(1, 10)} | {m * 10 ** e for e in range(2) for m in range(10, 100)})
 CLOSE = 0.002                       # an answer may rest on numbers that somebody rounded on the way
 PLAIN = (ast.BinOp, ast.UnaryOp, ast.Call, ast.Name, ast.Constant, ast.Compare, ast.BoolOp, ast.IfExp, ast.operator, ast.unaryop, ast.cmpop, ast.boolop, ast.expr_context)
@@ -134,10 +134,50 @@ def worth(formula, cases, said=()):
     return float(explained(np.array([gives]), right, half)[0]) - easy(right, half) - price(tree, len(cases[-1][0]), said), gives[-1]
 
 
+def fits(formula, values, right):
+    """Does a formula give the right answer for these values?"""
+    return worth(formula, [(values, right)])[0] > float("-inf")
+
+
+def misread(formula, values, right, numbers):
+    """Was only one value read wrongly? [(name, number)]: other numbers of the request that give the right answer when they stand in place of one value, unless so many were tried that one of them had to."""
+    used = [n for n in values if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", formula)]
+    tries = [(n, x) for n in used for x in dict.fromkeys(numbers) if x != values[n]]
+    goal, half = written(right) or (0.0, 1.0)
+
+    def close(n, x):
+        try:
+            return log2(max(abs(goal) / max(abs(work_out(tree, {**values, n: x}) - goal), half), 1.0)) - log2(len(tries)) >= -FITS
+        except FAULTS:
+            return False
+    tree = parsed(formula)
+    return [t for t in tries if close(*t)]
+
+
+def parted(cases, stop=None, said=()):
+    """The same calculation with another constant for one group, such as 0.6 for men and 0.5 for women: [(bits to spare, formula)]. A group is a value that is 1 for yes and 0 for no."""
+    out, tried = [], {}
+    for n in [n for n in cases[-1][0] if {v.get(n) for v, _ in cases} == {0, 1}]:
+        yes, no = ([c for c in cases if c[0][n] == x] for x in (1, 0))
+        large, small = sorted((yes, no), key=len, reverse=True)
+        key = tuple(map(id, large))
+        for _, f in tried.get(key) or tried.setdefault(key, search(large, 5, stop, said)):
+            places = [(m.start(), m.end(), m[0]) for m in re.finditer(r"(?<![\w.])\d+(?:\.\d+)?(?:e[+-]?\d+)?", f)]
+            for start, end, text, before, after in [*((a, b, k, f[:a], f[b:]) for a, b, k in places), (0, 0, "1", f"({f}) * ", "")]:
+                new = solved(f"{before}c{after}", small)
+                other = new[len(before):len(new) - len(after)]
+                if other not in ("c", text):
+                    whole = f"{before}({text} if {n} else {other}){after}" if large is yes else f"{before}({other} if {n} else {text}){after}"
+                    out.append((worth(whole, cases, said)[0], whole))
+    return sorted(out, key=lambda x: -x[0])[:3]
+
+
 def best(cases, most=8, stop=None, said=()):
-    """What search finds for all cases, or for all but one of them, since a value can be read wrongly: [(bits to spare, formula)]."""
+    """What search finds for all cases, for all with another constant for one group of them, or for all but one, since a value can be read wrongly: [(bits to spare, formula)]."""
     found = search(cases, most, stop, said)
-    if len(cases) > 2 and not (found and found[0][0] >= PROVED):
+    if len(cases) > 1 and not (found and found[0][0] >= PROVED):
+        found += parted(cases, stop, said)
+    if len(cases) > 2 and not max((b for b, _ in found), default=0) >= PROVED:
         found += [(bits - log2(len(cases)), f) for i in range(len(cases)) for bits, f in search([*cases[:i], *cases[i + 1:]], most, stop, said)[:1] if bits - log2(len(cases)) >= PROVED]
     return sorted(found, key=lambda x: -x[0])[:most]
 
@@ -174,7 +214,7 @@ def times(a, b):
 def search(cases, most=8, stop=None, said=()):
     """[(bits to spare, formula)], the best first. cases: [({name: value}, the right answer as written)]. said: constants that somebody named who did not know the right answers."""
     cases = [(v, r) for v, r in cases if written(r) and written(r)[0]]
-    names = [n for n in cases[-1][0] if all(isinstance(v.get(n), (int, float)) and isfinite(v[n]) and v[n] for v, _ in cases)][:7] if cases else []
+    names = [n for n in cases[-1][0] if all(isinstance(v.get(n), (int, float)) and isfinite(v[n]) and v[n] for v, _ in cases) and any(v[n] != 1 for v, _ in cases)][:7] if cases else []
     if not names:
         return []
     right, half = (np.array([written(r)[i] for _, r in cases]) for i in (0, 1))

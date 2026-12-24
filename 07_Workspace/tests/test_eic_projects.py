@@ -18,7 +18,7 @@ from threading import Event
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
+base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE})
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -44,7 +44,7 @@ if __name__ == "__main__":
 ```'''
 
 
-TURNS = {"went": "\nIt printed:\n", "broken": "\nIt stopped: ", "undone": "\nNot yet. ", "once": "Look at this once more", "nothing": "There was no piece of the program", "better": "The program ran through. Somebody"}
+TURNS = {"unreadable": "\nPython cannot read that program: ", "went": "\nIt printed:\n", "broken": "\nIt stopped: ", "undone": "\nNot yet. ", "once": "Look at this once more", "nothing": "There was no piece of the program", "better": "The program ran through. Somebody", "titrate": "\nThere is time left, and"}
 
 
 def writer(*first, **says):
@@ -94,12 +94,19 @@ def judged(*faults, better="none", verdict="The line explains every measurement.
 
 
 class Works(base.Talk):
-    """The person hands over a goal and files."""
+    """The person hands over a goal and files. Here one formula in a request is enough to take the work apart."""
+    stated = 1
+
+    def setUp(self):
+        held = unittest.mock.patch.object(J, "STATED", self.stated)
+        held.start()
+        self.addCleanup(held.stop)
+        super().setUp()
 
     def speak(self, **says):
         if first := getattr(says.get("write"), "first", None) or not hasattr(self, "voice") and program():
             says = {**parted(first), **says}
-        super().speak(**{**({} if hasattr(self, "voice") else {"plan": PLANNED, "write": writer(program()), "review": judged(), "report": "The spring has a stiffness of 2.5."}), **says})
+        super().speak(**{**({} if hasattr(self, "voice") else {"plan": PLANNED, "write": writer(program()), "review": judged(), "report": "The spring has a stiffness of 2.5.", "measure": "NONE\nThese data hold nothing to measure by."}), **says})
 
     def work(self, text=BRIEF, wait=60, files=(("spring.csv", ROWS.encode()),), **more):
         return self.mind.ask(text, wait=wait, files=files, **more)
@@ -151,7 +158,7 @@ class Works(base.Talk):
 
     def test_what_the_files_hold_is_measured_before_anything_is_planned(self):
         view = self.work()
-        self.assertEqual([s["how"] for s in view["steps"]], ["survey", "understanding", "outline", "part", "part", "part", "version", "check", "draft"])
+        self.assertEqual([s["how"] for s in view["steps"]], ["survey", "understanding", "target", "outline", "part", "part", "part", "version", "check", "draft"])
         told = next(t for part, t, _ in self.voice.heard if part == "plan")
         self.assertIn("table with 8 rows and 2 columns", told)
         self.assertIn("from 2.5 to 20", told)
@@ -982,6 +989,7 @@ class Pieces(unittest.TestCase):
 
     def test_a_piece_that_cannot_be_read_is_put_last_so_that_its_fault_is_reported(self):
         self.assertEqual(J.placed(["x = 1"], "y = ("), ["x = 1", "y = ("])
+        self.assertEqual(J.placed(["x = 1", "y = ("], "y = 2"), ["x = 1", "y = 2"])        # what nobody can read does not stand in the way of its correction
 
     def test_the_files_asked_for_are_read_from_the_request(self):
         text = "Use data/a.csv and forcing.csv. Write `results/x.csv`, figures/p.png and analysis.py, but not https://example.org/y.csv."

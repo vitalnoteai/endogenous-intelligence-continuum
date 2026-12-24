@@ -25,7 +25,7 @@ from time import time
 
 from pyflakes import checker, messages
 
-from . import formulas as F, plans as L, program as P, sources as Q, thoughts as T, units as U
+from . import formulas as F, plans as L, program as P, sources as Q, target as G, thoughts as T, units as U
 from .model import Cut, Silent
 
 FILE = r"(?<![\w/.])(?:\./)?((?:[\w-]+/)*[\w-]+\.(?:csv|tsv|json|npy|npz|png|svg|pdf|md|txt|html|xlsx|parquet))(?![\w/])"
@@ -42,6 +42,8 @@ EXACT = re.compile(r"(?i)`[^`]*=[^`]*`|\$[^$]*=[^$]*\$|\b(?:must|should|do not|n
 LEFT_OPEN = r"\b(?:placeholder|todo|fixme|dummy|stub|not implemented|for now|will be set|not used|hard-?coded|made up)\b"
 SPEECH = 1200                       # seconds that the language model may take for one reply. Small machines write a long program slowly
 MENDS, CHANGES = 5, 6               # times in a row that a piece may fail before the approach is given up, and improvements at most
+STATED = 3                          # formulas from which on a request says itself how the work is done
+GOOD, GAIN, STALE, WAYS = 0.02, 0.99, 2, 3         # a reading that needs no further treatment, how much lower one has to be to count as better, changes in a row that may bring nothing, and different ways that are tried
 LONGEST = 34000                     # letters of a dialogue with whoever writes the program, before it begins afresh from the last version
 
 LOOK = r'''
@@ -389,6 +391,9 @@ WENT = """It printed:
 BROKEN = """It stopped: {error}
 {printed}Find the cause. Reply with every function that changes, each one whole, in one ```python block. What you leave out stays as it is."""
 
+UNREADABLE = """Python cannot read that program: {error}
+Write it once more, whole, in one ```python block, and close every bracket and every quote."""
+
 SLOW = """It was stopped, because it did not finish within {seconds} seconds on one processor core.
 {printed}Find out what takes so long and make it at least ten times faster: fewer or coarser steps, arrays instead of loops, a cheaper method. Reply with every function that changes, each one whole, in one ```python block. What you leave out stays as it is."""
 
@@ -403,6 +408,24 @@ NOTHING = """There was no program in that reply. Reply with one ```python block,
 BETTER = """The program ran through. Somebody who did not write it has looked at it and at the results:
 {faults}
 {change}Change it so that the results get better. Reply with one sentence that names the cause, and with every function that changes, each one whole, in one ```python block. What you leave out stays as it is, and everything is run again. When the results are right, reply with FINISHED and nothing else."""
+
+READING = """Somebody else measures the results, so that it does not rest on anybody's opinion: {what} 0 would be perfect, and 1 is what a plain guess gets. Now it reads {reading:.4g}{before}.
+"""
+
+TITRATE = """There is time left, and the measure still reads {reading:.4g}. Find out what it suffers from most: look at where the results fit the data worst, and at what the method leaves out. Reply with one sentence that names it, and with every function that changes, each one whole, in one ```python block. If it reads worse then, the version from before is put back. Reply with FINISHED only if nothing more can be gained."""
+
+OTHERWISE = """Somebody else has already done this work in this way: {method}
+{reading}Do it by another method, one that rests on other assumptions or on another idea, so that the two can be held against each other."""
+
+PLAINLY = """The plainest way that came to mind has been tried out already, and its results read 1 on this scale, where 0 would be perfect: {what}
+```python
+{program}
+```
+Do better than that."""
+
+SAME = "They say the same about: {same}. They say something else about: {differ}."
+
+BESIDE = "The same work was also done by another method, and a program held the results of the two against each other. {said} Where they differ, at least one of them is wrong."
 
 REVIEW = """Your part: judge this work as a strict expert who did not do it. Under <program> is the program, under <printed> what it said, under <results> what is really in the files it wrote.
 Go through the request rule by rule, formula by formula and column by column. For each one find the place in the program that does it, and see whether it does exactly that: the same formula, the same units and signs, the right quantity in the right column. Then look at the results: can these numbers be true, and do they answer the goal?
@@ -479,6 +502,25 @@ def plan(model, r, lessons, stop):
     return {**out, "deliver": listed}
 
 
+def functions(r):
+    """Does the request ask for functions that somebody else will call?"""
+    return bool(re.search(r"(?m)^\s*def \w+\(", r["text"]))
+
+
+def asked_to_measure(r, plan, found):
+    return put(r, "\n".join(x for x in (G.MEASURE, G.CALLED if functions(r) else "") if x), goals(plan), T.findings(found))
+
+
+def aimed(model, r, plan, found, room, stop, left, home):
+    """How the results will be measured, settled before there are any, and tried out on a plain guess. That guess is the first version, as the usual treatment is what a new one has to be better than. home: gives the room for it."""
+    out = G.proposed(model, asked_to_measure(r, plan, found), room, stop, functions(r), seconds=SPEECH)
+    if "none" in out or functions(r) or not G.has(out["source"], "guess"):
+        return out
+    folder, name = home(), called(r["text"])
+    first = run(folder, [G.plainly(out["source"])], name, r, int(min(RUN, max(20, left() / 4))))
+    return {**out, "first": {**looked_at(first, r, plan, folder, name), "reading": 1.0, "method": "The plainest way that came to mind before anybody had begun with the work.", "attempts": 1, "room": folder.name, "plain": True}} if first["ok"] else out
+
+
 def goals(plan):
     return "\n".join(["Files to hand over:", *(f"- {d['file']}{': ' + d['holds'] if d['holds'] else ''}{' (' + ', '.join(d['names']) + ')' if d['names'] else ''}" for d in plan["deliver"]), *(["Rules:", *(f"- {x}" for x in plan["rules"])] if plan["rules"] else [])])
 
@@ -489,12 +531,20 @@ def lacking(folder, plan):
     return [str(x) for x in out["value"]] if out["ok"] and isinstance(out.get("value"), list) else [f"The files could not be checked: {out.get('error')}"]
 
 
-def placed(pieces, new):
-    """The pieces of a program after one more reply. What it writes anew takes the place of the old, and what is new comes where it can be used."""
+def readable(source):
+    """What keeps Python from reading a program, or None."""
     try:
-        fresh, held = ast.parse(new), [ast.parse(p) for p in pieces]
-    except (SyntaxError, ValueError):
+        ast.parse(source)
+    except (SyntaxError, ValueError) as error:
+        return f"{type(error).__name__}: {error}"
+
+
+def placed(pieces, new):
+    """The pieces of a program after one more reply. What it writes anew takes the place of the old, and what is new comes where it can be used. A piece that nobody can read is not kept, or nothing that comes after it would ever run."""
+    pieces = [p for p in pieces if not readable(p)]
+    if readable(new):
         return [*pieces, new]
+    fresh, held = ast.parse(new), [ast.parse(p) for p in pieces]
     lines, defs = lambda text: [x.strip() for x in text.split("\n") if x.strip()], (ast.FunctionDef, ast.ClassDef)
     made = lambda tree: {n.name for n in tree.body if isinstance(n, defs)}
     acts = lambda n: isinstance(n, ast.If) or isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)
@@ -603,6 +653,11 @@ def formulas(text):
         told += [(m[1], re.findall(r"[A-Za-z_]\w*", m[2] or "")) for side in left if (m := re.search(r"([A-Za-z_]\w*)\s*(\([^()]*\))?\s*$", side))]
         used += re.findall(r"(?<![\w.])(?<!\d )[A-Za-z_]\w*", last)           # not the units after a number
     return told, list(dict.fromkeys(used))
+
+
+def stated(text):
+    """Does the request say itself how things are worked out? Then the work is taken apart, and a program can hold every part against these formulas. Without them nothing could be held against the parts, and a whole program shows sooner whether a method works."""
+    return sum(name is not None and not isinstance(tree, ast.Name) for name, _, tree in F.read(text)) >= STATED
 
 
 def undefined(r):
@@ -1575,11 +1630,13 @@ def run(folder, pieces, name, r, seconds=RUN):
     return {"ok": out["ok"], "error": out.get("error"), "out": "".join(parts), "last": parts[-1] if out["ok"] or len(parts) == len(pieces) else "", "signs": signs, "program": source}
 
 
-def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=(), draft=None, note=lambda *_: None):
-    """Write the program, run it, look at what comes back, and change it until it is right. draft: (method, program), if it is there already. talk: the dialogue with whoever writes it, which goes on from step to step."""
+def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=(), draft=None, note=lambda *_: None, aim=None):
+    """Write the program, run it, look at what comes back, and change it until it is right. draft: (method, program), if it is there already. talk: the dialogue with whoever writes it, which goes on from step to step.
+    aim: the measure by which the results are judged. As long as it falls, the work goes on, and what does not lower it is taken back."""
     libraries, seconds, name = ", ".join(m for m in USUAL if m in P.WITH_FILES), int(min(RUN, max(20, left() / 4))), called(r["text"])
     pieces, out, method, slips = [change["program"]] if change else [], None, "", []               # pieces: the program as it last ran through
     broken, wrong, looked, count = None, 0, set(), 0                    # the pieces that stopped last, what was new in them and why they stopped, how often in a row, what was pointed out already
+    kept, idle = None, 0                                                # the best state so far, {"reading", "pieces", "out"}, and how many changes in a row have not lowered the reading
     if not talk:
         talk += put(r, WRITE.format(seconds=seconds, libraries=libraries), goals(plan), T.findings(found), T.taught(lessons))
     say = lambda text: talk.append({"role": "user", "content": text})
@@ -1609,10 +1666,23 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             elif out["signs"] and "signs" not in looked:
                 looked.add("signs")
                 say(ONCE.format(what=" ".join(out["signs"])))
+            elif kept and kept["reading"] > GOOD and idle < STALE and "finished" not in looked and left() > 3 * CLOSING:
+                looked.add("finished")
+                say(TITRATE.format(reading=kept["reading"]))
             else:
                 break
             continue
-        new, count = T.code_in(reply), count + 1
+        code, count = T.code_in(reply), count + 1
+        new = T.stitched(model, code, stop)
+        if new != code:
+            talk[-1]["content"] = reply.replace(code, new)              # who writes it goes on from the mended version
+            note(f"One line could not be read and was written again.\n\n```python\n{new}\n```")
+        if fault := readable(new):                  # it takes nobody's place
+            out, wrong = out or {"ok": False, "error": fault, "out": "", "signs": [], "program": new}, wrong + 1
+            say(UNREADABLE.format(error=fault))
+            if wrong > MENDS or left() < CLOSING + 30:
+                break
+            continue
         ways, now, tries = [placed(broken[0] if broken else pieces, new), *([placed(pieces, new), [*pieces, new]] if pieces else [])], None, None
         for way in dict.fromkeys(map(tuple, ways)):                     # what it writes anew belongs where the old one stood. If that does not work, it comes last, as in a notebook
             got = run(folder, way, name, r, seconds)
@@ -1630,7 +1700,17 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             missing, alarm = lacking(folder, plan), strange(f"{printed}\n{told(seen(folder, '.', (name,)))}", plan.get("limits") or {})
             pairs = [] if len(looked & {"formulas", "formulas again"}) > 1 else unlike(BETWEEN.join(pieces), plan, r["text"])[0]
             looked |= {"formulas again" if "formulas" in looked else "formulas"} if pairs else set()
-            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else "")))
+            read, before = None if missing or not aim else G.reading(G.copied(folder, Path(folder) / "measured"), aim, BETWEEN.join(pieces))[0], ""
+            if read is not None:
+                if kept is None or read < kept["reading"] * GAIN:
+                    before = f", and {kept['reading']:.4g} before this change" if kept else ""
+                    kept, idle = {"reading": read, "pieces": list(pieces), "out": now}, 0
+                    G.copied(folder, Path(folder) / "kept")
+                else:                               # what does not help is taken back, as with a drug that brings nothing
+                    before, idle, pieces, out = f". Before this change it was {kept['reading']:.4g}, so that version is put back. Try something else, or reply with FINISHED", idle + 1, list(kept["pieces"]), kept["out"]
+                if idle >= STALE:
+                    break
+            say(WENT.format(printed=printed or "nothing", state=(f"Still to be done: {'; '.join(missing[:6])}.\n" if missing else "Every file is there in the form that was asked for.\n") + (READING.format(what=aim["what"], reading=read, before=before) if read is not None else "") + (UNFAITHFUL.format(pairs=unlike_words(pairs)) if pairs else "") + (ALARM.format(strange="; ".join(alarm)) + suspects(probed(folder, pieces, plan["limits"], 60, True)) if alarm else "")))
         else:
             broken, wrong, out = (list(tries), now["error"]), wrong + 1, out or now
             printed = f"Before that it printed:\n{printed}\n" if printed else ""
@@ -1639,14 +1719,24 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             break
     if not pieces:
         return {**(out or {"ok": False, "error": "There was no program in the replies.", "out": "", "signs": [], "program": ""}), "method": method, "attempts": count, "slips": slips, "room": Path(folder).name}
-    if broken or not out:                           # what is handed over is what ran last
+    if kept:                                        # what is handed over is what read best, as it was measured
+        shutil.rmtree(Path(folder) / "work")
+        shutil.move(Path(folder) / "kept" / "work", Path(folder) / "work")
+        for room in ("kept", "measured"):
+            shutil.rmtree(Path(folder) / room, ignore_errors=True)
+        out = {**kept["out"], "reading": kept["reading"]}
+    elif broken or not out:                         # or else what ran last
         out = run(folder, pieces, name, r, seconds)
-    if out["ok"]:
-        out = {**out, "lacking": lacking(folder, plan), "results": seen(folder, ".", (name,))}
-        out["strange"] = strange(told(out["results"], 20000), plan.get("limits") or {})
-        pairs, out["absent"] = unlike(out["program"], plan, r["text"])
-        out["unlike"], out["formulas"] = unlike_words(pairs).replace("- ", "", 1).split("\n- ") if pairs else [], len(F.read(r["text"]))
-    return {**out, "method": method, "attempts": count, "slips": slips, "room": Path(folder).name}
+    return {**(looked_at(out, r, plan, folder, name) if out["ok"] else out), "method": method, "attempts": count, "slips": slips, "room": Path(folder).name}
+
+
+def looked_at(out, r, plan, folder, name):
+    """What a program can tell about a version that has run through: what is missing, what its files hold, and where it departs from a formula of the request."""
+    out = {**out, "lacking": lacking(folder, plan), "results": seen(folder, ".", (name,))}
+    out["strange"] = strange(told(out["results"], 20000), plan.get("limits") or {})
+    pairs, out["absent"] = unlike(out["program"], plan, r["text"])
+    out["unlike"], out["formulas"] = unlike_words(pairs).replace("- ", "", 1).split("\n- ") if pairs else [], len(F.read(r["text"]))
+    return out
 
 
 def changed(old, new, most=3):
@@ -1671,9 +1761,11 @@ def traced(out):
     return " ".join([*said, *([f"These do not: {' '.join(unlike_)}"] if unlike_ else []), *([f"It found no line that works out {', '.join(f'`{x}`' for x in rest[:8])}. That is only right if these data do not need it."] if (rest := [x for x in absent if not any(f"`{x}`" in u for u in unlike_)]) else [])])
 
 
-def review(model, r, plan, out, tried, stop, before=None):
-    """What somebody finds who did not write the program. tried: changes that did not help. before: the version from which this one was made."""
+def review(model, r, plan, out, tried, stop, before=None, beside=None):
+    """What somebody finds who did not write the program. tried: changes that did not help. before: the version from which this one was made. beside: what came of holding it against a version made by another method."""
     material = [goals(plan), T.tag("program", T.shown(out["program"], 14000)), "\n".join(f"Seen in the program: {x}" for x in out.get("signs") or ()), traced(out), T.tag("printed", T.shown(out["out"].strip(), 3000) or "nothing"), T.tag("results", told(out["results"], 5000)), f"What is wrong with the form: {'; '.join(out['lacking'])}" if out["lacking"] else "", ALARM.format(strange="; ".join(out["strange"])) if out.get("strange") else "", "These changes were tried and did not help:\n" + "\n".join(f"- {x}" for x in tried) if tried else ""]
+    if beside:
+        material.append(BESIDE.format(said=beside))
     if before:
         lines = [x for x in unified_diff(before["program"].split("\n"), out["program"].split("\n"), lineterm="", n=1) if not x.startswith(("---", "+++", "@@"))]
         material += [T.tag("change", T.shown("\n".join(lines), 4000)), T.tag("before", T.shown(before["out"].strip(), 1500) + "\n" + told(before["results"], 2500))]
@@ -1733,9 +1825,9 @@ class Projects:
         path = (work / name).resolve()
         return path if path.is_file() and work in path.parents else None
 
-    def room(self, rid):
-        """An empty room for the next version, with the data in reach."""
-        rooms = self.folder(rid) / "versions"
+    def room(self, rid, kind="versions"):
+        """An empty room for the next version, with the data in reach. kind: "bare" for trying out an instrument where nobody has done any work."""
+        rooms = self.folder(rid) / kind
         rooms.mkdir(parents=True, exist_ok=True)
         room = rooms / f"{len(list(rooms.iterdir())) + 1}"
         (room / "work").mkdir(parents=True)
@@ -1783,14 +1875,25 @@ class Projects:
         yield from looks
         if looks or doing:                          # one after the other, since the language model writes two things at once more slowly than one after the other
             return
+        aim, apart = next((f["body"] for f in reversed(trail) if f["way"] == "target"), None), stated(r["text"])
+        if aim is None and goal["deliver"]:         # settled before there are any results, by somebody who does not have to produce them
+            yield t.work("set a target", r, lambda stop: aimed(model, r, goal, t.found(trail)[0], lambda: self.room(rid, "bare"), stop, left, lambda: self.room(rid)), lambda out: self.aimed(rid, out), stage="work", worth=4.0)
+            return
         if need.get("again") and versions:          # the person says that it is wrong, and that weighs more than any test
             last = best or versions[-1]
             yield self.writing(r, goal, trail, model, left, last, [f"The person says: {x}" for x in (need.get("remarks") or ())[-2:]] or ["The person says that these results are wrong."], "")
         elif best is None:
             if len(versions) < FRESH:
-                yield self.drafting(r, goal, trail, model, left) if goal["deliver"] and not versions else self.writing(r, goal, trail, model, left)
+                yield self.drafting(r, goal, trail, model, left) if goal["deliver"] and not versions and apart else self.writing(r, goal, trail, model, left)
             else:
                 yield t.work("deliver", r, None, lambda _: self.deliver(rid, None, None), 0.05, worth=4.0, chance=0.9)
+        elif aim and aim.get("source") and "spoiled" not in aim and not best["body"]["lacking"] and left() > 2 * CLOSING:
+            yield t.work("calibrate", r, lambda stop: G.calibrated(model, asked_to_measure(r, goal, t.found(trail)[0]), aim, self.folder(rid) / "versions" / best["body"]["room"], [d["file"] for d in goal["deliver"]], best["body"]["program"], lambda: self.room(rid, "bare"), stop, functions(r), SPEECH), lambda out: self.calibrated(rid, best, out), stage="work", worth=3.0)
+        elif self.otherwise(apart, versions, left):
+            yield self.writing(r, goal, trail, model, left)
+        elif (other := self.beside(best, versions)) and self.held(trail, best, other) is None:
+            home = self.folder(rid) / "versions"
+            yield t.work("compare", r, lambda stop, other=other: G.agreement(home / best["body"]["room"], home / other["body"]["room"], [d["file"] for d in goal["deliver"]]), lambda out, other=other: self.compared(rid, best, other, out), 5.0, worth=3.0, chance=0.95)
         else:
             tried = [v for v in versions if v["body"].get("from") == best["id"]]
             seen_by = next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == best["id"]), None)
@@ -1798,7 +1901,8 @@ class Projects:
             if seen_by is None and left() > 2 * CLOSING or not over and tried and tried[-1]["seq"] > seen_by["seq"]:
                 before = [f"{v['body'].get('change') or 'something else'}: {DIDNT.get(v['status'], 'files were missing')}" for v in tried]
                 start = next((v["body"] for v in versions if v["id"] == best["body"].get("from")), None)
-                yield t.work("check", r, lambda stop: review(model, r, goal, best["body"], before, stop, start), lambda out: self.reviewed(rid, best, out), stage="work", worth=2.0)
+                beside = self.held(trail, best, other)
+                yield t.work("check", r, lambda stop: review(model, r, goal, best["body"], before, stop, start, beside and beside["answer"]), lambda out: self.reviewed(rid, best, out), stage="work", worth=2.0)
                 return
             faults = self.faults(best, seen_by)
             if over or not faults or left() < 2 * CLOSING:
@@ -1809,8 +1913,38 @@ class Projects:
 
     @staticmethod
     def best(versions):
-        """The version that runs and is complete. Of equals, the latest."""
-        return min((v for v in versions if v["status"] == "found"), key=lambda v: (*judged(v["body"]), -v["seq"]), default=None)
+        """The version that runs and is complete. Among those, the one with the best reading, if they have been measured, and of equals the latest. The plain guess only counts where nothing else runs or reads better."""
+        some = [v for v in versions if v["status"] == "found" and not v["body"].get("plain")]
+        read = all(v["body"].get("reading") is not None for v in some if not v["body"]["lacking"])
+        best, plain = min(some, key=lambda v: (*judged(v["body"]), v["body"]["reading"] if read and not v["body"]["lacking"] else 0, -v["seq"]), default=None), next((v for v in versions if v["status"] == "found" and v["body"].get("plain")), None)
+        return plain if plain and (best is None or not best["body"]["lacking"] and (best["body"].get("reading") or 0) > 1) else best
+
+    @staticmethod
+    def beside(best, versions):
+        """The best finished version that was made in another way than this one."""
+        by = {v["id"]: v for v in versions}
+
+        def way(v):
+            while v and v["body"].get("from") in by:
+                v = by[v["body"]["from"]]
+            return v["id"]
+        return Projects.best([v for v in versions if v["status"] == "found" and not v["body"]["lacking"] and not v["body"].get("plain") and way(v) != way(best)]) if best else None
+
+    @staticmethod
+    def held(trail, best, other):
+        """What came of holding these two against each other, if that has been done."""
+        return next((f for f in reversed(trail) if other and f["way"] == "agreement" and f["body"]["of"] == [best["id"], other["id"]]), None)
+
+    @staticmethod
+    def otherwise(apart, versions, left):
+        """Is it time for another way? Two are held against each other from the start, as with a second opinion. A third one comes when the better one does not respond to any change."""
+        ways = [v for v in versions if not v["body"].get("from") and not v["body"].get("plain")]
+        best = Projects.best(versions)
+        if apart or len(ways) >= WAYS or not best or (best["body"].get("reading") is not None and best["body"]["reading"] <= GOOD):
+            return False
+        took = max(CLOSING, max(v["body"].get("took") or 0 for v in ways) if ways else 0)
+        stuck = [v for v in versions if v["body"].get("from")][-TRIES:]
+        return left() > 1.5 * took + 2 * CLOSING and (len(ways) < 2 or len(stuck) == TRIES and bool(versions[-1]["body"].get("from")) and best["id"] not in {v["id"] for v in stuck})
 
     @staticmethod
     def faults(version, seen_by):
@@ -1851,9 +1985,23 @@ class Projects:
             self.talks.pop(rid, None)
         talk, found = self.talks.setdefault(rid, []), t.found(trail)[0]
         order = {"program": start["body"]["program"], "faults": list(faults), "change": change} if start else None
-        before = [f"An earlier attempt did not work: {v['body'].get('method')}\nIt ended with: {v['body'].get('error')}\nChoose a simpler way." for v in trail if v["way"] == "version" and v["status"] != "found"][-1:] if start is None else []
-        return t.work("carry out", r, lambda stop: write(model, r, goal, self.room(rid), [*t.lessons(r), *self.practice(), *before], talk, stop, left, order, found, draft), lambda out: self.carried(rid, out, start, change),
-                      stage="change" if start else "draft" if draft else "", worth=4.0, gone=("version", None, None))
+        made = [v for v in trail if v["way"] == "version"]
+        before = [f"An earlier attempt did not work: {v['body'].get('method')}\nIt ended with: {v['body'].get('error')}\nChoose a simpler way." for v in made if v["status"] == "failed"][-1:] if start is None else []
+        aim = next((f["body"] for f in reversed(trail) if f["way"] == "target"), None)
+        aim = aim if aim and aim.get("source") else None            # one that was laid aside is not used again
+        if start is None:
+            for v in [v for v in made if v["status"] != "failed" and not v["body"].get("from")][-2:]:
+                read = v["body"].get("reading")
+                if v["body"].get("plain"):
+                    before += [PLAINLY.format(what=aim["what"], program=T.shown(v["body"]["program"], 3000))] if aim else []
+                    continue
+                before.append(OTHERWISE.format(method=T.brief(v["body"].get("method") or "", 500), reading=f"Its results read {read:.4g}, where 0 would be perfect and 1 is a plain guess: {aim['what']}\n" if read is not None and aim else ""))
+
+        def carry(stop):
+            began = time()
+            out = write(model, r, goal, self.room(rid), [*t.lessons(r), *self.practice(), *before], talk, stop, left, order, found, draft, aim=aim)
+            return {**out, "took": time() - began}
+        return t.work("carry out", r, carry, lambda out: self.carried(rid, out, start, change), stage="change" if start else "draft" if draft else "", worth=4.0, gone=("version", None, None))
 
     def reporting(self, r, best, trail, model):
         goal, seen_by = {k: (r["need"] or {}).get(k) or [] for k in ("deliver", "rules")}, next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == best["id"]), None)
@@ -1905,6 +2053,41 @@ class Projects:
                            success={"criteria": [*(f"{d['file']}: {d['holds']}" if d["holds"] else d["file"] for d in out["deliver"]), *out["rules"]] or ["It answers what was asked, and it is right."],
                                     "judged by": ["whether the program runs and every file is there in the form that was asked for", "two people writing each function apart from each other, and whether both give the same on your data", "a reader who did not write the program", "your report of what was right"]})
             self.thinking.note(rid, "understanding", out["asks"], body={"steps": [{"how": "look up", "what": x} for x in out["look"]]})
+        return True
+
+    def aimed(self, rid, out):
+        """The measure stands in the shared state before there is anything to measure."""
+        with self.state.together():
+            if not self.thinking.going(rid):
+                return False
+            first = out.pop("first", None)
+            self.thinking.note(rid, "target", out.get("what"), status="nothing" if "none" in out else "found", answer=out.get("none"), body=out)
+            if first:
+                self.carried(rid, first, None, "the plainest way that came to mind")
+            if "none" not in out:
+                success = self.mind._request(rid)["success"] or {}
+                self.state.set("request", rid, success={**success, "judged by": [f"a measure that was settled before there were any results: {out['what']}", *(success.get("judged by") or ())]})
+        return True
+
+    def calibrated(self, rid, version, out):
+        """An instrument that does not notice spoiled results is laid aside, and then nothing has been measured."""
+        with self.state.together():
+            if "none" in out:
+                self.thinking.note(rid, "target", None, status="nothing", answer=out["none"], body=out)
+                for v in [f for f in self.thinking.trail(rid) if f["way"] == "version" and f["body"].get("reading") is not None]:
+                    self.state.set("finding", v["id"], body={**v["body"], "reading": None})
+                return True
+            seen_ = G.sees(out["reading"], out["spoiled"])
+            self.thinking.note(rid, "target", out["what"], answer=f"It reads {out['reading']:.4g}{', where a plain guess gets 1' if out.get('base') else ''}. With results spoiled on purpose it reads {', '.join('nothing' if x is None else f'{x:.4g}' for x in out['spoiled'].values())}.", body={**out, "sees": seen_})
+            self.state.set("finding", version["id"], body={**version["body"], "reading": out["reading"]})
+        return True
+
+    def compared(self, rid, best, other, out):
+        """Two versions made in different ways, held against each other."""
+        same, differ = [k for k, x in out.items() if x is None], {k: x for k, x in out.items() if x is not None}
+        said = SAME.format(same=", ".join(same[:20]) or "nothing", differ="; ".join(f"{k} ({x})" for k, x in list(differ.items())[:12]) or "nothing") if out else "There is nothing in both that could be held against each other."
+        with self.state.together():
+            self.thinking.note(rid, "agreement", T.brief(other["body"].get("method") or "", 300), answer=said, body={"of": [best["id"], other["id"]], "same": same, "differ": differ})
         return True
 
     def helpful(self):
@@ -1970,17 +2153,27 @@ class Projects:
                                  "lessons": need.get("lessons") or [], "searched": [], "doubts": [why]}, 0.02, None, why)
                 return True
             body, seen_by = best["body"], next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == best["id"]), None)
-            faults, sound = [*self.faults(best, seen_by), *(f"{x}." for x in body.get("strange") or ())], bool(seen_by and seen_by["body"]["sound"])
+            beside = self.held(trail, best, self.beside(best, [f for f in trail if f["way"] == "version"]))
+            same, differ = (beside["body"][k] for k in ("same", "differ")) if beside else ([], {})
+            faults = [*(["Nothing that I tried was better than the plainest way that came to mind, so the files come from that one."] if body.get("plain") else []), *self.faults(best, seen_by), *(f"{x}." for x in body.get("strange") or ()), *([f"Another method gave something else for {'; '.join(f'{k} ({x})' for k, x in list(differ.items())[:6])}."] if differ else [])]
+            sound = bool(seen_by and seen_by["body"]["sound"])
             again = [f["body"]["differ"] for f in trail if f["way"] == "part" and f["body"]["turn"] == SECOND]
             twice, unlike = bool(again), sum(bool(x) for x in again)
-            pattern = " + ".join(["a program for the whole work", *(["written twice"] if twice else []), *(["a reader accepts it"] if sound else [])])
+            agreed = len(same) / (len(same) + len(differ)) if same else 0.0
+            pattern = " + ".join(["the plainest guess" if body.get("plain") else "a program for the whole work", *(["written twice"] if twice else []), *(["another method agrees"] if agreed >= 0.9 else []), *(["a reader accepts it"] if sound else [])])
+            aim = next((f["body"] for f in reversed(trail) if f["way"] == "target"), {})
             parts = {f["what"]: f["body"] for f in trail if f["way"] == "part"}           # the latest of every function
             sources = [x for f in trail if f["way"] == "look up" and f["status"] == "found" for x in f["body"]["sources"]] + [x for b in parts.values() for x in b.get("sources") or ()]
             runs = sum(f["body"].get("attempts") or 0 for f in trail if f["way"] == "version")
-            method = (f"I wrote a program, ran it on your files and mended or changed it {runs - 1} times. " if runs > 1 else "I wrote a program and ran it on your files. ") + (f"Every function was tried out on its own. {len(again)} that have to follow an exact rule were written twice, and {unlike or 'none'} of them did not give the same{' and had to be decided' if unlike else ''}. " if twice else "") + (f"A reader who did not write it says: {seen_by['body']['verdict']}" if seen_by else "")
+            method = " ".join(x for x in (
+                f"I wrote a program, ran it on your files and mended or changed it {runs - 1} times." if runs > 1 else "I wrote a program and ran it on your files.",
+                f"Every function was tried out on its own. {len(again)} that have to follow an exact rule were written twice, and {unlike or 'none'} of them did not give the same{' and had to be decided' if unlike else ''}." if twice else "",
+                f"Before there were any results I settled how they are measured: {aim['what']} 0 would be perfect and 1 is what a plain guess gets. They read {body['reading']:.3g}{', and spoiled on purpose ' + ', '.join('nothing at all' if x is None else f'{x:.3g}' for x in aim['spoiled'].values()) if aim.get('spoiled') else ''}." if aim.get("source") and body.get("reading") is not None else "",
+                f"I did the work a second time by another method. {beside['answer']}" if beside else "",
+                f"A reader who did not write it says: {seen_by['body']['verdict']}" if seen_by else "") if x)
             text = said or f"The files are ready, but there was no time to write an account of them. The program printed:\n{T.shown(body['out'].strip(), 2500)}"
             self.mind.answer(request, text, {"standing": "thought out", "ground": pattern, "method": method.strip(), "sources": list(dict.fromkeys(f"{x['title']} ({x['date']}) {x['url']}" for x in sources)) or ["Project memory"], "result": None, "lines": [],
                              "checked": {"by": "a reader who did not write the program", "passed": sound} if seen_by else None, "lessons": need.get("lessons") or [], "searched": [], "doubts": faults},
-                             round(self.thinking.experience.usual(pattern, 0.2 + 0.15 * twice + 0.25 * sound), 3), None, "What is weak in it: " + " ".join(faults[:4]) if faults else None)
+                             round(self.thinking.experience.usual(pattern, 0.05 if body.get("plain") else 0.2 + 0.15 * twice + 0.3 * agreed + 0.25 * sound), 3), None, "What is weak in it: " + " ".join(faults[:4]) if faults else None)
             self.talks.pop(rid, None)
         return True
