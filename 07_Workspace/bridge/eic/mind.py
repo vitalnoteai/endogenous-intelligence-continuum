@@ -28,7 +28,7 @@ from .margins import bounds, numbers
 from .model import Cut, Silent
 from .precedent import FAINT
 from .state import CODE, NOTHING, State
-from .thinking import Thinking
+from .thinking import APART, Thinking
 from .values import pack, unpack
 from .workers import Crew
 
@@ -206,8 +206,9 @@ class Mind:
         outcome = {"correct": bool(correct), "answer": None if correct else answer, **({"remark": remark} if remark else {})}
         with self.state.together():
             request = self._request(rid)
-            if request["answer"] is None:
-                raise ValueError("Report an outcome for a delivered answer.")
+            late = request["answer"] is None                # nobody answered in time, and now the person says what would have been right
+            if late and (correct or answer is None or request["status"] not in ("open", "waiting", "stopped")):
+                raise ValueError("Report an outcome for a delivered answer, or tell the right answer.")
             if request["status"] in ("confirmed", "refuted") and request["outcome"] == outcome:
                 return self.view(rid)                       # already told: one outcome counts once
             given, basis, kid, cid = request["answer"], request["basis"] or {}, request["kind"], request["capability"]
@@ -224,7 +225,10 @@ class Mind:
                 self.learn_examples(kid, [(request["text"], given)], "outcome")
             if basis.get("skill"):
                 mechanisms.remember(self.state, basis["skill"], request["text"], bool(correct))
-            if basis.get("standing") in ("thought out", "tested program"):
+            if late:
+                for w in self.running.values():
+                    w.over |= w.subject == rid
+            if basis.get("standing") in ("thought out", "tested program") or late:
                 self.thinking.experience.judged(request, bool(correct), answer, remark)
             self.state.event("outcome", rid, {"confidence": request["confidence"]}, {"correct": bool(correct)})
             if not correct and cid:
@@ -443,7 +447,8 @@ class Mind:
             _, i, w = heappop(queue)
             w.before, w.started, self.at = margins, monotonic(), w.subject
             if w.voice:
-                if sum(v.voice is not None for v in self.running.values()) < self.thinking.slots():
+                apart = w.action in APART                       # it runs in a process of its own and needs no words
+                if apart and not any(v.action in APART for v in self.running.values()) or not apart and sum(v.voice is not None and v.action not in APART for v in self.running.values()) < self.thinking.slots():
                     future = self.thinking.submit(w)
                     self.running[future] = w
                     future.add_done_callback(lambda _: self._notify())
@@ -591,7 +596,7 @@ class Mind:
     def chance(self, work):
         """Learned probability that this action achieves its purpose."""
         s, n, *_ = self.hazard.get(f"{work.action}|{work.stage}", (0, 0))
-        prior = {"attempt": 0.3, "explore": 0.15}.get(work.action, 0.8)
+        prior = {"attempt": 0.3, "explore": 0.15, "apply skill": 0.3}.get(work.action, 0.8)
         fade = exp(-0.5 * STAGES.index(int(work.stage))) if work.stage.isdigit() and int(work.stage) in STAGES else 1.0
         return (s + 3 * prior * fade) / (n + 3)
 
@@ -2011,5 +2016,5 @@ class Mind:
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
                 "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
-                "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "use tool": "using a tool it made earlier", "make tool": "making a tool from what worked"}
+                "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from"}
         return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")

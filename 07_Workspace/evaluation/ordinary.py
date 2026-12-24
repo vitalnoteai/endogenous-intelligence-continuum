@@ -249,7 +249,7 @@ def asking(args, how, who):
             got = {"answer": None, "broke": f"{type(error).__name__}: {error}"[:300]}
         got = {"id": row["id"], "set": row["set"], "who": who, "seconds": round(time.time() - began, 1), **got}
         got["right"] = bool(right(row, got["answer"] or ""))
-        if args.tell and got.get("request") and got["answer"] is not None:
+        if args.tell and got.get("request") and (got["answer"] is not None or row.get("truth") or isinstance(row["key"], list)):
             got["thought over"] = tell(row, got, args)
         with out.open("a") as sheet:
             sheet.write(json.dumps(got, ensure_ascii=False) + "\n")

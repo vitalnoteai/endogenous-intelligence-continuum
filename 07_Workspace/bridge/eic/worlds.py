@@ -13,7 +13,7 @@ such as a bridge that turns when a button is pressed, and plans through both. No
 
 What it finds out about trying things is kept beyond the world in which it was found. How often a press on something small
 and rare led to something new, or to success, is counted over all worlds, and where the next one begins, these counts say
-what to try first.
+what to try first. For a world that is met again, the shortest way EIC knows through each stage is kept and gone at once.
 """
 import json
 import subprocess
@@ -23,6 +23,7 @@ from collections import Counter
 from heapq import heappop, heappush
 from itertools import count
 from pathlib import Path
+from threading import Thread
 from time import monotonic
 
 import numpy as np
@@ -182,8 +183,9 @@ class Explorer:
     world.act(action, place) and world.again() return (pictures, stages done, over, won, actions open now); place is (row, column) or None.
     """
 
-    def __init__(self, world, most=2000, tell=lambda text: None, past=None, until=None):
+    def __init__(self, world, most=2000, tell=lambda text: None, past=None, until=None, routes=None):
         self.world, self.most, self.tell, self.past_worlds, self.until = world, most, tell, past or {}, until
+        self.routes = {int(k): [(a, tuple(p) if p else None) for a, p in v] for k, v in (routes or {}).items()}      # the shortest known way through each stage, as actions
         self.sorts, self.won_by = {}, []                           # what tries of each general sort did here: [tries, did something, something new, success, end]; what finished each stage
         self.taken = self.stage = self.life = 0
         self.records, self.trodden, self.walked = {}, {}, []       # what tries of each sort did; how often each kind of ground let EIC pass or stopped it
@@ -203,6 +205,7 @@ class Explorer:
         body, scenes = self.body, self.scenes
         pictures, done, over, won, self.open = self.world.act(action, place)
         self.taken, self.life = self.taken + 1, self.life + 1
+        self.gone.append((action, place))
         self.grid = picture(pictures) if len(pictures) else before
         self.progressed, self.over, self.won = done > self.stage, over, won
         if self.progressed or over:
@@ -399,7 +402,7 @@ class Explorer:
         pictures, _, self.over, self.won, self.open = answer
         if len(pictures):
             self.grid = picture(pictures)
-        self.life, self.near = 0, None
+        self.life, self.near, self.gone = 0, None, []            # gone: every action since the stage began
         if self.alone:
             self.body, self.alone = self.alone, None
         if self.body:
@@ -427,7 +430,7 @@ class Explorer:
 
     def plan(self):
         """The best thing to try and the way there: [(action, cell)], then (sort of try, kind, place). Searched in the mind, over scenes and places in them."""
-        here, order = self.now(), count()
+        here, order, valued = self.now(), count(), {}
         cost, back, queue, met = {here: 0.0}, {here: None}, [(0.0, next(order), here)], set()
         if self.life and self.start != here and self.start[0] in self.scenes:
             cost[self.start], back[self.start] = 1.0, (here, "again")
@@ -447,10 +450,10 @@ class Explorer:
             near = scene.near
             if name not in met:
                 met.add(name)
-                for worth, deed, way in self.presses(scene):
+                for worth, t in self.presses(scene, valued):
                     worth *= near
                     if worth / (c + 2.0) > value:
-                        value, best = worth / (c + 2.0), (node, deed, way)
+                        value, best = worth / (c + 2.0), (node, t, ("press", t.kind, t.place))
             for a in self.plain():
                 if a not in self.shifts and a != 7:
                     beside = self.near if node == here and self.body else None      # what it does may depend on what EIC stands next to
@@ -490,18 +493,23 @@ class Explorer:
         if best is None:
             return None
         node, deed, way = best
+        if isinstance(deed, Thing):
+            deed = 6, deed.spot()
         path = [(node, deed)]
         while back[node]:
             node, deed = back[node]
             path.append((node, deed))
         return path[::-1], way, best[0][0]
 
-    def presses(self, scene):
-        """What could be pressed in a scene and has not been: (worth, deed, way)."""
+    def presses(self, scene, valued):
+        """What could be pressed in a scene and has not been, with its worth. Things that look the same are valued once."""
         if 6 in self.open:
             for t in scene.things:
                 if t.colour != VOID and ("press", t.kind, t.place) not in scene.tried:
-                    yield self.worth("press", t.kind, t, scene.many) * self.standing_out(t, scene.many), (6, t.spot()), ("press", t.kind, t.place)
+                    alike = t.kind, t.size, scene.many[t.kind]
+                    if alike not in valued:
+                        valued[alike] = self.worth("press", t.kind, t, scene.many) * self.standing_out(t, scene.many)
+                    yield valued[alike], t
 
     # ---- what could be tried, and what it is worth
 
@@ -562,6 +570,7 @@ class Explorer:
         answer = self.world.again()
         self.stage, self.clock = answer[1], np.zeros(np.asarray(answer[0][-1]).shape, bool)
         self.begin(answer)
+        self.retrace()
         for a in [a for a in self.plain() if a != 7]:               # each control once, to see what it does
             if not self.enough() and a in self.open:
                 self.step(a, None, a, None)
@@ -572,8 +581,43 @@ class Explorer:
     def enough(self):
         return self.won or self.taken >= self.most or self.until is not None and monotonic() > self.until
 
+    def retrace(self):
+        """Go through stages the way that worked before, for as long as it works."""
+        while not self.enough() and (route := self.routes.get(self.stage)):
+            stage = self.stage
+            for action, place in route:
+                self.step(action, place)
+                if self.stage != stage or self.enough() or not self.life:
+                    break
+            if self.stage == stage:                 # the world has changed, so this way is no longer one
+                del self.routes[stage]
+                if self.life and not self.enough():
+                    self.begin(self.world.again())
+                    self.taken += 1
+
+    def route(self, goal, last):
+        """The shortest way from the start of this stage to a place in it, over what has really been seen to happen, then the last action. Else the way that was gone."""
+        if self.start[0] not in self.scenes:
+            return self.gone[:]
+        back, queue = {self.start: None}, [self.start]
+        for node in queue:
+            if node == goal:
+                break
+            for (at, action, cell), to in self.scenes[node[0]].seen.items():
+                if at == node[1] and to and to[0] in self.scenes and to not in back:
+                    back[to] = node, (action, cell)
+                    queue.append(to)
+        if goal not in back:
+            return self.gone[:]
+        out, node = [last], goal
+        while back[node]:
+            node, deed = back[node]
+            out.append(deed)
+        return out[::-1]
+
     def step(self, action, place, way=None, kind=None, sort=None):
         """Take one action, learn from it, and start again where that is needed. Returns what was seen, None if a stage began."""
+        at = self.now()
         seen = self.take(action, place)
         if sort is not None:
             row = self.sorts.setdefault(sort, [0, 0, 0, 0, 0])
@@ -585,6 +629,7 @@ class Explorer:
         if self.progressed:
             self.tell(f"Stage {self.stage + 1} done after {self.taken} actions, by {way} {kind[0] if kind else ''}")
             self.won_by.append({"stage": self.stage + 1, "actions": self.taken, "by": way, "colour": kind[0] if kind else None})
+            self.routes[self.stage] = self.route(at, (action, place))
             self.stage += 1
             self.fresh()
             if not self.won:
@@ -682,30 +727,31 @@ def main():
     """One world, explored in a process of its own. The task comes in as one line, and what is found goes out line by line."""
     task = json.loads(sys.stdin.readline())
     say = lambda **what: print(json.dumps(what), flush=True)
-    explorer = Explorer(Far(task["address"]), task["most"], lambda text: say(tell=text), task.get("past"), monotonic() + task["seconds"])
+    explorer, wrong = Explorer(Far(task["address"]), task["most"], lambda text: say(tell=text), task.get("past"), monotonic() + task["seconds"], task.get("routes")), None
     try:
-        out = explorer.run()
-        say(out={**out, "account": explorer.account(), "won by": explorer.won_by}, learnt=explorer.sorts)
+        explorer.run()
     except Exception as error:                      # the world went away, or showed something nobody can read
-        say(error=f"{type(error).__name__}: {str(error)[:300]}", out={"stages": explorer.stage, "won": False, "actions": explorer.taken, "account": explorer.account(), "won by": explorer.won_by}, learnt=explorer.sorts)
+        wrong = f"{type(error).__name__}: {str(error)[:300]}"
+    say(error=wrong, stages=explorer.stage, won=bool(getattr(explorer, "won", False)), actions=explorer.taken, account=explorer.account() if explorer.taken else [], learnt=explorer.sorts, routes=explorer.routes,
+        **{"won by": explorer.won_by})
 
 
-def explore(address, most, seconds, past, stop, tell=lambda text: None):
+def explore(address, most, seconds, past, routes, stop, tell=lambda text: None):
     """Explore a world at an address until it is mastered, the actions or the time are used up, or stop is set."""
-    task = json.dumps({"address": address, "most": most, "seconds": seconds, "past": past})
+    task = json.dumps({"address": address, "most": most, "seconds": seconds, "past": past, "routes": routes})
     with subprocess.Popen([sys.executable, "-B", "-c", "from bridge.eic.worlds import main; main()"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, cwd=Path(__file__).resolve().parents[2]) as child:
-        try:
-            child.stdin.write(task + "\n")
-            child.stdin.close()
-            last = {}
-            for line in child.stdout:
-                said = json.loads(line)
-                if "tell" in said:
-                    tell(said["tell"])
-                else:
-                    last = said
-                if stop.is_set():
-                    break
-            return last
-        finally:
-            child.kill()
+        def watch():
+            while child.poll() is None:
+                if stop.wait(0.3):
+                    child.kill()
+        Thread(target=watch, daemon=True).start()
+        child.stdin.write(task + "\n")
+        child.stdin.close()
+        last = {}
+        for line in child.stdout:
+            said = json.loads(line)
+            if "tell" in said:
+                tell(said["tell"])
+            else:
+                last = said
+    return last

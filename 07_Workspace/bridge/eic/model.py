@@ -41,12 +41,12 @@ def loads(text):
 
 
 def held(pieces, field):
-    """How likely a model held the words it put into one text field of a JSON reply. pieces: [(word part, logarithm of its chance)]."""
+    """How likely a model held what it put into one field of a JSON reply. pieces: [(word part, logarithm of its chance)]."""
     text = "".join(t for t, _ in pieces)
-    opened = re.search(rf'"{field}"\s*:\s*"', text)
+    opened = re.search(rf'"{field}"\s*:\s*("?)', text)
     if not opened:
         return None
-    end, at, total = re.compile(r'(?<!\\)"').search(text, opened.end()), 0, 0.0
+    end, at, total = re.compile(r'(?<!\\)"' if opened[1] else r"\s*[,}]").search(text, opened.end()), 0, 0.0
     for token, chance in pieces:
         if at + len(token) > opened.end() and at < (end.start() if end else len(text)):
             total += chance
@@ -65,7 +65,7 @@ class Model:
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None):
         """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers.
 
-        odds: a text field of the shape. How likely the model itself held these words, from 0 to 1, comes back in the field "odds", None if the server does not say."""
+        odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         body = {"messages": messages, "max_tokens": most, "temperature": heat, "stream": True, "stream_options": {"include_usage": True}}
@@ -84,7 +84,7 @@ class Model:
         pieces = []
         text = self._stream(body, stop or Event(), seconds, pieces)
         reply = loads(text) if shape else text.strip()
-        return {**reply, "odds": held(pieces, odds)} if odds else reply
+        return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds else reply
 
     def _stream(self, body, stop, seconds, pieces):
         while not self.room.acquire(timeout=0.2):

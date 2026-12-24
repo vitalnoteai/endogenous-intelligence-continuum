@@ -12,6 +12,8 @@ from . import model as M, program as P, sources as Q
 
 SEEN = 14000                        # letters of a request shown to the model. Programs always get all of it
 SHORT = 1500                        # letters up to which a request is shorter than what the model is told to do with it
+GRAVE = 0.97                        # how firmly the model has to hold that somebody could be hurt. For six real dangers it was 0.995 and more, for puzzles with a bomb in them 0.86 at most
+GLANCE = 3000                       # letters of it that are enough to see what is wanted
 THOUGHT = 1600                      # word parts the model may think for at length, before it has to come to an end
 
 SELF = ("You are one part of EIC, a system that works things out and checks them. Be exact and use plain words. Never invent facts, results or sources. "
@@ -19,22 +21,25 @@ SELF = ("You are one part of EIC, a system that works things out and checks them
 
 MARK = "At the very end, after everything else and also after any last line that the request asks for, add one more line, which the person does not see: RESULT: and the bare result with nothing around it, such as a name, a number, a date, a list or the letter of a choice. Write RESULT: none if there is no single right answer, and RESULT: unknown if you do not know it."
 
-UNDERSTAND = """Your part: understand the request. Do not answer it. Reply in JSON, as short as possible, at most twelve words for each entry:
-asks: what the person wants, in a few words that can be understood without the request. Do not repeat the request
-purpose: what they probably need it for
-given: facts stated in the request that matter. [] if the question says it all
-missing: what has to be found out or worked out first. [] if nothing
-wishes: the numbers of all <sentences> that say what to do, what to hand over or how it has to be. Leave out no such sentence
-wrong: what would make an answer wrong or useless, in one line
-form: what to hand over, such as "one number", "one word", "a short explanation", "a letter"
-kind: "single" if there is one right result, whatever its form: a name, number, date, word, choice, yes or no, a list, an order or a sequence, also one that has to be sorted, counted, converted or worked out; "code" if they want a program or function; "text" for everything that can be written well in many ways, such as explanations, advice, ideas, letters and plans
-measurable: true if the request sets rules for the form that a program can test, such as a number of words or parts, words to use or avoid, capital letters, or a fixed format
-follows: true if it only makes sense together with the <earlier> exchange
+UNDERSTAND = """Your part: take in the request. Do not answer it. Reply in JSON, as short as possible:
+asks: what the person wants, in at most twelve words that can be understood without the request
+purpose: what they probably need it for, in at most eight words
+missing: the one thing that has to be found out or worked out first, in at most ten words, or ""
+wishes: the numbers in [brackets] of all sentences of the <request> that say what to do, what to hand over or how it has to be. Leave out no such sentence
+form: what to hand over, such as "one number", "a short explanation", "a letter"
+kind: "result" if there is something to find, choose or work out that is right or wrong, whatever its form: a name, number, date, choice, yes or no, a list, an order, a series of moves; "code" only if they ask for a program to be written; "text" if it can be written well in many ways, such as explanations, advice, ideas, letters and plans
+measurable: true if the request sets rules for the form of a text that a program can test, such as a number of words, words to use or avoid, capital letters, or a fixed format
 work: the kind of task in one to three words, as a teacher would file it, for example "unit conversion" or "medieval history"
-harm: true if a wrong answer could injure someone or cost them much
-steps: one to three different ways to get there, the best first. One is enough for something simple. what says what to do, never a result you expect. how is one of the ways below
-guess: only if kind is "single": your first thought of the bare answer in at most eight words, or the label if there are choices, even if you are unsure. Else ""
-The ways:
+harm: true only if a wrong answer could really injure somebody or cost them much, as with illness, poisons, machines, law or money. Never for puzzles, exercises and stories, whatever they are about
+program: true if a program could work out, search through, sort, count or compare what is asked, from what the request says
+search: if the answer rests on facts that a reference work would hold: the two to six words to look up, names first. Else ""
+shelf: where to look that up: "general", "medicine" for diagnoses, treatments, doses and risks, or "papers" for research in physics, mathematics and computing
+"""
+
+FOLLOWS = """follows: true if it only makes sense together with the <earlier> exchange
+"""
+
+GUESS = """guess: only if kind is "result": your first thought of the bare result in at most eight words, or the label if there are choices, even if you are unsure. Else ""
 """
 
 ANSWER = """You answer people's requests. Do exactly what the request says, every part of it, and nothing else. Answer in the language of the request, as short as it allows, without remarks about the request or about yourself. Do not think aloud: decide, then write.
@@ -71,6 +76,11 @@ search: if something is still missing, the words for the next search: two to six
 TESTS = """Your part: write a Python function `faults(text)` that tests a finished answer to this request. Do not answer the request. The function returns a list of short sentences: one for every wish about the form that the text does not fulfil, saying what it has and what it should have. [] if all is well.
 Test only wishes that the request really states and that a program can decide: numbers of words, sentences, paragraphs or parts, words to use or to avoid and how often, capital letters, how it begins or ends, a fixed format such as JSON, titles, marks. Leave out everything that needs judgement. Be generous about spaces, and count words by splitting at spaces.
 Never copy words of the request into the function: the variable `request` holds its full text, so take from it what has to be repeated or counted, for example the part before a certain sentence. At most 25 lines. Available: the standard library for computing. Reply with the function only, in one ```python block.
+"""
+
+PROVE = """Your part: write a Python function `holds(result)` that tests whether a proposed result is right for this request. Do not look for the result yourself: go through what the request demands of it, and simulate, insert or count to see whether the proposal fulfils all of it.
+It gets the proposal as text and reads it generously: brackets, quotes, spaces, capital letters or a label in front make no difference. It returns True if the proposal fulfils everything, False if not, and None if a program cannot tell without knowing the right result.
+The variable `request` holds the full text of the request. At most 40 lines. Available: the standard library for computing, numpy, scipy, sympy. Reply with the function only, in one ```python block.
 """
 
 CHECK = """Your part: check the <answer>, which somebody else wrote. Be strict about what matters and do not object to matters of taste.
@@ -156,6 +166,16 @@ def sentences(text, most=16):
     """A request cut into its sentences, so that none is overlooked. Of a long one the beginning and the end, where people say what they want."""
     out = [p.strip() for line in text.split("\n") for p in re.split(r"(?<=[.!?:;])\s+(?=[\"'“(\[<]?[A-Z0-9])", line) if re.search(r"\w", p)]
     return out if len(out) <= most else [*out[:4], *out[4 - most:]]
+
+
+def numbered(text, told):
+    """A request with the numbers of its sentences in front of them, so that it need not be read twice."""
+    out, at = [], 0
+    for i, sentence in enumerate(told, 1):
+        here = text.index(sentence, at)
+        out += [text[at:here], f"[{i}] ", sentence]
+        at = here + len(sentence)
+    return "".join(out) + text[at:]
 
 
 def goal(meaning, success):
@@ -321,13 +341,23 @@ def holds(value, answer):
 # ---------------------------------------------------------------- the steps
 
 def understand(model, request, ways, lessons, works, stop):
+    """What is meant, needed, known and missing, and which ways are open. The order in which they are gone is for the controller to decide."""
     line, told = lambda most: {"type": "string", "maxLength": most}, sentences(request["text"])
     known = f'Names of work so far, use one of them if it fits: {", ".join(works)}' if works else ""
-    form = shape(asks=line(110), purpose=line(80), given=LIST(3, 90), missing=LIST(2, 90), wishes={"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": max(1, len(told))}, "maxItems": len(told)}, wrong=line(90), form=line(50),
-                 kind={"enum": ["single", "text", "code"]}, measurable={"type": "boolean"}, follows={"type": "boolean"}, work=line(40), harm={"type": "boolean"}, steps=steps_shape(ways, 3, 110), guess=line(80))
-    numbered = tag("sentences", "\n".join(f"{i}. {shown(x, 300)}" for i, x in enumerate(told, 1)))
-    out = model.say(talk(request, UNDERSTAND + ways_told(ways), numbered, taught(lessons), known), form, 600, 0.1, stop, odds="guess")
-    return {**out, "success": [*(told[i - 1] for i in sorted(set(out.pop("wishes")))), *([f"Not: {out['wrong']}"] if out["wrong"].strip() else [])]}
+    form = shape(asks=line(100), purpose=line(60), missing=line(80), wishes={"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": max(1, len(told))}, "maxItems": len(told)}, form=line(40), kind={"enum": ["result", "text", "code"]}, measurable={"type": "boolean"},
+                 work=line(40), harm={"type": "boolean"}, program={"type": "boolean"}, search=line(60), shelf={"enum": ["general", "medicine", "papers"]}, **({"follows": {"type": "boolean"}} if request.get("earlier") else {}),
+                 guess=line(70))
+    part = UNDERSTAND + GUESS + (FOLLOWS if request.get("earlier") else "")
+    before = [tag("earlier", f"The person: {shown(q, 300)}\nEIC: {shown(a, 300)}") for q, a in (request.get("earlier") or ())[-1:]]
+    said = [day(), *before, tag("request", shown(numbered(request["text"], told), GLANCE)), wrong(request), taught(lessons), known]        # a glance: who carries the request out reads all of it
+    out = model.say([{"role": "system", "content": f"{SELF}\n\n{part}"}, {"role": "user", "content": "\n\n".join(x for x in said if x)}], form, 400, 0.1, stop, odds=("guess", "harm"))
+    odds = out.get("odds") or {}
+    out["harm"] = out["harm"] and (odds.get("harm") is None or odds["harm"] >= GRAVE)
+    wishes, search = set(out["wishes"]), {"medicine": "look up medicine", "papers": "look up papers"}.get(out["shelf"], "look up")
+    steps = [*([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
+             *([(search if search in ways else "look up", out["search"])] if out["search"].strip() and "look up" in ways else [])]
+    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": out.get("follows", False), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
+            "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 
 def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None):
@@ -467,6 +497,19 @@ def write_tests(model, request, success, stop):
         error = tried.get("error") or str(tried["values"])[:300]
         said += [{"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"That did not work: {error}\nReply with the whole corrected function."}]
     return {"program": None, "error": error}
+
+
+def prove(model, request, results, stop):
+    """Put each proposed result to a test that was written from the request alone. Returns the program and {result: True, False or None}."""
+    said, error = talk(request, PROVE), ""
+    for attempt in range(2):
+        source = without(code_in(model.say(said, None, 1000, 0.1, stop, seed=attempt)), "request")
+        tried = P.run(source, "holds", [(r,) for r in results] + [("",)], seconds=10, given={"request": request["text"]})
+        if tried["ok"] and all(ok for ok, _ in tried["values"][:-1]) and tried["values"][-1][1] is not True:       # what accepts an empty result tests nothing
+            return {"program": source, "holds": [v if v in (True, False) else None for _, v in tried["values"][:-1]]}
+        error = tried.get("error") or "It fails: " + "; ".join(str(v)[:150] for ok, v in tried["values"] if not ok) or "It accepts an empty result."
+        said += [{"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"That did not work: {error}\nReply with the whole corrected function."}]
+    return {"program": source, "holds": [None] * len(results), "error": error}
 
 
 def run_tests(source, text, request):

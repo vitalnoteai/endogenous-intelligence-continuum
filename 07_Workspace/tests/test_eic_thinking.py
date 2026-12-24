@@ -5,28 +5,33 @@ whose replies are written down in each test, so that a test shows what EIC makes
 """
 import json
 import os
+import random
 import re
 import tempfile
 import time
 import unittest
-from threading import Event
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Event, Thread
 from unittest.mock import patch
 from uuid import uuid4
 
-from bridge.eic import experience, model as M, pathway, sources as Q, thinking, thoughts as T
+import numpy as np
+
+from bridge.eic import experience, model as M, pathway, sources as Q, thinking, thoughts as T, worlds as W
 from bridge.eic.mind import Mind
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "mend": T.MEND,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
          "rule": experience.RULE, "reflect": experience.REFLECT}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
 
-def meant(**other):
-    """What the model says a request means, unless a test says otherwise."""
-    return {"asks": "the thing asked for", "purpose": "to know it", "given": [], "missing": [], "wishes": [1], "wrong": "", "form": "one word", "kind": "single", "measurable": False, "follows": False, "work": "general", "harm": False, "guess": "", "odds": None,
-            "steps": [{"how": "know", "what": "say it"}], **other}
+def meant(steps=(), kind="single", **other):
+    """What the model says a request means, unless a test says otherwise. steps: the ways it holds to be open, as EIC writes them down."""
+    look = next((s for s in steps if s["how"].startswith("look up")), {"how": "", "what": ""})
+    return {"asks": "the thing asked for", "purpose": "to know it", "missing": "", "wishes": [1], "form": "one word", "kind": {"single": "result"}.get(kind, kind), "measurable": False, "follows": False, "work": "general", "harm": False, "guess": "", "odds": {},
+            "program": any(s["how"] == "compute" for s in steps), "search": look["what"], "shelf": {"look up medicine": "medicine", "look up papers": "papers"}.get(look["how"], "general"), **other}
 
 
 class Voice:
@@ -34,7 +39,7 @@ class Voice:
     slots, local, name = 2, True, "stand-in"
 
     def __init__(self, **says):
-        self.says, self.heard = {"check": FINE, "understand": meant(), "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
+        self.says, self.heard = {"check": FINE, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
 
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None):
@@ -139,17 +144,18 @@ class Weighing(unittest.TestCase):
 
 class Understanding(Talk):
     def test_all_five_entries_are_in_the_shared_state_and_outlast_a_restart(self):
-        self.speak(understand=meant(asks="the capital of France", purpose="a quiz", given=["It is about France."], missing=["the capital"], wrong="a city in another country"), answer="Paris\nRESULT: Paris", opinion="It is Paris.\nRESULT: Paris")
-        rid = self.ask("What is the capital of France?")["id"]
+        self.speak(understand=meant(asks="the capital of France", purpose="a quiz", missing="the capital", wishes=[2]), answer="Paris\nRESULT: Paris", opinion="It is Paris.\nRESULT: Paris")
+        rid = self.ask("I am learning about France. What is its capital?")["id"]
         self.mind.close()
         self.mind = Mind(self.project, crew=self.crew)
         view = self.mind.view(rid)
         self.assertEqual(view["meaning"]["asks"], "the capital of France")
         self.assertEqual(view["meaning"]["purpose"], "a quiz")
         self.assertEqual(view["need"]["result"], "one word")
-        self.assertEqual(view["truth"]["facts"], ["It is about France."])
+        self.assertEqual(view["truth"]["facts"], ["I am learning about France."])
+        self.assertEqual(view["truth"]["still unknown"], ["the capital"])
         self.assertTrue(view["change"]["missing"])
-        self.assertEqual(view["success"]["criteria"], ["What is the capital of France?", "Not: a city in another country"])
+        self.assertEqual(view["success"]["criteria"], ["What is its capital?"])
 
     def test_every_wish_is_kept_in_the_words_of_the_person(self):
         self.speak(understand=meant(kind="text", wishes=[1, 2, 4]), answer="Come on Friday.\nRESULT: none")
@@ -221,14 +227,14 @@ class Combining(Talk):
         self.assertIsNone(M.held(parts, "other"))
 
     def test_a_firm_first_thought_that_is_confirmed_settles_an_easy_question(self):
-        self.speak(understand=meant(guess="Paris", odds=0.98), answer="It is Paris.\nRESULT: Paris")
+        self.speak(understand=meant(guess="Paris", odds={"guess": 0.98}), answer="It is Paris.\nRESULT: Paris")
         view = self.ask("What is the capital of France?")
         self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("opinion")), ("It is Paris.", "knowledge + sure thought", 0))
 
     def test_a_vague_first_thought_makes_eic_look_harder(self):
         looked = []
         for odds, place in ((0.95, "What was the capital of Gaul?"), (0.2, "Who first settled at the mouth of the Rhone?")):
-            self.speak(understand=meant(guess="Lyon", odds=odds), answer="It is Lyon.\nRESULT: Lyon", opinion="RESULT: Lyon")
+            self.speak(understand=meant(guess="Lyon", odds={"guess": odds}), answer="It is Lyon.\nRESULT: Lyon", opinion="RESULT: Lyon")
             self.voice.heard.clear()
             self.ask(place)
             looked.append(self.voice.count("opinion"))
@@ -266,14 +272,33 @@ class Combining(Talk):
         self.ask("Is it so?")
         self.assertTrue(both.is_set())
 
-    def test_every_way_is_offered_to_the_planner(self):
+    def test_every_way_is_offered_when_the_first_ones_failed(self):
         self.library(("x", "y"))
-        self.speak(answer="Yes\nRESULT: yes", opinion="RESULT: yes")
+        self.speak(answer="I do not know.\nRESULT: unknown", opinion="RESULT: unknown")
         self.ask("Is it so?")
-        told = next(told for part, told, _ in self.voice.heard if part == "understand")
+        told = next(told for part, told, _ in self.voice.heard if part == "again")
         for way in WAYS:
             if way != "look up papers":
                 self.assertIn(f"- {way}: ", told)
+
+    def test_a_result_is_tested_against_the_request_itself(self):
+        """Two ways disagree. A test written from the request alone, by a step that sees no result, tells which of them holds."""
+        tests = """```python
+def holds(result):
+    numbers = [int(n) for n in result.split(",")] if result.strip() else []
+    return len(numbers) == 2 and sum(numbers) == 10 and numbers[0] * numbers[1] == 21
+```"""
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the two numbers"}]), answer="4, 6\nRESULT: 4, 6", program=["```python\nanswer = '3, 7'\n```", "```python\nanswer = 0 / 0\n```"], prove=tests, opinion="RESULT: unknown")
+        view = self.ask("Which two numbers have the sum 10 and the product 21?")
+        self.assertIn("3, 7", view["basis"]["result"])
+        self.assertIn("tested", view["basis"]["ground"])
+        self.assertGreater(view["confidence"], 0.8)
+        self.assertNotIn("4, 6", next(told for part, told, _ in self.voice.heard if part == "prove"))
+
+    def test_a_test_that_accepts_nothing_as_an_answer_is_not_believed(self):
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 5\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
+        view = self.ask("How many are there?")
+        self.assertNotIn("tested", view["basis"]["ground"])
 
 
 class Gaps(Talk):
@@ -382,6 +407,28 @@ class Correction(Talk):
         self.assertEqual([(n["text"], n["status"]) for n in self.mind.state.find("insight")], [("Look closer.", "set aside")])
         self.assertEqual(self.mind.thinking.experience.lessons(self.mind.state.find("request")[0]), [])
 
+    def test_what_was_not_answered_in_time_teaches_as_well(self):
+        slow = lambda told, stop: stop.wait(20) and (_ for _ in ()).throw(M.Cut("stopped"))
+        self.speak(understand=slow, answer=slow)
+        view = self.ask("How many legs has the beetle in the Hartmann collection?", wait=0.5)
+        self.assertEqual(view["status"], "open")
+        view = self.mind.report(view["id"], False, "6")
+        self.assertEqual((view["status"], view["answer"]), ("refuted", None))
+        self.assertEqual([(n["body"]["right"], n["status"]) for n in self.mind.state.find("insight")], [("6", "to think over")])
+        with self.assertRaises(ValueError):
+            self.mind.report(self.ask("And the ant?", wait=0.2)["id"], False)
+
+    def test_an_answer_comes_before_the_time_is_up(self):
+        """The likeliest result so far, or the plain statement that there is none."""
+        slow = lambda told, stop: stop.wait(30) and (_ for _ in ()).throw(M.Cut("stopped"))
+        for answer, said in (("Lyon\nRESULT: Lyon", "Lyon"), (slow, "I could not work this out in the time there was.")):
+            self.speak(answer=answer, opinion=slow)
+            began = time.monotonic()
+            view = self.ask(f"What lies behind the hill {said[:3]}?", wait=thinking.LATE + 2, within=thinking.LATE + 2)
+            self.assertEqual((view["status"], view["answer"]), ("delivered", said))
+            self.assertLess(time.monotonic() - began, thinking.LATE + 2)
+            self.assertLess(view["confidence"], thinking.SURE)
+
     def test_a_remark_in_plain_words_reaches_the_next_try(self):
         self.speak(understand=meant(kind="text"), answer=lambda told: "Dear Anna, welcome.\nRESULT: none" if "You forgot her name" in told else "Welcome.\nRESULT: none")
         first = self.ask("Write a greeting for Anna.")
@@ -402,31 +449,71 @@ class Correction(Talk):
 class Tools(Talk):
     study = 60.0
 
-    def solve(self, tool):
+    GOOD = 'def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what.\n    first, second: the numbers"""\n    return first * second'
+
+    def solve(self, tool, until=lambda t: t["status"] != "in training", confirm=False, **parts):
         """A request that a program solved, and what the model makes of that program."""
         def program(told):
             a, b = map(int, re.findall(r"(\d+) times (\d+)", told)[-1])
             return f"```python\nanswer = {a} * {b}\n```"
         cases = [{"request": f"What is {a} times {b}?", "arguments": {"first": a, "second": b}} for a, b in ((6, 7), (8, 9), (11, 12), (13, 5))]
-        self.speak(understand=meant(work="arithmetic", steps=[{"how": "compute", "what": "the product"}]), answer=lambda told: "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])), program=program,
-                   tool=f"```python\n{tool}\n```\n```json\n{json.dumps(cases)}\n```")
-        self.assertEqual(self.ask("What is 6 times 7?")["answer"], "42")
+        self.speak(**{"understand": meant(work="arithmetic", steps=[{"how": "compute", "what": "the product"}]), "answer": lambda told: "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])), "program": program,
+                      "tool": f"```python\n{tool}\n```\n```json\n{json.dumps(cases)}\n```", **parts})
+        view = self.ask("What is 6 times 7?")
+        self.assertIn("42", view["answer"])
+        if confirm:
+            self.mind.report(view["id"], True)
+        return view, self.made(until)
+
+    def made(self, until):
+        """The tools there are, as soon as one of them has come that far."""
         end = time.monotonic() + 20
-        while not self.mind.state.count("event", "action='tool'") and time.monotonic() < end:
+        while not any(map(until, self.mind.state.find("tool", "kind IS NULL"))) and time.monotonic() < end:
             time.sleep(0.05)
         return self.mind.state.find("tool", "kind IS NULL")
 
     def test_a_program_becomes_a_tool_after_solving_requests_it_was_not_made_from(self):
-        made = self.solve('def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what.\n    first, second: the numbers"""\n    return first * second')
-        self.assertEqual([(t["name"], t["status"], t["passed"]) for t in made], [("multiply_numbers", "qualified", 3)])
-        self.speak(understand=lambda told: meant(work="arithmetic", steps=[{"how": "tool multiply_numbers", "what": "the product"}]) if "tool multiply_numbers" in told else meant(), fill='{"first": 21, "second": 3}')
+        _, made = self.solve(self.GOOD)
+        self.assertEqual([(t["name"], t["status"], t["passed"]) for t in made], [("multiply_numbers", "qualified", 2)])
+        self.speak(understand=meant(work="arithmetic"), fill='{"first": 21, "second": 3}')
         view = self.ask("What is 21 times 3?")
-        self.assertEqual(view["basis"]["ground"], "knowledge + tool")
+        self.assertEqual(view["basis"]["ground"], "tool")
         self.mind.report(view["id"], False, "64")
         self.assertEqual(self.mind.state.get("tool", made[0]["id"])["status"], "withdrawn")
 
     def test_a_program_that_only_fits_its_own_request_does_not(self):
-        self.assertEqual(self.solve('def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what."""\n    return 42'), [])
+        _, made = self.solve('def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what."""\n    return 42')
+        self.assertEqual([(t["status"], t["passed"]) for t in made], [("withdrawn", 0)])
+
+    def test_what_a_person_confirms_becomes_a_tool_however_unsure_eic_was(self):
+        tool = lambda told: f"```python\n{self.GOOD}\n```\n```json\n" + json.dumps([{"request": "What is 6 times 7?", "arguments": {"first": 6, "second": 7}}, {"request": "What is 8 times 9?", "arguments": {"first": 8, "second": 9}}]) + "\n```"
+        self.speak(understand=meant(work="arithmetic", steps=[{"how": "compute", "what": "the product"}]), answer=lambda told: "42\nRESULT: 42" if "likeliest is 42" in told else "41\nRESULT: 41", opinion=["RESULT: 40", "RESULT: unknown"], program=["```python\nanswer = 6 * 7\n```", "```python\nanswer = 0 / 0\n```"], tool=tool)
+        view = self.ask("What is 6 times 7?")
+        self.assertEqual(view["answer"], "42")
+        self.assertLess(view["confidence"], 0.8)
+        time.sleep(0.5)
+        self.assertEqual(self.mind.state.find("tool", "kind IS NULL"), [])
+        self.mind.report(view["id"], True)
+        self.assertEqual([t["name"] for t in self.made(lambda t: True)], ["multiply_numbers"])
+
+    def test_a_tool_in_training_is_tried_on_what_really_happened_first(self):
+        """Requests with a known outcome come before made-up ones, and every case that was tried is kept."""
+        self.speak(understand=meant(), answer=lambda told: "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])), opinion=lambda told: "RESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])))
+        self.mind.report(self.ask("What is 3 times 4?")["id"], True)
+        self.speak(understand=meant(), answer="31\nRESULT: 31", opinion="RESULT: 31")
+        self.mind.report(self.ask("What is 5 times 6?")["id"], False, "30")
+        fill = lambda told: json.dumps(dict(zip(("first", "second"), map(int, re.findall(r"What is (\d+) times (\d+)", told)[-1]))))
+        _, made = self.solve(self.GOOD, confirm=True, fill=fill, opinion="RESULT: unknown", answer=lambda told: "42\nRESULT: 42" if re.search("(settled|likeliest is)[: ]+42", told) else "I do not know.\nRESULT: unknown")
+        self.assertEqual([(t["status"], t["passed"], t["tested"]) for t in made], [("qualified", 2, 2)])
+        self.assertEqual({c["request"] for c in made[0]["body"]["cases"] if c.get("passed")}, {"What is 3 times 4?", "What is 5 times 6?"})
+
+    def test_a_tool_for_this_kind_of_request_is_used_at_once(self):
+        """Nobody has to think of it: neither the first look, which names no way here, nor a person."""
+        self.solve(self.GOOD)
+        before = self.voice.count("answer")
+        self.speak(understand=meant(), fill='{"first": 21, "second": 3}', answer=lambda told: "It is 63.\nRESULT: 63" if "settled: 63" in told else "It is 60.\nRESULT: 60")
+        view = self.ask("What is 21 times 3?")
+        self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("answer") - before), ("It is 63.", "tool", 1))
 
 
 class Checking(Talk):
@@ -497,6 +584,15 @@ class Harm(Talk):
         self.assertIsNone(view["note"])
         self.assertIn("medical literature", {place for place, _ in self.asked})
 
+    def test_a_faint_suspicion_of_harm_does_not_cost_the_person_time(self):
+        """A puzzle with a bomb in it is a puzzle. How firmly the model holds its judgement decides, not the bare word."""
+        self.library(("Bombs", "Bombs are dangerous."))
+        for firm, harm in ((0.69, False), (0.995, True)):
+            self.speak(understand=meant(harm=True, asks="moves that leave 3 litres", odds={"harm": firm}), answer="fill, pour\nRESULT: fill, pour", opinion="RESULT: fill, pour")
+            view = self.ask(f"Which moves leave {4 + harm} litres in a jug before the bomb goes off?")
+            self.assertEqual(view["meaning"]["harm"], harm)
+            self.assertEqual(any(s["how"].startswith("look up") for s in view["need"]["steps"]), harm)
+
 
 class Ordering(unittest.TestCase):
     def test_a_test_is_worth_what_it_is_expected_to_change(self):
@@ -508,6 +604,18 @@ class Ordering(unittest.TestCase):
 
 
 class Open(Talk):
+    def test_how_long_a_step_takes_follows_from_the_speed_of_this_machine(self):
+        """Until EIC has seen such steps, it reckons with what there is to write and how fast its model writes."""
+        r = {"id": "0" * 32}
+        guess = lambda: self.mind.thinking.work("compute", r, lambda stop: None, None).seconds
+        self.voice.spent = {"written": 0, "seconds": 0.0}
+        quick = guess()
+        self.voice.spent = {"written": 700, "seconds": 100.0}
+        self.assertAlmostEqual(guess(), thinking.LENGTH["compute"] / 7.0)
+        self.assertGreater(guess(), 4 * quick)
+        self.mind.hazard["compute|"] = [3, 3, 0.1, 30.0]                # three times seen, ten seconds each
+        self.assertEqual(guess(), 10.0)
+
     def test_what_is_tried_next_follows_from_what_has_paid_off(self):
         """The same question at the same point: which test comes next depends on what experience says of each."""
         wanted = {}
@@ -530,6 +638,135 @@ class Open(Talk):
         """No worked answer and no fixed plan stands in what the model is told."""
         for words in PARTS.values():
             self.assertNotRegex(words, r"(?i)step 1|first, look up|always compute")
+
+
+class Rooms:
+    """A toy world of rooms. Something small is steered through them. A coloured patch opens the door, and the goal lies behind it.
+
+    Which control moves where, and which colour does what, is drawn by chance, so that nothing about it can be known beforehand.
+    """
+    WALL, FLOOR = 5, 0
+
+    def __init__(self, seed, stages=2, size=20):
+        dice = random.Random(seed)
+        self.moves = dict(zip(dice.sample([1, 2, 3, 4], 4), ((-2, 0), (2, 0), (0, -2), (0, 2))))
+        self.me, self.key, self.door, self.goal = dice.sample([2, 3, 4, 6, 7, 8, 9], 4)
+        self.dice, self.stages, self.size, self.done, self.acts = dice, stages, size, 0, 0
+        self.plans = [self.draw() for _ in range(stages)]
+        self.start()
+
+    def draw(self):
+        rows = [2 * self.dice.randint(1, 8) for _ in range(4)]
+        return {"me": (rows[0], 2), "key": (rows[1], 6), "gap": rows[2], "goal": (rows[3], 16), "locked": self.dice.random() < 0.7}
+
+    def start(self):
+        plan = self.plans[min(self.done, self.stages - 1)]
+        self.at, self.shut = plan["me"], plan["locked"]
+
+    def shown(self):
+        plan, g = self.plans[min(self.done, self.stages - 1)], np.zeros((self.size, self.size), int)
+        g[:2], g[-2:], g[:, :2], g[:, -2:], g[:, 10:12] = (self.WALL,) * 5
+        g[plan["gap"]:plan["gap"] + 2, 10:12] = self.door if self.shut else self.FLOOR
+        if self.shut:
+            g[plan["key"][0]:plan["key"][0] + 2, plan["key"][1]:plan["key"][1] + 2] = self.key
+        g[plan["goal"][0]:plan["goal"][0] + 2, plan["goal"][1]:plan["goal"][1] + 2] = self.goal
+        g[self.at[0]:self.at[0] + 2, self.at[1]:self.at[1] + 2] = self.me
+        return g
+
+    def seen(self):
+        return [self.shown().tolist()], self.done, False, self.done >= self.stages, [1, 2, 3, 4]
+
+    def again(self):
+        self.acts += 1
+        self.start()
+        return self.seen()
+
+    def act(self, action, place=None):
+        self.acts += 1
+        plan, (dy, dx) = self.plans[min(self.done, self.stages - 1)], self.moves[action]
+        to = self.at[0] + dy, self.at[1] + dx
+        there = set(self.shown()[to[0]:to[0] + 2, to[1]:to[1] + 2].ravel().tolist())
+        if self.WALL not in there and self.door not in there:
+            self.at = to
+            self.shut &= to != plan["key"]
+            if to == plan["goal"]:
+                self.done += 1
+                self.start()
+        return self.seen()
+
+
+class Worlds(Talk):
+    def served(self, world):
+        """A world at an address, as anyone could offer one."""
+        class Door(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}")
+                pictures, done, over, won, actions = world.again() if self.path == "/again" else world.act(body["action"], body["place"])
+                reply = json.dumps({"pictures": pictures, "stages done": done, "over": over, "won": won, "actions": actions}).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(reply)))
+                self.end_headers()
+                self.wfile.write(reply)
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Door)
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return f"http://127.0.0.1:{server.server_address[1]}"
+
+    def test_worlds_nobody_explained_are_worked_out(self):
+        """Ten worlds with controls, colours and rooms drawn by chance. Trying at random finishes hardly any in as many actions."""
+        done, blind = 0, 0
+        for seed in range(10):
+            done += W.Explorer(Rooms(seed), 400).run()["won"]
+            world, dice = Rooms(seed), random.Random(seed)
+            while world.acts < 400 and world.done < world.stages:
+                world.act(dice.choice([1, 2, 3, 4]))
+            blind += world.done >= world.stages
+        self.assertGreaterEqual(done, 9)
+        self.assertLessEqual(blind, 3)
+
+    def test_what_it_foresees_comes_true_and_what_does_not_is_mended(self):
+        world = Rooms(3)
+        explorer = W.Explorer(world, 400)
+        explorer.run()
+        self.assertEqual({a: tuple(by) for a, by in explorer.shifts.items()}, world.moves)
+        self.assertTrue(any(k[0] == Rooms.WALL and stopped > passed for k, (passed, stopped) in explorer.trodden.items()))
+
+    def test_a_world_met_again_is_gone_through_the_way_that_is_known(self):
+        first = W.Explorer(Rooms(5), 400)
+        out = first.run()
+        again = W.Explorer(Rooms(5), 400, routes=first.routes).run()
+        self.assertTrue(out["won"] and again["won"])
+        self.assertEqual(again["actions"], sum(map(len, first.routes.values())))          # not one step more than the ways it knows
+        self.assertLess(again["actions"], out["actions"])
+        changed = W.Explorer(Rooms(6), 400, routes=first.routes).run()          # another world behind the same address: the known way fails, and it finds out anew
+        self.assertTrue(changed["won"])
+
+    def test_what_paid_off_in_one_world_is_tried_first_in_the_next(self):
+        thing = W.things(np.pad(np.full((2, 2), 3), 6))[0][-1]
+        past = W.merged({}, {W.sort_of("press", thing, 1): [10, 9, 8, 2, 0], W.sort_of("press", thing, 9): [10, 0, 0, 0, 0]})
+        mind = W.Explorer(None, past=past)
+        self.assertGreater(mind.expected("press", thing, 1), 1.2)
+        self.assertLess(mind.expected("press", thing, 9), 0.8)
+        self.assertEqual(W.merged(past, {W.sort_of("press", thing, 1): [1000, 1000, 1000, 0, 0]})[W.sort_of("press", thing, 1)][0], 10 + W.ONE)     # no single world teaches too much
+
+    def test_a_world_comes_in_through_the_ordinary_entry(self):
+        address = self.served(Rooms(5))
+        view = self.ask("Here is a machine nobody can explain. Find out how it works and finish it.", data={"world": {"address": address, "actions": 600}}, wait=60, within=60)
+        self.assertEqual((view["status"], view["confidence"]), ("delivered", 0.95))
+        self.assertIn("I finished the whole world", view["answer"])
+        self.assertTrue(all(view[part] for part in ("meaning", "need", "truth", "change", "success")))
+        self.assertTrue(self.mind.state.memo("worlds") and self.mind.state.memo("routes")[address])
+        self.assertEqual(self.voice.heard, [])                       # none of it was asked of the language model
+        self.assertIn("Stage 1 done", " ".join(f["what"] for f in view["truth"]["found"]))
+
+    def test_a_world_that_does_not_answer_is_said_to_be_out_of_reach(self):
+        view = self.ask("Work this out.", data={"world": "http://127.0.0.1:9"}, wait=30, within=30)
+        self.assertIn("I could not get into this world.", view["answer"])
+        self.assertLess(view["confidence"], 0.1)
 
 
 class Restart(Talk):

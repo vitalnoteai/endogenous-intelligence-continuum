@@ -63,7 +63,7 @@ function written(text) {
 }
 
 // What EIC has done for a request so far, one line for each step, in the order in which it happened.
-const DID = { understanding: 'Understood', 'look up': 'Looked up', compute: 'Wrote and ran a program', tool: 'Used a tool it made', skill: 'Used a skill', draft: 'Wrote an answer', opinion: 'Worked it out again, step by step', check: 'Checked the answer', measure: 'Measured the answer', gap: 'Found what is missing' };
+const DID = { understanding: 'Understood', 'look up': 'Looked up', compute: 'Wrote and ran a program', tool: 'Used a tool it made', skill: 'Used a skill', draft: 'Wrote an answer', opinion: 'Worked it out again, step by step', prove: 'Tested the result against your request', explore: 'Tried out how it works', mend: 'Put faults right', guess: 'First thought', check: 'Checked the answer', measure: 'Measured the answer', gap: 'Found what is missing' };
 function trail(v) {
   const said = (s) => {
     const about = s.how === 'check' || s.how === 'measure' ? (s.status === 'passed' ? 'It holds.' : (s.faults || []).join(' ')) : s.how === 'draft' ? s.result || '' : [s.what, s.result && s.how !== 'understanding' ? '→ ' + s.result : s.status === 'nothing' ? '→ nothing found' : s.status === 'failed' ? '→ it did not work' : ''].filter(Boolean).join(' ');
@@ -416,6 +416,7 @@ function insidePanel() {
   const rows = [...s.functions].sort((a, b) => b.load - a.load);
   return (
     `<div class="figures">${figure(s.capabilities.qualified, 'tested methods')}${figure(s.examples, 'examples and outcomes')}${figure(s['shared parts'].length, 'shared parts')}${figure('v' + s.judgement.version, 'search judgement')}</div>` +
+    learntBlocks(s.experience) +
     block('Load on each function', `<div class="meters" role="list">${rows
       .map((f) => {
         const short = f.margin < 0;
@@ -423,7 +424,6 @@ function insidePanel() {
         <span class="meter ${short ? 'short' : ''}"><i style="width:${Math.max(1.5, Math.min(100, 100 * f.load))}%"></i></span><span>${percent(f.load)}${short ? ` ${icon('CircleAlert', 13)}short` : ''}</span></div>`;
       })
       .join('')}</div><p class="hint">Demand on each function as a share of what it can carry now. Above 100% it is short, and functions that depend on it weaken.</p>`) +
-    learntBlocks(s.experience) +
     block('Working on now', s['working on'].length ? '<ul>' + s['working on'].map((w) => `<li>${esc(capital(w))}</li>`).join('') + '</ul>' : '<p class="hint">Nothing is waiting. EIC is at rest.</p>') +
     block('Parts it built and reuses', s['shared parts'].length ? table(s['shared parts'].map((p) => ({ part: p.name, 'what it does': p.what, 'found in': p.uses + ' places' }))) : '<p class="hint">None yet. A part is named when several tested methods share it.</p>') +
     block('Gates', s.gates ? `<dl class="pairsOf"><dt>Can waiting work be served in time?</dt><dd>${s.gates.service.open ? 'Yes' : 'No, lower-value work is held back'}</dd>

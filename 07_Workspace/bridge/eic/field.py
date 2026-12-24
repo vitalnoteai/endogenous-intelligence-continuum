@@ -34,7 +34,7 @@ EFFECT = {
     "understand": {"perception": 1.0, "memory": 0.3}, "look up": {"evidence": 1.0, "knowledge": 0.5, "environment": 0.3}, "compute": {"reasoning": 1.0, "causal model": 0.3},
     "apply skill": {"coordination": 1.0, "reasoning": 0.3}, "compose": {"planning": 0.6, "action delivery": 0.4}, "check": {"verification": 1.0, "governance": 0.4},
     "reconsider": {"planning": 0.8, "recovery": 0.5}, "hypothesize": {"reasoning": 1.0, "causal model": 0.5, "knowledge": 0.4}, "apply rule": {"action delivery": 1.0, "environment": 0.3},
-    "reflect": {"learning": 1.0, "recovery": 0.4}, "make tool": {"learning": 1.0, "knowledge": 0.5}, "opinion": {"reasoning": 1.0, "verification": 0.4}, "think": {"reasoning": 1.0},
+    "reflect": {"learning": 1.0, "recovery": 0.4}, "make tool": {"learning": 1.0, "knowledge": 0.5}, "try tool": {"verification": 1.0, "learning": 0.5}, "opinion": {"reasoning": 1.0, "verification": 0.4}, "think": {"reasoning": 1.0},
     "build": {"action delivery": 0.8, "verification": 0.4}, "measure": {"verification": 1.0}, "prepare tests": {"verification": 0.6, "perception": 0.3}, "use tool": {"coordination": 1.0, "reasoning": 0.3},
 }
 HORIZON = 4

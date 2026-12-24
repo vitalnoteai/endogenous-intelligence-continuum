@@ -84,6 +84,8 @@ def words(view):
     """What to say first."""
     if view["status"] == "refuted":
         right = (view["outcome"] or {}).get("answer")
+        if view["answer"] is None:
+            return f"I had no answer in time. You told me the right one: {right}"
         return "My answer was wrong, and I do not know the right one." if right is None else f"My answer was wrong. You told me the right one: {right}"
     if view["status"] in ("delivered", "confirmed", "recheck") and view["answer"] is not None:
         return view["answer"] if view["answer"].strip() else "(an empty answer)"

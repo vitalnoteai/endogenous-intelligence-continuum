@@ -1,9 +1,9 @@
 """What earlier work leaves behind for later requests.
 
 Four things last. Cases: requests whose right answer is known, recalled for requests like them. Lessons: when an answer turns
-out wrong, EIC works out why, and keeps what it should do differently. Tools: a program that solved a request is made general
-and kept, once it has also solved requests it was not made from; and where worked examples exist, the rule behind them is
-written down as a program and tried on examples it was not shown. Records: how often each way of going about a kind of work
+out wrong, EIC works out why, and keeps what it should do differently. Tools: a program that solved a request is made general,
+works under supervision at first, and stands on its own once it has solved requests it was not made from; and where worked
+examples exist, the rule behind them is written down as a program and tried on examples it was not shown. Records: how often each way of going about a kind of work
 has led to a right result. All of them keep a score and lose their standing when they fail.
 """
 import ast
@@ -14,6 +14,7 @@ from . import program as P, thoughts as T
 from .understand import words
 
 TRIES = 4                           # programs written for one state of the evidence before EIC goes on without a rule
+PASSES = 2                          # requests it was not made from that a tool has to solve before it stands on its own
 SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
 NEAR = 0.3                          # share of its rare words that a request must have in common with an earlier one to be reminded of it
 
@@ -103,30 +104,43 @@ def call(source, name, arguments, seconds=10):
 
 
 def make_tool(model, request, program, value, stop):
-    """Make a program general and try it on requests it was not made from, each worked out once more by a program that knows nothing of the tool."""
+    """Make a program general. For the request it was made from it still has to give the same."""
     source, cases = T.generalize(model, request, program, stop)
     made = signature(source)
-    if not made or len(cases) < 3:
-        return {"passed": 0, "failed": 0, "why": "It could not be made general."}
+    if not made or not cases:
+        return {"why": "It could not be made general."}
     name, fields, about, said = made
     ok, own = call(source, name, cases[0]["arguments"])
     if not ok or not T.same(own, value):
-        return {"passed": 0, "failed": 1, "why": f"On the request it was made from it gives {str(own)[:200]} and not {str(value)[:200]}."}
-    passed, failed, tried = 0, 0, []
-    for case in cases[1:]:
-        ok, mine = call(source, name, case["arguments"])
-        fresh = {"text": str(case["request"]), "need": {}}
-        votes = []
-        for turn in (0, 1):
-            other = T.write_program(model, fresh, {}, "what the request asks for", turn, [], stop)
-            if other.get("ok"):
-                votes.append(T.same(mine, other["value"]) or ok and T.alike(T.brief(mine), T.brief(other["value"])))
-            if votes and votes[-1]:
-                break
-        agreed = bool(votes) and votes[-1]
-        passed, failed = passed + agreed, failed + (len(votes) == 2 and not any(votes))
-        tried.append({"request": case["request"], "arguments": case["arguments"], "result": mine, "confirmed": agreed})
-    return {"passed": passed, "failed": failed, "name": name, "fields": fields, "about": about, "said": said, "source": source, "cases": tried}
+        return {"why": f"On the request it was made from it gives {str(own)[:200]} and not {str(value)[:200]}."}
+    return {"name": name, "fields": fields, "about": about, "said": said, "source": source, "cases": cases[1:]}
+
+
+def try_real(model, tool, request, right, use, stop):
+    """A tool on a request whose right answer is known. Several answers may be right, so a different one is put to a test that was written from the request alone."""
+    out = use(model, request, tool, "what the request asks for", stop)
+    if out.get("error"):
+        return {"passed": False, "result": None, "why": out["error"]}
+    mine, passed = T.brief(out["value"]), None
+    if T.alike(mine, right, T.choices(request["text"])):
+        passed = True
+    else:
+        holds = dict(zip(("mine", "right"), T.prove(model, request, [mine, right], stop)["holds"] or (None, None)))
+        passed = holds["mine"] if holds["right"] and holds["mine"] is not None else False
+    return {"passed": passed, "result": mine}
+
+
+def try_made_up(model, tool, case, stop):
+    """A tool on a request that was made up for the purpose, against programs that know nothing of it."""
+    ok, mine = call(tool["source"], tool["name"], case["arguments"])
+    votes = []
+    for turn in (0, 1):
+        other = T.write_program(model, {"text": str(case["request"]), "need": {}}, {}, "what the request asks for", turn, [], stop)
+        if other.get("ok"):
+            votes.append(T.same(mine, other["value"]) or ok and T.alike(T.brief(mine), T.brief(other["value"])))
+        if votes and votes[-1]:
+            break
+    return {"passed": True if votes and votes[-1] else False if len(votes) == 2 else None, "result": T.brief(mine)}
 
 
 class Experience:
@@ -175,7 +189,7 @@ class Experience:
                 train, aside = [(e["question"], e["answer"]) for e in rows if not e["withheld"]], [(e["question"], e["answer"]) for e in rows if e["withheld"]]
                 if len(train) >= 2:
                     yield self.thinking.work("hypothesize", {"id": kid}, lambda stop, t=train, a=aside, h=held: write_rule(model, t, a, h["ideas"], stop, h["n"]), lambda out, kid=kid, h=held: self.hypothesized(kid, h, out),
-                                             40, stage=str(held["n"]), worth=2.0 if left else 0.2)
+                                             stage=str(held["n"]), worth=2.0 if left else 0.2)
 
     def hypothesized(self, kid, held, out):
         """A rule serves once it explains every example it was made from and every one it was not shown."""
@@ -213,12 +227,19 @@ class Experience:
     # ---- tools, made of programs that solved a request
 
     def tools(self, request, most=2):
-        """Tools whose description comes near a request."""
-        held = self.state.find("tool", "kind IS NULL AND status='qualified'")
+        """Tools whose description comes near a request: those that stand on their own, and those that still work under supervision."""
+        held = self.state.find("tool", "kind IS NULL AND status IN ('qualified','in training')")
         return [t for _, t in self.near(request["text"], held, lambda t: t["words"] or (), 0.12)[:most]]
 
+    def fitting(self, request):
+        """Tools that were made of a request of the same kind as this one, so that there is no need to think about whether they fit."""
+        if not request["kind"]:
+            return []
+        kin = {p["id"] for p in self.state.find("request", "kind=?", (request["kind"],), "seq DESC", 60)}
+        return [t for t in self.tools(request) if (t["body"] or {}).get("from") in kin]
+
     def tool(self, name):
-        return next(iter(self.state.find("tool", "kind IS NULL AND status='qualified' AND name=?", (name,), "seq DESC", 1)), None)
+        return next(iter(self.state.find("tool", "kind IS NULL AND status IN ('qualified','in training') AND name=?", (name,), "seq DESC", 1)), None)
 
     def use(self, model, request, tool, what, stop):
         """Fill in what a tool needs from the request, and run it."""
@@ -233,33 +254,64 @@ class Experience:
         return T.fill_in(model, request, tool["body"]["said"], tool["body"]["fields"], what, run, stop)
 
     def studying(self, model):
-        """While nobody waits: think over mistakes, and make tools of programs that worked."""
+        """While nobody waits: think over mistakes, make tools of programs that worked, and try them out under supervision, one case at a time."""
         yield from self.reflecting(model)
-        if not self.mind.restless() or self.mind.yielding() or any(w.action == "make tool" for w in self.mind.running.values()):
+        if not self.mind.restless() or self.mind.yielding() or any(w.action in ("make tool", "try tool") for w in self.mind.running.values()):
             return
+        trainees = list(self.mind.each(self.state.find("tool", "kind IS NULL AND status='in training'", order="seq DESC", limit=4)))
+        for t in trainees:
+            for p, right in self.known(t)[:1]:      # what really happened comes first
+                yield self.thinking.work("try tool", {"id": t["id"]}, lambda stop, t=t, p=p, right=right: try_real(model, t, p, right, self.use, stop), lambda out, t=t, p=p: self.tried_on(t["id"], out, of=p["id"], request=p["text"]), worth=0.6)
+                return
         done = set(self.state.memo("made of") or ())
         for f in self.state.find("finding", "way='compute' AND status='found'", order="seq DESC", limit=40):
             if f["id"] in done or not self.mind.able(f["id"]):
                 continue
             r = self.state.get("request", f["request"])
-            settled = r and r["status"] in ("delivered", "confirmed") and (r["basis"] or {}).get("result") is not None and (r["confidence"] or 0) >= 0.8 and f["body"].get("bare") and T.alike(f["body"]["bare"], r["basis"]["result"], T.choices(r["text"]))
-            if not settled or self.tools(r, 1) and any(line.get("tool") for line in r["basis"].get("lines") or ()):
+            right = r and (r["status"] == "confirmed" or r["status"] == "delivered" and (r["confidence"] or 0) >= 0.8)          # what a person has confirmed needs no certainty of EIC's own
+            settled = right and (r["basis"] or {}).get("result") is not None and f["body"].get("bare") and T.alike(f["body"]["bare"], r["basis"]["result"], T.choices(r["text"]))
+            if not settled or self.fitting(r) or self.tools(r, 1) and any(line.get("tool") for line in r["basis"].get("lines") or ()):
                 continue
-            yield self.thinking.work("make tool", {"id": f["id"]}, lambda stop, f=f, r=r: make_tool(model, r, f["body"]["program"], f["body"]["value"], stop), lambda out, f=f, r=r: self.made(f, r, out), 120, worth=0.5)
+            yield self.thinking.work("make tool", {"id": f["id"]}, lambda stop, f=f, r=r: make_tool(model, r, f["body"]["program"], f["body"]["value"], stop), lambda out, f=f, r=r: self.made(f, r, out), worth=0.5)
             return
+        for t in trainees:
+            for case in [c for c in t["body"]["cases"] if "passed" not in c][:1]:
+                yield self.thinking.work("try tool", {"id": t["id"]}, lambda stop, t=t, case=case: try_made_up(model, t, case, stop), lambda out, t=t, case=case: self.tried_on(t["id"], out, request=case["request"]), worth=0.4)
+                return
+
+    def known(self, tool):
+        """[(request, right answer)] of the kind a tool was made for, whose outcome a person has told and on which it has not been tried yet."""
+        origin, tried = self.state.get("request", tool["body"].get("from") or ""), {c.get("of") for c in tool["body"]["cases"]}
+        if not origin or not origin["kind"]:
+            return []
+        past = self.state.find("request", "kind=? AND status IN ('confirmed','refuted') AND id!=?", (origin["kind"], origin["id"]), "seq DESC", 12)
+        return [(p, right) for p in past if p["id"] not in tried and (right := (p["basis"] or {}).get("result") if p["status"] == "confirmed" else (p["outcome"] or {}).get("answer"))]
+
+    def tried_on(self, tid, out, of=None, request=""):
+        """One case more for a tool in training. Enough passes and it stands on its own, one failure and it is given up."""
+        with self.state.together():
+            t = self.state.get("tool", tid)
+            if not t or t["status"] != "in training":
+                return False
+            cases = [c for c in t["body"]["cases"] if of or c.get("request") != request or "passed" in c]
+            passed = t["passed"] + (out["passed"] is True)
+            self.state.set("tool", tid, passed=passed, tested=t["tested"] + 1, body={**t["body"], "cases": [*cases, {"request": T.shown(str(request), 1500), "of": of, "passed": out["passed"], "result": out["result"]}]},
+                           status="withdrawn" if out["passed"] is False else "qualified" if passed >= PASSES else "in training")
+            self.state.event("tool tried", t["name"], observed={"passed": out["passed"], "real": bool(of), "why": out.get("why")})
+        return bool(out["passed"])
 
     def made(self, f, request, out):
-        """A tool goes into service once at least two requests it was not made from came out right, and none wrong."""
-        good = out["passed"] >= 2 and not out["failed"]
+        """A new tool begins under supervision: what it says counts for no more than a fresh program, until it has solved enough requests it was not made from."""
+        good = "source" in out
         with self.state.together():
             self.state.memo("made of", [*(self.state.memo("made of") or ()), f["id"]][-200:])
             if good:
                 name = out["name"] if not self.tool(out["name"]) else f"{out['name']}_{self.state.count('tool', 'kind IS NULL') + 1}"
                 source = out["source"] if name == out["name"] else out["source"].replace(f"def {out['name']}(", f"def {name}(")
                 known = Counter(words(" ".join([out["about"], out["said"], request["text"], *(str(c["request"]) for c in out["cases"])])))
-                self.state.add("tool", kind=None, name=name, about=out["about"], source=source, status="qualified", passed=out["passed"], tested=len(out["cases"]), made=1, words=[w for w, _ in known.most_common(60)],
+                self.state.add("tool", kind=None, name=name, about=out["about"], source=source, status="in training", passed=0, tested=0, made=1, words=[w for w, _ in known.most_common(60)],
                                body={"said": out["said"], "fields": out["fields"], "cases": out["cases"], "from": request["id"]})
-            self.state.event("tool", out.get("name") or "none", observed={"qualified": good, "passed": out["passed"], "failed": out["failed"], "why": out.get("why")})
+            self.state.event("tool", out.get("name") or "none", observed={"in training": good, "why": out.get("why")})
         return good
 
     # ---- what became of an answer
@@ -273,11 +325,14 @@ class Experience:
             if not correct and not line["for"] and not answer:
                 continue                        # that one was wrong does not make its rival right
             good = line["for"] if correct else not line["for"] and T.alike(line["result"], answer, options)
+            if line["ground"] == "tested":
+                good = good == line.get("holds", True)      # a verdict is right if it accepted what was right, or rejected what was wrong
             for held in (grounds, records.setdefault(meaning.get("work") or "", {})):
                 right, n = held.get(line["ground"], (0, 0))
                 held[line["ground"]] = (right + good, n + 1)
             if line.get("tool") and (t := self.state.get("tool", line["tool"])):
-                self.state.set("tool", t["id"], right=t["right"] + good, wrong=t["wrong"] + (not good), **({} if good else {"status": "withdrawn"}))
+                real = {"passed": t["passed"] + 1, "tested": t["tested"] + 1, **({"status": "qualified"} if t["passed"] + 1 >= PASSES else {})} if t["status"] == "in training" else {}
+                self.state.set("tool", t["id"], right=t["right"] + good, wrong=t["wrong"] + (not good), **(real if good else {"status": "withdrawn"}))
         self.state.memo("grounds", grounds)
         self.state.memo("records", records)
         if meaning.get("one") and request["confidence"]:                # the error of the forecast moves all later ones
@@ -295,7 +350,8 @@ class Experience:
                 right, wrong = lesson["right"] + bool(correct), lesson["wrong"] + (not correct)
                 self.state.set("insight", lesson["id"], right=right, wrong=wrong, **({"status": "withdrawn"} if wrong > right + 1 else {}))
         if not correct and basis.get("standing") != "tested program":
-            self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over", body={"wrong": request["answer"], "right": answer, "how": basis.get("method"), "remark": remark})
+            self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over",
+                           body={"wrong": request["answer"] or "(There was no answer in the time the person allowed.)", "right": answer, "how": basis.get("method"), "remark": remark})
 
     def steady(self, sure):
         """A certainty put right by the running difference between what EIC said and what turned out, as a reflex holds blood pressure at its set point."""
@@ -317,7 +373,8 @@ class Experience:
         if len(run) < 2 or (run[0]["meaning"] or {}).get("follows") or (run[0]["need"] or {}).get("measurable"):
             return None
         ways = Counter(line["ground"] for p in run for line in p["basis"].get("lines") or () if line["for"])
-        steps = [{"how": how, "what": "what the request asks for"} for how, ground in (("compute", "program"), ("reason", "reasoned")) if ways[ground]] or [{"how": "know", "what": "what the request asks for"}]
+        tools = [f"tool {t['name']}" for t in self.fitting(request)[:1]]
+        steps = [{"how": how, "what": "what the request asks for"} for how, was in ((*((t, True) for t in tools), ("compute", ways["program"] and not tools), ("reason", ways["reasoned"]))) if was] or [{"how": "know", "what": "what the request asks for"}]
         last = run[0]
         return {"meaning": {k: last["meaning"].get(k) for k in ("purpose", "work", "harm", "one", "follows")}, "form": (last["need"] or {}).get("result"), "steps": steps, "criteria": (last["success"] or {}).get("criteria") or [],
                 "judged by": (last["success"] or {}).get("judged by") or [], "right": sum(p["status"] == "confirmed" for p in past), "n": len(past), "from": [p["id"] for p in run]}
@@ -358,7 +415,7 @@ class Experience:
         for n in self.mind.each(self.state.find("insight", "status='to think over'", limit=4)):
             request = self.state.get("request", n["request"])
             if request and not self.mind.busy("reflect", n["id"]):
-                yield self.thinking.work("reflect", {"id": n["id"]}, lambda stop, n=n, r=request: self.think_over(model, r, n, stop), lambda out, n=n: self.learned(n, out), 30, worth=0.6)
+                yield self.thinking.work("reflect", {"id": n["id"]}, lambda stop, n=n, r=request: self.think_over(model, r, n, stop), lambda out, n=n: self.learned(n, out), worth=0.6)
 
     def think_over(self, model, request, n, stop):
         """Work out what went wrong, then see whether knowing it would have led to the right answer."""
