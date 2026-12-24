@@ -78,7 +78,7 @@ function chrome() {
     btn('info', 'Developer access', 'CodeXml') +
     (asking()
       ? '<div class="sideTitle">Requests</div>' +
-        (talk.items.map((t, i) => btn('open', t.text.replace(/\s+/g, ' ').slice(0, 60), 'MessageCircle', i === talk.at ? 'sel' : '', i)).reverse().slice(0, 12).join('') ||
+        (talk.items.map((t, i) => btn('open', t.text.replace(/[#*`]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 60), 'MessageCircle', i === talk.at ? 'sel' : '', i)).reverse().slice(0, 12).join('') ||
           '<p class="empty">Your requests appear here.</p>')
       : '<div class="sideTitle">Recent runs</div>' +
         (past.slice(0, 8).join('') || '<p class="empty">Results appear here during this session.</p>')) +

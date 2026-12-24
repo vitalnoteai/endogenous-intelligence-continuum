@@ -42,7 +42,7 @@ class Voice:
         self.says, self.heard = {"check": FINE, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None):
         told = "\n".join(m["content"] for m in messages)
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")

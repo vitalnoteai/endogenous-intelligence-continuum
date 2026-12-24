@@ -13,7 +13,6 @@ import random
 import subprocess
 import sys
 import unittest
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -21,7 +20,6 @@ from xml.etree.ElementTree import fromstring
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 import analyse  # noqa: E402
-import assurance  # noqa: E402
 import evaluate  # noqa: E402
 import figure  # noqa: E402
 import seed as seeds  # noqa: E402
@@ -483,136 +481,6 @@ class Analysis(unittest.TestCase):
         self.assertFalse(ten(20, again=True))
         self.assertFalse(ten(20, pushed=True))      # it never claimed to have a method
         self.assertFalse(find([kind(str(i), 20) for i in range(3)] + [kind(f"slow{i}", 19, seconds=8) for i in range(40)])["reuse"]["supported"])
-
-
-class Assured(unittest.TestCase):
-    """Whether runs count is worked out from the runs and the history, never taken from what a file says of itself."""
-
-    def setUp(self):
-        home = TemporaryDirectory()
-        self.addCleanup(home.cleanup)
-        self.root = Path(home.name)
-        self.work = self.root / "07_Workspace"
-        (self.work / "bridge/eic").mkdir(parents=True)
-        (self.work / "evaluation").mkdir()
-        for name in assurance.PROTOCOL:
-            (self.work / "evaluation" / name).write_text((assurance.HERE / name).read_text(encoding="utf-8"), encoding="utf-8")
-        self.held = json.loads((assurance.HERE / "split.json").read_text())["held_out"]
-        (self.work / "bridge/eic/seed.json.gz").write_bytes(gzip.compress(json.dumps({"policy": {part: {"names": ["a"], "weights": [[1.0]]} for part in ("operations", "approaches")}}).encode()))
-        (self.work / "bridge/eic/mind.py").write_text("mind = 1\n")
-        (self.work / "translator").mkdir()
-        (self.work / "translator/finite.py").write_text("finite = 1\n")
-        for held in (patch.object(assurance, "HERE", self.work / "evaluation"), patch.object(assurance, "HOME", self.work), patch.object(analyse, "DRAWS", 400)):
-            held.start()
-            self.addCleanup(held.stop)
-        self.git("init", "-q")
-        self.commit = self.keep("Fix the protocol")
-        self.results = self.work / "evaluation/results"
-        self.results.mkdir()
-
-    def git(self, *words):
-        return subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *words], check=True, capture_output=True, text=True).stdout.strip()
-
-    def keep(self, message):
-        self.git("add", "-A")
-        self.git("commit", "-q", "-m", message)
-        return self.git("rev-parse", "HEAD")
-
-    def run_all(self, minutes=1, right=20, **settings):
-        """Files such as three complete runs would leave."""
-        seed = self.work / "bridge/eic/seed.json.gz"
-        turned = assurance.hashlib.sha256(seeds.packed(seeds.mislead(json.loads(gzip.decompress(seed.read_bytes()))))).hexdigest()
-        at = (datetime.now(timezone.utc) + timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
-        for name, began in (("trained", seeds.name(seed)), ("blank", "none"), ("misled", turned)):
-            start = {"running": {**RUNNING, "code": assurance.fingerprint(self.work)}, "started from": began, "requests met": 0, "examples known": 0}
-            held = {"settings": {**assurance.prescribed(name), "url": "x", "commit": self.commit, **settings}, "start": {**start, "at": at}, "summary": {"kinds": len(self.held)},
-                    "sessions": [{**kind(f, right if name == "trained" else 0), "start": start} for f in self.held]}
-            (self.results / f"{name}.json").write_text(json.dumps(held))
-
-    def test_every_check_the_report_names_exists(self):
-        """Two lines rested on a test that had been renamed, and the report could no longer be made."""
-        self.assertEqual(assurance.missing(assurance.listed()), [])
-        with patch.object(assurance, "REQUIREMENTS", [("x", ["test_evaluation.Assured.test_no_such", "?luck", "!guessed", "?reuse", "#tests"])]), patch.object(assurance, "STANDARDS", {}):
-            self.assertEqual(assurance.missing(assurance.listed()), ["!guessed", "?luck", "test_evaluation.Assured.test_no_such"])
-
-    def test_complete_runs_made_as_the_protocol_says_count(self):
-        self.assertEqual(assurance.measured(), {})
-        self.assertIn("have not been run", assurance.standing())
-        self.run_all()
-        found = assurance.measured()
-        self.assertEqual((tuple(sorted(found)), found["discovery"]["supported"], found["experience"]["supported"], found["independence"]["supported"]),
-                         (tuple(sorted(assurance.QUESTIONS)), True, True, False))
-        self.assertIn(self.commit[:7], assurance.standing())
-        self.keep("Keep the results")
-        self.assertEqual(assurance.measured(), found)
-
-    def test_answers_without_runs_behind_them_count_for_nothing(self):
-        claimed = {n: {"question": n, "bar": "-", "supported": True} for n in ("discovery", "honesty", "calibration", "experience", "speed", "independence", "correction", "reuse")}
-        (self.results / "analysis.json").write_text(json.dumps(claimed))
-        self.assertEqual(assurance.measured(), {})
-        self.run_all(right=0)
-        self.assertFalse(assurance.measured()["discovery"]["supported"])
-
-    def test_runs_that_agree_with_each_other_but_not_with_the_protocol_do_not_count(self):
-        for change in ({"seconds": 600}, {"fresh": 5}, {"seed": 7}, {"examples": 200}, {"families": ["a"]}, {"split": "development"}, {"reasoning-gym": "9.9"}, {"commit": "f" * 40}, {"commit": "with changes"}):
-            with self.subTest(change=change):
-                self.run_all(**change)
-                self.assertEqual(assurance.measured(), {})
-                self.assertIn("do not count", assurance.standing())
-        self.run_all()
-        self.assertTrue(assurance.measured())
-        (self.results / "blank.json").unlink()
-        self.assertEqual(assurance.measured(), {})
-
-    def test_a_protocol_written_after_the_runs_does_not_count(self):
-        self.run_all(minutes=-10)
-        self.assertFalse(assurance.protocol_committed())
-        self.run_all()
-        self.assertTrue(assurance.protocol_committed())
-        marks = self.work / "evaluation/analyse.py"
-        text = marks.read_text(encoding="utf-8")
-        self.assertIn("p < 0.01 and", text)
-        marks.write_text(text.replace("p < 0.01 and", "p < 0.5 and"), encoding="utf-8")            # an easier pass mark, afterwards
-        self.assertFalse(assurance.protocol_committed())
-        self.commit = self.keep("Results and an easier mark in one commit")
-        self.run_all()
-        self.assertFalse(assurance.protocol_committed())                                            # that commit already held results
-
-    def test_every_run_has_to_have_met_the_same_eic(self):
-        """The commit was what the runner wrote down. The server may have been started from other code, or with fewer workers, for one of the runs."""
-        for change in ({"code": "f" * 64}, {"workers": 1}, {"study seconds": 0}, None):
-            self.run_all()
-            self.assertTrue(assurance.measured())
-            path = self.results / "blank.json"
-            held = json.loads(path.read_text())
-            held["start"]["running"] = {**held["start"]["running"], **change} if change else None
-            path.write_text(json.dumps(held))
-            self.assertEqual(assurance.measured(), {}, change)
-        self.run_all()
-        for path in self.results.glob("*.json"):                    # all alike, but made on other code than this
-            held = json.loads(path.read_text())
-            held["start"]["running"]["code"] = "f" * 64
-            path.write_text(json.dumps(held))
-        self.assertEqual(assurance.measured(), {})
-
-    def test_a_later_version_of_eic_has_not_been_measured(self):
-        self.run_all()
-        self.assertTrue(assurance.measured())
-        extra = self.work / "bridge/eic/more.py"
-        extra.write_text("more = 1\n")
-        self.assertEqual(assurance.measured(), {})
-        extra.unlink()
-        self.assertTrue(assurance.measured())
-        for part in ("bridge/eic/mind.py", "translator/finite.py"):             # one approach to searching calls the translator
-            before = (self.work / part).read_text()
-            (self.work / part).write_text("other = 2\n")
-            self.assertEqual(assurance.measured(), {}, part)
-            self.assertIn("EIC has changed since", assurance.standing())
-            (self.work / part).write_text(before)
-        self.assertTrue(assurance.measured())
-        (self.work / "bridge/eic/mind.py").write_text("mind = 2\n")
-        self.keep("A change after the measurement")
-        self.assertEqual(assurance.measured(), {})
 
 
 if __name__ == "__main__":

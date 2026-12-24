@@ -16,6 +16,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from base64 import b64decode, b64encode
 from pathlib import Path
@@ -23,10 +24,18 @@ from pathlib import Path
 LEVEL = "prompt_b3.md"          # only the goal and the data
 
 
-def call(url, body=None, seconds=60):
+def call(url, body=None, seconds=60, patience=0):
+    """One exchange with EIC. patience: seconds for which it is asked again if nobody answers, as a page does while EIC is started again."""
     order = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(order, timeout=seconds) as reply:
-        return reply.read()
+    until = time.time() + patience
+    while True:
+        try:
+            with urllib.request.urlopen(order, timeout=seconds) as reply:
+                return reply.read()
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code < 500 or time.time() > until:
+                raise
+            time.sleep(3)
 
 
 def task(folder, name):
@@ -51,10 +60,10 @@ def ask(args):
     for name in args.only:
         text, files = task(args.tasks, name)
         began, door = time.time(), f"{args.url}/api/skills/eic.request"
-        view = json.loads(call(door, {"project": args.project, "request": text, "files": files, "within_seconds": args.patience, "wait_seconds": 5}))["result"]["data"]
+        view = json.loads(call(door, {"project": args.project, **({"regarding": args.regarding} if args.regarding else {"request": text, "files": files, "within_seconds": args.patience}), "wait_seconds": 5}, patience=60))["result"]["data"]
         told = 0
         while view["status"] == "open" and time.time() - began < args.patience + 60:
-            view = json.loads(call(door, {"project": args.project, "regarding": view["id"], "wait_seconds": 20}, 90))["result"]["data"]
+            view = json.loads(call(door, {"project": args.project, "regarding": view["id"], "wait_seconds": 20}, 90, 120))["result"]["data"]
             for step in view["steps"][told:]:
                 print(f"{time.time() - began:7.0f}s  {step['how']:14} {step['status']:8} {' '.join(str(step.get('error') or step.get('result') or step.get('what') or '').split())[:230]}", flush=True)
             told = len(view["steps"])
@@ -177,6 +186,7 @@ if __name__ == "__main__":
     p.add_argument("--out", required=True)
     p.add_argument("--url", default="http://127.0.0.1:8714")
     p.add_argument("--project", default="research")
+    p.add_argument("--regarding", default="", help="a request that was handed over before, to go on waiting for")
     p.add_argument("--model", default="http://127.0.0.1:8820/v1")
     p.add_argument("--think", type=int, default=0, help="word parts that the model alone may think for first")
     p.add_argument("--patience", type=float, default=5400)

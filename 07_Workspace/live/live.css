@@ -331,11 +331,14 @@ iframe {
   border: 0;
   margin: 0;
 }
-.talkFoot summary {
+.talkFoot summary,
+.talkFoot .fileButton {
   color: var(--mint);
   cursor: pointer;
   font-size: 14px;
+  line-height: 1.4;
   padding: 8px 4px;
+  white-space: nowrap;
 }
 .pairs {
   display: grid;

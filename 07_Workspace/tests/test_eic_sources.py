@@ -112,6 +112,41 @@ class Library(unittest.TestCase):
         self.assertNotIn("alert", found[0]["text"])
 
 
+class Formulas(unittest.TestCase):
+    """An equation keeps its meaning when a page is turned into lines of text."""
+
+    @staticmethod
+    def read(page):
+        text = Q._Text()
+        text.feed(page)
+        text.flush()
+        return text.out
+
+    def test_fractions_powers_roots_and_names_keep_their_place(self):
+        i, n, o, row = (lambda x: f"<mi>{x}</mi>"), (lambda x: f"<mn>{x}</mn>"), (lambda x: f"<mo>{x}</mo>"), (lambda *x: f"<mrow>{''.join(x)}</mrow>")
+        cases = {
+            row(i("p"), o("="), n("0.61078"), i("exp"), o("\u2061"), o("("), f"<mfrac>{row(n('17.27'), o('('), i('T'), o('−'), n('273.15'), o(')'))}{row(i('T'), o('−'), n('35.85'))}</mfrac>", o(")")): "p = 0.61078 exp((17.27(T − 273.15))/(T − 35.85))",
+            row(i("E"), o("="), i("σ"), f"<msup>{i('T')}{n('4')}</msup>"): "E = σT^4",
+            row(i("s"), o("="), f"<msqrt>{row(i('a'), o('+'), i('b'))}</msqrt>"): "s = sqrt(a + b)",
+            row(f"<msub>{i('V')}{row(i('max'))}</msub>", i("a")): "V_max a",
+            f"<mover>{i('x')}{o('^')}</mover>": "hat(x)",
+        }
+        for page, line in cases.items():
+            self.assertEqual(self.read(f"<p>One law of nature says that <math>{page}</math>, always.</p>"), [f"One law of nature says that {line}, always."])
+
+    def test_what_the_letters_stand_for_stays_with_the_equation(self):
+        out = self.read("<p>The force of a spring is <math><mi>F</mi><mo>=</mo><mi>k</mi><mi>x</mi></math> where:</p><ul><li>k, stiffness (N/m)</li><li>x, length (m)</li></ul><p>Springs were studied by many people over the years.</p>")
+        self.assertEqual(out, ["The force of a spring is F = kx where: k, stiffness (N/m); x, length (m)", "Springs were studied by many people over the years."])
+
+    def test_powers_outside_formulas_stay_and_marks_of_footnotes_go(self):
+        self.assertEqual(self.read('<p>It is 5.67 × 10<sup>−8</sup> in these units.<sup class="mw-ref reference">[3]</sup></p>'), ["It is 5.67 × 10^−8 in these units."])
+
+    def test_paragraphs_that_write_out_an_equation_come_first_when_one_is_wanted(self):
+        words = ["Springs are made of steel and the law of springs is old.", "The law of springs was found by Robert Hooke, who wrote of springs and the law.", "In numbers the law of springs is F = 3 x for the weak ones that people use at home."]
+        self.assertNotIn("F = 3 x", Q.best(words, "law of springs", 80))
+        self.assertIn("F = 3 x", Q.best(words, "law of springs", 80, stated=True))
+
+
 class Speaking(unittest.TestCase):
     """The connection to the language model."""
 

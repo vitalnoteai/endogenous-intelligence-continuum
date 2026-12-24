@@ -6,24 +6,42 @@ This is a single-user, local workspace. The front page is one conversation with 
 
 ## Start or restart
 
-On the current Windows machine, run the following from the repository root if the server is stopped.
+Use Python 3.13 or later and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements.txt` once, then
 
-```powershell
-Set-Location 07_Workspace
-& "$env:LOCALAPPDATA\EIC\workspace-venv\Scripts\python.exe" -B -m bridge.server
+```bash
+python -B -m bridge.start
 ```
 
-On a new machine, use Python 3.13 or later and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements.txt`, then `python -B -m bridge.server`. The experiments that run the 30 original simulators ([autonomous research](NATIVE.md), [language expansion](EVOLUTION.md) and [procedure transfer](RESEARCH_LOOP.md)) also need `requirements-native.txt` and the registered ZIP. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
+This starts EIC together with its language model ([what else that needs](README.md#start)). `python -B -m bridge.server` starts EIC alone. It then uses any language model that answers on this computer (ports 8820, 8080, 11434 and 1234) or at the address in `EIC_MODEL_URL`. Stop with Ctrl+C.
 
-Project memory is kept in the folder named by `EIC_STATE_DIR`, or in `~/.eic/continuum`. `EIC_WORKERS` sets how many processes may think at once. `EIC_STUDY_SECONDS` sets how long EIC may keep practising and improving after the last request (600 seconds unless you change it). It rests earlier once more practice adds nothing.
+Keep the server on loopback. There is no multiuser authentication or remote deployment. The experiments that run the 30 original simulators ([autonomous research](NATIVE.md), [language expansion](EVOLUTION.md) and [procedure transfer](RESEARCH_LOOP.md)) also need `requirements-native.txt` and the registered ZIP.
+
+What EIC remembers is kept in the folder named by `EIC_STATE_DIR`, or in `~/.eic/continuum`. All other settings stand in the [guide](README.md#start).
 
 ## Ask EIC
 
-The entry is `eic.request`. The first call needs only your request. The reply holds an answer, or a question that says what is missing. Reply with the request's `id` in `regarding`, together with `examples`, `data` for a skill it named, an `outcome`, or `settle` to accept the best guess. `wait_seconds` is how long one call may take. `within_seconds` is how long you are prepared to wait in all, over several calls: EIC then keeps looking for a better method instead of stopping at the first doubtful one. Sent about an earlier request with nothing else, it asks EIC to go on looking for that long. Set `public_sources` only if this request may be sent to an outside data service.
+The entry is `eic.request`. The first call needs only your request:
 
 ```bash
-curl -s http://127.0.0.1:8714/api/skills/eic.request -H 'Content-Type: application/json' -d '{"request": "What is the least common multiple of 12 and 18?"}'
+curl -s http://127.0.0.1:8714/api/skills/eic.request -H 'Content-Type: application/json' -d '{"request": "What is the least common multiple of 12 and 18?", "wait_seconds": 60}'
 ```
+
+| Field | Meaning |
+| --- | --- |
+| `request` | What you want, in your own words |
+| `files` | Files to work with: `[{"name": "table.csv", "base64": "…"}]`. EIC finds them in the folder `data` |
+| `wait_seconds` | How long this one call may take. If EIC is not done by then, the reply says how far it is |
+| `within_seconds` | How long you are prepared to wait in all, over several calls |
+| `regarding` | The `id` of an earlier request, to go on with it: to ask how far it is, to add something, or to say what became of it |
+| `outcome` | What became of the answer: `{"correct": false, "answer": "the right one, if you know it", "remark": "what was wrong"}`. EIC learns from it |
+| `examples` | Worked examples, if you want EIC to find the rule behind them |
+| `data` | The fields of a skill that EIC named |
+| `settle` | Take the best guess now |
+| `stop` | Stop working on that request. What it taught is kept |
+| `project` | Requests in one project share what EIC remembers. `local` unless you name another |
+| `public_sources` | Set it only if this request may be sent to an outside data service |
+
+Files that EIC hands over are listed in the reply under `files` and fetched from `/api/work/{project}/{id}/{name}`.
 
 `eic.state` shows what the system knows, what it is working on, how good its own forecasts are and which methods it has built.
 

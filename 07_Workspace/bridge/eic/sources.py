@@ -72,7 +72,7 @@ def tokens(text):
     return [w.lower() for w in WORD.findall(text)]
 
 
-STATED = re.compile(r"\S\s*[=≈]\s*\S.*?[\d(/^*+−]")            # a paragraph that writes out an equation
+STATED = re.compile(r"\S\s*[=≈≅∝]\s*(?![A-Za-z]{3,}\s+[a-z]{2,}\b)\S")          # a paragraph that writes out an equation, and not only what a letter stands for
 
 
 def best(paragraphs, wanted, most=2600, stated=False):
@@ -83,8 +83,10 @@ def best(paragraphs, wanted, most=2600, stated=False):
     long, n = sum(sum(d.values()) for d in docs) / len(docs) or 1, len(docs)
     seen = Counter(w for d in docs for w in d.keys() & asked)
     score = [sum(log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * sum(d.values()) / long)) for w in asked & d.keys()) for d in docs]
-    score[0] += 0.5                                         # an opening says what the whole is about
-    score = [x * (2.5 if STATED.search(p) else 0.4) for x, p in zip(score, paragraphs)] if stated else score
+    if stated:
+        score = [x * (2.5 if STATED.search(p) else 0.4) for x, p in zip(score, paragraphs)]
+    else:
+        score[0] += 0.5                                     # an opening says what the whole is about
     kept, size = set(), 0
     for i in sorted(range(n), key=lambda i: -score[i]):
         if size and size + len(paragraphs[i]) > most:

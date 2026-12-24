@@ -17,6 +17,7 @@ import ast
 import re
 import shutil
 from difflib import SequenceMatcher, unified_diff
+from itertools import combinations, zip_longest
 from pathlib import Path
 from time import time
 
@@ -33,6 +34,7 @@ PLOT, PAUSE, DOUBT, NEXT, CARE = 900, 400, 900, 900, 2000       # word parts it 
 OUTSET = 2500                               # and before it writes a whole program by itself
 PIECES, REPAIRS = 18, 8             # replies in which a program is written, and in which it is changed
 TRIALS, TRY = 7, 40                 # replies in which one function is written and tried out, and seconds that trying it out may take
+TALK = 1800                         # letters after which whoever writes a function has to have come to the point
 LARGEST, LARGEST_MAIN = 45, 70      # lines of a function that can still be checked at once
 EXACT = re.compile(r"`[^`]*=[^`]*`|\$[^$]*=[^$]*\$|\b(?:must|should|do not|never|at least|at most|exactly|only)\b")         # statements that leave no choice
 LEFT_OPEN = r"\b(?:placeholder|todo|fixme|dummy|stub|not implemented|for now|will be set|not used|hard-?coded|made up)\b"
@@ -212,8 +214,27 @@ parts: the functions of the program in the order in which they are needed, at mo
   gives: what it returns, in the same way. For main: the files that it writes
   does: what it works out, in at most thirty words
   rules: the numbers of all statements that it has to follow
-  known: an equation or a constant that it needs and that the request does not state, by the two to five words under which an encyclopedia has it, such as drag equation. "" if the request states everything
 Every formula and every rule of the request belongs to one of the functions. None is longer than thirty lines. Small formulas that are used together are one function, such as everything that follows from the same input. Every large step, such as solving, simulating, fitting or searching, is a function of its own that calls the smaller ones, so that main only reads the data, calls the others, prints the numbers that show whether the results are right, and writes every file.
+"""
+
+READ = """Your part: read these formulas of the request back, one after the other, as you would explain them to somebody who has to put them into a program:
+{formulas}
+Reply in JSON, with one entry for every formula. In each one, in one or two short sentences: what the formula works out and in which unit, and then for every name in it what it stands for, in which unit the formula needs it, and where its value comes from. That is a column or a parameter of the files, a formula before it, a sentence of the request, or something that the request takes for granted and does not say.
+"""
+
+NAMES = """Your part: say what these names in the formulas of the request stand for, since no formula there says it:
+{names}
+Columns and parameters of the files: {fields}
+What the formulas work out: {worked}
+How somebody has read the formulas:
+{read}
+Reply in JSON, with one entry for every name. what: what it stands for, in two to five words, as an encyclopedia would call it. comes: where its value comes from
+  "files": it is a column or a parameter of the files under another name
+  "formula": another formula or a number of the request, also at another temperature, time, place or in another unit
+  "equation": an equation that the request takes for granted and does not write out
+  "constant": a constant of nature that the request does not state
+  "word": it is a unit, an index or an ordinary word
+same: the column, the parameter or the result that comes closest to it
 """
 
 PLACES = """Your part: these statements of the request belong to no function yet, so nobody would follow them:
@@ -231,7 +252,6 @@ Take the steps out of it that can be tried out by themselves, so that only a few
   gives: what it returns, in the same way
   does: what it works out, and which functions under <written> it calls for that, in at most thirty words
   rules: the numbers of all statements of the request that it has to follow
-  known: an equation or a constant that it needs and that the request does not state, by the two to five words under which an encyclopedia has it. "" if the request states everything
 """
 
 PART = """Your part: write the function `{name}` of this program, and nothing else.
@@ -261,6 +281,8 @@ Find the cause. Reply with the whole corrected function if the fault lies in it,
 
 AMISS = """That is not right yet: {fault}
 Find the cause, and reply with the whole corrected function in one ```python block."""
+
+ENOUGH = """That is enough thought. Whatever is still open becomes a parameter at the end. Now reply with nothing but the ```python block{fine}."""
 
 DECIDE = """Your part: two people have written `{name}` apart from each other, and for the same input their functions do not give the same. Find out what is right.
 {piece}
@@ -471,7 +493,86 @@ def statements(text):
 
 def function_form(most):
     line = lambda n: {"type": "string", "maxLength": n}
-    return {"type": "array", "minItems": 1, "maxItems": most, "items": T.shape(call=line(160), takes=line(260), gives=line(220), does=line(240), rules={"type": "array", "maxItems": 14, "items": {"type": "integer"}}, known=line(60))}
+    return {"type": "array", "minItems": 1, "maxItems": most, "items": T.shape(call=line(160), takes=line(260), gives=line(220), does=line(240), rules={"type": "array", "maxItems": 14, "items": {"type": "integer"}})}
+
+
+MATHS = frozenset("exp log ln log10 log2 sqrt sin cos tan arcsin arccos arctan asin acos atan atan2 sinh cosh tanh abs min max sum mean median std var prod int float round floor ceil sign det tr diag argmin argmax clip where pi np math and or not if else for in is of the dt dx dy dz".split())
+
+
+def fields(files):
+    """The columns and parameters of the files, by their names."""
+    return [n for n in dict.fromkeys(n.strip() for _, what, _ in files for n in re.findall(r"(?m)^\s+([A-Za-z_][^:\n]{0,40}): ", what)) if n != "first row"][:60]
+
+
+def formulas_in(text):
+    return [x for pair in re.findall(r"`([^`\n]+)`|\$([^$\n]+)\$", text) for x in pair if re.search(r"[=*^]|\w\s*/\s*\w|\w\(.*[-+*/].*\)", x) and not re.fullmatch(FILE, x.strip())]
+
+
+def formulas(text):
+    """(what the formulas of a text work out, with what it depends on; the names that they use for it), in the order in which they stand there."""
+    told, used = [], []
+    for x in formulas_in(text):
+        *left, last = re.split(r"(?<![<>=!])=(?!=)", x)
+        told += [(m[1], re.findall(r"[A-Za-z_]\w*", m[2] or "")) for side in left if (m := re.search(r"([A-Za-z_]\w*)\s*(\([^()]*\))?\s*$", side))]
+        used += re.findall(r"(?<![\w.])(?<!\d )[A-Za-z_]\w*", last)           # not the units after a number
+    return told, list(dict.fromkeys(used))
+
+
+def undefined(r):
+    """Names that stand in the formulas of a request without being explained by one of them or by the files. What is missing is among them."""
+    told, used = formulas(r["text"])
+    held, known = {w.lower() for _, what, _ in r.get("files") or () for w in re.findall(r"[A-Za-z_]\w*", what)}, {n for name, on in told for n in (name, *on)}
+    there = lambda n: any(t == n or len(n) > 1 and t.startswith(n) for t in known) or any(h == n.lower() or len(n) > 1 and h.startswith(n.lower() + "_") for h in held)
+    return [n for n in used if n not in MATHS and not there(n)][:16]
+
+
+KINDS = {"files": "it stands in the files", "formula": "the request says how it is worked out", "equation": "an equation that the request does not write out", "constant": "a constant of nature", "word": "", "unclear": "which is not certain, so go by the words of the request"}
+
+
+def either(a, b):
+    """Two readings of a name, neither of them certain."""
+    return {"what": " or ".join(dict.fromkeys(x["what"].strip(" ,.;") for x in (a, b))), "comes": "unclear", "same": "none"}
+
+
+def glossary(model, r, plan, stop):
+    """What the names in the formulas stand for that no formula explains: {name: {"what", "comes", "same"}}. What nobody has given is among them, and has to be found out.
+
+    The formulas are read back in their order first. Then only what comes back the same twice is taken for certain, and where the two differ, both stay open."""
+    if not (names := undefined(r)):
+        return {}
+    columns, worked, written = fields(r.get("files") or ()), list(dict.fromkeys(name for name, _ in formulas(r["text"])[0])), formulas_in(r["text"])
+    stands, called = lambda n, text: re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text), lambda n: any(re.search(rf"(?<!\w){re.escape(n)}\(", f) for f in written)
+    say, words = lambda part, form, most, heat, seed: model.say(put(r, part, goals(plan)), form, most, heat, stop, SPEECH, seed=seed), lambda x: {w for w in T.norm(x["what"]).split() if len(w) > 2}
+    here = [f for f in written if any(stands(n, f) for n in names)][:16]
+    read = say(READ.format(formulas="\n".join(f"{i}. `{f}`" for i, f in enumerate(here, 1))), T.shape(**{str(i): {"type": "string", "maxLength": 420} for i in range(1, len(here) + 1)}), 150 * len(here), 0.1, 1)
+    form = T.shape(**{n: T.shape(what={"type": "string", "maxLength": 60}, comes={"type": "string", "enum": [k for k in KINDS if k != "unclear"]}, same={"type": "string", "enum": list(dict.fromkeys([*columns, *worked, "none"]))}) for n in names})
+    told = NAMES.format(names=", ".join(names), fields=", ".join(columns) or "none", worked=", ".join(worked) or "nothing", read="\n".join(f"- `{f}`: {read[str(i)]}" for i, f in enumerate(here, 1)))
+    one, two, out = say(told, form, 50 * len(names) + 100, 0.1, 0), say(told, form, 50 * len(names) + 100, 0.7, 7), {}
+    for n in names:
+        a, b = one[n], two[n]
+        if called(n):                               # it is used as a function that nobody has defined
+            out[n] = {**a, "comes": "equation", "same": "none"}
+        elif a["same"] == b["same"] != "none" and a["comes"] not in ("equation", "constant"):
+            out[n] = a
+        elif a["comes"] == b["comes"] and 2 * len(words(a) & words(b)) >= min(len(words(a)), len(words(b))):
+            out[n] = {**a, "same": "none"}
+        else:
+            out[n] = either(a, b)
+    for i, f in enumerate(here, 1):                 # what the request works out without giving it a name goes to the name that was read as just that
+        if not re.search(r"(?<![<>=!])=(?!=)", f):
+            for n in names:
+                if not stands(n, f) and len(words(one[n])) > 1 and words(one[n]) <= set(T.norm(read[str(i)]).split()) and out[n]["comes"] not in ("constant", "equation"):
+                    out[n] = {"what": f"{one[n]['what']}, what `{f}` gives", "comes": "formula", "same": "none"}
+    for f in written:                               # two names in one formula that would be the same thing: one of them was misread
+        for a, b in combinations([n for n in out if out[n]["same"] != "none" and stands(n, f)], 2):
+            if out[a]["same"] == out[b]["same"]:
+                out[a], out[b] = either(one[a], two[a]), either(one[b], two[b])
+    return {n: {**x, "what": x["what"].strip()} for n, x in out.items() if x["comes"] != "word"}
+
+
+def explained(names, text=None):
+    """The same in words, for the names that stand in a text."""
+    return "\n".join(f"- {n}: {x['what'].strip(' ,.;')}, {'which `' + x['call'] + '` works out' if x.get('call') else 'which is ' + x['same'] if x['same'] != 'none' else KINDS[x['comes']]}" for n, x in names.items() if text is None or re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text))
 
 
 def named(parts, held, taken=()):
@@ -486,10 +587,10 @@ def named(parts, held, taken=()):
 
 def outline(model, r, plan, found, lessons, stop):
     """The work taken apart into functions, each with the statements of the request that it has to follow."""
-    held, out = {str(n): x for n, x in statements(r["text"])[1].items()}, None
+    held, out, names = {str(n): x for n, x in statements(r["text"])[1].items()}, None, glossary(model, r, plan, stop)
     for attempt in range(2):
         try:
-            out = model.say(put(r, OUTLINE, goals(plan), T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(7)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
+            out = model.say(put(r, OUTLINE, goals(plan), T.tag("names", explained(names)) if names else "", T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(7)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
             break
         except Silent:
             if attempt:
@@ -506,7 +607,7 @@ def outline(model, r, plan, found, lessons, stop):
         places = {x["statement"]: x["function"] for x in model.say(told, form, 600, 0.1, stop, SPEECH)["places"]}
         for n in over:
             parts[places.get(n, "main")]["rules"].append(n)
-    return {"method": out["method"], "parts": list(parts.values()), "statements": held}
+    return {"method": out["method"], "parts": list(parts.values()), "statements": held, "names": names}
 
 
 def drawn(made):
@@ -522,17 +623,39 @@ def cited(passages):
 
 
 def ruled(made, p):
-    return "\n".join(f"- {made['statements'][str(n)]}" for n in p["rules"]) or "- nothing in particular"
+    """What a function has to follow, and what the names in it stand for."""
+    rules, names = "\n".join(f"- {made['statements'][str(n)]}" for n in p["rules"]) or "- nothing in particular", made.get("names") or {}
+    there = [q for q in made["parts"][:[q["name"] for q in made["parts"]].index(p["name"])]] if names else []
+    names = explained({n: {**x, "call": next((q["call"] for q in there if meant(q, n, x["what"])), "")} for n, x in names.items()}, rules)
+    return f"{rules}\nWhat the names in it stand for:\n{names}" if names else rules
+
+
+def meant(p, name, what):
+    """Is this function there to work out what a name stands for? Then it is called like the name, or like what it stands for."""
+    own, words = [re.findall(r"[a-z][a-z0-9]*", x.lower().replace("our", "or")) for x in (p["name"].replace("_", " "), what)]
+    return len(name) > 1 and name.lower() in (p["name"].lower(), *own) or len(own) > 1 and set(own) <= set(words)
+
+
+def wanting(made, p):
+    """What a function needs that the request takes for granted and does not state, as words to search for, equations first. What has a function of its own is looked up for that one only."""
+    text, out = "\n".join([p["call"], p["gives"], p["does"], *(made["statements"][str(n)] for n in p["rules"])]), []
+    for n, x in sorted((made.get("names") or {}).items(), key=lambda i: i[1]["comes"] != "equation"):
+        if p["name"] != "main" and x["comes"] in ("equation", "constant"):
+            own = [q["name"] for q in made["parts"] if meant(q, n, x["what"])]
+            if p["name"] in own or not own and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text):
+                out.append(x["what"] + (" equation" if x["comes"] == "equation" and "equation" not in x["what"].lower() else ""))
+    return out
 
 
 def exact(made, p):
     """Does this function follow a formula, a number or a prohibition? Then a slip in it would spoil the result, and two people write it."""
-    return bool(p.get("known")) or any(EXACT.search(made["statements"][str(n)]) for n in p["rules"])
+    return bool(wanting(made, p)) or any(EXACT.search(made["statements"][str(n)]) for n in p["rules"])
 
 
-def referred(p):
-    """What a reference work writes out about an equation or a constant that a function needs and the request does not state."""
-    return Q.equations(p["known"], f"{p['known']} {p['does']}") if p.get("known", "").strip() else []
+def referred(made, p, most=3):
+    """What a reference work writes out about the equations and constants that a function needs and the request does not state."""
+    found = [Q.equations(x, f"{x} {p['does']}") for x in wanting(made, p)]
+    return [x for turn in zip_longest(*found) for x in turn if x][:most]
 
 
 def leaned(source, passages, r):
@@ -595,16 +718,20 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
     """One function of the program, tried out on real values. before: the functions that are there already. first: what the first person has written, if this is the second one, who is not shown it and thinks it through.
 
     Returns {"source", "trial": lines that try it out, "printed"}, for the second one also {"differ": where the two do not give the same}, or {"split": the functions that have to come before it} if it is too large."""
-    main, call, passages = p["name"] == "main", taken(first["source"], p["name"]) if first else None, first["passages"] if first else referred(p)
+    main, call, passages = p["name"] == "main", taken(first["source"], p["name"]) if first else None, first["passages"] if first else referred(made, p)
     then = MAIN.format(seconds=seconds, libraries=libraries) if main else PLAIN
     said = put(r, PART.format(name=p["name"], piece=piece({**p, "call": call or p["call"]}), rules=ruled(made, p), signature=FIXED_CALL.format(call=call) if call else "" if main else OPEN_CALL, source=FROM_SOURCE if passages else "", then=then),
                goals(plan), T.taught(lessons), T.tag("program", drawn(made)), T.tag("written", "\n\n".join(before) or "nothing yet"), *cited(passages))
     say, body, trial, printed = lambda text: said.append({"role": "user", "content": text}), "", "", ""
     for attempt in range(TRIALS):
         thought = PAUSE if first and not attempt else 0
-        reply = model.say(said, None, thought + 1900, (0.1, 0.6)[bool(first)], stop, SPEECH, seed=attempt + (7 if first else 0), think=thought, until="\n```\n")
+        reply = model.say(said, None, thought + 1900, (0.1, 0.6)[bool(first)], stop, SPEECH, seed=attempt + (7 if first else 0), think=thought, until="\n```\n", soon=("```", TALK))
         if stop.is_set():
             raise Cut("no longer needed")
+        if getattr(reply, "aimless", False):        # it goes round in circles
+            said.append({"role": "assistant", "content": f"{reply} …"})
+            say(ENOUGH.format(fine=", or with FINE if the function is right as it stands" if printed else ""))
+            continue
         if printed and "```" not in reply:          # it holds what it gives to be true
             break
         source = bare(T.code_in(f"{reply}\n```"), made, r)
@@ -690,8 +817,9 @@ def short(v, most=420):
 def same(a, b, near=1e-3):
     if isinstance(a, (pd.DataFrame, pd.Series)) and type(a) is type(b):
         return a.shape == b.shape and (isinstance(a, pd.Series) or list(a.columns) == list(b.columns)) and same(a.to_numpy(), b.to_numpy(), near)
-    if isinstance(a, dict) and isinstance(b, dict):
-        return a.keys() == b.keys() and all(same(a[k], b[k], near) for k in a)
+    if isinstance(a, dict) and isinstance(b, dict):         # what only one of them gives as well is no contradiction
+        both = a.keys() & b.keys()
+        return (bool(both) or not a and not b) and all(same(a[k], b[k], near) for k in both)
     if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
         return len(a) == len(b) and all(same(x, y, near) for x, y in zip(a, b))
     try:
@@ -1056,7 +1184,13 @@ class Projects:
     # ---- what came of it
 
     def outlined(self, rid, out, why=None):
-        self.thinking.note(rid, "outline", f"{len(out['parts'])} functions: {', '.join(p['name'] for p in out['parts'])}", answer=why or out["method"], body=out)
+        with self.state.together():
+            missing = [f"{x['what'].rstrip('.')} ({n})" for n, x in (out.get("names") or {}).items() if x["comes"] in ("equation", "constant")]
+            lacks = f"Knowledge that the request takes for granted: {', '.join(missing)}." if missing and not why else ""
+            self.thinking.note(rid, "outline", f"{len(out['parts'])} functions: {', '.join(p['name'] for p in out['parts'])}", answer=why or f"{out['method']} {lacks}".strip(), body=out)
+            if lacks:                               # named in the shared state, where the person sees it too
+                change = self.mind._request(rid)["change"] or {}
+                self.state.set("request", rid, change={**change, "missing": f"{change.get('missing') or ''} {lacks}".strip()})
         return True
 
     def wrote(self, rid, made, p, turn, out):

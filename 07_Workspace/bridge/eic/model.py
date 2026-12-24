@@ -55,8 +55,8 @@ def held(pieces, field):
 
 
 class Said(str):
-    """A reply, and whether it was cut off because it had grown to the length that was allowed."""
-    cut = False
+    """A reply, whether it was cut off because it had grown to the length that was allowed, and whether that was because it did not come to the point."""
+    cut = aimless = False
 
 
 class Model:
@@ -67,8 +67,8 @@ class Model:
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=300), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None):
-        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words.
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None):
+        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
 
         odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say."""
         if isinstance(messages, str):
@@ -89,15 +89,15 @@ class Model:
         if odds:
             body.update(logprobs=True, top_logprobs=1)
         pieces = []
-        text = self._stream(body, stop or Event(), seconds, pieces)
+        text = self._stream(body, stop or Event(), seconds, pieces, soon)
         if shape:
             reply = loads(text)
         else:
             reply = Said(text.strip())
-            reply.cut = text.cut
+            reply.cut, reply.aimless = text.cut, text.aimless
         return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds else reply
 
-    def _stream(self, body, stop, seconds, pieces):
+    def _stream(self, body, stop, seconds, pieces, soon=None):
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
@@ -114,6 +114,11 @@ class Model:
                             raise Silent("The model took too long.")
                         why = "length"          # what was written until then is kept
                         break
+                    if soon and len(said := "".join(parts)) > soon[1] and why is None:
+                        if soon[0] not in said:
+                            why = "aimless"
+                            break
+                        soon = None
                     if not line.startswith("data:") or line[5:].strip() == "[DONE]":
                         continue
                     piece = json.loads(line[5:])
@@ -134,7 +139,7 @@ class Model:
                 self.spent["written"] += usage.get("completion_tokens") or 0
                 self.spent["seconds"] += monotonic() - began
         text = Said("".join(parts))
-        text.cut = why == "length"
+        text.cut, text.aimless = why in ("length", "aimless"), why == "aimless"
         if not text.strip():
             raise Silent("The model gave an empty reply.")
         return text

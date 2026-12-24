@@ -14,7 +14,7 @@ from pathlib import Path
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
+base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "formulas": J.READ[:52], "names": J.NAMES[:44], "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -65,8 +65,8 @@ def parts_of(text):
 TRIAL = '```python\nimport pandas as pd\nprint("stiffness", fit(pd.read_csv("data/spring.csv")))\n```'
 
 
-def parted(source, second=None, rules=((3,), (4,)), trial=TRIAL):
-    """What it takes to have this program written function by function. second: what the second person writes, if that is something else. rules: the statements that each function has to follow."""
+def parted(source, second=None, rules=((3,), (4,)), trial=TRIAL, stiffness=("stiffness of the spring", "word", "none")):
+    """What it takes to have this program written function by function. second: what the second person writes, if that is something else. rules: the statements that each function has to follow. stiffness: what this name in the law stands for, where its value comes from, and what else has it."""
     calls = {n.name: ast.unparse(n.args) for n in ast.parse(T.code_in(source)).body if isinstance(n, ast.FunctionDef)}
 
     def part(told, stop=None):
@@ -75,7 +75,7 @@ def parted(source, second=None, rules=((3,), (4,)), trial=TRIAL):
         if last in ("\nIt gives:\n", "\nNow try it out."):
             return "FINE" if "gives" in last else trial
         return f"No units here.\n```python\n{parts_of(second if second and 'Others call it already' in told else source)[name]}\n```"
-    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "part": part}
+    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part}
 
 
 def turns(voice):
@@ -201,6 +201,116 @@ class Works(base.Talk):
         view = self.work()
         self.assertIn("copied into the program instead of being read: 11.25", next(t for p, t, _ in self.voice.heard if p == "part" and "That is not right yet" in t))
         self.assertAlmostEqual(json.loads(self.made(view, "answer.json").read_text())["stiffness"], 2.5)
+
+    def test_a_copied_number_is_named_with_the_place_it_stands_in(self):
+        files = [["data/air.csv", "table with 9 rows and 2 columns:\n  o2: all 21176.9\n  hour: from 0 to 8", []]]
+        _, signs = J.looked_over("def f(a):\n    return a / 21176.9\n", {"text": "Find it.", "files": files})
+        self.assertIn("21176.9 (it is o2 in data/air.csv)", signs[0])
+
+    def test_names_that_nothing_explains_are_found_by_a_program(self):
+        text = "Use `rh=max(1-vpd/esat(T), 0.25)` and `rs=cf/gs` with `cf=p_atm/(R*T)`, `gs=5 Pa`, `V(t)=V25*2^((t-25)/10)`. Write `out.csv` with `rh`."
+        files = [["data/air.csv", "table with 9 rows and 3 columns:\n  vpd: from 1 to 8\n  p_atm_pa: all 101325\n  v25: all 3", []]]
+        self.assertEqual(J.undefined({"text": text, "files": files}), ["esat", "T", "R"])
+        self.assertEqual(J.undefined({"text": "Tell me what is in `out.csv`, and use `mean`.", "files": files}), [])
+
+    def test_missing_knowledge_is_named_looked_up_and_shown_with_its_source(self):
+        page = {"title": "Hooke's law", "url": "https://en.wikipedia.org/wiki/Hooke's_law", "date": "2026-11", "text": "[Linear springs] F = k x, where k is about 2.503 for this spring", "place": "library"}
+        self.speak(**parted(program(k="2.503 * t.x.count() / t.x.count()"), stiffness=("Hooke's law", "equation", "none")))
+        with base.patch.object(J.Q, "equations", return_value=[page]) as asked:
+            view = self.work()
+        self.assertIn("\nstiffness\nColumns and parameters of the files: x, force\nWhat the formulas work out: force\n", self.told("names"))
+        self.assertIn("Knowledge that the request takes for granted: Hooke's law (stiffness).", next(x["result"] for x in view["steps"] if x["how"] == "outline"))
+        self.assertTrue(asked.call_args[0][0].startswith("Hooke's law equation"))
+        first, second = (next(t for p, t, _ in self.voice.heard if p == "part" and "the function `fit`" in t and ("Others call it already" in t) == later) for later in (False, True))
+        for told in (first, second):
+            self.assertIn("F = k x, where k is about 2.503", told)
+            self.assertIn("Take the equation from there instead of from memory", told)
+        self.assertNotIn("<source number", next(t for p, t, _ in self.voice.heard if p == "part" and "the function `main`" in t))
+        self.assertIn("Hooke's law (2026-11) https://en.wikipedia.org/wiki/Hooke's_law", view["basis"]["sources"])
+
+    def test_a_source_that_was_not_used_is_not_named(self):
+        page = {"title": "Hooke's law", "url": "https://en.wikipedia.org/wiki/Hooke's_law", "date": "2026-11", "text": "F = k x, where k is about 2.503", "place": "library"}
+        self.speak(**parted(program(), stiffness=("Hooke's law", "equation", "none")))
+        with base.patch.object(J.Q, "equations", return_value=[page]):
+            view = self.work()
+        self.assertEqual(view["basis"]["sources"], ["Project memory"])
+
+    def test_what_is_only_another_name_is_not_looked_up(self):
+        with base.patch.object(J.Q, "equations") as asked:
+            self.work()
+        self.assertEqual((self.voice.count("names"), asked.call_count), (2, 0))
+
+    def test_whoever_goes_round_in_circles_is_told_to_write_the_function_now(self):
+        whole, said = program(), []
+
+        class Lost(str):
+            cut = aimless = True
+
+        def part(told, stop=None):
+            if "`fit`" in told.split("write the function ")[-1] and not said:
+                said.append(told)
+                return "On the one hand the stiffness could be a parameter. On the other hand"
+            return usual(told)
+        usual = parted(whole)["part"]
+        self.speak(**{**parted(whole), "part": part})
+        real = self.voice.say
+        self.voice.say = lambda *a, **k: Lost(x) if isinstance(x := real(*a, **k), str) and x.startswith("On the one hand") else x
+        view = self.work()
+        self.assertEqual(view["status"], "delivered")
+        self.assertIn("That is enough thought. Whatever is still open becomes a parameter at the end.", self.told("part", 1))
+        self.assertIn("On the other hand …", self.told("part", 1))
+
+    # ---- what the names in the formulas stand for
+
+    TEXT = "Take the relative humidity as `max(1-vpd/esat(T), 0.25)`. Close the chain with `gs=m*A_mol*h_s/cs*p+b0`."
+    HELD = [["data/air.csv", "table with 9 rows and 5 columns:\n  t_air_K: from 280 to 290\n  vpd_Pa: from 1 to 8\n  slope: all 7\n  start: all 1\n  p_pa: all 9", []]]
+    READ = {"1": "This is the relative humidity at the surface.", "2": "The conductance of the leaf."}
+
+    def names(self, *replies):
+        class Says:
+            heard = []
+
+            def say(self, told, form, *a, **k):
+                if "1" in form["properties"]:
+                    return Works.READ
+                self.heard.append(told[-1]["content"])
+                given = replies[min(len(self.heard), len(replies)) - 1]
+                return {n: dict(zip(("what", "comes", "same"), given.get(n, ("a unit", "word", "none")))) for n in form["properties"]}
+        self.asked = Says()
+        return J.glossary(self.asked, {"text": self.TEXT, "need": {}, "files": self.HELD}, {"deliver": [], "rules": []}, None)
+
+    def test_only_what_comes_back_the_same_twice_is_certain(self):
+        first = {"T": ("air temperature", "files", "t_air_K"), "m": ("slope", "formula", "slope"), "b0": ("start", "formula", "start"), "A_mol": ("density of air", "formula", "p_pa"), "cs": ("surface pressure", "formula", "none")}
+        out = self.names(first, {**first, "A_mol": ("uptake of carbon", "formula", "h")})
+        self.assertEqual({n: x["same"] for n, x in out.items() if n in first}, {"T": "t_air_K", "m": "slope", "b0": "start", "A_mol": "none", "cs": "none"})
+        told = J.explained(out)
+        self.assertIn("- m: slope, which is slope", told)
+        self.assertIn("- A_mol: density of air or uptake of carbon, which is not certain, so go by the words of the request", told)
+        self.assertIn("- `gs=m*A_mol*h_s/cs*p+b0`: The conductance of the leaf.", self.asked.heard[0])
+
+    def test_a_result_without_a_name_goes_to_the_name_that_was_read_as_just_that(self):
+        out = self.names({"h_s": ("Relative humidity at the surface", "formula", "vpd_Pa"), "m": ("slope", "formula", "slope")})
+        self.assertIn("- h_s: Relative humidity at the surface, what `max(1-vpd/esat(T), 0.25)` gives, the request says how it is worked out", J.explained(out))
+        self.assertEqual(out["m"]["same"], "slope")
+
+    def test_only_the_function_that_is_there_for_it_looks_an_equation_up(self):
+        part = lambda name, call, rules, does="": {"name": name, "call": call, "takes": "", "gives": "", "does": does, "rules": rules}
+        names = {"esat": {"what": "Saturation vapour pressure over water", "comes": "equation", "same": "none"}, "R": {"what": "gas constant", "comes": "constant", "same": "none"}}
+        made = {"parts": [part("esat", "esat(T)", []), part("close", "close(p, T)", [1, 2]), part("main", "main()", [1, 2])], "statements": {"1": "The humidity is `h=1-vpd/esat(T)`.", "2": "`cf=p/(R*T)`"}, "names": names}
+        self.assertEqual([J.wanting(made, p) for p in made["parts"]], [["Saturation vapour pressure over water equation"], ["gas constant"], []])
+        self.assertIn("- esat: Saturation vapour pressure over water, which `esat(T)` works out", J.ruled(made, made["parts"][1]))
+        made["parts"][0] |= {"name": "saturation_vapor_pressure", "call": "saturation_vapor_pressure(T)"}
+        self.assertEqual([len(J.wanting(made, p)) for p in made["parts"]], [1, 1, 0])
+        del made["parts"][0]                        # nobody is there for it, so whoever needs it looks it up
+        self.assertEqual(J.wanting(made, made["parts"][0]), ["Saturation vapour pressure over water equation", "gas constant"])
+
+    def test_a_function_that_nobody_has_defined_is_an_equation_to_be_found(self):
+        out = self.names({"esat": ("saturation vapour pressure", "files", "vpd_Pa")})
+        self.assertEqual((out["esat"]["comes"], out["esat"]["same"]), ("equation", "none"))
+
+    def test_two_names_in_one_formula_cannot_be_the_same_thing(self):
+        out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")})
+        self.assertEqual({out[n]["comes"] for n in ("m", "b0")}, {"unclear"})
 
     def test_every_piece_is_run_before_the_next_one_is_written(self):
         one = "I fit a line through the origin.\n```python\nimport json\nimport pandas as pd\nt = pd.read_csv('data/spring.csv')\nk = float((t.force * t.x).sum() / (t.x ** 2).sum())\nprint('stiffness', k)\n```"

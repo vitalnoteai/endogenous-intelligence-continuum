@@ -121,7 +121,7 @@ function converse() {
     <form class="draft talkBox" id="inputs"><label class="hidden" for="say">Your request</label>
     <textarea id="say" rows="2" maxlength="60000" placeholder="Write a request"></textarea>
     <p class="hint" id="attached" hidden></p>
-    <div class="talkFoot"><label class="stroke tiny fileButton">${icon('Paperclip', 15)}Attach files<input type="file" id="attach" multiple></label><details id="ahead"><summary>Add worked examples</summary>${editor('first', [['', ''], ['', '']])}</details>
+    <div class="talkFoot"><label class="stroke tiny fileButton">${icon('Paperclip', 15)}Attach files<input type="file" id="attach" multiple></label><details id="ahead"><summary>Add examples</summary>${editor('first', [['', ''], ['', '']])}</details>
     <button class="primary" id="submit" type="submit" title="Stays on this computer">${icon('Send', 16)}Ask</button></div></form>`;
   el('inputs').onsubmit = ask;
   el('say').onkeydown = (e) => {

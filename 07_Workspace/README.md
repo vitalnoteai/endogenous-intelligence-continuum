@@ -1,37 +1,86 @@
-# EIC workspace
+# EIC
 
-Ask EIC for something in your own words. If it already has a tested method for that kind of request, it answers. If it does not, it says what is missing, learns it from what you show it, tests what it learned on examples it kept aside, and then comes back to the request you made.
+EIC is one system that keeps running. Ask it for anything in your own words, or hand it files and a goal. It writes down what you mean, goes several ways to an answer, checks the result before you see it, says how sure it is, and learns from what became of it.
+
+All of it runs on your own computer, including the language model with which it understands you. EIC is not superintelligent. [ENGINEERING.md](ENGINEERING.md) says what it has to reach, by whose measure, and which part serves what. [REPORT.md](REPORT.md) says what has been measured so far, the failures included.
+
+## Start
+
+You need Python 3.13, about 12 GB of free memory, 10 GB of disk space, and [llama.cpp](https://github.com/ggml-org/llama.cpp), which runs the language model:
+
+| System | How to install llama.cpp |
+| --- | --- |
+| Mac, or Linux with Homebrew | `brew install llama.cpp` |
+| Windows | `winget install llama.cpp` |
+| Conda | `conda install -c conda-forge llama.cpp` |
+
+Then, in this folder:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
 ```bash
-python -B -m bridge.server
+python -B -m bridge.start
 ```
 
-Then open [http://127.0.0.1:8714](http://127.0.0.1:8714/). [Other ways to connect](CONNECTIONS.md): Python, HTTP and MCP all reach the same entry, `eic.request`.
+The first start fetches the language model once, 9.1 GB ([MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF), Apache-2.0). When it says that EIC is ready, open [http://127.0.0.1:8714](http://127.0.0.1:8714/). If you already run a language model in Ollama, LM Studio or anything else with the usual chat interface, EIC finds it by itself and fetches nothing. On four processor cores, an ordinary question takes between ten seconds and two and a half minutes, and a whole piece of research work about forty minutes. A stronger computer makes all of it faster.
+
+[Other ways to connect](CONNECTIONS.md): Python, HTTP and MCP all reach the same entry, `eic.request`.
+
+| Setting | What it changes |
+| --- | --- |
+| `EIC_MODEL_URL` | The address of another language model. Requests then go there. `none` works without one, and EIC can then only do what its older skills can |
+| `EIC_MODEL_NAME`, `EIC_MODEL_KEY` | Which model to use there, and its key |
+| `EIC_LIBRARY` | A folder with encyclopedias as [ZIM files](https://library.kiwix.org). EIC then looks things up without going out |
+| `EIC_LOOKUP` | `library` leaves only that library, `none` ends all look-ups |
+| `EIC_HOME`, `EIC_STATE_DIR` | Where the language model and what EIC remembers are kept. Otherwise in `.eic` in your home folder |
+| `EIC_STUDY_SECONDS` | How long EIC may go on learning after the last request. 600 unless you change it |
+| `EIC_WORKERS` | How many searches may run at once |
 
 ## What happens to a request
 
-Every request enters one [shared state](bridge/eic/state.py) that survives restarts. It records what was asked, what kind of request it is, which facts it holds, what the answer has to look like, what is missing, and how success will be judged.
+There is one [shared state](bridge/eic/state.py), like one chart for a patient. Everything that EIC does reads it and writes to it, and it survives a restart. The first thing that goes into it is what you mean, what you need it for, what is known, what is still missing, and how one could tell a right answer from a wrong one.
 
-One [controller](bridge/eic/mind.py) runs continuously on that state. On every pass its functions propose work: read the request, look for a method, explore without learned habits, test a candidate, use another skill, answer, ask for evidence, recheck an old answer, practise, or retrain its own judgement. Each proposal is weighed by its learned chance of success, its cost and what the rest of the system needs, has to pass three gates (someone is not kept waiting, not too much is unproven at once, there is a way back), and is then compared with what really happened. No sequence of steps is written down anywhere.
+One [controller](bridge/eic/mind.py) runs all the time. On every pass it looks at all steps that could be taken, for every open request, and starts those that promise most for the time they take: answer from memory, look something up, write a program and run it, use one of the older skills or a tool that EIC made itself, think it through at length, check a result, take the work apart. No order of steps is written down anywhere. It follows from the request and from what has worked before.
+
+A question with one right answer is settled [like a diagnosis](bridge/eic/thinking.py). Each way to an answer is a test that is wrong now and then, and EIC keeps count of how often. When two ways agree that do not share the same source of error, the answer becomes likelier. When they contradict each other, it becomes less so, and another test is ordered. EIC stops when it is certain enough, or when nothing it could still do is worth the wait, and tells you how sure it is and what that rests on. Where a mistake could hurt someone, it wants more certainty and puts the safe first step first. A text, a plan or a piece of code is tried or checked against each point of success by a step that did not write it, and written again where it falls short.
+
+When nothing leads on, EIC names what is missing, a piece of knowledge, a way of looking at the problem, a step of reasoning or an ability, looks for it, and then goes on with what you asked.
 
 ```mermaid
 flowchart TD
-    person([You, a program or a model]) -- request, examples, data, outcome --> state[(Shared state)]
-    state --> controller{<b>Anticipate and plan</b><br/>controller weighs all<br/>possible work}
-    controller --> observe[<b>Observe and explain</b><br/>recognise the kind,<br/>read its structure,<br/>name what is missing]
-    controller --> learn[<b>Learn and revise</b><br/>search, explore,<br/>adapt, practise,<br/>retune]
-    controller --> verify[<b>Restore and verify</b><br/>test, audit,<br/>recheck, withdraw]
-    controller --> deliver[<b>Deliver and assess</b><br/>answer, use a skill,<br/>ask]
-    observe & learn & verify & deliver --> compare[what happened, set against what was expected]
-    compare --> state
-    deliver -- answer or question --> person
+    person([You]) -- request, files, corrections --> state[(One shared state<br/>meaning, need, truth,<br/>change, success)]
+    state --> controller{The controller weighs<br/>every possible step}
+    controller --> ways[Remember, look up, compute,<br/>reason, use a skill or a tool,<br/>experiment]
+    controller --> check[Check by other means<br/>than those that made it]
+    controller --> learn[Work out what went wrong,<br/>make tools, test them]
+    ways & check & learn --> state
+    state -- answer, how sure, and why --> person
 ```
 
-The governing diagram of the [manuscript](../01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf) (Figure 2) names seventeen functions and twenty-eight dependencies between them. EIC measures how much each function is asked to do and how much it can, and lets a shortage in one weaken those that rely on it. That shifts what is worth doing next. The solid arrows are stated in the manuscript. The dotted ones are a reconstruction, because it gives their number and not the list. Every strength is a starting guess that experience revises.
+## Whole pieces of work
+
+Give EIC a goal and files, with nothing about how it is done, and it [carries out the whole piece of work](bridge/eic/projects.py). The files are measured by a program first. EIC settles which method to use, and works out what every name in your formulas stands for. What you took for granted, such as a constant of nature or a well-known equation, it looks up, because an equation from memory is wrong too often. Then it takes the work apart into small functions, each with the exact sentences of your request that it has to follow.
+
+Each function is written and tried on real values before the next one begins, the way a drug is titrated. Those that follow an exact rule are written twice, by two dialogues that do not see each other, like a double check on a dose. Where the two do not give the same, it is decided with more thought. When the whole has run, a reader who did not write it goes through the program and the results. A change is only kept if the work is no worse for it. You get every file, and an account of what is certain and what is not. The best version so far is always kept ready, so when the time is up you get what there is, and are told what is missing.
+
+## What it learns
+
+Tell EIC what became of an answer, with the buttons below it or as `outcome`. [What is kept](bridge/eic/experience.py):
+
+- **How often each way has been right**, overall and for each kind of work. That moves what EIC tries first and how sure it says it is.
+- **Lessons.** When an answer was wrong, EIC goes back over the steps, says what it takes for the cause and what it should have done, and tries the same request again with that lesson. A lesson that does not lead to the right answer is thrown away.
+- **Tools.** A program that solved a request is made more general and first works under supervision. It stands on its own after it has solved requests it was not made from. One failure takes it out of service again.
+- **Rules from examples.** Give EIC worked examples of something it cannot do, and it looks for the rule behind them, tests it on examples that it kept aside, and says so if it finds none.
+
+## Worlds that nobody explained
+
+Placed in front of something that only shows a picture and takes actions, EIC [works out the rules by acting](bridge/eic/worlds.py). It tries each control once, tells apart what it moves, what is in the way and what merely ticks along, predicts what comes next, and mends its picture of the world where a prediction fails.
+
+## Your part in it
+
+Your request never leaves this computer unless you connect a language model elsewhere. A look-up sends a few search words and shows you which. Programs that EIC writes run in a sealed process that can compute and nothing else. Stop, correct or redirect EIC at any time. The [seventeen functions](bridge/eic/field.py) of the [manuscript's](../01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf) governing diagram are measured from real work, and a shortage in one shifts what is worth doing next. The solid arrows are stated in the manuscript. The dotted ones are a reconstruction, because it gives their number and not the list.
 
 ```mermaid
 flowchart TD
@@ -82,39 +131,35 @@ flowchart TD
     care_infrastructure -.-> resources
 ```
 
+EIC is not for decisions about patients.
+
+## The parts
 
 | Part | What it does |
 | --- | --- |
-| [pathway](bridge/eic/pathway.py) | The one door. It takes the request, examples, data, corrections and how long the person will wait |
-| [reading](bridge/eic/reading.py), [understand](bridge/eic/understand.py) | Finds the structure shared by requests of one kind and separates facts from wording, even when some are typed unevenly |
-| [language](bridge/eic/language.py), [values](bridge/eic/values.py) | The small operations and kinds of value every method is made of. Some do a good deal by themselves, such as putting a list in order or working out a written calculation, so EIC says of every method how many operations it took. None of them belongs to a particular kind of request |
-| [search](bridge/eic/search.py), [solve](bridge/eic/solve.py), [tactics](bridge/eic/tactics.py), [steps](bridge/eic/steps.py), [constrain](bridge/eic/constrain.py), [latent](bridge/eic/latent.py) | Builds methods from small operations, from the goal downward and from the facts upward |
-| [scales](bridge/eic/scales.py), [tallies](bridge/eic/tallies.py) | Finds constants that no request mentions, such as limits, rates and offsets, writes them as simply as the examples allow, and keeps the ends of their range as rivals. Finds out which items of a list count, and whether the answer is those items, how many there are, or what they add up to |
-| [reflect](bridge/eic/reflect.py) | Lets an answer contain a small investigation of its own, for requests that carry their own examples. It looks for the rule as long as the person can wait |
-| [workers](bridge/eic/workers.py) | Does the heavy thinking in separate processes with a limit on memory and time, keeps unfinished investigations to go on with, and wraps up as soon as something newer matters more. One worker is kept free for answers, and if it is busy too, the longest search pauses for them |
-| [precedent](bridge/eic/precedent.py), [learning](bridge/eic/learning.py) | Reuses earlier methods, repairs one part of a method that nearly works, and names pieces that several methods share |
-| [inherited](bridge/eic/inherited.py), [mechanisms](bridge/eic/mechanisms.py) | Puts EIC's earlier learners and skills to work inside the same search |
-| [second](bridge/eic/second.py), [cover](bridge/eic/cover.py), [margins](bridge/eic/margins.py), [trust](bridge/eic/trust.py) | Runs every method through a second, separately written interpreter, notes which parts of it the examples have put to use, measures how far each of its numbers could be moved before an example spoke against it, alone and together with the others, and learns from outcomes how much to believe it |
-| [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Learns where searching pays: what each operation is good for, from solved requests and problems EIC sets itself, and which approach to try first, from solved requests only. A request counts as solved once the rule has stood its test |
-| [field](bridge/eic/field.py) | Seventeen functions and their dependencies. A shortage in one weakens those that rely on it, and shifts what is worth doing next |
+| [pathway](bridge/eic/pathway.py) | The one door, for people and for programs |
+| [state](bridge/eic/state.py), [mind](bridge/eic/mind.py), [field](bridge/eic/field.py) | The shared state, the controller, and the seventeen functions that steer it |
+| [thinking](bridge/eic/thinking.py), [thoughts](bridge/eic/thoughts.py) | How a request is thought through, and the single steps of it |
+| [projects](bridge/eic/projects.py) | Whole pieces of work with files |
+| [worlds](bridge/eic/worlds.py) | Worlds that explain nothing |
+| [model](bridge/eic/model.py), [program](bridge/eic/program.py), [sources](bridge/eic/sources.py) | The language model, the sealed room for programs, and the reference works |
+| [experience](bridge/eic/experience.py), [trust](bridge/eic/trust.py) | Lessons, tools and records, and how much each deserves to be believed |
+| [mechanisms](bridge/eic/mechanisms.py), [inherited](bridge/eic/inherited.py) | The older skills and learners, put to work through the same entry |
 
-When a request sounds like something one of the individual skills does, EIC uses that skill if you gave it the data, and otherwise tells you what the skill needs. A service outside this computer is only contacted if you allow it for that request.
+A second way of learning rules from examples works without a language model and builds them from small operations. It does well where a rule is short and exact:
 
-A method is only called tested for requests like the ones it was tested on. If yours holds something none of the examples had, such as a longer list or a unit nobody mentioned, EIC says what is new, lowers its confidence and leaves the word tested out. The same holds when the examples leave room for more than one answer, when the answer itself would be unlike every known one, or when so few examples were kept aside that EIC is less than 80% sure. If readings of 130 were fine and readings of 144 were high, the limit may be 140 or 135, and a reading of 138 is exactly where nobody has shown EIC what to say. If two people worked the most hours and no example had two, it says that it does not know whom you mean. If it cannot read your request at all, it asks about the part it cannot place and spends no time searching for a rule it already has.
-
-You can stop the work on any request, or tell EIC how much longer to look. What it learned on the way is kept.
-
-When an answer turns out wrong, say so. If you know the right one, it becomes evidence. If you only know that it is wrong, that is kept too: EIC never gives that answer again, and asks for cases like it. The method loses its standing, and the answers that rested on it are shown as in doubt until they have been worked out again. The method may go on answering under the label fallible, with its real error rate, until something explains the known cases better. All known cases decide that together, so a few bad reports in a row do not undo a rule that is usually right. If always giving the commonest answer explains them just as well, EIC says that it has found no rule, and gives the commonest answer only if you ask for its best guess.
-
-The next search starts from the method that failed, with the cases that speak against it in view, and beside it another search starts from nothing.
-
-Rules compete by total length: the rule itself, plus what it costs to spell out every known case it gets wrong or leaves open. A longer rule that explains one odd case has to save more than it adds, so a single surprise does not turn a sound rule into a contrived one. Two or three do, if they share a cause. Until then EIC tells you when the two would answer differently.
+| Part | What it does |
+| --- | --- |
+| [reading](bridge/eic/reading.py), [understand](bridge/eic/understand.py) | Finds the structure that requests of one kind share, and separates facts from wording |
+| [language](bridge/eic/language.py), [values](bridge/eic/values.py) | The small operations and kinds of value that every rule is made of |
+| [search](bridge/eic/search.py), [solve](bridge/eic/solve.py), [tactics](bridge/eic/tactics.py), [steps](bridge/eic/steps.py), [constrain](bridge/eic/constrain.py), [latent](bridge/eic/latent.py), [scales](bridge/eic/scales.py), [tallies](bridge/eic/tallies.py), [reflect](bridge/eic/reflect.py) | Builds rules from the goal downward and from the facts upward |
+| [precedent](bridge/eic/precedent.py), [learning](bridge/eic/learning.py), [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Reuses and repairs earlier rules, and learns where searching pays |
+| [second](bridge/eic/second.py), [cover](bridge/eic/cover.py), [margins](bridge/eic/margins.py) | Checks a rule with a second interpreter, and says where the examples leave it open |
+| [workers](bridge/eic/workers.py) | Processes for heavy searches, with a limit on memory and time |
 
 ## Measuring it
 
-[evaluate.py](evaluation/evaluate.py) never imports EIC. It holds conversations over HTTP the way a person would, with tasks and scoring from [reasoning-gym](https://github.com/open-thought/reasoning-gym), which knows nothing about EIC. The [split](evaluation/split.json) keeps 53 kinds of task that were never used while building. The [protocol](evaluation/README.md) fixes the questions and pass marks beforehand, and [ASSURANCE.md](evaluation/ASSURANCE.md) lists every requirement with the tests and measurements behind it.
-
-The test ran once, on 23 December 2026. EIC solved 6 of the 53 kinds completely and got 19% of all new questions right. Copying the most similar example or giving the commonest answer gets 11%, and the lead was too small and too uneven to pass the mark. So it has not been shown that EIC learns kinds of request it was never prepared for. All 95 answers it called tested were right, but they came from only five kinds. [REPORT.md](REPORT.md) says what this means and what caused it.
+Questions, answers and scoring come from others, and every trial goes through the ordinary entry. [ordinary.py](evaluation/ordinary.py) asks everyday questions of EIC and of its language model alone, [research.py](evaluation/research.py) hands over research tasks, [worlds.py](evaluation/worlds.py) plays unknown games, and [trials.py](evaluation/trials.py) examines understanding, correction and harm. The [guide to the trials](evaluation/README.md) says how to repeat them.
 
 ```bash
 python -m unittest discover -s tests -p "test_*.py"
@@ -126,6 +171,6 @@ node tests/browser.js
 
 ## The individual skills
 
-The search box in the workspace opens every skill on its own, with a form and a worked sample. Several learn from your data: [decisions](bridge/continuum/finite_skill.py) from written requirements, [programs](bridge/continuum/repair_skill.py) from examples, [formulas](bridge/continuum/discovery_skill.py) from measurements, [service plans](bridge/continuum/service_campaign.py) from few readings, [written projects](bridge/continuum/projects.py) from a brief and files, and [observation planning](translator/README.md) for a stated model. The experiments on the 30 original simulators also need their source archive ([how to supply it](NATIVE.md)).
+The search box in the workspace opens every older skill by itself, with a form and a worked sample: [decisions](bridge/continuum/finite_skill.py) from written requirements, [programs](bridge/continuum/repair_skill.py) from examples, [formulas](bridge/continuum/discovery_skill.py) from measurements, [service plans](bridge/continuum/service_campaign.py) from few readings, [written projects](bridge/continuum/projects.py) from a brief and files, and [observation planning](translator/README.md) for a stated model. The experiments on the 30 original simulators also need their source archive ([how to supply it](NATIVE.md)). The [design reference](reference/README.md) keeps the original interface handoff.
 
-The [design reference](reference/README.md) keeps the original interface handoff.
+[ENGINEERING.md](ENGINEERING.md) and [REPORT.md](REPORT.md) govern. The other documents in this folder describe single parts or earlier plans, and where they say something else, these two are right.

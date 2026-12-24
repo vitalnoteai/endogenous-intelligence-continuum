@@ -10,7 +10,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
-**[EIC](07_Workspace/README.md)** is one continuously running system. Ask it for something in your own words. When it has a tested method it answers. When it does not, it says what is missing, learns it from examples, tests what it learned on cases it kept aside, and returns to your request. Tell it when an answer was wrong and the method loses its standing, everything that rested on it is checked again, and the search reopens. [Start it and connect to it](07_Workspace/CONNECTIONS.md). In its one test on 53 kinds of problem that had been kept aside, it solved 6 completely and did not pass the mark for doing better than simple guessing. The [report](07_Workspace/REPORT.md) says what it can do so far, and what it cannot.
+**[EIC](07_Workspace/README.md)** is one system that keeps running on your own computer. Ask it for anything in your own words, or hand it files and a goal. It writes down what you mean and how a right answer could be told from a wrong one, goes several ways to it, checks the result by other means than those that made it, says how sure it is, and learns from what became of it. EIC is not superintelligent. [What it has to reach](07_Workspace/ENGINEERING.md) is fixed by measures that come from others, and the [report](07_Workspace/REPORT.md) says how far it has come, the failures included. To start it, follow the [guide](07_Workspace/README.md#start).
 
 **[The RC-3.0 translator](07_Workspace/translator/README.md)** calculates which observations suffice for a decision under a stated finite model. Browse the [mathematics for all 1,084 entries](07_Workspace/translator/ledger/README.md) and the [baseline](07_Workspace/translator/BASELINE.md), including the limits of the class interpretations.
 
@@ -32,6 +32,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Fresh native experiments](07_Workspace/NATIVE.md) | Run all 30 original profiles, choose follow-up tests, predict a fresh replication and compare learned procedures with earlier methods |
 | [Learning from ordered observations](07_Workspace/STREAMS.md) | Discover reusable procedures with memory, inspect their transitions and test them on unseen sequences |
 | [Expanding the reasoning language](07_Workspace/EVOLUTION.md) | Learn parameterized operations, compose them in later programs and evaluate three consecutive blocks of fresh replications |
+| [Engineering baseline](07_Workspace/ENGINEERING.md) | What EIC has to be, by whose measure, which part serves what, and what is proven. This one governs |
 | [Earlier engineering plan](ENGINEERING_PLAN.md) | How the work was organised before December 23, 2026, kept as history |
 
 ## Evidence at a glance
