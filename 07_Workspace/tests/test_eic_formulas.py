@@ -66,6 +66,13 @@ class Compare(unittest.TestCase):
 
 
 class Order(unittest.TestCase):
+    def test_what_a_function_was_called_with_is_read_off_without_what_only_turns_units(self):
+        self.assertEqual(F.passed(["C", "V", "k"], "x = work_out(dose_mg, V=volume_l, k=clearance / volume_l)"), {"C": "dose_mg", "V": "volume_l", "k": "clearance / volume_l"})
+        self.assertEqual(F.passed(["T", "A", "p"], "f(T=row['t_air_K'] - 273.15, A=uptake * 1e-6, p=params['p_pa'])"), {"T": "t_air_K", "A": "uptake", "p": "p_pa"})
+        self.assertEqual(F.passed(["R", "x"], "f(R=8.314, x='all', other=y)"), {})             # a number is nobody's name
+        self.assertEqual([F.passed(["a"], x) for x in ("nothing", "f(a=", "f(...)")], [{}] * 3)
+        self.assertEqual(F.instead("HR*SV/1000", {"HR": "hr_bpm", "SV": "stroke_ml"}), F.passed(["CO"], "f(CO=hr_bpm*stroke_ml/1000)")["CO"])
+
     def test_what_depends_on_itself_in_a_circle_is_found_and_comes_after_what_it_rests_on(self):
         self.assertEqual(F.order("Close it with `rs=cf/gs`, `gs=m*A*h/cs+b0`, `cs=ca-rb*A/cf`, `Ci=cs-rs*A/cf`, `A=min(Wc, 0.5*V)-R` and `Wc=V*Ci/(Ci+K)`, where `cf=p/(8.3*T)` and `V=V25*2^T`. Then `total=A*area`."),
                          [(["cf"], False), (["V"], False), (["rs", "gs", "cs", "Ci", "A", "Wc"], True), (["total"], False)])

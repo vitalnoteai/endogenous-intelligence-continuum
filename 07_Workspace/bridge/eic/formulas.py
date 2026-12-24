@@ -309,6 +309,29 @@ def twice(told, first, second, alias=None):
     return both
 
 
+def passed(arguments, line):
+    """What a function was called with: {argument: what was given for it, without what only turns one unit into another}. Numbers and words are not among them."""
+    try:
+        call = next(n for n in ast.walk(ast.parse(line.strip())) if isinstance(n, ast.Call))
+    except (SyntaxError, ValueError, StopIteration):
+        return {}
+    out = {}
+    for name, x in [*zip(arguments, call.args), *((k.arg, k.value) for k in call.keywords)]:
+        try:
+            x = Change(units=True).visit(clean(x))
+        except Unclear:
+            continue
+        if name in arguments and names(x):
+            out[name] = written(x)
+    return out
+
+
+def instead(words, given):
+    """What a formula looks like with other names in it."""
+    held = {n: clean(ast.parse(x, mode="eval").body) for n, x in given.items()}
+    return written(Change(held=held).visit(Change(units=True).visit(clean(ast.parse(re.split(r"(?<![<>=!:])=(?!=)", words)[-1].strip().replace("^", "**"), mode="eval").body))))
+
+
 def rests(words):
     """The names that the right side of a formula needs, in the order in which they stand there."""
     return [n for n in dict.fromkeys(re.findall(r"(?<![\w.])[A-Za-z_]\w*", re.split(r"(?<![<>=!:])=(?!=)", words)[-1])) if n not in WORKS and n not in KNOWN]

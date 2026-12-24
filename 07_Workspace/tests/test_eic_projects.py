@@ -12,11 +12,12 @@ import sys
 import time
 import unittest
 from pathlib import Path
+from threading import Event
 
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "formulas": J.READ[:52], "names": J.NAMES[:44], "which": J.WHICH[:38], "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
+base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE})
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -77,7 +78,7 @@ def parted(source, second=None, rules=((3,), (4,)), trial=TRIAL, stiffness=("sti
         if last in ("\nIt gives:\n", "\nNow try it out."):
             return "FINE" if "gives" in last else trial
         return f"No units here.\n```python\n{parts_of(second if second and 'Others call it already' in told else source)[name]}\n```"
-    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part,
+    return {"outline": {"method": "A line through the origin.", "parts": [{"call": f"{name}({args})", "takes": "", "gives": "the result", "does": "its part", "rules": list(rules[min(i, len(rules) - 1)])} for i, (name, args) in enumerate(calls.items())]}, "call": {"call": "nothing"}, "lean": {"which": "A", "odds": {"which": 0.1}}, "formulas": {"1": "The force of the spring."}, "names": {"stiffness": dict(zip(("what", "comes", "same"), stiffness))}, "part": part,
             "full": lambda told: {n: {"what": f"the {n} of the spring", "unit": "N/m"} for n in re.findall(r"(?m)^- (\w+)$", told.split("would have to be measured:")[-1])}, "range": lambda told: {i: [0, 1000] for i in re.findall(r"(?m)^(\d+)\. ", told)}}
 
 
@@ -104,6 +105,41 @@ class Works(base.Talk):
 
     def made(self, view, name):
         return self.mind.thinking.piece(view["id"], name)
+
+    def test_whoever_wrote_a_function_is_only_asked_again_where_a_program_has_found_something(self):
+        """Asked every time whether the numbers can be true, they take right ones for wrong."""
+        view, asked = self.work(), lambda: [t for p, t, _ in self.voice.heard if p == "part" and "It gives:" in t]
+        self.assertEqual((view["status"], asked()), ("delivered", []))
+        says, empty = parted(program()), "```python\nimport pandas as pd\nprint('stiffness', fit(pd.read_csv('data/spring.csv')))\nprint('offset =', None)\n```"
+        self.speak(**{**says, "part": lambda told, stop=None: empty if told.rfind("\nNow try it out.") > told.rfind("\nIt gives:") else says["part"](told)})
+        self.work("Please do this once more. " + BRIEF)
+        self.assertEqual(len(asked()), 1)
+        self.assertIn("Nothing has come out here: `offset = None`. Find out why, unless it has to be so.\nCan these numbers be true?", asked()[0])
+
+    def test_what_is_said_for_the_third_time_ends_the_dialogue(self):
+        says, doubt = parted(program(), stiffness=("stiffness of the spring", "formula", "none")), "This cannot be true.\n```python\nimport pandas as pd\n\ndef fit(t):\n    return 1e6 * (t.force * t.x).sum() / (t.x ** 2).sum()\n```"
+        self.speak(**{**says, "part": lambda told, stop=None: doubt if "write the function `fit`" in told and "Others call it already" not in told and "Now try it out." not in told[-900:] else says["part"](told)})
+        self.work()
+        said = [t for p, t, _ in self.voice.heard if p == "part" and "write the function `fit`" in t and "Others call it already" not in t]
+        self.assertEqual(sum("That is far beyond" in t[-1500:] for t in said), 2)
+
+    def test_a_long_step_says_what_it_is_at(self):
+        """Eight minutes of "taking the work apart" tell nobody anything."""
+        hold = Event()
+        self.addCleanup(hold.set)
+        usual = parted(program())
+        self.speak(names=lambda told, stop: hold.wait(20) and {"stiffness": {"what": "stiffness of the spring", "comes": "word", "same": "none"}}, part=lambda told, stop: again.wait(20) and usual["part"](told))
+        again, view = Event(), self.work(wait=0)
+        self.addCleanup(again.set)
+
+        def seen(words):
+            until = time.time() + 20
+            while time.time() < until and not any(words in x for x in self.mind.view(view["id"])["doing"]):
+                time.sleep(0.05)
+            return self.mind.view(view["id"])["doing"]
+        self.assertEqual(seen("every name"), ["settling what every name in your formulas stands for"])
+        hold.set()
+        self.assertEqual(seen("writing `fit`"), ["writing `fit`, part 1 of 2, and trying it out on real values"])
 
     def test_a_goal_and_data_come_back_as_files_and_an_account(self):
         view = self.work()
@@ -171,7 +207,7 @@ class Works(base.Talk):
         self.work()
         seen = [t for p, t, _ in self.voice.heard if p == "part"]
         self.assertTrue(seen[1].split("Your part")[1].count("Now try it out."))
-        self.assertIn("It gives:\nstiffness 2.5\nCan these numbers be true", seen[2])
+        self.assertEqual(sum(t.endswith("Everything under <written> and the function itself are there already.") for t in seen), 1)
         self.assertIn("nothing yet", seen[0].split("<written>")[1])
         self.assertIn("def fit(t):", next(t for t in seen if "the function `main`" in t).split("<written>")[1])
 
@@ -320,7 +356,7 @@ class Works(base.Talk):
         self.speak(**{**parted(whole, rules=((3,), (), (4,))), "part": part})
         self.assertEqual(self.work()["status"], "delivered")
         self.assertIn("No case has reached `k = t.force.iloc[0] / t.x.iloc[0]`", asked[0])
-        self.assertEqual((len(asked), asked[1].count("A program has looked at what these cases cover")), (2, 1))          # it is said once
+        self.assertEqual(len(asked), 1)             # it is said once
 
     # ---- what is usual, and what sets off the alarm
 
@@ -387,6 +423,16 @@ class Works(base.Talk):
         self.assertIn("in `constants`, which is 0.008314 here: 1000 times as much", said)
         self.assertEqual(J.probed(room, [held, gives, "print('density', 42.0)"], known, 10), [])
 
+    def test_the_experiment_also_finds_kelvin_where_degrees_celsius_belong(self):
+        known, room = {"rate": {"what": "rate", "unit": "umol", "low": 1, "high": 60}}, Path(self.mind.state.root) / "room"
+        (room / "work").mkdir(parents=True)
+        body = "import math\n\ndef rate(t_air, top):\n    warm = t_air\n    r = top * 2.4 ** ((warm - 25) / 10) / (1 + math.exp((-2.2e5 + 710 * (warm + 273.16)) / (8.314 * (warm + 273.16))))\n    return r"
+        found = J.probed(room, [body, "print('rate', rate(289.4, 40.0))"], known, 10)
+        self.assertIn([0, "`warm = t_air`", "289.4", "273.15 less, in degrees Celsius and not in kelvin", []], found)
+        self.assertIn("- `warm = t_air` in this function, which is 289.4 here: 273.15 less, in degrees Celsius and not in kelvin\n", J.suspects(found, ["this function", "the trial"]) + "\n")
+        found = J.probed(room, ["def rate(temp_c):\n    return 7e8 * 2.718 ** (-5000 / temp_c)", "print('rate', rate(temp_c=21.0), 'mol/m3')"], known, 10)
+        self.assertEqual([x[3] for x in found if x[0] == 1], ["273.15 more, in kelvin and not in degrees Celsius"])
+
     def test_the_experiment_reads_the_tables_that_a_whole_program_writes_and_ends_in_time(self):
         known, room = {"rate": {"what": "rate", "unit": "1/s", "low": 1, "high": 9}}, Path(self.mind.state.root) / "room"
         (room / "work").mkdir(parents=True)
@@ -428,7 +474,7 @@ class Works(base.Talk):
 
     def test_only_what_is_far_outside_sets_off_the_alarm(self):
         known = {"gs": {"what": "conductance", "unit": "mol", "low": 0.01, "high": 0.5}, "A": {"what": "uptake", "unit": "umol", "low": -5, "high": 50}, "R": {"what": "gas constant", "unit": "J/K", "low": 8.3, "high": 8.32}}
-        for text, names in (("gs=0.9 A=70", []), ("gs = 1358.1 mol", ["gs"]), ("R = 0.0083144598 kPa", ["R"]), ("gs = 0.0", []), ("  gs_sun: from 0 to 900, mean 300\n  A_sun: from -9 to 40, mean 12", ["gs_sun"]), ("gs: -0.2", []), ("gs: -99", ["gs"]), ("gs=1e-5", ["gs"]), ("flags = 12345", []), ("gs 1358.1 mol", ["gs"]), ("the gas constant R is needed 3 times", [])):
+        for text, names in (("gs=0.9 A=70", []), ("gs = 1358.1 mol", ["gs"]), ("R = 0.0083144598 kPa", ["R"]), ("gs = 0.0", []), ("  gs_sun: from 0 to 900, mean 300\n  A_sun: from -9 to 40, mean 12", ["gs_sun"]), ("gs: -0.05", []), ("gs: -0.2", ["gs"]), ("gs: -99", ["gs"]), ("gs=1e-5", ["gs"]), ("flags = 12345", []), ("gs 1358.1 mol", ["gs"]), ("the gas constant R is needed 3 times", [])):
             self.assertEqual([x.split()[0] for x in J.strange(text, known)], names, text)
 
     def test_whoever_says_fine_has_finished_even_if_the_program_is_shown_again(self):
@@ -439,7 +485,7 @@ class Works(base.Talk):
             if reply == "FINE":
                 asked.append(told)
                 return f"All of them fit.\n\nFINE.\n\n```python\n{parts_of(whole)['fit']}\n```"
-            return reply
+            return reply.replace("\n```", "\nprint('offset =', None)\n```") if reply == TRIAL else reply           # something to ask about
         usual = parted(whole)["part"]
         self.speak(**{**parted(whole), "part": part})
         self.assertEqual(self.work()["status"], "delivered")
@@ -506,40 +552,84 @@ class Works(base.Talk):
     # ---- what the names in the formulas stand for
 
     TEXT = "Take the relative humidity as `max(1-vpd/esat(T), 0.25)`. Close the chain with `gs=m*A_mol*h_s/cs*p+b0`."
-    HELD = [["data/air.csv", "table with 9 rows and 5 columns:\n  t_air_K: from 280 to 290\n  vpd_Pa: from 1 to 8\n  slope: all 7\n  start: all 1\n  p_pa: all 9", []]]
+    HELD = [["data/air.csv", "table with 9 rows and 6 columns:\n  t_air_K: from 280 to 290\n  vpd_Pa: from 1 to 8\n  slope: all 7\n  start: all 1\n  p_pa: all 9\n  uptake: from 1 to 9", []]]
     READ = {"1": "This is the relative humidity at the surface.", "2": "The conductance of the leaf."}
 
-    def names(self, *replies, **goes):
+    def names(self, *replies, has={}, needs={}, calls={}, leans={}, **goes):
+        """calls: what is put in for a name when its formula is called, once for each of the two times. leans: (what the model leans to for a name, how strongly)."""
         class Says:
-            heard, chosen = [], {}
+            heard, chosen, needed, weighed = [], {}, {}, {}
 
             def say(self, told, form, *a, **k):
                 if "1" in form["properties"]:
                     return Works.READ
+                if "call" in form["properties"]:
+                    function, arguments = re.search(r"def (\w+)\((.*)\):", told[0]["content"]).groups()
+                    self.called = told[0]["content"]
+                    return {"call": f"{function}({', '.join(f'{n}={calls.get(n, (n, n))[k['seed']]}' for n in arguments.split(', '))})"}
+                if k.get("odds"):                                   # how strongly it leans to one of the letters
+                    name = told[0]["content"].split("which of these is `")[1].split("`")[0]
+                    self.weighed[name] = told[0]["content"]
+                    to, chance = leans.get(name, ("in the files", 0.1))
+                    return {"which": next((x[0] for x in re.findall(r"(?m)^([A-Z]\. .*)$", told[0]["content"]) if to in x), "A"), "odds": {"which": chance}}
                 if list(form["properties"]) == ["which"]:           # a choice between what is really there
                     name = told[0]["content"].split("which of these is `")[1].split("`")[0]
                     self.chosen[name] = told[0]["content"]
                     options = re.findall(r"(?m)^\d+\. (.*)$", told[0]["content"])
                     return {"which": next((i for i, x in enumerate(options, 1) if goes.get(name, ("something else",) * 3)[k["seed"]] in x), len(options))}
+                if J.HAVE[:60] in told[-1]["content"]:
+                    return {n: has.get(n, "") for n in form["properties"]}
+                if "beside" in form["properties"]:                  # in which unit the formula needs it
+                    name = told[0]["content"].split("formula need `")[1].split("`")[0]
+                    self.needed[name] = [*self.needed.get(name, []), told[0]["content"]]
+                    return {"beside": name, "unit": needs[name][len(self.needed[name]) - 1]}
                 self.heard.append(told[-1]["content"])
-                given = replies[min(len(self.heard), len(replies)) - 1]
+                given = replies[min(len(self.heard), len(replies)) - 1] if replies else {}
                 return {n: dict(zip(("what", "comes", "same"), given.get(n, ("a unit", "word", "none")))) for n in form["properties"]}
         self.asked = Says()
         return J.glossary(self.asked, {"text": self.TEXT, "need": {}, "files": self.HELD}, {"deliver": [], "rules": []}, None)
 
-    def test_only_what_comes_back_the_same_twice_is_certain(self):
-        first = {"T": ("air temperature", "files", "t_air_K"), "m": ("slope", "formula", "slope"), "b0": ("start", "formula", "start"), "A_mol": ("density of air", "formula", "p_pa"), "cs": ("surface pressure", "formula", "none")}
-        out = self.names(first, {**first, "A_mol": ("uptake of carbon", "formula", "h")})
-        self.assertEqual({n: x["same"] for n, x in out.items() if n in first}, {"T": "t_air_K", "m": "slope", "b0": "start", "A_mol": "none", "cs": "none"})
+    def test_what_a_formula_is_called_with_says_what_its_names_stand_for(self):
+        """Whoever hands somebody the instruments shows what they take each name of the list for."""
+        out = self.names(calls={"T": ("t_air_K - 273.15",) * 2, "m": ("m", "row['slope']"), "h_s": ("max(1 - vpd_Pa / esat(t_air_K), 0.25)",) * 2, "vpd": ("vpd_Pa",) * 2, "A_mol": ("slope", "start"), "b0": ("0.01", "0.01"), "cs": ("cs", "p_pa")})
+        self.assertEqual({n: (x["comes"], x["same"], x["what"]) for n, x in out.items() if n in ("T", "m", "cs", "h_s")}, {"T": ("files", "t_air_K", ""), "m": ("files", "slope", ""), "cs": ("files", "p_pa", ""), "h_s": ("formula", "none", "what `max(1-vpd/esat(T), 0.25)` gives")})
+        self.assertIn("- m: which is slope\n", J.explained(out))
+        self.assertNotIn("A_mol", out)              # it came out in two ways, and a number is nobody's name. What is said of them afterwards is a word here
+        self.assertNotIn("b0", out)
+        self.assertIn("def work_out_gs(m, A_mol, h_s, cs, p, b0):\n    return m*A_mol*h_s/cs*p+b0\n", self.asked.called)
+        self.assertIn("result_1, which is Take the relative humidity as `max(1-vpd/esat(T), 0.25)`", self.asked.called)
+        self.assertIn("- Certain already: T is t_air_K; m is slope", self.asked.heard[0])
+
+    def test_what_the_model_leans_to_counts_if_it_is_sure_and_nobody_surer_has_it(self):
+        out = self.names(leans={"A_mol": ("slope", 0.6), "m": ("slope", 0.5), "b0": ("start", 0.4), "h_s": ("p_pa", 0.3)})
+        self.assertEqual({n: x["same"] for n, x in out.items() if n in ("A_mol", "m", "b0", "h_s")}, {"A_mol": "slope", "b0": "start"})
+        self.assertIn("In `gs=m*A_mol*h_s/cs*p+b0`, which of these is `m`? Reply in JSON: which: its letter.", self.asked.weighed["m"])
+
+    def test_what_is_only_said_is_not_certain_unless_it_has_the_name_of_the_column(self):
+        first = {"m": ("the slope of the line", "formula", "slope"), "b0": ("the first value", "formula", "start"), "A_mol": ("density of air", "formula", "p_pa"), "cs": ("surface pressure", "constant", "none")}
+        out = self.names(first, {**first, "m": ("a slope", "files", "slope"), "A_mol": ("uptake of carbon", "formula", "h")})
+        self.assertEqual({n: (x["comes"], x["same"]) for n, x in out.items() if n in first}, {"m": ("files", "slope"), "b0": ("unclear", "none"), "A_mol": ("unclear", "none"), "cs": ("constant", "none")})
         told = J.explained(out)
-        self.assertIn("- m: slope, which is slope", told)
+        self.assertIn("- m: the slope of the line, which is slope", told)
         self.assertIn("1. Take the relative humidity as `max(1-vpd/esat(T), 0.25)`\n2. p_pa\n3. h\n4. something else", self.asked.chosen["A_mol"])             # what is open becomes a choice between what is really there
         self.assertNotIn("m", self.asked.chosen)
-        self.assertIn("- A_mol: density of air or uptake of carbon, which is not certain, so go by the words of the request", told)
+        self.assertIn("- A_mol: density of air or uptake of carbon, which is not certain, so go by the words of the request. No other name stands for these yet: `t_air_K`, `start`, `p_pa`, `uptake`, what `max(1-vpd/esat(T), 0.25)` gives", told)
         self.assertIn("- `gs=m*A_mol*h_s/cs*p+b0`: The conductance of the leaf.", self.asked.heard[0])
 
+    def test_what_the_files_hold_in_another_unit_is_turned_into_what_the_formula_needs(self):
+        first = {n: ("a slope or start", "word", "none") for n in "T"}
+        out = self.names(first, calls={"T": ("t_air_K",) * 2, "m": ("slope",) * 2, "b0": ("start",) * 2, "A_mol": ("uptake",) * 2, "p": ("p_pa",) * 2}, has={"t_air_K": "K", "slope": "", "start": "mol m^-2 s^-1", "uptake": "umol CO2 m^-2 s^-1", "p_pa": "Pa"},
+                         needs={"T": ("Celsius", "°C"), "b0": ("W/(m K)",), "A_mol": ("mol m-2 s-1", "mol/(m² s)"), "p": ("kPa", "Pa")})
+        self.assertEqual({n: x["turned"] for n, x in out.items() if "turned" in x}, {"T": "T=t_air_K-273.15", "A_mol": "A_mol=uptake*1e-06"})           # a unit of something else and a reply that changes count for nothing
+        self.assertIn("- A_mol: which is uptake, in another unit: `A_mol=uptake*1e-06`", J.explained(out))
+        self.assertIn("`max(1-vpd/esat(T), 0.25)`\nIn which unit does the formula need `T`", self.asked.needed["T"][0])
+        self.assertEqual({n: len(x) for n, x in self.asked.needed.items()}, {"T": 2, "b0": 1, "A_mol": 2, "p": 2})
+        found = lambda line: J.unlike(f"def f(row, t_air_K, uptake, x):\n    {line}\n    return x", {"names": out}, self.TEXT)[0]
+        self.assertEqual([found(x) for x in ("T = t_air_K", "T = row['t_air_K']", "A_mol = uptake")], [[("T=t_air_K-273.15", "T = t_air_K")], [("T=t_air_K-273.15", "T = row['t_air_K']")], [("A_mol=uptake*1e-06", "A_mol = uptake")]])
+        self.assertEqual([found(x) for x in ("T = t_air_K - 273.15", "T = x", "p = row['p_pa']", "A_mol = uptake / 1e6")], [[]] * 4)
+
     def test_a_result_without_a_name_goes_to_a_name_that_nobody_explains_if_most_say_so(self):
-        first = {"h_s": ("a factor of the slope", "formula", "none"), "m": ("slope", "formula", "slope"), "cs": ("surface pressure", "formula", "none")}
+        first = {"h_s": ("a factor of the line", "formula", "none"), "m": ("slope", "formula", "slope"), "cs": ("surface pressure", "formula", "none")}
         out = self.names(first, h_s=("something else", "max(1", "max(1"), cs=("max(1", "something else", "something else"))
         self.assertIn("- h_s: what `max(1-vpd/esat(T), 0.25)` gives, the request says how it is worked out", J.explained(out))
         self.assertIn("Take the relative humidity as `max(1-vpd/esat(T), 0.25)`.\nClose the chain with", self.asked.chosen["h_s"])
@@ -547,7 +637,7 @@ class Works(base.Talk):
         self.assertNotIn("m", self.asked.chosen)                        # what is explained already is not up for it
         self.assertEqual((out["m"]["same"], out["cs"]["what"]), ("slope", "surface pressure"))
         both = self.names(first, h_s=("max(1",) * 3, cs=("max(1",) * 3)
-        self.assertEqual((both["h_s"]["what"], both["cs"]["what"]), ("a factor of the slope", "surface pressure"))          # what two names claim belongs to neither
+        self.assertEqual((both["h_s"]["what"], both["cs"]["what"]), ("a factor of the line", "surface pressure"))          # what two names claim belongs to neither
 
     def test_only_the_function_that_is_there_for_it_looks_an_equation_up(self):
         part = lambda name, call, rules, does="": {"name": name, "call": call, "takes": "", "gives": "", "does": does, "rules": rules}
@@ -564,7 +654,7 @@ class Works(base.Talk):
         out = self.names({"esat": ("saturation vapour pressure", "files", "vpd_Pa")})
         self.assertEqual((out["esat"]["comes"], out["esat"]["same"]), ("equation", "none"))
 
-    def test_two_names_in_one_formula_cannot_be_the_same_thing(self):
+    def test_what_is_open_is_a_choice_between_what_is_really_there(self):
         out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")})
         self.assertEqual({out[n]["comes"] for n in ("m", "b0")}, {"unclear"})
         out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")}, b0=("start", "start", "something else"))

@@ -118,7 +118,7 @@ REQUIREMENTS = {
             "mark": "first sign of work within 2 seconds; half of ordinary requests answered within 60 seconds on four processor cores", "part": ["bridge/eic/mind.py", "live/ask.js"], "quality": "performance efficiency", "care": "MEASURE 2.12", "try": "V1",
             "verify": ["test_eic_thinking.Control"]},
     "R19": {"from": "E19 E20", "moves": "M1 M2 M4", "shall": "Facing a system it has never seen, EIC shall build a model of it from its own experiments, predict with it, mend it where predictions fail, and act on it.",
-            "mark": "score on ARC-AGI-3 public games, reported whatever it is", "part": ["bridge/eic/worlds.py", "bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
+            "mark": "the human level on ARC-AGI-3 public games (M2), and the score is reported whatever it is", "part": ["bridge/eic/worlds.py", "bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
     "R21": {"from": "E6 E19 E20 E21 E23", "moves": "M1 M4", "shall": "Given a goal and data, and nothing about how it is done, EIC shall carry out the whole piece of work by itself: find the method, write and run the programs, test the results, improve them, and hand over every file that was asked for with an account of what is certain and what is not.",
             "mark": "more results that agree with the reference than the language model alone reaches on the same tasks; above 51.6 on ASI-Bench B3", "part": ["bridge/eic/projects.py", "bridge/eic/program.py", "bridge/server.py"], "quality": "functional suitability", "care": "MEASURE 2.3, MEASURE 2.5", "try": "V6",
             "verify": ["test_eic_projects.Works", "test_eic_projects.Door", "test_eic_projects.Rooms"]},
@@ -229,7 +229,7 @@ def results():
     out = {}
     for path in sorted((HERE / "results").glob("V*.json")):
         held = json.loads(path.read_text())
-        out[held["trial"]] = held.get("requirements", {})
+        out.setdefault(held["trial"], {}).update(held.get("requirements", {}))
     return out
 
 

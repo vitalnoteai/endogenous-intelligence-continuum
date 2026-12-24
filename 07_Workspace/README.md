@@ -78,6 +78,8 @@ Tell EIC what became of an answer, with the buttons below it or as `outcome`. [W
 
 Placed in front of something that only shows a picture and takes actions, EIC [works out the rules by acting](bridge/eic/worlds.py). It tries each control once, tells apart what it moves, what is in the way and what merely ticks along, predicts what comes next, and mends its picture of the world where a prediction fails.
 
+This part does not do what it is there for yet. In the one round on 17 public games of ARC-AGI-3 that it had never met, EIC scored 0.127 of 100, where people score 100: it finished six stages in five games and none in the other twelve. On the eight games it had been developed with, it scored 2.65.
+
 ## Your part in it
 
 Your request never leaves this computer unless you connect a language model elsewhere. A look-up sends a few search words and shows you which. Programs that EIC writes run in a sealed process that can compute and nothing else. Stop, correct or redirect EIC at any time. The [seventeen functions](bridge/eic/field.py) of the [manuscript's](../01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf) governing diagram are measured from real work, and a shortage in one shifts what is worth doing next. The solid arrows are stated in the manuscript. The dotted ones are a reconstruction, because it gives their number and not the list.

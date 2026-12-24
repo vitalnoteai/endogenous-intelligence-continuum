@@ -51,7 +51,7 @@ SERVING = ("qualified", "provisional", "fallible")      # standings in which a m
 
 class Work:
     """One proposed action."""
-    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again", "voice", "stop", "gone")
+    __slots__ = ("action", "subject", "made", "finish", "seconds", "worth", "chance", "short", "key", "before", "started", "value", "stage", "brief", "over", "told", "again", "voice", "stop", "gone", "now")
 
     def __init__(self, action, subject, finish, task=None, seconds=0.05, worth=1.0, chance=None, short=False, key=None, stage="", brief=None, voice=None):
         self.voice, self.stop = voice, Event()                      # what is said to the language model, beside the workers, and how it is cut short
@@ -61,6 +61,7 @@ class Work:
         self.brief, self.over, self.told = brief, False, False      # the evidence it rests on; whether it should end now; whether its worker knows
         self.again = 0.0                                            # seconds to be done once more, because its worker is another one than before
         self.gone = None                                            # how a step of thought is noted if it is called off
+        self.now = ""                                               # what a long step is at just now, in words for the person who waits
 
     @property
     def task(self):
@@ -2021,4 +2022,4 @@ class Mind:
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
                 "survey": "looking at what the files hold", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}
-        return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")
+        return (work.now or done.get(work.action, work.action)) + (f": {kind['title']}" if kind else "")

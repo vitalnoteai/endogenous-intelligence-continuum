@@ -15,16 +15,17 @@ shared state, so the controller weighs it like any other, and a restart loses no
 """
 import ast
 import inspect
+import random
 import re
 import shutil
 from difflib import SequenceMatcher, unified_diff
-from itertools import combinations, zip_longest
+from itertools import zip_longest
 from pathlib import Path
 from time import time
 
 from pyflakes import checker, messages
 
-from . import formulas as F, program as P, sources as Q, thoughts as T
+from . import formulas as F, program as P, sources as Q, thoughts as T, units as U
 from .model import Cut, Silent
 
 FILE = r"(?<![\w/.])(?:\./)?((?:[\w-]+/)*[\w-]+\.(?:csv|tsv|json|npy|npz|png|svg|pdf|md|txt|html|xlsx|parquet))(?![\w/])"
@@ -238,11 +239,41 @@ Reply in JSON, with one entry for every name. what: what it stands for, in two t
 same: the column, the parameter or the result that comes closest to it
 """
 
+# In a call a name cannot be copied, because it stands left of the equals sign, so whoever fills it in has to say what it stands for. On seven sets of formulas from different fields this explained 34 of 38 names and none of them wrongly. The straight question what a name stands for explained 25 and was wrong about 7.
+CALL = """From the description of a calculation:
+{lines}
+
+```python
+def {function}({arguments}):
+    return {body}
+```
+
+These variables are there:
+{options}
+
+Call `{function}` once, with one of these variables for every argument. Constants of nature are there as constants.R, constants.G and so on. Reply in JSON: call: the whole call in one line, with every argument by its name."""
+
+# How strongly somebody leans to one answer says whether they know it. It is read from the chance that the model itself gave to the letter.
+LEAN = """From the description of a calculation:
+{lines}
+
+What there is:
+{options}
+
+In `{formula}`, which of these is `{name}`? Reply in JSON: which: its letter."""
+
 WHICH = """From the description of a calculation:
 {lines}
 In `{formula}`, which of these is `{name}`?
 {options}
 Reply in JSON: which: its number."""
+
+HAVE = """Your part: say in which unit each of these stands in the files or in the request, going by its name, its values and what the request says of it: {names}
+Reply in JSON, with one entry for every name: the unit alone, such as "kg m^-2 s^-1", or "" if it has none or nobody says it."""
+
+# Asked about one name at a time, somebody looks at the numbers beside it. Asked about ten at once, they go by the name of the column.
+NEED = """`{formula}`
+{what}In which unit does the formula need `{name}`, going by the numbers that stand beside it? Reply in JSON: beside: the part of the formula where `{name}` stands with a number. unit: the unit."""
 
 FULL = """Your part: say in full what each of these names in the request is, so that somebody who has not read the request knows exactly what would have to be measured:
 {names}
@@ -299,7 +330,7 @@ TRYING = """Now try it out. Reply with one ```python block of at most ten lines 
 
 TRIED = """It gives:
 {printed}
-{alarm}{narrow}Can these numbers be true? Write one short line for each kind of input and result: its size here, and the size that an expert would expect in this unit. If all of them fit, end with FINE. If not, name the cause, and reply with the whole corrected function, or with the corrected lines that try it out if the fault lies in these, in one ```python block."""
+{alarm}{narrow}{hollow}Can these numbers be true? Write one short line for each kind of input and result: its size here, and the size that an expert would expect in this unit. If all of them fit, end with FINE. If not, name the cause, and reply with the whole corrected function, or with the corrected lines that try it out if the fault lies in these, in one ```python block."""
 
 STOPPED = """It stopped: {error}
 Find the cause. Reply with the whole corrected function if the fault lies in it, or else with the corrected lines that try it out, in one ```python block."""
@@ -313,6 +344,7 @@ Hold them against each other term by term, and reply with the whole corrected fu
 
 TWICE = """`{name}` works out {formulas} already. Two versions of the same formula come apart sooner or later. Call `{name}` for it, and reply with the whole corrected function in one ```python block."""
 
+HOLLOW = "Nothing has come out here: {what}. Find out why, unless it has to be so.\n"
 NARROW = """A program has looked at what these cases cover. {what}What was never tried can hide a fault. Before you end with FINE, reply with other lines that try it out, so that they cover this too. Where the files hold no such value, take the size that an expert would expect.
 """
 
@@ -576,6 +608,7 @@ def undefined(r):
 
 
 KINDS = {"files": "it stands in the files", "formula": "the request says how it is worked out", "equation": "an equation that the request does not write out", "constant": "a constant of nature", "word": "", "unclear": "which is not certain, so go by the words of the request"}
+LEANS = 0.35                        # from this chance on what the model leans to counts. It leaned with 0.36 to 0.62 to what was right, and with no more than 0.31 to anything where it did not know
 
 
 def either(a, b):
@@ -583,49 +616,111 @@ def either(a, b):
     return {"what": " or ".join(dict.fromkeys(x["what"].strip(" ,.;") for x in (a, b))), "comes": "unclear", "same": "none"}
 
 
-def glossary(model, r, plan, stop):
+def called_with(model, text, names, columns, worked, written, bare, stop):
+    """What names stand for, going by calls: every formula becomes a function that somebody calls with what is there, twice each, and a program reads off what was put in: {name: a column, a parameter, a result, or a formula whose result has no name}. What was not replaced or came out in two ways is weighed name by name afterwards, by how strongly the model leans to one answer. What stays open is not among them."""
+    given, votes, own = {f"result_{i}": f for i, f in enumerate(bare, 1)}, {}, {}
+    holds = lambda f: list(dict.fromkeys(x for x in statements(text)[1].values() if f in x))
+    lines = list(dict.fromkeys(x for f in written for x in holds(f)))
+    before = {k: " ".join(next((x.split(f"`{f}`")[0].split()[-5:] for x in holds(f) if f"`{f}`" in x), [])) for k, f in given.items()}
+    made = lambda f: m[1] if (m := re.match(r"\s*(\w+)\s*(?:\([^()]*\))?\s*=(?!=)", f)) else ""
+    there = lambda f: {**{x: f"{x}, in the files" for x in columns}, **{x: f"{x}, worked out by a formula" for x in worked if x != made(f)}, **{k: f"{k}, which is {before[k]} `{x}`" for k, x in given.items() if x != f}}
+    needs = {f: [n for n in F.rests(f) if not re.search(rf"(?<!\w){re.escape(n)}\(", f)] for f in written}
+    for f in [f for f in written if set(names) & set(needs[f])]:
+        function, options = f"work_out_{made(f)}".rstrip("_"), list(there(f).values())
+        for turn in range(2):
+            order = random.Random(turn).sample(options, len(options)) if turn else options
+            told = CALL.format(lines="\n".join(lines), function=function, arguments=", ".join(needs[f]), body=re.split(r"(?<![<>=!:])=(?!=)", f)[-1].strip().replace("^", "**"), options="\n".join(f"- {x}" for x in order))
+            passed = F.passed(needs[f], model.say([{"role": "user", "content": told}], T.shape(call={"type": "string", "maxLength": 60 * len(needs[f]) + 60}), 16 * len(needs[f]) + 60, 0.1, stop, SPEECH, seed=turn)["call"])
+            for n, x in passed.items():
+                votes.setdefault(n, set()).add(x)
+            if f in bare and set(passed) == set(needs[f]):
+                own[F.instead(f, passed)] = f          # somebody may write out what has no name
+    out = {}
+    for n in names:
+        some = votes.get(n, set()) - {n}
+        x = some.pop() if len(some) == 1 else None
+        if x := given.get(x) or (x if x in columns or x in worked else own.get(x) if x else None):
+            out[n] = x
+    leans = {}
+    for n, f in ((n, next((f for f in written if n in needs[f]), None)) for n in names if n not in out):
+        if f and 3 < len(options := {k: x for k, x in there(f).items() if given.get(k, k) not in {out.get(m) for m in needs[f]}}) <= 26:             # with two or three to choose from, a guess would look sure
+            for turn in range(4):
+                order = random.Random(turn).sample(list(options), len(options))
+                told = LEAN.format(lines="\n".join(dict.fromkeys(x for g in [*bare, f] for x in holds(g))), options="\n".join(f"{chr(65 + i)}. {options[k]}" for i, k in enumerate(order)), formula=f, name=n)
+                reply = model.say([{"role": "user", "content": told}], T.shape(which={"type": "string", "enum": [chr(65 + i) for i in range(len(order))]}), 20, 0.1, stop, SPEECH, seed=turn, odds=("which",))
+                leans.setdefault(n, {}).setdefault(order[ord(reply["which"]) - 65], []).append((reply["odds"]["which"] or 0) / 4)
+    for strong, n, k in sorted(((sum(some), n, k) for n, x in leans.items() for k, some in x.items()), reverse=True):             # whoever is surest goes first, and what is taken in a formula is taken
+        rest = max((sum(some) for o, some in leans[n].items() if o != k), default=0)
+        if n not in out and strong >= max(LEANS, 1.8 * rest) and not any(out.get(m) == given.get(k, k) for f in written if n in needs[f] for m in needs[f]):
+            out[n] = given.get(k, k)
+    return out
+
+
+def glossary(model, r, plan, stop, now=lambda words: None):
     """What the names in the formulas stand for that no formula explains: {name: {"what", "comes", "same"}}. What nobody has given is among them, and has to be found out.
 
-    The formulas are read back in their order first. Then only what comes back the same twice is taken for certain, and where the two differ, both stay open."""
-    if not (names := undefined(r)):
+    The formulas are called like functions first, with what is there. What stays open is read back in its order, and is not certain then, so it is said as well what no other name stands for yet."""
+    if not (every := undefined(r)):
         return {}
     columns, worked, written = fields(r.get("files") or ()), list(dict.fromkeys(name for name, _ in formulas(r["text"])[0])), formulas_in(r["text"])
+    rules, bare = statements(r["text"])[1].values(), [f for f in written if not re.search(r"(?<![<>=!])=(?!=)", f)]           # bare: what the request works out without giving it a name, like a sample without a label
+    now("finding out what in your files every name in your formulas stands for")
+    certain = {n: {"what": f"what `{x}` gives" if x in bare else "", "comes": "files" if x in columns else "formula", "same": "none" if x in bare else x} for n, x in called_with(model, r["text"], every, columns, worked, written, bare, stop).items()}
+    names = [n for n in every if n not in certain]
+    out = {**certain, **(asked(model, r, plan, stop, now, names, certain, columns, worked, written, bare, rules) if names else {})}
+    now("comparing the units of your files with those that the formulas need")
+    out = {n: out[n] for n in every if n in out}
+    for n, way in units(model, r, plan, out, written, stop).items():
+        out[n]["turned"] = way
+    return out
+
+
+def asked(model, r, plan, stop, now, names, certain, columns, worked, written, bare, rules):
+    """What is said of the names that no call has explained: the formulas are read back, and then it is said name by name what is what. Only a constant, an equation and what wins a choice between what is really there is taken for certain."""
     stands, called = lambda n, text: re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text), lambda n: any(re.search(rf"(?<!\w){re.escape(n)}\(", f) for f in written)
-    say, words = lambda part, form, most, heat, seed: model.say(put(r, part, goals(plan)), form, most, heat, stop, SPEECH, seed=seed), lambda x: {w for w in T.norm(x["what"]).split() if len(w) > 2}
+    say = lambda part, form, most, heat, seed: model.say(put(r, part, goals(plan)), form, most, heat, stop, SPEECH, seed=seed)
     here = [f for f in written if any(stands(n, f) for n in names)][:16]
+    now("reading your formulas back, one after the other")
     read = say(READ.format(formulas="\n".join(f"{i}. `{f}`" for i, f in enumerate(here, 1))), T.shape(**{str(i): {"type": "string", "maxLength": 420} for i in range(1, len(here) + 1)}), 150 * len(here), 0.1, 1)
     form = T.shape(**{n: T.shape(what={"type": "string", "maxLength": 60}, comes={"type": "string", "enum": [k for k in KINDS if k != "unclear"]}, same={"type": "string", "enum": list(dict.fromkeys([*columns, *worked, "none"]))}) for n in names})
-    told = NAMES.format(names=", ".join(names), fields=", ".join(columns) or "none", worked=", ".join(worked) or "nothing", read="\n".join(f"- `{f}`: {read[str(i)]}" for i, f in enumerate(here, 1)))
-    one, two, out = say(told, form, 50 * len(names) + 100, 0.1, 0), say(told, form, 50 * len(names) + 100, 0.7, 7), {}
-    for n in names:
-        a, b = one[n], two[n]
-        if called(n):                               # it is used as a function that nobody has defined
-            out[n] = {**a, "comes": "equation", "same": "none"}
-        elif a["same"] == b["same"] != "none" and a["comes"] not in ("equation", "constant"):
-            out[n] = a
-        elif a["comes"] == b["comes"] and 2 * len(words(a) & words(b)) >= min(len(words(a)), len(words(b))):
-            out[n] = {**a, "same": "none"}
-        else:
-            out[n] = either(a, b)
-    for f in written:                               # two names in one formula that would be the same thing: one of them was misread
-        for a, b in combinations([n for n in out if out[n]["same"] != "none" and stands(n, f)], 2):
-            if out[a]["same"] == out[b]["same"]:
-                out[a], out[b] = either(one[a], two[a]), either(one[b], two[b])
-    rules, bare = statements(r["text"])[1].values(), [f for f in written if not re.search(r"(?<![<>=!])=(?!=)", f)]           # bare: what the request works out without giving it a name, like a sample without a label
-    votes = {}
-    for n in (n for n in names if out[n]["comes"] == "unclear" or bare and out[n]["same"] == "none" and out[n]["comes"] in ("files", "formula")):         # the choice between what is really there is easier than an open question
+    now("settling what every name in your formulas stands for")
+    told = NAMES.format(names=", ".join(names), fields=", ".join(columns) or "none", worked=", ".join(worked) or "nothing", read="\n".join([*(f"- `{f}`: {read[str(i)]}" for i, f in enumerate(here, 1)), *([f"- Certain already: {'; '.join(f'{n} is {x['what'] or x['same']}' for n, x in certain.items())}"] if certain else [])]))
+    one, two = say(told, form, 50 * len(names) + 100, 0.1, 0), say(told, form, 50 * len(names) + 100, 0.7, 7)
+    out = {n: {**one[n], "comes": "equation", "same": "none"} if called(n) else {**one[n], "same": "none"} if one[n]["comes"] == two[n]["comes"] and one[n]["comes"] not in ("files", "formula") else {**one[n], "comes": "files"} if one[n]["same"] == two[n]["same"] in columns and any(all(w in T.norm(x[n]["what"]) for x in (one, two)) for w in T.norm(one[n]["same"].replace("_", " ")).split() if len(w) > 3) else either(one[n], two[n]) for n in names}           # a column counts if its own name stands in what they both say of it
+    votes, held = {}, {x["what"] for x in certain.values()} | {x["same"] for x in certain.values()}
+    free = [f for f in bare if f"what `{f}` gives" not in held]
+    for n in (n for n in names if out[n]["comes"] == "unclear"):          # the choice between what is really there is easier than an open question
         where = next(f for f in written if stands(n, f))
         lines = list(dict.fromkeys(x for f in [*bare, where] for x in rules if f in x))
-        options = [*(f for f in bare if not stands(n, f)), *dict.fromkeys(x["same"] for x in (one[n], two[n]) if x["same"] != "none" and not any(out[m]["same"] == x["same"] and stands(m, where) for m in out if m != n))]
+        options = [*(f for f in free if not stands(n, f)), *dict.fromkeys(x["same"] for x in (one[n], two[n]) if x["same"] != "none" and not any(x_["same"] == x["same"] and stands(m, where) for m, x_ in certain.items()))]
         if options:
-            words_ = [next((f"{' '.join(x.split(f'`{o}`')[0].split()[-5:])} `{o}`" for x in lines if f"`{o}`" in x), o) for o in options]
-            told = WHICH.format(lines="\n".join(lines), formula=where, name=n, options="\n".join(f"{i}. {x}" for i, x in enumerate([*words_, "something else"], 1)))
+            words = [next((f"{' '.join(x.split(f'`{o}`')[0].split()[-5:])} `{o}`" for x in lines if f"`{o}`" in x), o) for o in options]
+            told = WHICH.format(lines="\n".join(lines), formula=where, name=n, options="\n".join(f"{i}. {x}" for i, x in enumerate([*words, "something else"], 1)))
             votes[n] = [([*options, None])[model.say([{"role": "user", "content": told}], T.shape(which={"type": "integer", "enum": list(range(1, len(options) + 2))}), 20, 0.7 if turn else 0.1, stop, SPEECH, seed=turn)["which"] - 1] for turn in range(3)]
     for o in dict.fromkeys(o for some in votes.values() for o in some if o):
         first, *others = sorted(votes, key=lambda n: -votes[n].count(o))
         if votes[first].count(o) > 1 and not (others and votes[others[0]].count(o) == votes[first].count(o)):            # what two names claim belongs to neither
             out[first] = {"what": f"what `{o}` gives", "comes": "formula", "same": "none"} if o in bare else {**out[first], "comes": "formula" if o in worked else "files", "same": o}
-    return {n: {**x, "what": x["what"].strip()} for n, x in out.items() if x["comes"] != "word"}
+    held |= {x for y in out.values() for x in (y["what"], y["same"])}
+    used = {n for f in written for n in re.findall(r"[A-Za-z_]\w*", f)}
+    left = [*(f"`{c}`" for c in columns if c not in held and not any(c.lower() == n.lower() or len(n) > 1 and c.lower().startswith(n.lower() + "_") for n in used)), *(f"what `{f}` gives" for f in bare if f"what `{f}` gives" not in held)][:14]
+    return {n: {**x, "what": x["what"].strip(), **({"left": left} if x["comes"] == "unclear" and left else {})} for n, x in out.items() if x["comes"] != "word"}
+
+
+def units(model, r, plan, names, written, stop):
+    """What stands in the files in another unit than the formulas need it, as a formula: {name: "Tc=t_air_K-273.15"}. A dose in milligrams that is drawn up as micrograms is the right drug and a thousandfold error."""
+    held, out = {n: x["same"] for n, x in names.items() if x["same"] != "none"}, {}
+    if held:
+        form = T.shape(**{s: {"type": "string", "maxLength": 30} for s in dict.fromkeys(held.values())})
+        have = model.say(put(r, HAVE.format(names=", ".join(form["properties"])), goals(plan)), form, 25 * len(held) + 40, 0.1, stop, SPEECH)
+        form = T.shape(beside={"type": "string", "maxLength": 60}, unit={"type": "string", "maxLength": 30})
+        for n, s in held.items():
+            told, ways = NEED.format(formula=next(f for f in written if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", f)), name=n, what=f"Here `{n}` is {x}. " if (x := names[n]["what"].strip(" .,;")) else ""), []
+            while U.read(have[s]) and len(ways) < 2 and (not ways or ways[0] not in (None, (1.0, 0.0))):              # the same unit needs no second look, nor does a reply that cannot be right because it measures something else
+                ways.append(U.turned(have[s], model.say([{"role": "user", "content": told}], form, 70, 0.7 if ways else 0.1, stop, SPEECH, seed=len(ways))["unit"]))
+            if len(ways) == 2 and ways[0] == ways[1]:
+                out[n] = U.formula(n, s, ways[0])
+    return out
 
 
 FAR = 50.0                          # times beyond what is usual from which on a value sets off the alarm. Slips in units are a hundredfold and more, and what is usual is only roughly known
@@ -677,7 +772,12 @@ def strange(text, known):
     return [f"{name} comes out as {value:.4g}, and {x['what']} usually lies between {x['low']:g} and {x['high']:g} {x['unit']}".rstrip() for name, (value, x) in list(beyond(text, known).items())[:4]]
 
 
-# Which single value, taken a hundred, a thousand or a million times larger or smaller, brings back to normal what is far beyond it? It is found out by trying, not by thinking about it.
+def hollow(text):
+    """What a printout names without a value for it: ["Gamma_star = None"]."""
+    return [" ".join(x[0].split()) for x in re.finditer(r"(?i)[A-Za-z_]\w*[\"'\])]*\s*[=:]\s*(?:None|nan|[-+]?inf|NaT|\[\s*\]|array\(\[\](?:, dtype=\w+)?\))(?![\w.])", text)][:4]
+
+
+# Which single value, taken a hundred, a thousand or a million times larger or smaller, or in degrees Celsius instead of kelvin, brings back to normal what is far beyond it? It is found out by trying, not by thinking about it.
 PROBE = r'''
 import ast, contextlib, glob, io, math, re, signal, sys, time, warnings
 import numpy as np
@@ -692,14 +792,14 @@ def late(*_):
     raise Late()
 
 signal.signal(signal.SIGALRM, late)
-now, met, sites = [None, 1.0], {}, []
+now, met, sites = [None, 1.0, 0.0], {}, []
 
 def _at(i, v):
     if isinstance(v, (bool, np.bool_)) or not (isinstance(v, (int, float, np.number)) or isinstance(v, (np.ndarray, pd.Series)) and v.dtype.kind in "fiu"):
         return v
     if i not in met or not np.any(met[i]):
         met[i] = v
-    return v * now[1] if now[0] == i else v
+    return v * now[1] + now[2] if now[0] == i else v
 
 number = lambda n: isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool) or isinstance(n, ast.UnaryOp) and number(n.operand)
 
@@ -762,8 +862,8 @@ def tables():
             out += [f"{c}: from {v.min()} to {v.max()}, mean {v.mean()}" for c in t.columns if t[c].dtype.kind in "fiu" and (v := t[c].dropna()).size]
     return "\n".join(out)
 
-def attempt(i=None, factor=1.0, most=0.0):
-    now[:], told = [i, factor], io.StringIO()
+def attempt(i=None, factor=1.0, most=0.0, shift=0.0):
+    now[:], told = [i, factor, shift], io.StringIO()
     signal.setitimer(signal.ITIMER_REAL, most)
     try:
         with contextlib.redirect_stdout(told), warnings.catch_warnings(), np.errstate(all="ignore"):
@@ -788,24 +888,24 @@ if alarms:
     high = max(abs(x["low"]), abs(x["high"]))
     size = abs(math.log10(math.sqrt(max(x["low"], high / 1000) * high) / abs(value)))
     there = sorted(i for i in met if np.size(met[i]) and np.any(met[i]))
-    for power in sorted((2, 3, 6), key=lambda p: abs(p - size)):
-        for i in there:
-            for factor in (10.0 ** power, 10.0 ** -power):
-                if time.time() - start > seconds:
-                    break
-                text = attempt(i, factor, 3 * once + 0.5)
-                if text and not beyond(text, {n: x for n, (_, x) in alarms.items()}, 3.0) and all(re.search(rf"(?<![\w.]){n}\b[^\n]*?\d", text) for n in alarms):
-                    m, more = met[i], beyond(text, known)                       # more: it takes something else beyond what is usual, as if there were a second fault
-                    was = f"{float(m):.6g}" if np.ndim(m) == 0 else f"{float(np.min(m)):.4g} to {float(np.max(m)):.4g}"
-                    answer.append([sites[i][0], sites[i][1], was, factor, [f"{n} {v:.4g}" for n, (v, _) in more.items()]])
-        if answer:
+    warm = [(i, shift) for i in there for shift, low, high in ((-273.15, 180, 400), (273.15, -90, 60)) if np.all((met[i] > low) & (met[i] < high)) and (shift < 0 or re.search(r"(?i)\bt(?:emp\w*|_\w+|[a-z]?)\b", sites[i][1]))]
+    for power in (None, *sorted((2, 3, 6), key=lambda p: abs(p - size))):
+        for i, factor, shift in [(i, 1.0, shift) for i, shift in warm] if power is None else [(i, 10.0 ** p, 0.0) for i in there for p in (power, -power)]:
+            if time.time() - start > seconds:
+                break
+            text = attempt(i, factor, 3 * once + 0.5, shift)
+            if text and not beyond(text, {n: x for n, (_, x) in alarms.items()}, 3.0) and all(re.search(rf"(?<![\w.]){n}\b[^\n]*?(?<![\w/^])(?<![\^A-Za-z]-)\d*\.?\d*[1-9]", text) for n in alarms):           # nothing at all is not back to normal
+                m, more = met[i], beyond(text, known)                       # more: it takes something else beyond what is usual, as if there were a second fault
+                was = f"{float(m):.6g}" if np.ndim(m) == 0 else f"{float(np.min(m)):.4g} to {float(np.max(m)):.4g}"
+                answer.append([sites[i][0], sites[i][1], was, factor if power else "273.15 less, in degrees Celsius and not in kelvin" if shift < 0 else "273.15 more, in kelvin and not in degrees Celsius", [f"{n} {v:.4g}" for n, (v, _) in more.items()]])
+        if answer and power:
             break
     answer = [a for a in answer if len(a[4]) == min(len(b[4]) for b in answer)]
 '''
 
 
 def probed(folder, pieces, known, seconds, files=False):
-    """Which single value, a hundred, a thousand or a million times larger or smaller, would bring back to normal what set off the alarm: [[index of the piece, where, its value, factor, what would then be beyond normal]]."""
+    """Which single value, a hundred, a thousand or a million times larger or smaller, or on the other scale of temperature, would bring back to normal what set off the alarm: [[index of the piece, where, its value, factor or words, what would then be beyond normal]]."""
     source = PROBE.replace("BEYOND", f"FAR = {FAR}\n\n{inspect.getsource(beyond)}")
     room = Path(folder) / "probe"                   # a room of its own, or the files of the experiment would lie among the results
     (room / "work").mkdir(parents=True, exist_ok=True)
@@ -818,7 +918,7 @@ def probed(folder, pieces, known, seconds, files=False):
 
 def suspects(found, names=(), most=6):
     """The same in words. names: what the pieces are called."""
-    rows = list(dict.fromkeys(f"- {where}{f' in {names[i]}' if i < len(names) else ''}, which is {was} here: {f'{factor:g}' if factor > 1 else f'1/{1 / factor:g}'} times as much{f' (but then {", ".join(then)} comes out)' if then else ''}" for i, where, was, factor, then in found))[:most]
+    rows = list(dict.fromkeys(f"- {where}{f' in {names[i]}' if i < len(names) else ''}, which is {was} here: {factor if isinstance(factor, str) else f'{factor:g} times as much' if factor > 1 else f'1/{1 / factor:g} times as much'}{f' (but then {", ".join(then)} comes out)' if then else ''}" for i, where, was, factor, then in found))[:most]
     return WHERE.format(rows="\n".join(rows)) if rows else ""
 
 
@@ -954,7 +1054,7 @@ def widened(name, body, trial, values):
 
 def explained(names, text=None):
     """The same in words, for the names that stand in a text."""
-    return "\n".join(f"- {n}: {x['what'].strip(' ,.;')}, {'which `' + x['call'] + '` works out' if x.get('call') else 'which is ' + x['same'] if x['same'] != 'none' else KINDS[x['comes']]}" for n, x in names.items() if text is None or re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text))
+    return "\n".join(f"- {n}: {x['what'].strip(' ,.;') + ', ' if x['what'] else ''}{'which `' + x['call'] + '` works out' if x.get('call') else 'which is ' + x['same'] + (f', in another unit: `{x["turned"]}`' if x.get('turned') else '') if x['same'] != 'none' else KINDS[x['comes']] + ('. No other name stands for these yet: ' + ', '.join(x['left']) if x.get('left') else '')}" for n, x in names.items() if text is None or re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text))
 
 
 def ordered(text, names):
@@ -988,9 +1088,10 @@ def named(parts, held, taken=()):
     return out
 
 
-def outline(model, r, plan, found, lessons, stop):
+def outline(model, r, plan, found, lessons, stop, now=lambda words: None):
     """The work taken apart into functions, each with the statements of the request that it has to follow."""
-    held, out, names = {str(n): x for n, x in statements(r["text"])[1].items()}, None, glossary(model, r, plan, stop)
+    held, out, names = {str(n): x for n, x in statements(r["text"])[1].items()}, None, glossary(model, r, plan, stop, now)
+    now("taking the work apart into functions that can be tried out one by one")
     for attempt in range(2):
         try:
             out = model.say(put(r, OUTLINE, goals(plan), T.tag("names", explained(names)) if names else "", ordered(r["text"], names), T.findings(found), T.taught(lessons)), T.shape(method={"type": "string", "maxLength": 500}, parts=function_form(7)), PLOT + 2000, (0.1, 0.5)[attempt], stop, SPEECH, think=PLOT)
@@ -1010,6 +1111,7 @@ def outline(model, r, plan, found, lessons, stop):
         places = {x["statement"]: x["function"] for x in model.say(told, form, 600, 0.1, stop, SPEECH)["places"]}
         for n in over:
             parts[places.get(n, "main")]["rules"].append(n)
+    now("writing down which results would be normal, before there are any")
     return {"method": out["method"], "parts": list(parts.values()), "statements": held, "names": names, "limits": limits(model, r, plan, names, stop)}
 
 
@@ -1109,7 +1211,14 @@ def parted(source):
 
 def unlike(source, made, text):
     """Where a program works something out otherwise than a formula of the request says: ([(formula, line)], [formulas that no line of it works out])."""
-    return F.compared(text, source, {x["same"]: n for n, x in (made.get("names") or {}).items() if x["same"] != "none"})
+    names = made.get("names") or {}
+    pairs, absent = F.compared(text, source, {x["same"]: n for n, x in names.items() if x["same"] != "none"})
+    for n in ast.walk(ast.parse(source)) if any(x.get("turned") for x in names.values()) else ():
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) and (x := names.get(n.targets[0].id, {})).get("turned"):
+            v = n.value.slice if isinstance(n.value, ast.Subscript) else n.value                # taken over as it stands, although the formula needs it in another unit
+            if x["same"] == getattr(v, "id", getattr(v, "value", None)):
+                pairs.append((x["turned"], ast.unparse(n)))
+    return pairs, absent
 
 
 def unlike_words(pairs):
@@ -1172,6 +1281,8 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
         if stop.is_set():
             raise Cut("no longer needed")
         given.add(str(reply))
+        if printed and attempt - len(given) > 0:    # said word for word for the third time, and nothing new will come
+            break
         if getattr(reply, "aimless", False):        # it goes round in circles
             said.append({"role": "assistant", "content": f"{reply} …"})
             say(ENOUGH.format(fine=", or with FINE if the function is right as it stands" if printed else ""))
@@ -1226,11 +1337,12 @@ def part(model, r, plan, made, p, before, first, folder, lessons, stop, seconds,
             continue
         anew, alarm = {**anew, **mends}, now
         printed = T.shown(ran["last"].strip(), 900) if ran["ok"] else ""
-        if ran["ok"] and (not printed or not alarm and not exact(made, p)):
+        empty = [] if "empty" in pointed else hollow(printed)
+        if ran["ok"] and (not printed or not alarm and not narrow and not empty):          # whoever wrote it is only asked where a program has found something. Asked every time, they mended one of 13 and spoiled another, over a minute each
             break
         cause = suspects(probed(folder, [*there, body, *tries], made["limits"], TRY / 2), [*(f"`{n}`" for n in order[:len(before)]), "this function", *["the trial"] * len(tries)]) if alarm else ""
-        pointed |= {"narrow"} if ran["ok"] and narrow else set()
-        say(TRIED.format(printed=printed, alarm=ALARM.format(strange="; ".join(alarm)) + cause + (EARLIER if before else "") if alarm else "", narrow=NARROW.format(what=narrow) if narrow else "") if ran["ok"] else STOPPED.format(error=ran["error"]))
+        pointed |= {x for x, found in (("narrow", narrow), ("empty", empty)) if ran["ok"] and found}
+        say(TRIED.format(printed=printed, alarm=ALARM.format(strange="; ".join(alarm)) + cause + (EARLIER if before else "") if alarm else "", narrow=NARROW.format(what=narrow) if narrow else "", hollow=HOLLOW.format(what="; ".join(f"`{x}`" for x in empty)) if empty else "") if ran["ok"] else STOPPED.format(error=ran["error"]))
     out = {"source": body, "trial": "\n\n".join(widened(p["name"], body, trial, values)) if trial and not first and not main else trial, "printed": printed, "replies": attempt + 1, "passages": passages, "sources": leaned(body, passages, r), **({"anew": anew} if anew else {})}
     return {**out, "differ": compared(folder, before, first, body, p["name"])} if first else out
 
@@ -1637,7 +1749,8 @@ class Projects:
         t, rid, need = self.thinking, r["id"], r["need"] or {}
         plotted = next((f for f in reversed(trail) if f["way"] == "outline"), None)
         if plotted is None:
-            return t.work("take apart", r, lambda stop: outline(model, r, goal, t.found(trail)[0], t.lessons(r), stop), lambda out: self.outlined(rid, out), worth=4.0, gone=("outline", None, None))
+            work = t.work("take apart", r, lambda stop: outline(model, r, goal, t.found(trail)[0], t.lessons(r), stop, lambda words: setattr(work, "now", words)), lambda out: self.outlined(rid, out), worth=4.0, gone=("outline", None, None))
+            return work
         if not plotted["body"].get("parts"):        # it could not be taken apart, so it is written in one piece
             return self.writing(r, goal, trail, model, left)
         made, written = plotted["body"], {}
@@ -1650,7 +1763,9 @@ class Projects:
             name, held = p["name"], written.get(p["name"], {})
             if FIRST not in held or SECOND not in held and name != "main" and exact(made, p) and held[FIRST]["trial"] and left() > used + 3 * CLOSING:        # the second writing is left out if there is no time for it
                 turn, lessons = SECOND if FIRST in held else FIRST, [*t.lessons(r), *self.practice()]
-                return t.work("write part", r, lambda stop: part(model, r, goal, made, p, before, held.get(FIRST), self.room(rid), lessons, stop, seconds, libraries), lambda out: self.wrote(rid, made, p, turn, out), stage="main" if name == "main" else str(turn), worth=4.0)
+                work = t.work("write part", r, lambda stop: part(model, r, goal, made, p, before, held.get(FIRST), self.room(rid), lessons, stop, seconds, libraries), lambda out: self.wrote(rid, made, p, turn, out), stage="main" if name == "main" else str(turn), worth=4.0)
+                work.now = f"writing `{name}`, {'part' if name != 'main' else 'the last part,'} {len(before) + 1} of {len(made['parts'])}, {'a second time without looking at the first' if turn == SECOND else 'and trying it out on real values'}"
+                return work
             if (held.get(SECOND) or {}).get("differ") and LAST not in held:
                 return t.work("decide", r, lambda stop: decided(model, r, goal, made, p, held[FIRST], held[SECOND], stop), lambda out: self.wrote(rid, made, p, LAST, out), worth=4.0)
             before.append((held.get(LAST) or held[FIRST])["source"])

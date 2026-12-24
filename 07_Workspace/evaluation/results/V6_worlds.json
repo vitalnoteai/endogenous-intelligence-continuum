@@ -1,0 +1,115 @@
+{
+ "trial": "V6",
+ "requirements": {
+  "R19": false
+ },
+ "why": "0.127 where people reach 100. The mark of R19 first asked only that the score be reported. It was tightened to the mark of M2 after this trial, because a reported score shows nothing by itself.",
+ "what": "The 17 public ARC-AGI-3 games that EIC had not been given before, once each, with what it had learned on the 8 development games, no language model, at most 2000 actions a game. People reach 100.",
+ "played": "2026-12-24",
+ "commit": "ffed5ce with the changes that became 2acf7f5",
+ "score": 0.127,
+ "games": [
+  {
+   "game": "ar25",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "cn04",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "ft09",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "g50t",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "lf52",
+   "stages": 1,
+   "actions": 2000,
+   "score": 1.82
+  },
+  {
+   "game": "lp85",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "ls20",
+   "stages": 1,
+   "actions": 2000,
+   "score": 0.07
+  },
+  {
+   "game": "m0r0",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "r11l",
+   "stages": 1,
+   "actions": 2000,
+   "score": 0.17
+  },
+  {
+   "game": "re86",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "s5i5",
+   "stages": 2,
+   "actions": 2000,
+   "score": 0.08
+  },
+  {
+   "game": "sb26",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "sc25",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "sp80",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "su15",
+   "stages": 1,
+   "actions": 2000,
+   "score": 0.02
+  },
+  {
+   "game": "tr87",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  },
+  {
+   "game": "tu93",
+   "stages": 0,
+   "actions": 2000,
+   "score": 0.0
+  }
+ ]
+}
