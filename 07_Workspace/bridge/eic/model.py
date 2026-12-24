@@ -9,7 +9,7 @@ import os
 import re
 from math import exp
 from threading import BoundedSemaphore, Event, Lock
-from time import monotonic
+from time import monotonic, time
 
 import httpx
 
@@ -85,10 +85,11 @@ class Model:
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=SILENCE), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin=""):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None):
         """One reply. seconds: how long it may be silent once it has begun to speak. How long it may speak follows from most and from the person, who waits only so long, because a slow machine is no fault of the reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
 
         begin: the words with which a reply starts. The model gets them as if it had written them already, so it goes on from there and does not begin with its thoughts.
+        due: the time (as in time.time()) from which on what has been said by then has to do.
         until: the words with which a reply is over, or a function that says so of what has been written so far whenever a fence of a program is among the last of it.
         odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say. True for a text: every word part comes back with its chance."""
         if isinstance(messages, str):
@@ -111,12 +112,12 @@ class Model:
             body.update(logprobs=True, top_logprobs=1)
         pieces = []
         try:
-            text = self._stream(body, stop or Event(), seconds, pieces, soon, until)
+            text = self._stream(body, stop or Event(), seconds, pieces, soon, until, due)
         except Empty:                       # it has thought and then said nothing: it is asked once more, and answers at once
             if not think or not self.local:
                 raise
             body["chat_template_kwargs"] = {"enable_thinking": False}
-            text = self._stream(body, stop or Event(), seconds, pieces, soon, until)
+            text = self._stream(body, stop or Event(), seconds, pieces, soon, until, due)
         if shape:
             reply = loads(text)
         else:
@@ -124,7 +125,7 @@ class Model:
             reply.cut, reply.aimless, reply.pieces = text.cut, text.aimless, pieces if odds else ()
         return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds and shape else reply
 
-    def _stream(self, body, stop, seconds, pieces, soon=None, until=None):
+    def _stream(self, body, stop, seconds, pieces, soon=None, until=None, due=None):
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
@@ -140,6 +141,9 @@ class Model:
                         if body.get("response_format") or not any(parts):
                             raise Silent("The model took too long.")
                         why = "length"          # what was written until then is kept
+                        break
+                    if due and time() >= due and any(parts) and why is None:
+                        why = "length"
                         break
                     if soon and len(said := "".join(parts)) > soon[1] and why is None:
                         if soon[0] not in said:

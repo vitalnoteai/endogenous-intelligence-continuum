@@ -393,6 +393,8 @@ class Speaking(unittest.TestCase):
         threading.Timer(0.2, stop.set).start()
         with self.assertRaises(M.Cut):
             model.say("Go on for ever.", stop=stop)
+        said = model.say("Go on until it is time.", due=time.time() + 0.3)          # what was said by then is kept
+        self.assertEqual((said.cut, said[:17]), (True, "on and on on and "))
         self.assertLess(time.monotonic() - began, 2)
 
 

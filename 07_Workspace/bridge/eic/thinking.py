@@ -256,6 +256,11 @@ class Thinking:
         """Is it time to finish with what there is? Only where the person has said how long they will wait."""
         return bool((r["need"] or {}).get("within")) and (r["deadline"] or 0) - time() < LATE
 
+    def due(self, r):
+        """When a train of thought has to come to its result, so that there is time left to say it. None if nobody waits."""
+        need = r["need"] or {}
+        return (r["deadline"] or 0) - LATE - min(max(6.0, 60 / self.pace()), self.left(r, need) / 2) if need.get("within") else None
+
     def pace(self):
         """Word parts a second that the language model manages on this machine, reading and waiting included. The first guess counts as much as ten seconds of experience."""
         spent = getattr(self.model(), "spent", None) or {}
@@ -485,7 +490,7 @@ class Thinking:
         if (programs or not need.get("shown") and self.learned("program", work) > GROUNDS["program"]) and tried["compute"] < 2 * (turn + 1):
             yield self.computing(r, meaning, None, {**(programs[-1] if programs else {"how": "compute", "what": "what the request asks for"}), "other": tried["compute"]}, model), "program"
         if tried["opinion"] < 1 + turn:
-            second = self.work("opinion", r, lambda stop: T.opinion(model, r, [], self.lessons(r), False, stop, seed=1 + turn), lambda out: self.thought(rid, out, "unfinished" if out["cut"] else rests("reasoned", out.get("held"))), stage=work)
+            second = self.work("opinion", r, lambda stop: T.opinion(model, r, [], self.lessons(r), False, stop, seed=1 + turn, due=self.due(r)), lambda out: self.thought(rid, out, "unfinished" if out["cut"] else rests("reasoned", out.get("held"))), stage=work)
             second.seconds = max(second.seconds, self.as_long(rid, mine) or 0.0)
             yield second, "guesswork" if self.recalled(trail) else "reasoned"         # a memory that does not hold something does not hold it the second time either
         lines = self.lines(r, trail)
@@ -673,7 +678,7 @@ class Thinking:
 
     def recalling(self, r, meaning, model):
         """What the language model answers in its own way, without orders and without anything that has been found out. So it is evidence of its own, and it is not replaced by anything that is less certain."""
-        return self.work("compose", r, lambda stop: T.by_itself(model, r, self.lessons(r), stop, lambda: (self.mind._request(r["id"])["meaning"] or {}).get("one", True)), lambda out: self.drafted(r["id"], out[:2], "unfinished" if out[2] else rests("knowledge", out[3]), first=True, held=out[3], alone="earlier" not in r), stage="first", gone=("draft", None, None))
+        return self.work("compose", r, lambda stop: T.by_itself(model, r, self.lessons(r), stop, lambda: (self.mind._request(r["id"])["meaning"] or {}).get("one", True), due=self.due(r)), lambda out: self.drafted(r["id"], out[:2], "unfinished" if out[2] else rests("knowledge", out[3]), first=True, held=out[3], alone="earlier" not in r), stage="first", gone=("draft", None, None))
 
     def composing(self, r, meaning, trail, faults, model, settled=None, ground=None, own=False, result=None):
         """An answer written from what was found. own: it reads a result out of findings that do not name one, and so is evidence itself."""

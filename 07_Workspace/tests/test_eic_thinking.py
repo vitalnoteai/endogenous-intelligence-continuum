@@ -53,16 +53,16 @@ class Voice:
     def __init__(self, **says):
         self.says, self.heard = {"examples": lambda told: {"rule": "I cannot tell.", "results": ["?"] * told.count("<open case")}, "aloud": lambda told: self.says["examples"](told) if "Reply in JSON" in told else "Let me see.", "check": FINE, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
-        self.begun = {}                             # the words each part had to begin its last reply with
+        self.begun, self.due = {}, {}               # the words each part had to begin its last reply with, and when it had to be over
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin=""):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None):
         told = "\n".join(m["content"] for m in messages)
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")
         part = next((k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told), "answer" if seed is None else "opinion")          # whoever is told nothing but the request answers it, or answers it once more
         part = SAME.get(part, part)
         self.heard.append((part, told, think))
-        self.begun[part] = begin
+        self.begun[part], self.due[part] = begin, due
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
         if isinstance(reply, list):
             reply = reply.pop(0) if len(reply) > 1 else reply[0]
@@ -366,6 +366,15 @@ class Combining(Talk):
         self.assertIn("A guess out of EIC's own memory said otherwise: Romans.", views[1]["basis"]["method"])
         self.assertIn("https://example.org/Marseille", views[1]["basis"]["sources"][0])
 
+    def test_the_exact_finding_is_handed_over_and_not_a_vaguer_word_for_it(self):
+        """The library had said rugby sevens, and the answer that went out was EIC's own guess, which said rugby."""
+        self.library(("Melrose Cup", "The winners of the men's tournament in rugby sevens were awarded the Melrose Cup."))
+        self.speak(understand=meant(guess="golf", odds={"guess": 0.3}), read={"found": True, "finding": "The Melrose Cup is awarded in rugby sevens.", "source": 1, "answer": "rugby sevens", "search": ""},
+                   answer=lambda told: "It is awarded in rugby sevens.\n\nAnswer: Rugby sevens" if "settled: rugby sevens" in told else held("It is awarded in rugby.\n\nAnswer: Rugby", "rugby", 0.45))
+        view = self.ask("In which ball sport is the Melrose Cup awarded?")
+        self.assertEqual((view["answer"], view["basis"]["result"]), ("It is awarded in rugby sevens.\n\nAnswer: Rugby sevens", "rugby sevens"))
+        self.assertEqual([T.stated(*pair) for pair in (("Lind", "It was James Lind.\nRESULT: James Lind"), ("James Lind", "He was called Lind.\nRESULT: Lind"), ("5 km", "RESULT: 5"))], [True, False, True])
+
     def test_a_memory_that_does_not_hold_something_is_not_asked_again(self):
         """Without a library there is nothing better than the guess, and it is handed over as one. A second opinion out of the same memory would only have made it look certain."""
         self.speak(understand=meant(guess="Romans", odds={"guess": 0.3}), answer=held("It was the Romans.\nRESULT: Romans", "Romans", 0.3), opinion=held("Romans, I think.\nRESULT: Romans", "Romans", 0.4))
@@ -641,6 +650,21 @@ class Correction(Talk):
         self.assertEqual((view["status"], view["answer"], view["confidence"]), ("delivered", "I could not work this out in the time there was.", 0.1))
         self.assertIn("No way that EIC tried led to a result", view["basis"]["method"])
         self.assertEqual(self.voice.begun["build"], "```python\n")               # whoever is asked for a program begins with it
+
+    def test_half_a_work_up_says_more_than_the_first_impression(self):
+        """Four minutes of thinking had been thrown away when the time was up, and the very first guess was handed over."""
+        def answer(told, stop):
+            if self.voice.begun["answer"]:
+                return f"{self.voice.begun['answer']} Nome"
+            while time.time() < self.voice.due["answer"] and not stop.wait(0.05):
+                pass
+            said = M.Said("It was not built in the south, and in the north there are only")
+            said.cut = True
+            return said
+        self.speak(understand=meant(guess="Perth", odds={"guess": 0.3}), answer=answer, opinion=lambda told, stop: stop.wait(30) and "")
+        view = self.ask("Where was the first of these built?", wait=thinking.LATE + 6, within=thinking.LATE + 6)
+        self.assertEqual((view["status"], view["answer"], view["basis"]["result"]), ("delivered", f"It was not built in the south, and in the north there are only{T.UP} Nome", "Nome"))
+        self.assertIn("not finished thinking about", view["basis"]["method"])
 
     def test_a_mere_hunch_is_handed_over_as_one(self):
         """The time was up and only the first thought was there. It had been handed over like a result that somebody had worked out."""

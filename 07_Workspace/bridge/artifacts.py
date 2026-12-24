@@ -106,7 +106,7 @@ def chart(args: Chart) -> Result:
 class Slides(_Document):
     sections: str = Field(
         min_length=1, max_length=24000, json_schema_extra={"accept": ".txt,.md"},
-        description="Separate up to 30 slides with blank lines. Start each with a heading followed by plain text.",
+        description="Up to 30 slides. Start each with a heading of up to 120 characters on its own line, followed by up to 700 characters of plain text. A blank line always begins the next slide, so there is none within a slide.",
     )
 
 
@@ -145,7 +145,7 @@ def slides(args: Slides) -> Result:
     for i, block in enumerate(blocks, 1):
         heading, _, body = block.strip().partition("\n")
         if not heading or len(heading) > 120 or len(body) > 700:
-            raise ValueError(f"Slide {i} needs a heading up to 120 characters and body up to 700 characters")
+            raise ValueError(f"Slide {i} needs a heading up to 120 characters and body up to 700 characters. Its first line has {len(heading)} characters and the rest {len(body)}. A blank line begins a new slide.")
         links = f'<a href="#slide-{i - 1}">Back</a>' if i > 1 else ""
         if i < len(blocks):
             links += f'<a href="#slide-{i + 1}">Next</a>'

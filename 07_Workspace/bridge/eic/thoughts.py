@@ -53,6 +53,8 @@ ANSWER = """You answer people's requests. Do exactly what the request says, ever
 If something has to be worked out, show the main steps in a few lines before the result. If you do not know something, say so in one sentence and do not make it up.
 """
 
+UP = "\n\nTime is up, so I settle on the best answer so far.\n\nAnswer:"         # with these words the model breaks off its own thinking and says what it has come to
+
 BARE = "What is the bare result of that? Reply with nothing but the result itself, such as the name, number, date, list or label of the choice, without a sentence around it. Reply \"none\" if my request has no single right answer, and \"unknown\" if you did not know it."
 
 ALOUD = """Your part: work out the result of every <open case> in the way that the examples show.
@@ -529,7 +531,8 @@ def literal(text):
 
 
 def stated(result, text, options=None):
-    """Does an answer hand a settled result over as it is? It is read back from the answer alone, as an order is that was given by word of mouth. A list stays that list, in its order, and is not put into something else."""
+    """Does an answer hand a settled result over as it is? It is read back from the answer alone, as an order is that was given by word of mouth. A list stays that list, in its order, and is not put into something else.
+    Who names the result with some of its words only says less than what was found out."""
     value = literal(result) if isinstance(result, str) else result
     if isinstance(value, (list, dict)):
         there, inside = literals(text), lambda v: any(same(value, x) or inside(x) for x in (v.values() if isinstance(v, dict) else v) if isinstance(x, (list, dict)))
@@ -544,9 +547,10 @@ def stated(result, text, options=None):
             if at < 0:
                 return False
         return True
-    options, words = options or {}, f" {norm(text)} "
+    options, words, said = options or {}, f" {norm(text)} ", result_of(text)[1] or ""
+    less = not options and not re.search(r"\d", str(result)) and set(norm(said).split()) < set(norm(result).split())
     names = {norm(result), *((label, said) if (label := norm(result)[:1]) in options and (said := options[label]) else ())}
-    return any(n and f" {n} " in words for n in names) or isinstance(value, (int, float)) and holds(value, text) or alike(result_of(text)[1] or "", result, options)
+    return any(n and f" {n} " in words for n in names) or isinstance(value, (int, float)) and holds(value, text) or alike(said, result, options) and not less
 
 
 # ---------------------------------------------------------------- the steps
@@ -579,15 +583,17 @@ def understand(model, request, ways, lessons, works, stop):
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 
-def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0, seed=None):
+def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0, seed=None, due=None):
     """The language model's answer in its own way: the request as the person wrote it, room to think aloud, and not a word on how to go about it. Everything it was told about that has made it worse. This is what EIC has to do better than, so it comes first.
-    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers.
+    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers. due: the time at which it has to come to an end, wherever it is by then.
     Returns (text, bare result, whether it was cut short, how firmly the model held the result: None if that cannot be told, as with the label of a choice)."""
     said = [x for q, a in request.get("earlier") or () for x in ({"role": "user", "content": shown(q, 1200)}, {"role": "assistant", "content": shown(a, 1800)})]
     known = [k for k in (data(request), findings(found), taught(lessons)) if k]
     said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *([w] if (w := wrong(request)) else [])])})
-    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed, odds=True)
+    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed, odds=True, due=due)
     text, bare = result_of(reply)
+    if bare is None and getattr(reply, "cut", False) and model.local and one() and not stop.is_set():
+        text, bare = result_of(model.say(said, None, 80, 0.0, stop, begin=f"{text}{UP}", until=lambda said: bool(said.strip())))        # half a work-up says more than the first impression did
     if bare is None and one() and not stop.is_set():
         bare = asked_for(model, said, text, stop)
     return text or reply, bare, bool(getattr(reply, "cut", False)), 0.0 if bare == "" else None if not bare or choices(request["text"]) else M.firmness(getattr(reply, "pieces", ()), bare)
@@ -627,9 +633,9 @@ def mend(model, request, text, faults, stop):
     return value.strip() if ok and isinstance(value, str) and value.strip() and value.strip() != text.strip() else None
 
 
-def opinion(model, request, found, lessons, think, stop, seed=1):
+def opinion(model, request, found, lessons, think, stop, seed=1, due=None):
     """The same request once more, by someone who has not seen the first answer and is not told how to go about it either. think: at length, and with everything that has been found out."""
-    text, bare, cut, held = by_itself(model, request, lessons, stop, found=found, think=THOUGHT if think else 0, seed=seed)
+    text, bare, cut, held = by_itself(model, request, lessons, stop, found=found, think=THOUGHT if think else 0, seed=seed, due=due)
     if not bare and (made := ran(text, {"request": request["text"], "data": (request["need"] or {}).get("data")})):
         return {"text": text, "bare": None, "cut": cut, "program": made[0], "value": made[1]}
     return {"text": text, "bare": bare, "cut": cut, "held": None if think else held}
