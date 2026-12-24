@@ -140,7 +140,7 @@ class Model:
                         parts.append((choice.get("delta") or {}).get("content") or "")
                         last = monotonic()
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
-                    if until and ("```" in "".join(parts[-4:]) and until("".join(parts)) if callable(until) else until in "".join(parts[-40:])):         # looked for here and not by the server, which would also find it in what the model writes down for itself while it thinks
+                    if until and ("\n" in parts[-1] and until("".join(parts)) if callable(until) else until in "".join(parts[-40:])):         # looked for here and not by the server, which would also find it in what the model writes down for itself while it thinks
                         why = "stop"
                         break
         except (httpx.HTTPError, json.JSONDecodeError) as error:

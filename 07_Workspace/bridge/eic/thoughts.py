@@ -15,6 +15,7 @@ from . import model as M, program as P, sources as Q
 SEEN = 14000                        # letters of a request shown to the model. Programs always get all of it
 SHORT = 1500                        # letters up to which a request is shorter than what the model is told to do with it
 GRAVE = 0.97                        # how firmly the model has to hold that somebody could be hurt. For six real dangers it was 0.995 and more, for puzzles with a bomb in them 0.86 at most
+OWN = 2000                          # word parts that the first answer may take, as many as the language model gets when it is asked alone
 GLANCE = 3000                       # letters of it that are enough to see what is wanted
 THOUGHT = 1600                      # word parts the model may think for at length, before it has to come to an end
 
@@ -41,6 +42,9 @@ shelf: where to look that up: "general", "medicine" for diagnoses, treatments, d
 FOLLOWS = """follows: true if it only makes sense together with the <earlier> exchange
 """
 
+SKILLED = """skill: the name of the skill under <skills> that does what the request asks for, if the request holds everything it needs. Else ""
+"""
+
 GUESS = """guess: only if kind is "result": your first thought of the bare result in at most eight words, or the label if there are choices, even if you are unsure. Else ""
 """
 
@@ -52,9 +56,6 @@ BARE = "What is the bare result of that? Reply with nothing but the result itsel
 
 MEND = """Your part: write a Python function `mend(text)` that takes a finished answer to this request and returns it with the faults named under <faults> put right, by exact work on the text: adding exact words, removing or replacing signs, changing capital letters, cutting, repeating, joining, numbering. Leave everything else as it is.
 At most 15 lines. Never copy the answer or the request into the function: `text` and the variable `request` hold them. Available: the standard library for computing. If a fault can only be put right by writing new content, return the text unchanged. Reply with the function only, in one ```python block.
-"""
-
-OPINION = """Your part: work out the answer by yourself, step by step, in at most 150 words. Look for what the obvious answer overlooks, and test each choice if there are choices. What stands in a <finding> was looked up or calculated and is right.
 """
 
 PROGRAM = """Your part: write one Python program that works out what is asked. It runs alone: no input, files or network. Available: the standard library for computing, numpy, scipy, sympy.
@@ -107,7 +108,7 @@ kind: "knowledge" (a fact), "representation" (the question has to be seen differ
 steps: the ways, the best first. how is one of:
 """
 
-FILL = """Your part: fill in the inputs of a tool from the request. Reply with one JSON object that holds only the inputs, and nothing you would have to invent.
+FILL = """Your part: fill in the inputs of a tool from the request. Reply with one JSON object that holds only the inputs, and nothing you would have to invent. If the tool does something else than what the request asks for, or the request does not hold what it needs, reply with {}.
 """
 
 TOOL = """Your part: turn the <program>, which has solved this request, into a tool for all requests of the same kind. Write one Python function with a clear name and simple parameters (numbers, texts, lists) that hold everything that can differ from request to request. The first line of its docstring says what it does and for what, in at most twenty words; the next lines say what each parameter means, with its unit. It returns the result and prints nothing.
@@ -537,20 +538,39 @@ def understand(model, request, ways, lessons, works, stop):
     """What is meant, needed, known and missing, and which ways are open. The order in which they are gone is for the controller to decide."""
     line, told = lambda most: {"type": "string", "maxLength": most}, sentences(request["text"])
     known = f'Names of work so far, use one of them if it fits: {", ".join(works)}' if works else ""
+    offered = {k.removeprefix("skill "): about for k, about in ways.items() if k.startswith("skill ")}
     form = shape(asks=line(100), purpose=line(60), missing=line(80), wishes={"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": max(1, len(told))}, "maxItems": len(told)}, form=line(40), kind={"enum": ["result", "text", "code"]}, measurable={"type": "boolean"},
                  work=line(40), harm={"type": "boolean"}, program={"type": "boolean"}, search=line(60), shelf={"enum": ["general", "medicine", "papers"]}, **({"follows": {"type": "boolean"}} if request.get("earlier") else {}),
-                 guess=line(70))
-    part = UNDERSTAND + GUESS + (FOLLOWS if request.get("earlier") else "")
+                 **({"skill": {"enum": [*offered, ""]}} if offered else {}), guess=line(70))
+    part = UNDERSTAND + GUESS + (FOLLOWS if request.get("earlier") else "") + (SKILLED if offered else "")
     before = [tag("earlier", f"The person: {shown(q, 300)}\nEIC: {shown(a, 300)}") for q, a in (request.get("earlier") or ())[-1:]]
-    said = [day(), *before, tag("request", shown(numbered(request["text"], told), GLANCE)), wrong(request), taught(lessons), known]        # a glance: who carries the request out reads all of it
+    said = [day(), *before, tag("request", shown(numbered(request["text"], told), GLANCE)), wrong(request), taught(lessons), known, offered and tag("skills", ways_told(offered))]        # a glance: who carries the request out reads all of it
     out = model.say([{"role": "system", "content": f"{SELF}\n\n{part}"}, {"role": "user", "content": "\n\n".join(x for x in said if x)}], form, 400, 0.1, stop, odds=("guess", "harm"))
     odds = out.get("odds") or {}
     out["harm"] = out["harm"] and (odds.get("harm") is None or odds["harm"] >= GRAVE)
     wishes, search = set(out["wishes"]), {"medicine": "look up medicine", "papers": "look up papers"}.get(out["shelf"], "look up")
-    steps = [*([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
+    steps = [*([(f"skill {out['skill']}", out["asks"])] if out.get("skill") else []), *([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
              *([(search if search in ways else "look up", out["search"])] if out["search"].strip() and "look up" in ways else [])]
     return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": out.get("follows", False), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
+
+
+def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0, seed=None):
+    """The language model's answer in its own way: the request as the person wrote it, room to think aloud, and not a word on how to go about it. Everything it was told about that has made it worse. This is what EIC has to do better than, so it comes first.
+    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers. Returns (text, bare result, whether it was cut short)."""
+    said = [x for q, a in request.get("earlier") or () for x in ({"role": "user", "content": shown(q, 1200)}, {"role": "assistant", "content": shown(a, 1800)})]
+    known = [k for k in (data(request), findings(found), taught(lessons)) if k]
+    said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *([w] if (w := wrong(request)) else [])])})
+    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed)
+    text, bare = result_of(reply)
+    if bare is None and one() and not stop.is_set():
+        bare = asked_for(model, said, text, stop)
+    return text or reply, bare, bool(getattr(reply, "cut", False))
+
+
+def asked_for(model, said, text, stop):
+    """The bare result of an answer that does not name it by itself. The answer is for the person, so this is only asked afterwards."""
+    return result_of("RESULT: " + model.say([*said, {"role": "assistant", "content": text}, {"role": "user", "content": BARE}], None, 160, 0.0, stop).strip().split("\n")[0])[1]
 
 
 def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None, result=None):
@@ -571,9 +591,7 @@ def compose(model, request, meaning, success, found, faults, lessons, stop, sett
             text = result_of(model.say(said, None, 1800, 0.1, stop, 240, seed=seed))[0]
             text = text if stated(result, text, options) else str(result)       # rather the bare result than one that has been changed on the way
         return text, result or bare
-    if bare is None and meaning.get("one", True) and not stop.is_set():         # the answer is for the person, so EIC asks for the bare result afterwards
-        bare = result_of("RESULT: " + model.say([*said, {"role": "assistant", "content": text}, {"role": "user", "content": BARE}], None, 160, 0.0, stop).strip().split("\n")[0])[1]
-    return text, bare
+    return text, asked_for(model, said, text, stop) if bare is None and meaning.get("one", True) and not stop.is_set() else bare
 
 
 def mend(model, request, text, faults, stop):
@@ -585,12 +603,11 @@ def mend(model, request, text, faults, stop):
 
 
 def opinion(model, request, found, lessons, think, stop, seed=1):
-    """The same question thought through again, apart from the first answer. think: at length."""
-    said = model.say(talk(request, OPINION + MARK, findings(found), taught(lessons)), None, THOUGHT + 700 if think else 500, 0.6, stop, 420 if think else 180, think=THOUGHT if think else 0, seed=seed)
-    text, bare = result_of(said)
-    if not bare and (made := ran(said, {"request": request["text"], "data": (request["need"] or {}).get("data")})):
-        return {"text": text, "bare": None, "program": made[0], "value": made[1]}
-    return {"text": text, "bare": bare}
+    """The same request once more, by someone who has not seen the first answer and is not told how to go about it either. think: at length, and with everything that has been found out."""
+    text, bare, cut = by_itself(model, request, lessons, stop, found=found, think=THOUGHT if think else 0, seed=seed)
+    if not bare and (made := ran(text, {"request": request["text"], "data": (request["need"] or {}).get("data")})):
+        return {"text": text, "bare": None, "cut": cut, "program": made[0], "value": made[1]}
+    return {"text": text, "bare": bare, "cut": cut}
 
 
 def write_program(model, request, meaning, what, turn, lessons, stop):
@@ -689,6 +706,8 @@ def fill_in(model, request, about, fields, what, run, stop):
         reply = model.say(said, None, 900, 0.1, stop)
         try:
             arguments = M.loads(reply)
+            if arguments == {}:
+                return {"error": "It is not made for this request."}
             return {**run(arguments), "arguments": arguments}
         except M.Cut:
             raise

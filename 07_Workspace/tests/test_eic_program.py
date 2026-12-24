@@ -22,6 +22,16 @@ class Computing(unittest.TestCase):
         self.assertAlmostEqual(run("import numpy as np\nfrom scipy import optimize\nanswer = float(optimize.brentq(lambda x: np.cos(x) - x, 0, 1))", seconds=20)["value"], 0.7390851, 6)
         self.assertEqual(run("import sympy as sp\nx = sp.symbols('x')\nanswer = str(sp.integrate(2 * x, (x, 0, 3)))", seconds=20)["value"], "9")
 
+    def test_a_program_that_takes_too_long_says_where_the_time_went(self):
+        slow = "def cheap(k):\n    return k + 1\n\ndef dear(k):\n    return sum(i * i for i in range(k))\n\nprint('begun')\nwhile True:\n    cheap(1)\n    dear(60000)\n"
+        out = run(slow, seconds=1)
+        self.assertFalse(out["ok"])
+        self.assertIn("begun", out["out"])                                  # what it had printed is not lost
+        self.assertIn("in line 5: return sum(i * i for i in range(k))", out["spent"][0])
+        self.assertIn("line 5", out["error"])
+        stuck = run("import time\nx = 1\ntime.sleep(60)", seconds=1)
+        self.assertIn("line 3: time.sleep(60)", stuck["error"])
+
     def test_a_fault_names_its_line(self):
         out = run("a = 1\nb = a / 0")
         self.assertFalse(out["ok"])

@@ -214,6 +214,9 @@ class Mind:
         outcome = {"correct": bool(correct), "answer": None if correct else answer, **({"remark": remark} if remark else {})}
         with self.state.together():
             request = self._request(rid)
+            if request["status"] == "open" and (request["basis"] or {}).get("before"):
+                self.thinking.experience.restore(request)
+                request = self._request(rid)
             late = request["answer"] is None                # nobody answered in time, and now the person says what would have been right
             if late and (correct or answer is None or request["status"] not in ("open", "waiting", "stopped")):
                 raise ValueError("Report an outcome for a delivered answer, or tell the right answer.")
@@ -285,11 +288,13 @@ class Mind:
 
     def view(self, rid):
         r = self._request(rid)
+        if r["status"] == "open" and (before := (r["basis"] or {}).get("before")):            # in doubt: what was said stays in sight until it has been worked out again
+            r = {**r, "status": "recheck", "answer": before["answer"], "confidence": min(before["sure"] or 0.5, 0.5), "basis": before["basis"], "note": f"In doubt, because {before['why']}. I am working it out again."}
         questions = self.state.find("question", "request=? AND status='open'", (rid,))
         q = questions[-1] if questions else None
         basis = {k: v for k, v in (r["basis"] or {}).items() if k not in ("silent", "evidence facts", "skills tried", "guess", "rules tried")}
         sure, note = r["confidence"], r["note"]
-        if r["status"] == "recheck":
+        if r["status"] == "recheck" and r["capability"]:
             behind = self.state.get("capability", r["capability"])
             sure = min(sure or 1.0, round(self.rate(behind), 3))
             note = ("A shorter rule that explains every known case has taken the place of the one behind this answer. It is being worked out again." if behind["status"] == "replaced" else
@@ -2029,5 +2034,5 @@ class Mind:
                 "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
-                "survey": "looking at what the files hold", "set a target": "settling how the results will be measured, before there are any", "calibrate": "checking whether the measure notices results that were spoiled on purpose", "compare": "holding the results of two methods against each other", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}
+                "survey": "looking at what the files hold", "set a target": "settling how the results will be measured, before there are any", "calibrate": "checking whether the measure notices results that were spoiled on purpose", "compare": "holding the results of two methods against each other", "join": "letting every case keep the best result it has had", "take apart": "taking the work apart", "write part": "writing one function of the program", "decide": "finding out which of two is right", "carry out": "writing the program for the whole work, running it and mending it", "report": "writing down what came of it"}
         return (work.now or done.get(work.action, work.action)) + (f": {kind['title']}" if kind else "")

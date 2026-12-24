@@ -10,6 +10,7 @@ it, and sees no other file of the person's. On Linux the kernel holds it to that
 import ast
 import json
 import os
+import re
 import subprocess
 import sys
 from importlib.util import find_spec
@@ -26,12 +27,12 @@ LARGEST = 200_000_000               # bytes that a program may write into one fi
 MOST = 20000                        # letters of output kept
 
 INSIDE = r'''
-import io, json, sys
+import io, json, os, sys, time
 order = json.loads(sys.stdin.read())
 work, data = order.get("work"), order.get("data")
 try:
     import resource
-    resource.setrlimit(resource.RLIMIT_CPU, (order["seconds"], order["seconds"] + 1))
+    resource.setrlimit(resource.RLIMIT_CPU, (order["seconds"] + 2, order["seconds"] + 3))        # for what never comes back to Python. All else is stopped by the watch below
     resource.setrlimit(resource.RLIMIT_AS, (order["memory"], order["memory"]))
     resource.setrlimit(resource.RLIMIT_FSIZE, (order["largest"],) * 2)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -116,12 +117,68 @@ def plain(v, deep=0):
     return str(v)
 name = order["name"]
 reply, space = {"ok": False}, {"__name__": "__main__", **order["given"]}
+spent, begun, last = {}, time.monotonic(), [time.process_time()]
+def watch(_, frame):
+    """Every twentieth of a second of computing: in which line of the program is it? When the time is up, that is told together with what it had printed."""
+    now = time.process_time()
+    while frame is not None and frame.f_code.co_filename != name:
+        frame = frame.f_back
+    if frame is not None:
+        at = frame.f_lineno, frame.f_code.co_name
+        spent[at] = spent.get(at, 0) + now - last[0]            # one call into a library can take long, and this only comes round when it is over
+    last[0] = now
+    if now < order["seconds"] and time.monotonic() - begun < order["seconds"] + 3:
+        return
+    lines, whole = order["source"].split("\n"), sum(spent.values()) or 1
+    most = [(n / whole, line, where) for (line, where), n in sorted(spent.items(), key=lambda t: -t[1])[:4] if n > 0.05 * whole]
+    reply["spent"] = [f"{share:.0%} in line {line}{'' if where.startswith('<') else ' in ' + where}: {lines[line - 1].strip()[:160]}" for share, line, where in most]
+    reply["error"] = f"It was stopped after {order['seconds']} seconds of computing."
+    reply["out"] = told.getvalue()[-order["most"]:]
+    real.write("\n" + json.dumps(reply) + "\n")
+    real.flush()
+    os._exit(0)
 if work:
-    import os
     os.chdir(work)
     space["__file__"] = os.path.join(work, name)
 sys.argv, sys.stdin = [name], io.StringIO("")
 code = compile(order["source"], name, "exec")
+lines, late, closed, values, asked = {}, set(), {}, {}, {int(k): v for k, v in (order.get("asked") or {}).items()}
+def passed(at, line):
+    """Counts how often each line of the program is reached, and between which values lie what its conditions ask about. After two thousand times enough is known of a function, and it runs on unwatched."""
+    if id(at) in closed:
+        if line not in lines:
+            late.add(line)
+        return sys.monitoring.DISABLE
+    n = lines[line] = lines.get(line, 0) + 1
+    if line in asked:
+        here = sys._getframe(1).f_locals
+        for key in asked[line]:
+            x = here.get(key)
+            if hasattr(x, "item") and getattr(x, "ndim", 1) == 0:
+                x = x.item()
+            if type(x) in (int, float, bool) and x == x and abs(x) != float("inf"):
+                least, most = values.setdefault(line, {}).get(key, (x, x))
+                values[line][key] = (min(least, x), max(most, x))
+    if n >= 2000:
+        closed[id(at)] = [line for *_, line in at.co_lines() if line]
+def every(at):
+    yield at
+    for part in at.co_consts:
+        if hasattr(part, "co_code"):
+            yield from every(part)
+if order.get("asked") is not None and hasattr(sys, "monitoring"):
+    try:
+        sys.monitoring.use_tool_id(4, "ways taken")
+        sys.monitoring.register_callback(4, sys.monitoring.events.LINE, passed)
+        for part in every(code):
+            sys.monitoring.set_local_events(4, part, sys.monitoring.events.LINE)
+    except ValueError:
+        pass
+try:                                            # where a single call never comes back, this still says which one it was
+    import faulthandler
+    faulthandler.dump_traceback_later(order["seconds"] + 4, exit=True, file=sys.__stderr__)
+except (ImportError, RuntimeError, ValueError, AttributeError):
+    pass
 for module in order["modules"]:                 # libraries set themselves up before the door is closed
     try:
         __import__(module)
@@ -135,6 +192,12 @@ except Exception:                               # where the kernel cannot help, 
     pass
 sys.addaudithook(guard)
 sys.stdout = told
+try:
+    import signal
+    signal.signal(signal.SIGPROF, watch)
+    signal.setitimer(signal.ITIMER_PROF, 0.05, 0.05)
+except (ImportError, AttributeError, ValueError):
+    pass
 try:
     exec(code, space)
     if order.get("call"):
@@ -159,6 +222,8 @@ except BaseException as error:
 finally:
     sys.stdout = real
 reply["out"] = told.getvalue()[:order["most"]]
+if lines:
+    reply["ways"] = {"lines": lines, "late": sorted(late), "values": values, "closed": sorted({line for part in closed.values() for line in part})}
 print("\n" + json.dumps(reply))
 '''
 
@@ -207,13 +272,13 @@ def drawing(home):
     return str(place.resolve())
 
 
-def run(source, call=None, inputs=(), seconds=10, memory=1_500_000_000, given=None, folder=None, name="program", shared=None):
+def run(source, call=None, inputs=(), seconds=10, memory=1_500_000_000, given=None, folder=None, name="program", shared=None, asked=None):
     """Run a program, which finds what is `given` in variables of those names. Returns {"ok", "out": what it printed, "value": its variable `answer`} or, for a call, "values": [[worked, value]]; "error" if it failed.
-    folder: where it finds data/ to read and work/ to write in, if it works with files. shared: where the list of fonts is kept for all of them."""
+    folder: where it finds data/ to read and work/ to write in, if it works with files. shared: where the list of fonts is kept for all of them. asked: {line: names} of its conditions, if it is to be counted which ways it takes ("ways")."""
     fault = vet(source, bool(folder))
     if fault:
         return {"ok": False, "out": "", "error": fault}
-    order = {"source": source, "call": call, "inputs": [list(i) for i in inputs], "seconds": max(1, int(seconds)), "modules": needed(source), "memory": memory, "most": MOST, "given": given or {}, "largest": 0, "name": name}
+    order = {"source": source, "call": call, "inputs": [list(i) for i in inputs], "seconds": max(1, int(seconds)), "modules": needed(source), "asked": asked, "memory": memory, "most": MOST, "given": given or {}, "largest": 0, "name": name}
     env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": "0", **{k: os.environ[k] for k in ("SYSTEMROOT",) if k in os.environ}}
     if folder:
         home, fonts = Path(folder).resolve(), drawing(shared or Path(folder).resolve().parent)
@@ -228,6 +293,13 @@ def run(source, call=None, inputs=(), seconds=10, memory=1_500_000_000, given=No
     except subprocess.TimeoutExpired:
         return {"ok": False, "out": "", "error": f"It did not finish within {seconds} seconds."}
     try:
-        return json.loads(done.stdout.rsplit("\n", 2)[-2])
+        out = json.loads(done.stdout.rsplit("\n", 2)[-2])
+        if out.get("spent"):                    # whoever has to mend it hears where the time went
+            out["error"] += f" Most of that went here: {'; '.join(out['spent'])}"
+        return out
     except (ValueError, IndexError):
+        stuck = re.search(rf'File "{re.escape(name)}", line (\d+)', done.stderr or "") if "Timeout (" in (done.stderr or "") else None
+        if stuck:
+            here = f"line {stuck[1]}: {source.split(chr(10))[int(stuck[1]) - 1].strip()[:160]}"
+            return {"ok": False, "out": "", "error": f"It was stopped after {seconds} seconds, while it was still waiting for one call to come back: {here}", "spent": [f"at the end it was in one call that had not come back: {here}"]}
         return {"ok": False, "out": "", "error": f"It was stopped after {seconds} seconds of computing." if done.returncode in (-9, -24, 137, 152) else "It ran out of memory or time." if done.returncode else "It said nothing."}

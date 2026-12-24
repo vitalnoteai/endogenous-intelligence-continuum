@@ -22,6 +22,7 @@ DRILLS = 3                          # requests EIC makes up for a tool in traini
 SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
 SLACK = 0.05                        # how far from an answer that a person accepted another number may lie without contradicting it
 STORY = 600                         # letters from which on two requests may be alike for the story around them and not for what is asked
+WORSE, ALARM = 2.0, 3.0             # early warning: how much larger the odds of a mistake would have become, and how strongly the outcomes have to speak for it, as a logarithm: 3.0 is 20 to 1
 NEAR = 0.3                          # share of its rare words that a request must have in common with an earlier one to be reminded of it
 
 RULE = """You are one part of EIC, a system that works things out and checks them.
@@ -145,6 +146,13 @@ def fudged(formula, held, values):
 def standing(passed, failed):
     """What a tool may do. Two passes let it stand on its own. After a failure it has to earn that again with more of them, and one that fails nearly half as often as it passes is given up."""
     return "withdrawn" if failed and passed <= 2 * failed else "qualified" if passed >= PASSES * (1 + 2 * failed) else "in training"
+
+
+def strained(total, rate, good):
+    """One step of the chart by which hospitals notice early that results are getting worse, long before the average shows it (a cumulative sum of the evidence that mistakes have become likelier). It never falls below nothing, so a good past does not hide a bad turn."""
+    miss = min(0.95, max(0.02, 1.0 - rate))
+    worse = WORSE * miss / (1.0 - miss + WORSE * miss)
+    return max(0.0, total + (log((1.0 - worse) / (1.0 - miss)) if good else log(worse / miss)))
 
 
 def failures(tool):
@@ -484,18 +492,19 @@ class Experience:
         """An outcome says something about every way that was taken, also about those that disagreed."""
         basis, meaning, options = request["basis"] or {}, request["meaning"] or {}, T.choices(request["text"])
         lines = basis.get("lines") or ([{"ground": basis["ground"], "result": None, "for": True}] if basis.get("ground") else [])
-        grounds, records = self.state.memo("grounds") or {}, self.state.memo("records") or {}
+        grounds, records, fallen = self.state.memo("grounds") or {}, self.state.memo("records") or {}, []
         for line in lines:
             if not correct and not line["for"] and not answer:
                 continue                        # that one was wrong does not make its rival right
             good = line["for"] if correct else not line["for"] and T.alike(line["result"], answer, options)
             if line["ground"] == "tested":
                 good = good == line.get("holds", True)      # a verdict is right if it accepted what was right, or rejected what was wrong
-            for held in (grounds, records.setdefault(meaning.get("work") or "", {})):
-                right, n = held.get(line["ground"], (0, 0))
-                held[line["ground"]] = (right + good, n + 1)
+            for work, held in ((None, grounds), (meaning.get("work") or "", records.setdefault(meaning.get("work") or "", {}))):
+                held[line["ground"]] = self.counted(line["ground"], work, held.get(line["ground"], (0, 0)), bool(good))
             if line.get("tool") and (t := self.state.get("tool", line["tool"])):
                 self.tally(t, {"request": T.shown(request["text"], 1500), "of": request["id"], "passed": bool(good), "result": line["result"]}, right=t["right"] + good, wrong=t["wrong"] + (not good))
+                if not good and t["status"] == "qualified" != self.state.get("tool", t["id"])["status"]:
+                    fallen.append((t["id"], f"the tool {t['name']}, which I had used for it, gave a wrong answer to another request"))
         self.state.memo("grounds", grounds)
         self.state.memo("records", records)
         if meaning.get("one") and request["confidence"]:                # the error of the forecast moves all later ones
@@ -512,9 +521,54 @@ class Experience:
             if lesson["id"] in basis["lessons"]:
                 right, wrong = lesson["right"] + bool(correct), lesson["wrong"] + (not correct)
                 self.state.set("insight", lesson["id"], right=right, wrong=wrong, **({"status": "withdrawn"} if wrong > right + 1 else {}))
+                if wrong > right + 1:
+                    fallen.append((lesson["id"], "a lesson that I had followed for it has led to wrong answers"))
+        for thing, why in fallen:
+            self.recall(thing, why)
         if not correct and basis.get("standing") != "tested program":
             self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over",
                            body={"kind": request["kind"], "wrong": request["answer"] or "(There was no answer in the time the person allowed.)", "right": answer, "how": basis.get("method"), "remark": remark})
+
+    def counted(self, ground, work, held, good):
+        """How often a way has been right, with one outcome more. When outcomes show that it has got worse, what it did well before no longer speaks for it: the count begins anew where the bad turn began."""
+        watch, name = self.state.memo("watch") or {}, f"{'all work' if work is None else work}|{ground}"
+        total, right, n = watch.get(name, (0.0, 0, 0))
+        total = strained(total, self.thinking.learned(ground, work), good)
+        right, n = (right + good, n + 1) if total else (0, 0)
+        if total > ALARM:
+            self.state.memo("watch", {**watch, name: (0.0, 0, 0)})
+            self.state.memo("warnings", [*(self.state.memo("warnings") or ()), {"way": ground, "work": work, "right": right, "of": n, "before": list(held)}][-20:])
+            self.state.event("early warning", ground, observed={"work": work, "right": right, "of": n, "before": list(held)})
+            return right, n
+        self.state.memo("watch", {**watch, name: (round(total, 4), right, n)})
+        return held[0] + good, held[1] + 1
+
+    def recall(self, thing, why):
+        """A fault spreads along everything that was built on it. So when a tool or a lesson falls, every answer that had contact with it and that nobody has confirmed is found, as after the recall of a drug. What stands without it stays as it is. The rest is in doubt: the person sees that at once, and it is worked out again when nobody waits."""
+        from .thinking import SURE, weigh
+        doubted = 0
+        for r in self.state.find("request", "status='delivered' AND capability IS NULL AND basis LIKE ?", (f'%"{thing}"%',)):
+            basis, work, options = r["basis"], (r["meaning"] or {}).get("work"), T.choices(r["text"])
+            lines, taught = basis.get("lines") or [], thing in (basis.get("lessons") or ())
+            rest = [] if taught else [line for line in lines if line.get("tool") != thing]
+            left = weigh([(line["result"], line["ground"], self.thinking.learned(line["ground"], work), None) for line in rest if line["ground"] != "tested"], options)
+            if left and T.alike(left[0]["result"], basis.get("result"), options) and left[0]["sure"] >= SURE:
+                self.state.set("request", r["id"], confidence=round(self.steady(left[0]["sure"]), 3), basis={**basis, "lines": rest})
+                continue
+            for f in self.thinking.trail(r["id"]):          # neither the faulty thing itself nor what only repeats it counts any longer
+                if f["body"].get("tool") == thing or f["way"] == "draft" and f["body"].get("repeats") or taught and f["way"] in ("draft", "opinion"):
+                    self.state.set("finding", f["id"], status="refuted")
+            self.state.set("request", r["id"], status="open", deadline=None, answer=None, basis={"before": {"answer": r["answer"], "sure": r["confidence"], "basis": basis, "note": r["note"], "why": why}}, change={"missing": "What the answer rested on is in doubt, so it has to be worked out again."})
+            self.state.amend("request", r["id"], "need", within=None, lessons=None)
+            doubted += 1
+        self.state.event("recall", thing, observed={"why": why, "in doubt": doubted})
+
+    def restore(self, request):
+        """A person tells what became of an answer that was still in doubt. They know better than any further work, so that ends."""
+        before = request["basis"]["before"]
+        self.state.set("request", request["id"], status="delivered", answer=before["answer"], confidence=before["sure"], basis=before["basis"], note=before["note"])
+        for w in list(self.mind.running.values()):
+            w.over |= w.subject == request["id"]
 
     def measured(self, request, ways, gains):
         """What a piece of work has shown by its own measure. Nobody has to say how it went for that, so it is there for the next one at once. ways: [(method, reading)], the best first. gains: [(what was changed, the reading before, the reading after)]."""
@@ -582,6 +636,7 @@ class Experience:
         practice = Counter(r["kind"] for r in self.state.find("request", "status='confirmed' AND kind IS NOT NULL", order="seq DESC", limit=400))
         return {"ways": [{"way": NAMED.get(g, g), "right": right, "of": n, "trusted before": GROUNDS.get(g, 0.5), "trusted now": round(self.thinking.learned(g), 2)} for g, (right, n) in sorted(grounds.items(), key=lambda t: -t[1][1])],
                 "checks": [{"check": name, "right": right, "of": n} for name, (right, n) in checks.items()],
+                "early warnings": [{"way": NAMED.get(w["way"], w["way"]), "kind of work": w["work"], "right since then": w["right"], "of": w["of"], "right before": w["before"][0], "of before": w["before"][1]} for w in reversed(self.state.memo("warnings") or ())],
                 "lessons": [{"lesson": n["text"], "why": n["body"].get("why"), "standing": n["status"], "right since": n["right"], "wrong since": n["wrong"]} for n in self.state.find("insight", "text IS NOT NULL", order="seq DESC", limit=most)],
                 "tools": [{"name": t["name"], "about": t["about"], "standing": t["status"], "tested on": t["tested"], "right since": t["right"], "wrong since": t["wrong"]} for t in self.state.find("tool", order="seq DESC", limit=most)],
                 "standing orders": [k["title"] for kid, n in practice.items() if n >= 2 and (k := self.state.get("kind", kid)) and self.orders({"kind": kid, "id": "", "need": {}})][:most],
@@ -653,7 +708,7 @@ class Experience:
             again = T.write_program(model, request, meaning, meaning.get("asks") or "what the request asks for", 0, [out["lesson"]], stop)
             out["mended"] = bool(again.get("ok") and T.alike(T.brief(again["value"]), right, options))
         elif right:
-            text, bare = T.compose(model, request, {}, [], [], None, [out["lesson"]], stop)
+            text, bare, _ = T.by_itself(model, request, [out["lesson"]], stop)          # the same way as the next request of the kind will be answered
             out["mended"] = bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text)))
         return out
 
@@ -715,6 +770,7 @@ class Experience:
         for t in held:                              # one tool for one kind of request: what was found from more cases replaces what was found from fewer
             if t["body"].get("formula") not in (None, formula):
                 self.state.set("tool", t["id"], status="withdrawn")
+                self.recall(t["id"], f"the calculation that I had used for it does not fit every known case, and a better one has taken its place: {formula}")
         t = next((t for t in held if t["body"].get("formula") == formula), None)
         if t or self.made({"id": found}, request, tool):
             t = t or self.state.find("tool", "kind IS NULL", order="seq DESC", limit=1)[0]

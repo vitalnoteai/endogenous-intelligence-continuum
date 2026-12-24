@@ -26,7 +26,7 @@ MEASURE = """Your part: before anybody begins with this work, settle how its res
 Look for what the given data demand of a right result: that it brings together what belongs together, that it gives back what was observed, that it foretells one part of the data from the others, that a law, a balance or a sum is kept, that it agrees with examples or checks that came with the data. Take the one that a wrong result can least hide from.
 Reply with one line that says what is measured, and then with one ```python block of at most fifty lines, without comments: the imports, and two functions without parameters. They run in the folder that holds data/.
 - `guess()` writes the files that the request asks for, with exactly the names and the form that it asks for, as somebody would who does none of the work: with the plainest values there are, such as zeros, averages or no change at all. Leave out analysis.py and pictures.
-- `measure()` reads data/ and these files, works out what the results in them imply for the data, and returns one number that says how far off they are, in the units in which that comes out: the smaller the better, for whatever results are in the files. Do not divide it by anything that is worked out from the results, do not go by what the work says about its own quality, and do not set limits of your own that a result only has to pass.
+- `measure()` reads data/ and these files, works out what the results in them imply for the data, and returns one number that says how far off they are, in the units in which that comes out: the smaller the better, for whatever results are in the files. Do not divide it by anything that is worked out from the results, do not go by what the work says about its own quality, and do not set limits of your own that a result only has to pass. If the work consists of several cases of one kind, such as pairs, curves, patients or places, return a list with this number for every case, in their order, so that everybody sees which ones go wrong.
 If these data hold nothing that a result could be measured by, reply with NONE and one line that says why."""
 
 CALLED = "The request asks for functions. When `measure()` runs, they are there under their names, so call them. If there are no files to be measured besides, leave out `guess()`."
@@ -39,6 +39,10 @@ BLIND = """It was tried out on a finished version of the work, where it gives {r
 So it does not see whether the results are right. Find out why, and reply with a better measure: one line that says what is measured, and then the whole program in one ```python block. If these data hold nothing that could be measured by, reply with NONE."""
 
 PLAIN, DONE = "a plain guess", "a finished version of the work"
+
+TAKEN = """held = measure()
+import numpy
+answer = [float(x) for x in numpy.ravel(held)] if numpy.ndim(held) and 1 < numpy.size(held) <= 2000 else float(numpy.mean(held))"""
 
 MIXED = r'''
 import numpy as np
@@ -206,14 +210,33 @@ def has(source, name):
         return False
 
 
-def number(out):
-    """(the number a run came to, or None, why there is none)."""
+class Read(float):
+    """A reading, and what it is for every single case, if the work consists of several."""
+    each = ()
+
+
+def whole(each):
+    """The reading of a piece of work in which every case has read this."""
+    read = Read(sum(each) / len(each) if each else 0.0)
+    read.each = tuple(each)
+    return read
+
+
+def number(out, base=1.0):
+    """(the number a run came to as a share of base, or None, why there is none)."""
     if not out["ok"]:
         return None, out.get("error") or "it said nothing"
-    value = out.get("value")
-    if not isinstance(value, (int, float)) or not math.isfinite(value):
-        return None, f"it gave {str(value)[:60]} instead of a number"
-    return (float(value), None) if value >= 0 else (None, f"it gave {value:.4g}, and what says how far off something is cannot be below 0")
+    held = out.get("value")
+    each = held if isinstance(held, list) else []
+    for i, value in enumerate(each or [held]):
+        at = f" for case {i}" if each else ""
+        if not isinstance(value, (int, float)) or not math.isfinite(value):
+            return None, f"it gave {str(value)[:60]} instead of a number{at}"
+        if value < 0:
+            return None, f"it gave {value:.4g}{at}, and what says how far off something is cannot be below 0"
+    read = Read((sum(each) / len(each) if each else held) / base)
+    read.each = tuple(x / base for x in each)
+    return read, None
 
 
 def plainly(source):
@@ -225,8 +248,8 @@ def baseline(folder, source, functions=False, seconds=SECONDS):
     """(what the instrument gives for somebody who has done none of the work, or None, what is wrong with it). folder: an empty room that holds nothing but data/."""
     if not has(source, "guess"):
         return None, None if functions else "there is no function guess()"
-    value, error = number(P.run(f"{source}\n\n\nguess()\nanswer = float(measure())", seconds=seconds, memory=ROOM, folder=folder))
-    return (value, None) if error is None and value > 0 else (None, error or "it gave 0 for a plain guess, as if nothing could be better")
+    value, error = number(P.run(f"{source}\n\n\nguess()\n{TAKEN}", seconds=seconds, memory=ROOM, folder=folder))
+    return (float(value), None) if error is None and value > 0 else (None, error or "it gave 0 for a plain guess, as if nothing could be better")
 
 
 def reading(folder, aim, program="", seconds=SECONDS, change=""):
@@ -236,8 +259,7 @@ def reading(folder, aim, program="", seconds=SECONDS, change=""):
         known = definitions(program) if called(source, program) else ""         # what it does not use cannot get in its way
     except SyntaxError as error:
         return None, f"SyntaxError: {error}"
-    value, error = number(P.run("\n\n\n".join(x for x in (known, change, source, "answer = float(measure())") if x), seconds=seconds, memory=ROOM, folder=folder))
-    return (value / (aim.get("base") or 1.0), None) if error is None else (None, error)
+    return number(P.run("\n\n\n".join(x for x in (known, change, source, TAKEN) if x), seconds=seconds, memory=ROOM, folder=folder), aim.get("base") or 1.0)
 
 
 def copied(folder, into):

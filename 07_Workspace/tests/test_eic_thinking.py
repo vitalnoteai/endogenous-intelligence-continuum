@@ -17,13 +17,13 @@ from uuid import uuid4
 
 import numpy as np
 
-from bridge.eic import experience, model as M, pathway, sources as Q, thinking, thoughts as T, worlds as W
+from bridge.eic import experience, mechanisms, model as M, pathway, sources as Q, thinking, thoughts as T, worlds as W
 from bridge.eic.mind import Mind
 from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
          "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
@@ -48,7 +48,7 @@ class Voice:
         told = "\n".join(m["content"] for m in messages)
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")
-        part = next(k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told)
+        part = next((k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told), "answer" if seed is None else "opinion")          # whoever is told nothing but the request answers it, or answers it once more
         part = SAME.get(part, part)
         self.heard.append((part, told, think))
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
@@ -220,17 +220,34 @@ class Answering(Talk):
         self.speak(answer=lambda told: "It is Paris.\nRESULT: Paris" if "settled: Paris" in told else "Wait, let me think again. " * 60 + "\nRESULT: Paris", opinion="RESULT: Paris")
         self.assertEqual(self.ask("What is the capital of France?")["answer"], "It is Paris.")
 
-    def test_a_first_answer_that_loses_its_way_is_called_off(self):
-        def endless(told, stop):
-            if "settled: Paris" in told:
-                return "It is Paris.\nRESULT: Paris"
+    def test_the_model_answers_in_its_own_way_first(self):
+        """Orders on how to answer made it worse than it is alone. So it gets the request as the person wrote it, and nothing else."""
+        self.speak(understand=meant(), answer="It is Paris.\nRESULT: Paris", opinion="RESULT: Paris")
+        view = self.ask("What is the capital of France?")
+        self.assertEqual((view["answer"], [t for p, t, _ in self.voice.heard if p == "answer"]), ("It is Paris.", ["What is the capital of France?"]))
+
+    def test_nobody_waits_for_a_first_answer_that_takes_long(self):
+        """Some of its best answers take it four minutes. They are not cut short, but meanwhile others get to work, and it is stopped once they have settled the question."""
+        stopped = []
+
+        def slow(told, stop):
             stop.wait(20)
+            stopped.append(stop.is_set())
             raise M.Cut("called off")
-        self.speak(answer=endless, opinion="RESULT: Paris", think=None)
-        with patch("bridge.eic.thinking.AIMLESS", (0.5, 0)):
-            view = self.ask("What is the capital of France?")
-        self.assertEqual(view["answer"], "It is Paris.")
-        self.assertLess(view["seconds"] if "seconds" in view else 0, 15)
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "17 * 23 + 4"}]), answer=lambda told, stop: "395\nRESULT: 395" if "settled: 395" in told else slow(told, stop), program=["```python\nanswer = 17 * 23 + 4\n```", "```python\nanswer = sum([23] * 17) + 4\n```"])
+        with patch("bridge.eic.thinking.LONG", (0.5, 0)):
+            view = self.ask("What is 17 times 23, plus 4?")
+        self.assertEqual((view["status"], view["answer"]), ("delivered", "395"))
+        self.settle(lambda: stopped)
+        self.assertEqual(stopped, [True])
+
+    def test_an_answer_written_without_what_was_said_before_does_not_count(self):
+        self.speak(understand=meant(), answer="It is Paris.\nRESULT: Paris", opinion="RESULT: Paris")
+        self.ask("What is the capital of France?")
+        self.voice.says.update(understand=meant(follows=True), answer=lambda told: "About 2 million\nRESULT: 2 million" if "capital of France" in told else "Of which place?\nRESULT: unknown", opinion="RESULT: 2 million")
+        view = self.ask("How many people live there?")
+        self.assertEqual(view["answer"], "About 2 million")
+        self.assertEqual(sum(f["way"] == "draft" and f["status"] == "found" and "Of which" in (f["answer"] or "") for f in self.mind.thinking.trail(view["id"])), 0)
 
     def test_a_text_is_written_and_checked(self):
         self.speak(understand=meant(kind="text", form="a letter"), answer="Dear neighbour, the party starts at eight.\nRESULT: none")
@@ -341,6 +358,35 @@ def holds(result):
         self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 5\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
         view = self.ask("How many are there?")
         self.assertNotIn("tested", view["basis"]["ground"])
+
+
+class Skills(Talk):
+    ASK = "Make me a bar chart of these visitor numbers:\nMon,12\nTue,19\nWed,7"
+
+    def test_a_skill_that_fits_does_the_work_and_its_file_reaches_the_person(self):
+        self.speak(understand={**meant(), "kind": "text", "skill": "artifact.chart"}, fill=json.dumps({"title": "Visitors", "csv_text": "day,visitors\nMon,12\nTue,19\nWed,7"}), answer="The chart is in chart.svg. Tuesday had the most visitors, 19.")
+        view = self.ask(self.ASK)
+        self.assertEqual((view["status"], [f["name"] for f in view["files"]]), ("delivered", ["chart.svg"]))
+        self.assertTrue(self.mind.thinking.piece(view["id"], "chart.svg").read_text().startswith("<svg"))
+        told = {part: text for part, text, _ in self.voice.heard}
+        self.assertIn("Turn two-column CSV into a labeled SVG chart.", told["understand"])
+        self.assertIn("Charted 3 values for visitors by day. The person gets it as the file chart.svg.", told["answer"])
+        self.assertNotIn("<svg", told["answer"])
+
+    def test_whoever_fills_in_a_skill_can_say_that_it_is_not_made_for_this(self):
+        self.speak(understand={**meant(), "kind": "text", "skill": "artifact.chart"}, fill="{}", answer="Tuesday had the most visitors, 19.")
+        view = self.ask(self.ASK)
+        self.assertEqual((view["status"], view["files"]), ("delivered", []))
+        self.assertEqual(self.voice.count("fill"), 1)
+
+    def test_the_skill_that_stands_out_is_offered_and_none_if_none_does(self):
+        for ask, name in (("What changed between these two versions of our visitor policy?", "text.compare"), ("Give me an overview of this spreadsheet: missing entries, distinct values, ranges.", "data.profile"),
+                          ("Turn these four sections into a slide presentation.", "artifact.slides"), ("This little program gives wrong results for these examples. Find what is wrong and mend it.", "eic.repair"),
+                          ("Which formula fits these measurements of period and length?", "eic.discover"), ("What is the capital of Australia?", None), ("Why is the sky blue?", None), ("How do I tell my colleague that they hurt my feelings?", None)):
+            with self.subTest(ask):
+                self.assertEqual(next((n for n, _ in mechanisms.suited(ask, {})), None), name)
+        ask = "Which earthquakes above magnitude 6 happened in the last week of November 2026?"
+        self.assertEqual(([n for n, _ in mechanisms.suited(ask, {})], [n for n, _ in mechanisms.suited(ask, {"public": True})]), ([], ["public.earthquakes"]))         # what would leave this computer is only offered if it may
 
 
 class Gaps(Talk):
@@ -680,7 +726,8 @@ class Correction(Talk):
             self.assertEqual(T.alike(a, b), same, (a, b))
 
 
-class Tools(Talk):
+class Making(Talk):
+    """A program that solved a request, and the tool that is made of it."""
     study = 60.0
 
     GOOD = 'def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what.\n    first, second: the numbers"""\n    return first * second'
@@ -710,6 +757,8 @@ class Tools(Talk):
             time.sleep(0.05)
         return self.mind.state.find("tool", "kind IS NULL")
 
+
+class Tools(Making):
     def test_a_program_becomes_a_tool_after_solving_requests_it_was_not_made_from(self):
         _, made = self.solve(self.GOOD)
         self.assertEqual([(t["name"], t["status"], t["passed"]) for t in made], [("multiply_numbers", "qualified", 2)])
@@ -731,7 +780,7 @@ class Tools(Talk):
 
     def test_what_a_person_confirms_becomes_a_tool_however_unsure_eic_was(self):
         self.speak(understand=meant(work="arithmetic", steps=[{"how": "compute", "what": "the product"}]), answer=lambda told: "42\nRESULT: 42" if re.search("(settled|likeliest is)[: ]+42", told) else "41\nRESULT: 41", opinion=["RESULT: 40", "RESULT: unknown"], program=["```python\nanswer = 6 * 7\n```", "```python\nanswer = 0 / 0\n```"], tool=self.offer(self.GOOD))
-        with patch.dict(thinking.GROUNDS, {"program": 0.7}):
+        with patch.dict(thinking.GROUNDS, {"program": 0.7, "knowledge": 0.5, "reasoned": 0.5}):
             view = self.ask("What is 6 times 7?")
         self.assertEqual(view["answer"], "42")
         self.assertLess(view["confidence"], 0.8)
@@ -779,6 +828,83 @@ class Tools(Talk):
         self.speak(understand=meant(), fill='{"first": 21, "second": 3}', answer=lambda told: "It is 63.\nRESULT: 63" if "settled: 63" in told else "It is 60.\nRESULT: 60")
         view = self.ask("What is 21 times 3?")
         self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("answer") - before), ("It is 63.", "tool", 1))
+
+
+class Warned(Talk):
+    """The body answers a rising strain before anything fails. An early warning score does the same on a ward."""
+
+    def outcomes(self, *goods):
+        for good in goods:
+            self.mind.thinking.experience.judged({"id": uuid4().hex, "text": "What is it?", "basis": {"lines": [{"ground": "source", "result": "a", "for": True}], "standing": "thought out"}, "meaning": {"one": True, "work": "trivia"}, "confidence": None, "answer": "a", "kind": None}, good, None if good else "b")
+
+    def test_a_way_that_gets_worse_is_noticed_long_before_its_average_shows_it(self):
+        self.outcomes(*[True] * 36, *[True, False] * 2)
+        self.assertGreater(self.mind.thinking.learned("source"), 0.85)              # a mistake now and then is no alarm
+        self.assertEqual(self.mind.thinking.experience.told()["early warnings"], [])
+        self.outcomes(*[False] * 6)
+        warned = self.mind.thinking.experience.told()["early warnings"]
+        self.assertLess(self.mind.thinking.learned("source"), 0.6)                  # by its average it would still be right in 38 of 46 cases
+        self.assertIn(("reference works", None), [(w["way"], w["kind of work"]) for w in warned])
+
+    def test_steady_work_hardly_ever_raises_a_false_alarm(self):
+        rng, false = random.Random(1), 0
+        for _ in range(300):
+            total = 0.0
+            for _ in range(100):
+                total = experience.strained(total, 0.9, rng.random() < 0.9)
+                false += total > experience.ALARM
+                if total > experience.ALARM:
+                    break
+        self.assertLess(false, 30)
+
+
+class Recall(Making):
+    """A fault spreads along whatever has been built on it, so everyone who had contact with it has to be found."""
+    WRONG = Making.GOOD.replace("first * second", "first * second + (first > 20)")
+
+    @staticmethod
+    def product(told):
+        return "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:]))
+
+    def by_the_tool(self, a, b, answer="I do not know.\nRESULT: unknown"):
+        self.speak(understand=meant(work="arithmetic"), fill=json.dumps({"first": a, "second": b}), opinion="RESULT: unknown", answer=lambda told: re.search(r"(?:settled|likeliest is)[: ]+(\d+)", told)[1] if "settled" in told else answer)
+        return self.ask(f"What is {a} times {b}?")
+
+    def test_every_answer_that_rested_on_a_faulty_tool_is_found_and_worked_out_again(self):
+        self.solve(self.WRONG)
+        wrong, sound = self.by_the_tool(21, 3), self.by_the_tool(12, 5, "60\nRESULT: 60")
+        told = self.by_the_tool(30, 3)
+        self.assertEqual([v["answer"] for v in (wrong, sound, told)], ["64", "60", "91"])
+        gate = Event()
+        self.speak(understand=meant(), opinion=lambda told, stop: gate.wait(20) and self.product(told), answer=lambda told, stop: gate.wait(20) and self.product(told), program="```python\nraise SystemExit\n```")
+        self.mind.report(told["id"], False, "90")
+        doubted = self.mind.view(wrong["id"])
+        self.assertEqual((doubted["status"], doubted["answer"]), ("recheck", "64"))
+        self.assertIn("In doubt, because the tool multiply_numbers, which I had used for it, gave a wrong answer to another request.", doubted["note"])
+        self.assertLessEqual(doubted["confidence"], 0.5)
+        gate.set()
+        self.settle(lambda: self.mind.view(wrong["id"])["status"] == "delivered")
+        after = self.mind.view(wrong["id"])
+        self.assertEqual(after["answer"], "63")
+        self.assertIn("This takes the place of what I had said before: 64", after["note"])
+
+    def test_an_answer_that_stands_on_other_ground_as_well_is_left_alone(self):
+        self.solve(self.WRONG)
+        with patch.dict(thinking.GROUNDS, {"knowledge": 0.9, "tool": 0.75}):
+            sound, told = self.by_the_tool(12, 5, "60\nRESULT: 60"), self.by_the_tool(30, 3)
+            self.mind.report(told["id"], False, "90")
+            after = self.mind.view(sound["id"])
+        self.assertEqual((after["status"], after["answer"]), ("delivered", "60"))
+        self.assertNotIn("tool", [line["ground"] for line in after["basis"]["lines"]])
+
+    def test_a_person_who_knows_ends_the_doubt(self):
+        self.solve(self.WRONG)
+        wrong, told = self.by_the_tool(21, 3), self.by_the_tool(30, 3)
+        self.speak(understand=meant(), opinion=lambda told, stop: stop.wait(20) and "RESULT: unknown", answer=lambda told, stop: stop.wait(20) and "RESULT: unknown")
+        self.mind.report(told["id"], False, "90")
+        self.mind.report(wrong["id"], False, "63")
+        after = self.mind.view(wrong["id"])
+        self.assertEqual((after["status"], after["outcome"]["answer"]), ("refuted", "63"))
 
 
 class Checking(Talk):

@@ -141,7 +141,7 @@ class NewWords(Office):
             rng, (*known, new) = random.Random(1), worth
             rows = list(dict.fromkeys((say.format(n, w), str(n * worth[w])) for n, w in ((rng.randint(2, 30), rng.choice(known)) for _ in range(24))))[:17]
             first = self.ask(*rows[0][:1], rows[1:])
-            self.rounds(lambda: self.mind.view(first["id"])["status"] == "delivered")          # a shorter rule may have come up meanwhile
+            self.rounds(lambda: self.mind.view(first["id"])["status"] == "delivered", 600, 60)          # a shorter rule may have come up meanwhile, and a busy machine takes longer over it
             first = self.mind.view(first["id"])
             self.assertEqual((first["answer"], first["verified"]), (rows[0][1], True), first["note"])
             third = self.ask(say.format(7, new))

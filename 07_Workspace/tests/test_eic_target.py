@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bridge.eic import program as P, projects as J, target as G  # noqa: E402
+from bridge.eic import courses as K, program as P, projects as J, target as G  # noqa: E402
 from tests import test_eic_projects as works  # noqa: E402
 from tests import test_eic_thinking as base  # noqa: E402
 
@@ -189,6 +189,65 @@ class Treating(base.Talk):
         self.mind.ask(f"{works.BRIEF} This one is another spring.", wait=110, files=(("spring.csv", works.ROWS.encode()),))
         self.assertIn(lesson["text"], self.told("write")[before])
 
+    WARD = "The data directory holds measurements of 24 springs. Find for each of them how stiff it is and where it rests.\n\nHand over `found.csv` with the columns `spring`, `k`, `rest`, one row per spring."
+    SPRINGS = "spring,x,force\n" + "\n".join(f"s{i},{x},{round((2 + i % 7 / 7) * (x - (i > 11)), 6)}" for i in range(24) for x in range(2, 8)) + "\n"
+    ONE = """```python
+import pandas as pd
+
+def main():
+    t = pd.read_csv("data/springs.csv")
+    t["x"] = t.x - REST
+    k = (t.force * t.x).groupby(t.spring, sort=False).sum() / (t.x ** 2).groupby(t.spring, sort=False).sum()
+    pd.DataFrame({"spring": k.index, "k": k.values, "rest": REST}).to_csv("found.csv", index=False)
+
+if __name__ == "__main__":
+    main()
+```"""
+    EACH = """Measured is how far the forces lie from those that the results imply, for every spring.
+```python
+import pandas as pd
+
+def guess():
+    pd.DataFrame({"spring": pd.read_csv("data/springs.csv").spring.unique(), "k": 1.0, "rest": 0.0}).to_csv("found.csv", index=False)
+
+def measure():
+    t = pd.read_csv("data/springs.csv").merge(pd.read_csv("found.csv"), on="spring")
+    return list(((t.force - t.k * (t.x - t.rest)) ** 2).groupby(t.spring, sort=False).mean() ** 0.5)
+```"""
+
+    def test_every_case_keeps_the_best_result_it_has_had(self):
+        """One way gets the first half of the springs right and another one the other half. Together they get all of them right, and nobody has to write that."""
+        first, then = (self.ONE.replace("REST", rest) for rest in ("0.0", "1.0"))
+        self.speak(plan={**works.PLANNED, "deliver": [{"file": "found.csv", "holds": "stiffness and rest of every spring", "names": ["spring", "k", "rest"], "rows": ""}]}, measure=self.EACH, how="Every spring is held to rest at the same place.",
+                   write=lambda told, stop=None: "FINISHED" if "\nIt printed:\n" in told else then if "Somebody has already done this work" in told else first)
+        view = self.mind.ask(self.WARD, wait=110, files=(("springs.csv", self.SPRINGS.encode()),))
+        self.assertEqual(view["status"], "delivered")
+        found = [x.split(",") for x in self.mind.thinking.piece(view["id"], "found.csv").read_text().split()[1:]]
+        self.assertEqual([(s, round(float(k), 5), float(rest)) for s, k, rest in found], [(f"s{i}", round(2 + i % 7 / 7, 5), float(i > 11)) for i in range(24)])
+        made = [f["body"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"]
+        self.assertEqual([(bool(b.get("plain")), len(b.get("of") or ()), len(b["each"]) if b.get("each") else 0) for b in made], [(True, 0, 0), (False, 0, 24), (False, 0, 24), (False, 2, 24)])
+        self.assertLess(made[3]["reading"], 1e-6)
+        told = next(t for t in self.told("write") if "Somebody has already done this work" in t)
+        for part in ("in this way: Every spring is held to rest at the same place.", "12 have responded", "12 have not: ", "This goes with not having responded, worked out from the data of all cases:\n- the mean of force in springs.csv", "Every case keeps the better of its results, so yours count where those have not responded."):
+            self.assertIn(part, told)
+        self.assertIn("2 ways of doing it, and every case keeps the result that fits its data best.", self.mind.state.find("insight")[0]["text"])
+        self.assertIn("way_2", self.mind.thinking.piece(view["id"], "analysis.py").read_text())
+
+    def test_a_change_that_helps_some_cases_and_harms_others_is_not_lost(self):
+        """Taken back as a whole, it would have cost the twelve springs that it had got right."""
+        first, then = (self.ONE.replace("REST", rest) for rest in ("0.0", "1.0"))
+        self.speak(plan={**works.PLANNED, "deliver": [{"file": "found.csv", "holds": "stiffness and rest of every spring", "names": ["spring", "k", "rest"], "rows": ""}]}, measure=self.EACH, how="Every spring is held to rest at the same place.",
+                   write=works.writer(first, f"They all rest at one.\n{then}"))
+        view = self.mind.ask(self.WARD, wait=110, files=(("springs.csv", self.SPRINGS.encode()),))
+        found = [x.split(",") for x in self.mind.thinking.piece(view["id"], "found.csv").read_text().split()[1:]]
+        self.assertEqual([float(rest) for *_, rest in found], [float(i > 11) for i in range(24)])
+        made = [f for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"]
+        self.assertEqual([(f["status"], len(f["body"].get("of") or ())) for f in made], [("found", 0), ("found", 0), ("worse", 0), ("found", 2)])
+        heard = self.told("write")[-1]
+        for part in ("so the program from before is put back. It has helped 12 cases: 12, 13, 14, 15, 16, 17, 18, 19 and others. It has harmed 12: 0, 1, 2,", "Every case keeps the better of its two results, and so nothing is lost: together they read"):
+            self.assertIn(part, heard)
+        self.assertEqual({k: x[:2] for k, x in self.mind.state.memo("what helps").items()}, {K.CHANGE: [1, K.MOST]})          # and what such a change has brought is known the next time
+
     def test_a_line_that_cannot_be_read_is_mended_without_writing_the_program_again(self):
         line = 'print("stiffness", k)'
         self.speak(write=works.writer(RIGHT.replace(line, line[:-1])), stitch=f"```python\n{line}\n```")
@@ -217,7 +276,9 @@ class Treating(base.Talk):
         self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 2.0))
         self.assertEqual(view["basis"]["doubts"][0], "Nothing that I tried was better than the plainest way that came to mind, so the files come from that one.")
         self.assertLess(view["confidence"], 0.2)
-        self.assertTrue(all("force=2.0 * seen.x" in t and "Do better than that." in t for t in self.told("write")))
+        heard = self.told("write")
+        self.assertTrue(any("force=2.0 * seen.x" in t and "Do better than that." in t for t in heard))          # whoever works to an order is shown it, and whoever works without direction is left alone
+        self.assertNotIn("Do better than that.", heard[0])
         self.assertIn("guess()", self.mind.thinking.piece(view["id"], "analysis.py").read_text())
 
     def test_work_with_given_formulas_is_taken_apart_if_the_first_program_does_not_get_it_right(self):
@@ -257,6 +318,16 @@ class Treating(base.Talk):
         self.assertEqual(self.stiffness(view), 2.5)
         self.assertTrue(any("so that version is put back" in t for t in self.told("write")))
 
+    def test_a_change_that_reaches_nothing_is_called_that_and_the_blocked_way_is_shown(self):
+        """A drug that does nothing at all has not reached the patient. In one real run three programs in a row threw away every result they had found, and nobody was told."""
+        blocked = lambda steps: works.program(k="2.0", extra=f"for step in range({steps}):\n        found = step % 3\n        if found < 10:\n            continue\n        k = 2.5\n        print(step)")
+        self.speak(write=works.writer(blocked(30), blocked(60), RIGHT))
+        view = self.work()
+        self.assertEqual(self.stiffness(view), 2.5)
+        first, second = [t for t in self.told("write") if "Somebody else measures the results" in t][:2]
+        self.assertRegex(first, r"Line \d+, `if found < 10:`, was true every time \(30 times; found was between 0 and 2\)\. So lines \d+ to \d+ never ran: `k = 2\.5` and what follows\.")
+        self.assertIn("nothing of what you changed reaches the results", second.split("Somebody else measures the results")[-1])
+
     def test_who_wants_to_stop_early_is_asked_for_one_more_change(self):
         self.speak(write=works.writer(works.program(k="2.0", extra="spare = 3"), titrate=RIGHT))
         view = self.work()
@@ -294,7 +365,7 @@ class Treating(base.Talk):
         self.assertIn("no file of results", G.blind(0.3, {}))
 
     def test_a_second_way_is_tried_and_the_better_reading_wins(self):
-        self.speak(how="Set by hand.", write=lambda told, stop=None: (f"Fitted by least squares.\n{RIGHT}" if "Do it by another method" in told else HALF) if not any(x in told for x in works.TURNS.values()) else "FINISHED")
+        self.speak(how=lambda told: "Fitted by least squares." if "t.force * t.x" in told else "Set by hand.", write=lambda told, stop=None: (RIGHT if "Do it by another method" in told else HALF) if not any(x in told for x in works.TURNS.values()) else "FINISHED")
         view = self.work()
         self.assertEqual(self.stiffness(view), 2.5)
         other = next(t for t in self.told("write") if "Do it by another method" in t)
