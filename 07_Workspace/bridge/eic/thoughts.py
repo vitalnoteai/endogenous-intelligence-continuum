@@ -7,6 +7,7 @@ import ast
 import json
 import re
 from datetime import date
+from itertools import zip_longest
 from textwrap import dedent, indent
 
 from . import model as M, program as P, sources as Q
@@ -661,7 +662,8 @@ def look_up(model, request, meaning, what, places, stop):
                 what = " ".join(query.split()[:max(2, len(query.split()) // 2)])
             continue
         first = len(passages) + 1
-        passages += fresh[:3 if len(here) == 1 else 4]
+        turns = [[p for p in fresh if p["place"] == place] for place in here]
+        passages += [p for row in zip_longest(*turns) for p in row if p][:3 if len(here) == 1 else 4]            # every place has its say before one speaks twice
         new = "\n".join(tag("source", f"{p['title']} ({p['date']})\n{p['text']}", number=i) for i, p in enumerate(passages[first - 1:], first))
         if dialogue is None:
             dialogue = talk(request, READ_FOR_WORK if work else READ, new, f"To find out: {what}")

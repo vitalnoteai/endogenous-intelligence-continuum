@@ -2060,7 +2060,7 @@ class Projects:
             names = [d["file"] for d in out["deliver"]]
             self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], one=False, follows=False)
             self.state.amend("request", rid, "need", result=f"{len(names)} files and an account of what was found" if names else "an account of what was found", format=None, deliver=out["deliver"], rules=out["rules"],
-                             steps=[{"how": "look up", "what": x, "turn": 0} for x in out["look"] if x.strip() and self.thinking.places("look up") and self.helpful()], turn=0, measurable=False)
+                             steps=[{"how": how, "what": x, "turn": 0} for how in ["look up papers" if self.thinking.places("look up papers") else "look up"] for x in out["look"] if x.strip() and self.thinking.places(how) and self.helpful()], turn=0, measurable=False)
             self.state.set("request", rid, truth={**(self.mind._request(rid)["truth"] or {}), "still unknown": out["unknown"]}, change={"missing": " ".join(out["unknown"]) or "The work has to be done."},
                            success={"criteria": [*(f"{d['file']}: {d['holds']}" if d["holds"] else d["file"] for d in out["deliver"]), *out["rules"]] or ["It answers what was asked, and it is right."],
                                     "judged by": ["whether the program runs and every file is there in the form that was asked for", "two people writing each function apart from each other, and whether both give the same on your data", "a reader who did not write the program", "your report of what was right"]})

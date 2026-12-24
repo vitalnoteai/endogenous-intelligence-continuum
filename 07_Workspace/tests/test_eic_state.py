@@ -87,12 +87,14 @@ class Shared(unittest.TestCase):
 
 class Source(unittest.TestCase):
     def test_no_name_is_defined_twice(self):
-        """A second function of the same name silently replaces the first, and nothing else complains."""
+        """A second function or text of the same name silently replaces the first, and nothing else complains."""
         root, twice = Path(__file__).resolve().parents[1], []
         for path in (p for folder in ("bridge", "translator", "evaluation", "tests") for p in (root / folder).rglob("*.py")):
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for scope in [tree] + [n for n in ast.walk(tree) if isinstance(n, (ast.ClassDef, ast.FunctionDef))]:
                 names = [n.name for n in scope.body if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and not any(isinstance(d, ast.Attribute) for d in n.decorator_list)]
+                if scope is tree:
+                    names += [t.id for n in scope.body if isinstance(n, ast.Assign) for at in n.targets for t in ast.walk(at) if isinstance(t, ast.Name) and isinstance(t.ctx, ast.Store) and not any(isinstance(x, ast.Name) and x.id == t.id for x in ast.walk(n.value))]
                 twice += [f"{path.relative_to(root)}: {n}" for n in set(names) if names.count(n) > 1]
         self.assertEqual(twice, [])
 

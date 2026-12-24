@@ -8,6 +8,7 @@ from unittest.mock import patch
 import httpx
 
 from bridge.eic import model as M, sources as Q, thoughts as T
+from bridge.eic.thinking import WAYS, Thinking
 
 try:
     from libzim.writer import Creator, Hint, Item, StringProvider
@@ -53,6 +54,33 @@ class Discretion(unittest.TestCase):
 
 class Reach(unittest.TestCase):
     """The books on this machine come first, and the world outside is asked for what they do not hold."""
+
+    def test_every_source_there_is_can_be_reached(self):
+        """A search that was written and never connected helps nobody, and nothing else complains about it."""
+        with patch.object(Q, "shelf", lambda: [("a book", None)]), patch.dict(os.environ, {"EIC_LOOKUP": ""}):
+            reached = {place for how in WAYS if how.startswith("look up") for place in Thinking.places(how)}
+        self.assertEqual((reached, set(Q.PLACES)), (set(Q.SEARCH), set(Q.SEARCH)))
+
+    def test_every_place_has_its_say_before_one_speaks_twice(self):
+        def look(place, query, wanted="", most=3):
+            return [{"title": f"{place} {i}", "url": f"https://example.org/{place}{i}", "date": "2026", "text": f"Page {i} of {place}.", "place": place} for i in (1, 2, 3)]
+
+        class Voice:
+            def say(self, dialogue, *a, **k):
+                self.heard = getattr(self, "heard", None) or dialogue[-1]["content"]
+                return {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        voice = Voice()
+        with patch.object(Q, "look", look):
+            T.look_up(voice, {"text": "Lay one cloud onto the other.", "need": {}, "meaning": {}, "files": [("a.npy", "numbers", [])]}, {"asks": "the movement"}, "closest points", ["library", "scientific papers"], __import__("threading").Event())
+        self.assertEqual([n for n in ("library 1", "scientific papers 1", "library 2", "scientific papers 2", "library 3", "scientific papers 3") if n in voice.heard], ["library 1", "scientific papers 1", "library 2", "scientific papers 2"])
+
+    def test_a_place_gets_the_rest_it_asks_for(self):
+        waits = []
+        with patch.object(Q.httpx, "get", lambda url, **k: httpx.Response(200, request=httpx.Request("GET", url))), patch.object(Q, "sleep", waits.append), patch.dict(Q._last, clear=True):
+            for url in ("https://export.arxiv.org/api/query", "https://export.arxiv.org/api/query", "https://en.example.org/a", "https://en.example.org/b"):
+                Q.get(url)
+        for wait, right in zip(waits, (0.0, 3.0, 0.0, 0.35), strict=True):
+            self.assertAlmostEqual(wait, right, delta=0.05)
 
     def search(self, held, outside, replies, text="What was the crater called before?", **more):
         self.asked = []

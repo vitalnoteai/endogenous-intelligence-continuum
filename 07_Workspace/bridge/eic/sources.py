@@ -29,6 +29,7 @@ PLACES = {
     "library": "the encyclopedia kept on this machine",
 }
 _last, _closed, _lock = {}, {}, Lock()
+PACE = {"export.arxiv.org": 3.0}     # seconds between two questions, where a place asks for more than the usual third of one
 REST = 600.0                        # seconds in which a place that has had enough of our questions is left alone, unless it names a longer time
 
 
@@ -42,7 +43,7 @@ def get(url, **params):
     with _lock:
         if _closed.get(host, 0.0) > monotonic():
             raise Unreachable(f"{host} wants to be left alone for a while")
-        ready = max(monotonic(), _last.get(host, 0.0) + 0.35)
+        ready = max(monotonic(), _last.get(host, -9.0) + PACE.get(host, 0.35))
         _last[host] = ready
     sleep(max(0.0, ready - monotonic()))
     try:
@@ -336,7 +337,7 @@ def weigh(pages, wanted, stated=False):
 def places():
     """Where EIC may look things up now."""
     allowed, own = os.environ.get("EIC_LOOKUP", "").strip().lower(), ["library"] if shelf() else []
-    return [] if allowed == "none" else own if allowed == "library" else [*own, "encyclopedia", "medical literature"]
+    return [] if allowed == "none" else own if allowed == "library" else [*own, "encyclopedia", "medical literature", "scientific papers"]
 
 
 SEARCH = {"library": library, "encyclopedia": encyclopedia, "medical literature": medical, "scientific papers": papers}
