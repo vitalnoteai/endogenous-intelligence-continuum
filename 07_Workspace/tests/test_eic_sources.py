@@ -83,6 +83,19 @@ class Reach(unittest.TestCase):
         self.search(self.AUTHOR, [], [{"search": "Node.js streams"}], text)
         self.assertIn(("library", "Node.js streams"), self.asked)
 
+    def test_a_method_may_be_drawn_from_several_sources(self):
+        """Nobody describes it in one place. What the sources leave out is still not taken from the voice."""
+        pages = [("Closest points", "The iterative closest point algorithm matches every point with its nearest neighbour and repeats this until nothing moves.\nIt was described in 1992 by two groups."),
+                 ("Procrustes problem", "The rotation that fits best follows from the singular value decomposition of the covariance matrix.\nThe name comes from a robber in a Greek myth.")]
+        said = {"found": True, "source": 1, "answer": "Match, rotate and repeat", "finding": "Match every point with its nearest neighbour, take the rotation from the singular value decomposition of the covariance matrix, and repeat until nothing moves."}
+        out = self.search(pages, [], [said], "Move the first cloud onto the second one.", files=[("a.npy", "numbers", [])])
+        self.assertEqual(([x["title"] for x in out["sources"]], out["bare"]), (["Closest points", "Procrustes problem"], None))
+        self.assertEqual({q["words"][:14] for q in out["quotes"]}, {"The iterative ", "The rotation t"})
+        self.assertEqual(self.asked, [("library", "Vonnegut crater")])
+        self.assertFalse(self.search(pages, [], [said], "Which rotation fits best?")["found"])            # a question has one right answer, and one source gives it
+        made_up = {**said, "finding": "Match neighbours with a neural network that was trained on a million scanned rooms, and refine by gradient descent over six angles."}
+        self.assertFalse(self.search(pages, [], [made_up], "Move the first cloud onto the second one.", files=[("a.npy", "numbers", [])])["found"])
+
     def test_what_the_library_holds_is_not_asked_outside(self):
         out = self.search(self.CRATER, self.AUTHOR, [{**self.FOUND, "source": 1}])
         self.assertEqual((out["found"], self.asked), (True, [("library", "Vonnegut crater")]))
@@ -230,12 +243,48 @@ class Speaking(unittest.TestCase):
         with patch.dict(os.environ, {"EIC_MODEL_URL": "none"}):
             self.assertIsNone(M.found())
 
+    def test_an_empty_reply_is_asked_for_once_more_and_what_it_held_likely_is_kept(self):
+        """An empty reply had thrown away a whole piece of work."""
+        import json
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        asked = []
+        REPLIES = [[{"delta": {"reasoning_content": "That is it."}}], [{"delta": {"content": "Here it is."}}],
+                   [{"delta": {"content": x}, "logprobs": {"content": [{"token": x, "logprob": at}]}} for x, at in (('{"right": "', 0.0), ("yes", -0.5), ('"}', 0.0))], []]
+
+        class Server(BaseHTTPRequestHandler):
+            def do_POST(self):
+                asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                for choice in REPLIES[min(len(asked), len(REPLIES)) - 1]:
+                    self.wfile.write(f"data: {json.dumps({'choices': [choice]})}\n\n".encode())
+                self.wfile.write(b"data: [DONE]\n\n")
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        model = M.Model(f"http://127.0.0.1:{server.server_port}/v1")
+        self.assertEqual(model.say("Say where it is.", think=50), "Here it is.")
+        self.assertEqual([x["chat_template_kwargs"]["enable_thinking"] for x in asked], [True, False])
+        shape = {"type": "object", "properties": {"right": {"type": "string"}}, "required": ["right"]}
+        reply = model.say("Is it right?", shape, odds=("right",))
+        self.assertEqual((reply["right"], round(reply["odds"]["right"], 2)), ("yes", 0.61))
+        with self.assertRaises(M.Silent):
+            model.say("Say something.")
+        self.assertEqual(len(asked), 4)             # without any thought before it, nothing is gained by asking again
+
     def test_words_arrive_and_can_be_cut_off(self):
         import json
         import threading
         import time
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
         asked = []
+        CODE = [*({"reasoning_content": x} for x in ("I could write\n```", "python\nx = 1\n", "```\n", "but no.")), "```python\ny = 2", "\n`", "``\n", *["and on "] * 400]
 
         class Server(BaseHTTPRequestHandler):
             def do_POST(self):
@@ -244,8 +293,8 @@ class Speaking(unittest.TestCase):
                 self.send_header("Content-Type", "text/event-stream")
                 self.end_headers()
                 try:
-                    for word in ["Hello", " world"] if len(asked) == 1 else ["on and on "] * 400:
-                        self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {'content': word}}]})}\n\n".encode())
+                    for word in ["Hello", " world"] if len(asked) == 1 else CODE if len(asked) == 2 else ["on and on "] * 400:
+                        self.wfile.write(f"data: {json.dumps({'choices': [{'delta': word if isinstance(word, dict) else {'content': word}}]})}\n\n".encode())
                         self.wfile.flush()
                         time.sleep(0.01)
                     self.wfile.write(b"data: [DONE]\n\n")
@@ -261,6 +310,9 @@ class Speaking(unittest.TestCase):
         model = M.Model(f"http://127.0.0.1:{server.server_port}/v1")
         self.assertEqual(model.say("Say hello.", think=50), "Hello world")
         self.assertEqual((asked[0]["reasoning_budget_tokens"], asked[0]["chat_template_kwargs"]), (50, {"enable_thinking": True}))
+        began = time.monotonic()
+        self.assertEqual(model.say("Write a program.", think=50, until="\n```\n"), "```python\ny = 2")        # what it noted down while it was thinking has not ended the reply
+        self.assertEqual((time.monotonic() - began < 2, "stop" in asked[1], model.spent["written"]), (True, False, 9))
         stop, began = threading.Event(), time.monotonic()
         threading.Timer(0.2, stop.set).start()
         with self.assertRaises(M.Cut):

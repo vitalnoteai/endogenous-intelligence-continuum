@@ -74,6 +74,14 @@ answer: the bare answer to the request in at most ten words, if there is one rig
 search: if something is still missing, the words for the next search: two to six words, names first, for example a name you have just found. Else ""
 """
 
+READ_FOR_WORK = """Your part: read the sources and take from them what somebody needs to know who does this work: how such a thing is done, step by step, the equations as they stand there, usual values with their units, and what easily goes wrong. The files of the request are at hand for that person, so do not look for them. Reply in JSON:
+found: true if the sources say something that helps with it
+finding: what they say about it, in at most sixty words, with the exact names, equations and numbers. "" if nothing
+source: the number of the source that says most of it, 0 if none does
+answer: ""
+search: if something is still missing, the words for the next search: two to six words, the name of the method or law first. Else ""
+"""
+
 TESTS = """Your part: write a Python function `faults(text)` that tests a finished answer to this request. Do not answer the request. The function returns a list of short sentences: one for every wish about the form that the text does not fulfil, saying what it has and what it should have. [] if all is well.
 Test only wishes that the request really states and that a program can decide: numbers of words, sentences, paragraphs or parts, words to use or to avoid and how often, capital letters, how it begins or ends, a fixed format such as JSON, titles, marks. Leave out everything that needs judgement. Be generous about spaces, and count words by splitting at spaces.
 Never copy words of the request into the function: the variable `request` holds its full text, so take from it what has to be repeated or counted, for example the part before a certain sentence. At most 25 lines. Available: the standard library for computing. Reply with the function only, in one ```python block.
@@ -230,6 +238,17 @@ def code_in(text):
     return max(found, key=len) if found else re.sub(r"^```(?:python|py)?|```$", "", text.strip()).strip()
 
 
+PATCH = """This program stopped in one place:
+```python
+{part}
+```
+It says: {error}
+It stands here:
+```python
+{around}
+```
+If the slip is in this place itself, such as a wrong name, a wrong form or a careless printed line, reply with only this place as it has to be, in one ```python block. If the cause lies further up, reply with ELSEWHERE."""
+
 STITCH = """Python cannot read this part of a program:
 ```python
 {part}
@@ -309,6 +328,30 @@ def stitched(model, source, stop, most=5):
                 if failed > 2:
                     return source
     return source
+
+
+def patched(model, source, error, stop, most=8):
+    """A program that stopped in one statement, with only that statement written again: (program, what it was, what it is now), or None if the cause lies elsewhere or this does not lead to a program."""
+    at = re.search(r"\(line (\d+)", error or "")
+    try:
+        tree, line = ast.parse(source), int(at[1]) if at else 0
+    except (SyntaxError, ValueError):
+        return None
+    here = [n for n in ast.walk(tree) if isinstance(n, ast.stmt) and not hasattr(n, "body") and n.lineno <= line <= n.end_lineno]
+    if not here or here[-1].end_lineno - here[-1].lineno >= most:
+        return None
+    lines, first, last = source.split("\n"), here[-1].lineno, here[-1].end_lineno
+    was = "\n".join(lines[first - 1:last])
+    reply = model.say([{"role": "user", "content": PATCH.format(part=dedent(was), error=error[:400], around="\n".join(lines[max(0, first - 12):last + 3]))}], None, 500, 0.1, stop)
+    new = dedent(code_in(reply)).strip("\n")
+    if "```" not in reply or not new.strip() or len(new.split("\n")) > last - first + 4 or new == dedent(was):
+        return None
+    tried = "\n".join([*lines[:first - 1], indent(new, was[:len(was) - len(was.lstrip())]), *lines[last:]])
+    try:
+        ast.parse(tried)
+    except (SyntaxError, ValueError):
+        return None
+    return tried, dedent(was), new
 
 
 PROGRAMS = r"```.*?(?:```|\Z)|<function-call>.*?(?:</function-call>|\Z)"      # where a reply holds a program and not words
@@ -628,8 +671,9 @@ def look_up(model, request, meaning, what, places, stop):
     The books on this machine come first. The encyclopedia outside is asked for what they do not hold."""
     passages, tried, silent, told, dialogue, quotes, asked, shut = [], [], [], {}, None, [], set(), set()
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
-    named = lambda w: bool(request.get("files")) and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
-    form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
+    named = lambda w: work and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
+    work = bool(request.get("files"))
+    form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 600 if work else 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
     for turn in range(5):
         query = Q.keys(Q.discreet(" ".join(w for w in what.split() if not named(w))))
         open_ = [p for p in places if (p, query.lower()) not in asked and p not in shut]
@@ -655,11 +699,13 @@ def look_up(model, request, meaning, what, places, stop):
         passages += fresh[:3 if len(here) == 1 else 4]
         new = "\n".join(tag("source", f"{p['title']} ({p['date']})\n{p['text']}", number=i) for i, p in enumerate(passages[first - 1:], first))
         if dialogue is None:
-            dialogue = talk(request, READ, new, f"To find out: {what}")
+            dialogue = talk(request, READ_FOR_WORK if work else READ, new, f"To find out: {what}")
         else:
             dialogue += [{"role": "assistant", "content": json.dumps(told, ensure_ascii=False)}, {"role": "user", "content": f"{new}\n\nMore sources, found with the words: {query}. Reply again in the same JSON form, using all sources so far."}]
         told = model.say(dialogue, form, 300, 0.1, stop)
         quotes = Q.carrying(told["finding"], (told["answer"] or "").strip(), passages, told["source"] - 1) if told["found"] else []
+        if not quotes and told["found"] and work:           # how a piece of work is done stands in several places
+            quotes, told = Q.gathered(told["finding"], passages), {**told, "answer": ""}
         if quotes:
             break
         what = told["search"] or what

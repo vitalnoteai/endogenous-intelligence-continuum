@@ -385,6 +385,19 @@ def carrying(finding, answer, passages, named=-1):
     return []
 
 
+def gathered(finding, passages, most=4):
+    """The same for a finding that was drawn from several sources, as a method is that nobody describes in one place: the sentences that carry it between them, or [] if they leave out more than half of it."""
+    wanted, open_, out = set(tokens(keys(finding, 60))), set(tokens(keys(finding, 60))), []
+    said = [(i, s, set(tokens(s)) & wanted) for i, p in enumerate(passages) for s in sentences(p["text"])]
+    while said and len(out) < most:
+        i, s, words = max(said, key=lambda x: (len(x[2] & open_), -len(x[1])))
+        if len(words & open_) < 3:
+            break
+        out.append((i, s[:400]))
+        open_ -= words
+    return out if wanted and len(open_) <= len(wanted) / 2 else []
+
+
 def plain(text):
     return " ".join(tokens(text))
 

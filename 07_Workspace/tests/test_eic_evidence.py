@@ -823,9 +823,9 @@ class Weak(ByHand):
     def test_the_order_of_the_reports_does_not_decide_whether_a_rule_stays(self):
         """Four bad reports come first in one case and last in the other. What is known in the end is the same."""
         ends = []
-        for order in (1, -1):
+        for order, more in ((1, 3), (-1, 6)):       # other requests the second time, since one whose right answer has been told is answered from memory and says nothing about the rule
             kid, c = self.method(self.RULE, self.shown(self.weigh, 14), passed=2, tested=2, bits=40)
-            reports = [(SAY(a, a + 3), False, "4" if 2 * a + 3 > 30 else "7") for a in (5, 9, 21, 26)] + [(SAY(a, a + 4), True, None) for a in range(7, 23)]
+            reports = [(SAY(a, a + more), False, "4" if 2 * a + more > 30 else "7") for a in (5, 9, 21, 26)] + [(SAY(a, a + more + 1), True, None) for a in range(7, 23)]
             for report in reports[::order]:
                 self.told(kid, *report)
             now = self.state.get("capability", c)

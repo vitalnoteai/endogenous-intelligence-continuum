@@ -516,6 +516,17 @@ class Experience:
             self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over",
                            body={"kind": request["kind"], "wrong": request["answer"] or "(There was no answer in the time the person allowed.)", "right": answer, "how": basis.get("method"), "remark": remark})
 
+    def measured(self, request, ways, gains):
+        """What a piece of work has shown by its own measure. Nobody has to say how it went for that, so it is there for the next one at once. ways: [(method, reading)], the best first. gains: [(what was changed, the reading before, the reading after)]."""
+        said, short = [], lambda text: T.brief(text.strip(), 400)
+        if len(ways) > 1 and ways[0][1] < 0.8 * ways[1][1]:
+            said.append(f"This way got to {ways[0][1]:.2g}: {short(ways[0][0])}\nThis one only got to {ways[1][1]:.2g}: {short(ways[1][0])}")
+        said += [f"It fell from {before:.2g} to {after:.2g} with this change: {short(what)}" for what, before, after in sorted(gains, key=lambda g: g[2] / g[1])[:2]]
+        if said:
+            meaning = request["meaning"] or {}
+            self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text="\n".join([f"While I did this work, I measured the results: {T.brief(meaning.get('asks') or request['text'], 200)} 0 would have been perfect, and 1 is a plain guess.", *said]),
+                           status="unproved", body={"kind": request["kind"], "how": "measured while the work was done"})
+
     def steady(self, sure):
         """A certainty put right by the running difference between what EIC said and what turned out, as a reflex holds blood pressure at its set point."""
         if not 0.0 < sure < 1.0:

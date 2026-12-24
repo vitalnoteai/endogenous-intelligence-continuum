@@ -23,6 +23,10 @@ class Silent(RuntimeError):
     """The model cannot be reached or gave no usable reply."""
 
 
+class Empty(Silent):
+    """It has thought, and then said nothing."""
+
+
 class Cut(RuntimeError):
     """What was being said is no longer needed."""
 
@@ -79,8 +83,6 @@ class Model:
             body["model"] = self.name
         if seed is not None:
             body["seed"] = seed
-        if until:
-            body["stop"] = [until]
         if self.local:
             body["chat_template_kwargs"] = {"enable_thinking": bool(think)}
             if think:
@@ -90,7 +92,13 @@ class Model:
         if odds:
             body.update(logprobs=True, top_logprobs=1)
         pieces = []
-        text = self._stream(body, stop or Event(), seconds, pieces, soon)
+        try:
+            text = self._stream(body, stop or Event(), seconds, pieces, soon, until)
+        except Empty:                       # it has thought and then said nothing: it is asked once more, and answers at once
+            if not think or not self.local:
+                raise
+            body["chat_template_kwargs"] = {"enable_thinking": False}
+            text = self._stream(body, stop or Event(), seconds, pieces, soon, until)
         if shape:
             reply = loads(text)
         else:
@@ -98,7 +106,7 @@ class Model:
             reply.cut, reply.aimless = text.cut, text.aimless
         return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds else reply
 
-    def _stream(self, body, stop, seconds, pieces, soon=None):
+    def _stream(self, body, stop, seconds, pieces, soon=None, until=None):
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
@@ -131,6 +139,9 @@ class Model:
                         parts.append((choice.get("delta") or {}).get("content") or "")
                         last = monotonic()
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
+                    if until and until in "".join(parts[-40:]):         # looked for here and not by the server, which would also find it in what the model writes down for itself while it thinks
+                        why = "stop"
+                        break
         except (httpx.HTTPError, json.JSONDecodeError) as error:
             raise Silent(f"The model could not be reached: {type(error).__name__}") from None
         finally:
@@ -138,12 +149,12 @@ class Model:
             with self.lock:
                 self.spent["calls"] += 1
                 self.spent["read"] += usage.get("prompt_tokens") or 0
-                self.spent["written"] += usage.get("completion_tokens") or 0
+                self.spent["written"] += usage.get("completion_tokens") or len(parts)       # whoever breaks off gets no account of it, and there is about one word part in each message
                 self.spent["seconds"] += monotonic() - began
-        text = Said("".join(parts))
+        text = Said("".join(parts).split(until)[0] if until else "".join(parts))
         text.cut, text.aimless = why in ("length", "aimless"), why == "aimless"
         if not text.strip():
-            raise Silent("The model gave an empty reply.")
+            raise Empty("The model gave an empty reply.")
         return text
 
     def about(self):

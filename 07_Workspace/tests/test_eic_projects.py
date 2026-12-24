@@ -18,7 +18,7 @@ from threading import Event
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE})
+base.PARTS.update({"sources": T.READ_FOR_WORK, "plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE})
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
 PLANNED = {"asks": "Find the stiffness of a spring", "purpose": "to describe the spring", "work": "fit a law", "deliver": [{"file": "fit.csv", "holds": "the fitted forces", "names": ["x", "force"], "rows": "data/spring.csv"}, {"file": "answer.json", "holds": "the stiffness", "names": ["stiffness"], "rows": ""}],
@@ -44,7 +44,7 @@ if __name__ == "__main__":
 ```'''
 
 
-TURNS = {"unreadable": "\nPython cannot read that program: ", "went": "\nIt printed:\n", "broken": "\nIt stopped: ", "undone": "\nNot yet. ", "once": "Look at this once more", "nothing": "There was no piece of the program", "better": "The program ran through. Somebody", "titrate": "\nThere is time left, and"}
+TURNS = {"unreadable": "\nPython cannot read that program: ", "went": "\nIt printed:\n", "control": "make a case for it whose right result you know", "tried": "\nThe trial printed:\n", "stopped": "\nThe trial stopped: ", "given up": "That trial is given up.", "anew": "\nNow write ", "broken": "\nIt stopped: ", "undone": "\nNot yet. ", "once": "Look at this once more", "nothing": "There was no piece of the program", "better": "The program ran through. Somebody", "titrate": "\nThere is time left, and"}
 
 
 def writer(*first, **says):
@@ -53,7 +53,7 @@ def writer(*first, **says):
         turn = max(TURNS, key=lambda k: told.rfind(TURNS[k])) if any(x in told for x in TURNS.values()) else "first"
         done = told.count(TURNS["went"])
         given = says.get(turn, "FINISHED" if turn != "first" else first[0])
-        if turn == "went" and "went" not in says and done < len(first):
+        if turn in ("went", "control") and turn not in says and done < len(first):
             given = first[done]
         return given(told, stop) if callable(given) else given
     reply.first = first[0]
@@ -833,9 +833,16 @@ class Works(base.Talk):
 
     def test_looking_things_up_is_left_out_once_it_has_mostly_brought_nothing(self):
         self.library(("Something else", "Nothing about it."))
-        self.speak(plan={**PLANNED, "look": ["Hooke's law", "linear regression"]}, read={"found": False, "finding": "", "source": 0, "answer": "", "search": ""})
+        self.speak(plan={**PLANNED, "look": ["Hooke's law", "linear regression"]}, sources={"found": False, "finding": "", "source": 0, "answer": "", "search": ""})
         tried = [len(self.trail(self.work(BRIEF + f" Spring number {i}."), "look up")) for i in range(4)]
         self.assertEqual((tried[0], tried[-1]), (2, 0))
+
+    def test_what_the_sources_say_about_the_method_reaches_whoever_writes_the_program(self):
+        self.library(("Hooke's law", "The force of a spring is proportional to its extension, and the factor between them is its stiffness."))
+        self.speak(plan={**PLANNED, "look": ["Hooke's law"]}, sources={"found": True, "finding": "The force is proportional to the extension, and the factor is the stiffness.", "source": 1, "answer": "", "search": ""})
+        view = self.work()
+        self.assertEqual([f["status"] for f in self.trail(view, "look up")], ["found"])
+        self.assertIn("“The force of a spring is proportional to its extension, and the factor between them is its stiffness.”", next(t for part, t, _ in self.voice.heard if part == "write"))
 
     def test_a_question_about_a_file_needs_no_file_in_return(self):
         self.speak(plan={**PLANNED, "deliver": []}, write=writer('```python\nimport pandas as pd\ndef main():\n    print("sum of forces", pd.read_csv("data/spring.csv").force.sum())\nmain()\n```'), report="The forces add up to 90.")

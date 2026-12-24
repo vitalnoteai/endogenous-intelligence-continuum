@@ -24,7 +24,7 @@ from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
 PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE,
-         "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
+         "stitch": T.STITCH[:42], "patch": T.PATCH[:34], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "explain": experience.EXPLAIN[:62]}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
 

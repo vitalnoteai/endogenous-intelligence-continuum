@@ -865,6 +865,8 @@ class Thinking:
         for f in self.trail(rid):
             body = f["body"] or {}
             line = {"how": f["way"], "what": f["what"], "status": f["status"], "result": body.get("bare") or (T.brief(f["answer"], 600) if f["answer"] is not None and f["way"] not in ("draft", "opinion") else None)}
+            if f["way"] == "version" and body.get("reading") is not None:
+                line["result"] = f"The measure reads {body['reading']:.3g}. 0 would be perfect, and 1 is what a plain guess gets."
             line.update({k: body[k] for k in ("program", "error", "quotes", "sources", "searched", "faults", "by", "type") if body.get(k)})
             out.append({k: v for k, v in line.items() if v is not None})
         return out
