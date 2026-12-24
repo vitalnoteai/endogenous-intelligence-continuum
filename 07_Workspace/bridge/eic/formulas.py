@@ -327,9 +327,12 @@ def passed(arguments, line):
 
 
 def instead(words, given):
-    """What a formula looks like with other names in it."""
-    held = {n: clean(ast.parse(x, mode="eval").body) for n, x in given.items()}
-    return written(Change(held=held).visit(Change(units=True).visit(clean(ast.parse(re.split(r"(?<![<>=!:])=(?!=)", words)[-1].strip().replace("^", "**"), mode="eval").body))))
+    """What a formula looks like with other names in it, or "" if it cannot be read."""
+    try:
+        held = {n: clean(ast.parse(x, mode="eval").body) for n, x in given.items()}
+        return written(Change(held=held).visit(Change(units=True).visit(clean(ast.parse(re.split(r"(?<![<>=!:])=(?!=)", words)[-1].strip().replace("^", "**"), mode="eval").body))))
+    except (SyntaxError, ValueError, Unclear):
+        return ""
 
 
 def rests(words):

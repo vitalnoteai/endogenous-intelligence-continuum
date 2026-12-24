@@ -11,6 +11,7 @@ import re
 import sys
 import time
 import unittest
+import unittest.mock
 from pathlib import Path
 from threading import Event
 
@@ -555,10 +556,10 @@ class Works(base.Talk):
     HELD = [["data/air.csv", "table with 9 rows and 6 columns:\n  t_air_K: from 280 to 290\n  vpd_Pa: from 1 to 8\n  slope: all 7\n  start: all 1\n  p_pa: all 9\n  uptake: from 1 to 9", []]]
     READ = {"1": "This is the relative humidity at the surface.", "2": "The conductance of the leaf."}
 
-    def names(self, *replies, has={}, needs={}, calls={}, leans={}, **goes):
-        """calls: what is put in for a name when its formula is called, once for each of the two times. leans: (what the model leans to for a name, how strongly)."""
+    def names(self, *replies, has={}, needs={}, calls={}, **goes):
+        """calls: what is put in for a name when its formula is called, once for each of the two times."""
         class Says:
-            heard, chosen, needed, weighed = [], {}, {}, {}
+            heard, chosen, needed = [], {}, {}
 
             def say(self, told, form, *a, **k):
                 if "1" in form["properties"]:
@@ -567,11 +568,6 @@ class Works(base.Talk):
                     function, arguments = re.search(r"def (\w+)\((.*)\):", told[0]["content"]).groups()
                     self.called = told[0]["content"]
                     return {"call": f"{function}({', '.join(f'{n}={calls.get(n, (n, n))[k['seed']]}' for n in arguments.split(', '))})"}
-                if k.get("odds"):                                   # how strongly it leans to one of the letters
-                    name = told[0]["content"].split("which of these is `")[1].split("`")[0]
-                    self.weighed[name] = told[0]["content"]
-                    to, chance = leans.get(name, ("in the files", 0.1))
-                    return {"which": next((x[0] for x in re.findall(r"(?m)^([A-Z]\. .*)$", told[0]["content"]) if to in x), "A"), "odds": {"which": chance}}
                 if list(form["properties"]) == ["which"]:           # a choice between what is really there
                     name = told[0]["content"].split("which of these is `")[1].split("`")[0]
                     self.chosen[name] = told[0]["content"]
@@ -590,8 +586,8 @@ class Works(base.Talk):
         return J.glossary(self.asked, {"text": self.TEXT, "need": {}, "files": self.HELD}, {"deliver": [], "rules": []}, None)
 
     def test_what_a_formula_is_called_with_says_what_its_names_stand_for(self):
-        """Whoever hands somebody the instruments shows what they take each name of the list for."""
-        out = self.names(calls={"T": ("t_air_K - 273.15",) * 2, "m": ("m", "row['slope']"), "h_s": ("max(1 - vpd_Pa / esat(t_air_K), 0.25)",) * 2, "vpd": ("vpd_Pa",) * 2, "A_mol": ("slope", "start"), "b0": ("0.01", "0.01"), "cs": ("cs", "p_pa")})
+        """Whoever hands somebody the instruments shows what they take each name of the list for. What has no name can be meant by its number or be written out."""
+        out = self.names(calls={"T": ("t_air_K - 273.15",) * 2, "m": ("m", "row['slope']"), "h_s": ("max(1 - vpd_Pa / esat(t_air_K), 0.25)", "result_1"), "vpd": ("vpd_Pa",) * 2, "A_mol": ("slope", "start"), "b0": ("0.01", "0.01"), "cs": ("cs", "p_pa")})
         self.assertEqual({n: (x["comes"], x["same"], x["what"]) for n, x in out.items() if n in ("T", "m", "cs", "h_s")}, {"T": ("files", "t_air_K", ""), "m": ("files", "slope", ""), "cs": ("files", "p_pa", ""), "h_s": ("formula", "none", "what `max(1-vpd/esat(T), 0.25)` gives")})
         self.assertIn("- m: which is slope\n", J.explained(out))
         self.assertNotIn("A_mol", out)              # it came out in two ways, and a number is nobody's name. What is said of them afterwards is a word here
@@ -600,15 +596,12 @@ class Works(base.Talk):
         self.assertIn("result_1, which is Take the relative humidity as `max(1-vpd/esat(T), 0.25)`", self.asked.called)
         self.assertIn("- Certain already: T is t_air_K; m is slope", self.asked.heard[0])
 
-    def test_what_the_model_leans_to_counts_if_it_is_sure_and_nobody_surer_has_it(self):
-        out = self.names(leans={"A_mol": ("slope", 0.6), "m": ("slope", 0.5), "b0": ("start", 0.4), "h_s": ("p_pa", 0.3)})
-        self.assertEqual({n: x["same"] for n, x in out.items() if n in ("A_mol", "m", "b0", "h_s")}, {"A_mol": "slope", "b0": "start"})
-        self.assertIn("In `gs=m*A_mol*h_s/cs*p+b0`, which of these is `m`? Reply in JSON: which: its letter.", self.asked.weighed["m"])
-
     def test_what_is_only_said_is_not_certain_unless_it_has_the_name_of_the_column(self):
         first = {"m": ("the slope of the line", "formula", "slope"), "b0": ("the first value", "formula", "start"), "A_mol": ("density of air", "formula", "p_pa"), "cs": ("surface pressure", "constant", "none")}
         out = self.names(first, {**first, "m": ("a slope", "files", "slope"), "A_mol": ("uptake of carbon", "formula", "h")})
-        self.assertEqual({n: (x["comes"], x["same"]) for n, x in out.items() if n in first}, {"m": ("files", "slope"), "b0": ("unclear", "none"), "A_mol": ("unclear", "none"), "cs": ("constant", "none")})
+        self.assertEqual({n: (x["comes"], x["same"]) for n, x in out.items() if n in first}, {"m": ("files", "slope"), "b0": ("unclear", "none"), "A_mol": ("unclear", "none"), "cs": ("unclear", "none")})
+        said = lambda *whats: [{"what": x, "comes": "constant", "same": "none"} for x in whats]
+        self.assertEqual([J.natural("cs", *said("surface pressure", "a constant")), J.natural("R", *said("gas", "gas")), J.natural("kB", *said("Boltzmann constant", "the constant of Boltzmann"))], [False, True, True])
         told = J.explained(out)
         self.assertIn("- m: the slope of the line, which is slope", told)
         self.assertIn("1. Take the relative humidity as `max(1-vpd/esat(T), 0.25)`\n2. p_pa\n3. h\n4. something else", self.asked.chosen["A_mol"])             # what is open becomes a choice between what is really there
@@ -627,6 +620,17 @@ class Works(base.Talk):
         found = lambda line: J.unlike(f"def f(row, t_air_K, uptake, x):\n    {line}\n    return x", {"names": out}, self.TEXT)[0]
         self.assertEqual([found(x) for x in ("T = t_air_K", "T = row['t_air_K']", "A_mol = uptake")], [[("T=t_air_K-273.15", "T = t_air_K")], [("T=t_air_K-273.15", "T = row['t_air_K']")], [("A_mol=uptake*1e-06", "A_mol = uptake")]])
         self.assertEqual([found(x) for x in ("T = t_air_K - 273.15", "T = x", "p = row['p_pa']", "A_mol = uptake / 1e6")], [[]] * 4)
+
+    def test_what_cancelling_the_units_settles_is_not_asked(self):
+        text = "Use the density `cf=p/(R*T)`, close with `cs=ca-1.37*rb*A_mol/cf*p` and take `V=V25*2.4**((Tc-25)/10)/(1+exp(710*(Tc+273.16)/(R*(Tc+273.16))))`."
+        held = [["data/air.csv", "table with 9 rows and 6 columns:\n  t_air_K: from 280 to 290\n  co2_pa: all 40\n  uptake: from 1 to 9\n  p_pa: all 9\n  rb_sm: all 1\n  V25: all 9", []]]
+        with unittest.mock.patch.multiple(type(self), TEXT=text, HELD=held):
+            out = self.names(calls={"T": ("t_air_K",) * 2, "Tc": ("t_air_K - 273.15", "t_air_K"), "ca": ("co2_pa",) * 2, "A_mol": ("uptake",) * 2, "p": ("p_pa",) * 2, "R": ("constants.R", "R")},
+                             has={"t_air_K": "K", "co2_pa": "Pa", "uptake": "umol CO2 m^-2 s^-1", "p_pa": "Pa", "rb_sm": "s m^-1"}, needs={"p": ("Pa",)})
+        self.assertEqual({n: x["turned"] for n, x in out.items() if "turned" in x}, {"Tc": "Tc=t_air_K-273.15", "A_mol": "A_mol=uptake*1e-06"})
+        self.assertEqual(list(self.asked.needed), ["p"])            # it stands above and below the line, so nothing follows for it
+        self.assertIn("- R: molar gas constant, 8.314462618 J mol^-1 K^-1, `scipy.constants.R`, a constant of nature", J.explained(out))
+        self.assertFalse(J.granted(out["R"]))                       # what a program knows needs no looking up
 
     def test_a_result_without_a_name_goes_to_a_name_that_nobody_explains_if_most_say_so(self):
         first = {"h_s": ("a factor of the line", "formula", "none"), "m": ("slope", "formula", "slope"), "cs": ("surface pressure", "formula", "none")}
@@ -657,6 +661,11 @@ class Works(base.Talk):
     def test_what_is_open_is_a_choice_between_what_is_really_there(self):
         out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")})
         self.assertEqual({out[n]["comes"] for n in ("m", "b0")}, {"unclear"})
+        out = self.names({"m": ("start", "files", "start"), "b0": ("start of it", "files", "start"), "h_s": ("slope", "files", "slope")})
+        self.assertEqual([out[n]["comes"] for n in ("m", "b0", "h_s")], ["unclear", "unclear", "files"])              # two names in one formula are never the same thing
+        out = self.names({"b0": ("start of it", "files", "start")}, calls={"m": ("start",) * 2})
+        self.assertEqual((out["m"]["same"], out["b0"]["comes"]), ("start", "unclear"))
+        self.assertEqual(J.unused(["t_air_K", "vpd_Pa", "V25", "slope"], ["V=v25*2", "h=1-vpd/esat(t)"]), ["t_air_K", "slope"])
         out = self.names({"m": ("intercept", "formula", "start"), "b0": ("intercept", "formula", "start")}, b0=("start", "start", "something else"))
         self.assertEqual((out["b0"]["same"], out["m"]["comes"]), ("start", "unclear"))
 

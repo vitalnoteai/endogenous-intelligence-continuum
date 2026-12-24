@@ -239,7 +239,7 @@ Reply in JSON, with one entry for every name. what: what it stands for, in two t
 same: the column, the parameter or the result that comes closest to it
 """
 
-# In a call a name cannot be copied, because it stands left of the equals sign, so whoever fills it in has to say what it stands for. On seven sets of formulas from different fields this explained 34 of 38 names and none of them wrongly. The straight question what a name stands for explained 25 and was wrong about 7.
+# In a call a name cannot be copied, because it stands left of the equals sign, so whoever fills it in has to say what it stands for. On seven sets of formulas from different fields this explained 33 of 38 names and none of them wrongly. The straight question what a name stands for explained 25 and was wrong about 7.
 CALL = """From the description of a calculation:
 {lines}
 
@@ -252,15 +252,6 @@ These variables are there:
 {options}
 
 Call `{function}` once, with one of these variables for every argument. Constants of nature are there as constants.R, constants.G and so on. Reply in JSON: call: the whole call in one line, with every argument by its name."""
-
-# How strongly somebody leans to one answer says whether they know it. It is read from the chance that the model itself gave to the letter.
-LEAN = """From the description of a calculation:
-{lines}
-
-What there is:
-{options}
-
-In `{formula}`, which of these is `{name}`? Reply in JSON: which: its letter."""
 
 WHICH = """From the description of a calculation:
 {lines}
@@ -608,7 +599,6 @@ def undefined(r):
 
 
 KINDS = {"files": "it stands in the files", "formula": "the request says how it is worked out", "equation": "an equation that the request does not write out", "constant": "a constant of nature", "word": "", "unclear": "which is not certain, so go by the words of the request"}
-LEANS = 0.35                        # from this chance on what the model leans to counts. It leaned with 0.36 to 0.62 to what was right, and with no more than 0.31 to anything where it did not know
 
 
 def either(a, b):
@@ -616,9 +606,20 @@ def either(a, b):
     return {"what": " or ".join(dict.fromkeys(x["what"].strip(" ,.;") for x in (a, b))), "comes": "unclear", "same": "none"}
 
 
+def unused(columns, written):
+    """The columns and parameters that stand in no formula under their own name, or the beginning of it."""
+    used = {n for f in written for n in re.findall(r"[A-Za-z_]\w*", f)}
+    return [c for c in columns if not any(stands_for(c, n) for n in used)]
+
+
+def stands_for(column, name):
+    """Does a formula mean this column by a name, because it has the same name or begins with it?"""
+    return column.lower() == name.lower() or len(name) > 1 and column.lower().startswith(name.lower() + "_")
+
+
 def called_with(model, text, names, columns, worked, written, bare, stop):
     """What names stand for, going by calls: every formula becomes a function that somebody calls with what is there, twice each, and a program reads off what was put in: {name: a column, a parameter, a result, or a formula whose result has no name}. What was not replaced or came out in two ways is weighed name by name afterwards, by how strongly the model leans to one answer. What stays open is not among them."""
-    given, votes, own = {f"result_{i}": f for i, f in enumerate(bare, 1)}, {}, {}
+    given, votes, own = {f"result_{i}": f for i, f in enumerate(bare, 1)}, {}, {F.instead(f, {}): f for f in bare}
     holds = lambda f: list(dict.fromkeys(x for x in statements(text)[1].values() if f in x))
     lines = list(dict.fromkeys(x for f in written for x in holds(f)))
     before = {k: " ".join(next((x.split(f"`{f}`")[0].split()[-5:] for x in holds(f) if f"`{f}`" in x), [])) for k, f in given.items()}
@@ -630,29 +631,17 @@ def called_with(model, text, names, columns, worked, written, bare, stop):
         for turn in range(2):
             order = random.Random(turn).sample(options, len(options)) if turn else options
             told = CALL.format(lines="\n".join(lines), function=function, arguments=", ".join(needs[f]), body=re.split(r"(?<![<>=!:])=(?!=)", f)[-1].strip().replace("^", "**"), options="\n".join(f"- {x}" for x in order))
-            passed = F.passed(needs[f], model.say([{"role": "user", "content": told}], T.shape(call={"type": "string", "maxLength": 60 * len(needs[f]) + 60}), 16 * len(needs[f]) + 60, 0.1, stop, SPEECH, seed=turn)["call"])
+            said = model.say([{"role": "user", "content": told}], T.shape(call={"type": "string", "maxLength": 60 * len(needs[f]) + 60}), 16 * len(needs[f]) + 60, 0.1, stop, SPEECH, seed=turn)["call"]
+            passed = F.passed(needs[f], re.sub(r"(?<![\w.])(?:\w+\.)*constants\.(\w+)", r"constants_\1", said))
             for n, x in passed.items():
                 votes.setdefault(n, set()).add(x)
             if f in bare and set(passed) == set(needs[f]):
                 own[F.instead(f, passed)] = f          # somebody may write out what has no name
     out = {}
     for n in names:
-        some = votes.get(n, set()) - {n}
-        x = some.pop() if len(some) == 1 else None
-        if x := given.get(x) or (x if x in columns or x in worked else own.get(x) if x else None):
+        some = {given.get(x) or own.get(x) or x for x in votes.get(n, ()) if x != n}             # one thing under two names is one thing
+        if len(some) == 1 and (x := some.pop()) and (x in columns or x in worked or x in bare or x.startswith("constants_") and U.constant(x[10:])):
             out[n] = x
-    leans = {}
-    for n, f in ((n, next((f for f in written if n in needs[f]), None)) for n in names if n not in out):
-        if f and 3 < len(options := {k: x for k, x in there(f).items() if given.get(k, k) not in {out.get(m) for m in needs[f]}}) <= 26:             # with two or three to choose from, a guess would look sure
-            for turn in range(4):
-                order = random.Random(turn).sample(list(options), len(options))
-                told = LEAN.format(lines="\n".join(dict.fromkeys(x for g in [*bare, f] for x in holds(g))), options="\n".join(f"{chr(65 + i)}. {options[k]}" for i, k in enumerate(order)), formula=f, name=n)
-                reply = model.say([{"role": "user", "content": told}], T.shape(which={"type": "string", "enum": [chr(65 + i) for i in range(len(order))]}), 20, 0.1, stop, SPEECH, seed=turn, odds=("which",))
-                leans.setdefault(n, {}).setdefault(order[ord(reply["which"]) - 65], []).append((reply["odds"]["which"] or 0) / 4)
-    for strong, n, k in sorted(((sum(some), n, k) for n, x in leans.items() for k, some in x.items()), reverse=True):             # whoever is surest goes first, and what is taken in a formula is taken
-        rest = max((sum(some) for o, some in leans[n].items() if o != k), default=0)
-        if n not in out and strong >= max(LEANS, 1.8 * rest) and not any(out.get(m) == given.get(k, k) for f in written if n in needs[f] for m in needs[f]):
-            out[n] = given.get(k, k)
     return out
 
 
@@ -665,7 +654,9 @@ def glossary(model, r, plan, stop, now=lambda words: None):
     columns, worked, written = fields(r.get("files") or ()), list(dict.fromkeys(name for name, _ in formulas(r["text"])[0])), formulas_in(r["text"])
     rules, bare = statements(r["text"])[1].values(), [f for f in written if not re.search(r"(?<![<>=!])=(?!=)", f)]           # bare: what the request works out without giving it a name, like a sample without a label
     now("finding out what in your files every name in your formulas stands for")
-    certain = {n: {"what": f"what `{x}` gives" if x in bare else "", "comes": "files" if x in columns else "formula", "same": "none" if x in bare else x} for n, x in called_with(model, r["text"], every, columns, worked, written, bare, stop).items()}
+    settled = lambda x: {"what": f"{c[0]}, {c[1]:.10g} {c[2]}, `scipy.constants.{x[10:]}`", "comes": "constant", "same": "none"} if x not in columns and x not in worked and x.startswith("constants_") and (c := U.constant(x[10:])) else \
+        {"what": f"what `{x}` gives" if x in bare else "", "comes": "files" if x in columns else "formula", "same": "none" if x in bare else x}
+    certain = {n: settled(x) for n, x in called_with(model, r["text"], every, columns, worked, written, bare, stop).items()}
     names = [n for n in every if n not in certain]
     out = {**certain, **(asked(model, r, plan, stop, now, names, certain, columns, worked, written, bare, rules) if names else {})}
     now("comparing the units of your files with those that the formulas need")
@@ -673,6 +664,11 @@ def glossary(model, r, plan, stop, now=lambda words: None):
     for n, way in units(model, r, plan, out, written, stop).items():
         out[n]["turned"] = way
     return out
+
+
+def natural(n, one, two):
+    """Do both readings call this name a constant of nature, and is there anything to it? What cannot be placed is easily called a constant."""
+    return one["comes"] == two["comes"] == "constant" and bool(U.constant(n) or all("constant" in x["what"].lower() for x in (one, two)))
 
 
 def asked(model, r, plan, stop, now, names, certain, columns, worked, written, bare, rules):
@@ -686,7 +682,11 @@ def asked(model, r, plan, stop, now, names, certain, columns, worked, written, b
     now("settling what every name in your formulas stands for")
     told = NAMES.format(names=", ".join(names), fields=", ".join(columns) or "none", worked=", ".join(worked) or "nothing", read="\n".join([*(f"- `{f}`: {read[str(i)]}" for i, f in enumerate(here, 1)), *([f"- Certain already: {'; '.join(f'{n} is {x['what'] or x['same']}' for n, x in certain.items())}"] if certain else [])]))
     one, two = say(told, form, 50 * len(names) + 100, 0.1, 0), say(told, form, 50 * len(names) + 100, 0.7, 7)
-    out = {n: {**one[n], "comes": "equation", "same": "none"} if called(n) else {**one[n], "same": "none"} if one[n]["comes"] == two[n]["comes"] and one[n]["comes"] not in ("files", "formula") else {**one[n], "comes": "files"} if one[n]["same"] == two[n]["same"] in columns and any(all(w in T.norm(x[n]["what"]) for x in (one, two)) for w in T.norm(one[n]["same"].replace("_", " ")).split() if len(w) > 3) else either(one[n], two[n]) for n in names}           # a column counts if its own name stands in what they both say of it
+    out = {n: {**one[n], "comes": "equation", "same": "none"} if called(n) else {**one[n], "same": "none"} if one[n]["comes"] == two[n]["comes"] in ("word", "equation") or natural(n, one[n], two[n]) else {**one[n], "comes": "files"} if one[n]["same"] == two[n]["same"] in columns and any(all(w in T.norm(x[n]["what"]) for x in (one, two)) for w in T.norm(one[n]["same"].replace("_", " ")).split() if len(w) > 3) else either(one[n], two[n]) for n in names}           # a column counts if its own name stands in what they both say of it
+    claims = {n: x["same"] for n, x in {**certain, **out}.items() if x["same"] != "none"}
+    for n in names:                                 # two names in one formula are never the same thing, so one of them was misread
+        if n in claims and any(claims[m] == claims[n] for f in written if stands(n, f) for m in claims if m != n and stands(m, f)):
+            out[n] = either(one[n], two[n])
     votes, held = {}, {x["what"] for x in certain.values()} | {x["same"] for x in certain.values()}
     free = [f for f in bare if f"what `{f}` gives" not in held]
     for n in (n for n in names if out[n]["comes"] == "unclear"):          # the choice between what is really there is easier than an open question
@@ -702,19 +702,28 @@ def asked(model, r, plan, stop, now, names, certain, columns, worked, written, b
         if votes[first].count(o) > 1 and not (others and votes[others[0]].count(o) == votes[first].count(o)):            # what two names claim belongs to neither
             out[first] = {"what": f"what `{o}` gives", "comes": "formula", "same": "none"} if o in bare else {**out[first], "comes": "formula" if o in worked else "files", "same": o}
     held |= {x for y in out.values() for x in (y["what"], y["same"])}
-    used = {n for f in written for n in re.findall(r"[A-Za-z_]\w*", f)}
-    left = [*(f"`{c}`" for c in columns if c not in held and not any(c.lower() == n.lower() or len(n) > 1 and c.lower().startswith(n.lower() + "_") for n in used)), *(f"what `{f}` gives" for f in bare if f"what `{f}` gives" not in held)][:14]
+    left = [*(f"`{c}`" for c in unused(columns, written) if c not in held), *(f"what `{f}` gives" for f in bare if f"what `{f}` gives" not in held)][:14]
     return {n: {**x, "what": x["what"].strip(), **({"left": left} if x["comes"] == "unclear" and left else {})} for n, x in out.items() if x["comes"] != "word"}
 
 
 def units(model, r, plan, names, written, stop):
-    """What stands in the files in another unit than the formulas need it, as a formula: {name: "Tc=t_air_K-273.15"}. A dose in milligrams that is drawn up as micrograms is the right drug and a thousandfold error."""
-    held, out = {n: x["same"] for n, x in names.items() if x["same"] != "none"}, {}
+    """What stands in the files in another unit than the formulas need it, as a formula: {name: "Tc=t_air_K-273.15"}. A dose in milligrams that is drawn up as micrograms is the right drug and a thousandfold error.
+
+    In which unit everything stands is read out of the request. What has to be turned is worked out by cancelling the units of every formula, and only what that leaves open is asked, twice."""
+    held, out, have = {n: x["same"] for n, x in names.items() if x["same"] != "none"}, {}, {}
     if held:
-        form = T.shape(**{s: {"type": "string", "maxLength": 30} for s in dict.fromkeys(held.values())})
-        have = model.say(put(r, HAVE.format(names=", ".join(form["properties"])), goals(plan)), form, 25 * len(held) + 40, 0.1, stop, SPEECH)
+        columns, worked = fields(r.get("files") or ()), {name for name, _ in formulas(r["text"])[0]}
+        trees = [(name, tree) for name, _, tree in F.read(r["text"])]
+        every = dict.fromkeys(n for name, tree in trees for n in (*filter(None, [name]), *F.names(tree)) if n not in names)
+        stand = {n: c for n in every for c in [next((c for c in columns if stands_for(c, n)), n if n in worked else None)] if c}
+        asked = list(dict.fromkeys([*held.values(), *stand.values()]))
+        for some in (asked[i:i + UNITS] for i in range(0, len(asked), UNITS)):
+            have |= model.say(put(r, HAVE.format(names=", ".join(some)), goals(plan)), T.shape(**{s: {"type": "string", "maxLength": 30} for s in some}), 25 * len(some) + 40, 0.1, stop, SPEECH)
+        constants = {n: c[2] for n, x in names.items() if (m := re.search(r"`scipy\.constants\.(\w+)`", x["what"])) and (c := U.constant(m[1]))}
+        settled = U.turning(trees, {**{n: have[s] for n, s in {**stand, **held}.items()}, **constants}, list(held))
+        out = {n: U.formula(n, held[n], way) for n, way in settled.items() if way != (1.0, 0.0)}
         form = T.shape(beside={"type": "string", "maxLength": 60}, unit={"type": "string", "maxLength": 30})
-        for n, s in held.items():
+        for n, s in ((n, s) for n, s in held.items() if n not in settled):
             told, ways = NEED.format(formula=next(f for f in written if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", f)), name=n, what=f"Here `{n}` is {x}. " if (x := names[n]["what"].strip(" .,;")) else ""), []
             while U.read(have[s]) and len(ways) < 2 and (not ways or ways[0] not in (None, (1.0, 0.0))):              # the same unit needs no second look, nor does a reply that cannot be right because it measures something else
                 ways.append(U.turned(have[s], model.say([{"role": "user", "content": told}], form, 70, 0.7 if ways else 0.1, stop, SPEECH, seed=len(ways))["unit"]))
@@ -723,6 +732,7 @@ def units(model, r, plan, names, written, stop):
     return out
 
 
+UNITS = 8                           # how many names are asked for in one go. With more, somebody begins to fill in a pattern
 FAR = 50.0                          # times beyond what is usual from which on a value sets off the alarm. Slips in units are a hundredfold and more, and what is usual is only roughly known
 OPINIONS = 3, 6, 90.0               # how often it is asked what is usual: at least, at most, and for how many seconds
 
@@ -1141,11 +1151,16 @@ def meant(p, name, what):
     return len(name) > 1 and name.lower() in (p["name"].lower(), *own) or len(own) > 1 and set(own) <= set(words)
 
 
+def granted(x):
+    """Does the request take this for granted, so that it has to be looked up? Constants of nature that a program knows by their name do not."""
+    return x["comes"] == "equation" or x["comes"] == "constant" and "`scipy.constants." not in x["what"]
+
+
 def wanting(made, p):
     """What a function needs that the request takes for granted and does not state, as words to search for, equations first. What has a function of its own is looked up for that one only."""
     text, out = "\n".join([p["call"], p["gives"], p["does"], *(made["statements"][str(n)] for n in p["rules"])]), []
     for n, x in sorted((made.get("names") or {}).items(), key=lambda i: i[1]["comes"] != "equation"):
-        if p["name"] != "main" and x["comes"] in ("equation", "constant"):
+        if p["name"] != "main" and granted(x):
             own = [q["name"] for q in made["parts"] if meant(q, n, x["what"])]
             if p["name"] in own or not own and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text):
                 out.append(x["what"] + (" equation" if x["comes"] == "equation" and "equation" not in x["what"].lower() else ""))
@@ -1791,7 +1806,7 @@ class Projects:
 
     def outlined(self, rid, out, why=None):
         with self.state.together():
-            missing = [f"{x['what'].rstrip('.')} ({n})" for n, x in (out.get("names") or {}).items() if x["comes"] in ("equation", "constant")]
+            missing = [f"{x['what'].rstrip('.')} ({n})" for n, x in (out.get("names") or {}).items() if granted(x)]
             lacks = f"Knowledge that the request takes for granted: {', '.join(missing)}." if missing and not why else ""
             self.thinking.note(rid, "outline", f"{len(out['parts'])} functions: {', '.join(p['name'] for p in out['parts'])}", answer=why or f"{out['method']} {lacks}".strip(), body=out)
             if lacks:                               # named in the shared state, where the person sees it too
