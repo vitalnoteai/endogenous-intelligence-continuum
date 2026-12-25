@@ -16,6 +16,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
+from itertools import zip_longest
 from math import log
 from pathlib import Path
 from time import monotonic, sleep
@@ -830,6 +831,38 @@ def within(material, query, wanted="", most=3, been=()):
     left, asked = [m for m in material if m[1] not in been], f"{query} {wanted}".strip()
     order = weigh([held for _, _, held in left], asked, titles=[title for title, _, _ in left], text=wanted or query) if asked else []
     return [{"title": left[i][0], "url": left[i][1], "date": "", "text": best(left[i][2], asked, 1100), "place": SENT, "searched": query} for i in order[:most]]
+
+
+def facets(text, most=16):
+    """What a request asks for, part by part, in the person's own words: its sentences, and within a sentence what commas, semicolons and colons set apart.
+    A part with fewer than two words worth searching for goes with the one before it. Of a long request the beginning and the end, where people say what they want."""
+    told, out = [s for s in re.split(END, " ".join(text.split())) if s.strip()], []
+    for piece in (p.strip() for s in ([*told[:4], *told[4 - most:]] if len(told) > most else told) for p in re.split(r"[,;:]\s+", s)):
+        if out and len(keys(piece, 40).split()) < 2:
+            out[-1] = f"{out[-1]}, {piece}"
+        elif piece:
+            out.append(piece)
+    return out
+
+
+def spread(material, text):
+    """Where the parts of what a request brought along stand, in the order in which they are laid before whoever answers: the whole of what is asked speaks first,
+    then each part of it in turn, and every one has had its say before one speaks twice. A part is heard only for pages that hold one of its words, its rare words count most,
+    and between pages that say as much about it, the one that says more about the whole request comes first.
+
+    A patient with five complaints has the chart opened at each of them, and not five times at the pages about the one that fills most lines. A request named five things to take from a report
+    of 44 pages, in statements and without a question mark. The pages for whoever wrote were chosen by the words of its first two sentences, which named none of the five, and counted together:
+    the last thing asked, how one region compares, stood in tables on four pages, none of them was laid out, and the answer said that the report holds no such figures."""
+    asked, held = facets(text), [set(tokens(" ".join(said))) for _, _, said in material]
+
+    def order(words, before=()):
+        seen, place = Counter(w for page in held for w in page & words), {i: n for n, i in enumerate(before)}
+        worth = {w: log(1 + (len(held) - seen[w] + 0.5) / (seen[w] + 0.5)) for w in seen}
+        score = [sum(worth[w] for w in page & words) for page in held]
+        return sorted((i for i, s in enumerate(score) if s > 0), key=lambda i: (-round(score[i], 9), place.get(i, len(held)), i))
+    whole = order(set(tokens(keys(" ".join(asked), 200))))
+    turns = [whole, *(order(set(tokens(keys(part, 40))), whole) for part in asked)] if len(asked) > 1 else [whole]
+    return [material[i][1] for i in dict.fromkeys(i for row in zip_longest(*turns) for i in row if i is not None)]
 
 
 def equations(query, wanted="", most=2):

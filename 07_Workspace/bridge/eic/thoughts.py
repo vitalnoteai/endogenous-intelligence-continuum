@@ -84,10 +84,6 @@ rule: how the result comes out of what is given, so exactly that somebody else c
 results: the result of every open case, in the order of their numbers, written exactly as the results in the examples are, with nothing around it
 """
 
-MEND = """Your part: write a Python function `mend(text)` that takes a finished answer to this request and returns it with the faults named under <faults> put right, by exact work on the text: adding exact words, removing or replacing signs, changing capital letters, cutting, repeating, joining, numbering. Leave everything else as it is.
-At most 15 lines. Never copy the answer or the request into the function: `text` and the variable `request` hold them. Available: the standard library for computing. If a fault can only be put right by writing new content, return the text unchanged. Reply with the function only, in one ```python block.
-"""
-
 ROWS = 40                   # lines from which on what a program printed is a trace and not a result
 LENGTHY = 2400          # word parts that a program may have. One that has to try out many ways needs more than a sum does, and one that is cut off is worth nothing
 
@@ -125,27 +121,28 @@ answer: ""
 search: if something is still missing, the words for the next search: two to six words, the name of the method or law first. Else ""
 """
 
-COUNT = '''def count(phrase, text):
-    """How often a word or phrase stands in a text, whatever signs and capital letters there are around it."""
-    import re
-    return len(re.findall(r"(?<!\\w)" + r"\\s+".join(map(re.escape, str(phrase).split())) + r"(?!\\w)", str(text), re.I)) if str(phrase).strip() else 0
-
-
-'''
-
-TESTS = """Your part: write a Python function `faults(text)` that tests a finished answer to this request. Do not answer the request. The function returns a list of short sentences: one for every wish about the form that the text does not fulfil, saying what it has and what it should have. [] if all is well.
-Test only wishes that the request really states and that a program can decide: numbers of words, sentences, paragraphs or parts, words to use or to avoid and how often, capital letters, how it begins or ends, a fixed format such as JSON, titles, marks. Leave out everything that needs judgement. Be generous about spaces, and count words by splitting at spaces. How often a word or phrase stands in the text is told by `count(phrase, text)`, which is there already and does not mind the signs around it.
-Never copy words of the request into the function: the variable `request` holds its full text, so take from it what has to be repeated or counted, for example the part before a certain sentence. At most 25 lines. Available: the standard library for computing. Reply with the function only, in one ```python block.
-"""
-
-CONFIRM = """Your part: a program has tested the <answer> and raised the <objections>. Such programs are often wrong: they take a wish too literally, or look in the wrong place. So look for yourself. Reply in JSON:
-objections: one entry for every objection, in their order. asked: what the request asks for on this point, in its own words. has: what the answer has there, copied letter by letter, or "nothing". broken: true only if the answer really does not do what the request asks for there
-"""
-
 PROVE = """Your part: write a Python function `holds(result)` that tests whether a proposed result is right for this request. Do not look for the result yourself: go through what the request demands of it, and simulate, insert or count to see whether the proposal fulfils all of it.
 It gets the proposal as text and reads it generously: brackets, quotes, spaces, capital letters or a label in front make no difference. It returns True if the proposal fulfils everything, False if not, and None if a program cannot tell without knowing the right result.
 The variable `request` holds the full text of the request. At most 40 lines. Available: the standard library for computing, numpy, scipy, sympy. Reply with the function only, in one ```python block.
 """
+
+UNSURE = """Your part: read a request and find what it says to do if the answer is not known.
+Reply in JSON. asks: the sentence of the <request> that asks the question or sets the task. unsure: the sentence of the <request> that says what to do if you do not know the answer or are not sure of it. Most requests have no such sentence: then it is "none of them"."""
+
+WANTS = """Your part: say what some words of a request order. Somebody put the <words> beside a question. Suppose you were not sure of the answer to that question.
+Reply in JSON. wants: what the words tell you to do then. "say so": to say that you do not know, or to give no answer. "answer anyway": to give your best answer all the same. "nothing": the words say nothing about that."""
+
+DERIVE = """Your part: work out what a request asks for, where that can be done. Nothing can be looked up, and what you only remember of the result itself may be wrong, so do not rely on it.
+Start from what the <request> itself states and from definitions and rules that you are sure of, and reason step by step to the result. Hold every step against the words of the request: what exactly it asks for, in which form, and under which conditions.
+Reply in JSON. steps: the reasoning, step by step, in at most 150 words. reached: true if the steps lead to the result without a gap. false if it rests on a fact that cannot be worked out and that you would have to remember. result: the bare result if reached, else ""."""
+
+LIMITS = """Your part: read a request for what it says about the length of the answer. Only numbers that the request itself states count: how many words, sentences, lines, paragraphs or characters the answer may have, must have, or has to have exactly.
+Reply in JSON. limits: one entry for each such rule, and [] if the request states none. words: the words of the <request> that state the rule, copied letter by letter. of: what is counted. least: the smallest number allowed, or null. most: the largest number allowed, or null."""
+
+COUNTED = """Your part: say what some words of a request count. Somebody put the <words> into a request for a text.
+Reply in JSON. counts: what the words limit the number of in the text that is asked for. "words", "sentences", "lines", "paragraphs" or "characters" if they limit how long that text may be. "something else" if they count anything else: things to name, examples, steps, pages, or something in the question itself."""
+UNITS = ("words", "sentences", "lines", "paragraphs", "characters")            # what EIC's own counter counts in a text
+SPELLED = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())} | {"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "a": 1, "an": 1}
 
 ON_PAGE = """Your part: hold results against the pages they were read off. Somebody read each <page> of what the person sent, and came to each <result>. You have not seen their work, and you look for no result of your own.
 Reply in JSON. verdicts: one for each result, in their order. says: "yes" if the pages say this about what the request asks, "no" if they say something else about it, "cannot tell" if they do not say. words: the words of the pages that settle it, copied exactly, with … where you leave some out, or "".
@@ -790,11 +787,54 @@ def brief(value, most=1500):
 QUOTED = re.compile(r"[“\"«„]([^“”\"«»„\n]{1,60})[”\"»]")
 
 
+def counts(text):
+    """What EIC's own counter counts in a text. Words are what spaces part, a paragraph is what empty lines part, and every letter, sign and space is a character."""
+    plain = re.sub(r"[*_#`>]", "", text)
+    ends = re.findall(r"[.!?…]+(?=[\s\"”')]|$)", re.sub(r"\b(?:e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|St|vs|approx|No)\.|\d\.\d", "x", plain))
+    return {"words": len(plain.split()), "sentences": len(ends), "lines": sum(bool(l.strip()) for l in text.split("\n")), "paragraphs": sum(bool(b.strip()) for b in re.split(r"\n\s*\n", text)), "characters": len(text)}
+
+
+def numbers(words):
+    """The numbers that stand in some words, as digits or spelled out."""
+    return {int(n) for n in re.findall(r"\d+", words.replace(",", ""))} | {SPELLED[w] for w in re.findall(r"[a-z]+", words.casefold()) if w in SPELLED}
+
+
+def limits(model, request, stop):
+    """The limits that a request sets for the length of its answer, as numbers that a program can hold a count against: [{"of", "least", "most", "words"}].
+
+    An infusion pump compares the dose with its limit itself, and the limit is keyed in from the order and read back. Whoever checked an answer was handed EIC's count of its words and still passed a text
+    of 127 words against a limit of 100 once in three times, and one of 81 words against a limit of 60 three times in three. Texts within their limit were passed six times of six.
+    Before that the language model wrote a test program for such rules, and of 13 objections of those programs ten were wrong: one counted how often the word "limitation" stood in a text that had to name three limitations.
+    So the model's part is the reading, and a program's part is the comparing. Two looks, as with the order for not knowing. The first copies the words that state a rule and says what they count and which numbers.
+    A program reads that back against the request: the words have to stand in it, and the numbers in the words. The second look is handed those words alone, and has to say of itself that they limit what the first said."""
+    plain = lambda text: " ".join(text.casefold().split())
+    entry = shape(words={"type": "string", "maxLength": 120}, of={"enum": list(UNITS)}, least={"type": ["integer", "null"]}, most={"type": ["integer", "null"]})
+    seen = model.say([{"role": "system", "content": f"{SELF}\n\n{LIMITS}"}, {"role": "user", "content": tag("request", shown(request["text"], 8000))}], shape(limits={"type": "array", "items": entry, "maxItems": 4}), 300, 0.0, stop).get("limits") or []
+    out = []
+    for rule in seen:
+        stated = {n for n in (rule.get("least"), rule.get("most")) if n is not None}
+        if stated and plain(rule.get("words") or "") and plain(rule["words"]) in plain(request["text"]) and stated <= numbers(rule["words"]):
+            back = model.say([{"role": "system", "content": f"{SELF}\n\n{COUNTED}"}, {"role": "user", "content": tag("words", rule["words"])}], shape(counts={"enum": [*UNITS, "something else"]}), 40, 0.0, stop)
+            if back.get("counts") == rule["of"]:
+                out.append({"of": rule["of"], "least": rule.get("least"), "most": rule.get("most"), "words": rule["words"]})
+    return out
+
+
+def over(limits, text):
+    """Where a text breaks the limits that its request set for its length, by EIC's own count: one sentence for each."""
+    has, out = counts(text), []
+    for rule in limits or ():
+        n, least, most = has[rule["of"]], rule.get("least"), rule.get("most")
+        if most is not None and n > most or least is not None and n < least:
+            asked = f"exactly {most}" if least == most else f"at most {most}" if most is not None and n > most else f"at least {least}"
+            out.append(f"It has {n} {'letters and signs' if rule['of'] == 'characters' else rule['of']} and has to have {asked}: “{rule['words']}”.")
+    return out
+
+
 def measured(text, wishes=()):
     """What can be counted in an answer, and where the words stand in it that the wishes put in quotation marks. A language model cannot count its own words, so it is told, as vital signs are taken before anybody reads the patient."""
-    lines, plain = [l for l in text.split("\n") if l.strip()], re.sub(r"[*_#`>]", "", text)
-    ends = re.findall(r"[.!?…]+(?=[\s\"”')]|$)", re.sub(r"\b(?:e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|St|vs|approx|No)\.|\d\.\d", "x", plain))
-    told = f"{len(plain.split())} words, {len(ends)} sentences, {len(lines)} lines, {len(text)} letters and signs"
+    has = counts(text)
+    told = f"{has['words']} words, {has['sentences']} sentences, {has['lines']} lines, {has['characters']} letters and signs"
     for words in dict.fromkeys(w.strip(" .,;:!?") for wish in wishes for w in QUOTED.findall(wish)):
         found = [m.start() for m in re.finditer(rf"(?<!\w){re.escape(words)}(?!\w)", text, re.I)] if words else []
         near = " ".join(text[max(0, found[0] - 30):found[0] + len(words) + 30].split()) if found else ""
@@ -965,12 +1005,17 @@ def compose(model, request, meaning, success, found, faults, lessons, stop, sett
     return text, asked_for(model, said, text, stop) if bare is None and meaning.get("one", True) and not stop.is_set() else bare
 
 
-def mend(model, request, text, faults, stop):
-    """A draft whose faults can be put right by exact work on its text is mended by a program. None if that changes nothing."""
-    source = without(code_in(model.say(talk(request, MEND, tag("answer", shown(text, 5000)), tag("faults", "\n".join(f"- {f}" for f in faults))), None, 400, 0.1, stop)), "request")
-    out = P.run(source, "mend", [(text,)], seconds=5, given={"request": request["text"]})
-    ok, value = out["values"][0] if out["ok"] else (False, None)
-    return value.strip() if ok and isinstance(value, str) and value.strip() and value.strip() != text.strip() else None
+def derive(model, request, stop):
+    """What a request asks for, worked out from what it states itself and from definitions that are certain: {"text": the steps, "bare": the result, or "" where the steps do not reach one}.
+
+    A value that is not in the chart but follows from values that are is calculated, and entered as calculated: an anion gap, a mean arterial pressure. Nobody writes "unknown" beside the three values it follows from.
+    Asked under a rule that allows no look-ups for something that followed from the definitions in the question itself, EIC answered that it did not have the formula and stopped: its plan had
+    the question down as a fact for a book, and no book could be opened. The language model alone began with the same words, went on reasoning from those definitions, and was right.
+    Whoever works it out is not asked whether they remember the result, and has to say themselves whether the steps reach it."""
+    out = model.say([{"role": "system", "content": f"{SELF}\n\n{DERIVE}"}, {"role": "user", "content": tag("request", shown(request["text"], 8000))}],
+                    shape(steps={"type": "string", "maxLength": 1100}, reached={"type": "boolean"}, result={"type": "string", "maxLength": 160}), 500, 0.0, stop)
+    result = (out.get("result") or "").strip() if out.get("reached") is True else ""
+    return {"text": (out.get("steps") or "").strip(), "bare": result_of(f"RESULT: {result}")[1] if result else ""}
 
 
 def opinion(model, request, found, lessons, think, stop, seed=1, due=None):
@@ -1192,19 +1237,6 @@ def fill_in(model, request, about, fields, what, run, stop):
     return {"error": error}
 
 
-def write_tests(model, request, success, stop):
-    """A program that tests an answer against the wishes that can be measured, written from the request alone, before any answer is seen by it."""
-    said, error = talk(request, TESTS, tag("success", "\n".join(f"- {c}" for c in success))), ""
-    for attempt in range(2):
-        source = without(code_in(model.say(said, None, 900, 0.1, stop, seed=attempt)), "request")
-        tried = P.run(COUNT + source, "faults", [("A short text.",), ("",)], seconds=5, given={"request": request["text"]})
-        if tried["ok"] and all(ok and isinstance(v, list) for ok, v in tried["values"]):
-            return {"program": source}
-        error = tried.get("error") or str(tried["values"])[:300]
-        said += [{"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"That did not work: {error}\nReply with the whole corrected function."}]
-    return {"program": None, "error": error}
-
-
 def prove(model, request, results, stop):
     """Put each proposed result to a test that was written from the request alone. Returns the program and {result: True, False or None}.
 
@@ -1234,6 +1266,29 @@ def prove(model, request, results, stop):
     return {"program": source, "holds": [None] * len(results), "error": error}
 
 
+def own_sentences(request):
+    """The sentences of a request, each of them once, and of a long one as much as shows what it says."""
+    return [*dict.fromkeys(s.strip()[:200] for s in sentences(request["text"]) if s.strip())]
+
+
+def hold(model, request, stop):
+    """The words of a request that order to say so where the answer is not known, or "" if it has none.
+
+    A drug is held on the words of its order: "hold if the systolic pressure is below 90". Whoever stands at the bed with a pressure of 85 reads the order again and says back what it tells them to do, and does not go by what was noted of it at admission.
+    The understanding had noted the wish for no answer rather than a wrong one in a person's own words and missed it in a test's instruction, and two guesses went out there at a certainty of 2 in 10 or less.
+    Two looks, as one was not enough. The first names, among the request's own sentences, the one that asks and the one that says what to do if the answer is not known. It found 20 of 24 that were there and none in 24 requests that had none,
+    and it took 8 of 12 sentences for it that only look like it ("Give me your best guess even if you are not sure."). So what it found is read back for what it orders, together with the sentence after it, as a line can end before its sentence does.
+    That kept all 20 and refused all 8."""
+    heard = own_sentences(request)
+    seen = model.say([{"role": "system", "content": f"{SELF}\n\n{UNSURE}"}, {"role": "user", "content": tag("request", request["text"] if len(request["text"]) <= GLANCE else "\n".join(heard))}],
+                     shape(asks={"enum": heard}, unsure={"enum": [*heard, "none of them"]}), 200, 0.0, stop)
+    if seen.get("unsure") not in heard or seen["unsure"] == seen.get("asks"):
+        return ""
+    words = " ".join(heard[heard.index(seen["unsure"]):][:2])
+    back = model.say([{"role": "system", "content": f"{SELF}\n\n{WANTS}"}, {"role": "user", "content": tag("words", words)}], shape(wants={"enum": ["say so", "answer anyway", "nothing"]}), 40, 0.0, stop)
+    return words if back.get("wants") == "say so" else ""
+
+
 def on_the_page(model, request, results, pages, stop):
     """Hold each proposed result against the pages it was read off. pages: [(where it stands, its words)]. Returns {"holds": [True, False or None for each result], "words": the sentence that settled each, "pages": where they stand}.
 
@@ -1247,29 +1302,6 @@ of the page that settles it, and a program has to find those words there: a yes 
     told += [{}] * (len(results) - len(told))
     there = lambda v: Q.copied(v.get("words") or "", "\n".join(text for _, text in pages))
     return {"holds": [{"yes": True, "no": False}.get(v.get("says")) if there(v) else None for v in told], "words": [v.get("words") or "" for v in told], "pages": [where for where, _ in pages]}
-
-
-def run_tests(source, text, request):
-    """What such a program objects to. [] if nothing, None if it broke."""
-    out = P.run(COUNT + source, "faults", [(text,)], seconds=5, given={"request": request["text"]})
-    ok, value = out["values"][0] if out["ok"] else (False, None)
-    return [str(v)[:200] for v in value][:6] if ok and isinstance(value, list) else None
-
-
-def gauge(model, request, success, tests, answer, stop):
-    """What a test program objects to, and which of its objections do not hold. None if it broke.
-
-    The program is written by the same language model as the answer, and errs more often: of 13 objections to practice answers, ten were wrong. Most alarms for something rare are false, however good the test,
-    so nobody is treated for a screening result alone. Whoever reads both looks for himself first. That threw out at least nine of the ten, and kept the three that were right."""
-    raised, refuted = run_tests(tests, answer, request), (request.get("success") or {}).get("refuted") or []
-    if raised is None:
-        return None
-    if not (raised := [f for f in raised if f not in refuted]):
-        return {"faults": [], "refuted": []}
-    entry = shape(asked={"type": "string", "maxLength": 160}, has={"type": "string", "maxLength": 200}, broken={"type": "boolean"})
-    seen = model.say(talk(request, CONFIRM, tag("objections", "\n".join(f"{i}. {f}" for i, f in enumerate(raised, 1))), tag("answer", shown(answer, 8000)), findings([("counting", measured(answer, success))])),
-                     shape(objections={"type": "array", "items": entry, "minItems": len(raised), "maxItems": len(raised)}), 900, 0.1, stop)["objections"]
-    return {"faults": [f for f, x in zip(raised, seen) if x["broken"]], "refuted": [f for f, x in zip(raised, seen) if not x["broken"]]}
 
 
 def check(model, request, meaning, success, found, answer, stop):

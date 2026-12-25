@@ -243,6 +243,28 @@ class Evidence(unittest.TestCase):
 
 
 @unittest.skipIf(Creator is None, "libzim is not installed")
+class Spread(unittest.TestCase):
+    """Which pages of a document lie before whoever answers."""
+
+    def test_every_part_of_what_is_asked_has_a_page_before_one_has_two(self):
+        """A request named five things to take from a report of 44 pages, in statements and without a question mark. The pages laid before whoever wrote were chosen by the words of its first two sentences,
+        which named none of the five, and counted together. The last thing asked stood in tables on four pages. None was laid out, and the answer said that the report holds no such figures."""
+        texts = ["Income rose in the quarter, and income from fees rose with it.", "Income from lending fell in the quarter while income from trading rose.", "The margin on lending held in the quarter.", "Staff numbers stayed as they were.",
+                 "Table 4. Regions. North 4.1 Harbour 7.3 Uplands 2.2", "The margin on lending by line of business, with the income beside it.", "Costs of the head office.", "Table 5. Regions and their costs. North 1.0 Harbour 2.0"]
+        request = "I am preparing a briefing for the board from this report. Give me the income and how it changed in the quarter, the margin on lending, and whether anything in here says how the Harbour region is doing."
+        material, page = Q.pages("report.pdf", texts), lambda *numbers: [f"page {n} of report.pdf" for n in numbers]
+        self.assertEqual(Q.facets(request), ["I am preparing a briefing for the board from this report.", "Give me the income and how it changed in the quarter", "the margin on lending", "and whether anything in here says how the Harbour region is doing."])
+        self.assertEqual(Q.spread(material, request), page(3, 2, 5, 6, 1, 8))              # the whole request first, then each part in turn: the income, and third the one table that names the region.
+        asks = Q.asking(request)                    # Page 2 stands before page 1, as both say as much about the income and page 2 says more about the whole. Pages 4 and 7 hold none of its words and are laid out for nothing
+        self.assertEqual([p["url"] for p in Q.within(material, Q.keys(asks, 40), asks, most=len(material))].index(page(5)[0]), 4)           # counted together, that table came fifth of eight
+        self.assertEqual(Q.spread(material, "How did the income change in the quarter?"), page(1, 2, 3, 6))             # one thing asked: the pages that say most about it, as before
+        self.assertEqual(Q.spread(material, "Tell me about the Harbour quarter."), page(5, 8, 1, 2, 3))            # a rare word counts more than one that stands on many pages
+        self.assertEqual((Q.spread(material, ""), Q.spread([], request)), ([], []))
+        long = Q.facets(" ".join(f"Sentence number {n} names thing {n}." for n in range(1, 21)))
+        self.assertEqual([part.split()[2] for part in long], [str(n) for n in (1, 2, 3, 4, *range(9, 21))])            # of a long request the beginning and the end, where people say what they want
+        self.assertEqual(Q.facets("The backlog fell from 14,415 to 10,684.5 units; say why, and what it cost."), ["The backlog fell from 14,415 to 10,684.5 units, say why, and what it cost."])         # a part with one word to search for goes with the one before it, and the comma in a number parts nothing
+
+
 class Library(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

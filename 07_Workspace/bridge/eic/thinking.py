@@ -42,6 +42,7 @@ GROUNDS = {                         # how often a result is right that rests on 
     "by example": 0.85, "untried": 0.5, "misread": 0.15,       # what the language model makes of such a request: together with examples whose results it was not told and got right, without having been tried on any, and where it got one of them wrong
     "doubtful knowledge": 0.45, "guesswork": 0.15,             # the model's own way where it did not hold the decisive words firmly. On 46 questions about facts it was right 9 times of 11 where it did, 5 of 11 in between, and 4 of 24 where it held them loosely
     "tested": 0.8,                  # a verdict on a result that is already there, by a test written from the request alone
+    "worked out": 0.7,              # what was reasoned out of the request's own words after the model had said in full that it did not know, where whoever reasoned said that the steps reach the result. On 32 development questions that was said of 3, and all 3 were right: too few to put it higher
 }
 PLAIN = 0.35                        # how much of its doubt stays when the search has found a rule behind the examples in a person's request. They are chosen to show it. Of 26 rules found that way behind development examples 25 were right, where the search itself expected ten mistakes
 KNOWN = ((0.75, "knowledge"), (0.5, "doubtful knowledge"), (0.0, "guesswork"))       # the model's own answer, by how firmly it held the words of the result where they first stand
@@ -49,17 +50,17 @@ THOUGHTS = ((0.8, "sure thought"), (0.5, "likely thought"), (0.0, "vague thought
 HUNCHES = tuple(name for _, name in THOUGHTS)
 NAMED = {"by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "inferred": "what EIC concluded from reference works that do not say it in so many words", "document": "what you sent, as EIC read it", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
          "skill": "one of EIC's skills", "tool": "a tool EIC made and tested earlier", "tool in training": "a tool EIC has made and is still trying out", "tried out": "running the code against tests", "tested": "a test of the result against what you asked for",
-         "read back": "a second reading of those pages by a step that had not seen the first", "own pages": "the pages you sent", "seen working": "a check by commands in the task's own machine", "not seen working": "work in the task's own machine that no check has shown to be done"}
+         "read back": "a second reading of those pages by a step that had not seen the first", "own pages": "the pages you sent", "worked out": "EIC's own working out from what your request itself states", "seen working": "a check by commands in the task's own machine", "not seen working": "work in the task's own machine that no check has shown to be done"}
 HEAD = {"by example", "untried", "misread", "knowledge", "doubtful knowledge", "guesswork", "reasoned", "unfinished", "thought", "inferred", "document", "sure thought", "likely thought", "vague thought"}     # ways that share one source, the language model's memory, and so its mistakes
 OWN = {"knowledge", "doubtful knowledge", "guesswork", "unfinished"}           # what an answer of the model in its own way rests on
 SELDOM = 0.4                        # how likely a reference work still has something to say where the request itself holds what is needed
-FINDING = {"look up", "compute", "apply skill", "use tool", "opinion", "think", "prove", "read back", "hypothesize", "follow examples"}
+FINDING = {"look up", "compute", "apply skill", "use tool", "opinion", "think", "prove", "read back", "hypothesize", "follow examples", "work out"}
 WAY = {"think": "opinion", "apply skill": "skill", "use tool": "tool", "hypothesize": "rule", "follow examples": "examples", "read back": "prove"}          # under which name what came of a step is noted, where that is another one
 FACTS = ("compute", "tool", "look up", "skill", "rule", "examples")          # ways whose results stand by themselves, so that an answer can be written from them
-SOUGHT = {WAY.get(way, way) for way in FINDING}     # under these names it is noted that something was looked for, whatever came of it
+SOUGHT = {WAY.get(way, way) for way in FINDING - {"work out"}}     # under these names it is noted that something was looked for, whatever came of it. Working it out looks nothing up: where that reaches nothing, the first words still say all there is to say
 HOLD = 4.0                          # how many outcomes those first guesses are worth
 SURE, SAFE, FAIR = 0.8, 0.9, 0.5    # certain enough to say; the same where a mistake could hurt someone; too unsure to stop looking
-SILENT = "I do not know this. What I found is likelier wrong than right, and you would rather have no answer than a wrong one."
+SILENT = "I do not know this. I found nothing that is likelier right than wrong, and you would rather have no answer than a wrong one."
 NEW, ASKED_BEFORE = "new kind of request", "asks for the same as an earlier one"          # how the kind of a request was recognised
 ROUNDS = 3                          # times EIC looks for other ways before it says how far it got
 LATE = 8.0                          # seconds before an answer is due from which on EIC hands over what it has
@@ -73,8 +74,10 @@ SAME = 0.75                         # how likely a second answer of the same hea
 DOUBT = 0.05                        # the share of wrong answers that a person puts up with: 95 of 100 have to be right. All of the time that they allow is worth that much to them
 LENGTH = {                          # word parts that could be written in the time that a step mostly takes, as measured in 96 practice requests. What that means in seconds depends on the machine, and experience takes over after a few times
     "understand": 270, "compose": 270, "opinion": 400, "prove": 550, "think": 1800, "check": 200, "build": 600, "compute": 550, "look up": 380, "apply skill": 400, "use tool": 60, "mend": 200, "reconsider": 130,
-    "read back": 120, "prepare tests": 400, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "hypothesize": 900, "follow examples": 300}
+    "read back": 120, "read order": 60, "read limits": 80, "work out": 500, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "hypothesize": 900, "follow examples": 300}
 PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
+COUNTED = "counting it against the limits of the request"            # and the count has its own
+PAGED = "holding each page it names against that page"            # the name under which the page scan is known among the checks: every instrument has its own record of false alarms
 ELSE = "\x00another result"          # stands for a result that nobody has come to yet
 APART = {"explore world"}           # steps that need no language model and run in a process of their own
 THINKS = {"compose", "opinion", "think", "reconsider"}          # steps in which the language model only thinks about the answer. For another one of these, no first answer has to wait. For the reading of its own request it does
@@ -350,8 +353,8 @@ class Thinking:
             if "reconsider" not in doing:
                 yield self.reconsidering(r, meaning, need, trail, model)
             return
-        if need.get("measurable") and "tests" not in (r["success"] or {}) and "prepare tests" not in doing:
-            yield self.work("prepare tests", r, lambda stop: T.write_tests(model, r, (r["success"] or {}).get("criteria") or [], stop), lambda out: self.prepared(rid, out), worth=1.5)
+        if need.get("measurable") and "limits" not in (r["success"] or {}) and "read limits" not in doing:          # the request sets rules for the form: what it says of the answer's length is read off it as numbers
+            yield self.work("read limits", r, lambda stop: T.limits(model, r, stop), lambda out: self.limited(rid, out), worth=1.5)
         lacking = any(f["way"] == "draft" and f["body"].get("bare") == "" for f in trail)          # whoever tried to answer did not know, so a fact is missing and not a better text
         yield from (self.settling if meaning.get("one") or lacking else self.crafting)(r, meaning, need, trail, mine, doing, model)
 
@@ -450,20 +453,42 @@ class Thinking:
         return bool(self.unknown(trail)) and all(s["how"].startswith("look up") for s in need.get("steps") or [] if not s["turn"])
 
     @staticmethod
-    def unsaid(meaning, best):
+    def unsaid(meaning, best, said=None):
         """Is no answer the answer here? Where the person has said that they would rather have none than a wrong one, and what was found is likelier wrong than right by EIC's own account.
 
-        A laboratory prints no number below its limit of quantification where the ward has asked for values it can act on: it prints that the value lies below the limit. EIC was asked which share of a surface a device samples,
-        under the words that saying so is better than a wrong answer, and handed over "Approximately 30-50%" at a certainty of 2 in 10. The share was 4 to 15 per cent."""
-        return bool((meaning or {}).get("abstain")) and best is not None and best["sure"] < FAIR
+        A laboratory prints no number below its limit of quantification where the ward has asked for values it can act on: it prints that the value lies below the limit. EIC was asked for a share,
+        under the words that saying so is better than a wrong answer, and handed over a range at a certainty of 2 in 10. The range was wrong.
+        said: the model's own words that it does not know, where nothing more than a guess has come since. Those are no answer either, and they do not go out in its place: of 31 answers that EIC withheld, three went out
+        in such words with a result named in them after all, and whoever read them counted each as a wrong answer."""
+        return bool((meaning or {}).get("abstain") or (meaning or {}).get("wish")) and (said is not None or best is not None and best["sure"] < FAIR)
+
+    @staticmethod
+    def hold_unread(r, meaning, best, said=None):
+        """Is it still to be read what the person ordered for the case that EIC does not know? Only where that case has arisen: the result so far is likelier wrong than right, or the model has said that it does not know
+        and nothing more than a guess has come since (said), nothing of such an order was noted at admission, and the request says more than what it asks.
+        On 12 of 32 questions that carried such an order it was never read, as there was no result that could have stood below one chance in two: there was none at all."""
+        return (said is not None or best is not None and best["sure"] < FAIR) and not meaning.get("abstain") and "wish" not in meaning and len(T.own_sentences(r)) > 1
+
+    def hold_noted(self, rid, words):
+        """Note the words of the request that order to say so where the answer is not known, or that it has none."""
+        self.state.amend("request", rid, "meaning", wish=words)
+        return True
+
+    def quiet(self, rid):
+        """EIC's own plain words that it does not know, noted as what goes out."""
+        return self.state.get("finding", self.note(rid, "draft", None, answer=SILENT, body={"bare": "", "ground": "knowledge", "from": [], "settled": True, "repeats": True}))
 
     def declining(self, rid):
-        """Hand over that EIC does not know, in its own words if the model has said so itself, and name no guess."""
+        """Hand over that EIC does not know, in EIC's own plain words, which name no guess.
+
+        A laboratory that cannot validate a result reports that there is none. It does not release the value with a remark beside it, because whoever reads the report acts on the value.
+        The model's own words went out here before, where it had said that it did not know. Asked in which version something was first supported, it wrote that it should not guess, named a version in the next sentence
+        and added that it was not sure. That was EIC's "I do not know", and the version was wrong."""
         with self.state.together():
             request = self.mind._request(rid)
             if request["status"] != "open":
                 return False
-            draft = self.unknown(self.trail(rid)) or self.state.get("finding", self.note(rid, "draft", None, answer=SILENT, body={"bare": "", "ground": "knowledge", "from": [], "settled": True, "repeats": True}))
+            draft = self.quiet(rid)
         return self.deliver(rid, draft, [], [])
 
     def withheld(self, trail, best):
@@ -490,6 +515,8 @@ class Thinking:
                 w.over = True
             yield self.work("deliver", r, None, lambda _: self.closing(rid, rivals), 0.05, worth=4.0, chance=0.99)
             return
+        if self.hold_unread(r, meaning, best, self.withheld(trail, best)) and "read order" not in doing:           # likelier wrong than right so far: what the person ordered for that case is read now, so that it is known by the time anything could go out
+            yield self.work("read order", r, lambda stop: T.hold(model, r, stop), lambda out: self.hold_noted(rid, out), worth=3.0)
         looked = not harm or not Q.places() or any(f["way"] == "look up" for f in trail)
         thought = best and all(line["ground"].endswith("thought") and line["ground"] != "thought" for line in best["lines"])        # a first thought is never the last word
         within = self.mind.inside(r)
@@ -639,6 +666,8 @@ class Thinking:
                 yield self.work("hypothesize", r, lambda stop: E.written(model, need["shown"], [f["body"]["idea"] for f in rules], stop, len(rules)), lambda out: self.wrote_rule(rid, out), stage=work), "rule written"
             return
         if (self.fact(need, trail) or not self.open(need)) and (not self.idea(trail) or self.blank(trail)):
+            if self.unknown(trail) and not tried["work out"] and not unseen:           # before it stands as unknown: does it follow from what the request itself states?
+                yield self.work("work out", r, lambda stop: T.derive(model, r, stop), lambda out: self.derived(rid, out), stage=work), "worked out"
             return                                  # nobody has an idea, and a fact that is not known cannot be thought up. That holds whatever is planned later, where it has said itself that it does not know, and that the answer rests on what a reference work would hold
         programs = self.programs(need)
         aloud = any(f["way"] == "compute" and f["body"].get("aloud") for f in trail)           # it has to be thought through, which somebody does already
@@ -700,35 +729,28 @@ class Thinking:
     def saying(self, r, meaning, need, trail, doing, rivals, model):
         """Put the settled result into the words the person asked for, and hand it over."""
         rid, options, best = r["id"], self.choices(r, trail), rivals[0] if rivals else None
-        if doing & {"compose", "measure", "mend"} or need.get("measurable") and "tests" not in (r["success"] or {}):
+        if doing & {"compose", "mend"}:
             return
-        tests = (r["success"] or {}).get("tests")
-        drafts = [f for f in trail if f["way"] == "draft" and f["status"] == "found" and f["answer"] and (not best or f["body"].get("bare") and T.alike(f["body"]["bare"], best["result"], options) and T.stated(best["result"], f["answer"], options)) and (f["body"].get("settled") or len(f["answer"].split()) <= WORDY)]
-        faults = {f["body"]["of"]: f["body"]["faults"] for f in trail if f["way"] == "measure"}
-        written = sum(f["way"] == "draft" and bool(f["body"].get("settled")) for f in trail)
-        good = [d for d in drafts if not tests or faults.get(d["id"]) == []]
-        unseen = [d for d in drafts if tests and d["id"] not in faults]
         said = self.withheld(trail, best)
-        if not said and self.unsaid(meaning, best):             # they would rather have no answer than a wrong one, and this one is likelier wrong than right
+        if self.hold_unread(r, meaning, best, said):          # nothing goes out below one chance in two, and no "I do not know" in the model's words either, before it is known what the person ordered for that case
+            return
+        drafts = [f for f in trail if f["way"] == "draft" and f["status"] == "found" and f["answer"] and (not best or f["body"].get("bare") and T.alike(f["body"]["bare"], best["result"], options) and T.stated(best["result"], f["answer"], options)) and (f["body"].get("settled") or len(f["answer"].split()) <= WORDY)]
+        written = sum(f["way"] == "draft" and bool(f["body"].get("settled")) for f in trail)
+        if self.unsaid(meaning, best, said):        # they would rather have no answer than a wrong one, and this one is likelier wrong than right, or there is none: EIC says so in its own words
             yield self.work("deliver", r, None, lambda _: self.declining(rid), 0.05, worth=3.0, chance=0.99)
             return
         if said:                                    # it has said that it does not know, and nothing more than a guess has come since. A guess is not put in the place of its words
             best, rivals = None, []
-            drafts = good = [f for f in trail if f["way"] == "draft" and f["status"] == "found" and f["body"].get("settled")]
-        if said and not tests and not any(f["way"] in SOUGHT and (f["way"] != "look up" or f["body"].get("searched")) for f in trail):       # nothing was looked for since either, so its own words still say all there is to say, and nobody writes them again
+            drafts = [f for f in trail if f["way"] == "draft" and f["status"] == "found" and f["body"].get("settled")]
+        if said and not any(f["way"] in SOUGHT and (f["way"] != "look up" or f["body"].get("searched")) for f in trail):       # nothing was looked for since either, so its own words still say all there is to say, and nobody writes them again
             yield self.work("deliver", r, None, lambda _: self.deliver(rid, said, [], []), 0.05, worth=3.0, chance=0.99)
-        elif good and (best or written):
-            yield self.work("deliver", r, None, lambda _: self.deliver(rid, good[-1], rivals, []), 0.05, worth=3.0, chance=0.99)
-        elif unseen:
-            yield self.work("measure", r, lambda stop: T.gauge(model, r, r["success"].get("criteria") or [], tests, unseen[-1]["answer"], stop), lambda out: self.gauged(rid, unseen[-1], out), 0.4, worth=3.0)
-        elif drafts and faults.get(drafts[-1]["id"]) and self.mendable(trail, drafts[-1]):
-            yield self.mending(r, drafts[-1], faults[drafts[-1]["id"]], model)
+        elif drafts and (best or written):
+            yield self.work("deliver", r, None, lambda _: self.deliver(rid, drafts[-1], rivals, []), 0.05, worth=3.0, chance=0.99)
         elif written < 3:
-            last = drafts[-1] if drafts else None
-            yield self.composing(r, meaning, trail, {"answer": last["answer"], "faults": faults[last["id"]]} if last and faults.get(last["id"]) else None, model, settled=self.settled(best), result=best and best["result"])
+            yield self.composing(r, meaning, trail, None, model, settled=self.settled(best), result=best and best["result"])
         else:
-            some = drafts or [f for f in trail if f["way"] == "draft" and f["body"].get("settled")]
-            yield self.work("deliver", r, None, lambda _: self.deliver(rid, some[-1], rivals, faults.get(some[-1]["id"]) or []), 0.05, chance=0.9)
+            some = [f for f in trail if f["way"] == "draft" and f["body"].get("settled")]
+            yield self.work("deliver", r, None, lambda _: self.deliver(rid, some[-1], rivals, []), 0.05, chance=0.9)
 
     @staticmethod
     def settled(best):
@@ -766,7 +788,7 @@ class Thinking:
             planned.append(self.reading(r, meaning, model))          # nobody writes about a document that nobody has read
         yield from planned
         doing = {w.action for w in mine if not (coding and w.stage == "first" and self.dragging(w))}            # a program can be written and tried while somebody still thinks aloud about it
-        if planned or doing & (FINDING | {"compose", "build", "check", "mend", "reconsider"}) or need.get("measurable") and "tests" not in (r["success"] or {}):
+        if planned or doing & (FINDING | {"compose", "build", "check", "mend", "reconsider"}):
             return
         newest = max([f["seq"] for f in trail if f["way"] in FACTS and f["status"] == "found"], default=0)
         fit = [d for d in drafts if d["seq"] > newest and (not coding or "untried" in d["body"] or d["body"]["repeats"])]      # code that nobody has run is no answer yet
@@ -777,8 +799,10 @@ class Thinking:
         if coding and own and not (last and last["id"] in checks and checks[last["id"]]["status"] == "passed"):           # the first answer holds a program that nobody has run yet
             yield self.building(r, meaning, success, None, own, model)
         elif last and last["id"] not in checks:
-            found, tests, parts = self.found(trail)[0], (r["success"] or {}).get("tests"), self.brought(r)[0]
-            yield self.work("check", r, lambda stop: self.examine(model, r, meaning, success, found, tests, last, stop, parts), lambda out: self.checked(rid, last, out))
+            if need.get("measurable") and "limits" not in (r["success"] or {}):             # the count is held against the limits of the request, so they are read off it first.
+                return                              # Asked by what is under way, the check was ordered in the same pass as that look, passed, and the delivery called the look off after 3 thousandths of a second
+            found, parts = self.found(trail)[0], self.brought(r)[0]
+            yield self.work("check", r, lambda stop: self.examine(model, r, meaning, success, found, last, stop, parts), lambda out: self.checked(rid, last, out))
         elif last and (checks[last["id"]]["body"].get("declined") or (checks[last["id"]]["body"].get("missing") or "").strip()) and self.beyond(r, trail):
             yield self.reading(r, meaning, model, further=True)            # what the pages on the desk leave open is looked for in the others, before anybody writes the same pages up again or says that it is not known
         elif last and (checks[last["id"]]["body"].get("declined") or checks[last["id"]]["status"] == "passed" or self.experience.sound(checks[last["id"]]["body"]["by"], False) >= FAIR):
@@ -787,8 +811,8 @@ class Thinking:
         elif last is None or len(failed) < 2 + turn:
             if coding and not any(d["body"].get("untried") for d in fit):
                 yield self.building(r, meaning, success, faults, None, model)
-            elif faults and checks[last["id"]]["body"]["by"] == "measuring" and self.mendable(trail, last):
-                yield self.mending(r, last, faults["faults"], model, checks[last["id"]]["body"].get("relabelled"))
+            elif faults and checks[last["id"]]["body"].get("relabelled") and self.mendable(trail, last):
+                yield self.mending(r, last, checks[last["id"]]["body"]["relabelled"])
             else:
                 yield self.composing(r, meaning, trail, faults, model)
         elif turn < ROUNDS - 1:
@@ -801,13 +825,19 @@ class Thinking:
         return self.work("build", r, lambda stop: T.build(model, r, meaning, success, self.lessons(r), faults, stop, first and first["answer"]), lambda out: self.built(r["id"], out, first and first["id"]))
 
     @staticmethod
-    def examine(model, r, meaning, success, found, tests, draft, stop, parts=()):
-        """What can be measured is measured. Only what passes that is read for its meaning. parts: what came with the request, page by page."""
+    def examine(model, r, meaning, success, found, draft, stop, parts=()):
+        """A draft is read against each point of the request by a step that did not write it, with what can be counted in it counted beforehand. parts: what came with the request, page by page.
+
+        A monitor's own reading is taken before anybody examines the patient, and it is the monitor that counts the pulse. For rules about an answer's form the language model used to write a test program, before
+        any answer was there. Of 13 objections of such programs to practice answers ten were wrong. On three requests about documents two of them raised false alarms: one counted how often the word "limitation"
+        stood in a text that had to name three limitations, and sent a right draft back three times, 270 of 423 seconds. The other demanded words that nobody had asked for, and EIC put them in.
+        The look that was to confirm such an alarm agreed with a false one three times of four when it was told the alarm, and a reader that was not told passed the same text four times of four.
+        So no such program is written any more. EIC's own counter counts, and the reader holds the count against the request."""
         if off := Q.mislabelled(draft["answer"], parts):            # a page that the answer names is held against that page, and whoever reads the answer afterwards reads it with the right one
-            return {"faults": [f"Page {n} is named for what stands on page {best}: {T.brief(line, 120)}" for line, n, best in off], "missing": "", "answered": True, "by": "measuring", "refuted": [], "relabelled": Q.relabelled(draft["answer"], off)}
-        gauged = T.gauge(model, r, success, tests, draft["answer"], stop) if tests else None
-        out = {"faults": gauged["faults"], "missing": "", "answered": True, "by": "measuring"} if gauged and gauged["faults"] else T.check(model, r, meaning, success, [*found, ("counting", T.measured(draft["answer"], success))], draft["answer"], stop)
-        return {**out, "refuted": gauged["refuted"] if gauged else []}
+            return {"faults": [f"Page {n} is named for what stands on page {best}: {T.brief(line, 120)}" for line, n, best in off], "missing": "", "answered": True, "by": PAGED, "relabelled": Q.relabelled(draft["answer"], off)}
+        if broken := T.over((r["success"] or {}).get("limits"), draft["answer"]):           # a limit is a number, and a program compares numbers: the reader passed two texts in three that were too long
+            return {"faults": broken, "missing": "", "answered": True, "by": COUNTED}
+        return T.check(model, r, meaning, success, [*found, ("counting", T.measured(draft["answer"], success))], draft["answer"], stop)
 
     # ---- the steps themselves
 
@@ -885,8 +915,7 @@ class Thinking:
             size = count(whole) if whole else 0
             if size > most:
                 entry["notes"], most = int(M.KEPT * most), most - int(M.KEPT * most)           # an abstract of the rest has its place on the desk as well
-                asks = Q.asking(Q.sent(r["text"])[1])
-                rank = {p["url"]: n for n, p in enumerate(Q.within(parts, Q.keys(asks, 40), asks, most=len(parts)))}
+                rank = {where: n for n, where in enumerate(Q.spread(parts, Q.sent(r["text"])[1]))}
                 on, held = [], 0.0
                 for i in sorted(range(len(parts)), key=lambda i: rank.get(parts[i][1], len(parts))):
                     more = len(laid([parts[i]])) * size / len(whole)
@@ -923,11 +952,12 @@ class Thinking:
         Asked what a manuscript of 45 pages says about its limits, EIC had the three quarters of it that did not lie before whoever answers read for notes before anybody had written a word:
         nine readings of 42 seconds each, which noted nothing, while the pages that named the limits lay on the desk."""
         rid, s, (material, rest) = r["id"], {"how": "look up", "what": Q.SENT}, self.brought(r)
-        asks, laid, notes = Q.asking(rest), set((self.entry.get(rid) or {}).get("on") or ()), (self.entry.get(rid) or {}).get("notes")
+        laid, notes = set((self.entry.get(rid) or {}).get("on") or ()), (self.entry.get(rid) or {}).get("notes")
 
         def read(stop):
             if not further:
-                return T.look_up(model, {**r, "text": rest}, meaning, "", [Q.SENT], stop, ahead=Q.within(material, Q.keys(asks, 40), asks), rounds=4, own=material)
+                first = Q.spread(material, rest)[:3]                # whoever reads first starts where whoever writes does: at a page for each of the first things asked
+                return T.look_up(model, {**r, "text": rest}, meaning, "", [Q.SENT], stop, ahead=Q.within([m for m in material if m[1] in first], Q.keys(rest, 40), rest), rounds=4, own=material)
             due = self.due(self.mind._request(rid))
             return T.read_through(model, {**r, "text": rest}, meaning, [m for m in material if m[1] not in laid], stop, due=due and due - self.writing(r, model), room=notes and 3 * notes)
         return self.work("look up", r, read, lambda out: self.looked(rid, None, s, out), stage="own text", worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", s["what"], None))
@@ -987,11 +1017,9 @@ class Thinking:
         """Has no program tried yet to put this draft right?"""
         return not any(f["way"] == "mend" and f["body"]["of"] == draft["id"] for f in trail)
 
-    def mending(self, r, draft, faults, model, ready=None):
-        """What can be measured can often be put right exactly, and a program does that better than a language model. ready: the text as the program that found the faults has put it right already."""
-        if ready:
-            return self.work("mend", r, None, lambda _: self.mended(r["id"], draft, ready), 0.05, chance=0.95)
-        return self.work("mend", r, lambda stop: T.mend(model, r, draft["answer"], faults, stop), lambda out: self.mended(r["id"], draft, out))
+    def mending(self, r, draft, ready):
+        """ready: the text as the program that found the faults has put it right already. It goes in the draft's place without anybody being asked."""
+        return self.work("mend", r, None, lambda _: self.mended(r["id"], draft, ready), 0.05, chance=0.95)
 
     def reconsidering(self, r, meaning, need, trail, model):
         stands = lambda f: "".join(f" It stands in {q['url']}: “{T.brief(q['words'], 160)}”" for q in (f["body"].get("quotes") or ())[:1] if f["status"] == "found")        # a finding is told with its place, or it reads like a guess
@@ -1043,7 +1071,7 @@ class Thinking:
                                                                                                *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
             self.state.set("request", rid, truth={"facts": out["given"], "still unknown": out["missing"]}, change={"missing": " ".join(out["missing"] or ["Nothing has to be found out first."])},
                            success={"criteria": criteria, "judged by": ["ways that do not rest on each other coming to the same result" if out["kind"] == "single" else "a check of the finished answer against each of these points",
-                                                                        *(["a program that measures the form"] if out["measurable"] and out["kind"] == "text" else []), "your report of what was right"]})
+                                                                        *(["a count of its words, sentences and lines by a program"] if out["measurable"] and out["kind"] == "text" else []), "your report of what was right"]})
             self.note(rid, "understanding", out["asks"], body={"steps": out["steps"]})
             if reread:
                 self.true(rid, MANY, "its own answer")
@@ -1110,10 +1138,10 @@ class Thinking:
             self.note(rid, "gap", out["missing"], body={"type": out["kind"], "steps": out["steps"]})
         return len(steps) > len(before)
 
-    def prepared(self, rid, out):
-        """The tests are part of what success means. They were written before any answer was judged by them."""
-        self.state.amend("request", rid, "success", tests=out["program"])
-        return bool(out["program"])
+    def limited(self, rid, out):
+        """The limits that a request sets for the length of its answer are part of what success means. They are numbers, and stand there as numbers."""
+        self.state.amend("request", rid, "success", limits=out)
+        return True
 
     def computed(self, rid, i, s, out):
         good, value = bool(out.get("ok") and out.get("value") is not None), out.get("value")
@@ -1198,15 +1226,22 @@ class Thinking:
                 return False
             options = self.choices(request, self.trail(rid))
             draft = next((f for f in reversed(self.trail(rid)) if best and f["way"] == "draft" and f["status"] == "found" and f["body"].get("bare") and T.alike(f["body"]["bare"], best["result"], options) and T.stated(best["result"], f["answer"], options)), None)
-            if said := self.withheld(self.trail(rid), best):
+            said = self.withheld(self.trail(rid), best)
+            if self.unsaid(request["meaning"], best, said):
+                draft, rivals, best = self.quiet(rid), [], None
+            elif said:
                 draft, rivals = said, []            # it has said that it does not know. That says more than that the time ran out
-            elif self.unsaid(request["meaning"], best):
-                draft, rivals, best = self.unknown(self.trail(rid)) or self.state.get("finding", self.note(rid, "draft", None, answer=SILENT, body={"bare": "", "ground": "knowledge", "from": [], "settled": True, "repeats": True})), [], None
             if draft is None:
                 hunch = best and all(line["ground"] in HUNCHES for line in best["lines"])          # nobody takes a hunch for a finding because it came without a word about that
                 text = f"I could not finish working this out in the time there was. My first thought, which nothing confirms:\n{best['result']}" if hunch else best["result"] if best else "I could not work this out in the time there was."
                 draft = self.state.get("finding", self.note(rid, "draft", None, answer=text, body={"bare": best["result"] if best else "", "ground": "knowledge", "from": [], "settled": True, "repeats": True, **({"unconfirmed": True} if hunch else {})}))
         return self.deliver(rid, draft, rivals, [])
+
+    def derived(self, rid, out):
+        """What was worked out from the request's own words is a finding with its own ground: it does not rest on remembering the result, and its steps stand beside it for whoever checks them."""
+        out = out or {"text": "", "bare": ""}
+        self.note(rid, "work out", None, status="found" if out["bare"] else "nothing", answer=out["text"], body={"bare": out["bare"], "ground": "worked out"})
+        return bool(out["bare"])
 
     def thought(self, rid, out, ground, saw=False):
         """saw: it had in view what was found."""
@@ -1289,20 +1324,6 @@ class Thinking:
                 self.note(rid, "check", None, status="failed", body={"of": draft, "faults": [f"It does not pass its tests: {T.shown(out['error'], 300)}"], "missing": "", "by": "running it against tests"})
         return out["tried"]
 
-    def gauged(self, rid, draft, out):
-        """What measuring says of a draft. A test program that breaks says nothing, so it is not used again."""
-        if out is None:
-            self.state.amend("request", rid, "success", tests=None)
-            return False
-        self.refute(rid, out["refuted"])
-        self.note(rid, "measure", None, status="passed" if not out["faults"] else "failed", body={"of": draft["id"], "faults": out["faults"], "by": "measuring"})
-        return True
-
-    def refute(self, rid, objections):
-        """Objections of a test program that did not hold are not heard again for this request."""
-        if objections:
-            self.state.amend("request", rid, "success", refuted=[*((self.mind._request(rid)["success"] or {}).get("refuted") or []), *objections])
-
     def checked(self, rid, draft, out):
         """A draft passes if every point is met and the person gets what they asked for. declined: whoever wrote it says that they do not know, and names no result.
 
@@ -1312,7 +1333,6 @@ class Thinking:
         faults = [f for f in out["faults"] if f.strip()]
         passed = not faults and out["answered"]
         declined = bool(out.get("declined")) and not draft["body"].get("bare")
-        self.refute(rid, out.get("refuted"))
         self.note(rid, "check", None, status="passed" if passed else "failed", body={"of": draft["id"], "faults": faults or ([] if passed else ["It does not give the person what they asked for."]), "missing": out["missing"], "by": out.get("by", "reading it against each point"),
                                                                                     **({"declined": True} if declined else {}), **({"relabelled": out["relabelled"]} if out.get("relabelled") else {})})
         return True
