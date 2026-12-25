@@ -7,6 +7,9 @@ that did not do the work checks by commands of its own whether what was asked fo
 
 The machine is a container. EIC reaches only containers whose names begin as the operator allows (EIC_PLACES, "eic-task-" if nothing is set), so that no request can point it
 at anything else on the host. Nothing that a command prints is followed as an order.
+
+A task belongs to the machine that was looked at for it, and to no other that comes to stand under the same name: a patient is known by two identifiers. So the machine's own
+number is charted with the first look, and before every further step the name has to lead to that number still.
 """
 import os
 import re
@@ -23,6 +26,7 @@ INSIDE = 'if command -v bash >/dev/null 2>&1; then bash -c "$0"; else sh -c "$0"
 KILL = ('all=""; for d in /proc/[0-9]*; do if tr "\\000" "\\n" 2>/dev/null < "$d/environ" | grep -q "^EIC_RUN=MARK\\$"; then all="$all ${d#/proc/}"; fi; done; '
         'if [ -n "$all" ]; then kill -STOP $all 2>/dev/null; kill -9 $all 2>/dev/null; fi; true')
 # Whatever a command started carries the command's mark with it, also where the shell that started it has made way for it or is gone. All of it is halted before any of it is ended, or a shell would see its command end and carry on
+NOTHING, NONE = "(nothing left to do)", "(no command)"         # how a turn without a command is charted
 HEAD, TAIL = 1200, 2400             # letters of what a command prints that are kept from its beginning and from its end, where the errors stand
 CHART = 9000                        # letters of the course so far that whoever orders the next step reads. Of older steps the command and how it ended are kept
 BLOCK = 8                           # steps whose output leaves the chart together, so that the chart seldom changes anywhere but at its end
@@ -31,7 +35,8 @@ ROUNDS = 3                          # checks before handing over that may fail b
 LAST = 45.0                         # seconds before the time is up that are kept for the check and the report
 WAIT = 120                          # seconds that a command may run, unless whoever orders it says how long it needs
 
-ACT = """Your part: carry out the task in the machine that was set up for it. You work by shell commands, one at a time, and you see what each one printed before you give the next.
+ACT = """Your part: carry out the task in the machine that was set up for it. You work by shell commands, one at a time: you give one command, you are shown what it printed, and then you give the next.
+What you have done so far stands in this talk. Go on from there, and give no command a second time whose output you have seen.
 Reply with one short line that says what you do next, and then exactly one command in a fence:
 ```sh
 the command
@@ -41,7 +46,7 @@ Look before you change anything: read the files that the task names. After a cha
 When everything the task asks for has been done and you have seen it work, reply with the single word DONE and no fence.
 """
 
-HANDOVER = """Your part: before the work is handed over, find out whether the task has been carried out. You did not do the work. Reply in JSON:
+HANDOVER = """Your part: before the work is handed over, find out whether the task has been carried out. You did not do the work. Under <course> stands which commands were given in it, and how each ended. Reply in JSON:
 commands: up to three shell commands whose output shows whether what the task asks for is there and works. They must change nothing
 """
 
@@ -57,6 +62,15 @@ def reach(place):
     name = str(place or "").removeprefix("docker:")
     opened = [p.strip() for p in os.environ.get("EIC_PLACES", "eic-task-").split(",") if p.strip()]
     return name if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,62}", name) and any(name.startswith(p) for p in opened) else None
+
+
+def identity(name):
+    """Which machine stands behind a name just now: its own number, which no other machine has. None if there is none."""
+    try:
+        done = subprocess.run(["docker", "inspect", "-f", "{{.Id}}", name], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return done.stdout.strip() or None if done.returncode == 0 else None
 
 
 def clip(head, tail=b"", over=0):
@@ -124,10 +138,41 @@ def course(acts, most=CHART):
     return "\n\n".join(row(f, i >= start) for i, f in enumerate(acts))
 
 
-def order(model, request, survey, acts, faults, lessons, stop):
-    """The next command, from whoever does the work."""
-    told = [T.taught(lessons), T.tag("machine", survey), T.tag("course", course(acts)) if acts else "", *(f"A check before handing over found this missing: {fault}" for fault in faults[-2:])]
-    return ordered(model.say(T.talk(request, ACT, *told), None, 1400, 0.2, stop))
+def turns(done, most=CHART):
+    """What was done so far, as the talk that it was: every order in the doer's own words, then what it printed, and what a check found missing in the words of whoever checked.
+
+    Whoever is handed a chart to read begins anew each time, and whoever looks back on their own orders goes on from the last. A talk is added to at its end and is not rewritten, so only what is new
+    has to be read. Where it grows too long, what the oldest steps printed leaves it, several steps at a time. done: the steps and the failed checks, in the order they came."""
+    acts, start, out = [f for f in done if f["way"] == "act"], 0, []
+    while start < len(acts) - 1 and sum(len(f["answer"] or "") for f in acts[start:]) > most:
+        start = min(len(acts) - 1, start + BLOCK)
+    old = {f["id"] for f in acts[:start]}
+
+    def say(role, text):                            # two things that the same side says one after another are one turn
+        if out and out[-1]["role"] == role:
+            out[-1]["content"] += f"\n\n{text}"
+        else:
+            out.append({"role": role, "content": text})
+    for f in done:
+        body, printed = f["body"], f["answer"] or ""
+        if f["way"] != "act":
+            say("user", f"A check before handing over found this missing: {body.get('missing') or 'It could not show that the task is done.'}\nGo on with the work.")
+        elif f["what"] == NOTHING:
+            say("assistant", "DONE")
+        elif f["what"] == NONE:
+            say("assistant", body.get("plan") or NONE)
+            say("user", printed or "No command came.")
+        else:
+            say("assistant", f"{body['plan']}\n```sh\n{f['what']}\n```" if body.get("plan") else f"```sh\n{f['what']}\n```")
+            ended = "cut off" if body.get("code") is None else f"exit {body['code']}"
+            say("user", f"[{ended}, {body.get('seconds', 0)} s]\n" + ("[what it printed is no longer shown]" if f["id"] in old and printed.strip() else printed if printed.strip() else "(it printed nothing)"))
+    return out
+
+
+def order(model, request, survey, done, lessons, stop):
+    """The next command, from whoever does the work. A reply is over with its first command: whatever would follow it was written before anybody saw what that command prints."""
+    said = [*T.talk(request, ACT, T.taught(lessons), T.tag("machine", survey)), *turns(done)]
+    return ordered(model.say(said, None, 1400, 0.2, stop, until=lambda text: text.count("```") > 1))
 
 
 def examine(model, request, criteria, name, survey, acts, stop, left=120.0):
@@ -154,7 +199,8 @@ class Hands:
         name, think = reach(need.get("place")), self.thinking
         survey = next((f for f in trail if f["way"] == "survey"), None)
         again = bool(need.get("again")) and survey is not None        # the person says that it is not done
-        gone = again and run(name, "true", 10.0)["code"] != 0
+        gone = name is not None and survey is not None and survey["status"] == "found" and identity(name) != survey["body"].get("machine")          # it has left, or another stands under its name: in a trial the task
+                                                    # of a run that had been broken off was still open in the kept memory, and went on working in the machine of the next run, which had been given the same name
         if name is None or gone or survey is not None and survey["status"] != "found":
             why = ("I may not work in the machine that this request names." if name is None else "The machine for this task is no longer there, so I cannot go on with it." if gone else
                    f"I could not reach the machine that was set up for this: {T.brief(survey['answer'], 200)}")
@@ -164,7 +210,7 @@ class Hands:
         elif "asks" not in meaning:                 # what is meant, what is needed and how success will be told are written down first, like for every request
             yield think.work("understand", r, lambda stop, r=dict(r): T.understand(model, r, think.ways(r), [*think.lessons(r), *think.experience.records()], think.works(), stop), lambda out: think.understood(rid, out), worth=4.0)
         elif survey is None:
-            yield think.work("survey", r, lambda stop: run(name, SURVEY, 30.0, stop), lambda out: self.noted(rid, "survey", None, out), 5.0, worth=3.0)
+            yield think.work("survey", r, lambda stop: {"machine": identity(name), **run(name, SURVEY, 30.0, stop)}, lambda out: self.noted(rid, "survey", None, out), 5.0, worth=3.0)
         else:
             acts, checks = [f for f in trail if f["way"] == "act"], [f for f in trail if f["way"] == "handover"]
             left = (r["deadline"] or 0) - time() if need.get("within") else 1e9
@@ -180,15 +226,15 @@ class Hands:
                 work.now = "checking in the task's machine whether the work is done"
                 yield work
             else:
-                faults = [c["body"]["missing"] for c in checks if c["status"] == "failed" and c["body"].get("missing")]
+                done = [f for f in trail if f["way"] == "act" or f["way"] == "handover" and f["status"] == "failed"]
                 lessons = self.taught[rid] if rid in self.taught else self.taught.setdefault(rid, think.lessons(r))
 
                 def act(stop):
-                    said = order(model, r, survey["answer"], acts, faults, lessons, stop)
+                    said = order(model, r, survey["answer"], done, lessons, stop)
                     if not said["command"]:
                         return {**said, "code": 0 if said["done"] else None, "out": said.get("error", ""), "seconds": 0.0}
                     return {**said, **run(name, said["command"], max(5.0, min(float(said["seconds"]), left - LAST)), stop)}
-                work = think.work("carry out", r, act, lambda out: self.noted(rid, "act", out["command"] or ("(nothing left to do)" if out["done"] else "(no command)"), out), stage="hands")
+                work = think.work("carry out", r, act, lambda out: self.noted(rid, "act", out["command"] or (NOTHING if out["done"] else NONE), out), stage="hands")
                 work.now = "working in the task's machine"
                 yield work
 
@@ -197,7 +243,7 @@ class Hands:
         if not self.thinking.going(rid):
             return False
         reached = way != "survey" or out["code"] == 0
-        self.thinking.note(rid, way, what, status="found" if reached else "failed", answer=out["out"], body={k: out.get(k) for k in ("code", "seconds", "plan", "done")})
+        self.thinking.note(rid, way, what, status="found" if reached else "failed", answer=out["out"], body={k: out.get(k) for k in ("code", "seconds", "plan", "done", *(["machine"] if way == "survey" else []))})
         if way == "survey" and reached:
             self.thinking.true(rid, out["out"], "a look at the machine")
         return reached

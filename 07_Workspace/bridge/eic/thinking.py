@@ -458,13 +458,13 @@ class Thinking:
             yield from self.saying(r, meaning, need, trail, doing, rivals, model)
             return
         for w in mine:
-            if best and best["sure"] >= FAIR and w.action in FINDING and monotonic() - w.started > PATIENCE * max(w.seconds, 10.0):
+            if best and best["sure"] >= FAIR and self.overdue(w):
                 w.over = True                       # whoever waits for a test that does not come back loses time and learns nothing
                 self.note(rid, *w.gone, "nothing", body={"error": "This took too long, so I went on without it.", "ground": "thought" if w.action == "think" else None})
         first = next((w for w in mine if w.stage == "first" and not w.over), None)
         long = first and self.dragging(first)
-        if any(w.action in FINDING | {"compose", "reconsider"} for w in mine if not w.over and not (long and w is first)):           # one test at a time, as each result decides whether the next is needed at all
-            return
+        if any(w.action in FINDING | {"compose", "reconsider"} for w in mine if not w.over and not (long and w is first) and not self.overdue(w)):           # one test at a time, as each result decides whether the next is needed at all.
+            return                                  # But nobody stands idle behind a test that is long overdue: it goes on, and the next one is ordered beside it
         test = self.next_test(r, meaning, need, trail, mine, model)
         if not test and not looked:                 # what could hurt someone is looked up in any case, however seldom that has brought anything so far
             test = next((w for w in self.planned(r, meaning, need, trail, mine, model) if w.action == "look up" and w.seconds <= self.left(r, need)), None)
@@ -509,6 +509,12 @@ class Thinking:
     def vain(trail):
         """How often each way has come to nothing for this request. Each time makes it half as likely that the same way helps after all."""
         return Counter(f["way"] for f in trail if f["status"] in ("nothing", "failed"))
+
+    @staticmethod
+    def overdue(w):
+        """Has a test taken so much longer than such tests take that nobody should wait behind it any more? A consultation that does not come is chased, and meanwhile the next thing is done.
+        In a practice round a skill that did not fit the question took 203 of its 300 seconds and failed. The program that would have answered it waited behind that the whole time, and never started."""
+        return w.action in FINDING and monotonic() - w.started > PATIENCE * max(w.seconds, 10.0)
 
     def dragging(self, first):
         """Whoever is still thinking about the first answer is not stopped, but nobody waits for them any longer. The time counts from the first word on, because a long text has to be read before anybody can answer."""
@@ -625,8 +631,9 @@ class Thinking:
         lines, options, best, most = self.lines(r, trail), T.choices(r["text"]), None, self.price(need, meaning.get("harm"))
         left, vain, first = self.left(r, need), self.vain(trail), any(w.stage == "first" for w in mine)
         held = self.computable(need, trail, options) or T.brings(r["text"])          # the request itself holds what is needed
+        late = {w.action for w in mine if not w.over and self.overdue(w)}            # what does not come back is not ordered a second time beside itself
         for w, ground in self.further(r, meaning, need, trail, mine, model):
-            if w.seconds > left or first and held and ground == "source":            # it would not be back in time, or takes the machine from somebody who is thinking it through, for something that seldom helps
+            if w.action in late or w.seconds > left or first and held and ground == "source":            # it would not be back in time, or takes the machine from somebody who is thinking it through, for something that seldom helps
                 continue
             w.worth = gain(lines, ground, self.learned(ground, meaning.get("work")), options)
             w.chance = self.mind.chance(w) * in_time(w.seconds, left) * (SELDOM if held and ground == "source" and w.stage != "own text" else 1.0) * 0.5 ** vain[WAY.get(w.action, w.action)]

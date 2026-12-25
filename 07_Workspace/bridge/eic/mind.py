@@ -480,7 +480,7 @@ class Mind:
             w.before, w.started, self.at = margins, monotonic(), w.subject
             if w.voice:
                 apart = w.action in APART                       # it runs in a process of its own and needs no words
-                if apart and not any(v.action in APART for v in self.running.values()) or not apart and sum(v.voice is not None and v.action not in APART for v in self.running.values()) < self.thinking.slots():
+                if apart and not any(v.action in APART for v in self.running.values()) or not apart and sum(v.voice is not None and v.action not in APART for v in self.running.values()) < self.thinking.slots() + any(v.voice is not None and self.thinking.overdue(v) for v in self.running.values()):        # the place kept free for a test is kept no longer once that test is long overdue
                     future = self.thinking.submit(w)
                     self.running[future] = w
                     future.add_done_callback(lambda _: self._notify())

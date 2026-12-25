@@ -256,7 +256,7 @@ def post(url, body, wait, key=None):
 def ask_eic(row, args):
     """As a person would: ask, and look again until there is an answer or patience ends."""
     began, door = time.time(), f"{args.url}/api/skills/eic.request"
-    view = post(door, {"project": args.project, "request": row["question"], **({"files": row["files"]} if row.get("files") else {}), "wait_seconds": min(280, args.patience), "within_seconds": args.patience}, 330)["result"]["data"]
+    view = post(door, {"project": args.project, "request": row["question"], **({"files": row["files"]} if row.get("files") else {}), **({"place": row["place"]} if row.get("place") else {}), "wait_seconds": min(280, args.patience), "within_seconds": args.patience}, 330)["result"]["data"]
     while view["status"] == "open" and time.time() - began < args.patience:
         view = post(door, {"project": args.project, "regarding": view["id"], "wait_seconds": min(280, max(1, args.patience - (time.time() - began)))}, 330)["result"]["data"]
     basis = view["basis"] or {}
@@ -273,6 +273,8 @@ def tell(row, got, args):
         remark = "It does not do this: " + "; ".join(missed(row["key"], got["answer"]))
     elif not got["right"] and row["how"] == "code":
         remark = "The code does not pass these tests: " + " ".join(row["key"]["tests"])
+    elif not got["right"] and got.get("remark"):        # a task whose own tests have spoken
+        remark = got["remark"]
     post(door, {"project": args.project, "regarding": got["request"], "outcome": {"correct": got["right"], **({} if got["right"] else {k: v for k, v in (("answer", truth), ("remark", remark)) if v})}, "wait_seconds": 1}, 60)
     began, quiet = time.time(), 0
     while time.time() - began < args.pause and quiet < 3:              # over as soon as it has nothing left to think over. It practises without end, so that is not waited for
@@ -282,15 +284,15 @@ def tell(row, got, args):
     return round(time.time() - began, 1)
 
 
-def ask_model(row, args, messages=None, heat=None):
-    """The language model by itself. It has as much time as EIC has, and what it has said by then counts."""
+def ask_model(row, args, messages=None, heat=None, until=None):
+    """The language model by itself. It has as much time as EIC has, and what it has said by then counts. until: says of what has been written so far whether the reply is over."""
     body = {"messages": messages or [{"role": "user", "content": row["question"]}], "temperature": (0.3 if not args.think else 0.6) if heat is None else heat, "max_tokens": 6000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}, "stream": True}
     call, said, began = urllib.request.Request(f"{args.model}/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}), [], time.time()
     with urllib.request.urlopen(call, timeout=900) as reply:
         for line in reply:
             if line.startswith(b"data: {"):
                 said += [c["delta"]["content"] for c in json.loads(line[6:]).get("choices") or () if (c.get("delta") or {}).get("content")]
-            if time.time() - began > args.patience:
+            if time.time() - began > args.patience or until and until("".join(said)):
                 break
     return {"answer": "".join(said), "tokens": len(said), "cut": time.time() - began > args.patience}
 
@@ -306,7 +308,8 @@ def asking(args, how, who):
         except Exception as error:          # a question that broke counts as wrong, and says why
             got = {"answer": None, "broke": f"{type(error).__name__}: {error}"[:300]}
         got = {"id": row["id"], "set": row["set"], "who": who, "seconds": round(time.time() - began, 1), **got}
-        got["right"] = bool(right(row, got["answer"] or "")) if row["how"] != "criteria" else None       # criteria in words are judged afterwards, by a reader
+        if "right" not in got:                  # a task that brings its own tests has been judged by them already
+            got["right"] = bool(right(row, got["answer"] or "")) if row["how"] != "criteria" else None       # criteria in words are judged afterwards, by a reader
         if args.tell and got.get("request") and (got["answer"] is not None or row.get("truth") or isinstance(row["key"], list)):
             got["thought over"] = tell(row, got, args)
         with out.open("a") as sheet:

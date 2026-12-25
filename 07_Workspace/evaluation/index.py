@@ -13,6 +13,11 @@
     python evaluation/index.py rubric --folder GDP.pdf/tasks --out points.jsonl eic_work.jsonl alone_work.jsonl
     python evaluation/index.py passed --in points.jsonl --grades met.jsonl --out M5_work.json
 
+    python evaluation/index.py machines --folder tasks --out tasks.jsonl
+    python evaluation/index.py controls --in tasks.jsonl
+    python evaluation/index.py work --in tasks.jsonl --out eic_tasks.jsonl --url http://127.0.0.1:8787 --patience 3600 [--tell]
+    python evaluation/index.py bare --in tasks.jsonl --out alone_tasks.jsonl --patience 3600
+
 The index (https://artificialanalysis.ai/methodology/intelligence-benchmarking, version 5.1.1) is the mean of four categories:
 knowledge work, coding, science and general. Three of them hand the system a machine to work in. This file holds the part that
 needs nothing but questions: the public tenth of AA-Omniscience v1.1 (300 of 3,000 questions, Apache-2.0). Of the index's 100
@@ -33,6 +38,14 @@ task's own list, and `rubric` hands that reader each answer with those points an
 the task's own container, five times a task. Here EIC gets the document through its ordinary entry, and the model by itself
 gets as much of the document's text as it can take in at once.
 
+Coding and science: Terminal-Bench and Terminal-Bench-Science hand the system a machine and judge by the task's own tests. `machines`
+turns a folder of tasks in that layout (task.toml, instruction.md, environment/Dockerfile, tests/test.sh) into rows. `work` starts
+each task's container without any network, names it in the request, and lets EIC carry the task out there through its ordinary
+entry. Then the task's tests run in that container, and their reward counts and nothing else. `bare` gives the language model
+the same machine in a plain loop: one command, its output, the next command. Nothing of a task's tests is shown to either.
+`controls` comes before any of that: a task counts here only if its tests fail on the machine as it starts and pass once the
+task's own solution has run, since a test that cannot pass on this computer says nothing about whoever fails it.
+
 These are our own runs. Artificial Analysis publishes no way to hand a system in, and a score from here is not theirs.
 """
 import argparse
@@ -43,7 +56,11 @@ import io
 import json
 import random
 import re
+import secrets
+import subprocess
 import sys
+import time
+import tomllib
 import urllib.request
 from pathlib import Path
 
@@ -115,6 +132,116 @@ def alone(row, args):
     if row.get("files"):
         return ask_model(row, args, [{"role": "user", "content": f"{read(row['files'])}\n\n{row['asked']}"}], 0.6 if args.think else 0.0)
     return ask_model(row, args, [{"role": "system", "content": row["before"]}, {"role": "user", "content": row["asked"]}], 0.6 if args.think else 0.0)
+
+
+def machines(folder):
+    """Tasks that hand over a machine to work in, as rows: what instruction.md asks, where the task lies, and what task.toml allows in time, processors and memory. Nothing of a task's tests goes into a row."""
+    rows = []
+    for home in sorted(p for p in Path(folder).iterdir() if (p / "instruction.md").is_file() and (p / "tests" / "test.sh").is_file()):
+        about = tomllib.loads((home / "task.toml").read_text(encoding="utf-8")) if (home / "task.toml").is_file() else {}
+        text, room = (home / "instruction.md").read_text(encoding="utf-8").strip(), about.get("environment") or {}
+        rows.append({"id": home.name, "set": (about.get("metadata") or {}).get("category") or "machine", "how": "machine", "before": "", "asked": text, "question": text, "key": None, "task": str(home.resolve()), "image": room.get("docker_image"),
+                     "seconds": float((about.get("agent") or {}).get("timeout_sec") or 900), "verify": float((about.get("verifier") or {}).get("timeout_sec") or 600), "cpus": room.get("cpus") or 1, "memory_mb": room.get("memory_mb") or 2048})
+    return rows
+
+
+def docker(*words, wait=600):
+    done = subprocess.run(["docker", *words], capture_output=True, text=True, timeout=wait)
+    if done.returncode:
+        raise RuntimeError(f"docker {words[0]}: {(done.stderr or done.stdout).strip()[-300:]}")
+    return done.stdout.strip()
+
+
+def machine(row, who):
+    """Start the machine of one task: built from the task's own Dockerfile unless the task names a finished image, and without any network. Returns its name, which no machine had before it."""
+    slug = re.sub("[^a-z0-9]+", "-", row["id"].lower())[:36]
+    name, image = f"eic-task-{slug}-{who}-{secrets.token_hex(3)}", row.get("image") or f"eic-task-image-{slug}"
+    if not row.get("image") and not subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode == 0:
+        docker("build", "-q", "-t", image, str(Path(row["task"]) / "environment"), wait=1800)
+    subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+    docker("run", "-d", "--name", name, "--network", "none", "--cpus", str(row["cpus"]), "--memory", f"{row['memory_mb']}m", image, "sleep", "infinity")
+    return name
+
+
+def judged(row, name):
+    """Let the task's own tests speak, in the machine as the work left it: tests/ is copied in only now, test.sh runs, and the reward is what it wrote. Then the machine is taken down."""
+    try:
+        docker("cp", str(Path(row["task"]) / "tests"), f"{name}:/tests")
+        docker("exec", name, "mkdir", "-p", "/logs/verifier")
+        try:
+            done = subprocess.run(["docker", "exec", name, "bash", "/tests/test.sh"], capture_output=True, text=True, timeout=row["verify"])
+            said = (done.stdout + done.stderr).strip()
+        except subprocess.TimeoutExpired:
+            said = "The task's tests did not finish in the time they have."
+        wrote = subprocess.run(["docker", "exec", name, "sh", "-c", "cat /logs/verifier/reward.txt 2>/dev/null || cat /logs/verifier/reward.json 2>/dev/null"], capture_output=True, text=True, timeout=60).stdout.strip()
+        found = re.search(r"-?\d+(?:\.\d+)?", wrote)
+        reward = float(found.group()) if found else 0.0
+        return {"reward": reward, "right": reward >= 1.0, **({} if reward >= 1.0 else {"remark": "The task's own tests did not pass. Their last words: " + said[-500:]})}
+    finally:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+
+
+def controls(rows):
+    """Both controls of every task, as for an assay: the machine as it starts must fail the task's tests, and the same machine after the task's own solution (solution/solve.sh) must pass them. Returns the tasks that do neither or only one."""
+    off = []
+    for row in rows:
+        untouched = judged(row, machine(row, "control"))
+        name, solution = machine(row, "control"), Path(row["task"]) / "solution" / "solve.sh"
+        if solution.is_file():
+            docker("cp", str(solution), f"{name}:/tmp/solve.sh")
+            subprocess.run(["docker", "exec", name, "bash", "/tmp/solve.sh"], capture_output=True, text=True, timeout=row["seconds"])
+        solved = judged(row, name)
+        fine = untouched["reward"] < 1.0 and solved["reward"] >= 1.0 and solution.is_file()
+        off += [] if fine else [row["id"]]
+        print(f"{'fine' if fine else 'OFF '} {row['id']:30} untouched {untouched['reward']:g}, after its own solution {solved['reward']:g}" + ("" if solution.is_file() else " (it brings no solution)") + ("" if fine else f"  {solved.get('remark', '')[-200:]}"), flush=True)
+    return off
+
+
+def work(row, args):
+    """EIC on a task that brings a machine: the request names the machine, EIC works there through its ordinary entry, and then the task's own tests judge what it left."""
+    name = machine(row, "eic")
+    try:
+        got = ask_eic({**row, "place": name}, argparse.Namespace(**{**vars(args), "patience": min(args.patience, row["seconds"])}))
+    except BaseException:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+        raise
+    return {**got, **judged(row, name)}
+
+
+BARE = """You are working in a Linux machine through shell commands, to carry out the task below. Reply with exactly one command in a fence:
+```sh
+the command
+```
+You then get what it printed, and give the next command. Every command starts in the same directory again. Nothing that waits for somebody to type. When the task is done, reply with the single word DONE."""
+
+
+def bare(row, args):
+    """The language model by itself in the same machine: one command, what it printed, the next command, with nothing else around it. It has the same time and the same limits for a command as EIC."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from bridge.eic import place                            # only the way into the machine is shared, so that both work under the same conditions
+    name, began, turns, last = machine(row, "alone"), time.time(), [], ""
+    try:
+        for _ in range(place.MOST):
+            left = min(args.patience, row["seconds"]) - (time.time() - began)
+            if left < 20:
+                break
+            shown = turns[-12:]                             # as much of the course as fits before it
+            while sum(len(c) + len(o) for c, o in shown) > place.CHART and len(shown) > 1:
+                shown = shown[1:]
+            said = [{"role": "system", "content": BARE}, {"role": "user", "content": row["question"]}, *(m for c, o in shown for m in ({"role": "assistant", "content": f"```sh\n{c}\n```"}, {"role": "user", "content": o or "(it printed nothing)"}))]
+            last = ask_model(row, argparse.Namespace(**{**vars(args), "patience": left}), said, 0.2, until=lambda text: text.count("```") > 1)["answer"]         # a reply is over with its first command, as for EIC
+            order = place.ordered(last)
+            if not order["command"]:
+                if order["done"]:
+                    break
+                turns.append(("true", order["error"]))
+                continue
+            out = place.run(name, order["command"], max(5.0, min(float(order["seconds"]), left - 15)))
+            turns.append((order["command"], f"[{'cut off' if out['code'] is None else 'exit ' + str(out['code'])}]\n{out['out']}"))
+    except BaseException:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+        raise
+    return {"answer": last, "commands": len(turns), **judged(row, name)}
 
 
 def rubric(folder, files, out, seed):
@@ -211,7 +338,7 @@ def score(listed, grades, out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("do", choices=("draw", "ask", "alone", "sheet", "grade", "score", "tasks", "rubric", "passed"))
+    p.add_argument("do", choices=("draw", "ask", "alone", "sheet", "grade", "score", "tasks", "rubric", "passed", "machines", "controls", "work", "bare"))
     p.add_argument("files", nargs="*")
     p.add_argument("--in", dest="input")
     p.add_argument("--out")
@@ -228,8 +355,9 @@ if __name__ == "__main__":
     p.add_argument("--judge")
     p.add_argument("--name", default="")
     p.add_argument("--key")
+    p.add_argument("--tell", action="store_true", help="after each answer tell EIC whether it was right, as a person would, so that it can learn from it")
+    p.add_argument("--pause", type=float, default=120)
     a = p.parse_args()
-    a.tell = False
     if a.do == "draw":
         Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in draw(a.sample, a.seed)))
     elif a.do == "sheet":
@@ -238,6 +366,12 @@ if __name__ == "__main__":
         grade(a)
     elif a.do == "score":
         score(a.input, a.grades, a.out)
+    elif a.do == "machines":
+        Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in machines(a.folder)))
+    elif a.do == "controls":
+        sys.exit(1 if controls([json.loads(line) for line in Path(a.input).read_text().splitlines()]) else 0)
+    elif a.do in ("work", "bare"):
+        asking(a, work if a.do == "work" else bare, "EIC" if a.do == "work" else "model alone")
     elif a.do == "tasks":
         Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in tasks(a.folder)))
     elif a.do == "rubric":

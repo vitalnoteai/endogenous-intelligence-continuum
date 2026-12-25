@@ -1,12 +1,15 @@
 """The examiner for the Artificial Analysis index. It grades EIC and the language model by itself alike, so a fault in it can make either look better than it is."""
+import argparse
 import contextlib
 import importlib.util
 import io
 import json
+import os
 import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("index", Path(__file__).resolve().parents[1] / "evaluation" / "index.py")
 I = importlib.util.module_from_spec(spec)
@@ -114,6 +117,63 @@ class Index(unittest.TestCase):
         self.written("met.jsonl", [{"n": r["n"], "scores": ["yes"]} for r in listed])
         with self.assertRaises(SystemExit):                 # a reader who skipped a point has not graded
             I.passed(str(self.folder / "points.jsonl"), str(self.folder / "met.jsonl"), None)
+
+    def test_a_task_that_brings_a_machine_is_laid_out_without_its_tests(self):
+        """Tasks in the layout that the index's coding and science tests share. What a row holds is what whoever works on the task may know: nothing of the tests, and nothing of the solution."""
+        home = self.folder / "machines" / "fix-the-build"
+        for part in ("environment", "tests", "solution"):
+            (home / part).mkdir(parents=True)
+        (home / "instruction.md").write_text("Make `make test` pass.\n")
+        (home / "task.toml").write_text('schema_version = "1.1"\n[metadata]\ncategory = "software-engineering"\n[agent]\ntimeout_sec = 1800.0\n[verifier]\ntimeout_sec = 300.0\n[environment]\ncpus = 2\nmemory_mb = 4096\n')
+        (home / "tests" / "test.sh").write_text("echo SECRET-CHECK\n")
+        (home / "solution" / "solve.sh").write_text("echo SECRET-WAY\n")
+        (self.folder / "machines" / "notes").mkdir()                   # a folder that is no task
+        rows = I.machines(self.folder / "machines")
+        self.assertEqual([(r["id"], r["set"], r["how"], r["question"], r["seconds"], r["verify"], r["cpus"], r["memory_mb"], r["image"]) for r in rows], [("fix-the-build", "software-engineering", "machine", "Make `make test` pass.", 1800.0, 300.0, 2, 4096, None)])
+        self.assertNotIn("SECRET", json.dumps(rows))
+        (home / "task.toml").unlink()
+        self.assertEqual([(r["set"], r["seconds"], r["cpus"]) for r in I.machines(self.folder / "machines")], [("machine", 900.0, 1)])          # a task that says nothing about its limits gets ordinary ones
+
+    def test_a_task_in_a_machine_is_judged_by_its_own_tests_and_by_nothing_else(self):
+        """The machine has no network. The task's tests come into it only when the work is over, what they write is the verdict, and the machine is taken down whatever happens. The task's own time limit holds."""
+        tools, log, reward, home = self.folder / "bin", self.folder / "docker.log", self.folder / "reward", self.folder / "machines" / "fix-it"
+        tools.mkdir()
+        (tools / "docker").write_text('#!/bin/sh\necho "$@" >> "$DOCKER_LOG"\ncase "$*" in\n  "image inspect"*) exit 1;;\n  *"bash /tests/test.sh"*) echo "2 of 3 checks failed";;\n  *reward.txt*) cat "$DOCKER_REWARD" 2>/dev/null;;\nesac\nexit 0\n')
+        (tools / "docker").chmod(0o755)
+        for part in ("environment", "tests"):
+            (home / part).mkdir(parents=True)
+        (home / "instruction.md").write_text("Make it pass.\n")
+        (home / "task.toml").write_text("[agent]\ntimeout_sec = 300.0\n")
+        (home / "tests" / "test.sh").write_text("exit 1\n")
+        row, asked = I.machines(self.folder / "machines")[0], []
+
+        def ask(row, args):
+            asked.append((row["place"], args.patience, log.read_text()))
+            if row["id"] == "breaks":
+                raise RuntimeError("the entry fell over")
+            return {"answer": "It is done.", "request": "r1"}
+        args = argparse.Namespace(patience=900, url="", project="p")
+        with patch.dict(os.environ, {"PATH": f"{tools}:{os.environ['PATH']}", "DOCKER_LOG": str(log), "DOCKER_REWARD": str(reward)}), patch.object(I, "ask_eic", ask):
+            reward.write_text("1\n")
+            passed = I.work(row, args)
+            calls = log.read_text().splitlines()
+            reward.write_text("0\n")
+            failed = I.work(row, args)
+            reward.unlink()
+            silent = I.work(row, args)
+            log.write_text("")
+            with self.assertRaises(RuntimeError):
+                I.work({**row, "id": "breaks"}, args)
+            self.assertEqual(log.read_text().splitlines()[-1], f"rm -f {asked[-1][0]}")                      # no machine is left standing when something falls over
+        name, before = asked[0][0], asked[0][2]
+        self.assertEqual((name[:-6], asked[0][1], len({a[0] for a in asked})), ("eic-task-fix-it-eic-", 300.0, 4))          # the task says how long there is, and whoever measures cannot give more. No two runs share a machine's name
+        self.assertIn(f"run -d --name {name} --network none", before)                                        # nothing outside can be reached from the machine
+        self.assertEqual([line.split()[0] for line in before.splitlines()], ["image", "build", "rm", "run"])    # the tests are not in the machine while the work goes on
+        self.assertEqual((calls[4], calls[6], calls[-1]), (f"cp {home / 'tests'} {name}:/tests", f"exec {name} bash /tests/test.sh", f"rm -f {name}"))
+        self.assertEqual([c.split()[0] for c in calls], ["image", "build", "rm", "run", "cp", "exec", "exec", "exec", "rm"])
+        self.assertEqual((passed["right"], passed["reward"], "remark" in passed, passed["answer"]), (True, 1.0, False, "It is done."))
+        self.assertEqual((failed["right"], failed["reward"], silent["right"], silent["reward"]), (False, 0.0, False, 0.0))          # tests that say nothing have not passed
+        self.assertIn("2 of 3 checks failed", failed["remark"])                                              # what the tests said is what EIC is told
 
     def test_the_score_says_who_was_better_question_by_question(self):
         asked = I.draw(8, 3)

@@ -73,7 +73,7 @@ class Voice:
     def __init__(self, **says):
         self.says, self.heard = {"examples": lambda told: {"rule": "I cannot tell.", "results": ["?"] * told.count("<open case")}, "aloud": lambda told: self.says["examples"](told) if "Reply in JSON" in told else "Let me see.", "check": FINE, "confirm": AGREED, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
-        self.begun, self.due, self.hold = {}, {}, {}                # the words each part had to begin its last reply with, when it had to be over, and who says that it has to wait
+        self.begun, self.due, self.hold, self.until = {}, {}, {}, {}                # the words each part had to begin its last reply with, when it had to be over, and who says that it has to wait
         self.speaking = set()
 
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None, hold=None):
@@ -85,7 +85,7 @@ class Voice:
         part = next((k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told), "answer" if seed is None else "opinion")          # whoever is told nothing but the request answers it, or answers it once more
         part = SAME.get(part, part)
         self.heard.append((part, told, think))
-        self.begun[part], self.due[part], self.hold[part] = begin, due, hold
+        self.begun[part], self.due[part], self.hold[part], self.until[part] = begin, due, hold, until
         self.speaking.add(stop)
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
         if isinstance(reply, list):
@@ -1697,6 +1697,35 @@ class Open(Talk):
         view = self.ask("Reply with a JSON list of the moves.")
         self.assertEqual((view["status"], view["answer"]), ("delivered", f"Answer: {json.dumps(moves)}"))
 
+    def test_a_test_that_is_long_overdue_keeps_no_other_test_waiting(self):
+        """The first answer is still being written, the first test does not come back, and nothing has been found yet. Nobody stands idle behind it: the next test is ordered beside it, in the place that was kept free, and what that finds goes out.
+        A consultation that is late is chased, and meanwhile the next thing is done. In a practice round a skill that did not fit took 203 of 300 seconds, and the program that would have answered the question never started."""
+        def never(told, stop):
+            stop.wait(30)
+            raise M.Cut("no longer needed")
+
+        def slowly(told, stop):
+            stop.wait(3)
+            back.append(True)
+            return "I do not know.\nRESULT: unknown"
+
+        def program(told):
+            beside.append(not back)
+            return "```python\nanswer = 6 * 7\n```"
+        back, beside = [], []
+        self.mind.hazard["compute|general"] = [0, 6, 0.0, 240.0]         # programs have seldom come back for this kind of work, so the skill is tried first
+        self.speak(understand={**meant(steps=[{"how": "compute", "what": "work it out"}]), "skill": "data.profile"}, fill=never, answer=slowly, program=program, opinion="RESULT: unknown")
+        with patch.object(thinking, "PATIENCE", 0.05), patch.object(thinking, "LONG", (0.2, 0)):
+            view = self.ask("What is 6 times 7?", wait=12)
+        self.assertEqual((view["status"], view["answer"], self.voice.count("fill"), beside), ("delivered", "42", 1, [True]))           # the program was written while the skill was still out and the first answer still being written
+        self.assertLess([p for p, _, _ in self.voice.heard].index("fill"), [p for p, _, _ in self.voice.heard].index("program"))          # and the skill had been ordered first
+        self.assertIn("This took too long, so I went on without it.", json.dumps(self.mind.thinking.trail(view["id"])))                     # once there was a result, nobody waited for it any more
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "work it out"}]), program=never, answer="I do not know.\nRESULT: unknown", opinion="It is 48.\nRESULT: 48")
+        self.voice.heard.clear()
+        with patch.object(thinking, "PATIENCE", 0.05):
+            self.ask("What is 6 times 8?", wait=5)
+        self.assertEqual((self.voice.count("program"), self.voice.count("opinion") > 0), (1, True))            # what does not come back is not ordered a second time beside itself, and another kind of test is
+
     def test_whoever_writes_the_answer_cannot_overrule_a_settled_result(self):
         self.speak(understand=meant(program=True), program="```python\nanswer = 6 * 7\n```", opinion="RESULT: unknown", answer="I do not know that.\nRESULT: unknown")
         view = self.ask("What is 6 times 7?")
@@ -1921,9 +1950,11 @@ class Place(Talk):
             self.ran.append(command)
             done = subprocess.run(["sh", "-c", command], cwd=room, capture_output=True, text=True, timeout=30)
             return {"code": done.returncode, "out": (done.stdout + done.stderr).strip("\n"), "seconds": 0.0}
-        held = patch.object(H, "run", run)
-        held.start()
-        self.addCleanup(held.stop)
+        self.number = ["the first"]                 # the machine's own number, which another one under the same name would not have
+        for what, stand_in in (("run", run), ("identity", lambda name: self.number[-1])):
+            held = patch.object(H, what, stand_in)
+            held.start()
+            self.addCleanup(held.stop)
         return room
 
     def told(self, part):
@@ -1939,9 +1970,12 @@ class Place(Talk):
         self.assertEqual((view["answer"], Path(room, "total.txt").read_text().strip(), view["note"]), ("total.txt holds the sum, 12.", "12", None))
         self.assertEqual(self.ran, [H.SURVEY, "cat numbers.txt", add, "cat total.txt"])              # the look at the machine, the work, and the check's own command
         first, second, third = self.told("act")
-        self.assertNotIn("<course>", first)
-        self.assertIn("$ cat numbers.txt\n[exit 0, 0.0 s]\n3\n4\n5", second)                          # what a command printed is before whoever orders the next one
-        self.assertIn(f"$ {add}\n[exit 0, 0.0 s]\n12", third)
+        self.assertNotIn("[exit", first)
+        self.assertIn("I read the file first.\n```sh\ncat numbers.txt\n```\n[exit 0, 0.0 s]\n3\n4\n5", second)          # its own order, and what that printed, are before whoever orders the next one
+        self.assertIn(f"Now I add them up.\n```sh\n{add}\n```\n[exit 0, 0.0 s]\n12", third)
+        self.assertTrue(second.startswith(first) and third.startswith(second))                         # and the talk is added to at its end, so only what is new has to be read
+        over = self.voice.until["act"]
+        self.assertEqual([over(said) for said in ("I look.\n```sh\nls\n", "I look.\n```sh\nls\n```\n", "DONE")], [False, True, False])           # a reply is over with its first command: what would follow was written before anybody saw what that prints
         self.assertIn("numbers.txt", first.split("<machine>")[1])                                       # and so is what the machine holds
         for heard in (*self.told("handover"), *self.told("verdict")):
             self.assertNotIn("Now I add them up.", heard)                                               # whoever checks has not heard what the doer said about the work
@@ -1979,10 +2013,22 @@ class Place(Talk):
         self.mind.report(view["id"], False, remark="The file has the wrong name.")
         view = self.mind.follow(view["id"], 20)
         self.assertEqual((view["answer"], Path(room, "total.txt").read_text().strip(), [s["status"] for s in self.trail(view, "handover")]), ("The sum is written down.", "12", ["passed", "failed", "passed"]))       # the person's word is a check that failed
-        with patch.object(H, "run", lambda *a, **k: {"code": 1, "out": "Error response from daemon: No such container: eic-task-1", "seconds": 0.0}):
-            self.mind.report(view["id"], False, remark="It still does not pass.")
-            view = self.mind.follow(view["id"], 20)
+        self.number.append(None)
+        self.mind.report(view["id"], False, remark="It still does not pass.")
+        view = self.mind.follow(view["id"], 20)
         self.assertEqual((view["answer"], view["basis"]["ground"]), ("The machine for this task is no longer there, so I cannot go on with it.", "not seen working"))        # a patient who has left is not treated from the chart
+
+    def test_a_task_is_not_carried_on_in_another_machine_that_has_its_name(self):
+        """A patient is known by two identifiers. In a trial the task of a run that had been broken off was still open in the kept memory, and went on working in the machine of the next run, which had the same name."""
+        room = self.machine(**{"numbers.txt": "3\n4\n5\n"})
+
+        def act(told):
+            self.number.append("another")           # while the first command is under way, the machine is replaced by one of the same name
+            return "```sh\necho 12 > total.txt\n```"
+        self.speak(understand=meant(kind="code"), act=[act, "```sh\necho once more > total.txt\n```"], handover={"commands": ["cat total.txt"]}, verdict={"fulfilled": True, "missing": "", "report": "Done."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((view["answer"], view["basis"]["ground"], Path(room, "total.txt").read_text().strip(), self.voice.count("act")), ("The machine for this task is no longer there, so I cannot go on with it.", "not seen working", "12", 1))
+        self.assertEqual(next(f for f in self.mind.thinking.trail(view["id"]) if f["way"] == "survey")["body"]["machine"], "the first")          # the number is charted with the first look
 
     def test_only_machines_that_the_operator_has_opened_are_worked_in(self):
         self.machine()
@@ -2019,6 +2065,14 @@ class Place(Talk):
         acts = [{"what": f"step {i}", "answer": "x" * 1000, "body": {"code": 0 if i else None, "seconds": 1}} for i in range(20)]
         self.assertEqual((H.course(acts[:5]).count("x" * 1000), H.course(acts).count("x" * 1000), H.course(acts).count("no longer shown")), (5, 4, 16))       # of the oldest steps the command and its end are kept
         self.assertTrue(H.course(acts[:19]).startswith(H.course(acts[:17])) and H.course(acts).startswith("$ step 0\n[cut off, 1 s]\n"))
+        done = [{"id": i, "way": "act", "what": f"step {i}", "answer": "x" * 1000, "body": {"code": 0, "seconds": 1, "plan": f"Step {i}."}} for i in range(20)]
+        done[3:3] = [{"id": "d", "way": "act", "what": H.NOTHING, "answer": "", "body": {"code": 0, "done": True}}, {"id": "c", "way": "handover", "status": "failed", "answer": "", "body": {"missing": "The sum is not there."}},
+                     {"id": "n", "way": "act", "what": H.NONE, "answer": "No command came.", "body": {"code": None, "plan": "I think."}}]
+        talk = H.turns(done[:8])
+        self.assertEqual([m["role"] for m in talk], ["assistant", "user"] * 7)                         # the doer's orders are its own turns, and what came of each is said to it
+        self.assertEqual([m["content"] for m in talk[4:10]], ["Step 2.\n```sh\nstep 2\n```", "[exit 0, 1 s]\n" + "x" * 1000, "DONE", "A check before handing over found this missing: The sum is not there.\nGo on with the work.", "I think.", "No command came."])
+        long, longer = H.turns(done[:20]), H.turns(done[:22])
+        self.assertEqual((sum("x" * 1000 in m["content"] for m in H.turns(done)), sum("no longer shown" in m["content"] for m in H.turns(done)), long == longer[:len(long)]), (6, 14, True))          # what the oldest steps printed leaves it, several at a time
         ordered = lambda reply: [H.ordered(reply)[k] for k in ("command", "seconds", "done")]
         self.assertEqual([ordered(r) for r in ("I look.\n```sh\nls -la\n```", "TIME: 600\n```bash\nmake\n```", "TIME: 99999\n```\nmake\n```", "DONE", "DONE\n```sh\nls\n```", "```sh\nls\n```\nthen\n```sh\nrm x\n```")],
                          [["ls -la", 120, False], ["make", 600, False], ["make", 900, False], ["", 120, True], ["ls", 120, False], ["ls", 120, False]])
