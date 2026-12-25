@@ -35,6 +35,13 @@ raised = lambda told: len(told.split("<objections>")[1].split("</objections>")[0
 AGREED, DENIED = (lambda told: {"objections": [{"asked": "", "has": "", "broken": True}] * raised(told)}), (lambda told: {"objections": [{"asked": "", "has": "", "broken": False}] * raised(told)})         # what whoever looks for himself says of the objections of a program
 
 
+def call(command, say="", seconds=None, name="bash"):
+    """A reply that calls for a command, as the model's server hands it on."""
+    reply = M.Said(say)
+    reply.calls = [{"name": name, "arguments": command if command is None else {"command": command, **({"seconds": seconds} if seconds else {})}}]
+    return reply
+
+
 def meant(steps=(), kind="single", **other):
     """What the model says a request means, unless a test says otherwise. steps: the ways it holds to be open, as EIC writes them down."""
     look = next((s for s in steps if s["how"].startswith("look up")), {"how": "", "what": ""})
@@ -76,16 +83,17 @@ class Voice:
         self.begun, self.due, self.hold, self.until = {}, {}, {}, {}                # the words each part had to begin its last reply with, when it had to be over, and who says that it has to wait
         self.speaking = set()
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None, hold=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None, hold=None, tools=None):
         if not isinstance(most, int):
             raise TypeError(f"the model server counts in whole numbers and was sent {most!r:.60}")
-        told = "\n".join(m["content"] for m in messages)
+        told = "\n".join(m["content"] + "".join(f"\n$ {json.loads(c['function']['arguments'])['command']}" for c in m.get("tool_calls") or ()) for m in messages)          # a call reads as a line at a terminal
         if told.endswith(T.BARE):
             return self.says.get("bare", "none")
         part = next((k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told), "answer" if seed is None else "opinion")          # whoever is told nothing but the request answers it, or answers it once more
         part = SAME.get(part, part)
         self.heard.append((part, told, think))
         self.begun[part], self.due[part], self.hold[part], self.until[part] = begin, due, hold, until
+        self.offered, self.sent = {**getattr(self, "offered", {}), part: tools}, {**getattr(self, "sent", {}), part: messages}
         self.speaking.add(stop)
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
         if isinstance(reply, list):
@@ -929,6 +937,24 @@ class Gaps(Talk):
         with patch.object(thinking, "PRICE", 0.02), patch.object(Q, "places", lambda: []):
             self.assertEqual(self.trail(self.ask("Which figure do the corners of the Peak make, with no book at hand? a b c d"), "look up"), [])
 
+    def test_what_its_writer_says_has_no_single_right_answer_is_not_settled_like_a_fact(self):
+        """A list of ten facts written without commas was read as a fact to look up. Its first answer was right after 29 seconds, and its writer said that there was no single right answer.
+        Three more were asked, no two lists agreed, three look-ups found no such list, and after 275 seconds a first thought of eight words went out, with commas."""
+        listed = "1 Paris is the seat of the government\n2 The Seine runs through it\n3 It has twenty districts"
+        slow = lambda reply: lambda told, stop: (stop.wait(0.4), reply)[1]
+        for last in ("understand", "answer"):       # whichever of the two comes later
+            says = {"understand": meant(steps=[{"how": "know", "what": "three facts"}], guess="Paris facts: old, large, on the Seine"), "answer": f"{listed}\nRESULT: none"}
+            self.speak(**{**says, last: slow(says[last])}, opinion="1 Paris is old\n2 It is large\n3 It is in France\nRESULT: none")
+            self.voice.heard.clear()
+            view = self.ask(f"Write a list of three facts about Paris without using commas, as the {last} comes last.")
+            held = self.mind._request(view["id"])
+            self.assertEqual((view["answer"], held["meaning"]["one"], self.voice.count("opinion")), (listed, False, 0), last)          # its own first answer goes out, checked against what was asked, and nobody is asked for one more list
+            self.assertIn(thinking.MANY, json.dumps(held["truth"]))                             # why it was read anew can be followed
+            self.assertIn("a check of the finished answer", " ".join(held["success"]["judged by"]))
+        trail = lambda **body: [{"way": "draft", "status": "found", "answer": "A text.", "body": {"bare": None, "ground": "knowledge", "repeats": False, **body}}]
+        self.assertEqual([thinking.Thinking.manifold(trail(**b)) for b in ({}, {"ground": "unfinished"}, {"bare": ""}, {"bare": "Paris"}, {"repeats": True})], [True, False, False, False, False])       # not: an answer that was cut off, one that
+                                                    # did not know, one that names a result, and one that was written from what others had found
+
     def test_the_time_that_a_person_allows_is_used(self):
         """Whoever has said how long they will wait has given that time. All of it is worth the doubt they put up with, and a short while is never dearer than before."""
         price = thinking.Thinking.price
@@ -957,6 +983,30 @@ class Experience(Talk):
         for i in range(3):
             self.mind.report(self.ask(f"What is the capital of country {i}?")["id"], False, "Paris")
         self.assertLess(self.mind.thinking.learned("knowledge", "general"), before - 0.1)
+
+    def test_an_outcome_that_is_taken_back_takes_back_what_it_taught(self):
+        """An examiner read a note in its key as a part of the answer and called a right answer wrong. EIC held two sources to have misled it, and believed its own memory over the next source, which was right."""
+        self.speak(answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon")
+        held = lambda: {name: dict(self.mind.state.memo(name) or {}) for name in ("grounds", "patterns")} | {"set point": self.mind.state.memo("set point") or 0.0}
+        open_ = lambda rid: self.mind.state.find("insight", "request=? AND status!='withdrawn'", (rid,))
+        asked = self.ask("What is the capital of country 7?")
+        request, before, trusted = self.mind._request(asked["id"]), held(), self.mind.thinking.learned("knowledge", "general")
+        self.mind.report(asked["id"], False, "Paris")
+        self.assertLess(self.mind.thinking.learned("knowledge", "general"), trusted)
+        self.assertEqual(len(open_(asked["id"])), 1)        # a mistake to think over
+        self.mind.report(asked["id"], True)                 # "I was wrong about that: your answer was right."
+        after, lines = held(), request["basis"]["lines"]
+        self.assertTrue(lines)
+        for ground in {line["ground"] for line in lines}:   # each way has one outcome more, which is a right one: not a wrong one and a right one
+            right, n = before["grounds"].get(ground, (0, 0))
+            self.assertEqual(tuple(after["grounds"][ground]), (right + 1, n + 1), ground)
+        right, n = before["patterns"].get(request["basis"]["ground"], (0, 0))
+        self.assertEqual(tuple(after["patterns"][request["basis"]["ground"]]), (right + 1, n + 1))
+        self.assertAlmostEqual(after["set point"], before["set point"] + 0.3 * (1 - request["confidence"]))         # and how sure it may be of itself is where one right answer puts it
+        self.assertGreater(self.mind.thinking.learned("knowledge", "general"), trusted)
+        self.assertEqual(open_(asked["id"]), [])            # nothing is left to think over of a mistake that was none
+        self.mind.report(asked["id"], True)
+        self.assertEqual(held(), after)                     # and what is said twice counts once
 
     def test_a_known_answer_is_shown_when_much_the_same_is_asked_in_other_words(self):
         self.speak(answer="blue\nRESULT: blue", opinion="RESULT: blue")
@@ -1666,6 +1716,39 @@ class Open(Talk):
         self.mind.hazard["compute|"] = [3, 3, 0.1, 30.0]                # three times seen, ten seconds each
         self.assertEqual(guess(), 10.0)
 
+    def test_a_step_that_was_cut_off_took_at_least_that_long(self):
+        """Whoever counts only the steps that came to an end reckons with the quick ones. All the time that such steps ran is shared among those that ended."""
+        r, spoken = {"id": "0" * 32}, lambda stop: None
+        step = lambda stage="puzzles", voice=spoken: self.mind.thinking.work("opinion", r, voice, None, 5.0 if voice is None else None, stage=stage, chance=0.5)
+        self.voice.spent = {"written": 700, "seconds": 100.0}
+        guess = step().seconds
+        self.assertAlmostEqual(guess, thinking.LENGTH["opinion"] / 10.0)
+        cut = step()
+        cut.started = time.monotonic() - 240.0             # it ran for four minutes and was cut off
+        self.mind.settle(cut, None)
+        self.assertAlmostEqual(step().seconds, guess + 80.0, delta=0.5)                     # the first guess counts as three such steps, so one that ran for four minutes moves it by a third of that
+        self.assertEqual(self.mind.hazard["opinion|puzzles"][:2], [0.0, 0.0])               # whether such a step succeeds, it has not shown
+        self.assertAlmostEqual(step("facts").seconds, guess)                                # and it says nothing of another kind of work
+        self.mind.hazard["opinion|puzzles"] = [3, 3, 0.0, 90.0, 510.0]                      # three came back after thirty seconds each, and others ran for 510 seconds in all without coming back
+        self.assertAlmostEqual(step().seconds, 200.0)
+        self.mind.hazard["opinion|sums"] = [2, 2, 0.0, 20.0]                                # two have come back so far, after ten seconds each
+        self.assertAlmostEqual(step("sums").seconds, (3 * guess + 20.0) / 5)
+        search, before = step("search", None), json.dumps(self.mind.hazard)
+        search.started = time.monotonic() - 240.0
+        self.mind.settle(search, None)
+        self.assertEqual((json.dumps(self.mind.hazard), search.seconds), (before, 5.0))    # a search is given its time and does not take it, so one that was called off teaches nothing here
+
+    def test_another_test_goes_first_only_if_the_one_that_the_plan_called_for_still_fits_after_it(self):
+        """The plan called for a program. A second opinion looked cheaper and was ordered first, ran until the time was up, and the program never started. A skill that did not fit took 119 seconds of another puzzle's time,
+        and the program no longer fitted after it. A booked scan is not put off for a consultation that leaves no time for the scan."""
+        heard = lambda: [p for p, _, _ in self.voice.heard if p in ("prove", "opinion", "program")]
+        self.mind.hazard["compute|general"] = [3, 6, 0.0, 1500.0]          # a program has come back half the time here, after 250 seconds
+        for within, first in ((330, True), (3000, False)):
+            self.speak(understand=meant(steps=[{"how": "compute", "what": "the product"}]), answer="It is 41.\nRESULT: 41", opinion="RESULT: 42", program="```python\nanswer = 6 * 7\n```")
+            self.voice.heard.clear()
+            view = self.ask(f"What is 6 times 7, for somebody who waits {within} seconds?", within=within)
+            self.assertEqual((heard()[0] == "program", view["answer"]), (first, "42"), within)         # one more look at the first answer is worth more for its seconds than the program. With fifty minutes it goes first. With five and a half the program would no longer be sure to come back after it
+
     def test_what_became_of_look_ups_moves_the_next_one_whatever_it_is_about(self):
         """How often a kind of step brings something is learned from all such steps, and again from those for the same kind of work."""
         chance = lambda about: self.mind.chance(self.mind.thinking.work("look up", {"id": "0" * 32}, lambda stop: None, None, stage=f"{about}#1"))
@@ -1978,16 +2061,18 @@ class Place(Talk):
         """Look first, do one thing, see what came of it, and let a part that did not do the work check it before it is handed over."""
         room = self.machine(**{"numbers.txt": "3\n4\n5\n"})
         add = "awk '{s += $1} END {print s}' numbers.txt > total.txt && cat total.txt"
-        self.speak(understand=meant(kind="code"), act=["I read the file first.\n```sh\ncat numbers.txt\n```", f"Now I add them up.\n```sh\n{add}\n```", "DONE"], handover={"commands": ["cat total.txt"]},
+        self.speak(understand=meant(kind="code"), act=[call("cat numbers.txt", "I read the file first."), call(add, "Now I add them up."), "It is all there."], handover={"commands": ["cat total.txt"]},
                    verdict=lambda told: {"fulfilled": "[exit 0]\n12" in told, "missing": "", "report": "total.txt holds the sum, 12."})
         view = self.ask(self.asked, place="eic-task-1")
         self.assertEqual((view["answer"], Path(room, "total.txt").read_text().strip(), view["note"]), ("total.txt holds the sum, 12.", "12", None))
         self.assertEqual(self.ran, [H.SURVEY, "cat numbers.txt", add, "cat total.txt"])              # the look at the machine, the work, and the check's own command
         first, second, third = self.told("act")
         self.assertNotIn("[exit", first)
-        self.assertIn("I read the file first.\n```sh\ncat numbers.txt\n```\n[exit 0, 0.0 s]\n3\n4\n5", second)          # its own order, and what that printed, are before whoever orders the next one
-        self.assertIn(f"Now I add them up.\n```sh\n{add}\n```\n[exit 0, 0.0 s]\n12", third)
+        self.assertIn("I read the file first.\n$ cat numbers.txt\n[exit 0, 0.0 s]\n3\n4\n5", second)          # its own order, and what that printed, are before whoever orders the next one
+        self.assertIn(f"Now I add them up.\n$ {add}\n[exit 0, 0.0 s]\n12", third)
         self.assertTrue(second.startswith(first) and third.startswith(second))                         # and the talk is added to at its end, so only what is new has to be read
+        self.assertEqual([(m["role"], bool(m.get("tool_calls"))) for m in self.voice.sent["act"][2:]], [("assistant", True), ("tool", False)] * 2)       # an order stands there as the call that it was, and what it brought as the answer to that call
+        self.assertEqual((self.voice.offered["act"], self.voice.offered["verdict"]), ([H.HAND], None))          # the model is offered the machine in the form that it was trained to use. Whoever checks is offered nothing
         over = self.voice.until["act"]
         self.assertEqual([over(said) for said in ("I look.\n```sh\nls\n", "I look.\n```sh\nls\n```\n", "DONE")], [False, True, False])           # a reply is over with its first command: what would follow was written before anybody saw what that prints
         self.assertIn("numbers.txt", first.split("<machine>")[1])                                       # and so is what the machine holds
@@ -2044,6 +2129,19 @@ class Place(Talk):
         self.assertEqual((view["answer"], view["basis"]["ground"], Path(room, "total.txt").read_text().strip(), self.voice.count("act")), ("The machine for this task is no longer there, so I cannot go on with it.", "not seen working", "12", 1))
         self.assertEqual(next(f for f in self.mind.thinking.trail(view["id"]) if f["way"] == "survey")["body"]["machine"], "the first")          # the number is charted with the first look
 
+    def test_the_same_thing_is_not_tried_a_third_time(self):
+        """In a trial the same command was given twenty times one after another, and where a command could not be read, the same reply came eight times. After a failed attempt the technique changes."""
+        room = self.machine(**{"numbers.txt": "3\n4\n5\n"})
+        self.speak(understand=meant(kind="code"), act=[call("echo 4 >> numbers.txt", "I add a number."), call("echo 4 >> numbers.txt", "I add a number."), call("echo 4 >> numbers.txt", "I add a number."),
+                                                      call(None, "I add a number."), lambda told: call("echo 16 > total.txt") if "found this missing: There is no total.txt." in told else call(None)],
+                   handover={"commands": ["cat total.txt"]}, verdict=lambda told: {"fulfilled": "[exit 0]\n16" in told, "missing": "" if "[exit 0]\n16" in told else "There is no total.txt.", "report": "total.txt holds 16."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((Path(room, "numbers.txt").read_text(), self.ran.count("echo 4 >> numbers.txt")), ("3\n4\n5\n4\n", 1))          # the command that was given just before is not run again: what it adds, it has added
+        steps = [(f["what"], f["status"], bool(f["body"].get("repeat"))) for f in self.mind.thinking.trail(view["id"]) if f["way"] in ("act", "handover")]
+        self.assertEqual(steps[:5], [("echo 4 >> numbers.txt", "found", False), ("echo 4 >> numbers.txt", "found", True), ("echo 4 >> numbers.txt", "found", True), (H.NONE, "found", False), ("cat total.txt", "failed", False)])
+        self.assertIn("was not run again", self.told("act")[2])                                         # whoever gave it is told so
+        self.assertEqual((view["answer"], view["basis"]["ground"], steps[5][0]), ("total.txt holds 16.", "seen working", "echo 16 > total.txt"))          # after three turns in which nothing ran, somebody else looked, and what they found brought the work on
+
     def test_only_machines_that_the_operator_has_opened_are_worked_in(self):
         self.machine()
         view = self.ask("Remove every file.", place="production-db")
@@ -2083,16 +2181,24 @@ class Place(Talk):
         done[3:3] = [{"id": "d", "way": "act", "what": H.NOTHING, "answer": "", "body": {"code": 0, "done": True}}, {"id": "c", "way": "handover", "status": "failed", "answer": "", "body": {"missing": "The sum is not there."}},
                      {"id": "n", "way": "act", "what": H.NONE, "answer": "No command came.", "body": {"code": None, "plan": "I think."}}]
         talk = H.turns(done[:8])
-        self.assertEqual([m["role"] for m in talk], ["assistant", "user"] * 7)                         # the doer's orders are its own turns, and what came of each is said to it
-        self.assertEqual([m["content"] for m in talk[4:10]], ["Step 2.\n```sh\nstep 2\n```", "[exit 0, 1 s]\n" + "x" * 1000, "DONE", "A check before handing over found this missing: The sum is not there.\nGo on with the work.", "I think.", "No command came."])
+        self.assertEqual([m["role"] for m in talk], ["assistant", "tool"] * 3 + ["assistant", "user", "assistant", "user"] + ["assistant", "tool"] * 2)                # the doer's orders are its own turns, and what came of each is the answer to it
+        self.assertEqual([m["content"] for m in talk[4:10]], ["Step 2.", "[exit 0, 1 s]\n" + "x" * 1000, "It is done.", "A check before handing over found this missing: The sum is not there.\nGo on with the work.", "I think.", "No command came."])
+        self.assertEqual((talk[4]["tool_calls"][0]["function"], talk[4]["tool_calls"][0]["id"], talk[5]["tool_call_id"]), ({"name": "bash", "arguments": '{"command": "step 2"}'}, "2", "2"))          # the call as the model's server takes it back
+        self.assertEqual([m["role"] for m in H.turns([done[3], done[0]])], ["assistant", "tool"])      # nobody speaks twice in a row: what was said before an order belongs to it
+        self.assertIn("[not run, 0 s]", H.turns([{"id": 1, "way": "act", "what": "ls", "answer": "It was not run again.", "body": {"code": None, "repeat": True, "seconds": 0}}])[1]["content"])
         long, longer = H.turns(done[:20]), H.turns(done[:22])
         self.assertEqual((sum("x" * 1000 in m["content"] for m in H.turns(done)), sum("no longer shown" in m["content"] for m in H.turns(done)), long == longer[:len(long)]), (6, 14, True))          # what the oldest steps printed leaves it, several at a time
         ordered = lambda reply: [H.ordered(reply)[k] for k in ("command", "seconds", "done")]
+        self.assertEqual([ordered(r) for r in (call("ls -la", "I look."), call("make", seconds=600), call("make", seconds=99999), call("make", seconds="soon"), "It is all done.", call("ls", "DONE"))],
+                         [["ls -la", 120, False], ["make", 600, False], ["make", 900, False], ["make", 120, False], ["", 120, True], ["ls", 120, False]])          # the order as the model's server hands it on
         self.assertEqual([ordered(r) for r in ("I look.\n```sh\nls -la\n```", "TIME: 600\n```bash\nmake\n```", "TIME: 99999\n```\nmake\n```", "DONE", "DONE\n```sh\nls\n```", "```sh\nls\n```\nthen\n```sh\nrm x\n```")],
-                         [["ls -la", 120, False], ["make", 600, False], ["make", 900, False], ["", 120, True], ["ls", 120, False], ["ls", 120, False]])
-        self.assertEqual(H.ordered("I look.\n```sh\nls\n```")["plan"], "I look.")
-        self.assertIn("No command came", H.ordered("It is not done yet.")["error"])
-        self.assertIn("No command came", H.ordered("```python\nprint(1)\n```")["error"])
+                         [["ls -la", 120, False], ["make", 600, False], ["make", 900, False], ["", 120, True], ["ls", 120, False], ["ls", 120, False]])            # and whoever writes the command out instead is understood as well
+        self.assertEqual((H.ordered(call("ls", "I look."))["plan"], H.ordered("I look.\n```sh\nls\n```")["plan"]), ("I look.", "I look."))
+        for unread in (call(None, "I look."), call("", "I look."), call("ls", "I look.", name="python")):
+            self.assertIn("No command could be read", H.ordered(unread)["error"])                       # a call that was cut off, one without a command, and one for something that was not offered
+        cut = M.Said("I think about it at length")
+        cut.cut = True
+        self.assertIn("cut off before the command was complete", H.ordered(cut)["error"])              # whoever ran out of room has not said that the work is done
         self.assertIn("cut off before the command was complete", H.ordered("```sh\ncat > a.py <<'EOF'\nimport os")["error"])
 
 

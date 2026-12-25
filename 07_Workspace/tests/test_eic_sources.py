@@ -537,6 +537,112 @@ class Speaking(unittest.TestCase):
         self.assertEqual((told, asked[-1]["logprobs"], [x for x, _ in told.pieces]), ("It was Lind.", True, ["It was ", "Lin", "d", "."]))
         self.assertAlmostEqual(M.firmness(told.pieces, "Lind"), 0.2, 2)
 
+    def test_what_goes_on_is_written_where_it_is_held(self):
+        """The model's server keeps in each of its slots what it read and wrote there last. A first answer that was cut off was asked for its conclusion in the other slot, where everything was read anew, and that took
+        26 seconds too long."""
+        import json
+        import threading
+        import time
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        asked, waits = [], threading.Event()
+
+        class Server(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                asked.append(body)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                goes_on, slow = body["messages"][-1]["role"] == "assistant", body["messages"][0]["content"].startswith("Slowly")
+                try:
+                    for word in ([" and so on."] if goes_on else ["One ", "two ", "three ", "four "] * 5 if slow else ["Fine."]):
+                        self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {'content': word}}]})}\n\n".encode())
+                        self.wfile.flush()
+                        time.sleep(0.05 if slow and not goes_on else 0)
+                    self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {}, 'finish_reason': 'stop'}]})}\n\ndata: [DONE]\n\n".encode())
+                except OSError:
+                    pass
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        model = M.Model(f"http://127.0.0.1:{server.server_port}/v1")
+        slot = lambda: asked[-1]["id_slot"]
+        first = model.say("What is the capital of France?")
+        a = slot()
+        self.assertEqual((str(first), first.seat), ("Fine.", a))
+        model.say("Name a river in Spain.")
+        b = slot()
+        self.assertNotEqual(a, b)                   # another talk goes where nothing has been written for longer, and so the first one stays where it is
+        self.assertEqual((model.say("What is the capital of France?", begin="Fine. So, in a word:"), slot()), ("Fine. So, in a word: and so on.", a))         # what goes on from the first talk is written where that talk is held,
+        self.assertEqual((model.say([{"role": "user", "content": "What is the capital of France?"}, {"role": "assistant", "content": "Fine."}, {"role": "user", "content": "And of Spain?"}]), slot()), ("Fine.", a))    # however it goes on
+        model.say("Something else altogether.")
+        self.assertEqual(slot(), b)
+        waits.set()
+        held = []
+        writer = threading.Thread(target=lambda: held.append(model.say("Slowly, please: count.", hold=waits.is_set)), daemon=True)
+        writer.start()
+        deadline = time.monotonic() + 5
+        while not any(seat["kept"] for seat in model.seats) and time.monotonic() < deadline:
+            time.sleep(0.01)
+        kept = next(i for i, seat in enumerate(model.seats) if seat["kept"])
+        for other in ("A third thing.", "A fourth thing."):         # by the time of the second, the slot of the reply that waits is the one in which nothing was written for the longest time. It is left alone all the same
+            model.say(other)
+            self.assertNotEqual(slot(), kept, other)
+        waits.clear()
+        writer.join(5)
+        self.assertEqual((str(held[0]), slot(), model.seats[kept]["kept"]), ("One  and so on.", kept, False))          # and it goes on where it waited, from the word at which it stopped
+        model.local = False
+        model.say("Elsewhere.")
+        self.assertNotIn("id_slot", asked[-1])      # a server elsewhere is told nothing of slots
+
+    def test_what_the_model_calls_comes_back_with_its_words(self):
+        """The model's server hands on a call in pieces: its name first, then what it is given, bit by bit. The reply is over with its first call, as whatever follows was written before anybody saw what the call brings."""
+        import json
+        import threading
+        import time
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        asked, sent = [], []
+        call = lambda index, **function: {"tool_calls": [{"index": index, "function": function}]}
+        replies = [[{"content": "I look "}, {"content": "first."}, call(0, name="bash", arguments=""), call(0, arguments='{"comm'), call(0, arguments='and": "ls -la"}'), call(1, name="bash", arguments='{"command": "rm x"}'), *[{"content": "and on "}] * 300],
+                   [call(0, name="bash", arguments='{"command": "cat > a.py <<')],
+                   [{"content": "It is all done."}]]
+
+        class Server(BaseHTTPRequestHandler):
+            def do_POST(self):
+                asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                try:
+                    for delta in replies[min(len(asked), len(replies)) - 1]:
+                        self.wfile.write(f"data: {json.dumps({'choices': [{'delta': delta}]})}\n\n".encode())
+                        self.wfile.flush()
+                        sent.append(delta)
+                        time.sleep(0.01)
+                    self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {}, 'finish_reason': 'stop'}]})}\n\ndata: {json.dumps({'choices': [], 'usage': {'completion_tokens': 7}})}\n\ndata: [DONE]\n\n".encode())
+                except OSError:
+                    pass
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        model, hand = M.Model(f"http://127.0.0.1:{server.server_port}/v1"), [{"type": "function", "function": {"name": "bash", "parameters": {"type": "object", "properties": {"command": {"type": "string"}}}}}]
+        said = model.say("Look.", tools=hand)
+        self.assertEqual((str(said), said.calls, asked[0]["tools"]), ("I look first.", [{"name": "bash", "arguments": {"command": "ls -la"}}], hand))
+        self.assertLess(len(sent), 20)              # it was over with its first call, and nobody waited for what followed
+        said = model.say("Write.", tools=hand)
+        self.assertEqual((str(said), said.calls), ("", [{"name": "bash", "arguments": None}]))         # a call that broke off cannot be read, and is told as that. A reply that calls and says nothing is a reply all the same
+        said, written = model.say("Done?", tools=hand), model.spent["written"]
+        self.assertEqual((str(said), list(said.calls)), ("It is all done.", []))
+        self.assertEqual((model.say("Done?"), "tools" in asked[-1], model.spent["written"] - written), ("It is all done.", False, 7))          # whoever is offered nothing is told of no tools, and a reply that ends by itself is read to its end, where the server says how much was written
+
     def test_words_arrive_and_can_be_cut_off(self):
         import json
         import threading

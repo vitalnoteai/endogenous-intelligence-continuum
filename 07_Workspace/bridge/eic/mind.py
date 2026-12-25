@@ -232,6 +232,8 @@ class Mind:
             if request["status"] in ("confirmed", "refuted") and request["outcome"] == outcome:
                 return self.view(rid)                       # already told: one outcome counts once
             given, basis, kid, cid = request["answer"], request["basis"] or {}, request["kind"], request["capability"]
+            if (told := request["outcome"]) and request["status"] in ("confirmed", "refuted") and basis.get("standing") in ("thought out", "tested program"):
+                self.thinking.experience.judged(request, told["correct"], told.get("answer"), told.get("remark"), back=True)         # the person corrects what they said: one answer gets one verdict, so the first is taken back before the second counts
             self.state.set("request", rid, outcome=outcome, status="confirmed" if correct else "refuted")
             if cid:
                 self.count(rid, cid, basis.get("evidence facts"), correct)
@@ -607,9 +609,12 @@ class Mind:
         self.settle(work, None if out is None and work.voice is None and work.task["do"] == "apply" else work.finish(out))     # called off before the end, so it says nothing about the method
 
     def settle(self, work, success):
-        """Compare what was forecast with what happened, and learn from the difference. None: it was cut short, so it shows nothing."""
+        """Compare what was forecast with what happened, and learn from the difference. None: it was cut short, so it shows nothing of whether such a step succeeds. How long it ran is kept all the same."""
         seconds, forecast = monotonic() - work.started, {"chance": round(work.chance, 3), "seconds": round(work.seconds, 2)}
         if success is None:
+            if work.voice is not None:              # a step of thought that was cut off took that long at least. A search is given its time and does not take it, so there is nothing to learn of it here
+                slot = self.hazard.setdefault(sort(work.action, work.stage), [0.0, 0.0, 0.0, 0.0])
+                slot[4:] = [(slot[4] if len(slot) > 4 else 0.0) + seconds]
             self.state.event(work.action, str(work.subject), forecast, {"success": None}, round(seconds, 3))
             return
         success = bool(success)
@@ -634,6 +639,19 @@ class Mind:
             prior = (sum(v[0] for v in every) - s + 3 * prior) / (sum(v[1] for v in every) - n + 3)
         fade = exp(-0.5 * STAGES.index(int(work.stage))) if work.stage.isdigit() and int(work.stage) in STAGES else 1.0
         return (s + 3 * prior * fade) / (n + 3)
+
+    def lasting(self, action, stage, guess):
+        """How long such a step of thought takes on this machine: all the time that such steps have run, shared among those that came to an end. Until three have, the first guess counts as three more.
+
+        A step that was cut off after four minutes took four minutes at least, and whoever leaves it out reckons with the quick ones only. An emergency department that counts the waits of those
+        who were seen, and not of those who left after four hours without being seen, takes itself to be fast. In a practice round 28 of 42 second opinions had been cut off before they ended,
+        after 100 seconds on average, and the 14 that ended had taken 36. So a second opinion on a puzzle was still expected back in two minutes. It was ordered before the program that the plan
+        had called for, ran for the four minutes that were left, and the program never started."""
+        held = self.hazard.get(sort(action, stage)) or self.hazard.get(f"{action}|")
+        if not held:
+            return guess
+        ended, spent = held[1], held[3] + (held[4] if len(held) > 4 else 0.0)
+        return max(0.5, spent / ended) if ended >= 3 else (3 * guess + spent) / (3 + ended)
 
     # ================================================== what is true of the system now
 

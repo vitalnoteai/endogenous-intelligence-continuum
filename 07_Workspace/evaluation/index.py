@@ -208,40 +208,41 @@ def work(row, args):
     return {**got, **judged(row, name)}
 
 
-BARE = """You are working in a Linux machine through shell commands, to carry out the task below. Reply with exactly one command in a fence:
-```sh
-the command
-```
-You then get what it printed, and give the next command. Every command starts in the same directory again. Nothing that waits for somebody to type. When the task is done, reply with the single word DONE."""
+BARE = """You are working in a Linux machine through shell commands, to carry out the task below. Call bash with one command at a time. You then get how it ended and what it printed, and call it with the next.
+Every command starts in the same directory again. Nothing that waits for somebody to type. When the task is done, say so and call nothing more."""
+
+
+class Reply(str):
+    """What the model said, with what it called and whether it was cut off."""
+    calls, cut = (), False
 
 
 def bare(row, args):
-    """The language model by itself in the same machine: one command, what it printed, the next command, with nothing else around it. It has the same time and the same limits for a command as EIC."""
+    """The language model by itself in the same machine: one command, what it brought, the next command, with nothing else around it. It gives its commands in the same form as in EIC, and has the same time and the same limits for a command."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from bridge.eic import place                            # only the way into the machine is shared, so that both work under the same conditions
-    name, began, turns, last = machine(row, "alone"), time.time(), [], ""
+    name, began, done, last = machine(row, "alone"), time.time(), [], ""
     try:
-        for _ in range(place.MOST):
+        for n in range(place.MOST):
             left = min(args.patience, row["seconds"]) - (time.time() - began)
             if left < 20:
                 break
-            shown = turns[-12:]                             # as much of the course as fits before it
-            while sum(len(c) + len(o) for c, o in shown) > place.CHART and len(shown) > 1:
-                shown = shown[1:]
-            said = [{"role": "system", "content": BARE}, {"role": "user", "content": row["question"]}, *(m for c, o in shown for m in ({"role": "assistant", "content": f"```sh\n{c}\n```"}, {"role": "user", "content": o or "(it printed nothing)"}))]
-            last = ask_model(row, argparse.Namespace(**{**vars(args), "patience": left}), said, 0.2, until=lambda text: text.count("```") > 1)["answer"]         # a reply is over with its first command, as for EIC
+            said = [{"role": "system", "content": BARE}, {"role": "user", "content": row["question"]}, *place.turns(done)]
+            got = ask_model(row, argparse.Namespace(**{**vars(args), "patience": left}), said, 0.2, until=lambda text: text.count("```") > 1, tools=[place.HAND])         # a reply is over with its first command, as for EIC
+            last = Reply(got["answer"])
+            last.calls, last.cut = got["calls"], got["cut"]
             order = place.ordered(last)
             if not order["command"]:
                 if order["done"]:
                     break
-                turns.append(("true", order["error"]))
+                done.append({"id": n, "way": "act", "what": place.NONE, "answer": order["error"], "body": {"code": None, "plan": order["plan"]}})
                 continue
             out = place.run(name, order["command"], max(5.0, min(float(order["seconds"]), left - 15)))
-            turns.append((order["command"], f"[{'cut off' if out['code'] is None else 'exit ' + str(out['code'])}]\n{out['out']}"))
+            done.append({"id": n, "way": "act", "what": order["command"], "answer": out["out"], "body": {"code": out["code"], "seconds": out["seconds"], "plan": order["plan"]}})
     except BaseException:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True)
         raise
-    return {"answer": last, "commands": len(turns), **judged(row, name)}
+    return {"answer": str(last), "commands": sum(f["what"] != place.NONE for f in done), "turns": len(done), **judged(row, name)}
 
 
 def rubric(folder, files, out, seed):

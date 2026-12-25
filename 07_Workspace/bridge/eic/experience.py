@@ -534,9 +534,13 @@ class Experience:
 
     # ---- what became of an answer
 
-    def judged(self, request, correct, answer, remark=None):
-        """An outcome says something about every way that was taken, also about those that disagreed."""
-        basis, meaning, options = request["basis"] or {}, request["meaning"] or {}, T.choices(request["text"])
+    def judged(self, request, correct, answer, remark=None, back=False):
+        """An outcome says something about every way that was taken, also about those that disagreed. back: the person has taken this outcome back, so everything that it taught is taken back with it.
+
+        A report that was wrong is amended, and whoever acted on it is told: it does not stay in the chart beside the right one. An examiner read a note in its key as a part of the answer and called a right answer wrong.
+        EIC held two sources to have misled it, and at the next question that set a source against its own memory it believed its memory, which was wrong. Telling it the right outcome afterwards would only have added a
+        second count beside the first."""
+        basis, meaning, options, step = request["basis"] or {}, request["meaning"] or {}, T.choices(request["text"]), -1 if back else 1
         lines = basis.get("lines") or ([{"ground": basis["ground"], "result": None, "for": True}] if basis.get("ground") else [])
         grounds, records, fallen = self.state.memo("grounds") or {}, self.state.memo("records") or {}, []
         for line in lines:
@@ -546,37 +550,44 @@ class Experience:
             if line["ground"] == "tested":
                 good = good == line.get("holds", True)      # a verdict is right if it accepted what was right, or rejected what was wrong
             for work, held in ((None, grounds), (meaning.get("work") or "", records.setdefault(meaning.get("work") or "", {}))):
-                held[line["ground"]] = self.counted(line["ground"], work, held.get(line["ground"], (0, 0)), bool(good))
-            if line.get("tool") and (t := self.state.get("tool", line["tool"])):
+                held[line["ground"]] = self.counted(line["ground"], work, held.get(line["ground"], (0, 0)), bool(good), back)
+            if line.get("tool") and not back and (t := self.state.get("tool", line["tool"])):
                 self.tally(t, {"request": T.shown(request["text"], 1500), "of": request["id"], "passed": bool(good), "result": line["result"]}, right=t["right"] + good, wrong=t["wrong"] + (not good))
                 if not good and t["status"] == "qualified" != self.state.get("tool", t["id"])["status"]:
                     fallen.append((t["id"], f"the tool {t['name']}, which I had used for it, gave a wrong answer to another request"))
         self.state.memo("grounds", grounds)
         self.state.memo("records", records)
         if meaning.get("one") and request["confidence"]:                # the error of the forecast moves all later ones
-            self.state.memo("set point", max(-2.0, min(2.0, (self.state.memo("set point") or 0.0) + 0.3 * (bool(correct) - request["confidence"]))))
+            self.state.memo("set point", max(-2.0, min(2.0, (self.state.memo("set point") or 0.0) + step * 0.3 * (bool(correct) - request["confidence"]))))
         if check := basis.get("checked"):
             held, name = self.state.memo("checks") or {}, f"{check['by']}: {'passed' if check['passed'] else 'failed'}"
             right, n = held.get(name, (0, 0))
-            self.state.memo("checks", {**held, name: (right + bool(correct), n + 1)})
+            self.state.memo("checks", {**held, name: (max(0, right + step * bool(correct)), max(0, n + step))})
         if basis.get("ground"):
             held = self.state.memo("patterns") or {}
             right, n = held.get(basis["ground"], (0, 0))
-            self.state.memo("patterns", {**held, basis["ground"]: (right + bool(correct), n + 1)})
+            self.state.memo("patterns", {**held, basis["ground"]: (max(0, right + step * bool(correct)), max(0, n + step))})
         for lesson in self.state.find("insight", "status!='withdrawn'") if basis.get("lessons") else ():
             if lesson["id"] in basis["lessons"]:
-                right, wrong = lesson["right"] + bool(correct), lesson["wrong"] + (not correct)
-                self.state.set("insight", lesson["id"], right=right, wrong=wrong, **({"status": "withdrawn"} if wrong > right + 1 else {}))
-                if wrong > right + 1:
+                right, wrong = max(0, lesson["right"] + step * bool(correct)), max(0, lesson["wrong"] + step * (not correct))
+                self.state.set("insight", lesson["id"], right=right, wrong=wrong, **({"status": "withdrawn"} if wrong > right + 1 and not back else {}))
+                if wrong > right + 1 and not back:
                     fallen.append((lesson["id"], "a lesson that I had followed for it has led to wrong answers"))
         for thing, why in fallen:
             self.recall(thing, why)
+        if back:                                    # what was to be learned from a mistake that was none
+            for told in self.state.find("insight", "request=? AND status!='withdrawn'", (request["id"],)):
+                self.state.set("insight", told["id"], status="withdrawn")
+            return
         if not correct and basis.get("standing") != "tested program":
             self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over",
                            body={"kind": request["kind"], "wrong": request["answer"] or "(There was no answer in the time the person allowed.)", "right": answer, "how": basis.get("method"), "remark": remark})
 
-    def counted(self, ground, work, held, good):
-        """How often a way has been right, with one outcome more. When outcomes show that it has got worse, what it did well before no longer speaks for it: the count begins anew where the bad turn began."""
+    def counted(self, ground, work, held, good, back=False):
+        """How often a way has been right, with one outcome more. When outcomes show that it has got worse, what it did well before no longer speaks for it: the count begins anew where the bad turn began.
+        back: with one outcome less, which had been told in error."""
+        if back:
+            return max(0, held[0] - good), max(0, held[1] - 1)
         watch, name = self.state.memo("watch") or {}, f"{'all work' if work is None else work}|{ground}"
         total, right, n = watch.get(name, (0.0, 0, 0))
         total = strained(total, self.thinking.learned(ground, work), good)

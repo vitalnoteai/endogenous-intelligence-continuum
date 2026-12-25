@@ -55,6 +55,20 @@ class Examiner(unittest.TestCase):
         self.assertEqual([O.at_odds(asks.format(n), {"num_placeholders": 3.0}) for n in ("one placeholder", "3 placeholders", "three placeholders", "a few placeholders")], [True, False, False, False])
         self.assertFalse(O.at_odds(asks, {"num_highlights": 3, "num_words": None}))
 
+    def test_a_note_on_what_else_counts_is_no_part_of_the_answer(self):
+        """Some keys say in a note how far off a figure may be. Read as a part of the answer, the note made every right answer wrong."""
+        row = {"how": "text", "key": ["550 hp (acceptable range: anything between 544 and 556 hp)"]}
+        self.assertEqual([O.right(row, f"It was built in several versions.\n\nAnswer: {a}") for a in ("550 hp (410 kW)", "550 hp", "about 545 horsepower", "410 kW (550 hp)", "600 hp", "450 horsepower", "It is not known")], [True, True, True, True, False, False, False])
+        self.assertEqual(O.allowed(row["key"][0]), ("550 hp", (544.0, 556.0)))
+        self.assertEqual([O.allowed(k) for k in ("53rd minute (acceptable range: anything between 52nd and 54th minute)", "Mercury (the planet)", "1,142 (acceptable range: anything between 1,129 and 1,154)")],
+                         [("53rd minute", (52.0, 54.0)), ("Mercury (the planet)", None), ("1,142", (1129.0, 1154.0))])
+        self.assertTrue(O.right({"how": "text", "key": ["Mercury (the planet)"]}, "Answer: Mercury (the planet)"))            # any other key is read as before
+        self.assertFalse(O.right({"how": "text", "key": ["Mercury (the planet)"]}, "Answer: Venus, which is 12 100 km across"))
+        told = []
+        with patch.object(O, "post", lambda url, body, wait, key=None: told.append(body) or {"result": {"data": {"to think over": 0}}}), patch.object(O.time, "sleep", lambda s: None):
+            O.tell(row, {"right": False, "answer": "600 hp", "request": "r1"}, argparse.Namespace(url="", project="p", pause=120))
+        self.assertEqual(told[0]["outcome"], {"correct": False, "answer": "550 hp"})         # and EIC is told the answer, and not the note
+
     def test_choices_and_numbers(self):
         self.assertTrue(O.right({"how": "choice", "key": ["G", ".491"]}, "It comes to 0.49.\nAnswer: G"))
         self.assertFalse(O.right({"how": "choice", "key": ["G", ".491"]}, "Answer: B"))

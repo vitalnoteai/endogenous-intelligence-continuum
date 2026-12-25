@@ -61,6 +61,7 @@ SURE, SAFE, FAIR = 0.8, 0.9, 0.5    # certain enough to say; the same where a mi
 NEW, ASKED_BEFORE = "new kind of request", "asks for the same as an earlier one"          # how the kind of a request was recognised
 ROUNDS = 3                          # times EIC looks for other ways before it says how far it got
 LATE = 8.0                          # seconds before an answer is due from which on EIC hands over what it has
+MANY = "Whoever answered this in full says that it has no single right answer. So it is something to be written well, and not something to be found."
 LONG = 25.0, 300                    # seconds after which nobody waits any longer for the first answer to a question with one right answer, and word parts, for a machine that writes slowly
 READS = 80.0                        # letters a second that even a slow machine reads
 WORDY = 200                         # words from which on such an answer is put more briefly before the person sees it
@@ -310,11 +311,10 @@ class Thinking:
 
     def work(self, action, r, voice, finish, seconds=None, stage="", worth=2.0, chance=None, gone=None):
         """A step for the controller to weigh. How long such steps take is known from those before, or else from how much there is to write. gone: (way, what, step), as it is noted if it is called off."""
-        from .mind import Work, sort
+        from .mind import Work
         seconds = LENGTH[action] / self.pace() if seconds is None else seconds
-        held = self.mind.hazard.get(sort(action, stage)) or self.mind.hazard.get(f"{action}|")
-        if held and held[1] >= 3 and voice:
-            seconds = max(0.5, held[3] / held[1])
+        if voice:
+            seconds = self.mind.lasting(action, stage, seconds)
         out = Work(action, r["id"], finish, seconds=seconds, worth=worth, stage=stage, voice=voice, chance=chance)
         out.gone = gone or (action, None, None)
         return out
@@ -471,6 +471,9 @@ class Thinking:
         if any(w.action in FINDING | {"compose", "reconsider"} for w in mine if not w.over and not (long and w is first) and not self.overdue(w)):           # one test at a time, as each result decides whether the next is needed at all.
             return                                  # But nobody stands idle behind a test that is long overdue: it goes on, and the next one is ordered beside it
         test = self.next_test(r, meaning, need, trail, mine, model)
+        if test and owed not in (None, True) and test.action != owed.action and in_time(owed.seconds, self.left(r, need) - test.seconds) < SURE:
+            test = owed                             # another test goes before the one that the plan called for only if that one would still be back in time afterwards. In a practice round a second opinion was ordered before
+                                                    # the program for a puzzle and ran until the time was up, and a skill that did not fit took 119 seconds of another's, after which the program no longer fitted. Neither program started
         if not test and not looked:                 # what could hurt someone is looked up in any case, however seldom that has brought anything so far
             test = next((w for w in self.planned(r, meaning, need, trail, mine, model) if w.action == "look up" and w.seconds <= self.left(r, need)), None)
         if not test and owed is not True:
@@ -905,6 +908,9 @@ class Thinking:
             if kin := self.kindred(rid, out["asks"]):
                 self.state.set("request", rid, kind=kin[0])
                 self.state.amend("request", rid, "meaning", kind=self.state.get("kind", kin[0])["title"], recognised=kin[1])
+            reread = out["kind"] == "single" and self.manifold(self.trail(rid))
+            if reread:                              # the answer was there before the reading, and whoever wrote it knows what kind of thing they wrote
+                out = {**out, "kind": "text"}
             criteria = [c for c in out["success"] if c.strip() and (out["kind"] != "single" or Q.ASKS.search(c.strip()))] or ([out["asks"]] if out["kind"] == "single" and out["asks"].strip() else ["It answers what was asked, and it is right."])          # what a question tells is not what its answer has to fulfil
             self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], one=out["kind"] == "single", follows=out["follows"])
             self.state.amend("request", rid, "need", result=out["form"], format=None, steps=self.plan([*([{"how": "build", "what": out["asks"]}] if out["kind"] == "code" and not any(s["how"] == "build" for s in out["steps"]) else []), *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
@@ -912,6 +918,8 @@ class Thinking:
                            success={"criteria": criteria, "judged by": ["ways that do not rest on each other coming to the same result" if out["kind"] == "single" else "a check of the finished answer against each of these points",
                                                                         *(["a program that measures the form"] if out["measurable"] and out["kind"] == "text" else []), "your report of what was right"]})
             self.note(rid, "understanding", out["asks"], body={"steps": out["steps"]})
+            if reread:
+                self.true(rid, MANY, "its own answer")
             if out["follows"]:                      # whoever has answered already did not know what was said before
                 for w in list(self.mind.running.values()):
                     w.over |= w.subject == rid and w.stage == "first"
@@ -1099,7 +1107,27 @@ class Thinking:
             if request["status"] != "open" or not text or alone and (request["meaning"] or {}).get("follows"):
                 return False
             self.note(rid, "draft", None, answer=text, body={"bare": bare, "ground": ground, "from": list(used), "settled": settled, "repeats": not first and not own, **({"held": held} if held is not None else {})})
+            if first and (request["meaning"] or {}).get("one") and self.manifold(self.trail(rid)):
+                self.reread(rid)
         return True
+
+    @staticmethod
+    def manifold(trail):
+        """Has whoever answered the request in full said of it that there is no single right answer? An answer that was cut off has said nothing of that."""
+        return any(f["way"] == "draft" and f["status"] == "found" and f["answer"] and not f["body"].get("repeats") and f["body"].get("bare") is None and f["body"].get("ground") != "unfinished" for f in trail)
+
+    def reread(self, rid):
+        """The request was taken for a question with one right answer, and whoever answered it in full says that it has none. Their word counts: they have done the work, and the reading was made from the request alone.
+
+        A patient who was sorted at the door is sorted again when the findings do not fit the lane, and is not sent for more of the lane's tests. Somebody asked for a list of ten facts about a country, written without
+        commas. That was read as a fact to look up. The first answer was such a list, right and without commas, after 29 seconds, and its writer said that there was no single right answer, as did three more who were asked.
+        Each wrote another list, no two agreed, three look-ups found no such list, and after 275 seconds the first thought of eight words went out, with commas."""
+        request = self.mind._request(rid)
+        self.state.amend("request", rid, "meaning", one=False)
+        self.state.set("request", rid, success={**(request["success"] or {}), "judged by": ["a check of the finished answer against each of these points", "your report of what was right"]})
+        self.true(rid, MANY, "its own answer")
+        for w in self.mind.running.values():
+            w.over |= w.subject == rid and w.action in ("opinion", "think", "prove")          # nobody looks on for the one result
 
     def mended(self, rid, draft, text):
         with self.state.together():

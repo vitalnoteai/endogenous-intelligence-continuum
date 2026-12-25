@@ -175,6 +175,36 @@ class Index(unittest.TestCase):
         self.assertEqual((failed["right"], failed["reward"], silent["right"], silent["reward"]), (False, 0.0, False, 0.0))          # tests that say nothing have not passed
         self.assertIn("2 of 3 checks failed", failed["remark"])                                              # what the tests said is what EIC is told
 
+    def test_the_model_by_itself_works_in_the_machine_under_the_same_conditions(self):
+        """It is offered the same tool as in EIC, gets what each command brought as that tool's result, has the task's own time, and is judged by the same tests."""
+        tools, log, reward, home = self.folder / "bin", self.folder / "docker.log", self.folder / "reward", self.folder / "machines" / "fix-it"
+        tools.mkdir()
+        (tools / "docker").write_text('#!/bin/sh\necho "$@" >> "$DOCKER_LOG"\ncase "$*" in\n  "image inspect"*) exit 1;;\n  *"bash /tests/test.sh"*) echo "all checks passed";;\n  *reward.txt*) cat "$DOCKER_REWARD" 2>/dev/null;;\n  *"ls /app"*) echo "a.txt";;\nesac\nexit 0\n')
+        (tools / "docker").chmod(0o755)
+        for part in ("environment", "tests"):
+            (home / part).mkdir(parents=True)
+        (home / "instruction.md").write_text("Make it pass.\n")
+        (home / "task.toml").write_text("[agent]\ntimeout_sec = 300.0\n")
+        (home / "tests" / "test.sh").write_text("exit 0\n")
+        reward.write_text("1\n")
+        row, asked = I.machines(self.folder / "machines")[0], []
+        replies = [{"answer": "I look first.", "calls": [{"name": "bash", "arguments": {"command": "ls /app"}}]}, {"answer": "Now the file.\n```bash\ncat /app/a.txt\n```", "calls": []},
+                   {"answer": "", "calls": [{"name": "bash", "arguments": None}]}, {"answer": "It is all done.", "calls": []}]
+
+        def ask(row, args, messages=None, heat=None, until=None, tools=None):
+            asked.append((messages, tools, args.patience))
+            return {**replies[len(asked) - 1], "cut": False, "seconds": 1.0}
+        with patch.dict(os.environ, {"PATH": f"{tools}:{os.environ['PATH']}", "DOCKER_LOG": str(log), "DOCKER_REWARD": str(reward)}), patch.object(I, "ask_model", ask):
+            out = I.bare(row, argparse.Namespace(patience=900, url="", project="p", think=False))
+        from bridge.eic import place
+        self.assertEqual((out["commands"], out["turns"], out["right"], out["answer"]), (2, 3, True, "It is all done."))        # a call and a fenced block are both commands, and a call that cannot be read is a turn in which nothing ran
+        self.assertEqual(([tools for _, tools, _ in asked], asked[0][2] <= 300.0), ([[place.HAND]] * 4, True))                 # the same tool at every turn, and the task's own time and not the examiner's
+        talk = asked[-1][0]
+        self.assertEqual([(m["role"], bool(m.get("tool_calls"))) for m in talk], [("system", False), ("user", False), ("assistant", True), ("tool", False), ("assistant", True), ("tool", False), ("assistant", False), ("user", False)])
+        self.assertEqual((json.loads(talk[2]["tool_calls"][0]["function"]["arguments"]), "a.txt" in talk[3]["content"], talk[3]["tool_call_id"]), ({"command": "ls /app"}, True, talk[2]["tool_calls"][0]["id"]))
+        calls = log.read_text()
+        self.assertTrue("ls /app" in calls and "cat /app/a.txt" in calls and calls.rstrip().splitlines()[-1].startswith("rm -f eic-task-fix-it-alone-"))
+
     def test_the_score_says_who_was_better_question_by_question(self):
         asked = I.draw(8, 3)
         listed = self.written("sheet.jsonl", [])

@@ -387,6 +387,29 @@ DECISIONS = [
      "Still open: a step on such an old request starts anew each time it is cut off, and so comes to no end while questions keep coming."),
     ("Whether a second reading by the same model confirms what was read from a source", "No. It was measured and left out",
      "A patient is confirmed by two identifiers, and both have to be independent. On 23 stored answers the same model, asked point by point whether the source bears the answer out, objected to 10 of 17 right ones and confirmed 5 of 6 wrong ones."),
+    ("In which form EIC gives commands in a task's machine", "As calls of one tool, through the model server's standard interface, with each result handed back as that tool's result",
+     "The boundary translates, and the mind speaks its mother tongue. Asked for a command in a fenced block, the model gave its third command in the call form it was trained on, which EIC did not read: eight turns in a row brought "
+     "nothing. A fenced block is still understood. The very command given just before is not run a second time, and after three turns in which nothing ran the check before handing over is made, whose finding goes back to the work. "
+     "The limit of three, and that an immediate repeat is not run, are choices of this project with no measurement behind them."),
+    ("How a task that brings its own machine is judged", "By the task's own tests, which are copied in only after the work has ended. Each task has to fail untouched and pass after its own solution before anything measured on it counts",
+     "Every assay is run with its controls. The model alone gets the same tool, the same talk and the same limits as EIC. Only containers that were started for the task and have no network are worked in."),
+    ("What a step of thought that was cut off teaches", "That such a step took at least that long: all the time that such steps ran is shared among those that came to an end",
+     "Whoever counts only the patients who were seen takes the waiting room to be fast. Of 42 second opinions that EIC had started in one memory, 28 were cut off before they ended and taught it nothing, so it held a second opinion "
+     "on a puzzle to take two minutes and ordered it before the program: it ran 246 seconds, never ended, and the program never started. Until three such steps have ended the first guess counts as three more, which is a choice of "
+     "this project. The time that was cut off before this decision is not in the memory, so its forecasts mend only as new steps are cut off."),
+    ("Which test goes first when the plan called for one", "Another test goes before it only if the one the plan called for would still be back in time afterwards, four times out of five",
+     "A booked scan is not put off for a consultation that leaves no time for the scan. A skill that did not fit took 119 seconds, after which the program that the plan had named no longer fitted."),
+    ("What happens when a request was read as a question with one right answer and whoever answered it in full says that it has none", "The reading is corrected: the answer is checked against what was asked for, and nobody looks on for agreement",
+     "A patient who was sorted at the door is sorted again when the findings do not fit the lane. A list of ten facts without commas was read as a fact to look up. The first answer was such a list, after 29 seconds. Three more were "
+     "asked, no two lists agreed, three look-ups found no such list, and after 275 seconds a first thought of eight words went out, with commas."),
+    ("In which of the model server's slots a reply is written", "EIC names the slot: what continues a talk goes where that talk is held, a reply that waits to go on keeps its slot, and everything else goes where nothing has been written for longest",
+     "Whoever knows the patient goes on where they stopped, and whoever is new reads the whole chart first. The server chose among the slots that were free at that moment, and a reply that had just been cut off had not left its "
+     "slot yet. So the few words that ask a cut-off first answer for its conclusion went to the other slot, where 1,167 word parts were read anew in 26 seconds, and the answer was handed over without the conclusion. "
+     "With the slot named the same step took 2.2 seconds on the same machine."),
+    ("What a corrected outcome does", "It replaces the first: what the first one taught is taken back, and the lesson drawn from it is withdrawn",
+     "A report that was wrong is amended and does not stay in the chart beside the right one. The examiner of the practice rounds read a note in an answer key (which figures are acceptable) as a part of the answer and called "
+     "a right answer wrong. EIC held two sources to have misled it, and at the next question that set a source against its own memory it believed its memory, which was wrong. The examiner now reads such a note as a note, "
+     "for EIC and for the model alone, and tells EIC the answer without it. Eight keys of 146 in the sets used so far carry such a note, so earlier rounds counted right answers to those as wrong on both sides."),
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project

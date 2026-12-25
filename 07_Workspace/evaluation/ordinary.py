@@ -203,6 +203,14 @@ def laid_out(answer, key):
     return any(told[i:i + len(wanted)] == wanted for i in range(max(0, len(told) - 2 * len(wanted)), len(told) - len(wanted) + 1))
 
 
+def allowed(key):
+    """A key without the note that some keys carry on what else counts, and the limits that the note names: "550 hp (acceptable range: anything between 544 and 556 hp)" names 550 hp, and says that anything from 544 to 556 is right.
+    The note was read as a part of the answer, so "550 hp (410 kW)" counted as wrong. EIC took that for an outcome, held its sources to have misled it twice, and twelve minutes later trusted its own memory over a source that named the right author."""
+    note = re.search(r"\s*\(\s*acceptable range\b([^()]*)\)\s*$", str(key), re.I)
+    limits = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", note[1])] if note else []
+    return (str(key)[:note.start()], (min(limits), max(limits))) if len(limits) >= 2 else (str(key), None)
+
+
 def right(row, answer):
     how, key = row["how"], row["key"]
     if not answer or not answer.strip():
@@ -223,8 +231,11 @@ def right(row, answer):
         letter = re.match(r"(?i)(?:(?:option|choice)\s+)?\(?([A-Z])(?:[).:,]|\s+[-–—]|\s*$)", said)
         return letter[1].upper() == label[1] if letter else bool(words) and bare(said) == bare(words[1])
     if how == "text":
-        said = bare(final(answer))
-        for k in map(bare, key):
+        said, told = bare(final(answer)), [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", final(answer))]
+        for k, limits in map(allowed, key):
+            k = bare(k)
+            if limits and told and any(limits[0] <= t <= limits[1] for t in (told[0], told[-1])):         # the first number or the last, as wherever a number is the answer
+                return True
             if not k:
                 continue
             if said == k or len(said.split()) <= len(k.split()) + 8 and re.search(rf"(?:^| ){re.escape(k)}(?: |$)", said) or k in ("yes", "no") and said.split()[:1] == [k]:          # "No, the two are not linked, as …" says no
@@ -266,7 +277,7 @@ def ask_eic(row, args):
 
 def tell(row, got, args):
     """What a person would say about the answer: right, or wrong and what would have been right or what was amiss. Then EIC has some time to itself."""
-    door, truth = f"{args.url}/api/skills/eic.request", row.get("truth") or (row["key"][0] if isinstance(row["key"], list) else None)
+    door, truth = f"{args.url}/api/skills/eic.request", row.get("truth") or (allowed(row["key"][0])[0] if isinstance(row["key"], list) else None)         # the right answer, without a note of the key's own on what else counts
     remark = None if truth or got["right"] else "It does not do everything I asked for."
     if not got["right"] and row["how"] == "wishes":
         from wishes import missed
@@ -283,17 +294,28 @@ def tell(row, got, args):
     return round(time.time() - began, 1)
 
 
-def ask_model(row, args, messages=None, heat=None, until=None):
-    """The language model by itself. It has as much time as EIC has, and what it has said by then counts. until: says of what has been written so far whether the reply is over."""
-    body = {"messages": messages or [{"role": "user", "content": row["question"]}], "temperature": (0.3 if not args.think else 0.6) if heat is None else heat, "max_tokens": 6000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}, "stream": True}
-    call, said, began = urllib.request.Request(f"{args.model}/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}), [], time.time()
+def ask_model(row, args, messages=None, heat=None, until=None, tools=None):
+    """The language model by itself. It has as much time as EIC has, and what it has said by then counts. until: says of what has been written so far whether the reply is over.
+    tools: what it may call, as the model's server takes it. The reply is then over with its first call, which comes back as {"name", "arguments"} in calls."""
+    body = {"messages": messages or [{"role": "user", "content": row["question"]}], "temperature": (0.3 if not args.think else 0.6) if heat is None else heat, "max_tokens": 6000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}, "stream": True,
+            **({"tools": tools} if tools else {})}
+    call, said, began, called, over = urllib.request.Request(f"{args.model}/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}), [], time.time(), {"name": "", "arguments": ""}, False
     with urllib.request.urlopen(call, timeout=900) as reply:
         for line in reply:
             if line.startswith(b"data: {"):
-                said += [c["delta"]["content"] for c in json.loads(line[6:]).get("choices") or () if (c.get("delta") or {}).get("content")]
-            if time.time() - began > args.patience or until and until("".join(said)):
+                for c in json.loads(line[6:]).get("choices") or ():
+                    said += [c["delta"]["content"]] if (c.get("delta") or {}).get("content") else []
+                    for part in (c.get("delta") or {}).get("tool_calls") or ():
+                        over = over or bool(part.get("index"))            # a second call begins, so the first is complete
+                        for key in ("name", "arguments") if not over else ():
+                            called[key] += (part.get("function") or {}).get(key) or ""
+            if time.time() - began > args.patience or over or until and until("".join(said)):
                 break
-    return {"answer": "".join(said), "tokens": len(said), "cut": time.time() - began > args.patience}
+    try:
+        given = json.loads(called["arguments"] or "{}")
+    except json.JSONDecodeError:
+        given = None
+    return {"answer": "".join(said), "tokens": len(said), "cut": time.time() - began > args.patience, **({"calls": [{"name": called["name"], "arguments": given if isinstance(given, dict) else None}] if called["name"] else []} if tools else {})}
 
 
 def asking(args, how, who):
