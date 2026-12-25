@@ -363,7 +363,8 @@ DECISIONS = [
      "Where it said itself that the answer rests on what a reference work would hold, nothing tries to think the fact up, whether a book is at hand or not. Where nothing was looked for, its own words go out. Where the books were opened and held nothing, a last sentence says so. A source, a program or a tool that finds a result is heard as always",
      "An order that says to hold when unsure is not overruled by asking the same clinician once more. On the first question of the index's knowledge test the model said that it would have to look the figure up. Nothing was found, and EIC handed over the first guess: 30 to 50 percent, where 4.2 to 15 was right. "
      "Where two answers of the model differed in practice rounds, the second was right 3 times in 12. A first version also forbade working a problem out a second time. Three checks that had passed before failed on it, as a thought that came out as a program was no longer run, and it was narrowed. "
-     "In the record of that question no second opinion had been asked: 144 of its 195 seconds were look-ups."),
+     "In the record of that question no second opinion had been asked: 144 of its 195 seconds were look-ups. "
+     "Asked under the index's own rule, which allows no look-ups, EIC planned three more times for such a fact and took 281 seconds to say what it had said after 46. With no book at hand a new plan can lead to nothing for a fact, so none is made."),
     ("How a form that comes back filled in is checked", "Where a request holds rows of data with empty places, and a result comes back as those rows, every entry that the request gave has to stand there unchanged. A result that changes one goes back to the program with both rows named",
      "A form comes back filled in, and what was written on it before is as it was. In two practice rounds a program read a grid letter by letter where its entries were set apart by blanks. It solved another grid than the one asked, and what went out had been refuted by EIC's own test. "
      "The check knows nothing of any puzzle and holds for every table with gaps. What counts as a row is chosen and not measured."),
@@ -379,6 +380,11 @@ DECISIONS = [
      "in the place that was kept free for it. What does not come back is not ordered a second time beside itself. Once there is a result that may well be right, the late test is called off",
      "A consultation that does not come is chased, and meanwhile the next thing is done. In a practice round the plan for a puzzle named an older skill that did not fit and a program. The skill was tried first, took 203 of the 300 seconds and failed, "
      "and the program that would have answered the question never started. Until then a late test was only given up if there was a result already, so with nothing in hand EIC waited longest exactly where it knew least. Twice the usual time was the measure in use for giving a test up, and is kept."),
+    ("When what EIC was told is thought over", "As soon as nobody is waiting, and before EIC goes back to a request that it was told is wrong and that nobody waits for any more. What is still owed is shown in its state, "
+     "and whoever examines it waits after telling until that is done, and not for anything else that EIC does in its own time",
+     "The debrief after an outcome is held while the case is fresh, and an old case that does not resolve does not close the ward's teaching. In a practice round a puzzle that had been called wrong stayed open for two hours, "
+     "since every step on it was cut off when the next question came. Learning from outcomes was only proposed when no request was open, so of six outcomes told wrong two were thought over and four waited. "
+     "Still open: a step on such an old request starts anew each time it is cut off, and so comes to no end while questions keep coming."),
     ("Whether a second reading by the same model confirms what was read from a source", "No. It was measured and left out",
      "A patient is confirmed by two identifiers, and both have to be independent. On 23 stored answers the same model, asked point by point whether the source bears the answer out, objected to 10 of 17 right ones and confirmed 5 of 6 wrong ones."),
 ]

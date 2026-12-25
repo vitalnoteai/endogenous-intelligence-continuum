@@ -1,7 +1,9 @@
 """The examiner of the ordinary questions. It judges EIC and the language model by itself alike, so a fault in it can make either look better than it is."""
+import argparse
 import importlib.util
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("ordinary", Path(__file__).resolve().parents[1] / "evaluation" / "ordinary.py")
 O = importlib.util.module_from_spec(spec)
@@ -34,6 +36,19 @@ class Examiner(unittest.TestCase):
             self.assertTrue(O.laid_out(text, grid), text)
         for text in ("Answer: 7 8 9", "Answer:\n1 2 3\n4 5 6\n7 9 8", "", "Answer:\n1 2 3\n4 5 6"):
             self.assertFalse(O.laid_out(text, grid), text)
+
+    def test_after_telling_the_examiner_waits_until_it_has_been_thought_over_and_no_longer(self):
+        """EIC went back to old puzzles in every pause and was never quiet, so each pause ran its full two minutes, and what it had been told was not thought over in any of them."""
+        row, args = {"how": "text", "key": ["Canberra"]}, argparse.Namespace(url="", project="p", pause=120)
+        for owed, looks in (([2, 1, 1, 0, 0, 0], 6), ([0, 0, 0], 3), ([1] * 500, 120)):
+            sent, clock = [], [0.0]
+
+            def post(url, body, wait, owed=iter(owed)):
+                sent.append(body)
+                return {"result": {"data": {"working on": ["working it out a second time, step by step"], "to think over": next(owed)}}} if url.endswith("eic.state") else {}
+            with patch.object(O, "post", post), patch.object(O.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s)), patch.object(O.time, "time", lambda: clock[0]):
+                O.tell(row, {"right": False, "answer": "Sydney", "request": "r1"}, args)
+            self.assertEqual((len(sent) - 1, sent[0]["outcome"]), (looks, {"correct": False, "answer": "Canberra"}))
 
     def test_a_key_that_contradicts_its_question_is_known(self):
         asks = "Highlight at least 3 sections of your answer (like this: *highlighted section*). Your answer must also contain at least {} (an example of a placeholder is [address])."

@@ -861,7 +861,7 @@ class Gaps(Talk):
             self.voice.heard.clear()
             view = self.ask("Which share of the surface does a Pipelle sample in all? Say so if you do not know it.", within=300)
             self.assertEqual((view["answer"], view["basis"]["result"], view["confidence"] <= 0.2), (said, None, True))        # with no book to open its own words say all there is to say
-            self.assertEqual([part for part, _, _ in self.voice.heard].count("answer"), 1)                                      # and nobody is asked to write them once more in other words
+            self.assertEqual([self.voice.count(part) for part in ("answer", "again")], [1, 0])                                  # and nobody is asked to write them once more in other words, or to plan again where no plan can lead to a book
         self.speak(understand=meant())
         open_ = self.ask("Which share of the surface would a Pipelle sample if it were twice as long? Say so if you do not know it.", within=300)
         self.assertEqual((open_["answer"], open_["basis"]["result"], self.voice.count("opinion") > 0), (sought, None, True))         # where it may be worked out, it is. But what the same head offers after "I do not know" is a guess, and no guess goes out
@@ -1014,6 +1014,20 @@ class Correction(Talk):
         second = self.mind.follow(first["id"], 20)
         self.assertEqual((second["status"], second["answer"]), ("delivered", "Canberra"))
         self.assertEqual(self.trail(second, "gap")[0]["what"], "It took the largest city for the capital.")
+
+    def test_what_was_told_is_thought_over_before_an_old_request_is_gone_back_to(self):
+        """The debrief is held while the case is fresh. In a practice round a puzzle that had been called wrong stayed open for two hours, and as long as it did, nothing that EIC was told got thought over."""
+        never = lambda told, stop: stop.wait(30) and (_ for _ in ()).throw(M.Cut("stopped"))
+        self.speak(answer="Sydney\nRESULT: Sydney", opinion="RESULT: Sydney", reflect={"why": "It took the largest city for the capital.", "lesson": "Ask which city holds the parliament."})
+        first = self.ask("What is the capital of Australia?")
+        self.speak(again=never, answer=never, opinion=never)          # whatever is tried on it from now on comes to no end
+        self.mind.report(first["id"], False)
+        self.assertEqual(self.mind.overview()["to think over"], 1)                       # whoever looks sees what is still owed
+        self.mind.state.set("request", first["id"], deadline=time.time() - 1)          # the person has stopped waiting for it
+        self.settle(lambda: not self.mind.state.count("insight", "status='to think over'"), 15)
+        note, parts = self.mind.state.find("insight")[0], lambda: [part for part, _, _ in self.voice.heard]
+        self.assertEqual((note["text"], note["status"], self.mind.state.get("request", first["id"])["status"], self.mind.overview()["to think over"]), ("Ask which city holds the parliament.", "unproved", "open", 0))
+        self.settle(lambda: "again" in parts()[parts().index("reflect"):], 15)          # and after that the old request is gone back to
 
     def test_a_lesson_that_does_not_help_is_replaced_once_and_never_used(self):
         self.speak(answer="70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect=lambda told: {"why": "It guessed.", "lesson": "Think harder." if "did not help" not in told else "Look closer."})

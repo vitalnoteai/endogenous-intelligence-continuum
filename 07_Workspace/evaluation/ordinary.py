@@ -277,10 +277,9 @@ def tell(row, got, args):
         remark = got["remark"]
     post(door, {"project": args.project, "regarding": got["request"], "outcome": {"correct": got["right"], **({} if got["right"] else {k: v for k, v in (("answer", truth), ("remark", remark)) if v})}, "wait_seconds": 1}, 60)
     began, quiet = time.time(), 0
-    while time.time() - began < args.pause and quiet < 3:              # over as soon as it has nothing left to think over. It practises without end, so that is not waited for
+    while time.time() - began < args.pause and quiet < 3:              # over as soon as it has thought over what it was told. What it does besides in its own time, practising or going back to an old request, has no end and is not waited for
         time.sleep(1)
-        busy = [w for w in post(f"{args.url}/api/skills/eic.state", {"project": args.project}, 60)["result"]["data"]["working on"] if not w.startswith("practising")]
-        quiet = 0 if busy else quiet + 1
+        quiet = 0 if post(f"{args.url}/api/skills/eic.state", {"project": args.project}, 60)["result"]["data"]["to think over"] else quiet + 1
     return round(time.time() - began, 1)
 
 

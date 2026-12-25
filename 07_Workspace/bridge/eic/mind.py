@@ -2097,7 +2097,7 @@ class Mind:
                 "shared parts": [{"name": o["name"], "what": o["phrase"], "uses": o["uses"]} for o in s.find("operation", "status='active'", order="created")],
                 "judgement": {"version": policy.get("version", 0), "report": policy.get("report")}, "trust": [round(w, 3) for w in self.weights],
                 "forecast error": round(self.brier(), 3), "slowest steps": {k: round(v, 3) for k, v in sorted(list(self.slowest.items()), key=lambda t: -t[1])[:5]}, "functions": self.field.report(), "recent": self.recent(),
-                "experience": self.thinking.experience.told(), "gates": self.last_gates, "working on": [self.telling(w) for w in list(self.running.values())]}
+                "experience": self.thinking.experience.told(), "gates": self.last_gates, "working on": [self.telling(w) for w in list(self.running.values())], "to think over": self.thinking.experience.owed()}
 
     def telling(self, work):
         """A line a person can read about a piece of work in progress."""

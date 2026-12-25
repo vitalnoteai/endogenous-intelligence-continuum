@@ -713,6 +713,11 @@ class Experience:
                 beside += 1
                 w.over = beside >= voices or n is None or n["body"].get("kind") not in kinds
 
+    def owed(self):
+        """How many mistakes have not been thought over yet and can be now. The debrief is held while the case is fresh, and before anybody goes back to an old one.
+        In a practice round a puzzle that had been called wrong stayed open for two hours, since nothing that was tried on it came to an end. As long as it was open, nothing that EIC was told got thought over: four mistakes waited."""
+        return sum(self.mind.able(n["id"]) and bool(self.state.get("request", n["request"])) for n in self.state.find("insight", "status='to think over'", limit=4))
+
     def reflecting(self, model):
         """Mistakes not yet thought over. The values of every case come first, and then what follows from them, since two charts side by side often show what one never would."""
         rows = self.state.find("insight", "status='to think over'", limit=4)

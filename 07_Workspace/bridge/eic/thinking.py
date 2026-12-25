@@ -262,7 +262,8 @@ class Thinking:
         model = self.model()
         if model is None:
             return
-        if awaited := [r for r in waiting if (r["deadline"] or 0) > time()]:       # whoever waits comes first, and what nobody waits for goes on afterwards
+        awaited = [r for r in waiting if (r["deadline"] or 0) > time()]
+        if awaited or self.experience.owed():       # whoever waits comes first. Then what was told is thought over, since that is of use to everything that comes later. What nobody waits for goes on after both
             left = {r["id"] for r in waiting} - {r["id"] for r in awaited}
             for w in self.mind.running.values():
                 w.over |= w.voice is not None and w.subject in left
@@ -429,6 +430,10 @@ class Thinking:
         """The answer in which the model, asked in full and in its own way, said that it does not know. None if it gave a result, or has not answered."""
         return next((f for f in trail if f["way"] == "draft" and f["status"] == "found" and f["answer"] and (f["body"] or {}).get("bare") == "" and not f["body"].get("settled") and not f["body"].get("repeats")), None)
 
+    def fact(self, need, trail):
+        """Is this a fact that the model, asked in full, said it does not know, and that the plan wanted looked up and nothing else?"""
+        return bool(self.unknown(trail)) and all(s["how"].startswith("look up") for s in need.get("steps") or [] if not s["turn"])
+
     def withheld(self, trail, best):
         """The model's own words that it does not know, if nothing has been found since that is more than a guess. A guess is then not put in their place: whoever asked hears what is known, and that is nothing.
         Where something was looked for in the meantime and not found, a last sentence says so, as "I would have to look that up" is no longer true then. Only when the time is up do its first words stand for that as well."""
@@ -478,8 +483,9 @@ class Thinking:
         if thought and not self.answered(trail):
             yield self.recalling(r, meaning, model)         # an answer has to be written in any case. Whoever writes it does not hear the first thought, and so checks it at no cost
             return
-        if turn < (ROUNDS if self.idea(trail) or self.open(need) else 1) and (best is None or best["sure"] < FAIR):
-            again = self.reconsidering(r, meaning, need, trail, model)
+        if turn < (ROUNDS if self.idea(trail) or self.open(need) else 1) and (best is None or best["sure"] < FAIR) and (Q.places() or not self.fact(need, trail)):
+            again = self.reconsidering(r, meaning, need, trail, model)          # not for a fact when there is no book at hand: a new plan could lead to nothing but a book. Asked under a rule that allows no look-ups, EIC planned three more times
+                                                    # for a fact that it had said it did not know, and so took 281 seconds to say what it had said after 46
             test = self.work("look up", r, None, None, stage=meaning.get("work", ""))          # what it leads to takes about as long as such a test
             if self.mind.chance(again) * 0.5 ** (1 + sum(self.vain(trail).values())) * (worth(GROUNDS["source"]) - worth(best["sure"] if best else 0.0)) / (again.seconds + test.seconds) > self.price(need, harm):
                 yield again
@@ -586,8 +592,7 @@ class Thinking:
             if len(rules) < 1 + turn:
                 yield self.work("hypothesize", r, lambda stop: E.written(model, need["shown"], [f["body"]["idea"] for f in rules], stop, len(rules)), lambda out: self.wrote_rule(rid, out), stage=work), "rule written"
             return
-        fact = bool(self.unknown(trail)) and all(s["how"].startswith("look up") for s in need.get("steps") or [] if not s["turn"])
-        if (fact or not self.open(need)) and (not self.idea(trail) or self.blank(trail)):
+        if (self.fact(need, trail) or not self.open(need)) and (not self.idea(trail) or self.blank(trail)):
             return                                  # nobody has an idea, and a fact that is not known cannot be thought up. That holds whatever is planned later, where it has said itself that it does not know, and that the answer rests on what a reference work would hold
         programs = self.programs(need)
         aloud = any(f["way"] == "compute" and f["body"].get("aloud") for f in trail)           # it has to be thought through, which somebody does already
