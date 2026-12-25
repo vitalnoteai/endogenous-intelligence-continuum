@@ -49,6 +49,7 @@ kind: "result" if there is something to find, choose or work out that is right o
 measurable: true if the request sets rules for the form of a text that a program can test, such as a number of words, words to use or avoid, capital letters, or a fixed format
 work: the kind of task in one to three words, as a teacher would file it, for example "unit conversion" or "medieval history"
 harm: true only if a wrong answer could really injure somebody or cost them much, as with illness, poisons, machines, law or money. Never for puzzles, exercises and stories, whatever they are about
+abstain: true only if the request itself says that no answer is better than a wrong one, or to say so when you do not know
 program: true if a program could work out, search through, sort, count or compare what is asked, from what the request says
 search: if the answer rests on facts that a reference work would hold: the two to six words to look up, names first. Else ""
 shelf: where to look that up: "general", "medicine" for diagnoses, treatments, doses and risks, or "papers" for research in physics, mathematics and computing
@@ -864,7 +865,7 @@ def understand(model, request, ways, lessons, works, stop):
     known = f'Names of work so far, use one of them if it fits: {", ".join(works)}' if works else ""
     offered = {k.removeprefix("skill "): about for k, about in ways.items() if k.startswith("skill ")}
     form = shape(asks=line(100), purpose=line(60), missing=line(80), wishes={"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": max(1, len(told))}, "maxItems": len(told)}, form=line(40), kind={"enum": ["result", "text", "code"]}, measurable={"type": "boolean"},
-                 work=line(40), harm={"type": "boolean"}, program={"type": "boolean"}, search=line(60), shelf={"enum": ["general", "medicine", "papers"]}, **({"follows": {"type": "boolean"}} if request.get("earlier") else {}),
+                 work=line(40), harm={"type": "boolean"}, abstain={"type": "boolean"}, program={"type": "boolean"}, search=line(60), shelf={"enum": ["general", "medicine", "papers"]}, **({"follows": {"type": "boolean"}} if request.get("earlier") else {}),
                  **({"skill": {"enum": [*offered, ""]}} if offered else {}), guess=line(70))
     part = UNDERSTAND + GUESS + (FOLLOWS if request.get("earlier") else "") + (SKILLED if offered else "")
     before = [tag("earlier", f"The person: {shown(q, 300)}\nEIC: {shown(a, 300)}") for q, a in (request.get("earlier") or ())[-1:]]
@@ -875,7 +876,7 @@ def understand(model, request, ways, lessons, works, stop):
     wishes, search = set(out["wishes"]), {"medicine": "look up medicine", "papers": "look up papers"}.get(out["shelf"], "look up")
     steps = [*([(f"skill {out['skill']}", out["asks"])] if out.get("skill") else []), *([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
              *([(search if search in ways else "look up", out["search"])] if out["search"].strip() else [])]       # also where no book is at hand: that the answer rests on facts which a reference work would hold stays true, and nobody can think such a fact up
-    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": bool(out.get("follows")) and not request["need"].get("shown") and goes_on(out["asks"], request), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
+    return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "abstain": bool(out.get("abstain")), "follows": bool(out.get("follows")) and not request["need"].get("shown") and goes_on(out["asks"], request), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 

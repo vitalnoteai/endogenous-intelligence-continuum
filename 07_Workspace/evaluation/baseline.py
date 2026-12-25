@@ -466,6 +466,10 @@ DECISIONS = [
      "A laboratory that has phoned a critical value from a mislabelled specimen phones again, and the first value is struck from the chart with the reason. The key of a puzzle said that a conclusion followed "
      "which did not. EIC's right answer was called wrong with no word on what would be right, so the request was open again, and the correction that it had been right after all was refused: there was no "
      "answer left that it could have been about. What the false verdict had taught stayed. Now the answer, what it rested on and the steps that the verdict struck out are kept until another answer is there."),
+    ("What EIC says to whoever would rather have no answer than a wrong one", "That it does not know, and no guess, wherever its result is likelier wrong than right by its own account",
+     "A laboratory prints no number below its limit of quantification where the ward has asked for values it can act on: it prints that the value lies below the limit. A test of knowledge says in its own instruction "
+     "that saying so is better than a wrong answer, and counts a wrong answer against whoever gave it. EIC handed over a guess at a certainty of 2 in 10. The understanding now notes that wish, and below one chance "
+     "in two the answer is that EIC does not know. Without the wish the likeliest guess still goes out, called a guess in its first line."),
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project

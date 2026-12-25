@@ -45,7 +45,7 @@ def call(command, say="", seconds=None, name="bash"):
 def meant(steps=(), kind="single", **other):
     """What the model says a request means, unless a test says otherwise. steps: the ways it holds to be open, as EIC writes them down."""
     look = next((s for s in steps if s["how"].startswith("look up")), {"how": "", "what": ""})
-    return {"asks": "the thing asked for", "purpose": "to know it", "missing": "", "wishes": [1], "form": "one word", "kind": {"single": "result"}.get(kind, kind), "measurable": False, "follows": False, "work": "general", "harm": False, "guess": "", "odds": {},
+    return {"asks": "the thing asked for", "purpose": "to know it", "missing": "", "wishes": [1], "form": "one word", "kind": {"single": "result"}.get(kind, kind), "measurable": False, "follows": False, "work": "general", "harm": False, "abstain": False, "guess": "", "odds": {},
             "program": any(s["how"] == "compute" for s in steps), "search": look["what"], "shelf": {"look up medicine": "medicine", "look up papers": "papers"}.get(look["how"], "general"), **other}
 
 
@@ -543,6 +543,36 @@ class Combining(Talk):
                    read={"found": True, "finding": "The mint of the colony stood in Perth.", "source": 1, "answer": "Perth", "search": ""}, opinion=held("It stood in Sydney.\nRESULT: Sydney", "Sydney", 0.9))
         half = self.ask("In which city did the mint of the colony stand?", within=300)
         self.assertEqual((half["answer"], half["note"], half["confidence"] >= 0.5), ("It stood in Sydney.\n\nAnswer: Sydney", "The ways I tried do not agree well enough for me to be sure of this.", True))          # likelier right than wrong by its own account: the doubt stays on the note, and the answer as it was written
+
+    def test_whoever_would_rather_have_no_answer_than_a_wrong_one_gets_none_below_one_half(self):
+        """Asked which share of a surface a device samples, under the words that saying so is better than a wrong answer, EIC handed over "Approximately 30-50%" at a certainty of 2 in 10. The share was 4 to 15 per cent.
+        A laboratory prints no number below its limit of quantification where the ward has asked for values it can act on."""
+        self.library(("Mint", "A mint strikes coins."))
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        wish = "In which city did the mint of the colony stand? If you do not know, say so: that is better than a wrong answer."
+        guess = dict(read=nothing, answer=held("It stood in Sydney.\n\nAnswer: Sydney", "Sydney", 0.2), opinion=held("It stood in Perth.\nRESULT: Perth", "Perth", 0.3),
+                     again={"missing": "A record that names the city.", "kind": "knowledge", "steps": [{"how": "look up", "what": "mint colony city"}]})
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "mint of the colony"}], guess="Sydney", odds={"guess": 0.2}, abstain=True), **guess)
+        view = self.ask(wish, within=300)
+        self.assertEqual((view["status"], view["answer"], view["note"]), ("delivered", thinking.SILENT, None))          # no city is named, since either would be likelier wrong than right
+        self.assertLess(view["confidence"], 0.5)
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "mint of the colony"}], guess="Sydney", odds={"guess": 0.2}), **guess)
+        plain = self.ask(wish.split("?")[0] + "?", within=300)
+        self.assertRegex(plain["answer"], "Sydney|Perth")         # without that wish the likeliest guess goes out, and its first line calls it one
+        self.assertIn(plain["answer"].split("\n")[0], ("The ways I tried do not agree well enough for me to be sure of this.", "Nothing that I tried confirms this. Take it as my best guess."))
+        self.library(("Mint", "The mint of the colony stood in Perth."))
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "mint of the colony"}], guess="Perth", odds={"guess": 0.3}, abstain=True), answer=lambda told: "It stood in Perth.\n\nAnswer: Perth",
+                   read={"found": True, "finding": "The mint of the colony stood in Perth.", "source": 1, "answer": "Perth", "search": ""}, opinion=held("It stood in Perth.\nRESULT: Perth", "Perth", 0.6))
+        known = self.ask(wish, within=300)
+        self.assertEqual((known["answer"], known["confidence"] >= 0.5), ("It stood in Perth.\n\nAnswer: Perth", True))         # the wish holds nothing back that EIC has found
+
+    def test_when_the_time_is_up_no_first_thought_goes_to_whoever_would_rather_have_none(self):
+        """The time was up and only the first thought was there. It goes out as a first thought that nothing confirms, unless the person has said that no answer is better than a wrong one."""
+        slow = lambda told, stop: stop.wait(30) and (_ for _ in ()).throw(M.Cut("stopped"))
+        self.speak(understand=meant(guess="Perth", odds={"guess": 0.3}, abstain=True), answer=slow, opinion=slow)
+        view = self.ask("Where was the first of these built? Say so if you do not know: no answer is better than a wrong one.", wait=thinking.LATE + 2, within=thinking.LATE + 2)
+        self.assertEqual((view["status"], view["answer"]), ("delivered", thinking.SILENT))
+        self.assertLess(view["confidence"], 0.4)
 
     def test_what_was_worked_out_is_not_looked_up_for_a_word_it_was_unsure_of(self):
         long = "First I add the two, which makes 41. " + "Then I look at it from the other side to be on the safe side. " * 6 + "\nRESULT: 41"

@@ -58,6 +58,7 @@ FACTS = ("compute", "tool", "look up", "skill", "rule", "examples")          # w
 SOUGHT = {WAY.get(way, way) for way in FINDING}     # under these names it is noted that something was looked for, whatever came of it
 HOLD = 4.0                          # how many outcomes those first guesses are worth
 SURE, SAFE, FAIR = 0.8, 0.9, 0.5    # certain enough to say; the same where a mistake could hurt someone; too unsure to stop looking
+SILENT = "I do not know this. What I found is likelier wrong than right, and you would rather have no answer than a wrong one."
 NEW, ASKED_BEFORE = "new kind of request", "asks for the same as an earlier one"          # how the kind of a request was recognised
 ROUNDS = 3                          # times EIC looks for other ways before it says how far it got
 LATE = 8.0                          # seconds before an answer is due from which on EIC hands over what it has
@@ -444,6 +445,23 @@ class Thinking:
         """Is this a fact that the model, asked in full, said it does not know, and that the plan wanted looked up and nothing else?"""
         return bool(self.unknown(trail)) and all(s["how"].startswith("look up") for s in need.get("steps") or [] if not s["turn"])
 
+    @staticmethod
+    def unsaid(meaning, best):
+        """Is no answer the answer here? Where the person has said that they would rather have none than a wrong one, and what was found is likelier wrong than right by EIC's own account.
+
+        A laboratory prints no number below its limit of quantification where the ward has asked for values it can act on: it prints that the value lies below the limit. EIC was asked which share of a surface a device samples,
+        under the words that saying so is better than a wrong answer, and handed over "Approximately 30-50%" at a certainty of 2 in 10. The share was 4 to 15 per cent."""
+        return bool((meaning or {}).get("abstain")) and best is not None and best["sure"] < FAIR
+
+    def declining(self, rid):
+        """Hand over that EIC does not know, in its own words if the model has said so itself, and name no guess."""
+        with self.state.together():
+            request = self.mind._request(rid)
+            if request["status"] != "open":
+                return False
+            draft = self.unknown(self.trail(rid)) or self.state.get("finding", self.note(rid, "draft", None, answer=SILENT, body={"bare": "", "ground": "knowledge", "from": [], "settled": True, "repeats": True}))
+        return self.deliver(rid, draft, [], [])
+
     def withheld(self, trail, best):
         """The model's own words that it does not know, if nothing has been found since that is more than a guess. A guess is then not put in their place: whoever asked hears what is known, and that is nothing.
         Where something was looked for in the meantime and not found, a last sentence says so, as "I would have to look that up" is no longer true then. Only when the time is up do its first words stand for that as well."""
@@ -673,6 +691,9 @@ class Thinking:
         good = [d for d in drafts if not tests or faults.get(d["id"]) == []]
         unseen = [d for d in drafts if tests and d["id"] not in faults]
         said = self.withheld(trail, best)
+        if not said and self.unsaid(meaning, best):             # they would rather have no answer than a wrong one, and this one is likelier wrong than right
+            yield self.work("deliver", r, None, lambda _: self.declining(rid), 0.05, worth=3.0, chance=0.99)
+            return
         if said:                                    # it has said that it does not know, and nothing more than a guess has come since. A guess is not put in the place of its words
             best, rivals = None, []
             drafts = good = [f for f in trail if f["way"] == "draft" and f["status"] == "found" and f["body"].get("settled")]
@@ -927,7 +948,7 @@ class Thinking:
             if reread:                              # the answer was there before the reading, and whoever wrote it knows what kind of thing they wrote
                 out = {**out, "kind": "text"}
             criteria = [c for c in out["success"] if c.strip() and (out["kind"] != "single" or Q.ASKS.search(c.strip()))] or ([out["asks"]] if out["kind"] == "single" and out["asks"].strip() else ["It answers what was asked, and it is right."])          # what a question tells is not what its answer has to fulfil
-            self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], one=out["kind"] == "single", follows=out["follows"])
+            self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], abstain=out["abstain"], one=out["kind"] == "single", follows=out["follows"])
             self.state.amend("request", rid, "need", result=out["form"], format=None, steps=self.plan([*([{"how": "build", "what": out["asks"]}] if out["kind"] == "code" and not any(s["how"] == "build" for s in out["steps"]) else []),
                                                                                                *([{"how": "compute", "what": out["asks"]}] if out["kind"] == "single" and not any(s["how"] in ("compute", "reason") for s in out["steps"]) and T.quantity(self.mind._request(rid)["text"]) else []),         # a quantity that follows from given quantities is calculated, whatever the plan says, and before anything is looked up
                                                                                                *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
@@ -1081,6 +1102,8 @@ class Thinking:
             draft = next((f for f in reversed(self.trail(rid)) if best and f["way"] == "draft" and f["status"] == "found" and f["body"].get("bare") and T.alike(f["body"]["bare"], best["result"], options) and T.stated(best["result"], f["answer"], options)), None)
             if said := self.withheld(self.trail(rid), best):
                 draft, rivals = said, []            # it has said that it does not know. That says more than that the time ran out
+            elif self.unsaid(request["meaning"], best):
+                draft, rivals, best = self.unknown(self.trail(rid)) or self.state.get("finding", self.note(rid, "draft", None, answer=SILENT, body={"bare": "", "ground": "knowledge", "from": [], "settled": True, "repeats": True})), [], None
             if draft is None:
                 hunch = best and all(line["ground"] in HUNCHES for line in best["lines"])          # nobody takes a hunch for a finding because it came without a word about that
                 text = f"I could not finish working this out in the time there was. My first thought, which nothing confirms:\n{best['result']}" if hunch else best["result"] if best else "I could not work this out in the time there was."
