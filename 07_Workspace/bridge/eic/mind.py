@@ -141,15 +141,16 @@ class Mind:
 
     # ================================================== the person's side
 
-    def ask(self, text, examples=(), wait=20.0, data=None, public=False, within=None, files=()):
+    def ask(self, text, examples=(), wait=20.0, data=None, public=False, within=None, files=(), place=None):
         """Enter a request. Returns its view when answered, when a question arises, or when the wait ends.
 
         within: how long the person is prepared to wait in all, when that is longer than this call. files: [(name, contents)] that it is about.
+        place: the machine that was set up for the task, if it is to be carried out in one.
         """
         rid = uuid4().hex
         self.thinking.lay_out(rid, files)
         self.state.add("request", id=rid, text=text, status="open", deadline=time() + max(within or wait, 5),
-                       need={"examples": [[q, a] for q, a in examples], "data": data, "public": public, "within": within, **({"files": sorted(name for name, _ in files)} if files else {})})
+                       need={"examples": [[q, a] for q, a in examples], "data": data, "public": public, "within": within, **({"files": sorted(name for name, _ in files)} if files else {}), **({"place": place} if place else {})})
         self.awaken()
         return self.follow(rid, wait)
 

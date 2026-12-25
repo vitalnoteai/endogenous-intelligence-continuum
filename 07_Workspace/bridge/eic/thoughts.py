@@ -11,6 +11,7 @@ from difflib import SequenceMatcher
 from itertools import zip_longest
 from random import Random
 from textwrap import dedent, indent
+from time import time
 
 from . import instances, model as M, program as P, sources as Q, understand as U
 
@@ -93,6 +94,11 @@ finding: what they say about it, in one short sentence with the exact names, num
 source: the number of the source that says so, 0 if none does
 answer: the bare answer to the request in at most ten words, if there is one right answer and the sources give it, else "". If the request offers choices, the label of the right one
 search: if something is still missing, the words for the next search: two to six words, names first, for example a name you have just found. Else ""
+"""
+
+NOTE = """Your part: read this part of what came with the request, and note down what it says that the request needs. Reply in JSON:
+notes: at most five. says: one thing this part says that the request needs, in one sentence with the exact names, numbers and units as they stand there. source: the number of the source that says it
+Note only what stands in these sources, and nothing that you know from elsewhere. [] if this part says nothing that the request needs.
 """
 
 READ_FOR_WORK = """Your part: read the sources and take from them what somebody needs to know who does this work: how such a thing is done, step by step, the equations as they stand there, usual values with their units, and what easily goes wrong. The files of the request are at hand for that person, so do not look for them. Reply in JSON:
@@ -284,6 +290,28 @@ def table(text):
         runs = [*runs[:-1], [*runs[-1], n]] if runs and runs[-1][-1] == n - 1 else [*runs, [n]]
     best = max(runs, key=len, default=[])
     return f'The request holds rows of data in its lines {best[0] + 1} to {best[-1] + 1}. In the program they are `request.split("\\n")[{best[0]}:{best[-1] + 1}]`: take them from there, and do not copy them.' if len(best) >= 2 else ""
+
+
+def altered(value, text):
+    """Does a result change what the request gave? (the request's row, the result's row) for the first row that does, or None.
+
+    A form comes back filled in, and what stood on it before stands there unchanged. Where a request holds rows of data with empty places, and a result comes back as as many rows of the same length,
+    every entry that the request gives has to stand in the result as it was. A program had read a grid letter by letter where its entries were set apart by blanks, solved another grid than the one asked,
+    and nobody laid the result beside the request."""
+    runs = []
+    for row in rows(text):
+        runs = [*runs[:-1], [*runs[-1], row]] if runs and runs[-1][-1][0] == row[0] - 1 else [*runs, [row]]
+    given = max(runs, key=len, default=[])
+    if len(given) < 2 or not any(entry(e) == "" for _, _, entries in given for e in entries):
+        return None                                 # nothing was left to fill in
+    said = value if isinstance(value, str) else "\n".join(" ".join("_" if e is None else str(e) for e in row) if isinstance(row, (list, tuple)) else str(row) for row in value) if isinstance(value, (list, tuple)) else str(value)
+    got = [row for row in rows(said) if len(row[2]) == len(given[0][2])][-len(given):]         # the last such rows, where a result is printed below its working
+    if len(got) != len(given):
+        return None                                 # it does not come back as the same form, so there is nothing to lay beside it
+    for (_, line, entries), (_, back, filled) in zip(given, got):
+        if any(entry(e) != "" and entry(e) != entry(f) for e, f in zip(entries, filled)):
+            return line, back
+    return None
 
 
 def miscopied(source, text):
@@ -768,7 +796,7 @@ def understand(model, request, ways, lessons, works, stop):
     out["harm"] = out["harm"] and (odds.get("harm") is None or odds["harm"] >= GRAVE)
     wishes, search = set(out["wishes"]), {"medicine": "look up medicine", "papers": "look up papers"}.get(out["shelf"], "look up")
     steps = [*([(f"skill {out['skill']}", out["asks"])] if out.get("skill") else []), *([("build", out["asks"])] if out["kind"] == "code" else []), *([("compute", out["asks"])] if out["program"] and out["kind"] != "code" else []),
-             *([(search if search in ways else "look up", out["search"])] if out["search"].strip() and "look up" in ways else [])]
+             *([(search if search in ways else "look up", out["search"])] if out["search"].strip() else [])]       # also where no book is at hand: that the answer rests on facts which a reference work would hold stays true, and nobody can think such a fact up
     return {**{k: out[k] for k in ("asks", "purpose", "form", "measurable", "work", "harm", "guess")}, "kind": "single" if out["kind"] == "result" else out["kind"], "odds": odds.get("guess"), "follows": bool(out.get("follows")) and not request["need"].get("shown") and goes_on(out["asks"], request), "given": [x for i, x in enumerate(told, 1) if i not in wishes][:8],
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
@@ -870,7 +898,12 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
             out["value"] = out["value"] if out.get("value") is not None else printed(out)
-            if gaps(out["value"], request["text"]):
+            if handed_back(out["value"], request["text"]):
+                out = {"ok": False, "value": "", "out": out.get("out", ""), "program": source, "attempts": attempt + 1, "error": "It hands back the words of the request and works nothing out. If the request does not hold what is needed to work it out, a program cannot do it: then set `answer = None`."}
+            elif changed := altered(out["value"], request["text"]):
+                out = {"ok": False, "value": "", "out": out.get("out", ""), "program": source, "attempts": attempt + 1, "error": f"Its result changes what the request gives. The request has this row:\n{changed[0]}\nThe result has there:\n{changed[1]}\n"
+                       "So the program does not read the request as it is written. Print what it takes that row for, and compare."}
+            elif gaps(out["value"], request["text"]):
                 out = {"ok": False, "value": "", "out": out.get("out", ""), "program": source, "attempts": attempt + 1, "error": "It ran, but its result still has empty places (None) where values belong. Compare what the program takes each thing for with what the request says about it, and read that from the variable `request` rather than copying it."}
             elif out["value"] not in ("", [], {}) and P.states(source):           # what somebody has worked out in their head is no second test of what they have in their head
                 if told or attempt == 2:
@@ -973,6 +1006,50 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
     used = sorted({i for i, _ in quotes})
     return {"found": bool(quotes), "finding": told.get("finding", ""), "bare": (told.get("answer") or "").strip() or None, "quotes": [{"words": words, "url": passages[i]["url"]} for i, words in quotes],
             "sources": [{k: passages[i][k] for k in ("title", "url", "date", "place")} for i in used], "searched": tried, "silent": silent, **({"open": True} if quotes and partly and told is partly[0] else {})}
+
+
+def read_through(model, request, meaning, material, stop, due=None, most=9000, pace=220.0):
+    """Read what came with a request from end to end with the question in mind, and note what bears on it with the place where it stands.
+
+    A thick file is not searched for one sentence. Whoever is asked about it reads it through once, takes notes with the page beside each, and writes from the notes.
+    Looking for the passage that answers found nothing where the answer was spread over a document: its limits stood on five pages, and in no one sentence.
+    The parts that say most about the question are read first, a stretch of neighbouring parts at a time, for as long as there is time. A note counts only if a program
+    finds the words that carry it in the part it was taken from. pace: letters a second that the model reads on this machine."""
+    parts = [{"title": title, "url": where, "date": "", "text": "\n".join(said), "place": Q.SENT} for title, where, said in material]
+    asks = f"{Q.asking(request['text'])} {meaning.get('asks') or ''}"
+    first = [p["url"] for p in Q.within(material, Q.keys(asks, 40), asks, most=len(parts))]
+    stretches, now = [], []
+    for p in parts:                                 # neighbouring parts, as many as are read well in one go
+        if now and sum(len(q["text"]) for q in now) + len(p["text"]) > most:
+            stretches, now = [*stretches, now], []
+        now.append(p)
+    stretches += [now] if now else []
+    rank = {url: n for n, url in enumerate(first)}
+    stretches.sort(key=lambda stretch: min(rank.get(p["url"], len(parts)) for p in stretch))
+    notes, read = [], 0
+    for stretch in stretches:
+        if due is not None and read and time() + sum(len(p["text"]) for p in stretch) / pace + 25 > due:
+            break                                   # what has been read by now has to do
+        told = "\n".join(tag("source", f"{p['url']}\n{p['text']}", number=i) for i, p in enumerate(stretch, 1))
+        said = model.say(talk(request, NOTE, told, f"To find out: {meaning.get('asks') or ''}"), shape(notes={"type": "array", "maxItems": 5, "items": shape(says={"type": "string", "maxLength": 300}, source={"type": "integer"})}), 500, 0.1, stop)
+        read += len(stretch)
+        for note in said["notes"]:
+            quotes = Q.carrying(note["says"], "", stretch, note["source"] - 1) or Q.gathered(note["says"], stretch, most=2)
+            if quotes and note["says"].strip() and note["says"] not in [says for says, _ in notes]:
+                notes.append((note["says"].strip(), [(stretch[i], words) for i, words in quotes[:1]]))
+        if stop.is_set():
+            raise M.Cut("no longer needed")
+    notes.sort(key=lambda note: parts.index(note[1][0][0]))                # in the order of the document
+    used = list({p["url"]: p for _, at in notes for p, _ in at}.values())
+    return {"found": bool(notes), "finding": "\n".join(f"{says} ({at[0][0]['url']})" for says, at in notes), "bare": None, "quotes": [{"words": words[:240], "url": p["url"]} for _, at in notes for p, words in at],
+            "sources": [{k: p[k] for k in ("title", "url", "date", "place")} for p in used], "searched": [], "silent": [], "open": True, "read": [read, len(parts)]}
+
+
+def handed_back(value, text, most=8):
+    """Does a result hand back the words in which the request asks? An order that comes back from the laboratory as it went there has not been carried out."""
+    said = " ".join(str(value).casefold().split())
+    asked = [s.casefold().split() for line in text.split("\n") for s in re.split(Q.END, line.strip()) if Q.ASKS.search(s)]           # the sentences that ask, and not what they ask about
+    return any(" ".join(words[i:i + most]) in said for words in asked for i in range(len(words) - most + 1))
 
 
 def fill_in(model, request, about, fields, what, run, stop):

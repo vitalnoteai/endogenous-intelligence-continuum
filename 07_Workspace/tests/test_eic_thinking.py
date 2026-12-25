@@ -7,11 +7,13 @@ import json
 import os
 import random
 import re
+import subprocess
 import tempfile
 import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from math import log
+from pathlib import Path
 from threading import Event, Thread
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -19,14 +21,14 @@ from uuid import uuid4
 
 import numpy as np
 
-from bridge.eic import experience, mechanisms, model as M, pathway, sources as Q, thinking, thoughts as T, worlds as W
+from bridge.eic import experience, mechanisms, model as M, pathway, place as H, sources as Q, thinking, thoughts as T, worlds as W
 from bridge.eic.mind import Mind
 from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "confirm": T.CONFIRM, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD,
-         "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "confirm": T.CONFIRM, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE,
+         "act": H.ACT, "handover": H.HANDOVER, "verdict": H.VERDICT, "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 raised = lambda told: len(told.split("<objections>")[1].split("</objections>")[0].strip().split("\n"))
@@ -583,6 +585,20 @@ def holds(result):
         self.assertGreater(view["confidence"], 0.8)
         self.assertNotIn("4, 6", next(told for part, told, _ in self.voice.heard if part == "prove"))
 
+    def test_a_result_that_changes_what_the_request_gave_goes_back(self):
+        """A program had read a grid letter by letter where its entries were set apart by blanks, and solved another grid than the one asked. Nobody laid the result beside the request."""
+        asked = "Fill in the empty places so that every row adds up to 10.\n1 _ 3 4\n_ 2 3 1\n2 2 _ 4\nGive the three rows."
+        misread = "```python\nrows = [list(line)[:4] for line in request.split('\\n')[1:4]]\nanswer = '\\n'.join(' '.join('0' if e in '_ ' else e for e in row) for row in rows)\n```"
+        read = "```python\nrows = [line.split() for line in request.split('\\n')[1:4]]\nanswer = '\\n'.join(' '.join(str(10 - sum(int(x) for x in row if x != '_')) if e == '_' else e for e in row) for row in rows)\n```"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the rows filled in"}]), answer="RESULT: unknown", opinion="RESULT: unknown", program=[misread, read])
+        view = self.ask(asked)
+        self.assertEqual((view["basis"]["result"], "program" in view["basis"]["ground"]), ("1 2 3 4\n4 2 3 1\n2 2 2 4", True))
+        self.assertIn("Its result changes what the request gives. The request has this row:\n1 _ 3 4\nThe result has there:\n1 0 0 0", [told for part, told, _ in self.voice.heard if part == "program"][1])
+        self.assertEqual([T.altered(value, asked) for value in ("1 2 3 4\n4 2 3 1\n2 2 2 4", [[1, 2, 3, 4], [4, 2, 3, 1], [2, 2, 2, 4]], "42", "1 2 3 4\n4 2 3 1")], [None, None, None, None])         # a form that is filled in, a result of another shape
+        self.assertEqual(T.altered("The rows:\n1 2 3 4\n4 2 3 1\n2 3 1 4", asked), ("2 2 _ 4", "2 3 1 4"))
+        self.assertIsNone(T.altered("9 9 9 9\n9 9 9 9\n9 9 9 9\nSo:\n1 2 3 4\n4 2 3 1\n2 2 2 4", asked))             # what stands above the result is its working
+        self.assertIsNone(T.altered("9 9 9 9\n9 9 9 9", "Double every number.\n1 2 3 4\n5 6 7 8"))                # where nothing was left empty, nothing was to be kept
+
     def test_what_a_program_copies_from_a_request_is_read_back(self):
         """Two programs had solved a puzzle rightly, of a grid that each had copied with the same row wrong. EIC knew that something was amiss and could not say what."""
         asked = "Add up each row and tell me the largest sum.\n4 8 15 16 23 42\n7 1 9 3 5 2\n6 6 6 6 6 61\nOnly the number, please."
@@ -603,6 +619,14 @@ def holds(result):
         self.assertEqual(T.miscopied("values = [12, 15, 17, 22, 31, 41]", "What is the mean?\nValues: 12, 15, 17, 22, 31, 40"), [("Values: 12, 15, 17, 22, 31, 40", "[12, 15, 17, 22, 31, 41]")])
         self.assertEqual((T.table("What is 3 times 4?"), T.miscopied("answer = [3, 4, 12, 7]", "What is 3 times 4?")), ("", []))
         self.assertEqual(T.miscopied("series = [2, 4, 6, 8, 10]", "Go on with the series.\n2 4 6 8\nWhat comes next?"), [])          # one short list that goes further than a row of the request is a result, and no copy
+
+    def test_a_program_that_hands_the_question_back_has_found_nothing(self):
+        """A program had been asked what a document said that it could not see. It gave back the question and a number, and that went out as the answer."""
+        asked = "How many of the wards that were counted last year in the yearly report had more than twenty beds in them?"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the number of wards"}]), answer="I do not know.\nRESULT: unknown", opinion="RESULT: unknown", program="```python\nanswer = [[request.strip(), 3]]\n```")
+        view = self.ask(asked, wait=3, within=300)
+        self.assertEqual({(s["status"], "hands back the words of the request" in (s.get("error") or "")) for s in self.trail(view, "compute")}, {("failed", True)})
+        self.assertNotIn("counted last year", str((view.get("basis") or {}).get("result")))
 
     def test_a_choice_is_put_to_the_test_with_what_it_says(self):
         """A test had read which choice was right, and looked for the words of that choice. It was handed the bare letter, turned it down, and that counted against the right result."""
@@ -687,9 +711,9 @@ class Gaps(Talk):
         self.library(("Pocket", "A pocket is a small bag that is sewn into clothing."))
         nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
         self.speak(understand=meant(guess="milk", odds={"guess": 0.1}, steps=[{"how": "look up", "what": "note in pocket"}]), read=nothing, again={"missing": "What the note says.", "kind": "knowledge", "steps": [{"how": "look up", "what": "pocket note"}]},
-                   answer=lambda told: "I could not confirm it. Perhaps milk.\nRESULT: milk" if "The likeliest is milk" in told else "I do not know.\nRESULT: unknown", opinion="I do not know.\nRESULT: unknown")
+                   answer=lambda told: "Perhaps milk.\nRESULT: milk" if "The likeliest is milk" in told else "I could not find out what the note says.\nRESULT: unknown" if "This could not be found out." in told else "I do not know.\nRESULT: unknown", opinion="I do not know.\nRESULT: unknown")
         view = self.ask("What is written on the note in my pocket?")
-        self.assertIn("could not confirm", view["answer"])
+        self.assertEqual(view["answer"], "I could not find out what the note says.")          # its first thought, which it had been made to give, is not put in the place of what it said in full
         self.assertLess(view["confidence"], 0.5)
         self.assertLessEqual(self.voice.count("opinion"), 1)            # whoever does not know it does not know it any better after thinking about it for longer
 
@@ -818,6 +842,73 @@ class Gaps(Talk):
         self.speak(read={"found": True, "finding": "The alarm is set to 290 mmHg.", "source": 1, "answer": "290 mmHg", "search": ""}, opinion="RESULT: 290 mmHg")
         notes = self.ask("What does my note say the alarm is set to?", files=[("note.txt", f"{tale}\nThe alarm is set to 290 mmHg.".encode())], within=300)
         self.assertEqual(self.trail(notes, "look up")[0]["quotes"][0]["url"], "page 1 of note.txt")
+
+    def test_what_the_model_says_it_does_not_know_is_not_answered_with_a_guess(self):
+        """Asked which share of a surface a device samples, the model said in full that it did not know. Its first thought, which it had been made to give, went out as the answer all the same."""
+        said = "I do not know which share it samples, and I would have to look that up."
+        self.library(("Pipelle", "A Pipelle is a thin tube for taking a sample."))
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        sought = "I could not find out which share it samples."
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "Pipelle sampled share"}], guess="30 to 50 percent", odds={"guess": 0.07}), answer=lambda told: f"{sought if 'This could not be found out.' in told else said}\nRESULT: unknown",
+                   opinion="It might be about a third.\nRESULT: 40 percent", read=nothing, again={"missing": "The share that it samples.", "kind": "knowledge", "steps": [{"how": "look up", "what": "Pipelle share of surface"}]})
+        view = self.ask("Which share of the surface does a Pipelle sample? Say so if you do not know it.", within=300)
+        self.assertEqual((view["answer"], view["basis"]["result"], view["confidence"] <= 0.2), (sought, None, True))           # the books were opened and held nothing: that is said, and no guess with it
+        self.assertEqual([[part for part, _, _ in self.voice.heard].count(part) for part in ("answer", "opinion")], [2, 0])          # nobody was pressed for a guess: a fact that is not known cannot be thought up
+        self.speak(again={"missing": "The share that it samples.", "kind": "knowledge", "steps": [{"how": "reason", "what": "think about the share"}]})
+        view = self.ask("Which share of the surface does a Pipelle sample at least? Say so if you do not know it.", within=300)
+        self.assertEqual((view["answer"], self.voice.count("opinion"), self.voice.count("program")), (sought, 0, 0))           # nor once thinking is planned instead: it said itself that the answer rests on what a reference work would hold
+        with patch.object(Q, "places", lambda: []):
+            self.voice.heard.clear()
+            view = self.ask("Which share of the surface does a Pipelle sample in all? Say so if you do not know it.", within=300)
+            self.assertEqual((view["answer"], view["basis"]["result"], view["confidence"] <= 0.2), (said, None, True))        # with no book to open its own words say all there is to say
+            self.assertEqual([part for part, _, _ in self.voice.heard].count("answer"), 1)                                      # and nobody is asked to write them once more in other words
+        self.speak(understand=meant())
+        open_ = self.ask("Which share of the surface would a Pipelle sample if it were twice as long? Say so if you do not know it.", within=300)
+        self.assertEqual((open_["answer"], open_["basis"]["result"], self.voice.count("opinion") > 0), (sought, None, True))         # where it may be worked out, it is. But what the same head offers after "I do not know" is a guess, and no guess goes out
+        lines = self.mind.thinking.lines(self.mind._request(view["id"]), [*self.mind.thinking.trail(view["id"]), {"id": "x", "way": "opinion", "status": "found", "answer": "", "body": {"bare": "40 percent", "ground": "reasoned"}}])
+        self.assertEqual([(result, ground) for result, ground, _, _ in lines], [("40 percent", "guesswork")])           # what it offers when it is pressed, with nothing new in view, is a guess, and its first thought is none
+        guessed, known = [{"sure": 0.15, "result": "40 percent", "lines": [{"ground": "guesswork"}]}, {"sure": 0.85, "result": "40 percent", "lines": [{"ground": "source"}]}]
+        trail = self.mind.thinking.trail(view["id"])
+        self.assertEqual([bool(self.mind.thinking.withheld(trail, best)) for best in (None, guessed, known)], [True, True, False])            # a guess is not put in the place of its words, and a finding is
+        self.speak(read=lambda told: time.sleep(4) or nothing)
+        late = self.ask("Which share of the surface does a Pipelle sample at most? Say so if you do not know it.", wait=11, within=11)
+        self.assertEqual(late["answer"], said)              # also when the time is up while a book is still open: that it does not know says more than that the time ran out
+        self.speak(read={"found": True, "finding": "A Pipelle samples 4 to 15 percent of the surface.", "source": 1, "answer": "4 to 15 percent", "search": ""})
+        self.library(("Pipelle", "A Pipelle is a thin tube for taking a sample. A Pipelle samples 4 to 15 percent of the surface."))
+        found = self.ask("Which share of the surface does a Pipelle sample, as far as is known? Say so if you do not know it.", within=300)
+        self.assertIn("4 to 15 percent", found["answer"])            # what a source says is said, whatever the head did not know
+        self.assertIn("source", found["basis"]["ground"])
+
+    def test_a_document_is_read_through_where_no_one_passage_answers(self):
+        """What a study says about its limits stood on three pages and in no one sentence. Looking for the passage found nothing, and then those who had never seen the study gave their opinion of it."""
+        tale = "It has been written about in many books, and people still tell of it in the evenings by the fire."
+        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nOnly twelve pumps were tried, which limits what the study can say.", f"Results\n{tale}\n{tale}",
+                 f"Discussion\n{tale}\nNo pump ran for longer than 40 days, so nothing is known about wear.", f"Outlook\n{tale}\nAll pumps came from one maker, a limit of this study."]
+        heard = []
+
+        def notes(told):
+            heard.append(re.findall(r"page (\d) of study.pdf", told))
+            found = [(n, line) for n, text in enumerate(re.findall(r"<source number=\"\d+\">\n(.*?)\n</source>", told, re.S), 1) for line in text.split("\n") if "limit" in line or "nothing is known" in line]
+            return {"notes": [{"says": line, "source": n} for n, line in found] + [{"says": "The pumps were painted green.", "source": 1}]}         # and one thing that stands nowhere
+        self.speak(understand=meant(steps=[{"how": "reason", "what": "the limits of the study"}], kind="text"), read={"found": False, "finding": "", "source": 0, "answer": "", "search": ""}, note=notes,
+                   answer=lambda told: "Twelve pumps only (page 2), none ran beyond 40 days (page 4), one maker (page 5)." if "twelve pumps" in told and "one maker" in told else "I cannot see the study.", opinion="RESULT: I cannot see it")
+        view = self.ask("What are the limits of this study of pumps? Name them and say on which page each stands.", files=[("study.pdf", printed(*pages))], within=300)
+        step = self.trail(view, "look up")[-1]
+        self.assertEqual((step["status"], [q["url"] for q in step["quotes"]]), ("found", ["page 2 of study.pdf", "page 4 of study.pdf", "page 5 of study.pdf"]))             # each note with its page, and none that stands nowhere
+        self.assertEqual(view["answer"], "Twelve pumps only (page 2), none ran beyond 40 days (page 4), one maker (page 5).")
+        self.assertEqual(sorted(n for group in heard for n in group), ["1", "2", "3", "4", "5"])              # every page was read, and none twice
+        material, stop = Q.pages("study.pdf", pages), Event()
+        heard.clear()
+        out = T.read_through(self.voice, {"text": "What are the limits of this study?", "need": {}, "meaning": {}}, {"asks": "the limits of the study"}, material, stop, most=150)
+        self.assertEqual((len(heard), heard[0] != ["1"], [q["url"] for q in out["quotes"]]), (5, True, ["page 2 of study.pdf", "page 4 of study.pdf", "page 5 of study.pdf"]))         # what says most about the question is read first, and the notes stand in the order of the document
+        heard.clear()
+        short = T.read_through(self.voice, {"text": "What are the limits of this study?", "need": {}, "meaning": {}}, {"asks": "the limits of the study"}, material, stop, most=150, due=time.time() + 1)
+        self.assertEqual((len(heard), short["read"]), (1, [1, 5]))                 # and where time is short, what has been read by then has to do
+        self.speak(understand=meant(steps=[{"how": "reason", "what": "the colour of the pumps"}]), note={"notes": []}, answer="I cannot see the study.\nRESULT: unknown", program="```python\nanswer = 'green'\n```")
+        view = self.ask("Which colour do the pumps in this study have?", files=[("study.pdf", printed(*pages))], wait=4, within=300)
+        self.assertEqual({part for part, _, _ in self.voice.heard} & {"opinion", "program", "prove"}, set())                # nobody who had not seen the study was asked what it says, even where it says nothing
+        self.assertEqual((T.handed_back([["What does this manuscript say about its limitations?", 3]], "What does this manuscript say about its limitations? Name three."), T.handed_back("Paris", "What is the capital of France, if you know it?")), (True, False))
+        self.assertFalse(T.handed_back("The line is checked for a kink before anything else is done.", "The line is checked for a kink before anything else is done.\n\nWhich sentence of this text names the first thing that is done to it?"))
 
     def test_the_test_that_the_plan_called_for_is_run_before_an_answer_goes_out(self):
         """A figure was to be named from its corner points. The plan said that a program should work it out. EIC's own answer came first, no second of waiting seemed worth a program, and the wrong answer went out after 29 of 300 seconds.
@@ -1815,6 +1906,126 @@ class Control(Talk):
         self.speak(understand=lambda told, stop: hold.wait(10) and meant(), answer="Paris\nRESULT: Paris")
         view = self.ask("What is the capital of France?", wait=1)
         self.assertIn("understanding what is wanted", view["doing"])
+
+
+class Place(Talk):
+    """Work by commands in the machine that a task brings along. The machine here is a folder, and the commands are the test's own."""
+    asked = "Write the sum of the numbers in numbers.txt into a file total.txt."
+
+    def machine(self, **files):
+        room, self.ran = tempfile.mkdtemp(dir=self.home.name), []
+        for name, text in files.items():
+            Path(room, name).write_text(text)
+
+        def run(name, command, seconds=120.0, stop=None):
+            self.ran.append(command)
+            done = subprocess.run(["sh", "-c", command], cwd=room, capture_output=True, text=True, timeout=30)
+            return {"code": done.returncode, "out": (done.stdout + done.stderr).strip("\n"), "seconds": 0.0}
+        held = patch.object(H, "run", run)
+        held.start()
+        self.addCleanup(held.stop)
+        return room
+
+    def told(self, part):
+        return [told for name, told, _ in self.voice.heard if name == part]
+
+    def test_a_task_is_carried_out_in_its_machine_one_command_at_a_time(self):
+        """Look first, do one thing, see what came of it, and let a part that did not do the work check it before it is handed over."""
+        room = self.machine(**{"numbers.txt": "3\n4\n5\n"})
+        add = "awk '{s += $1} END {print s}' numbers.txt > total.txt && cat total.txt"
+        self.speak(understand=meant(kind="code"), act=["I read the file first.\n```sh\ncat numbers.txt\n```", f"Now I add them up.\n```sh\n{add}\n```", "DONE"], handover={"commands": ["cat total.txt"]},
+                   verdict=lambda told: {"fulfilled": "[exit 0]\n12" in told, "missing": "", "report": "total.txt holds the sum, 12."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((view["answer"], Path(room, "total.txt").read_text().strip(), view["note"]), ("total.txt holds the sum, 12.", "12", None))
+        self.assertEqual(self.ran, [H.SURVEY, "cat numbers.txt", add, "cat total.txt"])              # the look at the machine, the work, and the check's own command
+        first, second, third = self.told("act")
+        self.assertNotIn("<course>", first)
+        self.assertIn("$ cat numbers.txt\n[exit 0, 0.0 s]\n3\n4\n5", second)                          # what a command printed is before whoever orders the next one
+        self.assertIn(f"$ {add}\n[exit 0, 0.0 s]\n12", third)
+        self.assertIn("numbers.txt", first.split("<machine>")[1])                                       # and so is what the machine holds
+        for heard in (*self.told("handover"), *self.told("verdict")):
+            self.assertNotIn("Now I add them up.", heard)                                               # whoever checks has not heard what the doer said about the work
+        self.assertEqual((view["basis"]["ground"], view["basis"]["checked"], view["confidence"], view["basis"]["commands"]), ("seen working", {"by": "commands of its own in the task's machine", "passed": True}, 0.6, 3))
+        self.assertEqual([s["how"] for s in view["steps"]], ["understanding", "survey", "act", "act", "act", "handover"])        # every step can be followed
+        held = self.mind._request(view["id"])
+        self.assertTrue(held["meaning"]["asks"] and held["success"]["criteria"])                        # what is meant and how success is told stand in the shared state, as for every request
+        self.assertEqual(held["truth"]["found"][0]["from"], "a look at the machine")
+
+    def test_what_the_check_finds_missing_goes_back_to_whoever_does_the_work(self):
+        room = self.machine(**{"numbers.txt": "3\n4\n5\n"})
+        fault = "total.txt holds 11, and the numbers add up to 12."
+        self.speak(understand=meant(kind="code"), act=["```sh\necho 11 > total.txt\n```", "DONE", lambda told: "```sh\necho 12 > total.txt\n```" if f"A check before handing over found this missing: {fault}" in told else "DONE", "DONE"],
+                   handover={"commands": ["cat total.txt"]}, verdict=lambda told: {"fulfilled": "[exit 0]\n12" in told, "missing": "" if "[exit 0]\n12" in told else fault, "report": "total.txt holds 12."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((view["answer"], Path(room, "total.txt").read_text().strip(), view["basis"]["ground"]), ("total.txt holds 12.", "12", "seen working"))
+        self.assertEqual([s["status"] for s in self.trail(view, "handover")], ["failed", "passed"])
+
+    def test_work_that_no_check_shows_to_be_done_is_handed_over_as_that(self):
+        self.machine()
+        self.speak(understand=meant(kind="code"), act="DONE", handover={"commands": ["ls"]}, verdict={"fulfilled": False, "missing": "There is no file total.txt.", "report": "Nothing was written."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((view["answer"], view["note"], view["basis"]["ground"], view["confidence"]), ("Nothing was written.", "What I could not show: There is no file total.txt.", "not seen working", 0.1))
+        self.assertEqual((self.voice.count("verdict"), view["basis"]["checked"]["passed"]), (3, False))            # it is not checked for ever
+        self.speak(handover={"commands": []}, verdict={"fulfilled": True, "missing": "", "report": "All is done."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((view["basis"]["ground"], view["note"]), ("not seen working", "What I could not show: The check could not show that the task is done."))        # a check that looked at nothing has shown nothing
+
+    def test_told_that_it_is_not_done_the_work_goes_on_where_the_machine_still_stands(self):
+        room = self.machine(**{"numbers.txt": "3\n4\n5\n"})
+        self.speak(understand=meant(kind="code"), act=["```sh\necho 12 > sum.txt\n```", "DONE", lambda told: "```sh\nmv sum.txt total.txt\n```" if "found this missing: The file has the wrong name." in told else "DONE", "DONE"],
+                   handover={"commands": ["cat *.txt"]}, verdict={"fulfilled": True, "missing": "", "report": "The sum is written down."})
+        view = self.ask(self.asked, place="eic-task-1")
+        self.assertEqual((view["basis"]["ground"], Path(room, "total.txt").exists()), ("seen working", False))
+        self.mind.report(view["id"], False, remark="The file has the wrong name.")
+        view = self.mind.follow(view["id"], 20)
+        self.assertEqual((view["answer"], Path(room, "total.txt").read_text().strip(), [s["status"] for s in self.trail(view, "handover")]), ("The sum is written down.", "12", ["passed", "failed", "passed"]))       # the person's word is a check that failed
+        with patch.object(H, "run", lambda *a, **k: {"code": 1, "out": "Error response from daemon: No such container: eic-task-1", "seconds": 0.0}):
+            self.mind.report(view["id"], False, remark="It still does not pass.")
+            view = self.mind.follow(view["id"], 20)
+        self.assertEqual((view["answer"], view["basis"]["ground"]), ("The machine for this task is no longer there, so I cannot go on with it.", "not seen working"))        # a patient who has left is not treated from the chart
+
+    def test_only_machines_that_the_operator_has_opened_are_worked_in(self):
+        self.machine()
+        view = self.ask("Remove every file.", place="production-db")
+        self.assertEqual((view["answer"], self.ran, self.voice.heard), ("I may not work in the machine that this request names.", [], []))
+        self.assertLessEqual(view["confidence"], 0.1)
+        self.assertEqual([H.reach(name) for name in ("eic-task-1", "docker:eic-task-7.b", "eic-task-1; rm -rf /", "eic-task-$(id)", "other", "", None)], ["eic-task-1", "eic-task-7.b", None, None, None, None, None])
+        with patch.dict(os.environ, {"EIC_PLACES": "lab-, bench-"}):
+            self.assertEqual([H.reach(name) for name in ("lab-1", "bench-2", "eic-task-1")], ["lab-1", "bench-2", None])
+        with self.assertRaises(ValueError):
+            pathway.Request(request="Do it.", place="a b")
+
+    def test_a_command_that_does_not_end_is_cut_off_with_all_that_it_started(self):
+        """The real way into a machine, with a stand-in for the program that leads there: the folder of the test is the machine."""
+        tools = tempfile.mkdtemp(dir=self.home.name)
+        Path(tools, "docker").write_text('#!/bin/sh\nshift\nif [ "$1" = "-e" ]; then export "$2"; shift 2; fi\nshift\nexec "$@"\n')
+        os.chmod(Path(tools, "docker"), 0o755)
+        with patch.dict(os.environ, {"PATH": f"{tools}:{os.environ['PATH']}"}):
+            began = time.monotonic()
+            out = H.run("eic-task-1", "echo begun; sleep 31.7 & sleep 31.7; echo ended", seconds=1.0)
+            self.assertEqual((out["code"], out["out"]), (None, "begun\nIt was cut off after 1 seconds."))
+            self.assertLess(time.monotonic() - began, 15)
+            self.assertEqual(subprocess.run(["pgrep", "-f", "sleep 31.7"], capture_output=True).returncode, 1)       # nothing that it started is left behind
+            self.assertEqual([H.run("eic-task-1", command)[key] for command, key in (("exit 3", "code"), ("echo one; echo two >&2", "out"), ("read x; echo \"got '$x'\"", "out"))], [3, "one\ntwo", "got ''"])       # nobody is there to type
+            much = H.run("eic-task-1", "seq 1 100000")["out"]
+            self.assertTrue(much.startswith("1\n2\n3\n") and much.endswith("\n99999\n100000") and "letters left out" in much and len(much) < H.HEAD + H.TAIL + 60)
+            stop = Event()
+            stop.set()
+            self.assertEqual(H.run("eic-task-1", "sleep 31.7", stop=stop)["out"], "It was stopped.")
+        with patch.dict(os.environ, {"PATH": tools + "/nowhere"}):
+            self.assertIn("The machine could not be reached", H.run("eic-task-1", "true")["out"])
+
+    def test_the_chart_is_added_to_at_its_end_and_what_was_ordered_is_read_exactly(self):
+        acts = [{"what": f"step {i}", "answer": "x" * 1000, "body": {"code": 0 if i else None, "seconds": 1}} for i in range(20)]
+        self.assertEqual((H.course(acts[:5]).count("x" * 1000), H.course(acts).count("x" * 1000), H.course(acts).count("no longer shown")), (5, 4, 16))       # of the oldest steps the command and its end are kept
+        self.assertTrue(H.course(acts[:19]).startswith(H.course(acts[:17])) and H.course(acts).startswith("$ step 0\n[cut off, 1 s]\n"))
+        ordered = lambda reply: [H.ordered(reply)[k] for k in ("command", "seconds", "done")]
+        self.assertEqual([ordered(r) for r in ("I look.\n```sh\nls -la\n```", "TIME: 600\n```bash\nmake\n```", "TIME: 99999\n```\nmake\n```", "DONE", "DONE\n```sh\nls\n```", "```sh\nls\n```\nthen\n```sh\nrm x\n```")],
+                         [["ls -la", 120, False], ["make", 600, False], ["make", 900, False], ["", 120, True], ["ls", 120, False], ["ls", 120, False]])
+        self.assertEqual(H.ordered("I look.\n```sh\nls\n```")["plan"], "I look.")
+        self.assertIn("No command came", H.ordered("It is not done yet.")["error"])
+        self.assertIn("No command came", H.ordered("```python\nprint(1)\n```")["error"])
+        self.assertIn("cut off before the command was complete", H.ordered("```sh\ncat > a.py <<'EOF'\nimport os")["error"])
 
 
 class Door(unittest.TestCase):

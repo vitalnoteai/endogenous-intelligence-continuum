@@ -92,6 +92,7 @@ class Request(Inputs):
     examples: list[Example] = Field(default_factory=list, max_length=400, description="Worked examples of the same kind of request, if you have any.")
     files: list[File] = Field(default_factory=list, max_length=400, title="Files", description="Files to work with. EIC finds them under data/, and keeps the files it makes for you with the request.")
     data: dict[str, JsonValue] | None = Field(default=None, description="Structured data the request refers to, or that a skill asked for.")
+    place: str | None = Field(default=None, max_length=80, pattern=r"^(docker:)?[A-Za-z0-9][A-Za-z0-9_.-]*$", title="Machine", description="The container that was set up for this task, if EIC is to carry the task out in it by commands. Only names that the operator has opened are worked in.")
     regarding: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$", title="Earlier request", description="The id of an earlier request, to look at it again, answer its question or report what happened.")
     outcome: Outcome | None = Field(default=None, description="What really happened with the answer to the earlier request.")
     settle: bool = Field(default=False, description="Answer the earlier request with the best method so far, even if it is not yet well supported.")
@@ -158,7 +159,7 @@ def request(args):
         elif not args.outcome or view["status"] == "open":
             view = m.follow(args.regarding, **times)
     else:
-        view = m.ask(args.request, examples, data=args.data, public=args.public_sources, files=[(f.name, b64decode(f.base64)) for f in args.files], **times)
+        view = m.ask(args.request, examples, data=args.data, public=args.public_sources, files=[(f.name, b64decode(f.base64)) for f in args.files], place=args.place, **times)
     return finish(view)
 
 
