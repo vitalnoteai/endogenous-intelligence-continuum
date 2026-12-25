@@ -279,6 +279,25 @@ def strays(said, most):
     return len(last) == most and sum(x.startswith("#") for x in last) >= 0.75 * most
 
 
+def cleared(said):
+    """The program in such a reply up to where the thinking aloud began, and without the remarks before it, so that whoever goes on from there has a program in front of them and not their own thoughts."""
+    lines = said.split("\n")
+    code = lines[max((i for i, x in enumerate(lines) if x.startswith("```")), default=-1) + 1:-1]          # the last line may have been broken off
+    best, at, n = 0, len(code), 0
+    for i in range(len(code) - 1, -1, -1):          # the passage at the end that holds the most remarks for the fewest lines of program
+        n += 0 if not (x := code[i].strip()) else 1 if x.startswith("#") else -2
+        if n > best:
+            best, at = n, i
+    kept = [x for x in code[:at] if not x.strip().startswith("#")]
+    out, deep = [], lambda x: len(x) - len(x.lstrip())
+    for i, x in enumerate(kept):
+        out.append(x)
+        after = next((y for y in kept[i + 1:] if y.strip()), None)
+        if after is not None and deep(after) <= deep(x) and re.match(r"\s*(?:def|class|if|elif|else|for|while|with|try|except|finally)\b.*:\s*(?:#.*)?$", x):
+            out.append(" " * (deep(x) + 4) + "pass")            # it held nothing but remarks
+    return "\n".join(out).rstrip()
+
+
 def code_in(text):
     """The program in a reply."""
     found = blocks(text)

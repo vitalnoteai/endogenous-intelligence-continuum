@@ -18,7 +18,7 @@ from threading import Event
 from bridge.eic import pathway, program as P, projects as J, thoughts as T
 from tests import test_eic_thinking as base
 
-base.PARTS.update({"sources": T.READ_FOR_WORK, "plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE, "how": J.HOW[:60], "settle": "You are thinking inside the program", "free": "It is run once, alone, for at most"})
+base.PARTS.update({"sources": T.READ_FOR_WORK, "plan": J.PLAN, "outline": J.OUTLINE, "places": J.PLACES, "holes": J.HOLES, "formulas": J.READ[:52], "names": J.NAMES[:44], "call": "with one of these variables for every argument", "lean": "which: its letter", "which": "which: its number", "have": J.HAVE[:60], "need": "In which unit does the formula need", "full": J.FULL[:60], "range": J.RANGE, "part": J.PART[:31], "split": J.DIVIDE[:25], "decide": J.DECIDE[:34], "review": J.REVIEW, "report": J.REPORT, "write": J.WRITE, "measure": J.G.MEASURE, "how": J.HOW[:60], "free": "It is run once, alone, for at most"})
 base.SAME["free"] = "write"         # whoever writes the program, whether somebody directs them or not
 BRIEF = "The data directory holds measurements of a spring. Find the stiffness that explains them. The law is `force=stiffness*x`.\n\nHand over `fit.csv` with the columns `x`, `force`, one row per measurement, and `answer.json` with the key `stiffness`."
 ROWS = "x,force\n" + "\n".join(f"{x},{2.5 * x}" for x in range(1, 9)) + "\n"
@@ -134,17 +134,36 @@ class Works(base.Talk):
         made, = [f["body"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"]
         self.assertEqual((made["began"], made["method"]), (J.FREE, "A line through the origin, fitted by least squares."))
 
-    def test_whoever_gets_lost_in_thoughts_inside_the_program_is_asked_to_decide(self):
-        """One attempt filled 280 lines with thoughts for 24 minutes and never got to the end of its first function."""
-        lost = "```python\nimport pandas as pd\n\ndef main():\n" + "    # Actually, let us think about this once more.\n" * 60
-        self.speak(write=lambda told, stop=None: "FINISHED" if any(x in told for x in TURNS.values()) else lost, settle=f"{program()}\nThe stiffness is fitted by least squares.")
+    def test_whoever_gets_lost_in_thoughts_inside_the_program_goes_on_from_what_is_good(self):
+        """One attempt filled 280 lines with thoughts for 24 minutes and never got to the end of its first function. Another one was asked to write it all anew, and copied its own thoughts."""
+        head, rest = program().split("def main():\n")
+        lost, good = f"{head}def check(k):\n    # nothing yet\n\n\n# first the reading\ndef main():\n" + "    # Actually, let us think about this once more.\n" * 60 + "    x =", []
+
+        def write(told, stop=None):
+            if any(x in told for x in TURNS.values()):
+                return "FINISHED"
+            if not (begin := self.voice.begun["write"]):
+                return lost
+            good.append(begin)
+            return f"{begin}{rest}\nThe stiffness is fitted by least squares."
+        self.speak(write=write)
         self.begun(WAYS=1)
         view = self.work()
         made = [f["body"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"]
-        self.assertEqual((view["status"], made[0]["method"], made[0]["attempts"]), ("delivered", "The stiffness is fitted by least squares.", 1))
-        self.assertEqual((self.voice.count("settle"), self.voice.count("how")), (1, 0))             # what the program says of itself is not asked for again
+        self.assertEqual((view["status"], made[0]["method"], made[0]["attempts"], self.voice.count("how")), ("delivered", "The stiffness is fitted by least squares.", 1, 0))         # what the program says of itself is not asked for again
+        self.assertEqual(good, [f"{head}def check(k):\n    pass\n\n\ndef main():\n"])
         self.assertFalse(J.strays(program()))
         self.assertFalse(J.strays("I think aloud.\n" + "# not in a program\n" * 60))
+
+    def test_whoever_gets_lost_twice_is_not_asked_a_third_time(self):
+        """The work is taken apart then, although the request states too few formulas to hold the parts against."""
+        lost = lambda told, stop=None: "FINISHED" if any(x in told for x in TURNS.values()) else (self.voice.begun["write"] or "```python\nimport json\n") + "    # Actually, let us think about this once more.\n" * 60
+        self.speak(**{**parted(program()), "write": lost})
+        self.begun(WAYS=1)
+        view = self.work()
+        made = [(f["status"], f["body"].get("began"), f["body"].get("error")) for f in self.mind.thinking.trail(view["id"]) if f["way"] == "version"]
+        self.assertEqual((view["status"], [m[:2] for m in made], made[0][2]), ("delivered", [("failed", J.FREE), ("found", J.PARTS)], J.ASTRAY))
+        self.assertEqual(sum("It is run once, alone" in t for t in turns(self.voice)), 2)
 
     def test_the_way_that_measured_best_comes_first_the_next_time(self):
         """Nobody writes into the code which way of working is the best one. It is counted, and the others keep their chance."""

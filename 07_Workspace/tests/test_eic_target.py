@@ -396,7 +396,7 @@ def measure():
         self.assertEqual(self.mind.state.memo("beginnings with formulas"), {J.FREE: [0, 1], J.PARTS: [1, 1]})
 
     def test_the_guess_is_all_there_is_if_nothing_runs(self):
-        self.speak(write="```python\n1 / 0\n```", review=works.judged("It does nothing.", sound=False))
+        self.speak(**{**works.parted(works.program()), "outline": {"method": "", "parts": []}, "write": "```python\n1 / 0\n```", "review": works.judged("It does nothing.", sound=False)})
         view = self.work()
         self.assertEqual((view["status"], self.stiffness(view)), ("delivered", 1.0))
         self.assertIn("Nothing that I tried was better than the plainest way that came to mind", view["basis"]["doubts"][0])

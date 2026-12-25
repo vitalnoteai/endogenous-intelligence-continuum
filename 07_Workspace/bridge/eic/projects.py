@@ -33,7 +33,7 @@ KEPT = 7000                         # letters of what is known about the files t
 RUN, ROOM = 400, 3_000_000_000      # seconds that one run may take, and bytes of memory
 USUAL = ("numpy", "pandas", "scipy", "matplotlib", "sympy", "sklearn", "networkx")          # libraries that programs may use, as far as they are there
 PLOT, PAUSE, DOUBT, NEXT, CARE = 900, 400, 900, 900, 2000       # word parts it may think before it takes the work apart, before the second person writes a function, where two people disagree, before every step that changes a program, and before it judges the work of another
-OUTSET, AMPLE = 2500, 10000                 # and before it writes a whole program by itself, and what it may say in all when nobody directs it
+OUTSET, AMPLE, ONWARD = 2500, 10000, 6000   # and before it writes a whole program by itself, what it may say in all when nobody directs it, and when it goes on with a program in which it had got lost
 STRAY = 40                          # lines in a row inside a program that are mostly thoughts, after which whoever writes it is asked to decide
 FREE, PARTS, ORDERED = "without any direction", "function by function", "to an order"
 KNOWN = "what did the same work before"
@@ -390,7 +390,7 @@ Print the few numbers that show whether the results are right: how well they fit
 
 UNDIRECTED = """Reply with the complete {name} in one ```python block, and after it one sentence that says how it comes to its results. It is run once, alone, for at most {seconds} seconds."""
 
-SETTLE = """You are thinking inside the program, and like this it never gets finished. Decide now, by what you have found out so far. Reply with the complete {name} in one ```python block, without thoughts in it and with at most one short comment for each function, and after it one sentence that says how it comes to its results."""
+ASTRAY = "Whoever wrote the program got lost in thoughts inside it, twice, and did not get to its end."
 
 TOGETHER = " Together with what was there before, where every case keeps its best result, it reads {reading:.4g}."
 
@@ -1761,13 +1761,17 @@ def strays(said):
 
 
 def undirected(model, r, name, seconds, lessons, plan, talk, stop, seed):
-    """The first program, written the way the language model goes about it by itself. It gets the request, the files and what experience has shown, and not a word on how to work. Only if it loses itself in its thoughts is it asked to decide. On one research task it got 28 of 50 cases right like this, and 3 under directions that somebody had held to be right."""
+    """The first program, written the way the language model goes about it by itself. It gets the request, the files and what experience has shown, and not a word on how to work. Only if it loses itself in its thoughts does EIC step in: that passage is taken out, and it goes on from what is good. None if it gets lost once more.
+    Asked to write it all anew, it had copied its own thoughts and run out of room after another 19 minutes. Kept from writing remarks at all, it handed over a program that only looked like one. On one research task it got 28 of 50 cases right like this, and 3 under directions that somebody had held to be right."""
     talk += [{"role": "user", "content": "\n\n".join(x for x in (begun(r), T.taught(lessons), UNDIRECTED.format(name=name, seconds=seconds)) if x)}]
     done, after = whole(plan, name), lambda x: x.rsplit("\n```", 1)[-1].strip()
     closed = lambda x: done(x) and len(after(x)) > 40            # the program is there, and a sentence on it
     said = model.say(talk, None, AMPLE, 0.2, stop, SPEECH, seed=seed, think=OUTSET, until=lambda x: closed(x) or strays(x))
     if strays(said) or getattr(said, "cut", False) and not done(said):
-        said = model.say([*talk, {"role": "assistant", "content": f"{T.shown(said, 8000)}\n```"}, {"role": "user", "content": SETTLE.format(name=name)}], None, AMPLE // 2, 0.2, stop, SPEECH, seed=seed, think=NEXT, until=closed)
+        good = f"```python\n{T.cleared(said)}\n"
+        said = model.say(talk, None, ONWARD, 0.2, stop, SPEECH, seed=seed, begin=good, until=lambda x: closed(good + x) or strays(good + x))
+        if strays(said) or getattr(said, "cut", False) and not done(said):
+            return None
     code = fenced(said) or (T.code_in(said) if "```" in said else "")
     if not code:
         return str(said)[-1500:]
@@ -1800,6 +1804,8 @@ def write(model, r, plan, folder, lessons, talk, stop, left, change=None, found=
             talk[opening():-1] = [{"role": "assistant", "content": f"{method}\n\nThe program so far:\n```python\n{BETWEEN.join(broken[0] if broken else pieces)}\n```"}]
         thought, first = OUTSET if len(talk) <= opening() else NEXT, len(talk) <= opening()
         reply = undirected(model, r, name, seconds, lessons, plan, talk, stop, turn) if free and not talk else f"{draft[0]}\n\n```python\n{draft[1]}\n```" if draft and first else model.say(talk, None, thought + 3200, 0.2 if wrong < 3 else 0.6, stop, SPEECH, seed=turn, think=thought, until="\n```\n")       # one piece, and not the next ones as well, which could only be guessed
+        if reply is None:                           # nobody is asked a third time. The work is begun in another way
+            return {"ok": False, "error": ASTRAY, "out": "", "signs": [], "program": "", "method": "The whole program in one go.", "attempts": 1, "slips": [], "room": Path(folder).name}
         reply = f"{reply}\n```" if reply.count("```") % 2 else str(reply)
         talk.append({"role": "assistant", "content": reply})
         if stop.is_set():
@@ -2217,9 +2223,10 @@ class Projects:
 
     def beginnings(self, apart, tried=()):
         """The ways in which a piece of work can be begun, the one first that has measured best in earlier work. A way that nobody has tried counts as much as one that has done best every other time, so none is written off before it has had its chance.
-        tried: how this work has been begun already. A way that would not run comes last, and of equals each use moves one back by a place and a half, so that another idea gets its turn before the same one comes a third time."""
+        tried: how this work has been begun already. A way that would not run comes last, and of equals each use moves one back by a place and a half, so that another idea gets its turn before the same one comes a third time.
+        Where no formulas are stated, the work is only taken apart once a whole program has come to nothing."""
         held, used, idle = self.state.memo(f"beginnings {'with' if apart else 'without'} formulas") or {}, [v["body"].get("began") for v in tried], [v["body"].get("began") for v in tried if v["status"] == "failed"]
-        return sorted([w for w in BEGINNINGS if w != PARTS or apart], key=lambda w: (idle.count(w), -(held.get(w, (0, 0))[0] + 1) / (held.get(w, (0, 0))[1] + 2), BEGINNINGS.index(w) + 1.5 * used.count(w)))
+        return sorted([w for w in BEGINNINGS if w != PARTS or apart or idle], key=lambda w: (idle.count(w), -(held.get(w, (0, 0))[0] + 1) / (held.get(w, (0, 0))[1] + 2), BEGINNINGS.index(w) + 1.5 * used.count(w)))
 
     def beginning(self, r, goal, trail, model, left, apart, way=None):
         """The work, begun in this way, or else in the one that has done best in earlier work and has not failed here."""
