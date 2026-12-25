@@ -15,7 +15,7 @@ from pydantic import Field, JsonValue, field_validator, model_validator
 
 from ..contracts import Inputs, Result, Skill
 from .mind import Mind
-from .state import unfinished
+from .state import unfinished, used
 from .workers import Crew
 
 _minds, _crew, _lock = {}, [], Lock()
@@ -32,8 +32,11 @@ def mind(project):
 
 
 def resume():
-    """After a restart, take up what was left unfinished, without waiting for somebody to ask for it."""
-    for project in unfinished():
+    """After a restart, take up what was left unfinished, without waiting for somebody to ask for it. And go on studying, as long as the time for study is not switched off.
+
+    A ward does not wait for the next admission before it holds its teaching round. EIC was started with fifteen minutes to study and three programs that had each solved a request,
+    and did nothing until somebody looked at an old request."""
+    for project in dict.fromkeys([*unfinished(), *(used() if float(os.environ.get("EIC_STUDY_SECONDS", 600)) > 0 else ())]):
         mind(project).start()
 
 

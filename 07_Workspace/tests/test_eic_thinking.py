@@ -27,7 +27,7 @@ from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "confirm": T.CONFIRM, "again": T.AGAIN, "tool": T.TOOL, "case": T.CASE, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "confirm": T.CONFIRM, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE,
          "act": H.ACT, "handover": H.HANDOVER, "verdict": H.VERDICT, "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
@@ -1452,9 +1452,8 @@ class Making(Talk):
         def program(told):
             a, b = map(int, re.findall(r"(\d+) times (\d+)", told)[-1])
             return f"```python\nanswer = {a} * {b}\n```"
-        cases = [json.dumps({"request": f"What is {a} times {b}?", "arguments": {"first": a, "second": b}}) for a, b in ((8, 9), (11, 12), (13, 5))]
         self.speak(**{"understand": meant(work="arithmetic", steps=[{"how": "compute", "what": "the product"}]), "answer": lambda told: "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])), "program": program,
-                      "tool": tool if callable(tool) else self.offer(tool), "case": cases, **parts})
+                      "tool": tool if callable(tool) else self.offer(tool), **parts})
         view = self.ask("What is 6 times 7?")
         self.assertIn("42", view["answer"])
         if confirm:
@@ -1464,6 +1463,18 @@ class Making(Talk):
     @staticmethod
     def offer(tool):
         return f"```python\n{tool}\n```\n```json\n{json.dumps({'first': 6, 'second': 7})}\n```"
+
+    def licensed(self, tool):
+        """A tool that has earned its standing: it was made, and two real requests that it solved under supervision were called right."""
+        self.solve(tool, until=lambda t: True)
+        return self.proved()
+
+    def proved(self):
+        """Two real requests for a tool in training, each called right."""
+        for a, b in ((8, 9), (11, 12)):
+            self.speak(understand=meant(work="arithmetic"), fill=json.dumps({"first": a, "second": b}), opinion="RESULT: unknown", answer=lambda told: re.search(r"(?:settled|likeliest is)[: ]+(\d+)", told)[1] if "settled" in told else "I do not know.\nRESULT: unknown")
+            self.mind.report(self.ask(f"What is {a} times {b}?")["id"], True)
+        return self.made(lambda t: t["status"] != "in training")
 
     def made(self, until):
         """The tools there are, as soon as one of them has come that far."""
@@ -1475,8 +1486,12 @@ class Making(Talk):
 
 class Tools(Making):
     def test_a_program_becomes_a_tool_after_solving_requests_it_was_not_made_from(self):
-        _, made = self.solve(self.GOOD)
+        """Its own request licenses nothing. Two real requests that it solved under supervision and that were called right do, and a wrong answer after that takes the licence away."""
+        _, made = self.solve(self.GOOD, until=lambda t: True)
+        self.assertEqual([(t["name"], t["status"], t["passed"]) for t in made], [("multiply_numbers", "in training", 0)])
+        made = self.proved()
         self.assertEqual([(t["name"], t["status"], t["passed"]) for t in made], [("multiply_numbers", "qualified", 2)])
+        self.assertEqual([(c["request"], bool(c["of"]), c["passed"]) for c in made[0]["body"]["cases"]], [("What is 8 times 9?", True, True), ("What is 11 times 12?", True, True)])
         self.speak(understand=meant(work="arithmetic"), fill='{"first": 21, "second": 3}')
         view = self.ask("What is 21 times 3?")
         self.assertEqual(view["basis"]["ground"], "tool")
@@ -1486,12 +1501,18 @@ class Tools(Making):
     def test_a_tool_with_a_fault_is_mended_before_it_is_given_up(self):
         """What it was made from is its first test. What went wrong there is told to whoever makes it."""
         broken = self.GOOD.replace("first * second", "first.append(second)")
-        _, made = self.solve(lambda told: self.offer(self.GOOD if "AttributeError" in told else broken))
-        self.assertEqual([(t["name"], t["status"]) for t in made], [("multiply_numbers", "qualified")])
+        _, made = self.solve(lambda told: self.offer(self.GOOD if "AttributeError" in told else broken), until=lambda t: True)
+        self.assertEqual([(t["name"], t["status"]) for t in made], [("multiply_numbers", "in training")])
 
     def test_a_program_that_only_fits_its_own_request_does_not(self):
-        _, made = self.solve('def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what."""\n    return 42')
-        self.assertEqual([(t["status"], t["passed"]) for t in made], [("withdrawn", 0)])
+        """It says 42 to everything. The first real request shows that, and nobody is told 42 for it."""
+        _, made = self.solve('def multiply_numbers(first, second):\n    """Multiplies two numbers, for what is times what."""\n    return 42', until=lambda t: True)
+        self.assertEqual([(t["status"], t["passed"]) for t in made], [("in training", 0)])
+        self.speak(understand=meant(work="arithmetic"), fill='{"first": 21, "second": 3}', program="```python\nanswer = 21 * 3\n```", opinion="RESULT: unknown", answer=lambda told: "It is 63.\nRESULT: 63" if "settled: 63" in told else "I do not know.\nRESULT: unknown")
+        view = self.ask("What is 21 times 3?")
+        self.assertEqual(view["answer"], "It is 63.")
+        self.mind.report(view["id"], True)
+        self.assertEqual([(t["status"], t["passed"], [c["result"] for c in t["body"]["cases"]]) for t in self.mind.state.find("tool", "kind IS NULL")], [("withdrawn", 0, ["42"])])
 
     def test_what_a_person_confirms_becomes_a_tool_however_unsure_eic_was(self):
         self.speak(understand=meant(work="arithmetic", steps=[{"how": "compute", "what": "the product"}]), answer=lambda told: "42\nRESULT: 42" if re.search("(settled|likeliest is)[: ]+42", told) else "41\nRESULT: 41", opinion="RESULT: unknown", program=["```python\nanswer = 6 * 7\n```", "```python\nanswer = 0 / 0\n```"], tool=self.offer(self.GOOD))
@@ -1505,7 +1526,7 @@ class Tools(Making):
         self.assertEqual([t["name"] for t in self.made(lambda t: True)], ["multiply_numbers"])
 
     def test_a_tool_in_training_is_tried_on_what_really_happened_first(self):
-        """Requests with a known outcome come before made-up ones, and every case that was tried is kept."""
+        """Requests of its kind whose outcome a person has told are its first cases, and every case that was tried is kept."""
         self.speak(understand=meant(), answer=lambda told: "{0}\nRESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])), opinion=lambda told: "RESULT: {0}".format(*(int(a) * int(b) for a, b in re.findall(r"(\d+) times (\d+)", told)[-1:])))
         self.mind.report(self.ask("What is 3 times 4?")["id"], True)
         self.speak(understand=meant(), answer="31\nRESULT: 31", opinion="RESULT: 31")
@@ -1532,17 +1553,48 @@ class Tools(Making):
         rid = self.ask("What is 100 times 101?")["id"]
         self.mind.report(rid, True)
         fill = lambda told: json.dumps(dict(zip(("first", "second"), map(int, re.findall(r"What is (\d+) times (\d+)", told)[-1]))))
-        _, made = self.solve(self.GOOD, confirm=True, fill=fill, opinion="RESULT: unknown", answer=lambda told: "42\nRESULT: 42" if re.search("(settled|likeliest is)[: ]+42", told) else "I do not know.\nRESULT: unknown")
-        self.assertEqual([(t["status"], t["passed"]) for t in made], [("qualified", 2)])
+        _, made = self.solve(self.GOOD, until=lambda t: t["body"]["cases"], confirm=True, fill=fill, opinion="RESULT: unknown", answer=lambda told: "42\nRESULT: 42" if re.search("(settled|likeliest is)[: ]+42", told) else "I do not know.\nRESULT: unknown")
+        self.assertEqual([(t["status"], t["passed"]) for t in made], [("in training", 0)])
         self.assertEqual([(c["passed"], c["result"]) for c in made[0]["body"]["cases"] if c.get("of") == rid], [(None, "10100")])
 
     def test_a_tool_for_this_kind_of_request_is_used_at_once(self):
         """Nobody has to think of it: neither the first look, which names no way here, nor a person."""
-        self.solve(self.GOOD)
+        self.licensed(self.GOOD)
         before = self.voice.count("answer")
         self.speak(understand=meant(), fill='{"first": 21, "second": 3}', answer=lambda told: "It is 63.\nRESULT: 63" if "settled: 63" in told else "It is 60.\nRESULT: 60")
         view = self.ask("What is 21 times 3?")
         self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("answer") - before), ("It is 63.", "tool", 1))
+
+    def test_a_tool_that_gives_the_right_result_in_another_form_is_told_just_that(self):
+        """The program printed three lines. A function that returns the same numbers as a list has the result and not its form, and whoever made it is told so."""
+        lines = 'def squares(upto):\n    """Squares of the whole numbers from 1, one on each line.\n    upto: the last number"""\n    return "\\n".join(str(n * n) for n in range(1, upto + 1))'
+        listed, told = lines.replace('"\\n".join(str(n * n) for n in range(1, upto + 1))', "[n * n for n in range(1, upto + 1)]"), []
+        self.speak(tool=lambda said: told.append(said) or f"```python\n{lines if 'in another form' in said else listed}\n```\n```json\n{json.dumps({'upto': 3})}\n```")
+        made = experience.make_tool(self.voice, {"text": "Give me the squares of 1 to 3, one on each line.", "need": {}}, "for n in range(1, 4):\n    print(n * n)", "1\n4\n9", Event())
+        self.assertEqual((made.get("name"), len(told)), ("squares", 2))
+        self.assertIn("It returns what the program prints, in the same form", told[0])
+        self.assertIn("It gives the right result in another form: it returns [1, 4, 9] where the program printed 1\n4\n9. Return exactly what the program printed", told[1])
+        self.speak(tool=lambda said: told.append(said) or f"```python\n{listed.replace('n * n', 'n + n')}\n```\n```json\n{json.dumps({'upto': 3})}\n```")
+        self.assertIn("it gives [2, 4, 6] and not 1\n4\n9", experience.make_tool(self.voice, {"text": "Give me the squares of 1 to 3, one on each line.", "need": {}}, "for n in range(1, 4):\n    print(n * n)", "1\n4\n9", Event())["why"])
+
+    def test_a_tool_is_handed_the_rows_of_a_request_and_nobody_types_them_off(self):
+        """A board of a hundred cells is typed off neither when a tool is made of the program that solved it nor when the tool is used."""
+        rows = [[(r * c) % 2 for c in range(10)] for r in range(10)]
+        text, alive = "How many cells are alive on this board?\n" + "\n".join(" ".join(map(str, row)) for row in rows), sum(map(sum, rows))
+        counted = 'def count_alive(board):\n    """Counts the live cells of a board, for how many are alive.\n    board: the rows of the board, each a list of 0 and 1"""\n    return sum(map(sum, board))'
+        self.speak(tool=f"```python\n{counted}\n```\n```json\n{json.dumps({'board': '@table'})}\n```", fill=json.dumps({"board": " @Table "}))
+        made = experience.make_tool(self.voice, {"text": text, "need": {}}, "answer = sum(map(sum, table))", alive, Event())
+        self.assertEqual(made.get("name"), "count_alive")
+        seen = []
+        out = T.fill_in(self.voice, {"text": text, "need": {}}, made["about"], made["fields"], "what the request asks for", lambda arguments: seen.append(arguments) or {"value": sum(map(sum, arguments["board"]))}, Event())
+        self.assertEqual((out["value"], seen), (alive, [{"board": rows}]))
+        said = {part: told for part, told, _ in self.voice.heard}
+        self.assertEqual([("They have been read already, as a list of 10 rows, of which the first is [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]." in said[part], 'write "@table" in place of them: do not type them off.' in said[part], "Give the function one parameter that takes these rows" in said[part]) for part in ("tool", "fill")],
+                         [(True, True, True), (True, True, False)])
+        self.assertEqual((T.handed("What is 6 times 7?"), T.with_rows({"board": "@table", "steps": 1}, "What is 6 times 7?"), T.with_rows({"board": "@table", "steps": 1, "name": "table"}, text), T.with_rows([1], text)),
+                         ("", {"board": "@table", "steps": 1}, {"board": rows, "steps": 1, "name": "table"}, [1]))
+        self.speak(fill=json.dumps({"board": "@table"}))
+        self.assertNotIn("@table", T.fill_in(self.voice, {"text": "How many cells are alive?", "need": {}}, made["about"], made["fields"], "what the request asks for", lambda arguments: {"value": 0}, Event()) and self.voice.heard[-1][1])
 
 
 class Warned(Talk):
@@ -1586,7 +1638,7 @@ class Recall(Making):
         return self.ask(f"What is {a} times {b}?")
 
     def test_every_answer_that_rested_on_a_faulty_tool_is_found_and_worked_out_again(self):
-        self.solve(self.WRONG)
+        self.licensed(self.WRONG)
         wrong, sound = self.by_the_tool(21, 3), self.by_the_tool(12, 5, "60\nRESULT: 60")
         told = self.by_the_tool(30, 3)
         self.assertEqual([v["answer"] for v in (wrong, sound, told)], ["64", "60", "91"])
@@ -1604,7 +1656,7 @@ class Recall(Making):
         self.assertIn("This takes the place of what I had said before: 64", after["note"])
 
     def test_an_answer_that_stands_on_other_ground_as_well_is_left_alone(self):
-        self.solve(self.WRONG)
+        self.licensed(self.WRONG)
         with patch.dict(thinking.GROUNDS, {"knowledge": 0.9, "tool": 0.75}):
             sound, told = self.by_the_tool(12, 5, "60\nRESULT: 60"), self.by_the_tool(30, 3)
             self.mind.report(told["id"], False, "90")
@@ -1613,7 +1665,7 @@ class Recall(Making):
         self.assertNotIn("tool", [line["ground"] for line in after["basis"]["lines"]])
 
     def test_a_person_who_knows_ends_the_doubt(self):
-        self.solve(self.WRONG)
+        self.licensed(self.WRONG)
         wrong, told = self.by_the_tool(21, 3), self.by_the_tool(30, 3)
         self.speak(understand=meant(), opinion=lambda told, stop: stop.wait(20) and "RESULT: unknown", answer=lambda told, stop: stop.wait(20) and "RESULT: unknown")
         self.mind.report(told["id"], False, "90")
@@ -2079,6 +2131,21 @@ class Restart(Talk):
             for m in pathway._minds.values():
                 m.close()
         self.assertNotIn(self.project, unfinished())
+
+    def test_a_project_goes_on_studying_by_itself_when_eic_is_started_again(self):
+        """Nobody asks for anything and nothing was left unfinished. What was learned is still worked on, unless the time for study is switched off."""
+        self.speak(understand=meant(), answer="Paris\nRESULT: Paris", opinion="RESULT: Paris")
+        self.mind.report(self.ask("What is the capital of France?")["id"], True)
+        self.mind.close()
+        self.assertNotIn(self.project, unfinished())
+        started = []
+        for seconds in ("0", "600"):
+            with patch.dict(os.environ, {"EIC_STUDY_SECONDS": seconds}), patch.dict(pathway._minds, clear=True), patch.object(pathway, "_crew", [self.crew]):
+                pathway.resume()
+                started.append(self.project in pathway._minds and pathway._minds[self.project].thread is not None and pathway._minds[self.project].thread.is_alive())
+                for m in pathway._minds.values():
+                    m.close()
+        self.assertEqual(started, [False, True])
 
 
 class Control(Talk):

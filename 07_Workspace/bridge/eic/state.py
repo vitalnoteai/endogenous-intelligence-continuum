@@ -79,6 +79,16 @@ def now():
 
 def unfinished():
     """Projects that were left with an open request, with a mistake that nobody has thought over yet, or with two programs that nobody has compared."""
+    return holding("EXISTS(SELECT 1 FROM request WHERE status='open') OR EXISTS(SELECT 1 FROM insight WHERE status='to think over' OR status IN ('unproved','qualified') AND body LIKE '%\"apart\":[{%')")
+
+
+def used():
+    """Projects in which somebody has asked something. Each has something to study when EIC is started again: a program to make a tool of, a tool to try on what really happened, or practice to go on with."""
+    return holding("EXISTS(SELECT 1 FROM request)")
+
+
+def holding(what):
+    """The projects on this machine whose state holds something: what is a condition in the words of the database."""
     out = []
     for path in sorted(directory("local").parent.glob("*/state.sqlite3")):
         try:
@@ -87,7 +97,7 @@ def unfinished():
             continue
         try:
             name = db.execute("SELECT body FROM memo WHERE key='project'").fetchone()
-            if name and db.execute("SELECT EXISTS(SELECT 1 FROM request WHERE status='open') OR EXISTS(SELECT 1 FROM insight WHERE status='to think over' OR status IN ('unproved','qualified') AND body LIKE '%\"apart\":[{%')").fetchone()[0]:
+            if name and db.execute(f"SELECT {what}").fetchone()[0]:
                 out.append(json.loads(name[0]))
         except sqlite3.Error:                       # the state of another program or an old version, which is brought up to date once somebody opens it
             pass

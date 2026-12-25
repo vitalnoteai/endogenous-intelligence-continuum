@@ -19,7 +19,6 @@ from .understand import words
 
 TRIES = 4                           # programs written for one state of the evidence before EIC goes on without a rule
 PASSES = 2                          # requests it was not made from that a tool has to solve before it stands on its own
-DRILLS = 3                          # requests EIC makes up for a tool in training. After that it waits for real ones
 SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
 SLACK = 0.05                        # how far from an answer that a person accepted another number may lie without contradicting it
 STORY = 600                         # letters from which on two requests may be alike for the story around them and not for what is asked
@@ -301,7 +300,8 @@ def make_tool(model, request, program, value, stop):
         ok, own = call(source, name, arguments)
         if ok and T.same(own, value):
             return {"name": name, "fields": fields, "about": about, "said": said, "source": source}
-        wrong = f"With the arguments {json.dumps(arguments, ensure_ascii=False)[:300]} it gives {str(own)[:300]} and not {str(value)[:300]}."
+        wrong = (f"It gives the right result in another form: it returns {str(own)[:300]} where the program printed {str(value)[:300]}. Return exactly what the program printed, the same text line for line."
+                 if ok and T.alike(T.brief(own), T.brief(value)) else f"With the arguments {json.dumps(arguments, ensure_ascii=False)[:300]} it gives {str(own)[:300]} and not {str(value)[:300]}.")
 
 
 def try_real(model, tool, request, right, use, stop):
@@ -318,22 +318,6 @@ def try_real(model, tool, request, right, use, stop):
         holds = dict(zip(("mine", "right"), T.prove(model, request, [mine, right], stop)["holds"] or (None, None)))
         passed = holds["mine"] if holds["right"] and holds["mine"] is not None else False
     return {"passed": passed, "result": mine}
-
-
-def try_made_up(model, tool, request, stop):
-    """A tool on a request that is made up for the purpose, against programs that know nothing of it."""
-    case = T.case(model, request, tool, [c["request"] for c in tool["body"]["cases"] if not c.get("of")], stop)
-    if case is None:
-        return {"passed": None, "result": None, "request": "", "why": "No request could be made up."}
-    ok, mine = call(tool["source"], tool["name"], case["arguments"])
-    votes = []
-    for turn in (0, 1):
-        other = T.write_program(model, {"text": str(case["request"]), "need": {}}, {}, "what the request asks for", turn, [], stop)
-        if other.get("ok"):
-            votes.append(T.same(mine, other["value"]) or ok and T.alike(T.brief(mine), T.brief(other["value"])))
-        if votes and votes[-1]:
-            break
-    return {"passed": True if votes and votes[-1] else False if len(votes) == 2 else None, "result": T.brief(mine), "request": str(case["request"])}
 
 
 class Experience:
@@ -458,7 +442,12 @@ class Experience:
         return T.fill_in(model, request, tool["body"]["said"], tool["body"]["fields"], what, run, stop)
 
     def studying(self, model):
-        """While nobody waits: think over mistakes, make tools of programs that worked, and try them out under supervision, one case at a time."""
+        """While nobody waits: think over mistakes, make tools of programs that worked, and try them out under supervision, one case at a time.
+
+        A new assay runs beside the method in service on the specimens of real patients until it has agreed often enough. Nobody licenses it, and nobody throws it out, on specimens that were made up at the bench.
+        So a tool is tried on requests whose outcome a person has told, and after that every use of it on a new request counts once that request's outcome is known. Until then its word is worth no more than a fresh program's.
+        EIC used to make up requests for a new tool and compare it with programs written for them. Of six that the language model made up, two never came, one repeated the request the tool was made from, one held no board,
+        one could be read in two ways and one ran three minutes without a verdict. Two tools that were right were given up on them."""
         yield from self.reflecting(model)
         if not self.mind.restless() or self.mind.yielding() or any(w.action in ("make tool", "try tool", "tell apart") for w in self.mind.running.values()):
             return
@@ -482,11 +471,6 @@ class Experience:
                 continue
             yield self.thinking.work("make tool", {"id": f["id"]}, lambda stop, f=f, r=r: make_tool(model, r, f["body"]["program"], f["body"]["value"], stop), lambda out, f=f, r=r: self.made(f, r, out), worth=0.5)
             return
-        for t in trainees:
-            origin = self.state.get("request", t["body"].get("from") or "")
-            if origin and sum(not c.get("of") for c in t["body"]["cases"]) < DRILLS:
-                yield self.thinking.work("try tool", {"id": t["id"]}, lambda stop, t=t, r=origin: try_made_up(model, t, r, stop), lambda out, t=t: self.tried_on(t["id"], out, request=out["request"]), stage="made up", worth=0.4)
-                return
 
     @staticmethod
     def result(request, sure=1.0):

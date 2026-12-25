@@ -149,7 +149,7 @@ TRANSLATION = {
            "Counts of right and wrong are kept for every way of solving, overall and for each kind of work, and move its probability after each outcome (a Beta posterior). A kind that went right again and again takes the way that worked without a new work-up. One failure ends that. "
            "Evidence that mistakes have become likelier is added up outcome by outcome, and at 20 to 1 the count begins anew where the bad turn began.", "Experience.judged, Experience.orders, Experience.counted"),
     "R8": ("A new drug passes trial phases, is watched after approval, and when it harms it is withdrawn and recalled from everyone who got it.",
-           "A program that solved one request is generalised and begins under supervision: its word counts for no more than a fresh program's. It is tried on requests whose outcome is known, then on made-up ones against programs that know nothing of it. Two passes let it stand on its own. After a failure it goes back under supervision and needs six passes instead of two, and one that fails nearly half as often as it passes is taken out. "
+           "A program that solved one request is generalised and begins under supervision: its word counts for no more than a fresh program's, and for the request it was made from it has to give what the program gave. It is tried on requests of its kind whose outcome a person has told, and every use on a new request counts once that request's outcome is known. Two passes let it stand on its own. After a failure it goes back under supervision and needs six passes instead of two, and one that fails nearly half as often as it passes is taken out. "
            "Every answer that rested on it is then weighed again without it, and what no longer stands is in doubt until it has been worked out anew.", "make_tool, Experience.tried_on, Experience.judged, Experience.recall"),
     "R9": ("Morbidity and mortality review: what happened, at which step, and would the change have saved this patient?",
            "Every step of the failed request is laid open. If the right number is known, several explanations are written as programs and run, and the one that gives it is the cause. The same request is then replayed with the lesson. Only a lesson that leads to the right answer is kept. Otherwise another cause is sought.", "Experience.think_over, experience.explained, Experience.learned"),
@@ -435,6 +435,21 @@ DECISIONS = [
      "The primary survey is finished before anybody starts on the rest. It is short, and what is to be tested, what counts as success and when an answer may go out all wait for it. The language model writes two "
      "replies at once each at half speed, so the order costs nothing in all. Understanding one practice question took 64 seconds: 20 to read it and 43 to write 211 word parts beside a first answer that was called "
      "off later. Alone it writes them in 19. Before this the first answer waited only for tests, and not for the understanding."),
+    ("On what a new tool earns its standing", "On real requests only: those of its kind whose outcome a person has told, and every use under supervision whose outcome becomes known. EIC no longer makes up requests for it",
+     "A new assay runs beside the method in service on the specimens of real patients until it has agreed often enough. Nobody licenses it, and nobody throws it out, on specimens that were made up at the bench. "
+     "In the first study period with the real language model EIC made two tools that were right and gave both up on requests it had made up for them. Of six such requests two never came, one repeated the request "
+     "the tool was made from, one held no board, one could be read in two ways and one ran three minutes without a verdict: none was a valid test, and they took six and a half minutes of the language model. "
+     "Until a tool has passed twice its word is worth no more than a fresh program's."),
+    ("What a tool has to return", "What its program printed, in the same form. A tool that gives the right result in another form is told just that",
+     "A long settled result is attached to the answer as it is, so its form is the form the person gets. The program for a sudoku printed nine lines, the tool made of it returned a list of lists, and after three "
+     "attempts and 240 seconds there was no tool: the instruction had asked for the result, and the check for the printed text."),
+    ("Who types the rows of a request into a tool", "Nobody. EIC reads them once, and whoever makes or uses a tool writes a mark in their place",
+     "Most errors of a laboratory happen before the analysis. A board of a hundred cells is about three hundred word parts, half a minute at the language model's pace, and one slip in them gives a wrong result that "
+     "looks like any other. Programs have been handed the rows ready read since one failed three times at cutting a board out of a request, and a tool is a program like any other. The mark is a choice of this "
+     "project with no measurement behind it, and whether the language model uses it has not been seen yet."),
+    ("Whether EIC studies after a restart when nothing was left unfinished", "Yes, in every project in which somebody has asked something, unless the time for study is switched off",
+     "A ward does not wait for the next admission before it holds its teaching round. EIC was started with fifteen minutes to study and three programs that had each solved a request, and did nothing "
+     "for a minute and a half, until somebody looked at an old request. Before this only an open request, a mistake not yet thought over or two programs not yet compared started it."),
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project

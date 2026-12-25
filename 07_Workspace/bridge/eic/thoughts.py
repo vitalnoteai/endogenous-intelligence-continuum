@@ -159,13 +159,8 @@ steps: the ways, the best first. how is one of:
 FILL = """Your part: fill in the inputs of a tool from the request. Reply with one JSON object that holds only the inputs, and nothing you would have to invent. If the tool does something else than what the request asks for, or the request does not hold what it needs, reply with {}.
 """
 
-TOOL = """Your part: turn the <program>, which has solved this request, into a tool for all requests of the same kind. Write one Python function with a clear name and simple parameters (numbers, texts, lists) that hold everything that can differ from request to request. The first line of its docstring says what it does and for what, in at most twenty words; the next lines say what each parameter means, with its unit. It returns the result and prints nothing.
+TOOL = """Your part: turn the <program>, which has solved this request, into a tool for all requests of the same kind. Write one Python function with a clear name and simple parameters (numbers, texts, lists) that hold everything that can differ from request to request. The first line of its docstring says what it does and for what, in at most twenty words; the next lines say what each parameter means, with its unit. It returns what the program prints, in the same form (the same text line for line, or the same list), and prints nothing itself.
 Reply with the function in one ```python block, and after it one ```json block: an object with the arguments of the function for this request.
-"""
-
-CASE = """Your part: make up another request of the same kind as this one, small, and different in what matters, and say what a tool needs to know for it. Reply with one JSON object:
-"request": the request in plain words, with everything that has to be known to work it out
-"arguments": an object with the inputs of the tool for it
 """
 
 TEXT, LIST = {"type": "string"}, lambda most, long=160: {"type": "array", "items": {"type": "string", "maxLength": long}, "maxItems": most}
@@ -324,6 +319,28 @@ def table(text):
     empty = ", and None stands for an empty place" if any(e is None for row in held for e in row) else ""
     return (f"The request holds rows of data in its lines {best[0][0] + 1} to {best[-1][0] + 1}. The variable `table` holds them as they have been read: {len(held)} rows, of which the first is {shown(repr(held[0]), 300)}{empty}. "
             "Work with `table`: do not copy the rows, and do not cut them out of the text again.")
+
+
+HELD = "@table"                     # stands in the inputs of a tool for the rows of data that EIC has read from the request
+
+def handed(text, making=False):
+    """What whoever fills in a tool is told of the rows of data in a request: that they have been read, and how they are handed over without being typed off.
+
+    A tool is a program like any other, and what holds for a program holds for it: most errors happen before the analysis. A board of a hundred cells is three hundred word parts to type, half a minute at the pace of
+    the language model, and one slip in them is a wrong result that looks like any other."""
+    best, held = run_of_rows(text), tabled(text)
+    if held is None:
+        return ""
+    empty = ", and null stands for an empty place" if any(e is None for row in held for e in row) else ""
+    return (f"The request holds rows of data in its lines {best[0][0] + 1} to {best[-1][0] + 1}. They have been read already, as a list of {len(held)} rows, of which the first is {shown(json.dumps(held[0]), 300)}{empty}. "
+            + ("Give the function one parameter that takes these rows as such a list. " if making else "")
+            + f'For an input that is these rows, write "{HELD}" in place of them: do not type them off.')
+
+
+def with_rows(arguments, text):
+    """The inputs of a tool, with the rows that EIC read from the request wherever their mark stands."""
+    held = tabled(text)
+    return {k: held if held is not None and isinstance(v, str) and v.strip().lower() == HELD else v for k, v in arguments.items()} if isinstance(arguments, dict) else arguments
 
 
 def altered(value, text):
@@ -1121,12 +1138,12 @@ def handed_back(value, text, most=8):
 
 def fill_in(model, request, about, fields, what, run, stop):
     """Take the inputs of a skill or tool from the request, and run it."""
-    said = talk(request, FILL, f"Tool: {about}\nInputs: {json.dumps(fields, ensure_ascii=False)}\nTo be done: {what}")
+    said = talk(request, FILL, f"Tool: {about}\nInputs: {json.dumps(fields, ensure_ascii=False)}\nTo be done: {what}", handed(request["text"]))
     error = ""
     for _ in range(2):
         reply = model.say(said, None, 900, 0.1, stop)
         try:
-            arguments = M.loads(reply)
+            arguments = with_rows(M.loads(reply), request["text"])
             if arguments == {}:
                 return {"error": "It is not made for this request."}
             return {**run(arguments), "arguments": arguments}
@@ -1216,25 +1233,13 @@ def reconsider(model, request, meaning, success, tried, ways, stop):
 
 def generalize(model, request, program, stop):
     """Tools made from a program that solved one request, as (reply, function, arguments for this request), each better than the one before: whoever takes them says what was wrong with the last."""
-    said = talk(request, TOOL, tag("program", program))
+    said = talk(request, TOOL, tag("program", program), handed(request["text"], making=True))
     for attempt in range(3):
         reply = model.say(said, None, 1400, 0.1 if not attempt else 0.4, stop, 240, seed=attempt)
         code, held = re.split(r"```json", reply, maxsplit=1)[0], blocks(reply, "json")
         try:
-            arguments = json.loads(held[-1]) if held else None
+            arguments = with_rows(json.loads(held[-1]), request["text"]) if held else None
         except ValueError:
             arguments = None
         wrong = yield code_in(code), arguments if isinstance(arguments, dict) else None
         said += [{"role": "assistant", "content": reply}, {"role": "user", "content": f"That did not work: {wrong}\nFind out why, and reply with the whole corrected function and the arguments."}]
-
-
-def case(model, request, tool, before, stop):
-    """Another request of the kind a tool was made for, with what the tool needs to know for it. None if none comes out."""
-    known = "Do not take one of these again:\n" + "\n".join(f"- {b}" for b in before) if before else ""
-    try:
-        made = M.loads(model.say(talk(request, CASE, f"Tool: {tool['body']['said']}\nInputs: {json.dumps(tool['body']['fields'], ensure_ascii=False)}", known), None, 500, 0.8, stop, seed=len(before)))
-    except M.Cut:
-        raise
-    except Exception:                           # no JSON came out
-        return None
-    return made if isinstance(made, dict) and made.get("request") and isinstance(made.get("arguments"), dict) else None
