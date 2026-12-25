@@ -122,9 +122,13 @@ class Reach(unittest.TestCase):
         self.assertEqual(([x["title"] for x in out["sources"]], out["bare"]), (["Closest points", "Procrustes problem"], None))
         self.assertEqual({q["words"][:14] for q in out["quotes"]}, {"The iterative ", "The rotation t"})
         self.assertEqual(self.asked, [("library", "Vonnegut crater")])
-        self.assertFalse(self.search(pages, [], [said], "Which rotation fits best?")["found"])            # a question has one right answer, and one source gives it
+        asked = self.search(pages, [], [said], "Which rotation fits best?")            # what follows from two things stands in two places for a question too. An answer that the passages do not name is none of theirs
+        self.assertEqual((asked["found"], asked["bare"], [x["title"] for x in asked["sources"]]), (True, None, ["Closest points", "Procrustes problem"]))
+        named = self.search(pages, [], [{**said, "answer": "the singular value decomposition"}], "Which rotation fits best?")
+        self.assertEqual((named["found"], named["bare"]), (True, "the singular value decomposition"))
         made_up = {**said, "finding": "Match neighbours with a neural network that was trained on a million scanned rooms, and refine by gradient descent over six angles."}
         self.assertFalse(self.search(pages, [], [made_up], "Move the first cloud onto the second one.", files=[("a.npy", "numbers", [])])["found"])
+        self.assertFalse(self.search(pages, [], [made_up], "Which rotation fits best?")["found"])
 
     def test_what_the_library_holds_is_not_asked_outside(self):
         out = self.search(self.CRATER, self.AUTHOR, [{**self.FOUND, "source": 1}])
@@ -164,6 +168,33 @@ class Evidence(unittest.TestCase):
         self.assertEqual(Q.carrying("The Liao dynasty was founded by Abaoji.", "Abaoji", self.PAGES, 0)[0], (0, "It existed between 916 and 1125 and was founded by Abaoji."))
         self.assertEqual(Q.carrying("The Song dynasty ruled from 960.", "960", self.PAGES, 0)[0][0], 1)         # the wrong source was named, and the right one is found
 
+    def test_a_yes_that_a_source_bears_out_counts_like_a_no(self):
+        """Every rare word of an answer has to stand in the passage that it was read in. "No" has two letters and was let through, "Yes" has three and never was."""
+        pages = [{"title": "Ada Lumen", "text": "Ada Lumen was a Norse poet of the ninth century.", "url": "a"}, {"title": "Bo Riven", "text": "Bo Riven was a Norse painter who lived in Bergen.", "url": "b"}]
+        for answer in ("Yes", "No", "Yes, she was.", "True", "Norse"):
+            self.assertEqual(Q.carrying("Ada Lumen was a Norse poet.", answer, pages, 0)[0][0], 0, answer)
+        self.assertEqual(Q.carrying("Ada Lumen was a Norse poet.", "Danish", pages, 0), [])
+        self.assertEqual([Q.needed(x) for x in ("Yes, both were Norse.", "No", "550 hp", "Bergen")], [set(), set(), {"550", "hp"}, {"bergen"}])
+        self.assertEqual([i for i, _ in Q.gathered("Ada Lumen was a Norse poet, and Bo Riven was a Norse painter.", pages)], [0, 1])          # what follows from two things stands in two places
+
+    def test_what_a_request_brings_along_is_told_apart_from_what_it_asks(self):
+        """A question came with ten paragraphs, and the answer stood in the fourth. Whoever reads all of it at one look reads over it."""
+        tale = " It has been written about in many books, and people still tell of it in the evenings when the work is done."
+        told = [f"{name}\n{name} is a {what} from {place}.{tale * 3}" for name, what, place in (("Mara Venn", "weaver", "Ostend"), ("Tobin Hale", "baker", "Ghent"), ("Ilse Drum", "pilot", "Bergen"))]
+        asks = "What did Ilse Drum fly?\n(A) kites\n(B) mail\n\nEnd with a line that holds only the final answer."
+        material, rest = Q.sent("\n\n".join(told) + "\n\n" + asks)
+        self.assertEqual(([(title, where) for title, where, _ in material], rest), ([("Mara Venn", "part 1 of your text"), ("Tobin Hale", "part 2 of your text"), ("Ilse Drum", "part 3 of your text")], asks))
+        self.assertEqual(material[2][2][0], f"Ilse Drum is a pilot from Bergen.{tale * 3}")
+        found = Q.within(material, "Ilse Drum fly", "What did Ilse Drum fly?")
+        self.assertEqual((found[0]["title"], found[0]["url"], found[0]["place"], found[0]["date"]), ("Ilse Drum", "part 3 of your text", Q.SENT, ""))
+        self.assertIn("pilot from Bergen", found[0]["text"])
+        self.assertEqual([p["url"] for p in Q.within(material, "Ilse Drum fly", "What did Ilse Drum fly?", most=1, been={"part 3 of your text"})], [next(p["url"] for p in found[1:])])       # nobody reads a page twice
+        for nothing in ("What is 17 times 23?", "\n\n".join(told + told), asks):                  # taken in at one look, or it only tells and asks nothing
+            self.assertEqual(Q.sent(nothing), ([], nothing))
+        long = f"A long tale without a name.{tale * 14}"                # what goes on for long is read in sections
+        self.assertEqual([where for _, where, _ in Q.sent(f"{long}\n\nWho tells of it?")[0]], ["part 1 of your text"])
+        self.assertEqual(len(Q.sent("\n".join([long] * 2) + "\n\nWho tells of it?")[0]), 2)
+
     def test_what_no_source_says_is_not_evidence(self):
         self.assertEqual(Q.carrying("The Liao dynasty was founded by Temujin.", "Temujin", self.PAGES, 0), [])
         self.assertEqual(Q.carrying("Penicillin was discovered by Fleming in 1928.", "1928", self.PAGES, 0), [])
@@ -184,6 +215,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(Q.asking("Who was the inventor of the Barbie Doll\n\nEnd with a line that holds only the final answer, like this: Answer: …"), "Who was the inventor of the Barbie Doll")
         self.assertEqual(Q.asking("In what year was U.S. President Eisenhower born, and where did he grow up?"), "In what year was U.S. President Eisenhower born, and where did he grow up?")
         self.assertEqual(Q.asking("Write a poem on the sea. It has to rhyme. Leave out ships."), "Write a poem on the sea. It has to rhyme.")
+        self.assertEqual(Q.asking('Is the following sentence plausible? "Ada Lumen flew a kite over the pier."\n\nEnd with a line that holds only the final answer.'), 'Is the following sentence plausible? "Ada Lumen flew a kite over the pier."')      # the books were searched for "following sentence plausible"
 
     def test_names_lead_the_search(self):
         self.assertIn("Kurt Vonnegut", Q.names("What was the crater on Mercury named after Kurt Vonnegut called before?"))
@@ -219,7 +251,7 @@ class Library(unittest.TestCase):
                     book.add_item(Page(title, body))
                 for key, value in (("Title", "Small"), ("Language", "eng"), ("Description", "A test"), ("Creator", "test"), ("Publisher", "test"), ("Date", "2026-05-01"), ("Name", "small")):
                     book.add_metadata(key, value)
-        cls.folder, cls.printed = tempfile.TemporaryDirectory(), staticmethod(printed)
+        cls.folder, cls.printed, cls.page = tempfile.TemporaryDirectory(), staticmethod(printed), Page
         printed(cls.folder.name, "small_2026-05", {"Aconcagua": "<p>Aconcagua is a mountain in Argentina.</p><h2>Height</h2><p>At 6961 metres it is the highest mountain in the Western Hemisphere.</p><script>alert('no')</script>",
                                                    "Mont Blanc": "<p>Mont Blanc is the highest mountain in the Alps, at 4806 metres.</p>"})
 
@@ -297,6 +329,26 @@ class Library(unittest.TestCase):
         self.assertEqual(named("What is Mount Everest's height?"), ["Mount Everest"])
         self.assertEqual(named("In 1900, Paris saw the Bank of England fail."), ["Paris (city)", "Paris", "Bank of England", "England"])
         self.assertEqual(named("Who was Paris Hilton? She had a seal."), [])
+
+    def test_a_page_is_found_under_the_name_that_the_request_calls_it_by(self):
+        """What is the horsepower of one model of an engine? The books keep the model's name and lead from it to the page about the engine, which lists every model. That page came fourth, behind three that hold "horsepower" more often, and three are read."""
+        pages = {"Harrow H-12 Gale": "<p>The Harrow H-12 Gale is a radial engine.</p><h2>Variants</h2><ul><li>H-12-29: 450 hp (340 kW)</li><li>H-12-30: 550 hp (410 kW)</li><li>H-12-31: 600 hp (450 kW)</li></ul>",
+                 "Harrow Canada HX100": "<p>The Harrow Canada HX100 is a family of engines of 1,800 to 5,000 shaft horsepower. Harrow raised its horsepower with every model.</p>",
+                 "Gale warning": "<p>A gale warning tells ships of a gale. The station at Harrow has an engine of 40 horsepower for its gale siren.</p>",
+                 "Horsepower": "<p>Horsepower is a unit of power. The horsepower of an engine is measured on a brake. Harrow engines are sold by horsepower.</p>",
+                 "Harrow": "<p>Harrow is a maker of engines. Its Gale engines and their horsepower made it known.</p>"}
+        asked = "What is the horsepower of the Harrow H-12-30 Gale?"
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"EIC_LIBRARY": folder}):
+            with Creator(Path(folder) / "all_2026-09.zim").config_indexing(True, "eng") as book:
+                for title, body in pages.items():
+                    book.add_item(self.page(title, body))
+                book.add_redirection("Harrow_H-12-30_Gale", "Harrow H-12-30 Gale", "Harrow_H-12_Gale", {Hint.FRONT_ARTICLE: True})
+                for key, value in (("Title", "Small"), ("Language", "eng"), ("Description", "A test"), ("Creator", "test"), ("Publisher", "test"), ("Date", "2026-09-01"), ("Name", "small")):
+                    book.add_metadata(key, value)
+            found = Q.look("library", "Harrow H-12-30 Gale horsepower", asked, most=1)
+        Q._shelf.clear()
+        self.assertEqual(found[0]["title"], "Harrow H-12 Gale")
+        self.assertIn("H-12-30: 550 hp", found[0]["text"])
 
     def test_a_book_of_texts_tells_what_the_others_leave_out(self):
         """For most articles there was only the introduction. In 34 of 100 questions about facts the answer stood further down in the article."""

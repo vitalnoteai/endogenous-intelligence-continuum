@@ -506,7 +506,7 @@ def offered(bare, options):
 
 
 NOT = {"not", "no", "non", "never", "false", "neither", "invalid", "without", "cannot"}
-EITHER = {"yes", "no", "true", "false", "valid", "invalid", "correct", "incorrect", "right", "wrong", "possible", "impossible"}       # whoever answers with one of these had two answers to choose from
+EITHER = Q.EITHER
 
 
 def close(x, y):
@@ -834,11 +834,16 @@ def build(model, request, meaning, success, lessons, faults, stop, first=None):
     return best
 
 
-def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5):
-    """Search, read, and search on with what was found, as long as something is missing. A finding only counts if a program finds the passage that carries it.
+def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own=()):
+    """Search, read, and search on with what was found, as long as something is missing. A finding only counts if a program finds the passage that carries it,
+    or the passages that carry it between them: what follows from two things that are said in two places stands in neither of them. Of 12 right answers to such questions, none had counted.
 
-    The books on this machine come first. The encyclopedia outside is asked for what they do not hold. ahead: pages that the words of the request itself have led to already."""
-    passages, tried, silent, told, dialogue, quotes, asked, shut = [], [], [], {}, None, [], set(), set()
+    What the sources say counts as a finding even where whoever read them does not call the request settled. A laboratory reports the value it measured, though that settles no diagnosis,
+    and whoever treats makes of it what it means. So it comes back as found and open, without an answer.
+
+    The books on this machine come first. The encyclopedia outside is asked for what they do not hold. ahead: pages that the words of the request itself have led to already.
+    own: what the request itself brought along to be read, in parts. It is read on, part after part, for as long as nothing is found, since nobody stops at the third page of a patient's records."""
+    passages, tried, silent, told, dialogue, quotes, asked, shut, partly = [], [], [], {}, None, [], set(), set(), None
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
     named = lambda w: work and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
     work = bool(request.get("files"))
@@ -854,7 +859,8 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5):
         for place in here if query else ():
             asked.add((place, query.lower()))
             try:
-                fresh += [p for p in Q.look(place, query, f"{what} {wanted}") if p["url"] not in {q["url"] for q in [*passages, *fresh]}]
+                held = {q["url"] for q in [*passages, *fresh]}
+                fresh += [p for p in (Q.within(own, query, f"{what} {wanted}", been=held) if place == Q.SENT else Q.look(place, query, f"{what} {wanted}")) if p["url"] not in held]
             except Q.Unreachable as error:
                 silent.append(str(error))
                 shut.add(place)
@@ -867,21 +873,29 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5):
         first = len(passages) + 1
         turns = [[p for p in fresh if p["place"] == place and p["searched"] == words] for place, words in dict.fromkeys((p["place"], p["searched"]) for p in fresh)]
         passages += [p for row in zip_longest(*turns) for p in row if p][:3 if len(turns) == 1 else 4]           # every place has its say before one speaks twice
-        new = "\n".join(tag("source", f"{p['title']} ({p['date']})\n{p['text']}", number=i) for i, p in enumerate(passages[first - 1:], first))
+        new = "\n".join(tag("source", f"{p['title']}{' (' + p['date'] + ')' if p['date'] else ''}\n{p['text']}", number=i) for i, p in enumerate(passages[first - 1:], first))
         if dialogue is None:
             dialogue = talk(request, READ_FOR_WORK if work else READ, new, f"To find out: {what or meaning.get('asks') or ''}")
         else:
             dialogue += [{"role": "assistant", "content": json.dumps(told, ensure_ascii=False)}, {"role": "user", "content": f"{new}\n\nMore sources, found with the words: {query}. Reply again in the same JSON form, using all sources so far."}]
         told = model.say(dialogue, form, 300, 0.1, stop)
-        quotes = Q.carrying(told["finding"], (told["answer"] or "").strip(), passages, told["source"] - 1) if told["found"] else []
-        if not quotes and told["found"] and work:           # how a piece of work is done stands in several places
-            quotes, told = Q.gathered(told["finding"], passages), {**told, "answer": ""}
+        said = (told["answer"] or "").strip()
+        quotes = Q.carrying(told["finding"], said, passages, told["source"] - 1) if told["found"] else []
+        if not quotes and told["found"]:            # how a piece of work is done stands in several places, and so does what follows from two things
+            quotes = Q.gathered(told["finding"], passages)
+            must, words = Q.needed(said), {w for i, _ in quotes for w in Q.tokens(f"{passages[i]['title']} {passages[i]['text']}")}
+            if work or must and len(said) > 2 and not (must <= words | set(Q.tokens(told["finding"])) and must & words):
+                told = {**told, "answer": ""}       # the passages do not hold what the answer names
         if quotes:
             break
-        what = told["search"] or what
+        if not work and told["finding"] and (some := Q.carrying(told["finding"], "", passages, told["source"] - 1) or Q.gathered(told["finding"], passages)):
+            partly = ({**told, "answer": ""}, some)
+        what = told["search"] or what or (Q.asking(request["text"]) if own else "")
+    if not quotes and partly:
+        told, quotes = partly
     used = sorted({i for i, _ in quotes})
     return {"found": bool(quotes), "finding": told.get("finding", ""), "bare": (told.get("answer") or "").strip() or None, "quotes": [{"words": words, "url": passages[i]["url"]} for i, words in quotes],
-            "sources": [{k: passages[i][k] for k in ("title", "url", "date", "place")} for i in used], "searched": tried, "silent": silent}
+            "sources": [{k: passages[i][k] for k in ("title", "url", "date", "place")} for i in used], "searched": tried, "silent": silent, **({"open": True} if quotes and partly and told is partly[0] else {})}
 
 
 def fill_in(model, request, about, fields, what, run, stop):

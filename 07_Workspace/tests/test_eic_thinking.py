@@ -702,6 +702,52 @@ class Gaps(Talk):
         self.assertEqual([T.gaps(x) for x in ("1 None 3", [1, None], {"a": float("nan")}, "nan", "None of these", "Nancy and Nonesuch", [1, 2], 0, "")], [True, True, True, True, True, False, False, False, False])
         self.assertFalse(T.gaps("None of these", "Which holds?\n(A) all of these\n(B) None of these"))
 
+    def test_what_follows_from_two_passages_counts_with_both_quoted(self):
+        """On which shore does the castle of a certain laird stand? One paragraph names his castle, another says where it stands. The reader got 9 of 12 such questions right, and none of it counted, since no single passage said it."""
+        self.library(("Alan Voss", "Sir Alan Voss was the tenth laird of Skelmor and lived at Skelmor Castle."), ("Skelmor Castle", "Skelmor Castle stands on the eastern shore of Loch Tarn."))
+        unread = lambda told: "RESULT: the western shore" if "eastern shore" not in told else "RESULT: the eastern shore of Loch Tarn"         # whoever has the passages in view goes by them
+        for asked, said in (("On which shore does the castle of the tenth laird of Skelmor stand?", "the eastern shore of Loch Tarn"), ("Does the castle of the tenth laird of Skelmor stand on a loch?", "Yes, on Loch Tarn.")):
+            self.speak(understand=meant(steps=[{"how": "look up", "what": "castle tenth laird Skelmor shore"}]), answer="the western shore\nRESULT: the western shore", opinion=unread,
+                       read={"found": True, "finding": "Sir Alan Voss was the tenth laird of Skelmor, and Skelmor Castle stands on the eastern shore of Loch Tarn.", "source": 1, "answer": said, "search": ""})
+            view = self.ask(asked)
+            step = self.trail(view, "look up")[0]
+            self.assertEqual((step["status"], {q["url"] for q in step["quotes"]}), ("found", {"https://example.org/Alan_Voss", "https://example.org/Skelmor_Castle"}), asked)
+            self.assertEqual((view["basis"]["result"], "source" in view["basis"]["ground"]), (said, True), asked)
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "castle tenth laird Skelmor shore"}]), answer="the western shore\nRESULT: the western shore", opinion=unread,
+                   read={"found": True, "finding": "Sir Alan Voss was the tenth laird of Skelmor, and Skelmor Castle stands on the eastern shore of Loch Tarn.", "source": 1, "answer": "the shore of Loch Ness", "search": ""})
+        view = self.ask("On which shore does the castle of the tenth laird of Skelmor stand, if any?")
+        self.assertNotEqual(view["basis"]["result"], "the shore of Loch Ness")              # what the passages do not hold is no answer of theirs
+
+    def test_what_a_source_says_is_kept_though_it_settles_nothing(self):
+        """Is it plausible that a baseball player earned a red card? His page said what he plays. Whoever read it said that the sources do not settle the question, which was true, and the one fact that decides it was thrown away with that."""
+        self.library(("Ada Lumen", "Ada Lumen is a professional chess player for the Riga club. She learned the game from her aunt."))
+        knowing = lambda told: "She plays chess, and nobody scores a touchdown at chess.\nRESULT: No" if "chess player" in told else "Yes\nRESULT: Yes"
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "Ada Lumen"}]), answer=knowing, opinion=knowing, read={"found": False, "finding": "Ada Lumen is a professional chess player for the Riga club.", "source": 1, "answer": "", "search": ""})
+        view = self.ask('Is the following sentence plausible? "Ada Lumen scored a touchdown."')
+        step = self.trail(view, "look up")[0]
+        self.assertEqual((step["status"], step["quotes"][0]["words"]), ("found", "Ada Lumen is a professional chess player for the Riga club."))
+        self.assertEqual(view["basis"]["result"].lower(), "no")             # what EIC said before it knew of this has no vote against what it says now
+        self.assertIn("inferred", view["basis"]["ground"])
+        self.assertNotIn("knowledge", view["basis"]["ground"])
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "Ada Lumen"}]), answer="Yes\nRESULT: Yes", opinion="Yes\nRESULT: Yes", read={"found": False, "finding": "The sources do not mention any touchdown or any game of football.", "source": 1, "answer": "", "search": ""})
+        view = self.ask('Is the following sentence plausible? "Ada Lumen scored a second touchdown."')
+        self.assertEqual(self.trail(view, "look up")[0]["status"], "nothing")                # that the sources say nothing is no finding
+
+    def test_what_a_request_brings_along_is_read_part_by_part_before_an_answer_goes_out(self):
+        """What did somebody launch? It stood in the fourth of ten paragraphs that came with the question, and the answer that went out named a show from another of them. Nobody had traced it in the text."""
+        tale = " It has been written about in many books, and people still tell of it in the evenings when the work is done."
+        parts = [f"{name}\n{name} is a {what} from {place}.{more}{tale * 3}" for name, what, place, more in (("Mara Venn", "weaver", "Ostend", ""), ("Tobin Hale", "baker", "Ghent", " He launched a bakery in 1929."),
+                                                                                                           ("Ilse Drum", "pilot", "Bergen", " She launched the first night mail flight to Tromso in 1931."), ("Karl Moth", "printer", "Leiden", ""))]
+        self.speak(understand=meant(), answer="a bakery\nRESULT: a bakery", opinion=lambda told: "RESULT: the first night mail flight to Tromso" if "Now my request:" in told else "RESULT: a bakery", read={"found": True, "finding": "Ilse Drum launched the first night mail flight to Tromso in 1931.", "source": 1, "answer": "the first night mail flight to Tromso", "search": ""})
+        view = self.ask("\n\n".join(parts) + "\n\nWhat did Ilse Drum launch?\n\nEnd with a line that holds only the final answer.", within=300)
+        step = self.trail(view, "look up")[0]
+        self.assertEqual((step["status"], [q["url"] for q in step["quotes"]][:1]), ("found", ["part 3 of your text"]))
+        self.assertEqual((view["basis"]["result"], "source" in view["basis"]["ground"]), ("the first night mail flight to Tromso", True))
+        self.assertIn("part 3 of your text", " ".join(view["basis"]["sources"]))
+        read = [told for part, told, _ in self.voice.heard if part == "read"]
+        self.assertIn("What did Ilse Drum launch?", read[0])
+        self.assertLess(sum(f"{name} is a" in read[0] for name in ("Mara Venn", "Tobin Hale", "Karl Moth")), 3)          # the parts that say most about what is asked, and not all of it once more
+
     def test_the_test_that_the_plan_called_for_is_run_before_an_answer_goes_out(self):
         """A figure was to be named from its corner points. The plan said that a program should work it out. EIC's own answer came first, no second of waiting seemed worth a program, and the wrong answer went out after 29 of 300 seconds.
         Of 18 practice questions whose plan named a program or a source, eleven were answered without it."""

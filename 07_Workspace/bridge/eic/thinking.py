@@ -34,7 +34,7 @@ WAYS = {                            # how an answer can be come by, in the words
 }
 GROUNDS = {                         # how often a result is right that rests on this alone, until experience says otherwise. Counted on development questions: the model's own way 23 of 29, programs 7 of 8 and, in another count, 4 of 6, a first thought that was held firmly 8 of 18, any other 8 of 45, an answer that was cut short 0 of 2
     "sure thought": 0.5, "likely thought": 0.5, "vague thought": 0.2,
-    "knowledge": 0.78, "reasoned": 0.75, "unfinished": 0.4, "thought": 0.75, "program": 0.78, "source": 0.85, "skill": 0.85, "tool": 0.9, "tool in training": 0.75, "tried out": 0.9,
+    "knowledge": 0.78, "reasoned": 0.75, "unfinished": 0.4, "thought": 0.75, "inferred": 0.5, "program": 0.78, "source": 0.85, "skill": 0.85, "tool": 0.9, "tool in training": 0.75, "tried out": 0.9,
     "rule": 0.7, "rule written": 0.85,        # what is behind the examples in a request: found by EIC's own search, which says each time how sure it is, or written as a program that gets every one of them right
     "by example": 0.85, "untried": 0.5, "misread": 0.15,       # what the language model makes of such a request: together with examples whose results it was not told and got right, without having been tried on any, and where it got one of them wrong
     "doubtful knowledge": 0.45, "guesswork": 0.15,             # the model's own way where it did not hold the decisive words firmly. On 46 questions about facts it was right 9 times of 11 where it did, 5 of 11 in between, and 4 of 24 where it held them loosely
@@ -44,9 +44,9 @@ PLAIN = 0.35                        # how much of its doubt stays when the searc
 KNOWN = ((0.75, "knowledge"), (0.5, "doubtful knowledge"), (0.0, "guesswork"))       # the model's own answer, by how firmly it held the words of the result where they first stand
 THOUGHTS = ((0.8, "sure thought"), (0.5, "likely thought"), (0.0, "vague thought"))       # a first thought, by how firmly the model held it
 HUNCHES = tuple(name for _, name in THOUGHTS)
-NAMED = {"by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
+NAMED = {"by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "inferred": "what EIC concluded from reference works that do not say it in so many words", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
          "skill": "one of EIC's skills", "tool": "a tool EIC made and tested earlier", "tool in training": "a tool EIC has made and is still trying out", "tried out": "running the code against tests", "tested": "a test of the result against what you asked for"}
-HEAD = {"by example", "untried", "misread", "knowledge", "doubtful knowledge", "guesswork", "reasoned", "unfinished", "thought", "sure thought", "likely thought", "vague thought"}     # ways that share one source, the language model's memory, and so its mistakes
+HEAD = {"by example", "untried", "misread", "knowledge", "doubtful knowledge", "guesswork", "reasoned", "unfinished", "thought", "inferred", "sure thought", "likely thought", "vague thought"}     # ways that share one source, the language model's memory, and so its mistakes
 OWN = {"knowledge", "doubtful knowledge", "guesswork", "unfinished"}           # what an answer of the model in its own way rests on
 SELDOM = 0.4                        # how likely a reference work still has something to say where the request itself holds what is needed
 FINDING = {"look up", "compute", "apply skill", "use tool", "opinion", "think", "prove", "hypothesize", "follow examples"}
@@ -91,6 +91,11 @@ def among(lines, options):
 def worth(sure):
     """What an answer is worth that is right with this chance: the chance itself, less the doubt p(1-p) that it is handed over with."""
     return sure * sure
+
+
+def cited(source):
+    """Where something stands, as a person is told it: a page with its date and address, or the part of their own text."""
+    return f"{source['title']} ({source['date']}) {source['url']}" if source["date"] or source["url"].startswith("http") else f"{source['title']}, {source['url']}"
 
 
 def weigh(lines, options=None):
@@ -394,6 +399,9 @@ class Thinking:
                         out[same] = max(out[same], (out[same][0], ground, sure, f["id"]), key=lambda line: line[2])
                         continue
                 out.append((body["bare"], ground, sure, f["id"]))
+        seen = {f["id"] for f in trail if (f["body"] or {}).get("saw") or (f["body"] or {}).get("ground") == "inferred"}
+        if informed := [line for line in out if line[3] in seen]:          # the same head has answered since with a finding in view. What it said before it knew of that says nothing any more where it differs: an impression from before the laboratory result
+            out = [line for line in out if line[1] not in HEAD or line[3] in seen or any(T.alike(line[0], known[0], options) for known in informed)]       # has no vote against the one after it. Of two answers of the model that differed, the first was right once in 12
         if any(line[1] in HEAD and line[1] not in HUNCHES for line in out):         # the same head has thought about it since. Of 218 practice answers 77 of 109 were right where the first thought had been the same, and 81 of 109 where it had not, so it says nothing any more
             out = [line for line in out if line[1] not in HUNCHES]
         known = [line[0] for line in out]
@@ -466,6 +474,8 @@ class Thinking:
         if any(w.action in ("compute", "look up") and not w.over for w in mine):
             return True
         gone, brought = {f["way"] for f in trail}, T.brings(r["text"])
+        if self.unopened(r, trail) and (w := self.reading(r, meaning, model)).seconds <= self.left(r, need):
+            return w                                # their own records are read before anybody says what stands in them
         for w in self.planned(r, meaning, need, trail, mine, model):             # what the plan names. A program for whatever is reasoned out is a test like any other, and is ordered if it is worth its time
             program = w.action == "compute" and "compute" not in gone
             source = w.action == "look up" and not brought and "look up" not in gone and Q.places()
@@ -526,9 +536,13 @@ class Thinking:
         loose = [f["id"] for f in trail if f["status"] == "found" and f["way"] in ("skill", "tool", "look up", "compute") and not f["body"].get("bare")]
         if loose and not any(set(loose) <= set(f["body"].get("from") or ()) for f in trail if f["way"] == "draft"):
             ground = self.found([f for f in trail if f["id"] in loose])[1]          # something was found that has to be read before it is an answer
+            if all(f["way"] == "look up" and f["body"].get("open") for f in trail if f["id"] in loose):
+                ground = "inferred"                 # no source names the result. It is what the one head makes of what a source says, and as often right as that has turned out to be
             yield self.composing(r, meaning, trail, None, model, ground=ground, own=True), ground
         if self.recalled(trail) and self.unread(r, trail):
             yield self.leafing(r, meaning, model), "source"
+        if self.unopened(r, trail):
+            yield self.reading(r, meaning, model), "source"
         for w in self.planned(r, meaning, need, trail, mine, model):
             yield w, self.standing(self.experience.tool(w.stage.split("#")[-1])) if w.action == "use tool" else {"look up": "source", "compute": "program"}.get(w.action, "skill")
         yield from self.at_hand(r, meaning, need, trail, mine, model)
@@ -558,7 +572,7 @@ class Thinking:
             results = [c["result"] for c in weigh(lines, T.choices(r["text"]))][:4]
             yield self.work("prove", r, lambda stop: T.prove(model, r, results, stop), lambda out: self.proved(rid, results, out), stage=work), "tested"
         if "thought" not in [f["body"].get("ground") for f in trail if f["body"]] and not first:
-            yield self.work("think", r, lambda stop: T.opinion(model, r, found, self.lessons(r), True, stop), lambda out: self.thought(rid, out, "thought"), stage=work, gone=("opinion", "at length", None)), "guesswork" if self.recalled(trail) else "thought"
+            yield self.work("think", r, lambda stop: T.opinion(model, r, found, self.lessons(r), True, stop), lambda out: self.thought(rid, out, "thought", bool(found)), stage=work, gone=("opinion", "at length", None)), "guesswork" if self.recalled(trail) else "thought"
 
     def as_long(self, rid, mine):
         """How long a second opinion takes at least: as long as the first answer did, since it is the same request to the same model. If that one is still being written, as long as those took in the end that were not finished by then either.
@@ -591,7 +605,7 @@ class Thinking:
             if w.seconds > left or first and held and ground == "source":            # it would not be back in time, or takes the machine from somebody who is thinking it through, for something that seldom helps
                 continue
             w.worth = gain(lines, ground, self.learned(ground, meaning.get("work")), options)
-            w.chance = self.mind.chance(w) * in_time(w.seconds, left) * (SELDOM if held and ground == "source" else 1.0) * 0.5 ** vain[WAY.get(w.action, w.action)]
+            w.chance = self.mind.chance(w) * in_time(w.seconds, left) * (SELDOM if held and ground == "source" and w.stage != "own text" else 1.0) * 0.5 ** vain[WAY.get(w.action, w.action)]
             if (value := w.chance * w.worth / max(w.seconds, 0.5)) > most:
                 best, most = w, value
         return best
@@ -728,6 +742,18 @@ class Thinking:
         rid, s = r["id"], {"how": "look up", "what": "what the request itself names"}
         return self.work("look up", r, lambda stop: T.look_up(model, r, meaning, "", ["library"], stop, ahead=Q.glance(r["text"])["pages"], rounds=2), lambda out: self.looked(rid, None, s, out), stage="own words", worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", s["what"], None))
 
+    @staticmethod
+    def unopened(r, trail):
+        """Does the request bring something along to be read that nobody has read part by part yet?"""
+        return bool(Q.sent(r["text"])[0]) and not any(f["way"] == "look up" and f["what"] == Q.SENT for f in trail)
+
+    def reading(self, r, meaning, model):
+        """Read what the request itself brings along for what it asks: the parts that say most about it first, and on from there. Whoever reads sees the question and those parts, and not all of it at once, where the one sentence that matters is one among a hundred."""
+        rid, s, (material, rest) = r["id"], {"how": "look up", "what": Q.SENT}, Q.sent(r["text"])
+        asks = Q.asking(rest)
+        return self.work("look up", r, lambda stop: T.look_up(model, {**r, "text": rest}, meaning, "", [Q.SENT], stop, ahead=Q.within(material, Q.keys(asks, 40), asks), rounds=4, own=material), lambda out: self.looked(rid, None, s, out),
+                         stage="own text", worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", s["what"], None))
+
     def step(self, r, meaning, i, s, model):
         rid, how, what = r["id"], s["how"], s["what"]
         stage = f"{meaning.get('work', '')}#{i}"
@@ -754,7 +780,7 @@ class Thinking:
         used = [f["id"] for f in trail if f["status"] == "found" and f["way"] in FACTS]
         success = (r["success"] or {}).get("criteria") or []
         return self.work("compose", r, lambda stop: T.compose(model, r, meaning, success, found, faults, self.lessons(r), stop, settled, seed=len(trail), result=result),
-                         lambda out: self.drafted(r["id"], out, ground or rests, used=used, settled=settled is not None, own=own and self.carried(used, out[1], T.choices(r["text"]))))
+                         lambda out: self.drafted(r["id"], out, ground or rests, used=used, settled=settled is not None, own=own and (ground == "inferred" or self.carried(used, out[1], T.choices(r["text"])))))
 
     def carried(self, used, bare, options):
         """Does a result that was read out of findings stand in them? Otherwise it comes from whoever read them, who has been heard already. A laboratory report that does not name a value confirms none."""
@@ -898,7 +924,7 @@ class Thinking:
     def looked(self, rid, i, s, out):
         self.note(rid, "look up", s["what"], i, "found" if out["found"] else "nothing", out["finding"] or None, {**out, "ground": "source"})
         if out["found"]:
-            self.true(rid, out["finding"], "; ".join(f"{x['title']} ({x['date']}) {x['url']}" for x in out["sources"]))
+            self.true(rid, out["finding"], "; ".join(map(cited, out["sources"])))
         return out["found"]
 
     def applied(self, rid, i, s, out):
@@ -966,8 +992,9 @@ class Thinking:
                 draft = self.state.get("finding", self.note(rid, "draft", None, answer=text, body={"bare": best["result"] if best else "", "ground": "knowledge", "from": [], "settled": True, "repeats": True}))
         return self.deliver(rid, draft, rivals, [])
 
-    def thought(self, rid, out, ground):
-        self.note(rid, "opinion", "at length" if ground == "thought" else None, status="found" if out["bare"] else "nothing", answer=out["text"], body={"bare": out["bare"], "ground": ground})
+    def thought(self, rid, out, ground, saw=False):
+        """saw: it had in view what was found."""
+        self.note(rid, "opinion", "at length" if ground == "thought" else None, status="found" if out["bare"] else "nothing", answer=out["text"], body={"bare": out["bare"], "ground": ground, **({"saw": True} if saw else {})})
         if out.get("program"):                      # it came out as a program, so it counts as one
             return self.computed(rid, None, {"what": "what the request asks for"}, {"ok": True, "attempts": 1, **out})
         return bool(out["bare"])
@@ -1078,7 +1105,7 @@ class Thinking:
                 method = {"tried out": "The code was run against tests and passed them.", "knowledge": "It comes from EIC's own knowledge and was checked against each point you asked for. Nothing outside EIC confirms it.",
                           "source": "It rests on what was looked up. The passages quoted really stand in the sources."}.get(grounds[0], f"It rests on {NAMED[grounds[0]]} and was checked against each point you asked for.")
             sources, checked = [x for f in trail if f["way"] == "look up" and f["status"] == "found" for x in f["body"]["sources"]] if "source" in grounds else [], None if best or not grounds else checked
-            basis = {"standing": "thought out", "ground": pattern, "method": method, "sources": list(dict.fromkeys(f"{x['title']} ({x['date']}) {x['url']}" for x in sources)) or ["Project memory"], "result": best["result"] if best else None,
+            basis = {"standing": "thought out", "ground": pattern, "method": method, "sources": list(dict.fromkeys(map(cited, sources))) or ["Project memory"], "result": best["result"] if best else None,
                      "lines": [{"ground": line["ground"], "result": line["result"], "for": i == 0, **({"holds": holds(line)} if line["ground"] == "tested" else {}), **({"tool": t} if (t := next((f["body"].get("tool") for f in trail if f["id"] == line["id"]), None)) else {})} for i, c in enumerate(rivals) for line in c["lines"]],
                      "checked": checked, "lessons": need.get("lessons") or [], "searched": sorted({q for f in trail if f["way"] == "look up" for q in f["body"].get("searched", ())}), "doubts": left}
             notes = ["What I could not settle: " + " ".join(left)] if left else []

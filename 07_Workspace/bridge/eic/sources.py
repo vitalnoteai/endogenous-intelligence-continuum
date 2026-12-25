@@ -574,7 +574,7 @@ def rarity(words, book=None):
 def library(query, wanted, most, stated=False):
     """Pages whose title or text fits the search words, from every book here. Of all pages found, those that say most about what is wanted. A page that several books hold is read in the largest of them, as some only print how it begins."""
     from libzim.suggestion import SuggestionSearcher
-    out, titles, asked, words = [], set(), f"{query} {wanted}", query.split()
+    out, titles, asked, words, known = [], set(), f"{query} {wanted}", query.split(), {}
     text = wanted if set(words) <= set(keys(wanted, 99).split()) else f"{query} | {wanted}"          # search words that were taken from a sentence have lost what stood between them
     with _reading:
         for _, book in (books := shelf()):
@@ -589,13 +589,17 @@ def library(query, wanted, most, stated=False):
                 if title in titles or LISTING.match(title):
                     continue
                 path, fullest = next(((p, b) for p, b in books if b.has_entry_by_title(title)), (None, None))
-                if not fullest or "html" not in (item := fullest.get_entry_by_title(title).get_item()).mimetype or item.title in titles:
+                if not fullest or "html" not in (item := fullest.get_entry_by_title(title).get_item()).mimetype:
+                    continue
+                if title != item.title and by_name(title, text):
+                    known.setdefault(item.title, title)             # the name on the referral, where the records are kept under another: a model of an engine is told on the page about the engine
+                if item.title in titles:
                     continue
                 titles |= {title, item.title}
                 dated = re.search(r"(\d{4}-\d{2})", path.stem)
                 if (held := read(bytes(item.content).decode("utf-8", "replace"))) and not SEVERAL.search(held[0][:300]):
                     out.append(({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else ""}, held + rest(item.title, held)))
-    ranked = weigh([[p for p in parts if not stated or STATED.search(p)] for _, parts in out], asked, stated, [about["title"] for about, _ in out], text)
+    ranked = weigh([[p for p in parts if not stated or STATED.search(p)] for _, parts in out], asked, stated, [known.get(about["title"], about["title"]) for about, _ in out], text)
     return [{**out[i][0], "text": best(out[i][1], asked, 1100, stated)} for i in ranked[:most]]
 
 
@@ -654,15 +658,20 @@ END = r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\b(?:Dr|St|Mr|Ms|Jr|Sr|No|Lt|Mt|Ft|vs)\.)(?<
 
 
 def asking(text, most=8):
-    """The part of a request that says what it is about: the sentences that ask something, and those before them as long as there are few words to search for. The beginning if nothing is asked."""
-    told = [s.strip() for line in text.split("\n") if line.strip() and not CHOICE.match(line) for s in re.split(END, line)]
-    last = next((i for i, s in enumerate(told) if ASKS.search(s)), None)
+    """The part of a request that says what it is about: the sentences that ask something, and those before them as long as there are few words to search for. The beginning if nothing is asked.
+    If there are still few, what follows the question in its own paragraph belongs to it: whoever asks whether the following sentence is plausible asks about that sentence."""
+    parts = [(s.strip(), n) for n, block in enumerate(re.split(r"\n[ \t]*\n", text)) for line in block.split("\n") if line.strip() and not CHOICE.match(line) for s in re.split(END, line.strip())]
+    told = [s for s, _ in parts]
+    first = last = next((i for i, s in enumerate(told) if ASKS.search(s)), None)
     if last is None:
         return " ".join(told[:2])[:500]
     out = [s for s in told[last:] if ASKS.search(s)]
     while last and len(keys(" ".join(out), 40).split()) < most:
         last -= 1
         out.insert(0, told[last])
+    after = [s for s, n in parts[first + 1:] if n == parts[first][1] and not ASKS.search(s)]
+    while after and len(keys(" ".join(out), 40).split()) < most:
+        out.append(after.pop(0))
     return " ".join(out)[-500:]
 
 
@@ -677,6 +686,41 @@ def glance(text, most=3):
     pages, worth = look("library", query, asked, most), rarity(words)
     held = [sum(worth[w] for w in words & set(tokens(f"{p['title']} {p['text']}"))) for p in pages]
     return {"pages": pages, "share": round(max(held, default=0.0) / (sum(worth.values()) or 1.0), 3), "weight": round(max(held, default=0.0), 1), "query": query}
+
+
+SENT = "what you sent"              # where something is looked up that a request brings along itself
+LONG, PART, SECTION = 1200, 150, 1200           # letters from which on a request is not taken in at one look, from which a paragraph of it tells something, and after which a part of it is read by itself
+
+
+def sent(text):
+    """What a request brings along to be read, apart from what it asks: ([(title, where it stands, paragraphs)], the rest of the request: what it asks, the answers to choose from and what it says about the form).
+    A request that is taken in at one look brings nothing along, and neither does one that only tells and asks nothing.
+
+    Whoever comes with their own records has them read, and what is said about them is shown in them. A question about ten paragraphs was answered from memory with something that stood in none of them."""
+    blocks = [b.strip() for b in re.split(r"\n[ \t]*\n", text) if b.strip()]
+
+    def tells(block):
+        return len(block) >= PART and not re.search(r"\?[\"”’')\]]*$", block) and not any(CHOICE.match(line) for line in block.split("\n"))
+    rest, parts = "\n\n".join(b for b in blocks if not tells(b)), []
+    if len(text) <= LONG or not any(ASKS.search(s) for line in rest.split("\n") for s in re.split(END, line.strip())):
+        return [], text                             # nothing to find one's way in, or nothing that says what to look for
+    for block in filter(tells, blocks):
+        lines = [line.strip() for line in block.split("\n") if line.strip()]
+        title, section = lines[0] if len(lines) > 1 and len(lines[0]) <= 80 and not re.search(r"[.!?:;,]$", lines[0]) else "", []
+        for line in lines[1:] if title else lines:
+            section.append(line)
+            if sum(map(len, section)) >= SECTION:
+                parts.append((title, section))
+                section = []
+        parts += [(title, section)] if section else []
+    return [(title or f"{' '.join(held[0].split()[:6])} …", f"part {i} of your text", held) for i, (title, held) in enumerate(parts, 1)], rest
+
+
+def within(material, query, wanted="", most=3, been=()):
+    """The parts of what a request brought along that say most about some words, as pages. been: where somebody has read already."""
+    left, asked = [m for m in material if m[1] not in been], f"{query} {wanted}".strip()
+    order = weigh([held for _, _, held in left], asked, titles=[title for title, _, _ in left], text=wanted or query) if asked else []
+    return [{"title": left[i][0], "url": left[i][1], "date": "", "text": best(left[i][2], asked, 1100), "place": SENT, "searched": query} for i in order[:most]]
 
 
 def equations(query, wanted="", most=2):
@@ -694,12 +738,22 @@ def sentences(text):
     return [s.strip() for s in re.split(END + r"|\n", text) if len(s.strip()) > 20]
 
 
+EITHER = {"yes", "no", "true", "false", "valid", "invalid", "correct", "incorrect", "right", "wrong", "possible", "impossible"}       # whoever answers with one of these had two answers to choose from
+
+
+def needed(answer):
+    """The words of an answer that a passage has to hold if the answer was read there: its rare words and its numbers. None for a yes or a no, however it goes on, as no text can be asked for that:
+    a "no" had counted all along, being two letters long, and a "yes" that a source bore out never had."""
+    first = re.match(r"\W*(\w+)", answer or "")
+    return set() if first and first[1].lower() in EITHER else set(tokens(keys(answer, 20))) or set(tokens(answer))
+
+
 def carrying(finding, answer, passages, named=-1):
     """[(number of the passage, sentence)] that carry a finding, word for word as they stand there, best first and at most two. [] if no source says it.
 
     Every rare word and every number of the answer has to stand in the passage, and most of the finding's words with it.
     """
-    wanted, must = set(tokens(keys(finding, 60))), set(tokens(keys(answer, 20))) or set(tokens(answer))
+    wanted, must = set(tokens(keys(finding, 60))), needed(answer)
     order = [named, *(i for i in range(len(passages)) if i != named)] if 0 <= named < len(passages) else range(len(passages))
     for i in order:
         words = set(tokens(passages[i]["title"] + " " + passages[i]["text"]))
