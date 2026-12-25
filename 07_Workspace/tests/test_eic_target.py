@@ -120,6 +120,22 @@ class Instrument(unittest.TestCase):
         for said, why in zip(heard[1:], ("there is no function guess()", "AttributeError", "it gave 0 for a plain guess")):
             self.assertIn(f"It was tried out on a plain guess, and it stopped: {why}", said)
 
+    def test_a_measure_that_stays_useless_after_it_was_put_right_is_given_up_for_another_one(self):
+        """In practice the model explained three times why its sum always came to nothing, and wrote the same sum again each time. That cost ten minutes."""
+        heard, zero = [], GOOD.replace("return float(((seen", "return 0 * float(((seen").replace("Measured is how far", "Measured is a sum that always comes out, not how far")
+        replies = [zero, zero, GOOD]
+
+        class Builder:
+            def say(self, talk, *_, **__):
+                heard.append([m["content"] for m in talk])
+                return replies.pop(0)
+        out = G.proposed(Builder(), [{"role": "user", "content": "Propose a measure."}], self.bare, threading.Event())
+        self.assertEqual((out["what"], len(heard[2])), ("Measured is how far the fitted forces lie from the measured ones.", 2))
+        self.assertIn("still does not work: Measured is a sum that always comes out", heard[2][-1])
+        replies.extend([zero] * 4)
+        out = G.proposed(Builder(), [{"role": "user", "content": "Propose a measure."}], self.bare, threading.Event())
+        self.assertEqual((out, len(heard)), ({"none": "The measure that was tried does not work: it gave 0 for a plain guess, as if nothing could be better."}, 6))
+
     def test_functions_that_were_asked_for_need_no_plain_guess(self):
         self.assertEqual(G.baseline(self.bare(), "def measure():\n    return f(2)", True), (None, None))
         self.assertEqual(G.baseline(self.bare(), "def measure():\n    return 1.0")[1], "there is no function guess()")

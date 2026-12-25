@@ -1756,11 +1756,8 @@ def fenced(said):
 
 
 def strays(said):
-    """Does somebody think aloud inside a program instead of writing it? One attempt filled 280 lines with thoughts like that in 24 minutes, and the program broke off in the middle of the first function."""
-    lines = said.split("\n")
-    fences = [i for i, x in enumerate(lines) if x.startswith("```")]
-    last = [x for x in map(str.strip, lines[fences[-1] + 1:]) if x][-STRAY:] if len(fences) % 2 else []
-    return len(last) == STRAY and sum(x.startswith("#") for x in last) > 0.75 * STRAY
+    """One attempt filled 280 lines of a program with thoughts in 24 minutes, and broke off in the middle of the first function."""
+    return T.strays(said, STRAY)
 
 
 def undirected(model, r, name, seconds, lessons, plan, talk, stop, seed):

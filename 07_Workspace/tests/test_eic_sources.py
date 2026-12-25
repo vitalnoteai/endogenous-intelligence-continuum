@@ -396,6 +396,13 @@ class Speaking(unittest.TestCase):
         said = model.say("Go on until it is time.", due=time.time() + 0.3)          # what was said by then is kept
         self.assertEqual((said.cut, said[:17]), (True, "on and on on and "))
         self.assertLess(time.monotonic() - began, 2)
+        busy, began = [False] * 5 + [True] * 4, time.monotonic()        # somebody else needs the machine more for a while
+        said = model.say("Go on, but give way.", most=900, due=time.time() + 1.5, hold=lambda: bool(busy) and busy.pop(0))
+        self.assertEqual((len(asked) - 5, asked[-1]["messages"][-1]["role"], said.startswith(asked[-1]["messages"][-1]["content"]), 890 < asked[-1]["max_tokens"] < 900, said.cut, model.speaking), (1, "assistant", True, True, True, set()))
+        self.assertGreater(len(said), 2 * len(asked[-1]["messages"][-1]["content"]))
+        stop, began = threading.Event(), time.monotonic()
+        model.say("Say hello.", stop=stop)
+        self.assertTrue(began < model.begun[stop] < time.monotonic())             # when its first word came
 
 
 if __name__ == "__main__":

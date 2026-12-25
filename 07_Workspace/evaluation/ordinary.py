@@ -172,10 +172,14 @@ def bare(text):
 
 
 def final(answer):
-    """What an answer gives as its last word."""
-    marked = re.findall(r"answer\s*(?:is)?\s*[::]\s*(.+)", answer.replace("**", "").replace("$", ""), re.I)
-    lines = [l for l in answer.replace("**", "").split("\n") if l.strip()]
-    return (marked[-1] if marked else lines[-1] if lines else "").strip().strip("*`. ")
+    """What an answer gives as its last word: the first line after the last "Answer:", or the last line of all. "Final answer:" may stand on a line of its own above it."""
+    text = answer.replace("**", "").replace("$", "")
+    marked = [m.end() for m in re.finditer(r"answer[^\S\n]*(?:is)?[^\S\n]*[::]", text, re.I)]
+    for at in reversed(marked):
+        if told := [l for l in text[at:].split("\n") if l.strip()]:
+            return told[0].strip().strip("*`. ")
+    lines = [l for l in text.split("\n") if l.strip()]
+    return (lines[-1] if lines else "").strip().strip("*`. ")
 
 
 def right(row, answer):
@@ -198,7 +202,7 @@ def right(row, answer):
         for k in map(bare, key):
             if not k:
                 continue
-            if said == k or len(said.split()) <= len(k.split()) + 8 and re.search(rf"(?:^| ){re.escape(k)}(?: |$)", said):
+            if said == k or len(said.split()) <= len(k.split()) + 8 and re.search(rf"(?:^| ){re.escape(k)}(?: |$)", said) or k in ("yes", "no") and said.split()[:1] == [k]:          # "No, the two are not linked, as …" says no
                 return True
         return False
     if how == "puzzle":
@@ -209,7 +213,7 @@ def right(row, answer):
         sys.path[:0] = [str(HOME)] if str(HOME) not in sys.path else []
         from bridge.eic.program import run
         blocks = re.findall(r"```(?:python|py)?[ \t]*\n(.*?)```", answer, re.S)
-        return bool(run("\n".join([key["setup"] or "", max(blocks, key=len) if blocks else answer, *key["tests"]]), seconds=10)["ok"])
+        return any(run("\n".join([key["setup"] or "", block, *key["tests"]]), seconds=10)["ok"] for block in blocks or [answer])           # some answers show the tests or a second version in a block of their own
     sys.path[:0] = [str(Path(__file__).resolve().parent)]
     from wishes import followed        # the checks published with that set
     return followed(key, answer)
@@ -253,9 +257,16 @@ def tell(row, got, args):
 
 
 def ask_model(row, args):
-    body = {"messages": [{"role": "user", "content": row["question"]}], "temperature": 0.3 if not args.think else 0.6, "max_tokens": 6000 if args.think else 2000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}}
-    said = post(f"{args.model}/chat/completions", body, 900)
-    return {"answer": said["choices"][0]["message"].get("content") or "", "tokens": said["usage"]["completion_tokens"]}
+    """The language model by itself. It has as much time as EIC has, and what it has said by then counts."""
+    body = {"messages": [{"role": "user", "content": row["question"]}], "temperature": 0.3 if not args.think else 0.6, "max_tokens": 6000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}, "stream": True}
+    call, said, began = urllib.request.Request(f"{args.model}/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}), [], time.time()
+    with urllib.request.urlopen(call, timeout=900) as reply:
+        for line in reply:
+            if line.startswith(b"data: {"):
+                said += [c["delta"]["content"] for c in json.loads(line[6:]).get("choices") or () if (c.get("delta") or {}).get("content")]
+            if time.time() - began > args.patience:
+                break
+    return {"answer": "".join(said), "tokens": len(said), "cut": time.time() - began > args.patience}
 
 
 def asking(args, how, who):

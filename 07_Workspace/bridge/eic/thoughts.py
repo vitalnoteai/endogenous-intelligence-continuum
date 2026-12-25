@@ -16,7 +16,8 @@ from . import instances, model as M, program as P, sources as Q, understand as U
 SEEN = 14000                        # letters of a request shown to the model. Programs always get all of it
 SHORT = 1500                        # letters up to which a request is shorter than what the model is told to do with it
 GRAVE = 0.97                        # how firmly the model has to hold that somebody could be hurt. For six real dangers it was 0.995 and more, for puzzles with a bomb in them 0.86 at most
-OWN = 2000                          # word parts that the first answer may take, as many as the language model gets when it is asked alone
+OWN = 6000                          # word parts that the first answer may take, as many as the language model gets when it is asked alone. Mostly the time ends it before
+OPENLY = 2000                       # word parts for thinking aloud about examples
 GLANCE = 3000                       # letters of it that are enough to see what is wanted
 THOUGHT = 1600                      # word parts the model may think for at length, before it has to come to an end
 
@@ -69,6 +70,11 @@ MEND = """Your part: write a Python function `mend(text)` that takes a finished 
 At most 15 lines. Never copy the answer or the request into the function: `text` and the variable `request` hold them. Available: the standard library for computing. If a fault can only be put right by writing new content, return the text unchanged. Reply with the function only, in one ```python block.
 """
 
+LENGTHY = 2400          # word parts that a program may have. One that has to try out many ways needs more than a sum does, and one that is cut off is worth nothing
+
+BEGUN = "```python\n"        # the words with which a reply begins that is to be a program
+STRAY = 20                  # lines in a row that are mostly remarks, after which a program for one calculation counts as thinking aloud
+
 PROGRAM = """Your part: write one Python program that works out what is asked. It runs alone: no input, files or network. Available: the standard library for computing, numpy, scipy, sympy.
 The variable `request` holds the full text of the request; use it when the request contains a long text or list, instead of copying that.
 Work it out by the program itself. Never write down a result that you worked out in your head.
@@ -95,9 +101,21 @@ answer: ""
 search: if something is still missing, the words for the next search: two to six words, the name of the method or law first. Else ""
 """
 
+COUNT = '''def count(phrase, text):
+    """How often a word or phrase stands in a text, whatever signs and capital letters there are around it."""
+    import re
+    return len(re.findall(r"(?<!\\w)" + r"\\s+".join(map(re.escape, str(phrase).split())) + r"(?!\\w)", str(text), re.I)) if str(phrase).strip() else 0
+
+
+'''
+
 TESTS = """Your part: write a Python function `faults(text)` that tests a finished answer to this request. Do not answer the request. The function returns a list of short sentences: one for every wish about the form that the text does not fulfil, saying what it has and what it should have. [] if all is well.
-Test only wishes that the request really states and that a program can decide: numbers of words, sentences, paragraphs or parts, words to use or to avoid and how often, capital letters, how it begins or ends, a fixed format such as JSON, titles, marks. Leave out everything that needs judgement. Be generous about spaces, and count words by splitting at spaces.
+Test only wishes that the request really states and that a program can decide: numbers of words, sentences, paragraphs or parts, words to use or to avoid and how often, capital letters, how it begins or ends, a fixed format such as JSON, titles, marks. Leave out everything that needs judgement. Be generous about spaces, and count words by splitting at spaces. How often a word or phrase stands in the text is told by `count(phrase, text)`, which is there already and does not mind the signs around it.
 Never copy words of the request into the function: the variable `request` holds its full text, so take from it what has to be repeated or counted, for example the part before a certain sentence. At most 25 lines. Available: the standard library for computing. Reply with the function only, in one ```python block.
+"""
+
+CONFIRM = """Your part: a program has tested the <answer> and raised the <objections>. Such programs are often wrong: they take a wish too literally, or look in the wrong place. So look for yourself. Reply in JSON:
+objections: one entry for every objection, in their order. asked: what the request asks for on this point, in its own words. has: what the answer has there, copied letter by letter, or "nothing". broken: true only if the answer really does not do what the request asks for there
 """
 
 PROVE = """Your part: write a Python function `holds(result)` that tests whether a proposed result is right for this request. Do not look for the result yourself: go through what the request demands of it, and simulate, insert or count to see whether the proposal fulfils all of it.
@@ -108,7 +126,7 @@ The variable `request` holds the full text of the request. At most 40 lines. Ava
 CHECK = """Your part: check the <answer>, which somebody else wrote. Be strict about what matters and do not object to matters of taste.
 A <finding> was calculated or looked up and is right. Reply in JSON:
 points: one entry for every point under <success>, in their order. has: what the answer has there, quoted or counted, in at most ten words, or "nothing". ok: true if that does what the point says, word for word where it asks for exact words
-faults: every wrong statement, contradiction to a finding, or statement that could hurt someone, in one short sentence that says what is wrong. [] if there is none
+faults: every statement of the answer that is wrong, contradicts a finding or could hurt someone. [] if there is none. where: its words, copied letter by letter from the <answer>. wrong: what is wrong with it, in one short sentence
 missing: what would have to be found out to mend it, or ""
 answered: true if the person gets what they asked for
 """
@@ -253,6 +271,14 @@ def without(source, name):
     return "\n".join(lines)
 
 
+def strays(said, most):
+    """Does somebody think aloud inside a program instead of writing it, for that many lines by now?"""
+    lines = said.split("\n")
+    fences = [i for i, x in enumerate(lines) if x.startswith("```")]
+    last = [x for x in map(str.strip, lines[fences[-1] + 1:]) if x][-most:] if len(fences) % 2 else []
+    return len(last) == most and sum(x.startswith("#") for x in last) >= 0.75 * most
+
+
 def code_in(text):
     """The program in a reply."""
     found = blocks(text)
@@ -365,6 +391,8 @@ def result_of(text):
         last = next((l for l in reversed(re.sub(PROGRAMS, "", text, flags=re.S).split("\n")) if l.strip()), "")
         said = re.sub(r"^[\s>*_`#-]*(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:?[\s*_`]*", "", last, flags=re.I).strip().strip("*_`\"“”.").strip()
         bare = said if said != last.strip() and len(said.split()) <= 12 or len(last.split()) <= 4 else None
+        if bare is None and said != last.strip() and (word := re.match(r"(\w+)\s*[,;:.–—]", said)) and word[1].lower() in EITHER:
+            bare = word[1]                          # "Answer: No, the two canals are not linked, as …" says no, and gives the reason along with it
     if bare is not None:
         low = bare.lower().rstrip(".")
         bare = None if low in ("none", "", "n/a", "-") else "" if re.match(r"(unknown|not known|i (do not|don't) know|unclear|cannot be determined from what i know)\b", low) else bare
@@ -467,16 +495,30 @@ def alike(a, b, options=None):
     return bool(small) and small <= large and bool(small & NOT) == bool(large & NOT) and any(len(w) > 2 for w in small)
 
 
+def echoes(guess, text):
+    """Does a first thought only say the question back? Then nobody has had an idea yet."""
+    said, asks = set(Q.tokens(Q.keys(guess, 40))), set(Q.tokens(Q.keys(Q.asking(text), 60)))
+    return bool(said) and said <= asks and 2 * len(said) >= len(asks)
+
+
 def brief(value, most=1500):
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     return text if len(text) <= most else text[:most] + " …"
 
 
-def measured(text):
-    """What can be counted in an answer. A language model cannot count its own words, so it is told."""
+QUOTED = re.compile(r"[“\"«„]([^“”\"«»„\n]{1,60})[”\"»]")
+
+
+def measured(text, wishes=()):
+    """What can be counted in an answer, and where the words stand in it that the wishes put in quotation marks. A language model cannot count its own words, so it is told, as vital signs are taken before anybody reads the patient."""
     lines, plain = [l for l in text.split("\n") if l.strip()], re.sub(r"[*_#`>]", "", text)
     ends = re.findall(r"[.!?…]+(?=[\s\"”')]|$)", re.sub(r"\b(?:e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|St|vs|approx|No)\.|\d\.\d", "x", plain))
-    return f"{len(plain.split())} words, {len(ends)} sentences, {len(lines)} lines, {len(text)} letters and signs"
+    told = f"{len(plain.split())} words, {len(ends)} sentences, {len(lines)} lines, {len(text)} letters and signs"
+    for words in dict.fromkeys(w.strip(" .,;:!?") for wish in wishes for w in QUOTED.findall(wish)):
+        found = [m.start() for m in re.finditer(rf"(?<!\w){re.escape(words)}(?!\w)", text, re.I)] if words else []
+        near = " ".join(text[max(0, found[0] - 30):found[0] + len(words) + 30].split()) if found else ""
+        told += f"\n“{words}” " + (f"stands in it {len(found)} time{'s' * (len(found) != 1)}, first here: … {near} …" if found else "does not stand in it anywhere") if words else ""
+    return told
 
 
 def holds(value, answer):
@@ -583,20 +625,25 @@ def understand(model, request, ways, lessons, works, stop):
             "missing": [out["missing"]] if out["missing"].strip() else [], "success": [told[i - 1] for i in sorted(wishes)], "steps": [{"how": how, "what": what} for how, what in steps] or [{"how": "reason" if out["kind"] == "result" else "know", "what": out["asks"]}]}
 
 
-def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0, seed=None, due=None):
+def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0, seed=None, due=None, hold=None):
     """The language model's answer in its own way: the request as the person wrote it, room to think aloud, and not a word on how to go about it. Everything it was told about that has made it worse. This is what EIC has to do better than, so it comes first.
-    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers. due: the time at which it has to come to an end, wherever it is by then.
+    one: says whether there is one right answer, as far as that is known by the time the text is there. seed: for one more answer, with other chance numbers. due: the time at which it has to come to an end, wherever it is by then. hold: says when it has to wait for somebody else.
     Returns (text, bare result, whether it was cut short, how firmly the model held the result: None if that cannot be told, as with the label of a choice)."""
     said = [x for q, a in request.get("earlier") or () for x in ({"role": "user", "content": shown(q, 1200)}, {"role": "assistant", "content": shown(a, 1800)})]
     known = [k for k in (data(request), findings(found), taught(lessons)) if k]
     said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *([w] if (w := wrong(request)) else [])])})
-    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed, odds=True, due=due)
+    reply = model.say(said, None, OWN + think, 0.3 if seed is None else 0.6, stop, 420 if think else 240, think=think, seed=seed, odds=True, due=due, hold=hold)
     text, bare = result_of(reply)
     if bare is None and getattr(reply, "cut", False) and model.local and one() and not stop.is_set():
         text, bare = result_of(model.say(said, None, 80, 0.0, stop, begin=f"{text}{UP}", until=lambda said: bool(said.strip())))        # half a work-up says more than the first impression did
     if bare is None and one() and not stop.is_set():
         bare = asked_for(model, said, text, stop)
     return text or reply, bare, bool(getattr(reply, "cut", False)), 0.0 if bare == "" else None if not bare or choices(request["text"]) else M.firmness(getattr(reply, "pieces", ()), bare)
+
+
+def brings(text):
+    """Does a request bring along what settles it: a text of its own, or several numbers? Of 52 practice questions about facts none did, and all 26 about a given text."""
+    return len(text) > 1200 or len(re.findall(r"\d+(?:[.,]\d+)?", text)) >= 3
 
 
 def asked_for(model, said, text, stop):
@@ -650,26 +697,33 @@ def by_example(model, shown, turn, stop, aloud=False):
         tag("what the person says", shown["said"][:2000]) if shown.get("said") else "", *(tag("example", f"{tag('given', given)}\n{tag('result', out)}") for given, out in seen),
         *(tag("open case", given, number=i + 1) for i, (given, _) in enumerate(cases))) if x)}]
     if aloud:
-        said += [{"role": "assistant", "content": model.say(said, None, OWN, 0.5, stop, 240, seed=turn)}, {"role": "user", "content": EXAMPLES.split(". ", 1)[1]}]
+        said += [{"role": "assistant", "content": model.say(said, None, OPENLY, 0.5, stop, 240, seed=turn)}, {"role": "user", "content": EXAMPLES.split(". ", 1)[1]}]
     out = model.say(said, shape(rule={"type": "string", "maxLength": 900}, results={"type": "array", "items": {"type": "string", "maxLength": 3000}, "minItems": len(cases), "maxItems": len(cases)}), 1500, 0.2 if not turn else 0.7, stop, seed=turn)
     known = [(given, right, got.strip()) for (given, right), got in zip(cases, out["results"]) if right is not None]
     return {"rule": out["rule"], "result": next(got.strip() for (_, right), got in zip(cases, out["results"]) if right is None), "controls": known, "missed": [k for k in known if "".join(k[2].split()) != "".join(k[1].split()) and not (norm(k[2]) == norm(k[1]) and not any(c.isalpha() for c in k[1]))]}
 
 
 def write_program(model, request, meaning, what, turn, lessons, stop):
-    """A program, run and mended once or twice if it breaks."""
+    """A program, run and mended once or twice if it breaks. The reply begins and ends with it, so that no words go into what stands around it.
+
+    Of 22 programs that had come to something, none had more than eight remarks in any twenty lines. Whoever writes nothing else is thinking, and somebody else already does that, with more room for it."""
     data = "The variable `data` holds the data that came with it." if (request["need"] or {}).get("data") is not None else ""
     other = "" if not turn else "Someone else is solving this as well, to compare the results. Read the request anew and write your program as simply and directly as you can."
     said = talk(request, PROGRAM, taught(lessons), f"{data}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
     given, out = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}
     for attempt in range(3):
-        source = stitched(model, code_in(model.say(said, None, 1100 if not turn else 800, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt)), stop)
+        reply = model.say(said, None, LENGTHY, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt, begin=BEGUN, until=lambda text: "\n```\n" in text or strays(text if BEGUN in text else BEGUN + text, STRAY))
+        if strays(reply, STRAY):
+            return {"ok": False, "aloud": True, "program": code_in(reply), "attempts": attempt + 1, "error": "This has to be thought through before it can be calculated."}
+        source = stitched(model, code_in(reply), stop)
         out = P.run(source, given=given)
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
             out["value"] = out["value"] if out.get("value") is not None else out["out"].strip().split("\n")[-1]
-            return out
-        why = out.get("error") or "It ran, but the variable `answer` was not set."
+            if out["value"] not in ("", [], {}) or attempt == 2 and out["value"] != "":
+                return out
+        why = out.get("error") or ("It ran, but the variable `answer` was not set." if out.get("value") is None else "It ran, and nothing came out. Compare what the program takes each thing for with what the request says about it.")
+        out["value"] = None
         said += [{"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"That did not work: {why}\nReply with the whole corrected program."}]
     return out
 
@@ -682,7 +736,7 @@ def build(model, request, meaning, success, lessons, faults, stop, first=None):
     known = f"An earlier version had these faults:\n{tag('earlier answer', faults['answer'])}\n" + "\n".join(f"- {f}" for f in faults["faults"]) if faults else ""
     said, best = talk(request, BUILD, goal(meaning, success), taught(lessons), known), None
     for attempt in range(4):
-        text = first if first and stated and blocks(first) and not attempt else model.say(said, None, 2200, 0.1 if not attempt else 0.4, stop, 300, seed=attempt, begin="```python\n", until="\nTESTS" if stated else None)
+        text = first if first and stated and blocks(first) and not attempt else model.say(said, None, 2200, 0.1 if not attempt else 0.4, stop, 300, seed=attempt, begin=BEGUN, until="\nTESTS" if stated else None)
         parts = re.split(r"(?m)^[\s*#_]*TESTS?[\s*_:]*$", text, maxsplit=1)
         code, tried = code_in(parts[0]), "\n".join(blocks(parts[1])) if len(parts) > 1 else ""
         if not blocks(parts[0]) or P.vet(code) and "SyntaxError" in P.vet(code) and not stated:
@@ -770,7 +824,7 @@ def write_tests(model, request, success, stop):
     said, error = talk(request, TESTS, tag("success", "\n".join(f"- {c}" for c in success))), ""
     for attempt in range(2):
         source = without(code_in(model.say(said, None, 900, 0.1, stop, seed=attempt)), "request")
-        tried = P.run(source, "faults", [("A short text.",), ("",)], seconds=5, given={"request": request["text"]})
+        tried = P.run(COUNT + source, "faults", [("A short text.",), ("",)], seconds=5, given={"request": request["text"]})
         if tried["ok"] and all(ok and isinstance(v, list) for ok, v in tried["values"]):
             return {"program": source}
         error = tried.get("error") or str(tried["values"])[:300]
@@ -793,18 +847,35 @@ def prove(model, request, results, stop):
 
 def run_tests(source, text, request):
     """What such a program objects to. [] if nothing, None if it broke."""
-    out = P.run(source, "faults", [(text,)], seconds=5, given={"request": request["text"]})
+    out = P.run(COUNT + source, "faults", [(text,)], seconds=5, given={"request": request["text"]})
     ok, value = out["values"][0] if out["ok"] else (False, None)
     return [str(v)[:200] for v in value][:6] if ok and isinstance(value, list) else None
 
 
+def gauge(model, request, success, tests, answer, stop):
+    """What a test program objects to, and which of its objections do not hold. None if it broke.
+
+    The program is written by the same language model as the answer, and errs more often: of 13 objections to practice answers, ten were wrong. Most alarms for something rare are false, however good the test,
+    so nobody is treated for a screening result alone. Whoever reads both looks for himself first. That threw out at least nine of the ten, and kept the three that were right."""
+    raised, refuted = run_tests(tests, answer, request), (request.get("success") or {}).get("refuted") or []
+    if raised is None:
+        return None
+    if not (raised := [f for f in raised if f not in refuted]):
+        return {"faults": [], "refuted": []}
+    entry = shape(asked={"type": "string", "maxLength": 160}, has={"type": "string", "maxLength": 200}, broken={"type": "boolean"})
+    seen = model.say(talk(request, CONFIRM, tag("objections", "\n".join(f"{i}. {f}" for i, f in enumerate(raised, 1))), tag("answer", shown(answer, 8000)), findings([("counting", measured(answer, success))])),
+                     shape(objections={"type": "array", "items": entry, "minItems": len(raised), "maxItems": len(raised)}), 900, 0.1, stop)["objections"]
+    return {"faults": [f for f, x in zip(raised, seen) if x["broken"]], "refuted": [f for f, x in zip(raised, seen) if not x["broken"]]}
+
+
 def check(model, request, meaning, success, found, answer, stop):
-    """What somebody who did not write an answer finds wrong with it, point by point."""
-    point = shape(has={"type": "string", "maxLength": 120}, ok={"type": "boolean"})
+    """What somebody who did not write an answer finds wrong with it, point by point. Whoever finds a fault has to show where it is. Three times a reader had objected to a word that stood nowhere in the answer, and in the end EIC had put it there."""
+    point, fault = shape(has={"type": "string", "maxLength": 120}, ok={"type": "boolean"}), shape(where={"type": "string", "maxLength": 160}, wrong={"type": "string", "maxLength": 200})
     out = model.say(talk(request, CHECK, goal(meaning, success), findings(found), tag("answer", shown(answer, 8000))),
-                    shape(points={"type": "array", "items": point, "minItems": len(success), "maxItems": len(success)}, faults=LIST(4), missing=TEXT, answered={"type": "boolean"}), 900, 0.1, stop)
+                    shape(points={"type": "array", "items": point, "minItems": len(success), "maxItems": len(success)}, faults={"type": "array", "items": fault, "maxItems": 4}, missing=TEXT, answered={"type": "boolean"}), 900, 0.1, stop)
     failed = [f"{wish} The answer has here: {point['has']}" for wish, point in zip(success, out.pop("points")) if not point["ok"]]
-    return {**out, "faults": [*failed, *out["faults"]]}
+    plain = lambda text: " ".join(re.sub(r"[^\w\s]", "", text).casefold().split())
+    return {**out, "faults": [*failed, *(f"{f['wrong']} It says: {f['where']}" for f in out["faults"] if plain(f["where"]) and plain(f["where"]) in plain(answer))]}
 
 
 def reconsider(model, request, meaning, success, tried, ways, stop):

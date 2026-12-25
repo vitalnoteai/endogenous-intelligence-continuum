@@ -764,11 +764,21 @@ class Experience:
         if right and shown:                         # what took a program to find is tried with a program
             meaning = request["meaning"] or {}
             again = T.write_program(model, request, meaning, meaning.get("asks") or "what the request asks for", 0, [out["lesson"]], stop)
-            out["mended"] = bool(again.get("ok") and T.alike(T.brief(again["value"]), right, options))
+            out.update(mended=bool(again.get("ok") and T.alike(T.brief(again["value"]), right, options)), way=("program",))
         elif right:
             text, bare, *_ = T.by_itself(model, request, [out["lesson"]], stop)          # the same way as the next request of the kind will be answered
-            out["mended"] = bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text)))
+            out.update(mended=bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text))), way=("knowledge", "doubtful knowledge", "guesswork", "unfinished"))
         return out
+
+    def made_good(self, request, way):
+        """The cause of a mistake has been found, and the same way has now led to the right answer. So for this kind of work it speaks for that way and no longer against it."""
+        records, work = self.state.memo("records") or {}, (request["meaning"] or {}).get("work") or ""
+        gone = [line["ground"] for line in (request["basis"] or {}).get("lines") or () if line["ground"] in way]
+        held = records.setdefault(work, {})
+        for ground in gone[:1] or way[:1]:
+            right, n = held.get(ground, (0, 0))
+            held[ground] = (min(n, right + 1), n) if gone and n else (right + 1, n + 1)
+        self.state.memo("records", records)
 
     def slipped(self, request, n):
         """The calculation is known from other cases of this kind and does not fit this one. Then one value may have been read wrongly, and a program finds out which."""
@@ -817,6 +827,8 @@ class Experience:
             if out.get("tool"):
                 self.discovered(n, out["tool"], found, shown["formula"])
                 self.settles(n, shown["formula"])
+        if mended and out.get("way"):
+            self.made_good(self.state.get("request", n["request"]), out["way"])
         self.state.set("insight", n["id"], text=out["lesson"], status="qualified" if mended else "unproved" if mended is None else "to think over" if again else "set aside", body=body)
         return bool(mended)
 

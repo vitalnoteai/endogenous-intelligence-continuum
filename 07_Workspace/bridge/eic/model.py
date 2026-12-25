@@ -9,7 +9,8 @@ import os
 import re
 from math import exp
 from threading import BoundedSemaphore, Event, Lock
-from time import monotonic, time
+from time import monotonic, sleep, time
+from weakref import WeakKeyDictionary
 
 import httpx
 
@@ -73,8 +74,8 @@ def firmness(pieces, words):
 
 class Said(str):
     """A reply, whether it was cut off because it had grown to the length that was allowed, and whether that was because it did not come to the point. pieces: its word parts, each with the logarithm of its chance, where that was asked for."""
-    cut = aimless = False
-    pieces = ()
+    cut = aimless = held = False                    # held: it is not over, but waits for somebody else to finish
+    pieces, parts = (), 0
 
 
 class Model:
@@ -82,20 +83,23 @@ class Model:
         self.url, self.name, self.key, self.slots = url.rstrip("/"), name, key, max(1, slots)
         self.local = bool(re.match(r"https?://(127\.0\.0\.1|localhost|\[::1\])[:/]", self.url + "/"))
         self.room, self.lock = BoundedSemaphore(self.slots), Lock()
+        self.speaking = set()                       # what each reply that is being written now can be stopped with
+        self.begun = WeakKeyDictionary()            # and when its first word came
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=SILENCE), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None, hold=None):
         """One reply. seconds: how long it may be silent once it has begun to speak. How long it may speak follows from most and from the person, who waits only so long, because a slow machine is no fault of the reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers. until: the reply ends with these words. soon: (words, letters), the reply is broken off if these words have not come within so many letters.
 
         begin: the words with which a reply starts. The model gets them as if it had written them already, so it goes on from there and does not begin with its thoughts.
         due: the time (as in time.time()) from which on what has been said by then has to do.
+        hold: says whether somebody else needs the machine more. The reply then waits where it is, and goes on from there afterwards. Two replies at once are each written half as fast.
         until: the words with which a reply is over, or a function that says so of what has been written so far whenever a fence of a program is among the last of it.
         odds: fields of the shape. How likely the model itself held what it wrote there, from 0 to 1, comes back as {field: chance} in the field "odds", None if the server does not say. True for a text: every word part comes back with its chance."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         body = {"messages": messages, "max_tokens": most, "temperature": heat, "stream": True, "stream_options": {"include_usage": True}}
-        begin = begin if self.local and not think else ""
+        begin, stop = begin if self.local and not think else "", stop or Event()
         if begin:
             body["messages"] = [*messages, {"role": "assistant", "content": begin}]
         if self.name:
@@ -112,12 +116,28 @@ class Model:
             body.update(logprobs=True, top_logprobs=1)
         pieces = []
         try:
-            text = self._stream(body, stop or Event(), seconds, pieces, soon, until, due)
+            text = self._stream(body, stop, seconds, pieces, soon, until, due, hold if self.local and not think and not shape else None)
+            while text.held:
+                while hold() and not stop.is_set() and not (due and time() >= due):
+                    sleep(0.1)
+                if stop.is_set():
+                    raise Cut("no longer needed")
+                body["max_tokens"] -= text.parts
+                text.held, text.cut = False, body["max_tokens"] < 1 or bool(due and time() >= due)
+                if text.cut:
+                    break
+                body["messages"] = [*messages, {"role": "assistant", "content": begin + text}]
+                try:
+                    more = self._stream(body, stop, seconds, pieces, soon, until, due, hold)
+                except Empty:                   # it was at its end already
+                    break
+                text, said = Said(text + more), more
+                text.cut, text.aimless, text.held, text.parts = said.cut, said.aimless, said.held, said.parts
         except Empty:                       # it has thought and then said nothing: it is asked once more, and answers at once
             if not think or not self.local:
                 raise
             body["chat_template_kwargs"] = {"enable_thinking": False}
-            text = self._stream(body, stop or Event(), seconds, pieces, soon, until, due)
+            text = self._stream(body, stop, seconds, pieces, soon, until, due)
         if shape:
             reply = loads(text)
         else:
@@ -125,11 +145,12 @@ class Model:
             reply.cut, reply.aimless, reply.pieces = text.cut, text.aimless, pieces if odds else ()
         return {**reply, "odds": {field: held(pieces, field) for field in odds}} if odds and shape else reply
 
-    def _stream(self, body, stop, seconds, pieces, soon=None, until=None, due=None):
+    def _stream(self, body, stop, seconds, pieces, soon=None, until=None, due=None, hold=None):
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
         began, parts, usage, why, last = monotonic(), [], {}, None, None
+        self.speaking.add(stop)
         try:
             with self.http.stream("POST", f"{self.url}/chat/completions", json=body) as reply:
                 if reply.status_code != 200:
@@ -144,6 +165,9 @@ class Model:
                         break
                     if due and time() >= due and any(parts) and why is None:
                         why = "length"
+                        break
+                    if hold and any(parts) and why is None and hold():
+                        why = "held"
                         break
                     if soon and len(said := "".join(parts)) > soon[1] and why is None:
                         if soon[0] not in said:
@@ -160,6 +184,7 @@ class Model:
                         why = choice.get("finish_reason") or why
                         parts.append((choice.get("delta") or {}).get("content") or "")
                         last = monotonic()
+                        self.begun.setdefault(stop, last)
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
                     if until and ("\n" in parts[-1] and until("".join(parts)) if callable(until) else until in "".join(parts[-40:])):         # looked for here and not by the server, which would also find it in what the model writes down for itself while it thinks
                         why = "stop"
@@ -167,6 +192,7 @@ class Model:
         except (httpx.HTTPError, json.JSONDecodeError) as error:
             raise Silent(f"The model could not be reached: {type(error).__name__}") from None
         finally:
+            self.speaking.discard(stop)
             self.room.release()
             with self.lock:
                 self.spent["calls"] += 1
@@ -174,8 +200,8 @@ class Model:
                 self.spent["written"] += usage.get("completion_tokens") or len(parts)       # whoever breaks off gets no account of it, and there is about one word part in each message
                 self.spent["seconds"] += monotonic() - began
         text = Said("".join(parts).split(until)[0] if until and not callable(until) else "".join(parts))
-        text.cut, text.aimless = why in ("length", "aimless"), why == "aimless"
-        if not text.strip():
+        text.cut, text.aimless, text.held, text.parts = why in ("length", "aimless"), why == "aimless", why == "held", usage.get("completion_tokens") or len(parts)
+        if not text.strip() and not text.held:
             raise Empty("The model gave an empty reply.")
         return text
 

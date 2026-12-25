@@ -326,7 +326,10 @@ class Asking(Session):
         self.assertEqual((vague["status"], vague["gap"]), ("waiting", ["knowledge"]))
         self.assertIn("'some'", vague["question"])
         text, right = dose(self.rng, rule)
-        plain = self.mind.ask(text, wait=30)
+        plain, until = self.mind.ask(text, wait=30), time.monotonic() + 30
+        while "worked out again" in (plain["note"] or "") and time.monotonic() < until:          # a shorter rule was found just then, and takes the place of the first one
+            time.sleep(0.2)
+            plain = self.mind.view(plain["id"])
         self.assertEqual((plain["answer"], plain["verified"], plain["note"]), (right, True, None))
         self.mind.state.set("capability", self.mind.state.find("capability", "status='qualified'")[0]["id"], right=500)
         text, right = dose(self.rng, rule)                          # five hundred right answers to ordinary requests

@@ -34,6 +34,10 @@ CALLED = "The request asks for functions. When `measure()` runs, they are there 
 UNREAD = """It was tried out on {on}, and it stopped: {error}
 Find the cause in your program, and reply with the whole corrected program in one ```python block."""
 
+USELESS = """One measure has been proposed already and put right once, and it still does not work: {what}
+It was tried out on a plain guess, and it stopped: {error}
+So this way of measuring leads nowhere. Take something else that the data demand, or reply with NONE."""
+
 BLIND = """It was tried out on a finished version of the work, where it gives {reading:.4g}{base}. Then the results were spoiled on purpose, one file after the other, and it should have given clearly more:
 {rows}
 So it does not see whether the results are right. Find out why, and reply with a better measure: one line that says what is measured, and then the whole program in one ```python block. If these data hold nothing that could be measured by, reply with NONE."""
@@ -308,7 +312,8 @@ def understood(model, said, stop):
 
 def proposed(model, asked, room, stop, functions=False, words=2600, think=1000, seconds=1200):
     """An instrument, before there is anything to measure, and what it gives for a plain guess: {"source", "what", "base"} or {"none": why}.
-    asked: the dialogue that ends with the task to propose one. room: gives an empty room that holds nothing but data/."""
+    asked: the dialogue that ends with the task to propose one. room: gives an empty room that holds nothing but data/.
+    If the same is wrong again after it was put right, somebody else is asked for another measure. Whoever has given a drug twice without any effect does not give it a third time."""
     talk, why, was = list(asked), "", ""
     for turn in range(MEND + 1):
         said = model.say(talk, None, words, 0.2 + 0.2 * (turn > 1), stop, seconds, think=think if not turn else 400)
@@ -319,10 +324,13 @@ def proposed(model, asked, room, stop, functions=False, words=2600, think=1000, 
         held["base"], error = baseline(room(), held["source"], functions)
         if error is None:
             return held
-        why = error
-        if stop.is_set():
+        if stop.is_set() or error == why and len(talk) == 1 + len(asked):
             break
-        talk += [{"role": "assistant", "content": str(said)}, {"role": "user", "content": UNREAD.format(on=PLAIN, error=error)}]
+        if error == why:
+            talk, was = [*asked, {"role": "user", "content": USELESS.format(what=was, error=error)}], ""
+        else:
+            talk += [{"role": "assistant", "content": str(said)}, {"role": "user", "content": UNREAD.format(on=PLAIN, error=error)}]
+        why = error
     return {"none": f"The measure that was tried does not work: {why}."}
 
 
