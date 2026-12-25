@@ -143,12 +143,16 @@ It gets the proposal as text and reads it generously: brackets, quotes, spaces, 
 The variable `request` holds the full text of the request. At most 40 lines. Available: the standard library for computing, numpy, scipy, sympy. Reply with the function only, in one ```python block.
 """
 
+OPINION = ("It only holds the proposal against a result that you typed in yourself. That says once more what you think, and tests nothing. Go through what the request demands, and let the function simulate, "
+           "insert or count from that. If a program cannot tell without knowing the right result, let it return None.")
+
 CHECK = """Your part: check the <answer>, which somebody else wrote. Be strict about what matters and do not object to matters of taste.
 A <finding> was calculated or looked up and is right. Reply in JSON:
 points: one entry for every point under <success>, in their order. has: what the answer has there, quoted or counted, in at most ten words, or "nothing". ok: true if that does what the point says, word for word where it asks for exact words
 faults: every statement of the answer that is wrong, contradicts a finding or could hurt someone. [] if there is none. where: its words, copied letter by letter from the <answer>. wrong: what is wrong with it, in one short sentence
 missing: what would have to be found out to mend it, or ""
 answered: true if the person gets what they asked for
+declined: true if the answer says that whoever wrote it does not know, or cannot tell, what was asked
 """
 
 AGAIN = """Your part: the ways tried so far did not lead to a good answer. Name what is missing and propose one or two other ways. Do not repeat a way that failed. A fact that is not known cannot be thought up: look it up in other words, or work it out from facts that can be looked up. Reply in JSON:
@@ -1191,7 +1195,11 @@ def prove(model, request, results, stop):
             got = [v if v in (True, False) else None for _, v in tried["values"][:-1]]
             bare, full = got[:len(results)], got[len(results):]
             if not any(v is False for v in full) or any(v is True for v in full):
-                return {"program": source, "holds": [v if n is None or full[n] is None else full[n] for v, n in zip(bare, names)]}
+                holds = [v if n is None or full[n] is None else full[n] for v, n in zip(bare, names)]
+                judged = [x for r, v, n in zip(results, holds, names) if v is not None for x in ([r] if n is None else [r, *list(worded.items())[n]])]
+                if not P.believes(source, judged):
+                    return {"program": source, "holds": holds}
+                tried = {"ok": False, "error": OPINION, "values": []}          # it has a view of the result, and no measure for it
         broke = "; ".join(str(v)[:150] for ok, v in tried.get("values") or () if not ok)
         error = tried.get("error") or (f"It fails: {broke}" if broke else "It accepts an empty result." if tried["values"][-1][1] is True else
                                        "It turns down every choice that the request offers, and one of them is right. It gets a choice with its label and its words, such as: " + spelled[0][:120])
@@ -1226,7 +1234,7 @@ def check(model, request, meaning, success, found, answer, stop):
     """What somebody who did not write an answer finds wrong with it, point by point. Whoever finds a fault has to show where it is. Three times a reader had objected to a word that stood nowhere in the answer, and in the end EIC had put it there."""
     point, fault = shape(has={"type": "string", "maxLength": 120}, ok={"type": "boolean"}), shape(where={"type": "string", "maxLength": 160}, wrong={"type": "string", "maxLength": 200})
     out = model.say(talk(request, CHECK, goal(meaning, success), findings(found), tag("answer", shown(answer, 8000))),
-                    shape(points={"type": "array", "items": point, "minItems": len(success), "maxItems": len(success)}, faults={"type": "array", "items": fault, "maxItems": 4}, missing=TEXT, answered={"type": "boolean"}), 900, 0.1, stop)
+                    shape(points={"type": "array", "items": point, "minItems": len(success), "maxItems": len(success)}, faults={"type": "array", "items": fault, "maxItems": 4}, missing=TEXT, answered={"type": "boolean"}, declined={"type": "boolean"}), 900, 0.1, stop)
     failed = [f"{wish} The answer has here: {point['has']}" for wish, point in zip(success, out.pop("points")) if not point["ok"]]
     plain = lambda text: " ".join(re.sub(r"[^\w\s]", "", text).casefold().split())
     return {**out, "faults": [*failed, *(f"{f['wrong']} It says: {f['where']}" for f in out["faults"] if plain(f["where"]) and plain(f["where"]) in plain(answer))]}

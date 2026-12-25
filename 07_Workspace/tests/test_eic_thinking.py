@@ -781,6 +781,18 @@ def holds(result):
         view = self.ask(asked.replace("pump alarm", "bed alarm"), wait=3, within=300)
         self.assertEqual({s["status"] for s in self.trail(view, "prove")}, {"nothing"})             # and if it comes back the same, it says nothing against any of them
 
+    def test_a_test_that_only_holds_a_typed_result_is_told_so_and_is_no_test(self):
+        """Asked for a version number, the model typed its figure into a test and the test let the figure through. It went out as tested, at 80 in 100, and was wrong: one opinion had been counted as a finding and its test."""
+        typed = "```python\ndef holds(result):\n    text = result.strip().lower()\n    if '3, 7' in text:\n        return True\n    return False\n```"
+        worked = "```python\ndef holds(result):\n    numbers = [int(n) for n in result.split(',')] if result.strip() else []\n    return len(numbers) == 2 and sum(numbers) == 10 and numbers[0] * numbers[1] == 21\n```"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the two numbers"}]), answer="4, 6\nRESULT: 4, 6", program=["```python\nanswer = f'{3}, {5 + 2}'\n```", "```python\nanswer = 0 / 0\n```"], prove=typed, opinion="RESULT: unknown")
+        view = self.ask("Which two numbers have the sum 10 and the product 21?")
+        self.assertNotIn("tested", view["basis"]["ground"])
+        self.assertEqual((self.voice.count("prove"), [s["status"] for s in self.trail(view, "prove")]), (2, ["nothing"]))
+        self.assertIn("typed in yourself", next(told for part, told, _ in reversed(self.voice.heard) if part == "prove"))
+        self.speak(program=["```python\nanswer = f'{3}, {5 + 2}'\n```", "```python\nanswer = 0 / 0\n```"], prove=[typed, worked])           # told so, it goes through what the request demands, and that is a test
+        self.assertIn("tested", self.ask("Which two numbers have the sum 10 and the product 21 here?")["basis"]["ground"])
+
     def test_a_test_that_accepts_nothing_as_an_answer_is_not_believed(self):
         self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 2 + 3\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
         view = self.ask("How many are there?")
@@ -1810,6 +1822,20 @@ class Checking(Talk):
                    read={"found": True, "finding": "The crater was called e5 in the scientific literature.", "source": 1, "answer": "e5", "search": ""}, tests="```python\ndef faults(text):\n    return ['It should be in capital letters.']\n```")
         view = self.ask("What was the crater Vonnegut called before? Answer in one short sentence.")
         self.assertEqual((view["answer"], [s["status"] for s in self.trail(view, "measure")], self.voice.count("confirm")), ("It was called e5.", ["passed"], 1))
+
+    def test_an_answer_that_says_it_does_not_know_is_not_written_again_until_it_says_something(self):
+        """The model had said that it did not have enough to go on. The check failed that for having nothing where the answer belongs, the same model was asked again, and what it then made up went out at 85 in 100."""
+        honest, made_up = "I do not have enough to go on to say when that is acceptable.", "It is acceptable as a stopgap."
+        empty = {"points": [{"has": "nothing", "ok": False}], "faults": [], "missing": "the team's own rule", "answered": False}
+        self.speak(understand=meant(kind="text"), answer=lambda told: f"{made_up}\nRESULT: none" if "does not do what I asked" in told else f"{honest}\nRESULT: none", check=lambda told: {**empty, "declined": True} if made_up not in told else FINE)
+        view = self.ask("When is it acceptable to share state between two tests?")
+        self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("answer"), [(s["status"], s.get("declined")) for s in self.trail(view, "check")]), (honest, "nothing", 1, [("failed", True)]))
+        self.assertLessEqual(view["confidence"], 0.1)
+        self.speak(check=lambda told: empty if made_up not in told else FINE)           # a draft that only lacks a point is written again, as before
+        self.assertEqual(self.ask("When is it acceptable to share state between three tests?")["answer"], made_up)
+        self.speak(answer=f"{made_up}\nRESULT: none", check={**FINE, "declined": True})           # what a reader takes for declining goes out as it stands, and at no more than one in ten
+        self.assertEqual((view := self.ask("When is it acceptable to share state between four tests?"))["answer"], made_up)
+        self.assertLessEqual(view["confidence"], 0.1)
 
     def test_whoever_finds_a_fault_shows_where_it_is(self):
         """A reader had objected three times to a word that stood nowhere in the answer, and at the end EIC had put it there."""

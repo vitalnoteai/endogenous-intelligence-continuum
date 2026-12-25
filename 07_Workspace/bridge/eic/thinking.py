@@ -761,7 +761,8 @@ class Thinking:
         elif last and last["id"] not in checks:
             found, tests = self.found(trail)[0], (r["success"] or {}).get("tests")
             yield self.work("check", r, lambda stop: self.examine(model, r, meaning, success, found, tests, last, stop), lambda out: self.checked(rid, last, out))
-        elif last and (checks[last["id"]]["status"] == "passed" or self.experience.sound(checks[last["id"]]["body"]["by"], False) >= FAIR):      # a check that has mostly cried wolf holds nothing up
+        elif last and (checks[last["id"]]["body"].get("declined") or checks[last["id"]]["status"] == "passed" or self.experience.sound(checks[last["id"]]["body"]["by"], False) >= FAIR):
+            # A check that has mostly cried wolf holds nothing up. And whoever has said that they do not know is not asked again with nothing new in hand: they could only make something up
             yield self.work("deliver", r, None, lambda _: self.deliver(rid, last, [], []), 0.05, worth=3.0, chance=0.99)
         elif last is None or len(failed) < 2 + turn:
             if coding and not any(d["body"].get("untried") for d in fit):
@@ -1206,11 +1207,17 @@ class Thinking:
             self.state.amend("request", rid, "success", refuted=[*((self.mind._request(rid)["success"] or {}).get("refuted") or []), *objections])
 
     def checked(self, rid, draft, out):
-        """A draft passes if every point is met and the person gets what they asked for."""
+        """A draft passes if every point is met and the person gets what they asked for. declined: whoever wrote it says that they do not know, and names no result.
+
+        An audit that finds the diagnosis field empty has found that the diagnosis is not known. It sends the chart for a finding, or lets the field say so, and does not send it back until somebody has written
+        one in. Asked when a stopgap in a test suite is acceptable, the model said that it did not have enough to go on. The check failed that for having nothing where the answer belongs, the same model was told
+        to write it again, and what it then made up went out at 85 in 100, wrong, where the model asked alone had declined."""
         faults = [f for f in out["faults"] if f.strip()]
         passed = not faults and out["answered"]
+        declined = bool(out.get("declined")) and not draft["body"].get("bare")
         self.refute(rid, out.get("refuted"))
-        self.note(rid, "check", None, status="passed" if passed else "failed", body={"of": draft["id"], "faults": faults or ([] if passed else ["It does not give the person what they asked for."]), "missing": out["missing"], "by": out.get("by", "reading it against each point")})
+        self.note(rid, "check", None, status="passed" if passed else "failed", body={"of": draft["id"], "faults": faults or ([] if passed else ["It does not give the person what they asked for."]), "missing": out["missing"], "by": out.get("by", "reading it against each point"),
+                                                                                    **({"declined": True} if declined else {})})
         return True
 
     def deliver(self, rid, draft, rivals, left):
@@ -1221,6 +1228,7 @@ class Thinking:
             if request["status"] not in ("open", "waiting"):
                 return False
             meaning, need, best = request["meaning"] or {}, request["need"] or {}, rivals[0] if rivals else None
+            check = next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == draft["id"]), None)
             if best:
                 verdicts = {f["id"]: f["body"]["verdicts"] for f in trail if f["way"] == "prove"}
                 holds = lambda line: line["id"] not in verdicts or any(v and T.alike(x, line["result"], T.choices(request["text"])) for x, v in verdicts[line["id"]])
@@ -1231,11 +1239,10 @@ class Thinking:
                 method = f"{listed(NAMED[g] for g in grounds)} {'came to the same result' if len(grounds) > 1 else 'gave this result, and nothing else confirms it'}."
                 method = method[0].upper() + method[1:] + "".join(f" {(said := NAMED[c['lines'][0]['ground']])[0].upper()}{said[1:]} said otherwise: {T.brief(c['result'], 80)}." for c in rivals[1:3])
                 self.note(rid, "check", None, status="passed" if best["sure"] >= SURE else "failed", body={"of": draft["id"], "faults": left, "missing": "", "by": method})
-            elif meaning.get("one") or draft["body"].get("bare") == "":
+            elif meaning.get("one") or draft["body"].get("bare") == "" or check and check["body"].get("declined"):
                 grounds, pattern, sure, method = [], "nothing", 0.1, "No way that EIC tried led to a result."
             else:
                 grounds = [draft["body"]["ground"]]
-                check = next((f for f in reversed(trail) if f["way"] == "check" and f["body"]["of"] == draft["id"]), None)
                 checked = {"by": check["body"]["by"], "passed": check["status"] == "passed"} if check else None
                 pattern, sure = grounds[0], round(self.learned(grounds[0], meaning.get("work")), 3)
                 if checked and grounds[0] != "tried out":
@@ -1298,6 +1305,6 @@ class Thinking:
             line = {"how": f["way"], "what": f["what"], "status": f["status"], "result": body.get("bare") or (T.brief(f["answer"], 600) if f["answer"] is not None and f["way"] not in ("draft", "opinion") else None)}
             if f["way"] == "version" and body.get("reading") is not None:
                 line["result"] = f"The measure reads {body['reading']:.3g}. 0 would be perfect, and 1 is what a plain guess gets."
-            line.update({k: body[k] for k in ("program", "error", "quotes", "sources", "searched", "faults", "by", "type") if body.get(k)})
+            line.update({k: body[k] for k in ("program", "error", "quotes", "sources", "searched", "faults", "by", "type", "declined") if body.get(k)})
             out.append({k: v for k, v in line.items() if v is not None})
         return out

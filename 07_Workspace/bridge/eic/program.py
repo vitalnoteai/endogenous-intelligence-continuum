@@ -262,10 +262,62 @@ def states(source):
             said += [fixed(n.value)] if "answer" in named(n) else []
             known = known | named(n) if fixed(n.value) else known - named(n)
     places = sum(isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.For, ast.NamedExpr)) and "answer" in named(n) for n in ast.walk(tree))
+
+    def always(lines):
+        """Does every way through these lines set the answer?"""
+        return any(isinstance(n, (ast.Assign, ast.AnnAssign)) and "answer" in named(n) or isinstance(n, ast.If) and always(n.body) and always(n.orelse) or isinstance(n, ast.With) and always(n.body) or
+                   isinstance(n, ast.Try) and (always(n.finalbody) or always(n.body + n.orelse) and all(always(h.body) for h in n.handlers)) for n in lines)
     if places:
-        return len(said) == places and said[-1]     # one that stands under a condition was chosen by the program
+        # One that stands under a condition was chosen by the program, unless every branch holds the same. A program tried whether a call worked, and set answer = "3.11" if it did and answer = "3.11" if it did not:
+        # the run had chosen nothing, and the figure, which was wrong, went on as the finding of a program.
+        values = [n.value for n in ast.walk(tree) if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None and "answer" in named(n)]
+        return bool(len(said) == places and said[-1] or len(values) == places and all(map(fixed, values)) and len({ast.dump(v) for v in values}) == 1 and always(tree.body))
     shown = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "print"]
     return bool(shown) and all(any(isinstance(b, ast.Expr) and b.value is n for b in tree.body) and all(map(fixed, n.args)) for n in shown)
+
+
+RESHAPING = frozenset("lower upper strip lstrip rstrip casefold title capitalize split splitlines join replace format items keys values startswith endswith compile escape str int float bool list tuple set frozenset dict len repr isinstance enumerate".split())
+GIVEN = frozenset({"request", "table", "data"})
+
+
+def believes(source, passed):
+    """Does a test only hold a proposal against a result that its writer typed into it? Then what it says is the writer's opinion once more, and no test of it. passed: the proposals that it let through.
+
+    A second nurse who reads the first one's figure back has checked no dose: there was one calculation, and it was counted as two. Of thirteen tests that had let a result through, five did nothing else. One held
+    `if '3.11' in norm: return True` under the remark that this was a known fact. It was not, and the answer went out as tested, at 80 in 100.
+    A test that works anything out apart from the proposal itself, such as what the request's figures come to or how its exchanges end, or that reads the request, has a measure of its own and is none of these."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return False
+    test = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "holds" and n.args.args), None)
+    if test is None:
+        return False
+    its, before = {test.args.args[0].arg}, None                  # the names of the proposal, and of whatever was made of it
+    of_it = lambda n: any(isinstance(x, ast.Name) and x.id in its for x in ast.walk(n))
+    while its != before:
+        before = set(its)
+        for n in ast.walk(tree):
+            made = n.value if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.NamedExpr)) else n.iter if isinstance(n, (ast.For, ast.comprehension)) else None
+            if made is not None and of_it(made):
+                its |= {x.id for t in (n.targets if isinstance(n, ast.Assign) else [n.target]) for x in ast.walk(t) if isinstance(x, ast.Name)}
+
+    def works(n):
+        """Is something worked out here, and not only the proposal read, reshaped and compared?"""
+        if isinstance(n, ast.Name):
+            return n.id in GIVEN
+        if isinstance(n, (ast.BinOp, ast.AugAssign)):
+            return not (isinstance(n.op, ast.Add) and of_it(n))            # putting a space around the proposal is no arithmetic
+        if of_it(n):
+            return False
+        if isinstance(n, ast.Call):
+            return (n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")) not in RESHAPING
+        return isinstance(n, (ast.Subscript, ast.Attribute)) and isinstance(n.ctx, (ast.Store, ast.Del))          # what is moved about in a table of the request's things is worked out as well
+    if any(works(n) for n in ast.walk(tree)):
+        return False
+    plain = lambda text: " ".join(str(text).replace("\\b", " ").replace("\\", "").lower().split())
+    typed = [plain(n.value) for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, (str, int, float)) and not isinstance(n.value, bool)]
+    return any(plain(p) and re.search(rf"(?<![^\W_]){re.escape(plain(p))}(?![^\W_])", text) for p in passed for text in typed)
 
 
 def vet(source, files=False):

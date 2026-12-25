@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bridge.eic.program import run, states, vet
+from bridge.eic.program import believes, run, states, vet
 
 
 class Computing(unittest.TestCase):
@@ -38,6 +38,35 @@ class Computing(unittest.TestCase):
         for source in ("answer = 5 + 7", "words = ['b', 'a']\nanswer = sorted(words)", "sides = 4\nif sides == 4:\n    answer = 'D'\nelse:\n    answer = 'G'", "answer = 0\nfor k in range(9):\n    answer += k", "print(max(3, 4))",
                        "answer = {'A': 1, 'B': 2}['A']", "from datetime import date\nanswer = date(1997, 7, 27).strftime('%m/%d/%Y')", "best = 'x'\nbest = max('a', 'b')\nanswer = best", "answer = (", "print()\nfor k in range(3):\n    print('la')"):
             self.assertFalse(states(source), source)
+
+    def test_a_program_whose_every_branch_holds_the_same_result_states_it(self):
+        """A program tried whether a call worked, and set the same figure whether it did or not. The run had chosen nothing, and the figure counted as the finding of a program."""
+        same = 'import copy, re\ndef tried():\n    copy.deepcopy(re.match("a", "a"))\ntry:\n    tried()\n    answer = "3.11"\nexcept TypeError:\n    answer = "3.11"\nprint(answer)'
+        for source in (same, "x = 3 * 4\nif x > 10:\n    answer = 'B'\nelse:\n    answer = 'B'", "held = 'kite'\ntry:\n    answer = held\nfinally:\n    answer = held", "from decimal import localcontext\nwith localcontext():\n    answer = 7"):
+            self.assertTrue(states(source), source)
+        for source in (same.replace('answer = "3.11"\nprint', 'answer = "3.7"\nprint'), "x = 3 * 4\nif x > 10:\n    answer = 'B'", "x = 3 * 4\nif x > 10:\n    answer = 'B'\nelif x > 5:\n    answer = 'B'",
+                       "try:\n    answer = 1 // 0\nexcept ZeroDivisionError:\n    answer = 0", "for k in range(3):\n    if k == 2:\n        answer = 'B'", "x = 12\ntry:\n    answer = x\nexcept Exception:\n    answer = x * 1"):
+            self.assertFalse(states(source), source)
+
+    def test_a_test_that_only_holds_a_typed_result_is_told_from_one_that_works_it_out(self):
+        """Five of thirteen tests that had let a result through held nothing but the result itself, typed in by whoever wrote them. Each is here in the form it had."""
+        typed = [("def holds(result):\n    import re as _re\n    text = result.strip() if isinstance(result, str) else str(result)\n    norm = _re.sub(r'\\s+', ' ', text).strip().lower()\n    for prefix in ['python', '3.11']:\n        pass\n"
+                  "    if '3.11' in norm:\n        return True\n    return False", ["3.11"]),
+                 ("def holds(result):\n    if result is None:\n        return None\n    text = str(result).lower()\n    if 'valid' in text:\n        return True\n    if 'invalid' in text:\n        return False\n    return None", ["invalid"]),
+                 ("def holds(result):\n    text = str(result).lower()\n    accepted = ['h', '25 cm', '0.25 m']\n    for a in accepted:\n        if a in text:\n            return True\n    return False", ["D", "H"]),
+                 ("def holds(result):\n    # 3/4 * 364 = 273\n    text = str(result).lower()\n    if '273' in text and 'yard' in text:\n        return True\n    num = ''.join(ch for ch in str(result) if ch.isdigit())\n    return num == '273'", ["273", "They used 273 yards"]),
+                 ("import re\ndef holds(result):\n    return bool(re.search(r'\\b3\\.7\\b', ' ' + result + ' '))", ["3.7"])]
+        for source, passed in typed:
+            self.assertTrue(believes(source, passed), source)
+        swaps = ("def holds(result):\n    books = {'Alice': 'Lolita', 'Bob': 'Ulysses'}\n    books['Alice'], books['Bob'] = books['Bob'], books['Alice']\n    last = books['Alice']\n    for key, value in {'lolita': 'Lolita', 'ulysses': 'Ulysses'}.items():\n"
+                 "        if key in str(result).lower():\n            return last == value\n    return None", ["Ulysses"])
+        counted = ("def holds(result):\n    import math\n    p = sum(math.comb(50, k) * 0.01 ** k * 0.99 ** (50 - k) for k in range(4))\n    options = {'A': 0.8756, 'B': 0.9984}\n    right = [o for o, v in options.items() if abs(v - round(p, 4)) < 1e-9]\n"
+                   "    return result.strip().upper() in right", ["B", "0.9984"])
+        ordered = ("def holds(result):\n    words = ['pro', 'have', 'metal']\n    return result.split() == sorted(words)", ["have metal pro"])
+        read = ("def holds(result):\n    return result.strip() in request.split(': ')[1]", ["metal"])
+        demanded = ("def holds(result):\n    numbers = [int(n) for n in result.split(',')] if result.strip() else []\n    return len(numbers) == 2 and sum(numbers) == 10 and numbers[0] * numbers[1] == 21", ["3, 7"])
+        for source, passed in (swaps, counted, ordered, read, demanded, (typed[0][0], ["3.7"]), (typed[0][0], []), ("def holds(result):\n    return (", ["("]), ("def check(result):\n    return result == '4'", ["4"])):
+            self.assertFalse(believes(source, passed), source)
 
     def test_a_value_written_as_text_can_be_read(self):
         self.assertEqual(run("import ast\nanswer = ast.literal_eval('[3, (1, 2)]')[0]")["value"], 3)

@@ -44,18 +44,18 @@ The index, version 5.1.1, has four categories of equal weight and nine tests. Wh
 
 | Category | Test, share of the index | Open material | Standing |
 | --- | --- | --- | --- |
-| General | AA-Omniscience, 15% | 300 public questions beside the 3,000 of the test itself | a chance sample of 60 is drawn. The model alone declines to answer 59 of them. EIC not yet measured on current code |
+| General | AA-Omniscience, 15% | 300 public questions beside the 3,000 of the test itself | a chance sample of 60 is drawn and 240 stay unread. On the first 32, without look-ups: EIC 5.15 of 15, the model alone 5.29. Level with the model, so not met |
 | General | HLE-Diamond, 10% | behind a sign-in | not run |
-| Knowledge work | GDP.pdf, 5% | two sample tasks | laid out as requests, not yet run |
+| Knowledge work | GDP.pdf, 5% | two sample tasks | run once. EIC passed neither: it did not use the document that came with the request. Being mended |
 | Knowledge work | AA-Briefcase 15%, AutomationBench-AA 5% | private, or out of reach | cannot be run here |
 | Coding | Terminal-Bench, 10% | public repository | needs the owner's leave to attach the repository |
 | Coding | FrontierCode-AA, 15% | private | cannot be run here |
 | Science | Terminal-Bench-Science, 15% | public repository | needs the owner's leave to attach the repository |
 | Science | FrontierPhysics, 10% | private | cannot be run here |
 
-The knowledge test says in its own instruction that no answer is better than a wrong one, and it counts a wrong answer against whoever gave it. In an early try EIC handed over "Approximately 30-50%" at a certainty of 2 in 10, where 4 to 15 per cent was right. Since `e79ca01` EIC says that it does not know, and names no guess, wherever a person asks for that and its result is likelier wrong than right by its own account. The first runs under that rule are under way as this is written.
+The knowledge test says in its own instruction that no answer is better than a wrong one, and it counts a wrong answer against whoever gave it. In an early try EIC handed over "Approximately 30-50%" at a certainty of 2 in 10, where 4 to 15 per cent was right. Since `e79ca01` EIC says that it does not know, and names no guess, wherever a person asks for that and its result is likelier wrong than right by its own account. On the first 32 questions of the sample, asked without look-ups as the index's rule has it, one blind grader marked three sets of answers on one nameless sheet. EIC as it stood at `e79ca01`: 2 right, 6 wrong, 24 declined, which is 4.62 of 15. EIC with the change described next: 1 right, 1 wrong, 1 partly right, 29 declined, 5.15. The model alone: 2 right, 2 wrong, 1 partly right, 27 declined, 5.29. The change: an answer that names no result is taken as declined by whoever checks it, and a test that only holds a result somebody typed in is no test. EIC is level with the model here and not above it. Without look-ups its head is the model's head. The builder had read these 32 questions and EIC's first answers before making the change, so this is a figure from development. The 240 unread questions are kept for the measurement that counts.
 
-Whatever comes of these runs will be runs of our own on the open part, graded blind by a reader that does not know whose answer it reads, and no score of Artificial Analysis. The index's rule for the knowledge test allows no tools. EIC with its own library is a second measurement and is named as one wherever it appears.
+Whatever comes of these runs will be runs of our own on the open part, graded blind by a reader that does not know whose answer it reads, and no score of Artificial Analysis. The index's rule for the knowledge test allows no tools. EIC with its own library is a second measurement and is named as one wherever it appears. For work in a task's machine, the kind that the coding and science tests ask for, EIC has so far solved three of three practice tasks of the builder's own. The model alone has not been run on them yet.
 
 ## How it works, in the terms of a ward
 
