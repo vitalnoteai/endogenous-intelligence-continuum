@@ -75,6 +75,19 @@ def options(question, choices):
     return question + "\n\n" + "\n".join(f"{letter}. {text}" for letter, text in choices)
 
 
+NUMBERS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(), range(1, 13)))
+COUNTED = {"num_placeholders": r"placeholder", "num_highlights": r"(?:highlighted )?(?:section|part|phrase|text|area)", "num_bullets": r"bullet"}
+
+
+def at_odds(question, wants):
+    """Does the key of a writing question want another number than the question itself names beside the thing that is counted? Then whoever does what it says is marked wrong."""
+    for kind, wanted in wants.items():
+        said = {NUMBERS.get(n) or int(n) for n in re.findall(rf"\b(\d+|{'|'.join(NUMBERS)})\s+(?:\w+[\s-]+){{0,2}}?{COUNTED[kind]}", question.lower())} if kind in COUNTED and wanted is not None else ()
+        if said and int(wanted) not in said:
+            return True
+    return False
+
+
 def every(name, seed, which="development"):
     """[(question, key, how it is scored)] of one set."""
     if name == "puzzles":
@@ -103,7 +116,8 @@ def every(name, seed, which="development"):
     if name == "wishes":
         return [(r["prompt"], {"instruction_id_list": r["instruction_id_list"], "kwargs": [{k: v for k, v in kw.items() if v is not None} for kw in r["kwargs"]], "prompt": r["prompt"]}, "wishes") for r in rows
                 if not {"length_constraints:number_sentences", "change_case:capital_word_frequency"} & set(r["instruction_id_list"])
-                and not ("punctuation:no_comma" in r["instruction_id_list"] and any("," in (kw.get("prompt_to_repeat") or "") for kw in r["kwargs"]))]      # nobody can repeat a comma and use none
+                and not ("punctuation:no_comma" in r["instruction_id_list"] and any("," in (kw.get("prompt_to_repeat") or "") for kw in r["kwargs"]))      # nobody can repeat a comma and use none
+                and not any(at_odds(r["prompt"], kw) for kw in r["kwargs"])]
     if name == "reading":
         out = []
         for r in rows:
@@ -204,6 +218,10 @@ def right(row, answer):
         said = final(answer)
         letter = re.match(r"\(?([A-J])\)?(?:[.):\s]|$)", said)
         return letter[1] == key[0] if letter else bare(said) == bare(key[1])
+    if how == "text" and (label := re.fullmatch(r"\(([A-Z])\)", str(key[0]).strip())):          # one of several choices, given by its letter or in its own words
+        said, words = final(answer), re.search(rf"(?m)^\s*\({label[1]}\)\s*(\S.*?)\s*$", row.get("question", ""))
+        letter = re.match(r"(?i)(?:(?:option|choice)\s+)?\(?([A-Z])(?:[).:,]|\s+[-–—]|\s*$)", said)
+        return letter[1].upper() == label[1] if letter else bool(words) and bare(said) == bare(words[1])
     if how == "text":
         said = bare(final(answer))
         for k in map(bare, key):

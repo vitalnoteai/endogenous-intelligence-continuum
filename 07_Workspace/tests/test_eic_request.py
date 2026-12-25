@@ -471,6 +471,11 @@ class Asking(Session):
         self.assertEqual(len(state.examples(state.get("request", view["id"])["kind"])), 16)
         again = self.mind.follow(view["id"], 1, within=5)
         self.assertIn(again["status"], ("open", "waiting"))
+        state.set("request", view["id"], status="open", deadline=time.time() - 3600)           # nobody was there when its time was over, and now the person gives it another ten minutes
+        self.mind.follow(view["id"], 0.1, within=600)
+        self.assertAlmostEqual(state.get("request", view["id"])["deadline"], time.time() + 600, delta=30)
+        self.mind.follow(view["id"], 0.1, within=1800)                                          # or asks for more while there still is some
+        self.assertAlmostEqual(state.get("request", view["id"])["deadline"], time.time() + 1800, delta=30)
         load = lambda a, b: (f"Stack crates of {a} and {b} kilos. What is the load?", str(a + b))
         done = self.mind.ask(load(31, 8)[0], [load(self.rng.randint(2, 60), self.rng.randint(2, 60)) for _ in range(12)], wait=40)
         self.assertEqual(done["answer"], "39")

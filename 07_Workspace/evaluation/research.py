@@ -76,7 +76,7 @@ def ask(args):
     for name in args.only:
         text, files = task(args.tasks, name)
         began, door = time.time(), f"{args.url}/api/skills/eic.request"
-        view = json.loads(call(door, {"project": args.project, **({"regarding": args.regarding} if args.regarding else {"request": text, "files": files, "within_seconds": args.patience}), "wait_seconds": 5}, patience=60))["result"]["data"]
+        view = json.loads(call(door, {"project": args.project, **({"regarding": args.regarding} if args.regarding else {"request": text, "files": files}), "within_seconds": args.patience, "wait_seconds": 5}, patience=60))["result"]["data"]
         told = 0
         while view["status"] == "open" and time.time() - began < args.patience + 60:
             view = json.loads(call(door, {"project": args.project, "regarding": view["id"], "wait_seconds": 20}, 90, 120))["result"]["data"]

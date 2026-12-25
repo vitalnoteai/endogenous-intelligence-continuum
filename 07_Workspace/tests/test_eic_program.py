@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bridge.eic.program import run, vet
+from bridge.eic.program import run, states, vet
 
 
 class Computing(unittest.TestCase):
@@ -30,6 +30,14 @@ class Computing(unittest.TestCase):
     def test_libraries_for_computing_work(self):
         self.assertAlmostEqual(run("import numpy as np\nfrom scipy import optimize\nanswer = float(optimize.brentq(lambda x: np.cos(x) - x, 0, 1))", seconds=20)["value"], 0.7390851, 6)
         self.assertEqual(run("import sympy as sp\nx = sp.symbols('x')\nanswer = str(sp.integrate(2 * x, (x, 0, 3)))", seconds=20)["value"], "9")
+
+    def test_a_program_that_only_states_its_result_is_told_from_one_that_works_it_out(self):
+        """Three of the first ten programs for questions that need reasoning said nothing but answer = "B". That is an opinion, and it counted as a second test."""
+        for source in ('answer = "B"\nprint(answer)', "# 4.95 - 1.20 = 3.75, and 3.75 / 0.75 = 5\nanswer = 5", 'found = "E"\nanswer = found', "answer = [1, -2, {'a': 3}]", 'print("Paris")', "x = 3 * 4\nprint(x)\nanswer = 'kite'", "a, b = 1, 2\nanswer: str = 'C'"):
+            self.assertTrue(states(source), source)
+        for source in ("answer = 5 + 7", "words = ['b', 'a']\nanswer = sorted(words)", "sides = 4\nif sides == 4:\n    answer = 'D'\nelse:\n    answer = 'G'", "answer = 0\nfor k in range(9):\n    answer += k", "print(max(3, 4))",
+                       "answer = {'A': 1, 'B': 2}['A']", "from datetime import date\nanswer = date(1997, 7, 27).strftime('%m/%d/%Y')", "best = 'x'\nbest = max('a', 'b')\nanswer = best", "answer = (", "print()\nfor k in range(3):\n    print('la')"):
+            self.assertFalse(states(source), source)
 
     def test_a_value_written_as_text_can_be_read(self):
         self.assertEqual(run("import ast\nanswer = ast.literal_eval('[3, (1, 2)]')[0]")["value"], 3)

@@ -1,5 +1,7 @@
 """Looking things up: what leaves the machine, what counts as said by a source, and reading the library on the machine."""
+import bz2
 import os
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -210,12 +212,16 @@ class Library(unittest.TestCase):
 
             def get_hints(self):
                 return {Hint.FRONT_ARTICLE: True}
-        cls.folder = tempfile.TemporaryDirectory()
-        with Creator(Path(cls.folder.name) / "small_2026-05.zim").config_indexing(True, "eng") as book:
-            book.add_item(Page("Aconcagua", "<p>Aconcagua is a mountain in Argentina.</p><h2>Height</h2><p>At 6961 metres it is the highest mountain in the Western Hemisphere.</p><script>alert('no')</script>"))
-            book.add_item(Page("Mont Blanc", "<p>Mont Blanc is the highest mountain in the Alps, at 4806 metres.</p>"))
-            for name, value in (("Title", "Small"), ("Language", "eng"), ("Description", "A test"), ("Creator", "test"), ("Publisher", "test"), ("Date", "2026-05-01"), ("Name", "small")):
-                book.add_metadata(name, value)
+
+        def printed(folder, name, pages):
+            with Creator(Path(folder) / f"{name}.zim").config_indexing(True, "eng") as book:
+                for title, body in pages.items():
+                    book.add_item(Page(title, body))
+                for key, value in (("Title", "Small"), ("Language", "eng"), ("Description", "A test"), ("Creator", "test"), ("Publisher", "test"), ("Date", "2026-05-01"), ("Name", "small")):
+                    book.add_metadata(key, value)
+        cls.folder, cls.printed = tempfile.TemporaryDirectory(), staticmethod(printed)
+        printed(cls.folder.name, "small_2026-05", {"Aconcagua": "<p>Aconcagua is a mountain in Argentina.</p><h2>Height</h2><p>At 6961 metres it is the highest mountain in the Western Hemisphere.</p><script>alert('no')</script>",
+                                                   "Mont Blanc": "<p>Mont Blanc is the highest mountain in the Alps, at 4806 metres.</p>"})
 
     @classmethod
     def tearDownClass(cls):
@@ -235,6 +241,96 @@ class Library(unittest.TestCase):
         with patch.dict(os.environ, {"EIC_LIBRARY": self.folder.name}):
             self.assertEqual(Q.look("library", "Hodges metres mountain Alps", "How high is it?")[0]["title"], "Mont Blanc")
             self.assertEqual(Q.look("library", "Aconcagua Hodges nonsense", "What is it?")[0]["title"], "Aconcagua")
+
+
+    def test_a_page_is_read_in_the_book_that_holds_most_of_it(self):
+        """One book prints all articles, but only how they begin. It must not hide the whole article that another book has."""
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"EIC_LIBRARY": folder}):
+            more = "".join(f"<p>In {year} its glaciers were measured again by the people of the valley.</p>" for year in range(1800, 1990))
+            self.printed(folder, "a_beginnings_2026-09", {"Mont Blanc": "<p>Mont Blanc is the highest mountain in the Alps.</p>", "Dent Blanche": "<p>The Dent Blanche is a mountain in the Pennine Alps of 4357 metres.</p>"})
+            self.printed(folder, "whole_2026-05", {"Mont Blanc": f"<p>Mont Blanc is a mountain between France and Italy.</p>{more}<p>Mont Blanc was first climbed in 1786 by Jacques Balmat.</p>"})
+            found = Q.look("library", "Mont Blanc Alps climbed", "Who was the first to climb Mont Blanc, the highest mountain in the Alps?")
+            self.assertEqual([(f["title"], f["date"]) for f in found if f["title"] == "Mont Blanc"], [("Mont Blanc", "2026-05")])
+            self.assertIn("Jacques Balmat", found[0]["text"])
+            found = Q.look("library", "Dent Blanche metres", "How high is the Dent Blanche?")
+            self.assertEqual((found[0]["title"], found[0]["date"]), ("Dent Blanche", "2026-09"))
+        Q._shelf.clear()
+
+    def test_a_long_question_is_searched_for_with_its_rarest_words(self):
+        """Of the question about the third Black man to become a city commissioner of Portland only "name man became third Black" was searched for, and what it is about came too late to count."""
+        asked = "What is the name of the man who became the third Black man to serve as a Portland city commissioner in Oregon?"
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"EIC_LIBRARY": folder}):
+            pages = {f"Man {k}": f"<p>The name of this man became known when he was the third Black man in race {k}.</p>" for k in range(12)}
+            self.printed(folder, "all_2026-09", {**pages, "Mingus Mapps": "<p>Mingus Mapps was elected commissioner of Portland, Oregon in 2020.</p>",
+                                                 "Portal:Oregon": "<p>Portland, Oregon: every city commissioner became known by name, and the third Black man too.</p>"})
+            found = Q.glance(asked)["pages"]
+            self.assertEqual(found[0]["title"], "Mingus Mapps")
+            self.assertNotIn("Portal:Oregon", [f["title"] for f in found])
+        Q._shelf.clear()
+
+    def test_a_page_is_found_by_its_name_as_it_is_written(self):
+        """Asked about Mount Everest's height the search never came upon the page Mount Everest. From Edward S. Morse it had dropped the S, and the one name that told anything stood behind the eighteenth word."""
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"EIC_LIBRARY": folder}):
+            self.printed(folder, "all_2026-09", {"Mount Everest": "<p>Mount Everest is the highest of them all.</p>", "Mount": "<p>Mount may refer to: a mountain, or a horse.</p>", "Edward S. Morse": "<p>He used the rays of the sun.</p>",
+                                                 "Edward Morse": "<p>Edward Morse may refer to several people of Salem who warmed and ventilated apartments.</p>", "Émile Ollivier": "<p>He had an opponent, Léon Gambetta.</p>", "Lord": "<p>A lord is a person.</p>",
+                                                 **{f"Survey {k}": f"<p>A survey of the height of mountain {k} was conducted by the Chinese in the year {1950 + k}.</p>" for k in range(12)}})
+            for asked, page in (("In what year was the Chinese survey conducted that found 29,029.24 feet for Mount Everest's height?", "Mount Everest"), ("In 1881, Edward S. Morse of Salem patented a way of warming and ventilating apartments using what?", "Edward S. Morse"),
+                                ("Who was the person who spoke out against naming a new Imperial Lord Privy Seal, which put him in direct conflict with the regime's de facto prime minister, Émile Ollivier?", "Émile Ollivier")):
+                titles = [f["title"] for f in Q.glance(asked, 5)["pages"]]
+                self.assertIn(page, titles, asked)
+                self.assertFalse({"Mount", "Edward Morse"} & set(titles))              # pages that only tell others apart
+        Q._shelf.clear()
+        self.assertEqual(Q.tokens("Everest's 1st height: 29,029.24 feet, in 1,2 or 1975"), ["everest", "1", "height", "29029.24", "feet", "in", "1", "2", "or", "1975"])
+
+    def test_the_page_a_question_names_comes_before_others_that_hold_its_words(self):
+        """Which major river flows through Paris? What was shown were Sarju, Grand River and Little Androscoggin River."""
+        asked, titles = "What major river flows through Paris?", ["Grand River", "Paris", "Hill"]
+        held = [["This is the major river that flows through Paris, Ontario."], ["Paris lies on a river that flows through many hills."], ["A hill is no mountain."]]
+        self.assertEqual(Q.weigh(held, asked, titles=titles), [0, 1, 2])
+        self.assertEqual(Q.weigh(held, asked, titles=titles, text=asked), [1, 0, 2])
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"EIC_LIBRARY": folder}), patch.object(Q, "weigh", side_effect=Q.weigh) as weighed:
+            self.printed(folder, "all_2026-09", {t: f"<p>{p[0]}</p>" for t, p in zip(titles, held)})
+            self.assertIn("Paris", [f["title"] for f in Q.glance(asked)["pages"]])
+            self.assertEqual(weighed.call_args.args[-1], asked)                                 # and the text itself is what the names are looked for in
+        Q._shelf.clear()
+        named = lambda text: [t for t in ("Mount Everest", "Everest", "Mount", "Height", "Paris (city)", "Paris", "Bank of England", "England", "seal") if Q.by_name(t, text)]
+        self.assertEqual(named("What is Mount Everest's height?"), ["Mount Everest"])
+        self.assertEqual(named("In 1900, Paris saw the Bank of England fail."), ["Paris (city)", "Paris", "Bank of England", "England"])
+        self.assertEqual(named("Who was Paris Hilton? She had a seal."), [])
+
+    def test_a_book_of_texts_tells_what_the_others_leave_out(self):
+        """For most articles there was only the introduction. In 34 of 100 questions about facts the answer stood further down in the article."""
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"EIC_LIBRARY": folder}):
+            self.printed(folder, "a_beginnings_2026-09", {"Galip Ulsoy": "<h1>Galip Ulsoy</h1><p>Galip Ulsoy is a professor of mechanical engineering at the University of Michigan.</p>"})
+            text = ("# Galip Ulsoy\nGalip Ulsoy is a professor of engineering at Michigan, as it was written a year before.\n## Honours\nHe has received these medals & prizes:\n- Rudolf Kalman Award, 2003\n- Charles Russ Richards Memorial Award, 2013\n"
+                    "### Books\n| Year | Title |\n| --- | --- |\n| 1989 | Microcomputer Applications |\n| 2012 | Automotive Control Systems |")
+            book = sqlite3.connect(Path(folder) / "texts.book")
+            book.executescript("CREATE TABLE page(title TEXT PRIMARY KEY, block INTEGER) WITHOUT ROWID; CREATE TABLE block(id INTEGER PRIMARY KEY, held BLOB)")
+            book.execute("INSERT INTO block VALUES (1, ?)", (bz2.compress(f"Someone else\n# Someone else\nNobody asked.\0Galip Ulsoy\n{text}\0One more\n# One more\n## Life\nNobody asked for this either.".encode()),))
+            book.executemany("INSERT INTO page VALUES (?, 1)", [("Someone else",), ("Galip Ulsoy",), ("One more",)])
+            book.commit()
+            book.close()
+            self.assertEqual(Q.rest("Galip Ulsoy", ["[Galip Ulsoy] Galip Ulsoy is a professor."]),
+                             ["[Honours] He has received these medals & prizes:", "[Honours] Rudolf Kalman Award, 2003; Charles Russ Richards Memorial Award, 2013", "[Books] Year: 1989; Title: Microcomputer Applications", "[Books] Year: 2012; Title: Automotive Control Systems"])
+            self.assertEqual(Q.rest("Nobody", []), [])
+            found = Q.look("library", "Galip Ulsoy Charles Russ Richards Memorial Award", "In what year did Galip Ulsoy receive the Charles Russ Richards Memorial Award?")
+            self.assertIn("Charles Russ Richards Memorial Award, 2013", found[0]["text"])
+            self.assertIn("mechanical engineering", found[0]["text"])
+            self.assertNotIn("a year before", found[0]["text"])
+        Q._shelf.clear()
+
+    def test_the_sentence_that_answers_is_shown_though_its_paragraph_is_long(self):
+        """The page was the right one. The short paragraphs, which name a thing and say nothing of it, were shown, and the long one with the answer found no room any more."""
+        page = ["Ranuccio Bianchi Bandinelli was an Italian archaeologist and art historian.", "[Biography] Bianchi Bandinelli was born in Siena.", "[Works] Dialoghi di archeologia, editor.",
+                "[Career] " + "He taught a new breed of scholars who were at home in history. " * 14 + "In 1967 he founded the Dialoghi di archeologia with his students. " + "He left the university soon after that and lived in the country. " * 5,
+                "[Medal] " + "; ".join(f"{1950 + k} {name} of {town}" for k, name, town in zip(range(60), ["Anna Berg", "Carl Dorn", "Eva Falk"] * 20, ["Lund", "Bonn", "Graz", "Bern"] * 15)).replace("1987 Carl Dorn of Bonn", "1987 Gordon Plotkin of Edinburgh")]
+        shown = Q.best(page, "In which year did Ranuccio Bianchi Bandinelli found the Dialoghi di archeologia with his students?", 400)
+        self.assertRegex(shown, r"\[Career\] .*In 1967 he founded the Dialoghi di archeologia with his students\.")
+        self.assertLess(len(shown), 460)
+        shown = Q.best(page, "When did Gordon Plotkin get the medal?", 400)         # a list has no sentences, so it is parted between its entries
+        self.assertIn("1987 Gordon Plotkin of Edinburgh", shown)
+        self.assertLess(len(shown), 460)
+        self.assertEqual(" ".join(Q.pieces(page[4])), page[4].removeprefix("[Medal] "))
 
 
 class Tables(unittest.TestCase):
@@ -290,6 +386,14 @@ class Formulas(unittest.TestCase):
     def test_what_the_letters_stand_for_stays_with_the_equation(self):
         out = self.read("<p>The force of a spring is <math><mi>F</mi><mo>=</mo><mi>k</mi><mi>x</mi></math> where:</p><ul><li>k, stiffness (N/m)</li><li>x, length (m)</li></ul><p>Springs were studied by many people over the years.</p>")
         self.assertEqual(out, ["The force of a spring is F = kx where: k, stiffness (N/m); x, length (m)", "Springs were studied by many people over the years."])
+
+    def test_an_entry_keeps_the_name_it_belongs_to(self):
+        """The page of an engine lists each variant and below it its power. The names were thrown away for being short, and nobody could tell any more which engine had 550 horsepower."""
+        self.assertEqual(self.read("<h2>Variants</h2><dl><dt>R-1340-23</dt><dd>575 hp (429 kW)</dd><dt>R-1340-30</dt><dd>550 hp (410 kW)</dd></dl><h2>Winners</h2><ul><li>1986 – Leslie Lamport</li><li>1987 – Gordon Plotkin</li></ul>"),
+                         ["[Variants] R-1340-23: 575 hp (429 kW); R-1340-30: 550 hp (410 kW)", "[Winners] 1986 – Leslie Lamport; 1987 – Gordon Plotkin"])
+        self.assertEqual(self.read("<dl><dt>R-1340-30</dt><dd>550 hp (410 kW)</dd></dl><ul><li>Used in the Texan</li></ul>"), ["R-1340-30: 550 hp (410 kW); Used in the Texan"])
+        self.assertEqual(self.read("<dl><dt>Songs</dt></dl><ul><li>The River</li><li>Home</li></ul><p>They were recorded in one night of the year 1990.</p>"), ["Songs: The River; Songs: Home", "They were recorded in one night of the year 1990."])
+        self.assertEqual(len(self.read("<ul>" + "".join(f"<li>{1900 + k} – Winner number {k}</li>" for k in range(40)) + "</ul>")), 4)
 
     def test_powers_outside_formulas_stay_and_marks_of_footnotes_go(self):
         self.assertEqual(self.read('<p>It is 5.67 × 10<sup>−8</sup> in these units.<sup class="mw-ref reference">[3]</sup></p>'), ["It is 5.67 × 10^−8 in these units."])

@@ -189,6 +189,16 @@ class Weighing(unittest.TestCase):
         for a, b in (("A", "B"), ("5", "15"), ("valid", "not valid"), ("Yes", "No"), ("3.5", "5.3")):
             self.assertFalse(T.alike(a, b, choices), (a, b))
 
+    def test_a_list_with_an_entry_missing_or_elsewhere_is_another_result(self):
+        """Of seventeen words that were to be sorted one was missing. The program had them all, and EIC took both for the same and was 98% sure of the list that was wrong."""
+        whole = "authenticate have libya metal nitric petition pro wigwam"
+        for a, b in ((whole, whole.replace("authenticate ", "")), (whole, whole.replace("metal nitric", "nitric metal")), (", ".join(whole.split()), ", ".join(whole.split()[1:])), ("red, blue, green", "blue, red, green"), ("fill A, pour A->B, empty B", "fill A, empty B, pour A->B")):
+            self.assertFalse(T.alike(a, b), (a, b))
+        for a, b in ((whole, ", ".join(whole.split())), (whole, "\n".join(whole.split())), ("red, blue and green", "red, blue, green"), ("Islamia College of Science and Commerce", "Islamia College of Science and Commerce, Srinagar"), ("Carlo Rovelli", "Rovelli"),
+                     ("the fourth hour of the TODAY Show", "fourth hour of Today Show"), ("France and Italy", "Italy, France"), ("Berlin", "Berlin, Prussia, Germany"),
+                     ("5.00 2.44 3.56\n1.33 5.00 3.33", "[[5.0, 2.44, 3.56], [1.33, 5.0, 3.33]]"), ("1 2 3\n4 5 6\n7 8 9", "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]")):
+            self.assertTrue(T.alike(a, b), (a, b))
+
 
 class Understanding(Talk):
     def test_all_five_entries_are_in_the_shared_state_and_outlast_a_restart(self):
@@ -226,7 +236,7 @@ class Answering(Talk):
         self.assertEqual((view["status"], view["answer"], view["question"]), ("delivered", "It is Paris.", None))
 
     def test_what_is_not_among_the_choices_is_no_evidence(self):
-        self.speak(understand=meant(steps=[{"how": "compute", "what": "the day"}]), answer="It is Monday.\nRESULT: B", opinion="RESULT: Monday", program=["```python\nanswer = 'Sunday'\n```", "```python\nanswer = 'Sun' + 'day'\n```"])
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the day"}]), answer="It is Monday.\nRESULT: B", opinion="RESULT: Monday", program=["```python\nanswer = 'Sunda' + 'y'\n```", "```python\nanswer = 'Sun' + 'day'\n```"])
         view = self.ask("Which day is it?\n(A) Friday\n(B) Monday")
         self.assertEqual(view["answer"], "It is Monday.")
         self.assertNotIn("program", view["basis"]["ground"])
@@ -384,7 +394,7 @@ class Answering(Talk):
             meanwhile.append(self.voice.count("program"))
             return "Nome\nRESULT: Nome"
         for length, impatient in ((100, False), (1, True)):
-            self.speak(understand=meant(steps=[{"how": "compute", "what": "the town"}]), answer=answer, program="```python\nanswer = 'Nome'\n```")
+            self.speak(understand=meant(steps=[{"how": "compute", "what": "the town"}]), answer=answer, program="```python\nanswer = 'No' + 'me'\n```")
             with patch.object(thinking, "LONG", (0.2, 0)):
                 view = self.ask("Which town lies at the mouth of the river?" + " The river runs past many fields on its way." * length)
             self.assertEqual((view["basis"]["result"], meanwhile.pop() > 0), ("Nome", impatient))
@@ -447,7 +457,7 @@ class Combining(Talk):
         self.assertEqual((view["status"], view["basis"]["result"]), ("delivered", "Romans"))
         self.assertLess(view["confidence"], 0.4)
         self.assertNotIn("reasoned", view["basis"]["ground"])
-        self.assertIn("do not agree well enough for me to be sure", view["note"])
+        self.assertEqual(view["note"], "Nothing that I tried confirms this. Take it as my best guess.")
 
     def test_what_was_worked_out_is_not_looked_up_for_a_word_it_was_unsure_of(self):
         long = "First I add the two, which makes 41. " + "Then I look at it from the other side to be on the safe side. " * 6 + "\nRESULT: 41"
@@ -456,10 +466,15 @@ class Combining(Talk):
         view = self.ask("What do the two make together?")
         self.assertEqual((view["basis"]["result"], self.trail(view, "look up")), ("41", []))
 
-    def test_a_firm_first_thought_that_is_confirmed_settles_an_easy_question(self):
-        self.speak(understand=meant(guess="Paris", odds={"guess": 0.98}), answer="It is Paris.\nRESULT: Paris")
-        view = self.ask("What is the capital of France?")
-        self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("opinion")), ("It is Paris.", "knowledge + sure thought", 0))
+    def test_a_first_impression_confirms_nothing(self):
+        """Of 218 practice answers 77 of 109 were right where the first thought had been the same, and 81 of 109 where it had not. EIC had taken either for a confirmation and stopped looking."""
+        seen = []
+        for guess, chance, place in (("Paris", 0.98, "France"), ("Lyon", 0.98, "Gaul"), ("Lyon", 0.2, "the Franks"), ("Paris", 0.2, "the Second Empire")):
+            self.speak(understand=meant(guess=guess, odds={"guess": chance}), answer="It is Paris.\nRESULT: Paris")
+            with patch.object(thinking, "PRICE", 0.02):          # a slow machine, on which no further test is worth its time
+                view = self.ask(f"What was the capital of {place}?")
+            seen.append((view["basis"]["result"], view["basis"]["ground"], view["confidence"], view["note"]))
+        self.assertEqual(seen, [("Paris", "knowledge", thinking.GROUNDS["knowledge"], None)] * 4)
 
     def test_a_firm_first_thought_is_never_the_last_word(self):
         self.speak(understand=meant(guess="Lyon", odds={"guess": 0.98}), answer=lambda told: "It is Lyon.\nRESULT: Lyon" if "settled: Lyon" in told else "It is Paris.\nRESULT: Paris", opinion="RESULT: Paris")
@@ -467,15 +482,6 @@ class Combining(Talk):
             view = self.ask("Which city was the seat of the king?")
         self.assertEqual(self.trail(view, "draft")[0]["result"], "Paris")
         self.assertLess(view["confidence"], 0.8)
-
-    def test_a_vague_first_thought_makes_eic_look_harder(self):
-        looked = []
-        for odds, place in ((0.95, "What was the capital of Gaul?"), (0.2, "Who first settled at the mouth of the Rhone?")):
-            self.speak(understand=meant(guess="Lyon", odds={"guess": odds}), answer="It is Lyon.\nRESULT: Lyon", opinion="RESULT: Lyon")
-            self.voice.heard.clear()
-            self.ask(place)
-            looked.append(self.voice.count("opinion"))
-        self.assertEqual((looked[0], looked[1] > 0), (0, True))
 
     def test_knowledge_and_a_source_that_agree_settle_a_question(self):
         self.library(("Aconcagua", "Aconcagua is a mountain in Argentina. It is the highest mountain in the Western Hemisphere at 6961 metres."))
@@ -526,7 +532,7 @@ def holds(result):
     numbers = [int(n) for n in result.split(",")] if result.strip() else []
     return len(numbers) == 2 and sum(numbers) == 10 and numbers[0] * numbers[1] == 21
 ```"""
-        self.speak(understand=meant(steps=[{"how": "compute", "what": "the two numbers"}]), answer="4, 6\nRESULT: 4, 6", program=["```python\nanswer = '3, 7'\n```", "```python\nanswer = 0 / 0\n```"], prove=tests, opinion="RESULT: unknown")
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the two numbers"}]), answer="4, 6\nRESULT: 4, 6", program=["```python\nanswer = f'{3}, {5 + 2}'\n```", "```python\nanswer = 0 / 0\n```"], prove=tests, opinion="RESULT: unknown")
         view = self.ask("Which two numbers have the sum 10 and the product 21?")
         self.assertIn("3, 7", view["basis"]["result"])
         self.assertIn("tested", view["basis"]["ground"])
@@ -534,7 +540,7 @@ def holds(result):
         self.assertNotIn("4, 6", next(told for part, told, _ in self.voice.heard if part == "prove"))
 
     def test_a_test_that_accepts_nothing_as_an_answer_is_not_believed(self):
-        self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 5\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 2 + 3\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
         view = self.ask("How many are there?")
         self.assertNotIn("tested", view["basis"]["ground"])
 
@@ -557,6 +563,15 @@ class Skills(Talk):
         view = self.ask(self.ASK)
         self.assertEqual((view["status"], view["files"]), ("delivered", []))
         self.assertEqual(self.voice.count("fill"), 1)
+
+    def test_a_finding_confirms_only_what_stands_in_it(self):
+        """A skill had planned some measurements that nobody had asked for. What the model said out of its memory after that passed for the skill's result, and EIC was 97% sure of a wrong horsepower."""
+        table = json.dumps({"csv_text": "day,visitors\nMon,12\nTue,19\nWed,7"})
+        for said, confirmed in (("450 hp", False), ("19", True)):
+            self.speak(understand={**meant(), "skill": "data.profile"}, fill=table, opinion=held(f"It is {said}.\nRESULT: {said}", said, 0.55), answer=f"It is {said}.\nRESULT: {said}")
+            view = self.ask(f"What is the largest figure of all those that belong to number {said[:1]}?")
+            self.assertEqual("skill" in view["basis"]["ground"], confirmed, said)
+        self.assertEqual([T.stands(*x) for x in (("5.2", "mean 5.1987"), ("5.25", "mean 5.1987"), ("1,200", "1200 people"), ("B", "Mifepristone blocks it", {"a": "aspirin", "b": "mifepristone"}), ("A", "Mifepristone blocks it", {"a": "aspirin", "b": "mifepristone"}), ("Ruth Bell", "Ellen Terry"))], [True, False, True, True, False, False])
 
     def test_the_skill_that_stands_out_is_offered_and_none_if_none_does(self):
         for ask, name in (("What changed between these two versions of our visitor policy?", "text.compare"), ("Give me an overview of this spreadsheet: missing entries, distinct values, ranges.", "data.profile"),
@@ -627,6 +642,27 @@ class Gaps(Talk):
         view = self.ask("What is the square root of 144?")
         self.assertEqual(view["basis"]["ground"], "knowledge + program")
         self.assertIn("It ran, and nothing came out.", next(told for part, told, _ in reversed(self.voice.heard) if part == "program"))
+
+    def test_what_has_to_be_reasoned_out_is_also_worked_out_by_a_program(self):
+        """Seventeen words were to be sorted. The plan said "reason", the model sorted them by hand and lost one, and no program was ever tried."""
+        words = "wigwam pro authenticate metal have libya nitric petition"
+        done = "authenticate have libya metal nitric petition pro wigwam"
+        self.speak(understand=meant(steps=[{"how": "reason", "what": "the sorted list"}], guess="have libya metal nitric petition pro wigwam"), opinion=f"RESULT: {done}", prove="```python\ndef holds(result):\n    return result.split() == sorted(request.split(': ')[1].split())\n```",
+                   answer=lambda told: f"The list is {done}.\nRESULT: {done}" if f"settled: {done}" in told else "Sorted: have libya metal nitric petition pro wigwam\nRESULT: have libya metal nitric petition pro wigwam",
+                   program="```python\nanswer = ' '.join(sorted(request.split(': ')[1].split()))\n```")
+        view = self.ask(f"Sort these words alphabetically: {words}")
+        self.assertIn(done, view["answer"])
+        self.assertIn("program", view["basis"]["ground"])
+
+    def test_a_program_that_only_states_an_answer_is_no_second_test(self):
+        """It wrote answer = "B" and nothing else. With the answer out of its own head that made EIC 98% sure of whatever it had thought anyway."""
+        self.speak(understand=meant(steps=[{"how": "reason", "what": "the capital"}]), answer="It is Canberra.\nRESULT: Canberra", opinion="RESULT: Canberra", program="```python\n# The capital is well known.\nanswer = 'Canberra'\nprint(answer)\n```", prove="NONE")
+        with patch.object(thinking, "PRICE", 0.0):
+            view = self.ask("Which city is the seat of the government there?")
+        tried = self.trail(view, "compute")
+        self.assertEqual([(f["status"], "only states" in f["error"]) for f in tried], [("failed", True)])
+        self.assertNotIn("program", view["basis"]["ground"])
+        self.assertEqual(sum(part == "program" for part, *_ in self.voice.heard), 2)        # it is asked once to let the program do the work
 
     def test_a_program_that_breaks_is_mended(self):
         self.speak(understand=meant(steps=[{"how": "compute", "what": "the root"}]), answer="12\nRESULT: 12", program=["```python\nanswer = squareroot(144)\n```", "```python\nimport math\nanswer = math.isqrt(144)\n```"])
@@ -890,7 +926,7 @@ class Correction(Talk):
 
     def at_the_bedside(self, **says):
         """Somebody who always answers 120, and knows no formula unless told otherwise."""
-        self.speak(understand=meant(steps=[{"how": "compute", "what": "the corrected value"}], asks="Calculate corrected sodium by Hillier"), answer="120\nRESULT: 120", opinion="RESULT: 120", program="```python\nanswer = 120\n```",
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the corrected value"}], asks="Calculate corrected sodium by Hillier"), answer="120\nRESULT: 120", opinion="RESULT: 120", program="```python\nanswer = 116 + 4\n```",
                    **{"values": self.rests_on, "explain": {"pick": 0, "ways": [{"does": "Nothing", "formula": "Na + 1"}]}, "fill": lambda told: f"```json\n{json.dumps({v['name']: v['value'] for v in self.rests_on(told)['values']})}\n```", **says})
 
     def test_a_few_right_answers_prove_a_formula_and_it_becomes_a_tool(self):
@@ -1365,7 +1401,7 @@ class Open(Talk):
         step = lambda age: SimpleNamespace(action="compose", stage="first", started=time.monotonic() - age, over=False)
         own = {"id": "b", "way": "draft", "status": "found", "answer": "It is 4.", "what": None, "step": None, "body": {"bare": "4", "ground": "unfinished"}}
         chosen = lambda need, trail, mine: getattr(self.mind.thinking.next_test(r, r["meaning"], need, trail, mine, self.voice), "action", None)
-        thinks = {"steps": [{"how": "reason", "what": "it", "turn": 0}], "turn": 0}
+        thinks = {"steps": [{"how": "know", "what": "it", "turn": 0}], "turn": 0}
         self.assertEqual([chosen(r["need"], trail, [step(60.0)]), chosen(thinks, trail, [step(60.0)]), chosen(thinks, [*trail, own], [])], ["compute", None, "opinion"])
         self.assertAlmostEqual(self.mind.thinking.as_long(r["id"], [step(30.0)]), 60.0, delta=1.0)
         for seconds in (5.0, 9.0, 90.0, 110.0, 150.0, 400.0, 500.0):          # what became of those that had been at it for thirty seconds
@@ -1377,7 +1413,7 @@ class Open(Talk):
     def test_a_settled_result_is_read_back_before_it_is_handed_over(self):
         """A program found the moves, and whoever writes the answer puts them into something that nobody asked for. That is noticed, and written anew."""
         moves = ["fill C", "pour C->A"]
-        self.speak(understand=meant(program=True), program=f"```python\nanswer = {moves}\n```", opinion="RESULT: unknown",
+        self.speak(understand=meant(program=True), program=f"```python\nanswer = [move for move in {moves}]\n```", opinion="RESULT: unknown",
                    answer=lambda told: f"Answer: {json.dumps(moves)}" if "does not stand in it" in told else json.dumps({"moves": moves}) if "settled" in told else "I am not sure.\nRESULT: unknown")
         view = self.ask("Reply with a JSON list of the moves.")
         self.assertEqual((view["status"], view["answer"]), ("delivered", f"Answer: {json.dumps(moves)}"))
@@ -1404,7 +1440,7 @@ class Open(Talk):
     def test_the_order_of_steps_follows_from_the_request(self):
         self.library(("Peak", "The Peak is 552 metres high."))
         seen = []
-        for plan, more in (("know", {}), ("compute", {"program": "```python\nanswer = 'yes'\n```"}), ("look up", {"read": {"found": True, "finding": "The Peak is 552 metres high.", "source": 1, "answer": "yes", "search": ""}})):
+        for plan, more in (("know", {}), ("compute", {"program": "```python\nanswer = 'yes' if 552 > 500 else 'no'\n```"}), ("look up", {"read": {"found": True, "finding": "The Peak is 552 metres high.", "source": 1, "answer": "yes", "search": ""}})):
             self.speak(understand=meant(steps=[{"how": plan, "what": "Peak metres high"}]), answer="yes\nRESULT: yes", opinion="RESULT: yes", **more)
             seen.append(tuple(s["how"] for s in self.ask(f"Is the Peak {plan} high?")["steps"]))
         self.assertEqual(len(set(seen)), 3)
@@ -1566,7 +1602,7 @@ class Restart(Talk):
         with patch.dict(pathway._minds, clear=True), patch.object(pathway, "_crew", [self.crew]):
             pathway.resume()
             self.mind = pathway.mind(self.project)
-            self.settle(lambda: self.mind.state.count("insight", "text='Look at the map.'"))
+            self.settle(lambda: self.mind.state.count("insight", "text='Look at the map.'") and self.project not in unfinished())
             for m in pathway._minds.values():
                 m.close()
         self.assertNotIn(self.project, unfinished())

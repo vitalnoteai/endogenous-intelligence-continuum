@@ -34,7 +34,7 @@ function tag(item) {
   if (v.basis?.standing === 'told') return `<span class="tag good">${icon('CircleCheck', 14)}You gave this answer</span>`;
   if (v.status === 'recheck' || v.basis?.standing === 'withdrawn') return `<span class="tag warn">${icon('CircleAlert', 14)}In doubt · ${percent(v.confidence)} sure</span>`;
   if (v.verified) return `<span class="tag good">${icon('BadgeCheck', 14)}Tested method · ${percent(v.confidence)} sure</span>`;
-  if (v.basis?.standing === 'thought out') return `<span class="tag ${v.confidence >= 0.8 ? 'good' : 'warn'}">${icon(v.confidence >= 0.8 ? 'CircleCheck' : 'CircleAlert', 14)}${percent(v.confidence)} sure</span>`;
+  if (v.basis?.standing === 'thought out') return `<span class="tag ${v.confidence >= 0.8 ? 'good' : v.confidence >= 0.5 ? '' : 'warn'}">${icon(v.confidence >= 0.8 ? 'CircleCheck' : v.confidence >= 0.5 ? 'CircleHelp' : 'CircleAlert', 14)}${percent(v.confidence)} sure</span>`;
   return `<span class="tag warn">${icon('CircleAlert', 14)}${v.basis?.standing === 'guess' ? 'Only a guess' : 'Provisional'} · ${percent(v.confidence)} sure</span>`;
 }
 

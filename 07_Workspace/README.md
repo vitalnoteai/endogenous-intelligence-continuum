@@ -32,7 +32,7 @@ The first start fetches the language model once, 9.1 GB ([MiniCPM5-15B-A2.5B](ht
 | --- | --- |
 | `EIC_MODEL_URL` | The address of another language model. Requests then go there. `none` works without one, and EIC can then only do what its older skills can |
 | `EIC_MODEL_NAME`, `EIC_MODEL_KEY` | Which model to use there, and its key |
-| `EIC_LIBRARY` | A folder with encyclopedias as [ZIM files](https://library.kiwix.org). EIC looks there first and asks Wikipedia only for what these books do not hold |
+| `EIC_LIBRARY` | A folder with encyclopedias as [ZIM files](https://library.kiwix.org). EIC looks there first and asks Wikipedia only for what these books do not hold. The trials used `wikipedia_en_top1m_nopic` (the best-known million articles, 23 GB), `wikipedia_en_all_mini` (the beginning of every article, 14 GB), `wikipedia_en_medicine_nopic` (1 GB) and a book with the whole text of all other articles, which `python evaluation/make_library.py <folder>` makes from an [open data set](https://huggingface.co/datasets/HuggingFaceFW/finewiki) (6 GB, about an hour) |
 | `EIC_LOOKUP` | `library` leaves only that library, `none` ends all look-ups |
 | `EIC_HOME`, `EIC_STATE_DIR` | Where the language model and what EIC remembers are kept. Otherwise in `.eic` in your home folder |
 | `EIC_STUDY_SECONDS` | How long EIC may go on learning after the last request. 600 unless you change it |

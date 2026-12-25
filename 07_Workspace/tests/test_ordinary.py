@@ -35,11 +35,26 @@ class Examiner(unittest.TestCase):
         for text in ("Answer: 7 8 9", "Answer:\n1 2 3\n4 5 6\n7 9 8", "", "Answer:\n1 2 3\n4 5 6"):
             self.assertFalse(O.laid_out(text, grid), text)
 
+    def test_a_key_that_contradicts_its_question_is_known(self):
+        asks = "Highlight at least 3 sections of your answer (like this: *highlighted section*). Your answer must also contain at least {} (an example of a placeholder is [address])."
+        self.assertEqual([O.at_odds(asks.format(n), {"num_placeholders": 3.0}) for n in ("one placeholder", "3 placeholders", "three placeholders", "a few placeholders")], [True, False, False, False])
+        self.assertFalse(O.at_odds(asks, {"num_highlights": 3, "num_words": None}))
+
     def test_choices_and_numbers(self):
         self.assertTrue(O.right({"how": "choice", "key": ["G", ".491"]}, "It comes to 0.49.\nAnswer: G"))
         self.assertFalse(O.right({"how": "choice", "key": ["G", ".491"]}, "Answer: B"))
         self.assertTrue(O.right({"how": "number", "key": ["1200"]}, "Answer: 1,200 dollars"))
         self.assertFalse(O.right({"how": "number", "key": ["1200"]}, "Answer: 120"))
+
+    def test_the_first_of_several_choices_can_be_right(self):
+        """The examiner leaves out articles before it compares, and "(A)" is one. So nobody could ever have been right where the first choice was."""
+        row = lambda key: {"how": "text", "key": [key], "question": "Which fruit costs most?\nOptions:\n(A) The oranges are the most expensive\n(B) The apples are the most expensive\n"}
+        for said in ("(A)", "A", "a", "Option A", "(A) The oranges are the most expensive", "A. The oranges", "A - the oranges", "The oranges are the most expensive"):
+            self.assertTrue(O.right(row("(A)"), f"Answer: {said}"), said)
+            self.assertFalse(O.right(row("(B)"), f"Answer: {said}"), said)
+        for said in ("(B)", "B", "A and B", "The apples are the most expensive", "A fruit"):
+            self.assertFalse(O.right(row("(A)"), f"Answer: {said}"), said)
+        self.assertTrue(O.right(row("(B)"), "Answer: (B)"))
 
 
 if __name__ == "__main__":

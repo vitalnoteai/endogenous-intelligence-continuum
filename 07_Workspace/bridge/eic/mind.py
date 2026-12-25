@@ -12,6 +12,7 @@ import re
 import traceback
 from collections import Counter, OrderedDict
 from contextlib import suppress
+from datetime import datetime, timezone
 from heapq import heapify, heappop, heappush
 from math import exp, inf, log2
 from threading import Condition, Event, RLock, Thread
@@ -285,8 +286,10 @@ class Mind:
                 self.faults.pop(request["kind"], None)
             self.reopen(rid, wait, within)
             request = self._request(rid)
-        if request["status"] == "open" and (request["deadline"] or 0) < time() + wait:
-            self.state.set("request", rid, deadline=time() + wait)      # someone is waiting for it again
+        if request["status"] == "open" and (request["deadline"] or 0) < time() + max(wait, within or 0):
+            if within:
+                self.state.amend("request", rid, "need", within=within)
+            self.state.set("request", rid, deadline=time() + max(wait, within or 0))      # someone is waiting for it again
         while True:
             heard = self.heard                      # noted before the state is read, so that news in between is not slept through
             if self._request(rid)["status"] != "open" or monotonic() >= end:
@@ -357,9 +360,15 @@ class Mind:
             held = self.state.memo("controller")
             if held and held["owner"] != self.owner and time() - held["at"] < 6:
                 return False
+            if held and time() - (last := held.get("last") or held["at"]) > (6 if held["owner"] != self.owner else 30):
+                self.away(last)
             if not held or held["owner"] != self.owner or time() - held["at"] > 1:
                 self.state.memo("controller", {"owner": self.owner, "at": time()})
         return True
+
+    def away(self, since):
+        """Nobody could work on anything since then, as the machine was off or asleep. The time that people gave for their requests goes on from where it stopped."""
+        self.state.db.execute("UPDATE request SET deadline=deadline+? WHERE status='open' AND deadline>? AND created<?", (time() - since, since, datetime.fromtimestamp(since, timezone.utc).isoformat()))
 
     def run(self):
         while not self.stopping.is_set():
@@ -392,7 +401,7 @@ class Mind:
         self.remember()
         held = self.state.memo("controller")
         if held and held["owner"] == self.owner:
-            self.state.memo("controller", {"owner": "", "at": 0})
+            self.state.memo("controller", {"owner": "", "at": 0, "last": time()})
         self.state.close()
 
     def remember(self):

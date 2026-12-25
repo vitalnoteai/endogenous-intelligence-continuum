@@ -458,6 +458,18 @@ def same(a, b):
     return " ".join(str(a).casefold().split()) == " ".join(str(b).casefold().split())
 
 
+def stands(bare, text, options=None):
+    """Could a result have been read out of a text? Its numbers have to stand there, or numbers that are rounded to them, and at least half of its other words. No text can be asked that about a yes or a no."""
+    label = re.match(r"\s*[(\[]?([A-Za-z]|\d{1,2})(?:[)\].:]|\s*$)", str(bare))
+    said = (options or {}).get(label[1].lower() if label else None) or norm(bare)
+    if said in EITHER:
+        return True
+    wanted, held = set(Q.tokens(said)) - Q.SMALL, set(Q.tokens(text))
+    numbers = [w for w in wanted if re.fullmatch(r"\d+(?:\.\d+)?", w)]
+    there, words = re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)), wanted - set(numbers)
+    return all(any(round(float(y), len(x.partition(".")[2])) == float(x) for y in there) for x in numbers) and 2 * len(words & held) >= len(words)
+
+
 def norm(text):
     """A bare result without case, marks and articles."""
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text).casefold())
@@ -509,8 +521,13 @@ def same_ask(a, b):
     return bool(v and w) and (m <= n or n <= m) and bool(m) == bool(n) and len(v & w) >= 0.6 * len(v | w)
 
 
+def entries(text):
+    """The entries of a list that is written in one line or in several."""
+    return [e for part in re.split(r"[,;\n()]|\s/\s|\sand\s(?=[^,;\n]*$)", str(text)) if (e := norm(part))]
+
+
 def alike(a, b, options=None):
-    """Do two bare results name the same thing, however they are put?"""
+    """Do two bare results name the same thing, however they are put? A name may be given more fully than another. Of a list no entry may be missing or stand elsewhere."""
     options = options or {}
 
     def forms(bare):
@@ -532,8 +549,14 @@ def alike(a, b, options=None):
             return True
     elif bool(m) != bool(n):
         return False
-    x, y = set(norm(a).split()), set(norm(b).split())
-    small, large = sorted((x, y), key=len)
+    plain = lambda told: re.sub(number, "0", told)              # the numbers have been compared already
+    p, q = entries(a), entries(b)
+    if min(len(p), len(q)) >= 3:
+        return plain(" ".join(p)) == plain(" ".join(q))
+    (less, few), (more, many) = sorted(((x, plain(norm(y)).split()) for x, y in ((p, a), (q, b))), key=lambda x: len(x[1]))
+    if few == many or len(few) > 4 and " ".join(few) not in more:
+        return few == many
+    small, large = set(few), set(many)
     return bool(small) and small <= large and bool(small & NOT) == bool(large & NOT) and any(len(w) > 2 for w in small)
 
 
@@ -753,7 +776,7 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
     data = "The variable `data` holds the data that came with it." if (request["need"] or {}).get("data") is not None else ""
     other = "" if not turn else "Someone else is solving this as well, to compare the results. Read the request anew and write your program as simply and directly as you can."
     said = talk(request, PROGRAM, taught(lessons), f"{data}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
-    given, out = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}
+    given, out, told = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}, False
     for attempt in range(3):
         reply = model.say(said, None, LENGTHY, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt, begin=BEGUN, until=lambda text: "\n```\n" in text or strays(text if BEGUN in text else BEGUN + text, STRAY))
         if strays(reply, STRAY):
@@ -763,7 +786,11 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
             out["value"] = out["value"] if out.get("value") is not None else printed(out)
-            if out["value"] not in ("", [], {}) or attempt == 2 and out["value"] != "":
+            if out["value"] not in ("", [], {}) and P.states(source):           # what somebody has worked out in their head is no second test of what they have in their head
+                if told or attempt == 2:
+                    return {"ok": False, "aloud": True, "program": source, "attempts": attempt + 1, "error": "The program works nothing out, it only states an answer."}
+                told, out = True, {"ok": False, "error": "It only writes down a result that you worked out in your head. Let the program itself work it out from what the request says."}
+            elif out["value"] not in ("", [], {}) or attempt == 2 and out["value"] != "":
                 return out
         why = out.get("error") or ("It ran, but the variable `answer` was not set." if out.get("value") is None else "It ran, and nothing came out. Compare what the program takes each thing for with what the request says about it.")
         out["value"] = None

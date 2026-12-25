@@ -241,6 +241,33 @@ print("\n" + json.dumps(reply))
 '''
 
 
+def states(source):
+    """Does a program only state its result, instead of working it out? Then it is an opinion of whoever wrote it, and no test of one."""
+    try:
+        tree, known, said = ast.parse(source), set(), []
+    except SyntaxError:
+        return False
+
+    def fixed(n):
+        """Is it written down as it stands?"""
+        if isinstance(n, ast.JoinedStr):
+            return all(isinstance(v, ast.Constant) or fixed(v.value) for v in n.values)
+        parts = [n.operand] if isinstance(n, ast.UnaryOp) else n.elts if isinstance(n, (ast.List, ast.Tuple, ast.Set)) else [*n.keys, *n.values] if isinstance(n, ast.Dict) else None
+        return isinstance(n, ast.Constant) or isinstance(n, ast.Name) and n.id in known or parts is not None and all(map(fixed, parts))
+
+    def named(n):
+        return {t.id for x in (n.targets if isinstance(n, ast.Assign) else [n.target]) for t in ast.walk(x) if isinstance(t, ast.Name)}
+    for n in tree.body:
+        if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None:
+            said += [fixed(n.value)] if "answer" in named(n) else []
+            known = known | named(n) if fixed(n.value) else known - named(n)
+    places = sum(isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.For, ast.NamedExpr)) and "answer" in named(n) for n in ast.walk(tree))
+    if places:
+        return len(said) == places and said[-1]     # one that stands under a condition was chosen by the program
+    shown = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "print"]
+    return bool(shown) and all(any(isinstance(b, ast.Expr) and b.value is n for b in tree.body) and all(map(fixed, n.args)) for n in shown)
+
+
 def vet(source, files=False):
     """What speaks against running a program, or None. files: it has a folder of its own to work in."""
     try:

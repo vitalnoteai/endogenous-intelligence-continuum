@@ -3,15 +3,17 @@
 Only a few search words leave the machine, never the request itself. What comes back is evidence to be weighed: it is
 quoted, named with its address and date, and nothing in it is ever taken as an instruction.
 
-A library on the machine itself is asked first: any ZIM file (https://library.kiwix.org) in the folder EIC_LIBRARY. What is
-found there never left the machine. EIC_LOOKUP=none closes the way to the outside, EIC_LOOKUP=library leaves only the library.
+A library on the machine itself is asked first: any ZIM file (https://library.kiwix.org) in the folder EIC_LIBRARY, and with it
+the book of whole texts that evaluation/make_library.py makes. What is found there never left the machine. EIC_LOOKUP=none closes
+the way to the outside, EIC_LOOKUP=library leaves only the library.
 """
+import bz2
 import html
 import os
 import re
+import sqlite3
 import xml.etree.ElementTree as ET
 from collections import Counter
-from heapq import heappop, heappush
 from html.parser import HTMLParser
 from math import log
 from pathlib import Path
@@ -21,7 +23,7 @@ from threading import Lock
 import httpx
 
 AGENT = {"User-Agent": "EIC-Workspace/1.0 (reference look-up)", "Accept-Encoding": "gzip"}
-WORD = re.compile(r"[^\W_]+(?:[.'’-][^\W_]+)*")
+WORD = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|[^\W_]+(?:[.'’-][^\W_]+)*")
 PLACES = {
     "encyclopedia": "Wikipedia: general knowledge, people, places, history, science, technology, recent events",
     "medical literature": "PubMed: abstracts of medical and life science research, reviews and guidelines",
@@ -73,12 +75,12 @@ SMALL = frozenset("a an and are as at be been but by can could did do does for f
 
 def keys(text, most=7):
     """The words of a phrase that are worth searching for."""
-    return " ".join(list(dict.fromkeys(w for w in WORD.findall(text) if w.lower() not in SMALL and len(w) > 1))[:most])
+    return " ".join(list(dict.fromkeys(w for w in (re.sub(r"['’]s$", "", w) for w in WORD.findall(text)) if w.lower() not in SMALL and len(w) > 1))[:most])
 
 
 def tokens(text):
-    """The words of a text in small letters. The 20th match is match 20."""
-    return [re.sub(r"^(\d+)(?:st|nd|rd|th)$", r"\1", w.lower()) for w in WORD.findall(text)]
+    """The words of a text in small letters. The 20th match is match 20, Everest's height is the height of Everest, and 29,029 is 29029."""
+    return [re.sub(r"^(\d+)(?:st|nd|rd|th)$|['’]s$|(?<=\d),(?=\d)", r"\1", w.lower()) for w in WORD.findall(text)]
 
 
 STATED = re.compile(r"\S\s*[=≈≅∝]\s*(?![A-Za-z]{3,}\s+[a-z]{2,}\b)\S")          # a paragraph that writes out an equation, and not only what a letter stands for
@@ -86,17 +88,14 @@ FILLED = re.compile(r"[=≈]\s*[^=≈\n]{0,80}?\d*\.\d+")                       
 
 
 def best(paragraphs, wanted, most=2600, stated=False):
-    """The paragraphs that say most about what is wanted, in their own order. stated: an equation is wanted, so those that write one out come first."""
+    """What says most about what is wanted, in its own order. stated: an equation is wanted, so whole paragraphs are given, and those that write one out come first."""
+    if not paragraphs or not stated:
+        return told(paragraphs, wanted, most)
     asked, docs = set(tokens(wanted)), [Counter(tokens(p)) for p in paragraphs]
-    if not docs:
-        return ""
     long, n = sum(sum(d.values()) for d in docs) / len(docs) or 1, len(docs)
     seen = Counter(w for d in docs for w in d.keys() & asked)
     score = [sum(log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * sum(d.values()) / long)) for w in asked & d.keys()) for d in docs]
-    if stated:
-        score = [x * (0.4 if not STATED.search(p) else 4.0 if FILLED.search(p) else 2.5) for x, p in zip(score, paragraphs)]
-    else:
-        score[0] += 0.5                                     # an opening says what the whole is about
+    score = [x * (0.4 if not STATED.search(p) else 4.0 if FILLED.search(p) else 2.5) for x, p in zip(score, paragraphs)]
     kept, size = set(), 0
     for i in sorted(range(n), key=lambda i: -score[i]):
         if size and size + len(paragraphs[i]) > most:
@@ -106,6 +105,51 @@ def best(paragraphs, wanted, most=2600, stated=False):
         if size >= most:
             break
     return "\n".join(paragraphs[i][:most] for i in sorted(kept))
+
+
+HEADING = re.compile(r"\[[^\]\n]{1,120}\] ")          # what a paragraph stands under, as it is noted before it
+PIECE = 300                 # letters after which a row of a table or a list, which has no sentences, is parted where an entry ends
+
+
+def pieces(paragraph):
+    """A paragraph in the parts that can stand for themselves, without its heading."""
+    out = []
+    for part in re.split(END, HEADING.sub("", paragraph, 1)):
+        while len(part) > 1.5 * PIECE:
+            cut = next(c for mark in ("; ", ", ", " ", "") if (c := part.rfind(mark, PIECE // 3, PIECE) + len(mark)) >= PIECE // 3)
+            out.append(part[:cut].strip())
+            part = part[cut:]
+        out.append(part.strip())
+    return [p for p in out if p]
+
+
+def told(paragraphs, wanted, most):
+    """The sentences that say most about what is wanted, each under its heading. Whole paragraphs show less: the short ones, which name a thing and say nothing of it, come first, and the long one that holds the answer finds no room any more."""
+    asked, rows = set(tokens(keys(wanted, 60))) or set(tokens(wanted)), []
+    docs = [asked & set(tokens(p)) for p in paragraphs]
+    seen, n = Counter(w for d in docs for w in d), len(docs)
+    worth = {w: log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) for w in asked}          # a word that stands all over the page tells one place from another no more
+    for i, (paragraph, held) in enumerate(zip(paragraphs, docs)):
+        whole, head = sum(worth[w] for w in held), HEADING.match(paragraph)
+        for j, piece in enumerate(pieces(paragraph)):
+            here = sum(worth[w] for w in held & set(tokens(piece)) | held & set(tokens(head[0] if head else "")))
+            rows.append((here + 0.5 * (whole - here) - 0.001 * len(piece) + 0.5 * (i == j == 0), i, j, piece))          # what stands around it says what it is about. An opening says what the whole is about
+    kept, size = [], 0
+    for row in sorted(rows, key=lambda r: (-r[0], r[1], r[2])):
+        if size and size + len(row[3]) > most:
+            continue
+        kept.append(row[1:])
+        size += len(row[3]) + 1
+        if size >= most:
+            break
+    out, last = [], (None, None)
+    for i, j, piece in sorted(kept):
+        if i == last[0]:
+            out[-1] += (" " if j == last[1] + 1 else " … ") + piece[:most]
+        else:
+            out.append((head[0] if (head := HEADING.match(paragraphs[i])) else "") + piece[:most])
+        last = (i, j)
+    return "\n".join(out)
 
 
 def encyclopedia(query, wanted, most, stated=False):
@@ -238,13 +282,14 @@ class _Table:
 
 class _Text(HTMLParser):
     """The paragraphs of a page, each with the heading above it, and the rows of its tables."""
-    ASIDE, BLOCK = ("script", "style", "figure", "nav", "footer"), ("h1", "h2", "h3", "h4", "p", "li", "dd")
+    ASIDE, BLOCK = ("script", "style", "figure", "nav", "footer"), ("h1", "h2", "h3", "h4", "p", "li", "dt", "dd")
     BARE = ("References", "External links", "See also", "Notes", "Further reading", "Bibliography", "Sources")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.tables = []                            # those that are open: a table that is read, "layout" for one that only puts things side by side, None for one that is left out
         self.skip, self.head, self.section, self.part, self.out, self.math, self.raised, self.tag, self.listed = 0, False, "", [], [], [], [], "", False
+        self.term, self.short = "", False           # what the entries below it are about, as in a list of the variants of an engine. Whether the last line was a short entry of a list
 
     def handle_starttag(self, tag, attrs):
         if self.math or tag == "math":
@@ -348,8 +393,9 @@ class _Text(HTMLParser):
                 t.end()
         elif tag in (*self.BLOCK, "ul", "ol") and self.inside():
             self.part.append(" ")
-        elif tag in (*self.BLOCK, "ul", "ol", "details"):
+        elif tag in (*self.BLOCK, "ul", "ol", "dl", "details"):
             self.flush()
+            self.term = "" if tag == "dl" and self.tag == "dd" else self.term           # a name with nothing under it stands above whatever comes next
             self.tag = "" if tag in ("ul", "ol") else self.tag
 
     def handle_data(self, data):
@@ -366,12 +412,24 @@ class _Text(HTMLParser):
         if self.listed and len(text) < 200:         # what the letters of a formula stand for belongs to the formula
             self.out[-1] += f"{'' if self.out[-1].endswith((':', ',')) else ';'} {text}"
         elif self.head:
-            self.section, self.head = text or self.section, False
-        elif len(text) > 25 and self.section not in self.BARE:
-            self.out.append((f"[{self.section}] " if self.section else "") + text)
+            self.section, self.head, self.term, self.short = text or self.section, False, "", False
+        elif self.tag == "dt":
+            self.term = text.rstrip(" :")
+        elif self.section not in self.BARE:
+            text = f"{self.term}: {text}" if self.term and self.tag != "p" else text
+            short = self.tag in ("li", "dd") and len(text) <= 80
+            if short and self.short and len(self.out[-1]) < 300:          # entries of a few words say more side by side
+                self.out[-1] += f"; {text}"
+            elif short or len(text) > 25:
+                self.out.append((f"[{self.section}] " if self.section else "") + text)
+            else:
+                return
+            self.short = short
 
 
 _shelf, _reading = {}, Lock()
+SEVERAL = re.compile(r"\bmay (?:also )?refer to\b")                             # a page that only tells pages of the same name apart
+LISTING = re.compile(r"(?:Portal|Template|Category|Wikipedia|Help|Book|File|Draft|Module|User|Talk):")          # pages of a book that only lead to others
 
 
 def shelf():
@@ -384,83 +442,171 @@ def shelf():
                 _shelf[path] = Archive(path)
             except (ImportError, RuntimeError, ValueError):
                 _shelf[path] = None
-    return [(p, a) for p, a in _shelf.items() if a is not None and p.parent == folder]
+    return sorted(((p, a) for p, a in _shelf.items() if a is not None and p.parent == folder and p.suffix == ".zim"), key=lambda x: -x[1].filesize)          # the one that holds most comes first
+
+
+def written(text):
+    """A page that is written with plain marks, as the page of a book: # before a heading, - before an entry, | between the cells of a table."""
+    out, table = [], []
+
+    def close():
+        if table:
+            out.append("<table>" + "".join(f"<tr>{''.join(f'<{tag}>{cell.strip()}</{tag}>' for cell in row.strip('|').split('|'))}</tr>" for n, row in enumerate(table) for tag in ("td" if n else "th",)) + "</table>")
+            table.clear()
+    for line in html.escape(text, quote=False).split("\n"):
+        if (line := line.strip()).startswith("|"):
+            table += [] if re.fullmatch(r"[|\s:-]+", line) else [line]
+            continue
+        close()
+        mark = re.match(r"(#+|[-*+]|\d+\.) +", line)
+        tag = "p" if not mark else "h2" if mark[1][0] == "#" else "li"
+        out += [f"<{tag}>{line[mark.end() if mark else 0:]}</{tag}>"] if line else []
+    close()
+    return "".join(out)
+
+
+def read(page):
+    """The paragraphs of a page."""
+    out = _Text()
+    out.feed(page)
+    out.flush()
+    return out.out
+
+
+def rest(title, held):
+    """What the whole article says beyond the part of it that is held, from a book of texts (evaluation/make_library.py)."""
+    have = {m[0] for p in held if (m := HEADING.match(p))}
+    for book in _texts():
+        if row := book.execute("SELECT held FROM page JOIN block ON block.id = page.block WHERE title = ?", (title,)).fetchone():
+            text = f"\0{bz2.decompress(row[0]).decode()}\0"
+            at = text.index(f"\0{title}\n") + len(title) + 2
+            return [p for p in read(written(text[at:text.index("\0", at)])) if (m := HEADING.match(p)) and m[0] not in have]
+    return []
+
+
+def _texts():
+    folder = Path(os.environ.get("EIC_LIBRARY") or Path.home() / ".eic" / "library")
+    for path in sorted(folder.glob("*.book")) if folder.is_dir() else ():
+        if path not in _shelf:
+            _shelf[path] = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True, check_same_thread=False)
+        yield _shelf[path]
 
 
 def names(text):
     """Runs of capitalised words in a text, the longest first: they are what most pages are called after."""
     runs = re.findall(r"(?:[A-Z][\w.'’-]*|\d{4})(?:\s+(?:of|the|de|van|von|and|&|[A-Z][\w.'’-]*|\d+))*", re.sub(r"(^|[.?!:]\s+)(?:The|A|An|In|On|At|Who|What|Which|When|Where|Why|How|Is|Are|Was|Were|Did|Do|Does|Name|Find|Give|Tell)\b", r"\1", text))
-    runs = [re.sub(r"\s+(?:of|the|de|van|von|and|&)$", "", r.strip()) for r in runs]
+    runs = [re.sub(r"(?:\s+(?:of|the|de|van|von|and|&)|['’]s?)$", "", r.strip()) for r in runs]
     return sorted({r for r in runs if len(r) > 2 and not r.isdigit()}, key=lambda r: -len(r))
 
 
-def called(book, words):
-    """Pages that are called like a run of the search words, the longest runs first."""
-    out = []
-    for n in range(min(5, len(words)), 0, -1):
-        for i in range(len(words) - n + 1):
-            run = " ".join(words[i:i + n])
-            for title in dict.fromkeys((run, run[0].upper() + run[1:])) if n > 1 or len(run) > 3 and run[0].isupper() else ():
-                if book.has_entry_by_title(title):
+def called(book, text, worth, most=4):
+    """Pages that are called like a run of a text's words, as it is written there: with initials, small words and commas. Of Edward S. Morse of Salem, Massachusetts, these are the pages Edward S. Morse and Salem, Massachusetts.
+    A run inside a longer one that was found does not count. Those with the rarest words come first."""
+    at, taken, out = [m.span() for m in re.finditer(r"\S+", text)], set(), {}
+    for n in range(min(8, len(at)), 0, -1):
+        for i in range(len(at) - n + 1):
+            run = text[at[i][0]:at[i + n - 1][1]].strip("\"“”„«»()[]{},;:!?… ")
+            words = run.split()
+            if not words or taken.issuperset(range(i, i + n)) or words[0] in SMALL or words[-1].lower() in SMALL or not (run[0].isupper() and len(run) > 3 and run.lower() not in SMALL if n == 1 else n < 5 or run != run.lower()):
+                continue
+            for title in dict.fromkeys(t for r in (run, re.sub(r"(?:['’]s?|\.)$", "", run)) for t in (r, r[:1].upper() + r[1:])):
+                if title and book.has_entry_by_title(title):
                     page = book.get_entry_by_title(title)
-                    out.append(page.get_redirect_entry().path if page.is_redirect else page.path)
-    return list(dict.fromkeys(out))
+                    out.setdefault(page.get_redirect_entry().path if page.is_redirect else page.path, sum(worth.get(w, 0.0) for w in set(tokens(title))))
+                    taken |= set(range(i, i + n))
+                    break
+    return sorted(out, key=lambda path: -out[path])[:most]
 
 
-def holding(book, words, enough=8, each=4, most=40):
-    """Pages that hold as much as possible of what the search words say. A book only lists the pages that hold every one of them, so words are left out until there are enough, beginning with those that stand on many pages and say the least."""
+def holding(book, words, worth, enough=8, each=4, keep=8, starts=3):
+    """Pages that hold as much as possible of what the search words say. A book only lists the pages that hold every one of them, and hardly any page holds every word of a question.
+
+    So it begins with the word that stands on the fewest pages and adds the others one after another, the rarer ones first, as long as a page is left. A rare word may lead nowhere, so the second and the third rarest get a beginning of their own."""
+    def pages_with(some):
+        return [page for hit in searched(book, some).get_results(0, 3 * each) if not LISTING.match(page := str(getattr(hit, "path", hit)))][:each]
+    rare, held = sorted((w for w in words if worth.get(w)), key=lambda w: -worth[w])[:keep], {}
+    for first in rare[:starts]:
+        now = (first,)
+        for w in rare:
+            more = tuple(x for x in words if x in (*now, w))
+            if w not in now and more not in held and (pages := pages_with(more)):
+                held[more] = pages
+            now = more if more in held else now
+        if len(now) == 1:
+            held[now] = pages_with(now)
+    out = []
+    for some in sorted(held, key=lambda some: -sum(worth[w] for w in some)):
+        if len(out) < enough:
+            out += [page for page in held[some] if page not in out]
+    return out
+
+
+def searched(book, words):
     from libzim.search import Query, Searcher
+    return Searcher(book).search(Query().set_query(" ".join(words)))
 
-    def hits(some, n):
-        found = Searcher(book).search(Query().set_query(" ".join(some)))
-        many = found.get_estimated_matches()
-        return many, [getattr(hit, "path", hit) for hit in found.get_results(0, n)] if many and n else []
-    worth = {w: log(1 + (book.article_count or 1) / n) for w in words if (n := hits([w], 0)[0])}
-    start = tuple(w for w in words if w in worth)
-    open_, seen, out = [(-sum(worth.values()), start)] if start else [], {start}, []
-    while open_ and len(set(out)) < enough and most:
-        _, now = heappop(open_)
-        found, most = hits(now, each)[1], most - 1
-        out += found
-        for less in {tuple(x for x in now if x != w) for w in now} - seen if len(found) < each and len(now) > 1 else ():
-            seen.add(less)
-            heappush(open_, (-sum(worth[x] for x in less), less))
-    return list(dict.fromkeys(out))
+
+def rarity(words, book=None):
+    """How much each word tells: the fewer pages of a book hold it, the more. Without a book, the largest one, where a word that stands nowhere counts as the rarest there is."""
+    if book:
+        return {w: log(1 + (book.article_count or 1) / n) for w in words if (n := searched(book, [w]).get_estimated_matches())}
+    with _reading:
+        book = max((b for _, b in shelf()), key=lambda b: b.article_count or 0)
+        return {w: log(1 + (book.article_count or 1) / max(1, searched(book, [w]).get_estimated_matches())) for w in words}
 
 
 def library(query, wanted, most, stated=False):
-    """Pages whose title or text fits the search words, from every book here. Of all pages found, those that say most about what is wanted."""
+    """Pages whose title or text fits the search words, from every book here. Of all pages found, those that say most about what is wanted. A page that several books hold is read in the largest of them, as some only print how it begins."""
     from libzim.suggestion import SuggestionSearcher
-    out, titles, asked = [], set(), f"{query} {wanted}"
+    out, titles, asked, words = [], set(), f"{query} {wanted}", query.split()
+    text = wanted if set(words) <= set(keys(wanted, 99).split()) else f"{query} | {wanted}"          # search words that were taken from a sentence have lost what stood between them
     with _reading:
-        for path, book in shelf():
-            found, dated = [], re.search(r"(\d{4}-\d{2})", path.stem)
-            for look in (lambda: called(book, query.split())[:4], lambda: holding(book, query.split()), lambda: [getattr(hit, "path", hit) for name in names(f"{query}. {wanted}")[:3] for hit in SuggestionSearcher(book).suggest(name).get_results(0, 1)]):
+        for _, book in (books := shelf()):
+            found, worth = [], rarity(words, book)
+            for look in (lambda: called(book, text, {w.lower(): n for w, n in worth.items()}), lambda: [getattr(hit, "path", hit) for name in names(wanted or query)[:3] for hit in SuggestionSearcher(book).suggest(name).get_results(0, 1)], lambda: holding(book, words, worth)):
                 try:
                     found += look()
                 except RuntimeError:
                     pass
-            for where in list(dict.fromkeys(found))[:12]:
-                item = book.get_entry_by_path(where).get_item()
-                if item.title in titles or "html" not in item.mimetype:
+            for where in list(dict.fromkeys(found))[:15]:
+                title = book.get_entry_by_path(where).title
+                if title in titles or LISTING.match(title):
                     continue
-                titles.add(item.title)
-                page = _Text()
-                page.feed(bytes(item.content).decode("utf-8", "replace"))
-                page.flush()
-                if page.out:
-                    out.append(({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else ""}, page.out))
-    ranked = weigh([[f"{about['title']}. {p}" for p in parts if not stated or STATED.search(p)] for about, parts in out], asked, stated)
+                path, fullest = next(((p, b) for p, b in books if b.has_entry_by_title(title)), (None, None))
+                if not fullest or "html" not in (item := fullest.get_entry_by_title(title).get_item()).mimetype or item.title in titles:
+                    continue
+                titles |= {title, item.title}
+                dated = re.search(r"(\d{4}-\d{2})", path.stem)
+                if (held := read(bytes(item.content).decode("utf-8", "replace"))) and not SEVERAL.search(held[0][:300]):
+                    out.append(({"title": item.title, "url": f"https://en.wikipedia.org/wiki/{item.title.replace(' ', '_')}", "date": dated[1] if dated else ""}, held + rest(item.title, held)))
+    ranked = weigh([[p for p in parts if not stated or STATED.search(p)] for _, parts in out], asked, stated, [about["title"] for about, _ in out], text)
     return [{**out[i][0], "text": best(out[i][1], asked, 1100, stated)} for i in ranked[:most]]
 
 
-def weigh(pages, wanted, stated=False):
-    """The order of pages by their best paragraphs: rare words of what is wanted count most. stated: an equation is wanted, and one that holds its numbers counts more."""
-    asked, docs = set(tokens(keys(wanted, 40))), [[Counter(tokens(p)) for p in page] for page in pages]
-    n, seen = sum(map(len, docs)) or 1, Counter(w for page in docs for d in page for w in d.keys() & asked)
-    worth = {w: log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) for w in asked}
-    score = [max((sum(worth[w] for w in asked & d.keys()) * (1.3 if stated and FILLED.search(p) else 1.0) for p, d in zip(page, words)), default=0.0) for page, words in zip(pages, docs)]
-    return sorted(range(len(pages)), key=lambda i: -score[i])
+def by_name(title, text):
+    """Does a text name what a page is about, and not only something longer that holds the same words? "Mount Everest's height" names Mount Everest, but neither Everest nor Mount."""
+    bare = re.sub(r"\s*\([^)]*\)$", "", title)
+    if len(bare) < 4 or bare == bare.lower():
+        return False
+    for m in re.finditer(rf"(?<!\w){re.escape(bare)}(?!\w)", text):
+        before, after = re.search(r"(\S+)\s+$", text[:m.start()]), re.match(r"\s+(\S)", text[m.end():])
+        if not (after and after[1].isupper()) and not (before and before[1][0].isupper() and before[1].lower() not in SMALL and before[1][-1] not in ".,:;?!"):
+            return True
+    return False
+
+
+def weigh(pages, wanted, stated=False, titles=(), text=""):
+    """The order of pages by their best paragraphs: rare words of what is wanted count most. A page that is called after what is wanted counts more, and most if its title says nothing else or if the text itself names it.
+    stated: an equation is wanted, and one that holds its numbers counts more."""
+    asked = set(tokens(keys(wanted, 40)))
+    docs, named = [[asked & set(tokens(p)) for p in page] for page in pages], [set(tokens(re.sub(r"\([^)]*\)", "", t))) - SMALL for t in titles] or [set() for _ in pages]
+
+    def rare(places):
+        seen, n = Counter(w for d in places for w in d), len(places) or 1
+        return {w: log(1 + (n - seen[w] + 0.5) / (seen[w] + 0.5)) for w in asked}
+    worth, known = rare([d for page in docs for d in page]), rare([set().union(asked & name, *page) for name, page in zip(named, docs)])
+    score = [max((sum(worth[w] for w in d) * (1.3 if stated and FILLED.search(p) else 1.0) for p, d in zip(page, held)), default=0.0) + sum(known[w] for w in name & asked) * len(name & asked) / max(1, len(name)) for page, held, name in zip(pages, docs, named)]
+    return sorted(range(len(pages)), key=lambda i: -score[i] * (1.5 if titles and by_name(titles[i], text) else 1.0))
 
 
 def places():
@@ -474,7 +620,7 @@ SEARCH = {"library": library, "encyclopedia": encyclopedia, "medical literature"
 
 def look(place, query, wanted="", most=3, stated=False):
     """[{"title", "url", "date", "text"}] from one place. stated: an equation is wanted."""
-    query = discreet(query)
+    query = " ".join(query.split()[:40]) if place == "library" else discreet(query)
     if not query:
         return []
     try:
@@ -509,20 +655,12 @@ def glance(text, most=3):
 
     pages: what was found. share: how much of what the request says stands on the best page, rare words counting most. weight: how much that is by itself, as a page that shares nothing but common words with a request says nothing about it."""
     asked = asking(text)
-    query, words = keys(discreet(asked), 8), set(tokens(keys(asked, 40)))
+    query, words = keys(asked, 40), set(tokens(keys(asked, 40)))
     if not query or not shelf():
         return {"pages": [], "share": 0.0, "weight": 0.0, "query": query}
     pages, worth = look("library", query, asked, most), rarity(words)
     held = [sum(worth[w] for w in words & set(tokens(f"{p['title']} {p['text']}"))) for p in pages]
     return {"pages": pages, "share": round(max(held, default=0.0) / (sum(worth.values()) or 1.0), 3), "weight": round(max(held, default=0.0), 1), "query": query}
-
-
-def rarity(words):
-    """How much each word tells: the fewer pages of the largest book hold it, the more. A word that stands nowhere counts as the rarest there is."""
-    from libzim.search import Query, Searcher
-    with _reading:
-        book = max((b for _, b in shelf()), key=lambda b: b.article_count or 0)
-        return {w: log(1 + (book.article_count or 1) / max(1, Searcher(book).search(Query().set_query(w)).get_estimated_matches())) for w in words}
 
 
 def equations(query, wanted="", most=2):

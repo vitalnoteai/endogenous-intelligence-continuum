@@ -366,6 +366,8 @@ class Thinking:
                         out[same] = max(out[same], (out[same][0], ground, sure, f["id"]), key=lambda line: line[2])
                         continue
                 out.append((body["bare"], ground, sure, f["id"]))
+        if any(line[1] in HEAD and line[1] not in HUNCHES for line in out):         # the same head has thought about it since. Of 218 practice answers 77 of 109 were right where the first thought had been the same, and 81 of 109 where it had not, so it says nothing any more
+            out = [line for line in out if line[1] not in HUNCHES]
         known = [line[0] for line in out]
         for f in trail:                             # a verdict speaks for a result or against it, as strongly as such verdicts have been right
             for result, holds in (f["body"] or {}).get("verdicts") or () if f["way"] == "prove" else ():
@@ -455,8 +457,9 @@ class Thinking:
 
     @staticmethod
     def programs(need):
-        """The steps that a program could work out. Where the request shows examples there are none: a program for the open case alone only carries out what somebody has made of the request, right or wrong, and one that does the examples as well can be tested on them."""
-        return [s for s in need.get("steps") or () if s["how"] == "compute" and not need.get("shown")]
+        """The steps that a program could work out, and those that have to be reasoned out, as whoever plans mostly does not see that sorting, counting and comparing are work for a program. One that only states an answer is found out.
+        Where the request shows examples there are none: a program for the open case alone only carries out what somebody has made of the request, right or wrong, and one that does the examples as well can be tested on them."""
+        return [s for s in need.get("steps") or () if s["how"] in ("compute", "reason") and not need.get("shown")]
 
     def computable(self, need, trail, options):
         """Is this for a program to work out? So the plan says, until a program has come back without a result that could be right."""
@@ -696,7 +699,14 @@ class Thinking:
         used = [f["id"] for f in trail if f["status"] == "found" and f["way"] in FACTS]
         success = (r["success"] or {}).get("criteria") or []
         return self.work("compose", r, lambda stop: T.compose(model, r, meaning, success, found, faults, self.lessons(r), stop, settled, seed=len(trail), result=result),
-                         lambda out: self.drafted(r["id"], out, ground or rests, used=used, settled=settled is not None, own=own))
+                         lambda out: self.drafted(r["id"], out, ground or rests, used=used, settled=settled is not None, own=own and self.carried(used, out[1], T.choices(r["text"]))))
+
+    def carried(self, used, bare, options):
+        """Does a result that was read out of findings stand in them? Otherwise it comes from whoever read them, who has been heard already. A laboratory report that does not name a value confirms none."""
+        if not bare:
+            return True
+        held = [self.state.get("finding", i) for i in used]
+        return T.stands(bare, " ".join(str([f["answer"], *(f["body"].get(k) for k in ("value", "out", "data", "quotes", "sources"))]) for f in held), options)
 
     @staticmethod
     def mendable(trail, draft):
@@ -1019,8 +1029,8 @@ class Thinking:
             notes = ["What I could not settle: " + " ".join(left)] if left else []
             if meaning.get("harm") and "source" not in grounds:
                 notes.append("I found no source that confirms this. Where someone could come to harm, check it before you act on it.")
-            elif best and best["sure"] < SURE:
-                notes.append("The ways I tried do not agree well enough for me to be sure of this.")
+            elif best and best["sure"] < (SURE if len(rivals) > 1 else FAIR):
+                notes.append("The ways I tried do not agree well enough for me to be sure of this." if len(rivals) > 1 else "Nothing that I tried confirms this. Take it as my best guess.")
             if before := (request["basis"] or {}).get("before"):       # it had been in doubt, and the person has seen the earlier answer
                 same = best and T.alike(best["result"], before["basis"].get("result"), T.choices(request["text"])) or draft["answer"].strip() == before["answer"].strip()
                 notes.insert(0, f"I have worked this out again, because {before['why']}. " + ("It stays as it was." if same else f"This takes the place of what I had said before: {T.brief(before['answer'], 160)}"))

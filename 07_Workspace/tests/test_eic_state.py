@@ -8,6 +8,7 @@ import random
 import re
 import sqlite3
 import unittest
+from datetime import datetime, timezone
 from decimal import Decimal as D
 from math import exp
 from pathlib import Path
@@ -135,6 +136,25 @@ class Testing(unittest.TestCase):
         for work in mind.reading():
             work.finish(JOBS[work.task["do"]](work.task))
         return mind, kid, mind.brief(kid)
+
+    def test_the_time_people_gave_does_not_run_while_nobody_can_work(self):
+        """The server was stopped in the middle of a piece of work. When it came back two hours later the time for that work was over, and all it would have done is to hand over nothing."""
+        with TemporaryDirectory() as home, patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_SEED": "none"}):
+            mind = Mind("testing", crew=Mock(size=2), idle=0)
+            stopped = time() - 7200
+            asked = lambda left, ago: mind.state.add("request", text="Simulate it.", status="open", need={"within": 5400}, basis={}, deadline=stopped + left, created=datetime.fromtimestamp(stopped - ago, timezone.utc).isoformat())
+            left = lambda rid: round((mind.state.get("request", rid)["deadline"] - time()) / 60)
+            before, over, since = asked(2400, 3000), asked(-60, 9000), asked(7230, -7199)
+            mind.state.memo("controller", {"owner": "the one that was stopped", "at": stopped})
+            self.assertTrue(mind.leading())
+            self.assertEqual((left(before), left(over), left(since)), (40, -121, 0))           # whose time was over before stays there, and who has asked since then has lost none
+            mind.state.memo("controller", {"owner": mind.owner, "at": time() - 600})            # the whole machine was asleep
+            self.assertTrue(mind.leading())
+            self.assertEqual(left(before), 50)
+            mind.close()
+            again = Mind("testing", crew=Mock(size=2), idle=0)
+            self.assertAlmostEqual(again.state.memo("controller")["last"], time(), delta=5)
+            again.close()
 
     def carry_out(self, proposals, subject):
         work = next(w for w in proposals if w.subject == subject)
