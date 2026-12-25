@@ -27,6 +27,14 @@ class Examiner(unittest.TestCase):
         self.assertTrue(O.right(row, f"```python\ndef twice(x):\n    return 2 * x\n```\nThe tests:\n{shown}"))
         self.assertFalse(O.right(row, f"```python\ndef twice(x):\n    return x\n```\nThe tests:\n{shown}"))
 
+    def test_a_result_of_several_lines_is_read_to_its_end(self):
+        """Only the first line after the last "Answer:" was looked at, so nobody could have got a grid right."""
+        grid = "1 2 3\n4 5 6\n7 8 9"
+        for text in (f"Answer:\n{grid}", f"{grid}\n\nAnswer: 1 2 3 / 4 5 6 / 7 8 9", f"Answer:\n```\n{grid}\n```\nEvery row holds each number once.", f"I tried 1 2 3 first.\n\n**Answer:** 1 2 3\n4 5 6\n7 8 9"):
+            self.assertTrue(O.laid_out(text, grid), text)
+        for text in ("Answer: 7 8 9", "Answer:\n1 2 3\n4 5 6\n7 9 8", "", "Answer:\n1 2 3\n4 5 6"):
+            self.assertFalse(O.laid_out(text, grid), text)
+
     def test_choices_and_numbers(self):
         self.assertTrue(O.right({"how": "choice", "key": ["G", ".491"]}, "It comes to 0.49.\nAnswer: G"))
         self.assertFalse(O.right({"how": "choice", "key": ["G", ".491"]}, "Answer: B"))

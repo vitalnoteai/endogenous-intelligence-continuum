@@ -237,6 +237,19 @@ class Answering(Talk):
         self.assertEqual(view["answer"], "It is 42.")
         self.assertIn("program", view["basis"]["ground"])
 
+    def test_a_result_of_several_lines_is_handed_over_whole(self):
+        """EIC's program had solved the grid, and the person got its last row."""
+        grid = "1 2 3\n3 1 2\n2 3 1"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the grid"}]), opinion="RESULT: unknown", program="```python\nrows = [[1, 2, 3], [3, 1, 2], [2, 3, 1]]\nfor row in rows:\n    print(*row)\n```",
+                   answer=lambda told: f"Answer:\n{grid}" if f"settled: {grid}\nAll 3 lines of it belong to the answer" in told else "I do not know.\nRESULT: unknown")
+        view = self.ask("Fill in the grid.\n1 _ 3\n_ 1 _\n2 _ 1")
+        self.assertEqual(view["answer"], f"Answer:\n{grid}")
+        self.assertIn("program", view["basis"]["ground"])
+        self.assertEqual([T.result_of(x)[1] for x in (f"So it is this.\n\nAnswer:\n{grid}", f"**Answer:**\n```\n{grid}\n```", f"Answer:\n{grid}\nEvery row holds each number once, and so does every column of it.", "Answer:\n\nParis")], [grid, grid, None, "Paris"])
+        self.assertTrue(T.alike("1 2 3 / 3 1 2 / 2 3 1", grid))
+        self.assertFalse(T.alike("1 2 3 / 3 1 2 / 2 1 3", grid))
+        self.assertEqual([T.printed({"end": x}) for x in ("try 1\ntry 2\nAnswer: 2\n", "\n".join(map(str, range(99))), "a b\nc d\n")], ["Answer: 2", "98", "a b\nc d"])
+
     def test_an_answer_that_rambles_is_put_briefly_before_the_person_sees_it(self):
         self.speak(answer=lambda told: "It is Paris.\nRESULT: Paris" if "settled: Paris" in told else "Wait, let me think again. " * 60 + "\nRESULT: Paris", opinion="RESULT: Paris")
         self.assertEqual(self.ask("What is the capital of France?")["answer"], "It is Paris.")

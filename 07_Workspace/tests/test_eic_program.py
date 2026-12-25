@@ -12,6 +12,15 @@ class Computing(unittest.TestCase):
         out = run("x = sum(range(10))\nprint('sum', x)\nanswer = {'sum': x, 'half': x / 2}")
         self.assertEqual((out["ok"], out["value"], out["out"]), (True, {"sum": 45, "half": 22.5}, "sum 45\n"))
 
+    def test_what_one_print_or_one_loop_says_belongs_together(self):
+        """Of a solved grid only the last row was handed over, because only the last line that a program printed was taken for its result."""
+        grid = "rows = [[1, 2], [3, 4]]\nprint('begun')\n"
+        for source, end in ((grid + "for row in rows:\n    print(*row)", "1 2\n3 4\n"), (grid + "for row in rows:\n    for x in row:\n        print(x, end=' ')\n    print()", "1 2 \n3 4 \n"),
+                            (grid + "print('\\n'.join(str(r) for r in rows))\nprint()", "[1, 2]\n[3, 4]\n"), (grid + "def show(rows):\n    for row in rows:\n        print(*row)\nshow(rows)", "1 2\n3 4\n"),
+                            ("for k in range(3):\n    print('try', k)\nprint(7)", "7\n"), ("x = 1", "")):
+            self.assertEqual(run(source)["end"], end)
+        self.assertEqual(run("print('a')\nprint('b', file=None)\nanswer = 3")["out"], "a\nb\n")
+
     def test_what_is_given_is_at_hand(self):
         self.assertEqual(run("answer = len(request.split()) + data['more']", given={"request": "three short words", "data": {"more": 4}})["value"], 7)
 

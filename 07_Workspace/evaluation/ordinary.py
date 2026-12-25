@@ -182,6 +182,13 @@ def final(answer):
     return (lines[-1] if lines else "").strip().strip("*`. ")
 
 
+def laid_out(answer, key):
+    """Does an answer give a result of several lines, such as a grid? The same entries in the same order count, however the lines are divided, and whether they stand below the last "Answer:" or right above it."""
+    entries = lambda text: re.findall(r"[^\s/|,;`*]+", re.sub(r"(?i)(?:final )?answer[^\S\n]*(?:is)?[^\S\n]*[::]", " ", text))
+    told, wanted = entries(answer), entries(key)
+    return any(told[i:i + len(wanted)] == wanted for i in range(max(0, len(told) - 2 * len(wanted)), len(told) - len(wanted) + 1))
+
+
 def right(row, answer):
     how, key = row["how"], row["key"]
     if not answer or not answer.strip():
@@ -208,7 +215,8 @@ def right(row, answer):
     if how == "puzzle":
         import reasoning_gym as rg
         data = rg.create_dataset(key["kind"], size=key.get("size", 1), seed=key["seed"])
-        return data.score_answer(final(answer), data[key.get("at", 0)]) >= 0.99
+        puzzle = data[key.get("at", 0)]
+        return data.score_answer(final(answer), puzzle) >= 0.99 or "\n" in str(puzzle["answer"]).strip() and laid_out(answer, str(puzzle["answer"]))
     if how == "code":
         sys.path[:0] = [str(HOME)] if str(HOME) not in sys.path else []
         from bridge.eic.program import run

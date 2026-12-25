@@ -70,6 +70,7 @@ MEND = """Your part: write a Python function `mend(text)` that takes a finished 
 At most 15 lines. Never copy the answer or the request into the function: `text` and the variable `request` hold them. Available: the standard library for computing. If a fault can only be put right by writing new content, return the text unchanged. Reply with the function only, in one ```python block.
 """
 
+ROWS = 40                   # lines from which on what a program printed is a trace and not a result
 LENGTHY = 2400          # word parts that a program may have. One that has to try out many ways needs more than a sum does, and one that is cut off is worth nothing
 
 BEGUN = "```python\n"        # the words with which a reply begins that is to be a program
@@ -388,19 +389,41 @@ def stitched(model, source, stop, most=5):
 PROGRAMS = r"```.*?(?:```|\Z)|<function-call>.*?(?:</function-call>|\Z)"      # where a reply holds a program and not words
 
 
+def block(text):
+    """The lines at the end of a text that belong together, such as the rows of a grid: as many words in each, or as many signs. "" if there are not at least two."""
+    lines = [l.rstrip() for l in text.rstrip().split("\n") if not l.strip().startswith("```")]
+    like, n = lambda x: x.strip() and (len(x.split()) == len(lines[-1].split()) or len(x) == len(lines[-1])), 1
+    while n < len(lines) and like(lines[-n - 1]):
+        n += 1
+    return "\n".join(lines[-n:]) if n > 1 else ""
+
+
+def printed(out):
+    """The result of a program that has printed it instead of keeping it in `answer`: all that its last print says, or its last loop of them. A solved grid once lost all its rows but the last one on the way.
+    A last line that calls itself the result stands for itself, and so does the last line of a long trace."""
+    end = (out.get("end") or out.get("out") or "").strip("\n").rstrip()
+    last = end.split("\n")[-1].strip()
+    return last if end.count("\n") >= ROWS or re.match(r"(?i)\W*(?:(?:the|final|my)\s+)*(?:answer|result|solution|total)\b", last) else end
+
+
 def ran(said, given):
     """A thought that came out as a program is run, since that is what it is good for. Returns (program, result), or None."""
     for source in [*blocks(said), *re.findall(r"<function-call>\s*(.*?)\s*</function-call>", said, re.S)]:
         if re.search(r"(?m)^\s*(?:def|import|from|for|while)\b", source):
             out = P.run(source, given=given)
-            value = out["value"] if out.get("value") is not None else (out.get("out") or "").strip().split("\n")[-1]
+            value = out["value"] if out.get("value") is not None else printed(out)
             if out["ok"] and value not in (None, "", "None"):
                 return source, value
     return None
 
 
+HEADED = re.compile(r"(?im)^[\s>*_`#-]*(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:[\s*_`]*$")          # a line that says that the result comes below it
+
+
 def result_of(text):
     """An answer without its last line for EIC, and the bare result from that line: None if there is no single one, "" if it is not known. A reply that was cut off has not come to its result."""
+    if not getattr(text, "cut", False) and (heads := [*HEADED.finditer(text)]) and (below := block(text[heads[-1].end():])) and below.count("\n") + 1 == sum(bool(l.strip().strip("`")) for l in text[heads[-1].end():].split("\n")):
+        return (text[:heads[-1].start()] + below).strip() if "RESULT" in heads[-1][0] else str(text).strip(), below          # a result of several lines, such as a grid
     lines, bare = text.rstrip().split("\n"), None
     marked = [i for i, l in enumerate(lines) if re.match(r"[\s>*_`#-]*RESULT[\s*_`]*:", l)]
     if marked:
@@ -439,7 +462,7 @@ def norm(text):
     """A bare result without case, marks and articles."""
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text).casefold())
     text = re.sub(r"(?<!\d)\.|\.(?!\d)", "", text.replace("−", "-").replace("’", "").replace("'", ""))
-    text = re.sub(r"[^\w\s.\-/+]", " ", text)
+    text = re.sub(r"(?<!\S)/(?!\S)", " ", re.sub(r"[^\w\s.\-/+]", " ", text))              # a stroke that stands alone only keeps rows apart
     return " ".join(w for w in re.sub(r"(?<=\w)-(?=[^\W\d])", " ", text).split() if w not in ("a", "an", "the"))
 
 
@@ -667,7 +690,8 @@ def brings(text):
 
 def asked_for(model, said, text, stop):
     """The bare result of an answer that does not name it by itself. The answer is for the person, so this is only asked afterwards."""
-    return result_of("RESULT: " + model.say([*said, {"role": "assistant", "content": text}, {"role": "user", "content": BARE}], None, 160, 0.0, stop).strip().split("\n")[0])[1]
+    told = model.say([*said, {"role": "assistant", "content": text}, {"role": "user", "content": BARE}], None, 400, 0.0, stop).strip()          # room for a grid, which most results do not need
+    return block(told) or result_of(f"RESULT: {told.split(chr(10))[0]}")[1]
 
 
 def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None, result=None):
@@ -738,7 +762,7 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
         out = P.run(source, given=given)
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
-            out["value"] = out["value"] if out.get("value") is not None else out["out"].strip().split("\n")[-1]
+            out["value"] = out["value"] if out.get("value") is not None else printed(out)
             if out["value"] not in ("", [], {}) or attempt == 2 and out["value"] != "":
                 return out
         why = out.get("error") or ("It ran, but the variable `answer` was not set." if out.get("value") is None else "It ran, and nothing came out. Compare what the program takes each thing for with what the request says about it.")

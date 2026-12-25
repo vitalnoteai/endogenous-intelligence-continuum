@@ -116,7 +116,20 @@ def plain(v, deep=0):
         return plain(v.tolist(), deep + 1)
     return str(v)
 name = order["name"]
-reply, space = {"ok": False}, {"__name__": "__main__", **order["given"]}
+rounds, piece = {int(k): v for k, v in (order.get("rounds") or {}).items()}, [None, []]
+def say(*words, **more):
+    """Keeps apart what the last print has said, or the last loop of them."""
+    if more.get("file") is not None:
+        return print(*words, **more)
+    part, at = io.StringIO(), sys._getframe(1).f_lineno
+    print(*words, **{**more, "file": part})
+    text, at = part.getvalue(), rounds.get(at, at)
+    told.write(text)
+    if at != piece[0] and text.strip():
+        piece[:] = [at, []]
+    if at == piece[0]:
+        piece[1].append(text)
+reply, space = {"ok": False}, {"__name__": "__main__", "print": say, **order["given"]}
 spent, begun, last = {}, time.monotonic(), [time.process_time()]
 def watch(_, frame):
     """Every twentieth of a second of computing: in which line of the program is it? When the time is up, that is told together with what it had printed."""
@@ -221,7 +234,7 @@ except BaseException as error:
     reply["error"] = f"{type(error).__name__}: {error}"[:600] + (f" (line {line}{': ' + said[:200] if said else ''})" if line else "")
 finally:
     sys.stdout = real
-reply["out"] = told.getvalue()[:order["most"]]
+reply["out"], reply["end"] = told.getvalue()[:order["most"]], "".join(piece[1])[:order["most"]]
 if lines:
     reply["ways"] = {"lines": lines, "late": sorted(late), "values": values, "closed": sorted({line for part in closed.values() for line in part})}
 print("\n" + json.dumps(reply))
@@ -250,6 +263,16 @@ def vet(source, files=False):
         if isinstance(node, ast.Attribute) and node.attr.startswith("_") and node.attr not in SPARED:
             return f"The attribute {node.attr} is not available in here."
     return None
+
+
+def rounds(source):
+    """{line: where the outermost loop begins that it stands in}. What one loop prints belongs together."""
+    out = {}
+    for node in ast.walk(ast.parse(source)):        # outer ones come before inner ones
+        if isinstance(node, (ast.For, ast.While)):
+            for line in range(node.lineno, node.end_lineno + 1):
+                out.setdefault(line, node.lineno)
+    return out
 
 
 def needed(source):
@@ -285,12 +308,12 @@ def deeds(source):
 
 
 def run(source, call=None, inputs=(), seconds=10, memory=1_500_000_000, given=None, folder=None, name="program", shared=None, asked=None):
-    """Run a program, which finds what is `given` in variables of those names. Returns {"ok", "out": what it printed, "value": its variable `answer`} or, for a call, "values": [[worked, value]]; "error" if it failed.
+    """Run a program, which finds what is `given` in variables of those names. Returns {"ok", "out": what it printed, "end": what its last print said, or the last loop of them, "value": its variable `answer`} or, for a call, "values": [[worked, value]]; "error" if it failed.
     folder: where it finds data/ to read and work/ to write in, if it works with files. shared: where the list of fonts is kept for all of them. asked: {line: names} of its conditions, if it is to be counted which ways it takes ("ways")."""
     fault = vet(source, bool(folder))
     if fault:
         return {"ok": False, "out": "", "error": fault}
-    order = {"source": source, "call": call, "inputs": [list(i) for i in inputs], "seconds": max(1, int(seconds)), "modules": needed(source), "asked": asked, "memory": memory, "most": MOST, "given": given or {}, "largest": 0, "name": name}
+    order = {"source": source, "call": call, "inputs": [list(i) for i in inputs], "seconds": max(1, int(seconds)), "modules": needed(source), "rounds": rounds(source), "asked": asked, "memory": memory, "most": MOST, "given": given or {}, "largest": 0, "name": name}
     env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": "0", **{k: os.environ[k] for k in ("SYSTEMROOT",) if k in os.environ}}
     if folder:
         home, fonts = Path(folder).resolve(), drawing(shared or Path(folder).resolve().parent)

@@ -567,9 +567,10 @@ class Thinking:
         """What the last words to the person start from."""
         if best is None:
             return "This could not be found out. Say plainly what is not known, and what is."
+        rows = f"All {str(best['result']).count(chr(10)) + 1} lines of it belong to the answer, one below the other, also where one line is asked for. " if "\n" in str(best["result"]) else ""
         if best["sure"] < FAIR:
-            return f"This could not be settled. The likeliest is {best['result']}\nGive it as your best guess, unchanged and in the form that the request asks for, and say plainly that you could not confirm it."
-        return f"The result has been worked out and is settled: {best['result']}\nWrite the answer with exactly this result in it, unchanged, in the form that the request asks for. Follow everything the request says about the form, also about the last line. Give the reason in one to three sentences, unless the request leaves no room for it."
+            return f"This could not be settled. The likeliest is {best['result']}\n{rows}Give it as your best guess, unchanged and in the form that the request asks for, and say plainly that you could not confirm it."
+        return f"The result has been worked out and is settled: {best['result']}\n{rows}Write the answer with exactly this result in it, unchanged, in the form that the request asks for. Follow everything the request says about the form, also about the last line. Give the reason in one to three sentences, unless the request leaves no room for it."
 
     # ---- everything that has to be written: texts, advice, plans, explanations, code
 
