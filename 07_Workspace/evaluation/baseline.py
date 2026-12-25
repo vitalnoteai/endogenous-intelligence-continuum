@@ -421,6 +421,20 @@ DECISIONS = [
      "Admission orders are written at admission, and are not written over a chart that has been kept for three weeks. A project that had been begun from nothing and had learned its own time estimates and its own trust in "
      "each kind of evidence was started once more where a seed was at hand, and had them replaced by the seed's. That happened to the memory of the practice rounds by a mistake in starting it. It was noticed within three "
      "minutes from forecasts that were too short, the round was stopped, and the memory was put back from a copy taken a minute before."),
+    ("Whether a quantity that is asked for from given quantities is calculated", "Always. Where every choice that a request offers is a number and what stands before the choices gives a measurement, a program is planned "
+     "before anything else, whatever the plan said",
+     "A dose is calculated from the weight on the chart, whoever wrote the order, and nobody estimates it by eye. Asked to estimate the temperature of dry air from what a wet-bulb thermometer showed, EIC planned to look "
+     "it up and did not, answered from its head twice, agreed with itself and was 93% sure of the wrong choice. Nothing had been calculated. The numbers among the choices no longer count as data that a request brings "
+     "along either: they are what is asked for. What counts as a measurement (a decimal point, or a unit written onto the number) is a choice of this project with no measurement behind it."),
+    ("Who writes a long settled result into the answer", "EIC itself. Whoever writes the answer puts a mark where the result belongs and writes only what is to be said around it. With no mark, two marks or no end within the "
+     "room, the result goes out as it is",
+     "A laboratory's printout is attached to the report, and nobody types it in again. The language model writes a quarter as fast as it reads. A board of a hundred numbers had been worked out and tested after 191 "
+     "seconds, and whoever was to write the answer typed for 72 more, was cut off, and the board went out as it was. A result counts as long when it has more characters than the write-up has word parts, so that typing "
+     "it off would take longer than all there is to say about it."),
+    ("Who writes first when a request comes in: whoever understands it, or whoever answers it at once", "Whoever understands it. The first answer waits while its request is being read and written down, and goes on from where it stopped",
+     "The primary survey is finished before anybody starts on the rest. It is short, and what is to be tested, what counts as success and when an answer may go out all wait for it. The language model writes two "
+     "replies at once each at half speed, so the order costs nothing in all. Understanding one practice question took 64 seconds: 20 to read it and 43 to write 211 word parts beside a first answer that was called "
+     "off later. Alone it writes them in 19. Before this the first answer waited only for tests, and not for the understanding."),
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project

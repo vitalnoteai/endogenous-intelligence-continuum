@@ -75,7 +75,7 @@ LENGTH = {                          # word parts that could be written in the ti
 PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
 ELSE = "\x00another result"          # stands for a result that nobody has come to yet
 APART = {"explore world"}           # steps that need no language model and run in a process of their own
-THINKS = {"understand", "compose", "opinion", "think", "reconsider"}          # steps in which the language model only thinks. For another one of these, no first answer has to wait
+THINKS = {"compose", "opinion", "think", "reconsider"}          # steps in which the language model only thinks about the answer. For another one of these, no first answer has to wait. For the reading of its own request it does
 
 
 def together(a, b, among=0):
@@ -531,7 +531,9 @@ class Thinking:
         return monotonic() - begun > max(LONG[0], LONG[1] / self.pace())
 
     def outweighed(self, rid, model):
-        """Is another kind of test of the same request being written or read just now? It was only ordered because the first answer drags, and is worth more for its time. So that answer waits meanwhile, as in shock the blood goes first to the organs that cannot wait: two replies at once each take twice as long."""
+        """Is another kind of test of the same request being written or read just now? It was only ordered because the first answer drags, and is worth more for its time. So that answer waits meanwhile, as in shock the blood goes first to the organs that cannot wait: two replies at once each take twice as long.
+        The same holds while the request is being understood. The primary survey is finished before anybody starts on the rest: it is short, and what is to be tested, what counts as success and when an answer may go out all wait for it.
+        Understanding one practice question took 64 seconds, 20 to read it and 43 to write 211 word parts at half speed beside the first answer, which was called off later. Alone it writes them in 19."""
         speaking = getattr(model, "speaking", ())
         return any(w.stop in speaking for w in list(self.mind.running.values()) if w.subject == rid and w.voice and not w.over and w.action not in THINKS)
 
@@ -687,6 +689,9 @@ class Thinking:
         rows = f"All {str(best['result']).count(chr(10)) + 1} lines of it belong to the answer, one below the other, also where one line is asked for. " if "\n" in str(best["result"]) else ""
         if best["sure"] < FAIR:
             return f"This could not be settled. The likeliest is {best['result']}\n{rows}Give it as your best guess, unchanged and in the form that the request asks for, and say plainly that you could not confirm it."
+        if T.attached(best["result"]):             # a printout is attached to the report, and nobody types it in again
+            return (f"The result has been worked out and is settled: {best['result']}\nIt is long, so do not write it out again. Write the answer in the form that the request asks for, and put {T.HERE} on a line of its own "
+                    f"where the result belongs: the result will be put there exactly as it is. Give the reason in one to three sentences, unless the request leaves no room for it. If the request asks for the result and nothing else, reply with {T.HERE} alone.")
         return f"The result has been worked out and is settled: {best['result']}\n{rows}Write the answer with exactly this result in it, unchanged, in the form that the request asks for. Follow everything the request says about the form, also about the last line. Give the reason in one to three sentences, unless the request leaves no room for it."
 
     # ---- everything that has to be written: texts, advice, plans, explanations, code
@@ -913,7 +918,9 @@ class Thinking:
                 out = {**out, "kind": "text"}
             criteria = [c for c in out["success"] if c.strip() and (out["kind"] != "single" or Q.ASKS.search(c.strip()))] or ([out["asks"]] if out["kind"] == "single" and out["asks"].strip() else ["It answers what was asked, and it is right."])          # what a question tells is not what its answer has to fulfil
             self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], one=out["kind"] == "single", follows=out["follows"])
-            self.state.amend("request", rid, "need", result=out["form"], format=None, steps=self.plan([*([{"how": "build", "what": out["asks"]}] if out["kind"] == "code" and not any(s["how"] == "build" for s in out["steps"]) else []), *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
+            self.state.amend("request", rid, "need", result=out["form"], format=None, steps=self.plan([*([{"how": "build", "what": out["asks"]}] if out["kind"] == "code" and not any(s["how"] == "build" for s in out["steps"]) else []),
+                                                                                               *([{"how": "compute", "what": out["asks"]}] if out["kind"] == "single" and not any(s["how"] in ("compute", "reason") for s in out["steps"]) and T.quantity(self.mind._request(rid)["text"]) else []),         # a quantity that follows from given quantities is calculated, whatever the plan says, and before anything is looked up
+                                                                                               *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
             self.state.set("request", rid, truth={"facts": out["given"], "still unknown": out["missing"]}, change={"missing": " ".join(out["missing"] or ["Nothing has to be found out first."])},
                            success={"criteria": criteria, "judged by": ["ways that do not rest on each other coming to the same result" if out["kind"] == "single" else "a check of the finished answer against each of these points",
                                                                         *(["a program that measures the form"] if out["measurable"] and out["kind"] == "text" else []), "your report of what was right"]})

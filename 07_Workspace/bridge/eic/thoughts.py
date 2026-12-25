@@ -21,6 +21,16 @@ GRAVE = 0.97                        # how firmly the model has to hold that some
 OWN = 6000                          # word parts that the first answer may take, as many as the language model gets when it is asked alone. Mostly the time ends it before
 OPENLY = 2000                       # word parts for thinking aloud about examples
 ROOM = 200                          # word parts for the few sentences around a result that is settled
+HERE = "{{result}}"                 # stands in a write-up where a long result belongs
+MARKED = re.compile(r"\{\{\s*result\s*\}\}", re.I)
+
+
+def attached(result):
+    """Is a settled result so long that typing it off would take whoever writes it up longer than all they have to say about it? Then it is attached where they put a mark.
+
+    A laboratory's printout is attached to the report, and nobody types it in again. A language model writes a quarter as fast as it reads. In a practice round a board of a hundred numbers had been worked out and
+    tested, and whoever was to write the answer typed for 72 seconds, was cut off, and the board went out as it was. With a puzzle of nine lines before that it had been 158 seconds."""
+    return result is not None and len(str(result)) > ROOM
 GLANCE = 3000                       # letters of it that are enough to see what is wanted
 THOUGHT = 1600                      # word parts the model may think for at length, before it has to come to an end
 
@@ -620,6 +630,31 @@ def choices(text):
     return {label: norm(said) for label, said in offers(text).items()}
 
 
+def before_choices(text):
+    """What a request says before the choices that it offers. All of it if it offers none."""
+    said = offers(text)
+    first = next((m for m in re.finditer(r"(?m)^\s*[(\[]?([A-Za-z]|\d{1,2})[)\].:]\s+\S", text) if m[1].lower() == min(said)), None) if said else None
+    return text[:first.start()] if first else text
+
+
+SIZE = r"[~≈<>≤≥]?\s*[$€£]?\s*[+\-−]?\d[\d,]*(?:\.\d+)?(?:\s*(?:[×x*·]\s*10\s*\^?\s*[+\-−]?\d+|[eE][+\-−]?\d+))?"          # a number as people write one
+UNIT = r"(?:\s*[^\d\s]\S{0,11}(?:\s+\S{1,12}){0,2})?\.?"                    # and what it is counted in, if that is said
+
+
+def quantity(text):
+    """Does a request ask for a quantity that follows from quantities it gives? Then every choice that it offers is a number, with or without its unit, and what stands before the choices gives a measurement:
+    a number with a decimal point, or with its unit written onto it.
+
+    A dose is calculated from the weight on the chart, whoever wrote the order, and nobody estimates it by eye. Asked to estimate the temperature of dry air from what a wet-bulb thermometer showed, EIC planned
+    to look it up and did not, answered from its head twice, agreed with itself and was 93% sure of the wrong choice. Nothing had been calculated. A year in the question is no measurement, and neither is
+    a count: what share of people held some view in 2020 is a fact, and is found or not."""
+    said, asked = [s.strip() for s in offers(text).values()], [m[0] for m in re.finditer(SIZE + r"\S*", before_choices(text))]
+    if len(said) < 2 or not all(re.fullmatch(SIZE + UNIT, s) for s in said):
+        return False
+    measured = lambda s: bool(re.search(r"\d\.\d", s) or re.search(r"[$€£]\s*\d|\d\s?(?:[°%]|(?!(?:st|nd|rd|th|s)\b)[A-Za-zµμΩ])", s))
+    return any(measured(s) for s in asked)
+
+
 def offered(bare, options):
     """Is a result one of the choices, where there are choices?"""
     return not options or any(alike(bare, label, options) or alike(bare, said, options) for label, said in options.items())
@@ -839,8 +874,9 @@ def by_itself(model, request, lessons, stop, one=lambda: True, found=(), think=0
 
 
 def brings(text):
-    """Does a request bring along what settles it: a text of its own, or several numbers? Of 52 practice questions about facts none did, and all 26 about a given text."""
-    return len(text) > 1200 or len(re.findall(r"\d+(?:[.,]\d+)?", text)) >= 3
+    """Does a request bring along what settles it: a text of its own, or several numbers? Of 52 practice questions about facts none did, and all 26 about a given text.
+    The numbers among the choices that it offers are no data: they are what is asked for. A question about a year with four years to choose from brings nothing along."""
+    return len(text) > 1200 or len(re.findall(r"\d+(?:[.,]\d+)?", before_choices(text))) >= 3
 
 
 def asked_for(model, said, text, stop):
@@ -859,12 +895,16 @@ def compose(model, request, meaning, success, found, faults, lessons, stop, sett
     said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *(x for x in (wrong(request), settled) if x)])})
     if faults:
         said += [{"role": "assistant", "content": faults["answer"]}, {"role": "user", "content": "That does not do what I asked for:\n" + "\n".join(f"- {f}" for f in faults["faults"]) + "\nWrite the whole answer anew so that every one of these points is put right, and reply with nothing but the new answer."}]
-    most = 1800 if result is None else min(1800, ROOM + len(str(result)))
+    hung = bool(settled) and attached(result) and HERE in settled          # the result is put where the mark stands, and is not typed off
+    most = 1800 if result is None else ROOM if hung else min(1800, ROOM + len(str(result)))
     first = model.say(said, None, most, 0.3 if not faults else 0.6, stop, 240, seed=seed)
     text, bare = result_of(first)
     if settled:
         options = choices(request["text"])
-        if result is not None and getattr(first, "cut", False):
+        if hung:
+            whole = text if len(MARKED.findall(text)) == 1 else str(first).strip()
+            text = MARKED.sub(lambda _: str(result), whole) if len(MARKED.findall(whole)) == 1 and not getattr(first, "cut", False) else str(result)           # no mark, or two, or no end: then the result alone
+        elif result is not None and getattr(first, "cut", False):
             text = str(result)                  # A critical value is phoned as soon as it is verified, and is not held back until the typed report is ready. Whoever writes a settled result up has room for the result and a few sentences.
                                                 # In a practice round the nine lines of a puzzle had been worked out and tested after 134 seconds, and whoever was to write them down wrote for 158 more, until the time was up
         elif result is not None and not stated(result, text, options):

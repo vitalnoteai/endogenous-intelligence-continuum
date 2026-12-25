@@ -329,7 +329,7 @@ class Answering(Talk):
         """Some of its best answers take it four minutes. They are not cut short, but meanwhile others get to work, and it is stopped once they have settled the question."""
         stopped = []
 
-        waits = []                                  # does the first answer have to wait meanwhile? Only for another kind of test
+        waits = []                                  # does the first answer have to wait meanwhile? For the reading of its request, which is short and which everything else waits for, and for another kind of test
 
         def slow(told, stop):
             stop.wait(20)
@@ -350,7 +350,7 @@ class Answering(Talk):
             view = self.ask("What is 17 times 23, plus 4?")
         self.assertEqual((view["status"], view["answer"]), ("delivered", "395"))
         self.settle(lambda: stopped)
-        self.assertEqual((stopped, waits[:2], self.voice.begun["program"]), ([True], [False, True], "```python\n"))
+        self.assertEqual((stopped, waits[:2], self.voice.begun["program"]), ([True], [True, True], "```python\n"))
 
     def test_the_same_mind_is_not_asked_twice_at_once(self):
         """A second opinion beside a first answer that was still being written made both take twice as long. In the pilot round neither came to its end, and the program that would have solved it was never written."""
@@ -568,6 +568,23 @@ class Combining(Talk):
                    program=["```python\nanswer = 17 * 23 + 4\n```", "```python\nanswer = sum([23] * 17) + 4\n```"])
         self.assertEqual(self.ask("What is 17 times 23, with 4 added?")["answer"], "It comes to 395.")         # whoever comes to an end within that room is heard as before
 
+    def test_a_long_result_is_attached_to_the_answer_and_not_typed_off(self):
+        """A board of a hundred numbers had been worked out and tested, and whoever was to write the answer typed for 72 seconds and was cut off. A printout is attached to the report."""
+        squares, programs = str([i * i for i in range(1, 61)]), ["```python\nanswer = [i * i for i in range(1, 61)]\n```", "```python\nanswer = [i ** 2 for i in range(1, 61)]\n```"]
+        self.assertGreater(len(squares), T.ROOM)
+        asked = lambda reply: self.speak(understand=meant(steps=[{"how": "compute", "what": "the squares of 1 to 60"}]), answer=lambda told: reply if "is settled: [1, 4, 9" in told else "RESULT: [1, 4, 9]", program=programs) or self.ask(f"List the squares of the numbers 1 to 60 as one list, {len(self.voice.heard)}.")
+        view = asked("Each number is multiplied by itself.\n{{result}}")
+        told = next(told for part, told, _ in self.voice.heard if part == "answer" and "is settled: [1, 4, 9" in told)
+        self.assertEqual((view["answer"], self.voice.most["answer"], "put {{result}} on a line of its own" in told, "do not write it out again" in told), (f"Each number is multiplied by itself.\n{squares}", T.ROOM, True, True))
+        self.assertEqual(asked("{{result}}")["answer"], squares)                                       # the mark alone: the result and nothing else
+        self.assertEqual(asked("They follow.\n{{ Result }}")["answer"], f"They follow.\n{squares}")    # however the mark is spelt
+        self.assertEqual(asked("Here they are, each multiplied by itself.")["answer"], squares)        # no mark: the result alone, and nobody is asked again
+        self.assertEqual(asked("{{result}}\nOnce more:\n{{result}}")["answer"], squares)              # two marks: the result stands once
+        on = M.Said("First the square of one, which is one. {{result}} Then")
+        on.cut = True
+        self.assertEqual(asked(on)["answer"], squares)                                                 # no end within the room: the result alone
+        self.assertEqual([T.attached(x) for x in (None, "C", "395", squares)], [False, False, False, True])
+
     def test_two_steps_run_at_the_same_time(self):
         both = Event()
 
@@ -662,6 +679,22 @@ def holds(result):
         self.assertEqual((T.tabled("What is 3 times 4?"), T.tabled("One row only:\n1 2 3 4")), (None, None))
         self.assertEqual(T.miscopied("g = [[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 1, 1, 0]]", asked), [])           # so a faithful copy of rows in brackets is no longer called a wrong one
         self.assertEqual([written for _, written in T.miscopied("g = [[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 1, 0, 0]]", asked)], ["[0, 0, 1, 0, 0]"])            # and a wrong one still is
+
+    def test_a_quantity_that_follows_from_given_quantities_is_calculated_whatever_the_plan_says(self):
+        """Asked to estimate a temperature from a reading, EIC planned to look it up and did not, answered from its head twice and was 93% sure of the wrong choice. Nothing had been calculated."""
+        asked = "A rod is 2.5 m long at 20°C and grows by 0.4% when it is heated. How long is it then?\n\nA. 2.50 m\nB. 2.51 m\nC. 2.60 m\nD. 3.50 m"
+        works = "```python\nlength = 2.5 * (1 + 0.4 / 100)\nanswer = min({'A': 2.50, 'B': 2.51, 'C': 2.60, 'D': 3.50}.items(), key=lambda kv: abs(kv[1] - length))[0]\n```"
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "thermal expansion of a rod"}]), answer="It stays about as long as it was.\nRESULT: A", opinion="RESULT: A", program=works)
+        view = self.ask(asked)
+        self.assertEqual(([s["how"] for s in self.mind._request(view["id"])["need"]["steps"]], view["basis"]["result"], "program" in view["basis"]["ground"]), (["compute", "look up"], "B", True))
+        year = "The treaty of 1648 ended one war. In which year did the next great war begin?\n\nA. 1701\nB. 1740\nC. 1756\nD. 1792"
+        self.assertEqual([T.quantity(x) for x in (asked, year, "How many moons has Mars?\nA. 1\nB. 2\nC. 3", "What is 15% of 80?\n(A) 10\n(B) 12\n(C) 14", "It is 20°C. Which holds?\nA. 25°C\nB. It cannot be said",
+                                                  "A wet bulb shows15.55°C in dry air. Estimate the air temperature.\n\nA. 15.55°C\nB. 55.85°C\nC. 18.00°C", "What is 2.5 times 4?",
+                                                  "How hot is the surface of the sun?\nA. 5,500°C\nB. 15,000°C\nC. 1,000,000°C", "As of 2020, about what share of people lived in towns?\nA. 36%\nB. 56%\nC. 76%")],
+                         [True, False, False, True, False, True, False, False, False])           # the last two give nothing to calculate from: no number at all, and a year
+        self.assertEqual([T.brings(x) for x in (year, asked, "Add 3, 4 and 5.", "Who wrote it?")], [False, True, True, False])            # the years to choose from are no data, and three numbers in what is asked are
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "the war of 1740"}]), answer="RESULT: B", opinion="RESULT: B")
+        self.assertEqual([s["how"] for s in self.mind._request(self.ask(year)["id"])["need"]["steps"]], ["look up"])              # a fact stays a fact
 
     def test_a_program_that_hands_the_question_back_has_found_nothing(self):
         """A program had been asked what a document said that it could not see. It gave back the question and a number, and that went out as the answer."""
