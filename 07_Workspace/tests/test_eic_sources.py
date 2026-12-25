@@ -347,6 +347,26 @@ class Tables(unittest.TestCase):
         self.assertEqual(self.read("<h1>Barbie</h1><table class='infobox'><tr><th colspan='2'>Barbie</th></tr><tr><th>Type</th><td>Fashion doll</td></tr><tr><th>Invented by</th><td><a>Ruth Handler</a></td></tr></table>"),
                          ["[Barbie] Type: Fashion doll; Invented by: Ruth Handler"])
 
+    def test_the_opening_of_a_page_is_read_before_the_box_and_the_notes_above_it(self):
+        """Asked whether a baseball player can have earned a red card, EIC was shown the note on his family name, whose son he is and his awards, and never the sentence that says what he is. Note and box stand above that sentence in the page."""
+        page = ("<h1>Fernando Tatís Jr.</h1><div class='hatnote navigation-not-searchable'>In this name that follows naming customs, the first surname is Tatís and the second one is Medina.</div>"
+                "<table class='infobox'><tr><th colspan='2'>Fernando Tatís Jr.</th></tr><tr><th>Team</th><td>San Diego Padres</td></tr><tr><th>Born</th><td>January 2, 1999</td></tr></table>"
+                "<p>Fernando Gabriel Tatís Medina Jr. is a Dominican professional baseball right fielder for the San Diego Padres.</p><p>He is the son of a former player of the same name.</p>"
+                "<h2>Career</h2><div class='hatnote'>Main article: The 2021 season of the San Diego Padres</div><p>He was named an All-Star in the year 2021.</p><table><tr><th>Year</th><th>Runs</th></tr><tr><td>2021</td><td>99</td></tr></table>")
+        self.assertEqual(self.read(page), ["[Fernando Tatís Jr.] Fernando Gabriel Tatís Medina Jr. is a Dominican professional baseball right fielder for the San Diego Padres.", "[Fernando Tatís Jr.] Fernando Tatís Jr.; Team: San Diego Padres; Born: January 2, 1999",
+                                           "[Fernando Tatís Jr.] He is the son of a former player of the same name.", "[Career] He was named an All-Star in the year 2021.", "[Career] Year: 2021; Runs: 99"])
+        self.assertEqual(self.read("<h1>Barbie</h1><div class='hatnote'>For the film, see <p>Barbie is a fashion doll made by an American company.</p>"), ["[Barbie] Barbie is a fashion doll made by an American company."], "a note that was never closed ends where the text goes on")
+        self.assertEqual(self.read("<div class='hatnote'>See elsewhere.</div><div class='shortdescription'>A doll</div><table class='infobox'><tr><th>Type</th><td>Fashion doll</td></tr></table>"), ["Type: Fashion doll"], "a page without a sentence keeps its box")
+
+    def test_a_name_is_found_however_its_accents_are_typed(self):
+        """Most people type Tatis for Tatís. The page was found, and no sentence of it counted as being about him."""
+        asked = 'Is the following sentence plausible? "Fernando Tatis Jr. earned a red card."'
+        self.assertEqual(Q.tokens("Émile Tatís’s 2nd naïve café"), ["emile", "tatis", "2", "naive", "cafe"])
+        self.assertTrue(Q.by_name("Fernando Tatís Jr.", asked))
+        self.assertFalse(Q.by_name("Fernando Tatís", asked), "the father is another page")
+        paragraphs = ["[Fernando Tatís Jr.] Tatís Jr. is a baseball player of the Padres.", *[f"[Season {n}] In season {n} a red card was shown to somebody else in another sport." for n in range(40)]]
+        self.assertIn("baseball player", Q.best(paragraphs, asked, 300))
+
     def test_a_table_that_only_puts_things_side_by_side_is_read_as_text(self):
         """And the name of a place on the page is said, as nobody finds it in another way."""
         out = self.read("<h2>Matches</h2><div><table role='none'><tr><td><span class='anchor' id='match20'></span> 22 April</td></tr></table><table role='none'><tr><td>Chennai won by 27 runs<br>M Chinnaswamy Stadium, Bangalore</td></tr></table></div><hr><p>Rain fell on the day before.</p>")
@@ -366,10 +386,7 @@ class Formulas(unittest.TestCase):
 
     @staticmethod
     def read(page):
-        text = Q._Text()
-        text.feed(page)
-        text.flush()
-        return text.out
+        return Q.read(page)
 
     def test_fractions_powers_roots_and_names_keep_their_place(self):
         i, n, o, row = (lambda x: f"<mi>{x}</mi>"), (lambda x: f"<mn>{x}</mn>"), (lambda x: f"<mo>{x}</mo>"), (lambda *x: f"<mrow>{''.join(x)}</mrow>")

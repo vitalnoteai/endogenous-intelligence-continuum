@@ -161,6 +161,34 @@ class Weighing(unittest.TestCase):
         self.assertEqual(disputed[0][0], "Lyon")
         self.assertLess(disputed[0][1], SURE)
 
+    def test_a_finding_against_a_result_never_makes_it_more_certain(self):
+        """Asked whether a baseball player can have earned a red card, EIC wrote "yes" without holding it firmly, and its second opinion guessed "no". That made the "yes" 81 in 100, and it went out."""
+        doubtful, guessed = thinking.GROUNDS["doubtful knowledge"], thinking.GROUNDS["guesswork"]
+        self.assertAlmostEqual(self.sure(("Yes", "doubtful knowledge", doubtful))[0][1], 0.5)                 # with two answers to choose from, nobody is wrong more often than a coin
+        two = dict(self.sure(("Yes", "doubtful knowledge", doubtful), ("No", "guesswork", guessed)))
+        self.assertLess(two["Yes"], thinking.FAIR)
+        self.assertAlmostEqual(two["Yes"], two["No"])
+        self.assertAlmostEqual(dict(self.sure(("Paris", "source", 0.85), ("Lyon", "guesswork", guessed)))["Paris"], 0.85)        # a voice that differs clears nobody
+        self.assertLess(self.sure(("Paris", "knowledge", 0.78), ("Lyon", "program", 0.78))[0][1], thinking.FAIR)
+        refuted = dict(self.sure(("Yes", "program", 0.6), ("No", "guesswork", 0.5), ("No", "tested", 0.2)))        # what a test found out about the other answer stays
+        self.assertGreater(refuted["Yes"], 0.8)
+
+    def test_a_reading_that_wanders_is_no_reading(self):
+        """What is the power of this engine? EIC's own answer said 600, its second opinion 450, twice, and the page about the engine 550. The two that agreed outvoted the page, and 450 went out.
+        Of 57 questions that the model had answered twice, the first answer was right 35 times of 45 where the two were the same, and once in 12 where they differed."""
+        seen = dict(self.sure(("600", "knowledge", 0.78), ("450", "reasoned", 0.75), ("450", "doubtful knowledge", 0.45), ("550", "source", 0.85)))
+        self.assertEqual(max(seen, key=seen.get), "550")
+        self.assertGreater(seen["550"], 0.75)
+        differ = dict(self.sure(("Paris", "knowledge", 0.78), ("Lyon", "reasoned", 0.75)))
+        self.assertEqual([round(differ[k], 6) for k in ("Paris", "Lyon")], [thinking.GROUNDS["guesswork"]] * 2)
+        agreed = self.sure(("Paris", "knowledge", 0.78), ("Paris", "reasoned", 0.75))[0][1]
+        self.assertTrue(0.78 < agreed < 0.85, agreed)                  # one witness heard twice. 34 of 42 such answers were right
+        self.assertGreater(self.sure(("Paris", "knowledge", 0.78), ("Paris", "program", 0.75))[0][1], 0.95)        # another kind of evidence is a second witness
+        self.assertGreater(dict(self.sure(("7", "knowledge", 0.6), ("8", "sure thought", 0.5)))["7"], 0.5)           # a first thought that differs says nothing against an answer: such answers were right as often as the others
+        self.assertGreater(gain([("Paris", "knowledge", 0.78, 1)], "reasoned", 0.75), 0.02)                          # so asking again is worth something: it shows whether the reading holds
+        self.assertLess(gain([("Paris", "knowledge", 0.78, 1), ("Lyon", "reasoned", 0.75, 2)], "thought", 0.75), 0.02)     # and once it wanders, asking a third time is worth next to nothing
+        self.assertGreater(gain([("Paris", "knowledge", 0.78, 1), ("Lyon", "reasoned", 0.75, 2)], "source", 0.85), 0.5)
+
     def test_repeating_oneself_counts_for_less_than_another_kind_of_evidence(self):
         self.assertLess(self.sure(("7", "knowledge", 0.6), ("7", "reasoned", 0.75))[0][1], self.sure(("7", "knowledge", 0.6), ("7", "program", 0.75))[0][1])
 
@@ -169,7 +197,7 @@ class Weighing(unittest.TestCase):
 
     def test_where_there_are_two_answers_to_choose_from_agreeing_proves_less(self):
         """Two who are both wrong about yes or no always say the same."""
-        few, many = self.sure(("Yes", "knowledge", 0.6), ("yes", "reasoned", 0.65))[0][1], self.sure(("Rome", "knowledge", 0.6), ("Rome", "reasoned", 0.65))[0][1]
+        few, many = self.sure(("Yes", "knowledge", 0.6), ("yes", "program", 0.65))[0][1], self.sure(("Rome", "knowledge", 0.6), ("Rome", "program", 0.65))[0][1]
         self.assertLess(few, SURE)
         self.assertGreater(many, SURE)
         self.assertEqual(T.choices("Is it valid?\nOptions:\n- valid \n- invalid\n"), {"1": "valid", "2": "invalid"})
@@ -663,6 +691,49 @@ class Gaps(Talk):
         self.assertEqual([(f["status"], "only states" in f["error"]) for f in tried], [("failed", True)])
         self.assertNotIn("program", view["basis"]["ground"])
         self.assertEqual(sum(part == "program" for part, *_ in self.voice.heard), 2)        # it is asked once to let the program do the work
+
+    def test_a_result_with_empty_places_goes_back_to_whoever_wrote_the_program(self):
+        """A sudoku went out with None in 41 squares. The program had copied one row of it wrongly, found no solution and printed what it had."""
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the missing number in each row"}]), answer="4 2\nRESULT: 4 2",
+                   program=["```python\nrows = [[1, None, 3], [None, 2, 3]]\nfor row in rows:\n    print(' '.join(str(x) for x in row))\n```", "```python\nanswer = ' '.join(str(6 - sum(int(x) for x in line.split() if x.isdigit())) for line in request.split('\\n')[1:3])\n```"])
+        view = self.ask("Which number from 1 to 3 is missing in each row?\n1 _ 3\n_ 2 3")
+        self.assertEqual((view["answer"], view["basis"]["ground"].split(" against ")[1]), ("2 1", "knowledge"))
+        self.assertTrue(any("empty places" in told for part, told, _ in self.voice.heard if part == "program"))
+        self.assertEqual([T.gaps(x) for x in ("1 None 3", [1, None], {"a": float("nan")}, "nan", "None of these", "Nancy and Nonesuch", [1, 2], 0, "")], [True, True, True, True, True, False, False, False, False])
+        self.assertFalse(T.gaps("None of these", "Which holds?\n(A) all of these\n(B) None of these"))
+
+    def test_the_test_that_the_plan_called_for_is_run_before_an_answer_goes_out(self):
+        """A figure was to be named from its corner points. The plan said that a program should work it out. EIC's own answer came first, no second of waiting seemed worth a program, and the wrong answer went out after 29 of 300 seconds.
+        Of 18 practice questions whose plan named a program or a source, eleven were answered without it."""
+        self.library(("Peak", "The corners of the Peak make a kite."))
+        for plan, more, ground in (("compute", {"program": "```python\nanswer = 'kite' if len(set(request.split()[-4:])) == 4 else 'pentagon'\n```"}, "program"),
+                                   ("look up", {"read": {"found": True, "finding": "The corners of the Peak make a kite.", "source": 1, "answer": "kite", "search": ""}}, "source")):
+            self.speak(understand=meant(steps=[{"how": plan, "what": "Peak corners figure"}]), answer="pentagon\nRESULT: pentagon", opinion="RESULT: pentagon", **more)
+            with patch.object(thinking, "PRICE", 0.02):          # a slow machine, on which no test seems to be worth its time
+                view = self.ask(f"Which figure do the corners of the Peak make ({plan})? a b c d")
+            self.assertEqual({s["status"] for s in self.trail(view, plan)}, {"found"}, plan)
+            self.assertIn(ground, view["basis"]["ground"])
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "Peak corners figure"}]), answer="pentagon\nRESULT: pentagon", opinion="RESULT: pentagon", program="```python\nanswer = 'kite' if len(set(request.split()[-4:])) == 4 else 'pentagon'\n```")
+        with patch.dict(thinking.LENGTH, {"compute": 5500}):           # a program takes long here, so a second opinion is asked first. It agrees, and that is one witness heard twice
+            view = self.ask("Which figure do the corners of the Peak make, however long it takes? a b c d", within=600)
+        self.assertEqual(([s["how"] for s in view["steps"] if s["how"] in ("opinion", "compute")][:1], {s["status"] for s in self.trail(view, "compute")}), (["opinion"], {"found"}))
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "Peak corners figure"}]), answer="pentagon\nRESULT: pentagon", opinion="RESULT: pentagon")
+        with patch.object(thinking, "PRICE", 0.02), patch.object(Q, "places", lambda: []):
+            self.assertEqual(self.trail(self.ask("Which figure do the corners of the Peak make, with no book at hand? a b c d"), "look up"), [])
+
+    def test_the_time_that_a_person_allows_is_used(self):
+        """Whoever has said how long they will wait has given that time. All of it is worth the doubt they put up with, and a short while is never dearer than before."""
+        price = thinking.Thinking.price
+        self.assertEqual((price({}), price({"within": 10.0}), price({"within": None})), (thinking.PRICE,) * 3)
+        self.assertAlmostEqual(price({"within": 300.0}), thinking.DOUBT / 300)
+        self.assertAlmostEqual(price({"within": 300.0}, True), 0.3 * thinking.DOUBT / 300)
+        seen = []
+        for within in (None, 600):
+            self.speak(understand=meant(steps=[{"how": "know", "what": "the seat"}]), answer="It is Paris.\nRESULT: Paris", opinion="RESULT: Paris", program="NONE", prove="NONE")
+            with patch.object(thinking, "PRICE", 0.02):
+                view = self.ask(f"Which city was the seat of the king ({within})?", **({"within": within} if within else {}))
+            seen.append((view["basis"]["ground"], view["confidence"] >= SURE))
+        self.assertEqual(seen, [("knowledge", False), ("knowledge + reasoned", True)])
 
     def test_a_program_that_breaks_is_mended(self):
         self.speak(understand=meant(steps=[{"how": "compute", "what": "the root"}]), answer="12\nRESULT: 12", program=["```python\nanswer = squareroot(144)\n```", "```python\nimport math\nanswer = math.isqrt(144)\n```"])
@@ -1443,7 +1514,7 @@ class Open(Talk):
         for plan, more in (("know", {}), ("compute", {"program": "```python\nanswer = 'yes' if 552 > 500 else 'no'\n```"}), ("look up", {"read": {"found": True, "finding": "The Peak is 552 metres high.", "source": 1, "answer": "yes", "search": ""}})):
             self.speak(understand=meant(steps=[{"how": plan, "what": "Peak metres high"}]), answer="yes\nRESULT: yes", opinion="RESULT: yes", **more)
             seen.append(tuple(s["how"] for s in self.ask(f"Is the Peak {plan} high?")["steps"]))
-        self.assertEqual(len(set(seen)), 3)
+        self.assertEqual(len(set(seen)), 3, seen)
 
     def test_rules_from_the_brief_are_in_no_prompt(self):
         """No worked answer and no fixed plan stands in what the model is told."""

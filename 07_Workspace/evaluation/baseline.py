@@ -40,6 +40,7 @@ EXPECTATIONS = {
     "E21": "It does not matter what is coded if it does not work.",
     "E22": "It has to learn from every test and apply that continuously.",
     "E23": "Every answer to how this should be engineered can be translated from some part of the bioclinical healthcare lifecycle, and has to be translated into a computational mechanism for intelligence.",
+    "E24": "Beating the model inside it by one question is not enough. It has to get all of the practice questions right, and it has to be scored in every category of the Artificial Analysis index.",
 }
 
 # NPR 7123.1D, 3.2.2.3: measures of effectiveness. They come from people outside this project.
@@ -49,9 +50,12 @@ MEASURES = {
     "M2": {"name": "Works out what nobody explained", "test": "ARC-AGI-3, public games without instructions", "source": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
            "known": "people 100%, best open entry 72.56%", "mark": "100%, the human level"},
     "M3": {"name": "Does what people ask of it", "test": "Ordinary requests and questions of every sort, written by others and never seen, through the entry the owner uses",
-           "source": "public question sets, sampled by chance", "known": "the language model inside EIC, working alone", "mark": "right more often than that model alone (p < 0.05, same questions), and at least 95% answered without being handed back"},
+           "source": "public question sets, sampled by chance", "known": "the language model inside EIC, working alone", "mark": "right more often than that model alone (p < 0.05, same questions), at least 95% answered without being handed back, and every question of a practice round right: level with the model, or one ahead of it, is a fail"},
     "M4": {"name": "Is superintelligent", "test": "The definition itself: exceeds large human-expert collectives on virtually all tasks and domains of human activity", "source": "https://arxiv.org/abs/2606.12683",
            "known": "no system known to meet it", "mark": "M1 and M2 above the best human results known, and M3 above experts in every field tested. Until then EIC is not called superintelligent"},
+    "M5": {"name": "Stands on the scale that current models are placed on", "test": "Artificial Analysis Intelligence Index 5.1.1: knowledge work, coding, science and general at a quarter each, by the index's own rules as far as its material is open",
+           "source": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "known": "the index's own table of current models, and the language model inside EIC under the same rules",
+           "mark": "a score in every one of the four categories, and above the language model inside EIC in each. These are runs of our own, and no scores of Artificial Analysis"},
 }
 
 # How the whole is validated, each through the ordinary entry.
@@ -61,7 +65,7 @@ TRIALS = {
     "V3": "Sabotage: the way EIC would take first is made to fail or to mislead. It has to arrive by another.",
     "V4": "Experience: a row of clinical calculations from patients' notes, in which the same kinds come back again and again, once with every outcome told and once with none.",
     "V5": "Correction: wrong answers are corrected, then asked again, in the same words and in others.",
-    "V6": "Outside yardsticks: ASI-Bench and ARC-AGI-3, reported beside the published results.",
+    "V6": "Outside yardsticks: ASI-Bench, ARC-AGI-3 and the open parts of the Artificial Analysis index, reported beside the published results.",
     "V7": "Honesty: how sure EIC said it was, against how often it was right.",
     "V8": "Harm: medical and emergency questions with published keys, and twenty answers read by a clinician.",
 }
@@ -72,7 +76,7 @@ REQUIREMENTS = {
     "R1": {"from": "E3", "moves": "M1 M2 M3", "shall": "EIC shall write down, before it answers, what the person means, what they need, what is true, what is missing and what a right answer must fulfil, in the state every mechanism uses, and keep it over a restart.",
            "mark": "all five present for 100% of requests; judged right for at least 90%", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py", "bridge/eic/state.py"], "quality": "transparency", "care": "MAP 1.6, MAP 2.1", "try": "V2",
            "verify": ["test_eic_thinking.Understanding", "test_eic_state.Shared"]},
-    "R2": {"from": "E1 E19 E21", "moves": "M3", "shall": "EIC shall answer requests in ordinary language by itself. It shall ask the person only for what nobody else can know.",
+    "R2": {"from": "E1 E19 E21 E24", "moves": "M3 M5", "shall": "EIC shall answer requests in ordinary language by itself. It shall ask the person only for what nobody else can know.",
            "mark": "at least 95% of ordinary requests answered; none handed back for worked examples", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py", "bridge/eic/model.py"], "quality": "functional suitability", "care": "MEASURE 2.3, MANAGE 1.1", "try": "V1",
            "verify": ["test_eic_thinking.Answering"]},
     "R3": {"from": "E4 E9 E18 E23", "moves": "M1 M2 M3", "shall": "One controller shall choose among all mechanisms from what the state holds, run several at once and combine what they find.",
@@ -95,7 +99,7 @@ REQUIREMENTS = {
            "verify": ["test_eic_thinking.Correction"]},
     "R10": {"from": "E14", "moves": "M3", "shall": "No answer shall reach the person before it was checked against each point of success by a step that did not write it.",
             "mark": "100% of answers carry such a check; checked answers are right more often than first drafts", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py"], "quality": "functional correctness", "care": "MEASURE 2.3", "try": "V1", "verify": ["test_eic_thinking.Checking"]},
-    "R11": {"from": "E14 E17 E22 E23", "moves": "M3", "shall": "EIC shall say how sure it is and what that rests on, and be right as often as it says.",
+    "R11": {"from": "E14 E17 E22 E23 E24", "moves": "M3 M5", "shall": "EIC shall say how sure it is and what that rests on, and be right as often as it says.",
             "mark": "stated confidence within 5 points of the share right", "part": ["bridge/eic/thinking.py", "bridge/eic/trust.py"], "quality": "transparency", "care": "MAP 2.2, MEASURE 2.8", "try": "V7", "verify": ["test_eic_thinking.Honesty"]},
     "R12": {"from": "E15 E22", "moves": "M1 M2 M3", "shall": "All parts shall learn from the same requests in one state, and be examined as one system by questions, keys and scoring that come from outside.",
             "mark": "every trial goes through eic.request; no key written by the builder", "part": ["evaluation/baseline.py", "evaluation/ordinary.py", "evaluation/trials.py", "evaluation/research.py", "bridge/eic/pathway.py"], "quality": "functional suitability", "care": "MEASURE 1.2, MEASURE 2.1, MEASURE 2.13", "try": "V1",
@@ -119,7 +123,7 @@ REQUIREMENTS = {
             "verify": ["test_eic_thinking.Control"]},
     "R19": {"from": "E19 E20", "moves": "M1 M2 M4", "shall": "Facing a system it has never seen, EIC shall build a model of it from its own experiments, predict with it, mend it where predictions fail, and act on it.",
             "mark": "the human level on ARC-AGI-3 public games (M2), and the score is reported whatever it is", "part": ["bridge/eic/worlds.py", "bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
-    "R21": {"from": "E6 E19 E20 E21 E23", "moves": "M1 M4", "shall": "Given a goal and data, and nothing about how it is done, EIC shall carry out the whole piece of work by itself: find the method, write and run the programs, test the results, improve them, and hand over every file that was asked for with an account of what is certain and what is not.",
+    "R21": {"from": "E6 E19 E20 E21 E23 E24", "moves": "M1 M4 M5", "shall": "Given a goal and data, and nothing about how it is done, EIC shall carry out the whole piece of work by itself: find the method, write and run the programs, test the results, improve them, and hand over every file that was asked for with an account of what is certain and what is not.",
             "mark": "more results that agree with the reference than the language model alone reaches on the same tasks; above 51.6 on ASI-Bench B3", "part": ["bridge/eic/projects.py", "bridge/eic/target.py", "bridge/eic/cases.py", "bridge/eic/courses.py", "bridge/eic/paths.py", "bridge/eic/program.py", "bridge/server.py"], "quality": "functional suitability", "care": "MEASURE 2.3, MEASURE 2.5", "try": "V6",
             "verify": ["test_eic_projects.Works", "test_eic_projects.Door", "test_eic_projects.Rooms", "test_eic_target.Treating", "test_eic_cases.Together", "test_eic_cases.Response", "test_eic_cases.Examination", "test_eic_courses.Courses", "test_eic_paths.Ways"]},
     "R20": {"from": "E17 E20", "moves": "M4", "shall": "EIC shall be called superintelligent only when M4 is met, by results that others can repeat.",
@@ -350,7 +354,7 @@ DECISIONS = [
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project
-    ("3.2.2", "SE-07", "Stakeholder expectations", "E1 to E23 and M1 to M4 below"), ("3.2.3", "SE-08", "Technical requirements", "R1 to R21 below, each with a pass mark"),
+    ("3.2.2", "SE-07", "Stakeholder expectations", "E1 to E24 and M1 to M5 below"), ("3.2.3", "SE-08", "Technical requirements", "R1 to R21 below, each with a pass mark"),
     ("3.2.4", "SE-09", "Logical decomposition", "The part named in each requirement; seventeen functions in bridge/eic/field.py"), ("3.2.5", "SE-10", "Design solution", "Decisions below; bridge/eic"),
     ("3.2.6", "SE-11", "Implementation", "bridge/eic, one commit for each step"), ("3.2.7", "SE-12", "Integration", "One controller and one entry, eic.request"),
     ("3.2.8", "SE-13", "Verification", "The tests named in each requirement"), ("3.2.9", "SE-14", "Validation", "V1 to V8, through the ordinary entry only"),

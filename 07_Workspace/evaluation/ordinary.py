@@ -282,9 +282,9 @@ def tell(row, got, args):
     return round(time.time() - began, 1)
 
 
-def ask_model(row, args):
+def ask_model(row, args, messages=None, heat=None):
     """The language model by itself. It has as much time as EIC has, and what it has said by then counts."""
-    body = {"messages": [{"role": "user", "content": row["question"]}], "temperature": 0.3 if not args.think else 0.6, "max_tokens": 6000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}, "stream": True}
+    body = {"messages": messages or [{"role": "user", "content": row["question"]}], "temperature": (0.3 if not args.think else 0.6) if heat is None else heat, "max_tokens": 6000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}, "stream": True}
     call, said, began = urllib.request.Request(f"{args.model}/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}), [], time.time()
     with urllib.request.urlopen(call, timeout=900) as reply:
         for line in reply:

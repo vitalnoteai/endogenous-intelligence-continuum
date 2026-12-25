@@ -406,6 +406,18 @@ def printed(out):
     return last if end.count("\n") >= ROWS or re.match(r"(?i)\W*(?:(?:the|final|my)\s+)*(?:answer|result|solution|total)\b", last) else end
 
 
+def gaps(value, text=""):
+    """Does a result still have empty places where values belong? A slip that comes back from the laboratory with a blank is no finding, and goes back there.
+    A sudoku once went out with None in 41 of its squares: the program had copied one row wrongly, found no solution and printed what it had."""
+    if re.search(r"\b(?:None|null|nan|NaN)\b", text):
+        return False                                # the request itself speaks of such a thing
+    if isinstance(value, dict):
+        return any(gaps(v) for v in value.values())
+    if isinstance(value, (list, tuple, set)):
+        return any(gaps(v) for v in value)
+    return value is None or isinstance(value, float) and value != value or isinstance(value, str) and bool(re.search(r"\b(?:None|nan|NaN)\b", value))
+
+
 def ran(said, given):
     """A thought that came out as a program is run, since that is what it is good for. Returns (program, result), or None."""
     for source in [*blocks(said), *re.findall(r"<function-call>\s*(.*?)\s*</function-call>", said, re.S)]:
@@ -786,7 +798,9 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
             out["value"] = out["value"] if out.get("value") is not None else printed(out)
-            if out["value"] not in ("", [], {}) and P.states(source):           # what somebody has worked out in their head is no second test of what they have in their head
+            if gaps(out["value"], request["text"]):
+                out = {"ok": False, "value": "", "out": out.get("out", ""), "program": source, "attempts": attempt + 1, "error": "It ran, but its result still has empty places (None) where values belong. Compare what the program takes each thing for with what the request says about it, and read that from the variable `request` rather than copying it."}
+            elif out["value"] not in ("", [], {}) and P.states(source):           # what somebody has worked out in their head is no second test of what they have in their head
                 if told or attempt == 2:
                     return {"ok": False, "aloud": True, "program": source, "attempts": attempt + 1, "error": "The program works nothing out, it only states an answer."}
                 told, out = True, {"ok": False, "error": "It only writes down a result that you worked out in your head. Let the program itself work it out from what the request says."}

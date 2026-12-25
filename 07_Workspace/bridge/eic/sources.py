@@ -12,6 +12,7 @@ import html
 import os
 import re
 import sqlite3
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
@@ -78,9 +79,14 @@ def keys(text, most=7):
     return " ".join(list(dict.fromkeys(w for w in (re.sub(r"['’]s$", "", w) for w in WORD.findall(text)) if w.lower() not in SMALL and len(w) > 1))[:most])
 
 
+def unaccented(text):
+    """A text as most people type it: Tatís is Tatis, and Émile is Emile."""
+    return text if text.isascii() else re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", text))
+
+
 def tokens(text):
-    """The words of a text in small letters. The 20th match is match 20, Everest's height is the height of Everest, and 29,029 is 29029."""
-    return [re.sub(r"^(\d+)(?:st|nd|rd|th)$|['’]s$|(?<=\d),(?=\d)", r"\1", w.lower()) for w in WORD.findall(text)]
+    """The words of a text in small letters and without accents. The 20th match is match 20, Everest's height is the height of Everest, and 29,029 is 29029."""
+    return [re.sub(r"^(\d+)(?:st|nd|rd|th)$|['’]s$|(?<=\d),(?=\d)", r"\1", w.lower()) for w in WORD.findall(unaccented(text))]
 
 
 STATED = re.compile(r"\S\s*[=≈≅∝]\s*(?![A-Za-z]{3,}\s+[a-z]{2,}\b)\S")          # a paragraph that writes out an equation, and not only what a letter stands for
@@ -290,6 +296,7 @@ class _Text(HTMLParser):
         self.tables = []                            # those that are open: a table that is read, "layout" for one that only puts things side by side, None for one that is left out
         self.skip, self.head, self.section, self.part, self.out, self.math, self.raised, self.tag, self.listed = 0, False, "", [], [], [], [], "", False
         self.term, self.short = "", False           # what the entries below it are about, as in a list of the variants of an engine. Whether the last line was a short entry of a list
+        self.notes, self.early, self.prose = [], [], False          # notes that are open. What stood above the first sentence of the page, and whether that sentence has come
 
     def handle_starttag(self, tag, attrs):
         if self.math or tag == "math":
@@ -307,9 +314,14 @@ class _Text(HTMLParser):
         elif tag in self.BLOCK and self.inside():
             self.part.append(" , " if tag == "li" else " ")
         elif tag in self.BLOCK:
+            self.skip, self.notes = max(0, self.skip - sum(self.notes)), [False] * len(self.notes)          # a note that was never closed ends where the text goes on
             self.flush()
             self.head, self.tag = tag[0] == "h", tag
-        elif tag in ("br", "div"):
+        elif tag == "div":                          # a note that only leads to other pages says nothing about this one
+            self.notes.append("hatnote" in (dict(attrs).get("class") or "").split())
+            self.skip += self.notes[-1]
+            self.part.append(" ")
+        elif tag == "br":
             self.part.append(" ")
         elif "anchor" in (dict(attrs).get("class") or "").split():          # the name of a place in the text, which its reader finds in no other way
             self.part.append(f" {re.sub(r'(?<=[a-z])(?=[0-9])|_', ' ', dict(attrs).get('id') or '')} ")
@@ -365,8 +377,8 @@ class _Text(HTMLParser):
             t.end()
             if self.inside():
                 self.part.append(f" {'; '.join(t.told())} ")
-            elif self.section not in self.BARE:
-                self.out += [(f"[{self.section}] " if self.section else "") + line for line in t.told()]
+            elif self.section not in self.BARE:           # a box of facts stands above the first sentence of a page and is read after it
+                (self.early if t.facts and not self.prose else self.out).extend((f"[{self.section}] " if self.section else "") + line for line in t.told())
 
     def handle_startendtag(self, tag, attrs):
         if self.math:
@@ -385,6 +397,8 @@ class _Text(HTMLParser):
             self.skip = max(0, self.skip - (self.raised.pop() if self.raised else 0))
         elif tag in self.ASIDE:
             self.skip = max(0, self.skip - 1)
+        elif tag == "div":
+            self.skip = max(0, self.skip - (self.notes.pop() if self.notes else 0))
         elif tag == "table":
             self.finished()
         elif tag in ("tr", "td", "th", "caption") and self.tables and isinstance(t := self.tables[-1], _Table):
@@ -422,6 +436,8 @@ class _Text(HTMLParser):
                 self.out[-1] += f"; {text}"
             elif short or len(text) > 25:
                 self.out.append((f"[{self.section}] " if self.section else "") + text)
+                if self.tag == "p" and not self.prose:          # the opening says what the whole page is about, so nothing is read before it
+                    self.prose, self.out, self.early = True, self.out + self.early, []
             else:
                 return
             self.short = short
@@ -470,7 +486,7 @@ def read(page):
     out = _Text()
     out.feed(page)
     out.flush()
-    return out.out
+    return out.out + out.early
 
 
 def rest(title, held):
@@ -585,7 +601,7 @@ def library(query, wanted, most, stated=False):
 
 def by_name(title, text):
     """Does a text name what a page is about, and not only something longer that holds the same words? "Mount Everest's height" names Mount Everest, but neither Everest nor Mount."""
-    bare = re.sub(r"\s*\([^)]*\)$", "", title)
+    bare, text = re.sub(r"\s*\([^)]*\)$", "", unaccented(title)), unaccented(text)
     if len(bare) < 4 or bare == bare.lower():
         return False
     for m in re.finditer(rf"(?<!\w){re.escape(bare)}(?!\w)", text):

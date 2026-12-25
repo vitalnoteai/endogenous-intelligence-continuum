@@ -61,7 +61,9 @@ LONG = 25.0, 300                    # seconds after which nobody waits any longe
 READS = 80.0                        # letters a second that even a slow machine reads
 WORDY = 200                         # words from which on such an answer is put more briefly before the person sees it
 PATIENCE = 2.0                      # a test that takes this many times as long as expected is called off, if there is a result that may well be right
-PRICE = 0.0012                      # how much more an answer has to be worth for each second that the person waits for it
+PRICE = 0.0012                      # how much more an answer has to be worth for each second that the person waits for it, as long as they have not said how long they will wait
+SAME = 0.75                         # how likely a second answer of the same head repeats the first one where that is wrong: 8 times of 11, where the model had held its words firmly
+DOUBT = 0.05                        # the share of wrong answers that a person puts up with: 95 of 100 have to be right. All of the time that they allow is worth that much to them
 LENGTH = {                          # word parts that could be written in the time that a step mostly takes, as measured in 96 practice requests. What that means in seconds depends on the machine, and experience takes over after a few times
     "understand": 270, "compose": 270, "opinion": 400, "prove": 550, "think": 1800, "check": 200, "build": 600, "compute": 550, "look up": 380, "apply skill": 400, "use tool": 60, "mend": 200, "reconsider": 130,
     "prepare tests": 400, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "hypothesize": 900, "follow examples": 300}
@@ -92,23 +94,46 @@ def worth(sure):
 
 
 def weigh(lines, options=None):
-    """Rival results and how likely each is, the likeliest first. lines: [(result, what it rests on, how often that is right, id)]. The best ground of a result is counted first, so that a weaker one can add to it and never takes anything from it, whichever came first."""
+    """Rival results and how likely each is, the likeliest first. lines: [(result, what it rests on, how often that is right, id)]. The best ground of a result is counted first, so that a weaker one can add to it and never takes anything from it, whichever came first.
+
+    A finding against a diagnosis never makes it more certain. Where two voices of one head named different results, they counted as having cleared each other, since two that are both wrong mostly say the same: a guessed "no" raised a doubtful "yes" from 45 to 81 in 100.
+    So no result is more certain than it would be if the others had said nothing. And with few answers to choose from, nobody is wrong more often than a coin: whoever were, would be worth hearing for the opposite.
+
+    A reading that wanders is no reading. Where the model gave two answers of its own to one question, the first was right 35 times of 45 if they were the same, and once in 12 if they differed. So voices of the one head that differ are all guesswork,
+    and those that agree are one witness heard twice: the second adds what it is worth that a wrong answer would not always have come again, and no more."""
     groups, few = [], among(lines, options)
-    for line in sorted(lines, key=lambda line: (line[1] == "tested", -line[2])):
+    for line in sorted(lines, key=lambda line: (line[1] == "tested", line[1] in HUNCHES, -line[2])):
         group = next((g for g in groups if T.alike(g[0][0], line[0], options)), None)
         group.append(line) if group else groups.append([line])
+    wavers = sum(any(line[1] in HEAD and line[1] not in HUNCHES for line in g) for g in groups) > 1
+
+    def held(ground, right):
+        right = min(right, GROUNDS["guesswork"]) if wavers and ground in HEAD else right
+        return right if ground == "tested" or few < 2 else max(right, 1 / few)
+    groups = [sorted(((result, ground, held(ground, right), i) for result, ground, right, i in g), key=lambda line: (line[1] == "tested", line[1] in HUNCHES, -line[2])) for g in groups]
+
+    def again(i, group):
+        """Is this the same head speaking once more? Then it is right whenever the voice before it is, and what it adds is 1 for a first thought, which was right as often where the answer differed from it as where it did not."""
+        return group[i][1] in HEAD and any(line[1] in HEAD for line in group[:i]) and (1.0 if group[i][1] in HUNCHES else SAME)
+
+    def said(group):
+        """The chance that everyone in a group is right."""
+        return prod(1.0 if again(i, group) else line[2] for i, line in enumerate(group))
 
     def astray(group):
         """The chance that everyone in a group is wrong and they still say the same."""
-        return prod((1 - right) * (echo(ground, right, [g[1] for g in group[:i]], few) if i else 1.0) for i, (_, ground, right, _) in enumerate(group))
+        return prod(again(i, group) or (1 - right) * (echo(ground, right, [g[1] for g in group[:i]], few) if i else 1.0) for i, (_, ground, right, _) in enumerate(group))
 
     def apart(some):
         """The chance that groups which are all wrong name different results."""
         return prod(max(0.02, 1 - max((together(a[1], b[1], few) for a in g for b in h if "tested" not in (a[1], b[1])), default=0.0)) for g, h in combinations(some, 2))
     off = [astray(g) for g in groups]
-    each = [prod(line[2] for line in g) * prod(off[:i] + off[i + 1:]) * apart(groups[:i] + groups[i + 1:]) for i, g in enumerate(groups)]
+    each = [said(g) * prod(off[:i] + off[i + 1:]) * apart(groups[:i] + groups[i + 1:]) for i, g in enumerate(groups)]
     whole = sum(each) + prod(off) * apart(groups)
     out = [{"result": max(g, key=lambda line: line[2])[0], "sure": e / whole, "lines": [{"ground": line[1], "result": line[0], "id": line[3]} for line in g]} for g, e in zip(groups, each)]
+    for c, g, a in zip(out, groups, off):
+        if not any(line[1] == "tested" for h in groups if h is not g for line in h):          # what a test found out about the others stays: on a question with two answers, whatever refutes one speaks for the other
+            c["sure"] = min(c["sure"], said(g) / (said(g) + a))
     return sorted(out, key=lambda c: -c["sure"])
 
 
@@ -118,8 +143,11 @@ def gain(lines, ground, right, options=None):
     if ground == "tested":                          # it finds no result, but accepts or rejects the one there is
         yes = now[0]["sure"] * right + (1 - now[0]["sure"]) * (1 - right)
         return sum(p * worth(weigh([*lines, (now[0]["result"], ground, v, None)], options)[0]["sure"]) for p, v in ((yes, right), (1 - yes, 1 - right))) - worth(now[0]["sure"])
+    heads = sum(any(line["ground"] in HEAD for line in c["lines"]) for c in now) if ground in HEAD else 0
     for c in now:
         chance = c["sure"] * right + (1 - c["sure"]) * (1 - right) * echo(ground, right, [line["ground"] for line in c["lines"]], few)       # it says the same because both are right, or because both err alike
+        if heads and any(line["ground"] in HEAD for line in c["lines"]):          # the same head says the same again if it was right, and mostly if it was wrong
+            chance = (c["sure"] + (1 - c["sure"]) * SAME) / heads
         after, left = after + chance * worth(weigh([*lines, (c["result"], ground, right, None)], options)[0]["sure"]), left - chance
     return after + max(0.0, left) * worth(weigh([*lines, (ELSE, ground, right, None)], options)[0]["sure"]) - (worth(now[0]["sure"]) if now else 0.0)
 
@@ -391,7 +419,8 @@ class Thinking:
         thought = best and all(line["ground"].endswith("thought") and line["ground"] != "thought" for line in best["lines"])        # a first thought is never the last word
         within = self.mind.inside(r)
         within = within and within["deadline"] > time()             # the search for the rule behind the examples in a request. It takes nobody's voice and ends by itself after seconds
-        if best and best["sure"] >= (SAFE if harm else SURE) and looked and not thought:
+        owed = self.owed(r, meaning, need, trail, mine, best, model)
+        if best and best["sure"] >= (SAFE if harm else SURE) and looked and not thought and not owed:
             if within and not any(line["ground"] == "rule written" for line in best["lines"]):
                 return                              # what the examples themselves say is heard before an answer goes out
             for w in mine:
@@ -409,6 +438,8 @@ class Thinking:
         test = self.next_test(r, meaning, need, trail, mine, model)
         if not test and not looked:                 # what could hurt someone is looked up in any case, however seldom that has brought anything so far
             test = next((w for w in self.planned(r, meaning, need, trail, mine, model) if w.action == "look up" and w.seconds <= self.left(r, need)), None)
+        if not test and owed is not True:
+            test = owed
         if test:
             yield test
             return
@@ -420,10 +451,27 @@ class Thinking:
         if turn < (ROUNDS if self.idea(trail) or self.open(need) else 1) and (best is None or best["sure"] < FAIR):
             again = self.reconsidering(r, meaning, need, trail, model)
             test = self.work("look up", r, None, None, stage=meaning.get("work", ""))          # what it leads to takes about as long as such a test
-            if self.mind.chance(again) * 0.5 ** (1 + sum(self.vain(trail).values())) * (worth(GROUNDS["source"]) - worth(best["sure"] if best else 0.0)) / (again.seconds + test.seconds) > PRICE * (0.3 if harm else 1.0):
+            if self.mind.chance(again) * 0.5 ** (1 + sum(self.vain(trail).values())) * (worth(GROUNDS["source"]) - worth(best["sure"] if best else 0.0)) / (again.seconds + test.seconds) > self.price(need, harm):
                 yield again
                 return
         yield from self.saying(r, meaning, need, trail, doing, rivals, model)
+
+    def owed(self, r, meaning, need, trail, mine, best, model):
+        """The test that the plan itself called for and nobody has gone yet: a program for what is to be worked out, a source for a fact. As long as only EIC's own head has spoken and the test would be back in time, no answer goes out without it. True if it is under way.
+
+        Nobody is sent home with the test they were booked for outstanding. Of 18 practice questions whose plan named such a test, eleven were answered without it, as a second look by the same eyes had seemed enough or no second of waiting worth it.
+        Where EIC's own answer was wrong, its second opinion did not once say so. Its programs did in two cases of three, and a source in all twelve where one was found."""
+        if not best or not all(line["ground"] in HEAD for line in best["lines"]):
+            return None
+        if any(w.action in ("compute", "look up") and not w.over for w in mine):
+            return True
+        gone, brought = {f["way"] for f in trail}, T.brings(r["text"])
+        for w in self.planned(r, meaning, need, trail, mine, model):             # what the plan names. A program for whatever is reasoned out is a test like any other, and is ordered if it is worth its time
+            program = w.action == "compute" and "compute" not in gone
+            source = w.action == "look up" and not brought and "look up" not in gone and Q.places()
+            if (program or source) and w.seconds <= self.left(r, need):
+                return w
+        return None
 
     @staticmethod
     def vain(trail):
@@ -527,9 +575,16 @@ class Thinking:
         """Seconds until the answer has to be there."""
         return (r["deadline"] or 0) - time() - LATE if need.get("within") else 1e9
 
+    @staticmethod
+    def price(need, harm=False):
+        """What each second of waiting has to bring. Whoever has said how long they will wait has given that time, and nobody is sent home while the test they were booked for is still outstanding and the clinic is open.
+        Of 29 practice questions EIC handed over two wrong answers after 29 and 40 seconds of the 300 it had: its own plan had called for a program, which was never run, as no second of waiting seemed worth it."""
+        within = need.get("within")
+        return (min(PRICE, DOUBT / within) if within else PRICE) * (0.3 if harm else 1.0)
+
     def next_test(self, r, meaning, need, trail, mine, model):
         """The test that is expected to change the decision most for each second it takes. None if no test is worth the time."""
-        lines, options, best, most = self.lines(r, trail), T.choices(r["text"]), None, PRICE * (0.3 if meaning.get("harm") else 1.0)
+        lines, options, best, most = self.lines(r, trail), T.choices(r["text"]), None, self.price(need, meaning.get("harm"))
         left, vain, first = self.left(r, need), self.vain(trail), any(w.stage == "first" for w in mine)
         held = self.computable(need, trail, options) or T.brings(r["text"])          # the request itself holds what is needed
         for w, ground in self.further(r, meaning, need, trail, mine, model):
