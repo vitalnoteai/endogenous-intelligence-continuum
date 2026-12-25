@@ -20,6 +20,7 @@ SHORT = 1500                        # letters up to which a request is shorter t
 GRAVE = 0.97                        # how firmly the model has to hold that somebody could be hurt. For six real dangers it was 0.995 and more, for puzzles with a bomb in them 0.86 at most
 OWN = 6000                          # word parts that the first answer may take, as many as the language model gets when it is asked alone. Mostly the time ends it before
 OPENLY = 2000                       # word parts for thinking aloud about examples
+ROOM = 200                          # word parts for the few sentences around a result that is settled
 GLANCE = 3000                       # letters of it that are enough to see what is wanted
 THOUGHT = 1600                      # word parts the model may think for at length, before it has to come to an end
 
@@ -274,22 +275,45 @@ def entry(e):
 
 
 def rows(text):
-    """The lines of a text that are rows of data, as (number of the line, the line, its entries): at least four short entries, nearly all of them numbers or marks for an empty place. A word and a colon in front is their name."""
+    """The lines of a text that are rows of data, as (number of the line, the line, its entries): at least four short entries, nearly all of them numbers or marks for an empty place. A word and a colon in front is their name.
+    The brackets that a row or a whole table stands in belong to no entry."""
     out = []
     for n, line in enumerate(text.split("\n")):
-        entries = [e for e in re.split(r"[\s,;|]+", re.sub(r"^\s*[^\W\d][\w ]{0,24}:", "", line).strip()) if e]
+        entries = [e for e in (re.sub(r"^[\[({]+|[\])}]+[.,;:]?$", "", e) for e in re.split(r"[\s,;|]+", re.sub(r"^\s*[^\W\d][\w ]{0,24}:", "", line).strip())) if e]
         if len(entries) >= 4 and all(len(e) <= 8 for e in entries) and sum(isinstance(entry(e), float) or entry(e) == "" for e in entries) >= 0.8 * len(entries):
             out.append((n, line.strip(), entries))
     return out
 
 
-def table(text):
-    """Where the rows of data stand in a request that holds some, for whoever writes a program: the longest run of lines that are rows."""
+def run_of_rows(text):
+    """The longest run of lines of a text that are rows of data."""
     runs = []
-    for n, _, _ in rows(text):
-        runs = [*runs[:-1], [*runs[-1], n]] if runs and runs[-1][-1] == n - 1 else [*runs, [n]]
-    best = max(runs, key=len, default=[])
-    return f'The request holds rows of data in its lines {best[0] + 1} to {best[-1] + 1}. In the program they are `request.split("\\n")[{best[0]}:{best[-1] + 1}]`: take them from there, and do not copy them.' if len(best) >= 2 else ""
+    for row in rows(text):
+        runs = [*runs[:-1], [*runs[-1], row]] if runs and runs[-1][-1][0] == row[0] - 1 else [*runs, [row]]
+    return max(runs, key=len, default=[])
+
+
+def tabled(text):
+    """The rows of data that a request holds, as EIC reads them itself: each row as the list of its entries. A whole number is a whole number, an empty place is None, and a word stands as it is written. None if it holds none.
+
+    Most errors of a laboratory happen before the analysis: a sample is mislabelled, or a value is typed off wrongly on its way. So nothing is typed off, and what was measured goes into the record as it stands.
+    A program had the rules of a puzzle right and failed three times at cutting the board out of the request, the last time on a bracket that it took for a part of a number. Three programs for another puzzle
+    had failed in the same way before. So the rows are read once, here, and every program is handed them as they are."""
+    def read(e):
+        value = entry(e)
+        return (int(e) if re.fullmatch(r"[+-]?\d+", e) else value) if isinstance(value, float) else None if value == "" else e
+    best = run_of_rows(text)
+    return [[read(e) for e in entries] for _, _, entries in best] if len(best) >= 2 else None
+
+
+def table(text):
+    """What whoever writes a program is told of the rows of data in a request: where they stand, and that the program is handed them ready read."""
+    best, held = run_of_rows(text), tabled(text)
+    if held is None:
+        return ""
+    empty = ", and None stands for an empty place" if any(e is None for row in held for e in row) else ""
+    return (f"The request holds rows of data in its lines {best[0][0] + 1} to {best[-1][0] + 1}. The variable `table` holds them as they have been read: {len(held)} rows, of which the first is {shown(repr(held[0]), 300)}{empty}. "
+            "Work with `table`: do not copy the rows, and do not cut them out of the text again.")
 
 
 def altered(value, text):
@@ -298,10 +322,7 @@ def altered(value, text):
     A form comes back filled in, and what stood on it before stands there unchanged. Where a request holds rows of data with empty places, and a result comes back as as many rows of the same length,
     every entry that the request gives has to stand in the result as it was. A program had read a grid letter by letter where its entries were set apart by blanks, solved another grid than the one asked,
     and nobody laid the result beside the request."""
-    runs = []
-    for row in rows(text):
-        runs = [*runs[:-1], [*runs[-1], row]] if runs and runs[-1][-1][0] == row[0] - 1 else [*runs, [row]]
-    given = max(runs, key=len, default=[])
+    given = run_of_rows(text)
     if len(given) < 2 or not any(entry(e) == "" for _, _, entries in given for e in entries):
         return None                                 # nothing was left to fill in
     said = value if isinstance(value, str) else "\n".join(" ".join("_" if e is None else str(e) for e in row) if isinstance(row, (list, tuple)) else str(row) for row in value) if isinstance(value, (list, tuple)) else str(value)
@@ -838,12 +859,17 @@ def compose(model, request, meaning, success, found, faults, lessons, stop, sett
     said.append({"role": "user", "content": "\n\n".join([*known, *(["Now my request:"] if known else []), shown(request["text"]), *(x for x in (wrong(request), settled) if x)])})
     if faults:
         said += [{"role": "assistant", "content": faults["answer"]}, {"role": "user", "content": "That does not do what I asked for:\n" + "\n".join(f"- {f}" for f in faults["faults"]) + "\nWrite the whole answer anew so that every one of these points is put right, and reply with nothing but the new answer."}]
-    text, bare = result_of(model.say(said, None, 1800, 0.3 if not faults else 0.6, stop, 240, seed=seed))
+    most = 1800 if result is None else min(1800, ROOM + len(str(result)))
+    first = model.say(said, None, most, 0.3 if not faults else 0.6, stop, 240, seed=seed)
+    text, bare = result_of(first)
     if settled:
         options = choices(request["text"])
-        if result is not None and not stated(result, text, options):
+        if result is not None and getattr(first, "cut", False):
+            text = str(result)                  # A critical value is phoned as soon as it is verified, and is not held back until the typed report is ready. Whoever writes a settled result up has room for the result and a few sentences.
+                                                # In a practice round the nine lines of a puzzle had been worked out and tested after 134 seconds, and whoever was to write them down wrote for 158 more, until the time was up
+        elif result is not None and not stated(result, text, options):
             said += [{"role": "assistant", "content": text}, {"role": "user", "content": f"The result does not stand in it as it is. It is this, and nothing else: {result}\nWrite the answer anew with exactly this result, in the form that I asked for."}]
-            text = result_of(model.say(said, None, 1800, 0.1, stop, 240, seed=seed))[0]
+            text = result_of(model.say(said, None, most, 0.1, stop, 240, seed=seed))[0]
             text = text if stated(result, text, options) else str(result)       # rather the bare result than one that has been changed on the way
         return text, result or bare
     return text, asked_for(model, said, text, stop) if bare is None and meaning.get("one", True) and not stop.is_set() else bare
@@ -887,7 +913,8 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
     data = "The variable `data` holds the data that came with it." if (request["need"] or {}).get("data") is not None else ""
     other = "" if not turn else "Someone else is solving this as well, to compare the results. Read the request anew and write your program as simply and directly as you can."
     said = talk(request, PROGRAM, taught(lessons), f"{data}\n{table(request['text'])}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
-    given, out, told = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}, False
+    held = tabled(request["text"])
+    given, out, told = {"request": request["text"], "data": (request["need"] or {}).get("data"), **({} if held is None else {"table": held})}, {}, False
     for attempt in range(3):
         reply = model.say(said, None, LENGTHY, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt, begin=BEGUN, until=lambda text: "\n```\n" in text or strays(text if BEGUN in text else BEGUN + text, STRAY))
         if strays(reply, STRAY):
@@ -1090,13 +1117,13 @@ def prove(model, request, results, stop):
     Every assay is run with its controls. Where the request offers choices, the right result is one of them, so a test is tried on all of them, each with its label and with what it says:
     the specimen in the form the assay takes. A test that passes none of them, or every one, has examined nothing. A test had read that the third choice was right,
     and turned the bare letter "C" down because the words of that choice were not in it. That counted against the right result, and the wrong one went out."""
-    said, error, worded = talk(request, PROVE), "", offers(request["text"])
+    said, error, worded, held = talk(request, PROVE, table(request["text"])), "", offers(request["text"]), tabled(request["text"])         # whoever tests is handed the request's rows as whoever computes is
     options, spelled = {label: norm(text) for label, text in worded.items()}, [f"{label.upper()}. {text}" for label, text in worded.items()]
     names = [next((i for i, label in enumerate(worded) if alike(r, label, options)), None) for r in results]         # which choice each proposal names, if any
     for attempt in range(2):
         source = without(code_in(model.say(said, None, 1000, 0.1, stop, seed=attempt)), "request")
         wrong = miscopied(source, request["text"])
-        tried = {"ok": False, "error": read_back(wrong, request["text"]), "values": []} if wrong else P.run(source, "holds", [(r,) for r in results] + [(s,) for s in spelled] + [("",)], seconds=10, given={"request": request["text"]})
+        tried = {"ok": False, "error": read_back(wrong, request["text"]), "values": []} if wrong else P.run(source, "holds", [(r,) for r in results] + [(s,) for s in spelled] + [("",)], seconds=10, given={"request": request["text"], **({} if held is None else {"table": held})})
         if tried["ok"] and all(ok for ok, _ in tried["values"][:-1]) and tried["values"][-1][1] is not True:       # what accepts an empty result tests nothing
             got = [v if v in (True, False) else None for _, v in tried["values"][:-1]]
             bare, full = got[:len(results)], got[len(results):]

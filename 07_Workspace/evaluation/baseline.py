@@ -410,6 +410,17 @@ DECISIONS = [
      "A report that was wrong is amended and does not stay in the chart beside the right one. The examiner of the practice rounds read a note in an answer key (which figures are acceptable) as a part of the answer and called "
      "a right answer wrong. EIC held two sources to have misled it, and at the next question that set a source against its own memory it believed its memory, which was wrong. The examiner now reads such a note as a note, "
      "for EIC and for the model alone, and tells EIC the answer without it. Eight keys of 146 in the sets used so far carry such a note, so earlier rounds counted right answers to those as wrong on both sides."),
+    ("How a program gets the rows of data that a request holds", "EIC reads them itself, once, and hands them ready read to the program and to the test of its result. The brackets that rows stand in belong to no entry",
+     "Most errors of a laboratory happen before the analysis: a sample is mislabelled, or a value is typed off wrongly on its way. So nothing is typed off. A program had the rules of a puzzle right and failed three times "
+     "at cutting the board out of the request, the last time on a bracket that it took for a part of a number, and three programs for another puzzle had failed in the same way before. A faithful copy of rows in brackets "
+     "had also been called a wrong copy, as the brackets were read as parts of the first and the last number."),
+    ("How long the write-up of a settled result may grow", "As long as the result and 200 word parts more. Where that is not enough for whoever writes, the result goes out as it is",
+     "A critical value is phoned as soon as it is verified, and is not held back until the typed report is ready. The nine lines of a puzzle had been worked out and tested after 134 seconds, and whoever was to write them "
+     "down wrote for 158 seconds more, until the time was up. The 200 word parts are a choice of this project with no measurement behind it."),
+    ("Which project is started from what EIC learned elsewhere", "Only one that holds nothing yet: no request and no event",
+     "Admission orders are written at admission, and are not written over a chart that has been kept for three weeks. A project that had been begun from nothing and had learned its own time estimates and its own trust in "
+     "each kind of evidence was started once more where a seed was at hand, and had them replaced by the seed's. That happened to the memory of the practice rounds by a mistake in starting it. It was noticed within three "
+     "minutes from forecasts that were too short, the round was stopped, and the memory was put back from a copy taken a minute before."),
 ]
 
 PROCESSES = [      # the seventeen, with where each is carried out in this project

@@ -81,6 +81,7 @@ class Voice:
         self.says, self.heard = {"examples": lambda told: {"rule": "I cannot tell.", "results": ["?"] * told.count("<open case")}, "aloud": lambda told: self.says["examples"](told) if "Reply in JSON" in told else "Let me see.", "check": FINE, "confirm": AGREED, "understand": meant(), "prove": "```python\ndef holds(result):\n    return None\n```", "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
         self.begun, self.due, self.hold, self.until = {}, {}, {}, {}                # the words each part had to begin its last reply with, when it had to be over, and who says that it has to wait
+        self.most = {}                              # how long the last reply of each part might grow
         self.speaking = set()
 
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None, hold=None, tools=None):
@@ -92,7 +93,7 @@ class Voice:
         part = next((k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told), "answer" if seed is None else "opinion")          # whoever is told nothing but the request answers it, or answers it once more
         part = SAME.get(part, part)
         self.heard.append((part, told, think))
-        self.begun[part], self.due[part], self.hold[part], self.until[part] = begin, due, hold, until
+        self.begun[part], self.due[part], self.hold[part], self.until[part], self.most[part] = begin, due, hold, until, most
         self.offered, self.sent = {**getattr(self, "offered", {}), part: tools}, {**getattr(self, "sent", {}), part: messages}
         self.speaking.add(stop)
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
@@ -554,6 +555,19 @@ class Combining(Talk):
         self.assertEqual(view["answer"], "395")
         self.assertIn("against knowledge", view["basis"]["ground"])
 
+    def test_a_settled_result_is_not_kept_back_by_whoever_writes_it_up(self):
+        """Whoever puts a settled result into words has room for the result and a few sentences. Where that is not enough for them, the result goes out as it is, and they are not asked again."""
+        on = M.Said("Let me work through all of this once more, step by step. " * 40)
+        on.cut = True
+        writes = lambda told: on if "settled: 395" in told else "391\nRESULT: 391"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "17 * 23 + 4"}]), answer=writes, program=["```python\nanswer = 17 * 23 + 4\n```", "```python\nanswer = sum([23] * 17) + 4\n```"])
+        view = self.ask("What is 17 times 23, plus 4?")
+        self.assertEqual((view["answer"], sum("settled: 395" in told for part, told, _ in self.voice.heard if part == "answer")), ("395", 1))
+        self.assertEqual(self.voice.most["answer"], T.ROOM + 3)                    # the result and a few sentences, and not as much room as a whole answer of its own has
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "17 * 23 + 4"}]), answer=lambda told: "It comes to 395.\nRESULT: 395" if "settled: 395" in told else "391\nRESULT: 391",
+                   program=["```python\nanswer = 17 * 23 + 4\n```", "```python\nanswer = sum([23] * 17) + 4\n```"])
+        self.assertEqual(self.ask("What is 17 times 23, with 4 added?")["answer"], "It comes to 395.")         # whoever comes to an end within that room is heard as before
+
     def test_two_steps_run_at_the_same_time(self):
         both = Event()
 
@@ -616,7 +630,7 @@ def holds(result):
         view = self.ask(asked)
         self.assertEqual((self.trail(view, "compute")[0]["status"], view["basis"]["result"], "program" in view["basis"]["ground"]), ("found", "108", True))
         first, second = [told for part, told, _ in self.voice.heard if part == "program"][:2]
-        self.assertIn('The request holds rows of data in its lines 2 to 4. In the program they are `request.split("\\n")[1:4]`', first)          # whoever writes is told where they stand before copying anything
+        self.assertIn("The request holds rows of data in its lines 2 to 4. The variable `table` holds them as they have been read: 3 rows, of which the first is [4, 8, 15, 16, 23, 42]. Work with `table`", first)          # whoever writes is told where they stand before copying anything
         self.assertIn("It copies the request wrongly. The request has this row:\n6 6 6 6 6 61\nThe program has:\n[6, 6, 6, 6, 61, 61]", second)        # and the row that was copied wrongly is named, as the request has it
         grid = "Fill it in.\n6 _ 8 _ 1 2\n_ 9 _ _ _ 4\n_ 7 1 _ 8 _\nAs a grid."
         self.assertEqual(T.miscopied("g = [[6, None, 8, None, 1, 2], [0, 9, 0, 0, 0, 4], ['_', 7, 1, '_', 8, '_']]", grid), [])              # an empty place may be written in any way
@@ -627,6 +641,27 @@ def holds(result):
         self.assertEqual(T.miscopied("values = [12, 15, 17, 22, 31, 41]", "What is the mean?\nValues: 12, 15, 17, 22, 31, 40"), [("Values: 12, 15, 17, 22, 31, 40", "[12, 15, 17, 22, 31, 41]")])
         self.assertEqual((T.table("What is 3 times 4?"), T.miscopied("answer = [3, 4, 12, 7]", "What is 3 times 4?")), ("", []))
         self.assertEqual(T.miscopied("series = [2, 4, 6, 8, 10]", "Go on with the series.\n2 4 6 8\nWhat comes next?"), [])          # one short list that goes further than a row of the request is a result, and no copy
+
+    def test_rows_that_a_request_holds_are_handed_to_its_programs_ready_read(self):
+        """A program had the rules of a puzzle right and failed three times at cutting the board out of the request, the last time on a bracket that it took for a part of a number."""
+        board = "[[0,1,0,0,1],\n [1,0,0,0,0],\n [0,0,1,1,0]]."
+        asked = f"How many cells of this board are alive? Reply with the number only.\n\n{board}\n\nThanks."
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the number of live cells"}]), answer="RESULT: unknown", opinion="RESULT: unknown", program="```python\nanswer = sum(map(sum, table))\n```")
+        view = self.ask(asked)
+        self.assertEqual((view["basis"]["result"], "program" in view["basis"]["ground"], self.trail(view, "compute")[0]["status"]), ("5", True, "found"))
+        self.assertIn("The request holds rows of data in its lines 3 to 5. The variable `table` holds them as they have been read: 3 rows, of which the first is [0, 1, 0, 0, 1]. Work with `table`",
+                      next(told for part, told, _ in self.voice.heard if part == "program"))
+        tests = "```python\ndef holds(result):\n    digits = ''.join(c for c in str(result) if c.isdigit())\n    return int(digits) == sum(map(sum, table)) if digits else None\n```"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the number of live cells"}]), answer="4\nRESULT: 4", opinion="RESULT: unknown", program=["```python\nanswer = sum(map(sum, table))\n```", "```python\nanswer = 0 / 0\n```"], prove=tests)
+        view = self.ask(asked.replace("Thanks.", "Thank you."))
+        self.assertEqual((view["basis"]["result"], "tested" in view["basis"]["ground"]), ("5", True))             # whoever tests the result is handed the same rows
+        self.assertIn("The variable `table` holds them as they have been read: 3 rows", next(told for part, told, _ in self.voice.heard if part == "prove"))
+        self.assertEqual(T.tabled(board), [[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 1, 1, 0]])                       # the brackets that the rows stand in belong to no number
+        self.assertEqual(T.tabled("Fill it in.\n6 _ 8 _ 1 2\n_ 9 _ _ _ 4.5\nx 7 1 _ 8 _\nAs a grid."), [[6, None, 8, None, 1, 2], [None, 9, None, None, None, 4.5], ["x", 7, 1, None, 8, None]])
+        self.assertIn("and None stands for an empty place", T.table("Fill it in.\n6 _ 8 _ 1 2\n_ 9 _ _ _ 4\nAs a grid."))
+        self.assertEqual((T.tabled("What is 3 times 4?"), T.tabled("One row only:\n1 2 3 4")), (None, None))
+        self.assertEqual(T.miscopied("g = [[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 1, 1, 0]]", asked), [])           # so a faithful copy of rows in brackets is no longer called a wrong one
+        self.assertEqual([written for _, written in T.miscopied("g = [[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 1, 0, 0]]", asked)], ["[0, 0, 1, 0, 0]"])            # and a wrong one still is
 
     def test_a_program_that_hands_the_question_back_has_found_nothing(self):
         """A program had been asked what a document said that it could not see. It gave back the question and a number, and that went out as the answer."""

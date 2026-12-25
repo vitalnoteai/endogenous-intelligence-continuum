@@ -661,6 +661,30 @@ class Judgement(unittest.TestCase):
                 self.assertIsNone(state.policy())
                 state.close()
 
+    def test_what_a_project_has_learned_itself_is_not_written_over_by_the_seed(self):
+        """A project that was begun from nothing and has worked since keeps its own time estimates and its own trust when it is started again where a seed is at hand."""
+        own = {"compose|first": [29.0, 29.0, 0.1, 1443.5]}
+        with TemporaryDirectory() as home:
+            seed = Path(home) / "seed.json.gz"
+            seed.write_bytes(gzip.compress(json.dumps({"policy": Policy().fit([(["want:int"], ["add"], None, None)] * 20).state(), "trust": [-0.5, 0.4, 0.7, -0.8, -0.5], "hazard": {"ask|": [1.0, 1.0, 0.0, 0.1]},
+                                                       "about": {"lessons": 40}}).encode()))
+            with patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_SEED": "none"}):
+                for name, lived in (("asked", lambda s: s.add("request", text="What is 2 + 2?", status="open", need={}, deadline=time.time() + 30)), ("worked", lambda s: s.event("understand", "r1", seconds=40.0))):
+                    state = State(name)
+                    state.memo("hazard", own)
+                    lived(state)
+                    state.close()
+            with patch.dict(os.environ, {"EIC_MODEL_URL": "none", "EIC_STATE_DIR": home, "EIC_SEED": str(seed)}):
+                for name in ("asked", "worked"):
+                    state = State(name)
+                    self.assertFalse(state.endow(), name)
+                    self.assertEqual((state.memo("hazard"), state.memo("trust"), state.memo("endowed"), state.policy()), (own, None, None, None), name)
+                    state.close()
+                new = State("new")
+                self.assertTrue(new.endow())                                        # a project that holds nothing is started from the seed as before
+                self.assertEqual((new.memo("hazard"), new.memo("trust")), ({"ask|": [1.0, 1.0, 0.0, 0.1]}, [-0.5, 0.4, 0.7, -0.8, -0.5]))
+                new.close()
+
     def test_a_tactic_is_given_up_only_if_it_had_time(self):
         """The last turn of a slice is often cut to nothing. Whoever gets no time shows nothing by coming back empty-handed."""
         goal, double, turns = Goal(("a",), {"a": "int"}, {"a": list(range(1, 9))}, [2 * a for a in range(1, 9)], "int"), ("add", ("var", "a"), ("var", "a")), []

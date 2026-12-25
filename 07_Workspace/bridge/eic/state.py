@@ -128,9 +128,13 @@ class State:
         Judgement about where effort pays, trust in evidence, time estimates, named parts and proved
         methods come along, these without their words and amounts. No request, example or answer does.
         All of it stays open to revision.
+
+        Only a project that holds nothing yet is started this way. Admission orders are written at admission: what a patient's own chart has come to hold after three weeks on the ward is not
+        written over with the order set because the admission form was found empty. A project that was begun from nothing and has answered requests since has its own time estimates, its own
+        trust in each kind of evidence and its own field. Started once more where a seed was at hand, such a project had all three replaced by the seed's.
         """
         named = path or os.environ.get("EIC_SEED")
-        if self.memo("endowed") is not None or self.count("policy") or named == NOTHING:
+        if self.memo("endowed") is not None or self.count("policy") or self.count("request") or self.count("event") or named == NOTHING:
             return False
         path = Path(named or SEED)
         if not path.is_file():
