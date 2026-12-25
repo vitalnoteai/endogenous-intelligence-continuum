@@ -1997,6 +1997,14 @@ class Projects:
     def folder(self, rid):
         return self.state.root / "work" / rid
 
+    def pages(self, rid, name):
+        """What a document that came with a request says, page by page. A program reads it in the sealed room, since nobody knows what whoever made the file put into it."""
+        path = self.folder(rid) / "data" / name
+        if not name.lower().endswith(".pdf"):
+            return [path.read_text("utf-8", "replace")] if path.is_file() else []
+        out = P.run("import pdfplumber\nanswer = []\nwith pdfplumber.open(path) as pdf:\n    for page in pdf.pages:\n        answer.append(page.extract_text() or '')\n", seconds=120, folder=self.folder(rid), given={"path": f"data/{name}"})
+        return [str(page) for page in out["value"]] if out.get("ok") and isinstance(out.get("value"), list) else []
+
     def lay_out(self, rid, files):
         for name, body in files:
             path = self.folder(rid) / "data" / name

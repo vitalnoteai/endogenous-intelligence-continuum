@@ -716,6 +716,23 @@ def sent(text):
     return [(title or f"{' '.join(held[0].split()[:6])} …", f"part {i} of your text", held) for i, (title, held) in enumerate(parts, 1)], rest
 
 
+DOCUMENTS = (".pdf", ".txt", ".md")             # files that are read for what they say. All others are data, which a program works on
+
+
+def pages(name, texts, run=1100):
+    """A document that came with a request, as parts to read: [(its name, where the part stands, [what it says])]. A page is one part, and a page that goes on for long is read in runs of whole lines."""
+    parts = []
+    for n, text in enumerate(texts, 1):
+        runs, now = [], []
+        for line in filter(None, (line.strip() for line in str(text).split("\n"))):
+            if now and sum(map(len, now)) + len(now) + len(line) > run:
+                runs, now = [*runs, now], []
+            now.append(line)
+        runs += [now] if now else []
+        parts += [(name, f"page {n} of {name}" + (f", part {k}" if len(runs) > 1 else ""), ["\n".join(lines)]) for k, lines in enumerate(runs, 1)]
+    return parts
+
+
 def within(material, query, wanted="", most=3, been=()):
     """The parts of what a request brought along that say most about some words, as pages. been: where somebody has read already."""
     left, asked = [m for m in material if m[1] not in been], f"{query} {wanted}".strip()

@@ -86,6 +86,35 @@ class Index(unittest.TestCase):
         I.grade(args)
         self.assertEqual(len(heard), 3, "what has a grade is not asked about again")
 
+    def test_a_task_that_brings_a_document_is_passed_only_if_every_point_is_met(self):
+        """The publisher's rule: a reader says yes or no to each point, and one no fails the task. EIC and the model alone get the same task and the same reader, who does not know whose answer it reads."""
+        for name, points in (("pumps_1", ["Names 312 mmHg", "Names the Harrow pump"]), ("valves_2", ["Names 40 days"])):
+            home = self.folder / "tasks" / name
+            (home / "environment" / "initial_workspace").mkdir(parents=True)
+            (home / "tests").mkdir()
+            (home / "instruction.md").write_text(f"What does the study say about {name}?\n")
+            (home / "environment" / "initial_workspace" / "study.txt").write_bytes(f"A study of {name}.".encode())
+            (home / "tests" / "judge.toml").write_text('[judge]\nmodel = "none"\n' + "".join(f'[[criterion]]\nname = "c{i}"\ntype = "binary"\ndescription = "{p}"\n' for i, p in enumerate(points)))
+        rows = I.tasks(self.folder / "tasks")
+        self.assertEqual([(r["id"], r["question"], r["how"], [f["name"] for f in r["files"]]) for r in rows], [("pumps_1", "What does the study say about pumps_1?", "criteria", ["study.txt"]), ("valves_2", "What does the study say about valves_2?", "criteria", ["study.txt"])])
+        self.assertEqual(I.b64decode(rows[0]["files"][0]["base64"]), b"A study of pumps_1.")
+        self.assertNotIn("312", json.dumps(rows))                  # what an answer has to meet is not handed over with the task
+        self.assertEqual(I.read(rows[0]["files"]), '<document name="study.txt">\nA study of pumps_1.\n</document>')
+        self.assertTrue(I.read([{"name": "long.txt", "base64": I.b64encode(b"word " * 9000).decode()}]).endswith("This is as much of it as fits.]"))
+        for who, said in (("eic", {"pumps_1": "312 mmHg, the Harrow pump", "valves_2": "30 days"}), ("alone", {"pumps_1": "312 mmHg", "valves_2": "40 days"})):
+            self.written(f"{who}.jsonl", [{"id": task, "set": "knowledge work", "answer": answer} for task, answer in said.items()])
+        self.assertEqual(I.rubric(self.folder / "tasks", [str(self.folder / "eic.jsonl"), str(self.folder / "alone.jsonl")], str(self.folder / "points.jsonl"), 3), 4)
+        listed = [json.loads(line) for line in (self.folder / "points.jsonl").read_text().splitlines()]
+        self.assertEqual(sorted(sorted(r) for r in listed)[0], ["criteria", "n", "response"])              # no name, and no task either
+        self.written("met.jsonl", [{"n": r["n"], "scores": ["yes" if p.split(" ", 1)[1] in r["response"] else "no" for p in r["criteria"]]} for r in listed])
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = I.passed(str(self.folder / "points.jsonl"), str(self.folder / "met.jsonl"), None)["everyone"]
+        self.assertEqual({who: (one["score"], one["met"], one["points"]) for who, one in result.items()}, {"eic": (0.5, 2, 3), "alone": (0.5, 2, 3)})
+        self.assertEqual((result["eic"]["tasks"]["pumps_1"]["passed"], result["alone"]["tasks"]["pumps_1"]["passed"]), (True, False))
+        self.written("met.jsonl", [{"n": r["n"], "scores": ["yes"]} for r in listed])
+        with self.assertRaises(SystemExit):                 # a reader who skipped a point has not graded
+            I.passed(str(self.folder / "points.jsonl"), str(self.folder / "met.jsonl"), None)
+
     def test_the_score_says_who_was_better_question_by_question(self):
         asked = I.draw(8, 3)
         listed = self.written("sheet.jsonl", [])

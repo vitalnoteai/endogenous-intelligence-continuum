@@ -195,6 +195,16 @@ class Evidence(unittest.TestCase):
         self.assertEqual([where for _, where, _ in Q.sent(f"{long}\n\nWho tells of it?")[0]], ["part 1 of your text"])
         self.assertEqual(len(Q.sent("\n".join([long] * 2) + "\n\nWho tells of it?")[0]), 2)
 
+    def test_a_document_is_read_page_by_page_and_a_long_page_in_runs(self):
+        line = "The pump is checked every morning before the first patient is connected to it."
+        parts = Q.pages("manual.pdf", ["Pump manual\nChapter 1", "", "\n".join([line] * 30)])
+        self.assertEqual(parts[0], ("manual.pdf", "page 1 of manual.pdf", ["Pump manual\nChapter 1"]))
+        self.assertEqual([where for _, where, _ in parts[1:]], ["page 3 of manual.pdf, part 1", "page 3 of manual.pdf, part 2", "page 3 of manual.pdf, part 3"])
+        self.assertTrue(all(len(held[0]) <= 1100 and held[0].startswith("The pump") and held[0].endswith("to it.") for _, _, held in parts[1:]))          # whole lines, and none of them twice
+        self.assertEqual(sum(held[0].count(line) for _, _, held in parts[1:]), 30)
+        found = Q.within(Q.pages("manual.pdf", ["The pump is checked every morning.", "The alarm sounds at 300 mmHg of pressure in the line."]), "alarm pressure", "At which pressure does the alarm sound?", most=1)
+        self.assertEqual((found[0]["url"], found[0]["title"], found[0]["place"]), ("page 2 of manual.pdf", "manual.pdf", Q.SENT))
+
     def test_what_no_source_says_is_not_evidence(self):
         self.assertEqual(Q.carrying("The Liao dynasty was founded by Temujin.", "Temujin", self.PAGES, 0), [])
         self.assertEqual(Q.carrying("Penicillin was discovered by Fleming in 1928.", "1928", self.PAGES, 0), [])

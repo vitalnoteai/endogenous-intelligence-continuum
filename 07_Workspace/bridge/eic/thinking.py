@@ -177,7 +177,7 @@ class Thinking:
 
     def __init__(self, mind):
         self.mind, self.state, self.pool = mind, mind.state, None
-        self.experience, self.projects = Experience(self), Projects(self)
+        self.experience, self.projects, self.read = Experience(self), Projects(self), {}        # read: the documents that came with the requests that are open, in parts
         self.lay_out, self.handed, self.piece = self.projects.lay_out, self.projects.handed, self.projects.piece
 
     # ---- what there is to work with
@@ -264,7 +264,7 @@ class Thinking:
                 w.over |= w.voice is not None and w.subject in left
             waiting = awaited
         for r in waiting:
-            if (r["need"] or {}).get("files"):
+            if (r["need"] or {}).get("files") and not self.documents(r):
                 yield from self.projects.steps(r, model) if self.covers(r) else ()
             elif self.covers(r) and not any(True for _ in self.mind.skills_for(r)):
                 known, rule = self.state.examples(r["kind"]), self.experience.rule(r["kind"])
@@ -324,7 +324,10 @@ class Thinking:
             if "understand" not in doing:
                 r["earlier"] = self.earlier(r)
                 yield self.work("understand", r, lambda stop, r=dict(r): T.understand(model, r, self.ways(r), [*self.lessons(r), *self.experience.records()], self.works(), stop), lambda out: self.understood(rid, out), worth=4.0)
-            if "compose" not in doing and not any(f["way"] == "draft" for f in trail):        # at the same time the model answers in its own way
+            if self.documents(r):                   # nobody gives an opinion on a chart that they have not opened: what came with the request is read first, and the model is not asked blind
+                if "look up" not in doing and self.unopened(r, trail):
+                    yield self.reading(r, meaning, model)
+            elif "compose" not in doing and not any(f["way"] == "draft" for f in trail):        # at the same time the model answers in its own way
                 yield self.recalling({k: v for k, v in r.items() if k != "earlier"}, meaning, model)
             if "use tool" not in doing:             # a tool for just this is used before EIC has thought about anything
                 yield from [w for w, _ in self.at_hand(r, meaning, need, trail, mine, model)][:1]
@@ -546,7 +549,7 @@ class Thinking:
         for w in self.planned(r, meaning, need, trail, mine, model):
             yield w, self.standing(self.experience.tool(w.stage.split("#")[-1])) if w.action == "use tool" else {"look up": "source", "compute": "program"}.get(w.action, "skill")
         yield from self.at_hand(r, meaning, need, trail, mine, model)
-        if not self.answered(trail) and not first:
+        if not self.answered(trail) and not first and not self.documents(r):
             yield self.recalling(r, meaning, model), "knowledge"
         if need.get("shown"):                       # whoever shows examples has said how to test an answer. So what follows is tried on them, and nobody is asked for one more opinion
             rules, followed = [f for f in trail if f["way"] == "rule" and f["body"].get("ground") == "rule written"], tried["examples"]
@@ -663,6 +666,8 @@ class Thinking:
             yield self.work("deliver", r, None, lambda _: self.closing(rid, []), 0.05, worth=4.0, chance=0.99)
             return
         planned, coding = list(self.planned(r, meaning, need, trail, mine, model)), any(s["how"] == "build" for s in need.get("steps") or [])
+        if self.documents(r) and self.unopened(r, trail) and not any(w.stage == "own text" for w in mine):
+            planned.append(self.reading(r, meaning, model))          # nobody writes about a document that nobody has read
         yield from planned
         doing = {w.action for w in mine if not (coding and w.stage == "first" and self.dragging(w))}            # a program can be written and tried while somebody still thinks aloud about it
         if planned or doing & (FINDING | {"compose", "build", "check", "mend", "reconsider"}) or need.get("measurable") and "tests" not in (r["success"] or {}):
@@ -743,15 +748,32 @@ class Thinking:
         return self.work("look up", r, lambda stop: T.look_up(model, r, meaning, "", ["library"], stop, ahead=Q.glance(r["text"])["pages"], rounds=2), lambda out: self.looked(rid, None, s, out), stage="own words", worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", s["what"], None))
 
     @staticmethod
-    def unopened(r, trail):
+    def documents(r):
+        """The files of a request, if all of them are there to be read. A request with data is a piece of work."""
+        names = (r["need"] or {}).get("files") or []
+        return names if names and all(name.lower().endswith(Q.DOCUMENTS) for name in names) else []
+
+    def brought(self, r):
+        """What a request brings along to be read, in parts, and the rest of it, which asks: a long text in the request itself, and the documents that came with it.
+        Whoever comes with their own records has them read before anything is looked up elsewhere, whatever they are printed on."""
+        material, rest = Q.sent(r["text"])
+        if names := self.documents(r):
+            if r["id"] not in self.read:
+                for gone in list(self.read)[:-8]:           # those of requests long answered
+                    del self.read[gone]
+                self.read[r["id"]] = [part for name in names for part in Q.pages(name, self.projects.pages(r["id"], name))]
+            material = [*material, *self.read[r["id"]]]
+        return material, rest
+
+    def unopened(self, r, trail):
         """Does the request bring something along to be read that nobody has read part by part yet?"""
-        return bool(Q.sent(r["text"])[0]) and not any(f["way"] == "look up" and f["what"] == Q.SENT for f in trail)
+        return not any(f["way"] == "look up" and f["what"] == Q.SENT for f in trail) and bool(self.brought(r)[0])
 
     def reading(self, r, meaning, model):
         """Read what the request itself brings along for what it asks: the parts that say most about it first, and on from there. Whoever reads sees the question and those parts, and not all of it at once, where the one sentence that matters is one among a hundred."""
-        rid, s, (material, rest) = r["id"], {"how": "look up", "what": Q.SENT}, Q.sent(r["text"])
+        rid, s, (material, rest) = r["id"], {"how": "look up", "what": Q.SENT}, self.brought(r)
         asks = Q.asking(rest)
-        return self.work("look up", r, lambda stop: T.look_up(model, {**r, "text": rest}, meaning, "", [Q.SENT], stop, ahead=Q.within(material, Q.keys(asks, 40), asks), rounds=4, own=material), lambda out: self.looked(rid, None, s, out),
+        return self.work("look up", r, lambda stop: T.look_up(model, {**r, "text": rest}, meaning, "", [Q.SENT], stop, ahead=Q.within(material, Q.keys(asks, 40), asks), rounds=4 if len(material) <= 12 else 8, own=material), lambda out: self.looked(rid, None, s, out),
                          stage="own text", worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", s["what"], None))
 
     def step(self, r, meaning, i, s, model):
@@ -760,7 +782,8 @@ class Thinking:
         if how == "compute":
             return self.computing(r, meaning, i, s, model)
         if how.startswith("look up"):
-            return self.work("look up", r, lambda stop: T.look_up(model, r, meaning, what, self.places(how), stop), lambda out: self.looked(rid, i, s, out), stage=stage, worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", what, i))
+            material, rest = self.brought(r) if self.documents(r) else ((), r["text"])          # what is asked about a document is looked for in the document first
+            return self.work("look up", r, lambda stop: T.look_up(model, {**r, "text": rest}, meaning, what, [*([Q.SENT] if material else []), *self.places(how)], stop, own=material), lambda out: self.looked(rid, i, s, out), stage=stage, worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", what, i))
         name = how.split(" ", 1)[1]
         if how.startswith("tool "):
             return self.using(r, meaning, i, s, self.experience.tool(name), model)

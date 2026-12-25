@@ -40,6 +40,22 @@ def meant(steps=(), kind="single", **other):
             "program": any(s["how"] == "compute" for s in steps), "search": look["what"], "shelf": {"look up medicine": "medicine", "look up papers": "papers"}.get(look["how"], "general"), **other}
 
 
+def printed(*pages):
+    """A document of several pages, as the bytes of a PDF file."""
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [" + b" ".join(b"%d 0 R" % (4 + 2 * i) for i in range(len(pages))) + b"] /Count %d >>" % len(pages), b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    for i, text in enumerate(pages):
+        lines = b"".join(b"(" + line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)").encode("latin-1") + b") Tj 0 -14 Td " for line in text.split("\n"))
+        stream = b"BT /F1 11 Tf 50 780 Td " + lines + b"ET"
+        objects += [b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>" % (5 + 2 * i), b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream"]
+    out, at = b"%PDF-1.4\n", []
+    for n, body in enumerate(objects, 1):
+        at.append(len(out))
+        out += b"%d 0 obj\n" % n + body + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1) + b"".join(b"%010d 00000 n \n" % a for a in at)
+    return out + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, xref)
+
+
 def held(text, words, chance):
     """A reply in which the model held these words with this chance, and all others firmly."""
     before, after = text.split(words, 1)
@@ -567,6 +583,44 @@ def holds(result):
         self.assertGreater(view["confidence"], 0.8)
         self.assertNotIn("4, 6", next(told for part, told, _ in self.voice.heard if part == "prove"))
 
+    def test_what_a_program_copies_from_a_request_is_read_back(self):
+        """Two programs had solved a puzzle rightly, of a grid that each had copied with the same row wrong. EIC knew that something was amiss and could not say what."""
+        asked = "Add up each row and tell me the largest sum.\n4 8 15 16 23 42\n7 1 9 3 5 2\n6 6 6 6 6 61\nOnly the number, please."
+        copied = "```python\nrows = [[4, 8, 15, 16, 23, 42], [7, 1, 9, 3, 5, 2], [6, 6, 6, 6, 61, 61]]\nanswer = max(sum(r) for r in rows)\n```"
+        taken = "```python\nrows = [[int(x) for x in line.split()] for line in request.split('\\n')[1:4]]\nanswer = max(sum(r) for r in rows)\n```"
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the largest sum of a row"}]), answer="RESULT: 108", opinion="RESULT: 108", program=[copied, taken])
+        view = self.ask(asked)
+        self.assertEqual((self.trail(view, "compute")[0]["status"], view["basis"]["result"], "program" in view["basis"]["ground"]), ("found", "108", True))
+        first, second = [told for part, told, _ in self.voice.heard if part == "program"][:2]
+        self.assertIn('The request holds rows of data in its lines 2 to 4. In the program they are `request.split("\\n")[1:4]`', first)          # whoever writes is told where they stand before copying anything
+        self.assertIn("It copies the request wrongly. The request has this row:\n6 6 6 6 6 61\nThe program has:\n[6, 6, 6, 6, 61, 61]", second)        # and the row that was copied wrongly is named, as the request has it
+        grid = "Fill it in.\n6 _ 8 _ 1 2\n_ 9 _ _ _ 4\n_ 7 1 _ 8 _\nAs a grid."
+        self.assertEqual(T.miscopied("g = [[6, None, 8, None, 1, 2], [0, 9, 0, 0, 0, 4], ['_', 7, 1, '_', 8, '_']]", grid), [])              # an empty place may be written in any way
+        self.assertEqual(T.miscopied("g = [[6, None, 8, None, 1, 2], [None, 9, None, None, None, 4], [None, 7, 1, None, None, 8]]", grid), [("_ 7 1 _ 8 _", "[None, 7, 1, None, None, 8]")])
+        self.assertEqual(T.miscopied('g = """6_8_12\n_9___4\n_71__8"""', grid), [("_ 7 1 _ 8 _", "_71__8")])              # nor does it matter how the rows are written
+        self.assertEqual(T.miscopied("xs = [1, 2, 3, 4]\nys = [2, 4, 6, 8]", "Fit a line.\nx 1 2 3 4\ny 2 4 6 8"), [])               # a row may be taken without its name
+        self.assertEqual(T.miscopied("primes = [2, 3, 5, 7, 11, 13]\nsquares = [1, 4, 9, 16, 25, 36]\ng = [[6, None, 8, None, 1, 2]]", grid), [])           # and what a program knows by itself is nobody's copy
+        self.assertEqual(T.miscopied("values = [12, 15, 17, 22, 31, 41]", "What is the mean?\nValues: 12, 15, 17, 22, 31, 40"), [("Values: 12, 15, 17, 22, 31, 40", "[12, 15, 17, 22, 31, 41]")])
+        self.assertEqual((T.table("What is 3 times 4?"), T.miscopied("answer = [3, 4, 12, 7]", "What is 3 times 4?")), ("", []))
+        self.assertEqual(T.miscopied("series = [2, 4, 6, 8, 10]", "Go on with the series.\n2 4 6 8\nWhat comes next?"), [])          # one short list that goes further than a row of the request is a result, and no copy
+
+    def test_a_choice_is_put_to_the_test_with_what_it_says(self):
+        """A test had read which choice was right, and looked for the words of that choice. It was handed the bare letter, turned it down, and that counted against the right result."""
+        asked = "The pump alarm sounds. What is done first?\n\nA. The line is checked for a kink.\nB. The pump is switched off for good.\nC. The alarm is silenced and nothing else.\n\nEnd with a line that holds only the final answer."
+        reads = "```python\ndef holds(result):\n    text = str(result).lower()\n    if 'kink' in text:\n        return True\n    return False if text.strip() else None\n```"
+        blind = "```python\ndef holds(result):\n    text = str(result).lower()\n    return False if text.strip() else None\n```"
+        plan = meant(steps=[{"how": "reason", "what": "what is done first"}], guess="A")
+        self.speak(understand=plan, answer=lambda told: "The line is checked first.\nRESULT: A" if "settled: A" in told else "RESULT: B", opinion="RESULT: A", prove=[blind, reads], program="```python\nanswer = None\n```")         # the head says one thing and then another
+        view = self.ask(asked, within=300)
+        self.assertEqual(self.trail(view, "prove")[0]["status"], "found")
+        self.assertEqual((view["basis"]["result"], "tested" in view["basis"]["ground"]), ("A", True))          # the bare letter B was turned down for what B says, and A stands for what A says
+        sent_back = [told for part, told, _ in self.voice.heard if part == "prove"][1]
+        self.assertIn("It turns down every choice that the request offers, and one of them is right.", sent_back)         # a test that passes none of the choices has examined nothing, and goes back to whoever wrote it
+        self.assertIn("A. The line is checked for a kink.", sent_back)
+        self.speak(understand=plan, answer="RESULT: B", opinion="RESULT: A", prove=blind, program="```python\nanswer = None\n```")
+        view = self.ask(asked.replace("pump alarm", "bed alarm"), wait=3, within=300)
+        self.assertEqual({s["status"] for s in self.trail(view, "prove")}, {"nothing"})             # and if it comes back the same, it says nothing against any of them
+
     def test_a_test_that_accepts_nothing_as_an_answer_is_not_believed(self):
         self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 2 + 3\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
         view = self.ask("How many are there?")
@@ -747,6 +801,23 @@ class Gaps(Talk):
         read = [told for part, told, _ in self.voice.heard if part == "read"]
         self.assertIn("What did Ilse Drum launch?", read[0])
         self.assertLess(sum(f"{name} is a" in read[0] for name in ("Mara Venn", "Tobin Hale", "Karl Moth")), 3)          # the parts that say most about what is asked, and not all of it once more
+
+    def test_a_document_that_comes_with_a_request_is_read_before_anybody_answers(self):
+        """A study came as a PDF with the question what it had measured. A request with files went to the research workshop, which looks at tables of data and never at what a document says."""
+        tale = "It has been written about in many books, and people still tell of it in the evenings."
+        study = printed(f"A study of pumps\n{tale}\n{tale}", f"Methods\n{tale}\nThe pumps ran for 40 days.", f"Results\nThe alarm of the Harrow pump sounded at 312 mmHg in the line.\n{tale}")
+        self.speak(understand=meant(), answer="I cannot see the study.\nRESULT: 250 mmHg", opinion=lambda told: "RESULT: 312 mmHg" if "312" in told else "RESULT: 250 mmHg",
+                   read={"found": True, "finding": "The alarm of the Harrow pump sounded at 312 mmHg in the line.", "source": 1, "answer": "312 mmHg", "search": ""})
+        view = self.ask("At which pressure did the alarm of the Harrow pump sound in this study?", files=[("study.pdf", study)], within=300)
+        step = self.trail(view, "look up")[0]
+        self.assertEqual((step["status"], step["quotes"][0]["url"], step["quotes"][0]["words"]), ("found", "page 3 of study.pdf", "The alarm of the Harrow pump sounded at 312 mmHg in the line."))
+        self.assertEqual((view["basis"]["result"], "source" in view["basis"]["ground"], "knowledge" in view["basis"]["ground"]), ("312 mmHg", True, False))
+        self.assertIn("page 3 of study.pdf", " ".join(view["basis"]["sources"]))
+        self.assertEqual(next(part for part, _, _ in self.voice.heard if part in ("answer", "read", "opinion")), "read")          # nobody was asked what a study says that they had not seen
+        self.assertNotIn("goal", " ".join(s["how"] for s in view["steps"]))                 # and nobody took it for a piece of work on data
+        self.speak(read={"found": True, "finding": "The alarm is set to 290 mmHg.", "source": 1, "answer": "290 mmHg", "search": ""}, opinion="RESULT: 290 mmHg")
+        notes = self.ask("What does my note say the alarm is set to?", files=[("note.txt", f"{tale}\nThe alarm is set to 290 mmHg.".encode())], within=300)
+        self.assertEqual(self.trail(notes, "look up")[0]["quotes"][0]["url"], "page 1 of note.txt")
 
     def test_the_test_that_the_plan_called_for_is_run_before_an_answer_goes_out(self):
         """A figure was to be named from its corner points. The plan said that a program should work it out. EIC's own answer came first, no second of waiting seemed worth a program, and the wrong answer went out after 29 of 300 seconds.

@@ -256,7 +256,7 @@ def post(url, body, wait, key=None):
 def ask_eic(row, args):
     """As a person would: ask, and look again until there is an answer or patience ends."""
     began, door = time.time(), f"{args.url}/api/skills/eic.request"
-    view = post(door, {"project": args.project, "request": row["question"], "wait_seconds": min(280, args.patience), "within_seconds": args.patience}, 330)["result"]["data"]
+    view = post(door, {"project": args.project, "request": row["question"], **({"files": row["files"]} if row.get("files") else {}), "wait_seconds": min(280, args.patience), "within_seconds": args.patience}, 330)["result"]["data"]
     while view["status"] == "open" and time.time() - began < args.patience:
         view = post(door, {"project": args.project, "regarding": view["id"], "wait_seconds": min(280, max(1, args.patience - (time.time() - began)))}, 330)["result"]["data"]
     basis = view["basis"] or {}

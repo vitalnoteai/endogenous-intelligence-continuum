@@ -7,6 +7,7 @@ import ast
 import json
 import re
 from datetime import date
+from difflib import SequenceMatcher
 from itertools import zip_longest
 from random import Random
 from textwrap import dedent, indent
@@ -255,6 +256,71 @@ def blocks(text, kind="python|py"):
     return [body.strip() for name, body in re.findall(r"```([^\n`]*)\n(.*?)```", text, re.S) if re.fullmatch(rf"\s*(?:{kind})?\s*", name, re.I)]
 
 
+def entry(e):
+    """One entry of a row of data, however it is written: a number, an empty place, or a word."""
+    if e is None or isinstance(e, bool):
+        return "" if e is None else str(e)
+    try:
+        return float(e)
+    except (TypeError, ValueError):
+        e = str(e).strip()
+        return "" if not e or re.fullmatch(r"[^\w\s]+|_+", e) else e.casefold()
+
+
+def rows(text):
+    """The lines of a text that are rows of data, as (number of the line, the line, its entries): at least four short entries, nearly all of them numbers or marks for an empty place. A word and a colon in front is their name."""
+    out = []
+    for n, line in enumerate(text.split("\n")):
+        entries = [e for e in re.split(r"[\s,;|]+", re.sub(r"^\s*[^\W\d][\w ]{0,24}:", "", line).strip()) if e]
+        if len(entries) >= 4 and all(len(e) <= 8 for e in entries) and sum(isinstance(entry(e), float) or entry(e) == "" for e in entries) >= 0.8 * len(entries):
+            out.append((n, line.strip(), entries))
+    return out
+
+
+def table(text):
+    """Where the rows of data stand in a request that holds some, for whoever writes a program: the longest run of lines that are rows."""
+    runs = []
+    for n, _, _ in rows(text):
+        runs = [*runs[:-1], [*runs[-1], n]] if runs and runs[-1][-1] == n - 1 else [*runs, [n]]
+    best = max(runs, key=len, default=[])
+    return f'The request holds rows of data in its lines {best[0] + 1} to {best[-1] + 1}. In the program they are `request.split("\\n")[{best[0]}:{best[-1] + 1}]`: take them from there, and do not copy them.' if len(best) >= 2 else ""
+
+
+def miscopied(source, text):
+    """The rows of data that a program restates differently from the request: [(the request's line, what the program has)].
+
+    Whoever takes an order by word of mouth reads it back against the chart before anything is given. A program had solved a puzzle rightly, and of a grid that it had
+    copied with one row wrong: twice, with two different programs, so there was no solution, and what went out had holes in it."""
+    asked = [(line, [entry(e) for e in entries]) for _, line, entries in rows(text)]
+    try:
+        tree = ast.parse(source) if asked else None
+    except SyntaxError:
+        tree = None
+    held = []
+    for node in ast.walk(tree) if tree else ():
+        if isinstance(node, (ast.List, ast.Tuple)) and len(node.elts) >= 4 and all(isinstance(e, ast.Constant) or isinstance(e, ast.UnaryOp) and isinstance(e.operand, ast.Constant) for e in node.elts):
+            held.append((ast.get_source_segment(source, node) or "", [entry(ast.literal_eval(e)) for e in node.elts]))
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            for line in node.value.split("\n"):
+                parts = [e for e in re.split(r"[\s,;|]+", line.strip()) if e]
+                parts = list(parts[0]) if len(parts) == 1 and len(parts[0]) >= 4 and re.fullmatch(r"[\d._?*\-]+", parts[0]) else parts       # a row written without anything between its entries
+                if len(parts) >= 4 and all(len(e) <= 8 for e in parts):
+                    held.append((line.strip(), [entry(e) for e in parts]))
+    blanks = any("" in a for _, a in asked)
+    plain = lambda row: ["" if blanks and e == 0.0 else e for e in row]             # an empty place is often written as 0
+    views = [(line, view) for line, a in asked for view in ([e for e in a], [e for e in a if isinstance(e, float) or e == ""])]         # a row may be copied without the words in it
+    exact = lambda a, h: len(a) == len(h) and all(x == y or x == "" and y == 0.0 for x, y in zip(a, h))
+    out, right = [], 0
+    for written, h in held:
+        if any(exact(a, h) for _, a in views):
+            right += 1
+            continue
+        line, a = max(views, key=lambda v: SequenceMatcher(None, plain(v[1]), plain(h)).ratio())
+        if SequenceMatcher(None, plain(a), plain(h)).ratio() >= 0.7:
+            out.append((line, written, len(h)))
+    return [(line, written) for line, written, n in out if right + len(out) >= 2 or n >= 6]
+
+
 def without(source, name):
     """A program that no longer sets a variable which it is given, as a language model likes to copy such texts, and not always rightly."""
     try:
@@ -490,14 +556,19 @@ def norm(text):
     return " ".join(w for w in re.sub(r"(?<=\w)-(?=[^\W\d])", " ", text).split() if w not in ("a", "an", "the"))
 
 
-def choices(text):
-    """The choices a request offers, by label: {"b": "aspirin"}, or by number if they have no labels. Empty if it offers none."""
+def offers(text):
+    """The choices a request offers in its own words, by label: {"b": "Aspirin."}, or by number if they have no labels. Empty if it offers none."""
     found = re.findall(r"(?m)^\s*[(\[]?([A-Za-z]|\d{1,2})[)\].:]\s+(\S.*?)\s*$", text)
-    labels = {label.lower(): norm(said) for label, said in found}
+    labels = {label.lower(): said for label, said in found}
     if len(labels) >= 2 and min(labels) in ("a", "1"):
         return labels
     listed = re.search(r"(?mi)^\s*(?:options|choices)\s*:\s*((?:\n\s*[-*•]\s+\S.*){2,})", text)
-    return {str(i): norm(said) for i, said in enumerate(re.findall(r"(?m)^\s*[-*•]\s+(\S.*?)\s*$", listed[1]), 1)} if listed else {}
+    return {str(i): said for i, said in enumerate(re.findall(r"(?m)^\s*[-*•]\s+(\S.*?)\s*$", listed[1]), 1)} if listed else {}
+
+
+def choices(text):
+    """The choices a request offers, by label: {"b": "aspirin"}, or by number if they have no labels. Empty if it offers none."""
+    return {label: norm(said) for label, said in offers(text).items()}
 
 
 def offered(bare, options):
@@ -787,14 +858,15 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
     Of 22 programs that had come to something, none had more than eight remarks in any twenty lines. Whoever writes nothing else is thinking, and somebody else already does that, with more room for it."""
     data = "The variable `data` holds the data that came with it." if (request["need"] or {}).get("data") is not None else ""
     other = "" if not turn else "Someone else is solving this as well, to compare the results. Read the request anew and write your program as simply and directly as you can."
-    said = talk(request, PROGRAM, taught(lessons), f"{data}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
+    said = talk(request, PROGRAM, taught(lessons), f"{data}\n{table(request['text'])}\nForm of the result: {meaning.get('form') or 'as asked'}\nTo work out: {what}\n{other}".strip())
     given, out, told = {"request": request["text"], "data": (request["need"] or {}).get("data")}, {}, False
     for attempt in range(3):
         reply = model.say(said, None, LENGTHY, 0.1 if not turn else 0.6, stop, seed=turn * 7 + attempt, begin=BEGUN, until=lambda text: "\n```\n" in text or strays(text if BEGUN in text else BEGUN + text, STRAY))
         if strays(reply, STRAY):
             return {"ok": False, "aloud": True, "program": code_in(reply), "attempts": attempt + 1, "error": "This has to be thought through before it can be calculated."}
         source = stitched(model, code_in(reply), stop)
-        out = P.run(source, given=given)
+        wrong = miscopied(source, request["text"])
+        out = {"ok": False, "error": read_back(wrong, request["text"])} if wrong else P.run(source, given=given)
         out.update(program=source, attempts=attempt + 1)
         if out["ok"] and ("value" in out and out["value"] is not None or out["out"].strip()):
             out["value"] = out["value"] if out.get("value") is not None else printed(out)
@@ -810,6 +882,11 @@ def write_program(model, request, meaning, what, turn, lessons, stop):
         out["value"] = None
         said += [{"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"That did not work: {why}\nReply with the whole corrected program."}]
     return out
+
+
+def read_back(wrong, text):
+    """What whoever copied a row wrongly is told: the row as the request has it, the row as the program has it, and where to take it from."""
+    return f"It copies the request wrongly. The request has this row:\n{wrong[0][0]}\nThe program has:\n{wrong[0][1]}\n{table(text) or 'Take the data from the variable `request` and do not copy it.'}"
 
 
 def build(model, request, meaning, success, lessons, faults, stop, first=None):
@@ -847,7 +924,7 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
     named = lambda w: work and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
     work = bool(request.get("files"))
-    form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 600 if work else 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
+    form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 600 if work or len(own) > 12 else 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
     for turn in range(rounds):
         query = Q.keys(Q.discreet(" ".join(w for w in what.split() if not named(w))))
         open_ = [p for p in places if (p, query.lower()) not in asked and p not in shut]
@@ -931,14 +1008,26 @@ def write_tests(model, request, success, stop):
 
 
 def prove(model, request, results, stop):
-    """Put each proposed result to a test that was written from the request alone. Returns the program and {result: True, False or None}."""
-    said, error = talk(request, PROVE), ""
+    """Put each proposed result to a test that was written from the request alone. Returns the program and {result: True, False or None}.
+
+    Every assay is run with its controls. Where the request offers choices, the right result is one of them, so a test is tried on all of them, each with its label and with what it says:
+    the specimen in the form the assay takes. A test that passes none of them, or every one, has examined nothing. A test had read that the third choice was right,
+    and turned the bare letter "C" down because the words of that choice were not in it. That counted against the right result, and the wrong one went out."""
+    said, error, worded = talk(request, PROVE), "", offers(request["text"])
+    options, spelled = {label: norm(text) for label, text in worded.items()}, [f"{label.upper()}. {text}" for label, text in worded.items()]
+    names = [next((i for i, label in enumerate(worded) if alike(r, label, options)), None) for r in results]         # which choice each proposal names, if any
     for attempt in range(2):
         source = without(code_in(model.say(said, None, 1000, 0.1, stop, seed=attempt)), "request")
-        tried = P.run(source, "holds", [(r,) for r in results] + [("",)], seconds=10, given={"request": request["text"]})
+        wrong = miscopied(source, request["text"])
+        tried = {"ok": False, "error": read_back(wrong, request["text"]), "values": []} if wrong else P.run(source, "holds", [(r,) for r in results] + [(s,) for s in spelled] + [("",)], seconds=10, given={"request": request["text"]})
         if tried["ok"] and all(ok for ok, _ in tried["values"][:-1]) and tried["values"][-1][1] is not True:       # what accepts an empty result tests nothing
-            return {"program": source, "holds": [v if v in (True, False) else None for _, v in tried["values"][:-1]]}
-        error = tried.get("error") or "It fails: " + "; ".join(str(v)[:150] for ok, v in tried["values"] if not ok) or "It accepts an empty result."
+            got = [v if v in (True, False) else None for _, v in tried["values"][:-1]]
+            bare, full = got[:len(results)], got[len(results):]
+            if not any(v is False for v in full) or any(v is True for v in full):
+                return {"program": source, "holds": [v if n is None or full[n] is None else full[n] for v, n in zip(bare, names)]}
+        broke = "; ".join(str(v)[:150] for ok, v in tried.get("values") or () if not ok)
+        error = tried.get("error") or (f"It fails: {broke}" if broke else "It accepts an empty result." if tried["values"][-1][1] is True else
+                                       "It turns down every choice that the request offers, and one of them is right. It gets a choice with its label and its words, such as: " + spelled[0][:120])
         said += [{"role": "assistant", "content": f"```python\n{source}\n```"}, {"role": "user", "content": f"That did not work: {error}\nReply with the whole corrected function."}]
     return {"program": source, "holds": [None] * len(results), "error": error}
 

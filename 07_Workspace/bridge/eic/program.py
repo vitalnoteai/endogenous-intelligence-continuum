@@ -22,7 +22,7 @@ BARRED = frozenset("open exec eval compile input breakpoint help exit quit globa
 SPARED = frozenset("__init__ __name__ __main__ __repr__ __str__ __eq__ __lt__ __le__ __gt__ __ge__ __hash__ __len__ __iter__ __next__ __getitem__ __setitem__ __contains__ __call__ __add__ __sub__ "
                    "__mul__ __truediv__ __floordiv__ __mod__ __neg__ __abs__ __post_init__ __enter__ __exit__ __slots__ __radd__ __rmul__ _replace _asdict _fields _make __bool__".split())
 WAYS_OUT = frozenset("sys os io builtins importlib ctypes ctypeslib posix nt subprocess shutil pickle marshal codecs pathlib inspect gc threading multiprocessing socket runpy pkgutil modules environ f2py attrgetter methodcaller get_type_hints".split())
-WITH_FILES = MODULES | {m for m in "os sys io ast csv glob pathlib shutil signal warnings logging argparse traceback contextlib tempfile platform secrets pprint pandas matplotlib sklearn networkx mpl_toolkits".split() if m in sys.stdlib_module_names or find_spec(m)}
+WITH_FILES = MODULES | {m for m in "os sys io ast csv glob pathlib shutil signal warnings logging argparse traceback contextlib tempfile platform secrets pprint pandas matplotlib sklearn networkx mpl_toolkits pdfplumber pdfminer".split() if m in sys.stdlib_module_names or find_spec(m)}
 LARGEST = 200_000_000               # bytes that a program may write into one file
 MOST = 20000                        # letters of output kept
 
