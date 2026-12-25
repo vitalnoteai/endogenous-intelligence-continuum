@@ -1,6 +1,6 @@
 # EIC: where it stands
 
-Written on 25 December 2026, for commit `e79ca01` and what has been measured up to it. Every figure here comes from a run that was made, and every run was made through the entry an owner uses. Where something was not run, it says so. The pass marks are those of [ENGINEERING.md](ENGINEERING.md), which is generated from `evaluation/baseline.py` and governs.
+Written on 25 December 2026, for the commit that follows `8334561` and what has been measured up to it. Every figure here comes from a run that was made, and every run was made through the entry an owner uses. Where something was not run, it says so. The pass marks are those of [ENGINEERING.md](ENGINEERING.md), which is generated from `evaluation/baseline.py` and governs.
 
 EIC is not superintelligent. None of its 21 requirements is validated, one has failed its trial, and the other 20 have tests by the builder but no trial from outside yet.
 
@@ -12,7 +12,7 @@ EIC is not superintelligent. None of its 21 requirements is validated, one has f
 | M2 | Works out what nobody explained (ARC-AGI-3, public games) | 100%, the human level | 0.127 of 100. Failed |
 | M3 | Does what people ask of it (ordinary questions written by others) | right more often than its language model alone (p < 0.05), at least 95% answered, and every question of a practice round right | latest fresh round 25 of 30, the model alone 21 (p = 0.14). Not met |
 | M4 | Is superintelligent (the definition) | M1 and M2 above the best human results known, M3 above experts in every field | not met |
-| M5 | Stands on the Artificial Analysis Intelligence Index 5.1.1 | a score in each of its four categories, above the language model inside EIC in each | no score yet. See below what can be run here and what cannot |
+| M5 | Stands on the Artificial Analysis Intelligence Index 5.1.1 | a score in each of its four categories, above the language model inside EIC in each | General: 5.15 of 15 against 5.29 for the model alone, on 32 open questions. Knowledge work: 0 of 2 sample tasks in the first run. Coding and science: no task of the index run. Not met |
 
 ## M3: ordinary questions
 
@@ -44,22 +44,26 @@ The index, version 5.1.1, has four categories of equal weight and nine tests. Wh
 
 | Category | Test, share of the index | Open material | Standing |
 | --- | --- | --- | --- |
-| General | AA-Omniscience, 15% | 300 public questions beside the 3,000 of the test itself | a chance sample of 60 is drawn and 240 stay unread. On the first 32, without look-ups: EIC 5.15 of 15, the model alone 5.29. Level with the model, so not met |
+| General | AA-Omniscience, 15% | 300 public questions beside the 3,000 of the test itself | 32 of a chance sample of 60 were asked under the index's rule of no tools, and graded blind. EIC 5.15 of 15, the model alone 5.29. Not above the model |
 | General | HLE-Diamond, 10% | behind a sign-in | not run |
-| Knowledge work | GDP.pdf, 5% | two sample tasks | run once. EIC passed neither: it did not use the document that came with the request. Being mended |
+| Knowledge work | GDP.pdf, 5% | two sample tasks | first run 0 of 2: EIC wrote that no document had come. Mended since on practice questions, and not yet run again |
 | Knowledge work | AA-Briefcase 15%, AutomationBench-AA 5% | private, or out of reach | cannot be run here |
-| Coding | Terminal-Bench, 10% | public repository | needs the owner's leave to attach the repository |
+| Coding | Terminal-Bench, 10% | public repository | needs the owner's leave to attach the repository. On three practice tasks of the builder's own, EIC left 3 of 3 machines as the tasks' own tests wanted them |
 | Coding | FrontierCode-AA, 15% | private | cannot be run here |
 | Science | Terminal-Bench-Science, 15% | public repository | needs the owner's leave to attach the repository |
 | Science | FrontierPhysics, 10% | private | cannot be run here |
 
-The knowledge test says in its own instruction that no answer is better than a wrong one, and it counts a wrong answer against whoever gave it. In an early try EIC handed over "Approximately 30-50%" at a certainty of 2 in 10, where 4 to 15 per cent was right. Since `e79ca01` EIC says that it does not know, and names no guess, wherever a person asks for that and its result is likelier wrong than right by its own account. On the first 32 questions of the sample, asked without look-ups as the index's rule has it, one blind grader marked three sets of answers on one nameless sheet. EIC as it stood at `e79ca01`: 2 right, 6 wrong, 24 declined, which is 4.62 of 15. EIC with the change described next: 1 right, 1 wrong, 1 partly right, 29 declined, 5.15. The model alone: 2 right, 2 wrong, 1 partly right, 27 declined, 5.29. The change: an answer that names no result is taken as declined by whoever checks it, and a test that only holds a result somebody typed in is no test. EIC is level with the model here and not above it. Without look-ups its head is the model's head. The builder had read these 32 questions and EIC's first answers before making the change, so this is a figure from development. The 240 unread questions are kept for the measurement that counts.
+The knowledge test says in its own instruction that no answer is better than a wrong one, and it counts a wrong answer against whoever gave it. In an early try EIC handed over "Approximately 30-50%" at a certainty of 2 in 10, where 4 to 15 per cent was right. Since `e79ca01` EIC says that it does not know, and names no guess, wherever a person asks for that and its result is likelier wrong than right by its own account.
 
-Whatever comes of these runs will be runs of our own on the open part, graded blind by a reader that does not know whose answer it reads, and no score of Artificial Analysis. The index's rule for the knowledge test allows no tools. EIC with its own library is a second measurement and is named as one wherever it appears. For work in a task's machine, the kind that the coding and science tests ask for, EIC has so far solved three of three practice tasks of the builder's own. The model alone has not been run on them yet.
+Under that rule and without tools, 32 questions were asked of both, and a reader that did not know whose answer it read graded them by the index's own rule: ten points for the share that is right, five for the share of the others that is not wrong. EIC gave 1 right answer, 1 wrong and 1 partly right, and declined 29: 5.15 of 15. The model alone gave 2 right, 2 wrong and 1 partly right, and declined 27: 5.29. Before `8334561` EIC had given 6 wrong answers to the same questions and stood at 4.62. So EIC is not above its model here. Two things are known of the gap. Its wrong answer and its partly right one both went out at a certainty of 2 in 10 or less, under a test instruction that asks for no answer in that case: the step that notes that wish at admission misses it in a test's instruction. Had both been declined, EIC would stand at 5.31. And one of the model's two right answers EIC did not give: asked alone, the model wrote that it lacked context and then gave the formula, and inside EIC it stopped after the first half.
+
+A knowledge-work task brings documents. In the first run of the two sample tasks EIC wrote that no document had been sent, and scored nothing. The path was mended since on six practice questions of the builder's own, about a 45-page manuscript and about this report. On the code as it stood before the last three mends, four of the six answers were right, one was right and hedged at 32 in 100, and one was wrong. After the second of those mends five were right, in 77 to 251 seconds, and the sixth named three real passages and gave one of them the number of the next page. With the third mend a program held that page number against the page and put it right, and the answer went out in 123 seconds. The five others were not asked again on the code of this commit. Two of the six answers hold one clause that says more than the page does. Neither sample task has been run again, and the model alone has not been graded on them.
+
+Whatever comes of these runs will be runs of our own on the open part, graded blind by a reader that does not know whose answer it reads, and no score of Artificial Analysis. The index's rule for the knowledge test allows no tools. EIC with its own library is a second measurement and is named as one wherever it appears.
 
 ## How it works, in the terms of a ward
 
-A request is admitted, not answered: what is meant, what is needed, what is true now, what has to change and how success will be told are written into one lasting record before anything else happens. One controller then orders examinations, one at a time, each chosen by what it has brought before for this kind of work and what it costs in time: a first impression, a second opinion, a look into the books, a program that is run, a skill, a tool made earlier. Every finding is charted with what it rests on. Results that agree raise the certainty, results that disagree lower it, and two results from one misreading count as one witness. Before discharge, a step that did not write the answer reads it against each thing that was asked for. The answer goes out with what it rests on and how sure EIC is. What the person says about it afterwards comes back into the record: the trust in each kind of evidence, the time each step takes, lessons for this kind of request, and examples.
+A request is admitted, not answered: what is meant, what is needed, what is true now, what has to change and how success will be told are written into one lasting record before anything else happens. One controller then orders examinations, one at a time, each chosen by what it has brought before for this kind of work and what it costs in time: a first impression, a second opinion, a look into the books, a program that is run, a skill, a tool made earlier. Every finding is charted with what it rests on. Results that agree raise the certainty, results that disagree lower it, and two results from one misreading count as one witness. Before discharge, a step that did not write the answer reads it against each thing that was asked for. A document that comes with a request is entered at the door with its name, its pages and how it begins, and is laid out page by page for whoever reads it. What was read off a page is read back against that page by a step that did not read it the first time, and that step has to copy the words that settle it. A page number in an answer is held against that page by a program. The answer goes out with what it rests on and how sure EIC is. What the person says about it afterwards comes back into the record: the trust in each kind of evidence, the time each step takes, lessons for this kind of request, and examples.
 
 When nobody asks anything, EIC studies: it thinks over what it was told was wrong, and makes tools of programs that solved a request. A new tool runs beside a fresh program on real requests until it has been right twice, and loses its standing as soon as it is wrong.
 
@@ -77,7 +81,9 @@ When nobody asks anything, EIC studies: it thinks over what it was told was wron
 - Facts that stand in none of its books stay unknown, and until `18cf9f7` a guess could go out as a statement.
 - It names the same kind of work differently from one request to the next, which thins out what it learns per kind.
 - Unknown worlds: 0.127 of 100.
-- Work in a task's own machine, by commands, has not been run with the real language model in its present form.
+- Work in a task's own machine, by commands, has been run on three practice tasks of the builder's own only: 3 of 3 by the tasks' tests. The model alone has run one of them. No task of the index has been run.
+- A test program that the language model writes for the form of an answer raised false alarms on two of three practice requests about documents. One cost 270 of 423 seconds. The other made EIC put words into a note that nobody had asked for. The look that is meant to confirm such an alarm agreed with the false one three times of four when it was told the alarm, and a reader that was not told passed the same text four times of four. The programs are still in the code.
+- Under the index's rule of no tools, what EIC knows is what its language model knows. It can decline better than the model, and it has not yet been seen to know more.
 
 ## What the evidence cannot carry
 
@@ -85,6 +91,9 @@ When nobody asks anything, EIC studies: it thinks over what it was told was wron
 - Every round named here is development: the builder read EIC's record of single questions and mended what it found, then asked fresh questions. No sealed trial has been run. 110 sealed questions wait unread.
 - The questions may be in the language model's training data. That holds for both sides alike.
 - The governing diagram, with its 17 functions and 28 connections, exists in this repository only as the builder's reconstruction. Nineteen of the 28 connections are that reconstruction and have not been checked against the owner's picture.
+- The index figures are runs of the builder's own on 32 of the 300 public questions of one test, graded by a blind reader of the builder's choosing and not by the index's grader. A second blind grading of the same answers differed. They are no scores of Artificial Analysis.
+- The document path was mended on six questions that the builder wrote about two documents of this repository, against the builder's own keys. Every mend followed the reading of EIC's record of one of those answers, and the later runs met a memory that had seen the questions. The six right answers are practice. They prove nothing about a document that EIC has not met.
+- The two sample tasks for knowledge work were meant to be held out. The builder read one task's criteria, and EIC's answers to both, before the mends.
 - ISO/IEC 25059:2023 was not read. Its quality characteristics are taken from published descriptions, and no conformity is claimed.
 - EIC is not for decisions about patients.
 

@@ -213,6 +213,17 @@ class Evidence(unittest.TestCase):
         for i, words in Q.carrying("The Liao dynasty existed between 916 and 1125.", "1125", self.PAGES):
             self.assertIn(words, self.PAGES[i]["text"])
 
+    def test_a_document_is_entered_at_the_door_with_what_could_not_be_read_of_it(self):
+        """A study came as a scan of 34 pages: 16 of text, and 18 of figures of which only the captions could be read. Nobody further on was told that it had come, nor that half of it was pictures."""
+        text = "The engine was run at full thrust and the noise was taken at six places. " * 20
+        about = Q.came("study.pdf", ["A study of engine noise\nSummary", text, text, "Figure 1", "Figure 2. Levels", text, "Fig 3"])
+        self.assertEqual((about["pages"], about["thin"], about["begins"][:31]), (7, [1, 4, 5, 7], "A study of engine noise Summary"))             # thin beside the full pages of the same document
+        said = Q.entered(about)
+        self.assertTrue(said.startswith("study.pdf: 7 pages. Pages 1, 4, 5 and 7 hold hardly any text. If figures or tables stand there, they could not be read.\nIt begins: A study of engine noise"))
+        self.assertEqual((Q.came("note.txt", ["Two lines.\nNo more."])["thin"], Q.entered(Q.came("scan.pdf", ["", ""]))), ([], "scan.pdf: 2 pages. No text could be read from it."))        # a short document is not thin beside itself
+        self.assertEqual((Q.spans([3, 7, 8, 9, 12]), Q.spans([5, 6, 8]), Q.spans([4])), ("3, 7 to 9 and 12", "5, 6 and 8", "4"))
+        self.assertEqual(Q.standing(["page 3 of a.pdf", "page 7 of a.pdf, part 1", "page 7 of a.pdf, part 2", "page 8 of a.pdf", "page 9 of a.pdf", "page 1 of b.txt"]), "pages 3 and 7 to 9 of a.pdf; page 1 of b.txt")
+
     def test_the_points_in_a_name_end_no_sentence(self):
         text = "The book was signed by M. S. Subbulakshmi and by U.S. President Eisenhower. Dr. Adams had turned 66 that day."
         self.assertEqual(Q.sentences(text), [text[:75], text[76:]])
@@ -495,6 +506,43 @@ class Speaking(unittest.TestCase):
         with patch.dict(os.environ, {"EIC_MODEL_URL": "none"}):
             self.assertIsNone(M.found())
 
+    def test_a_model_says_how_much_it_takes_in_at_once_and_is_seen_reading(self):
+        """A study of 12,000 word parts fits into one talk with the model on this machine, and a report of 36,000 does not. Nobody had asked. Reading the report was planned as if it took 87 seconds, and it took 1,131."""
+        import json
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        class Server(BaseHTTPRequestHandler):
+            def reply(self, kind, body):
+                self.send_response(200)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_GET(self):
+                self.reply("application/json", json.dumps({"data": [{"id": "small"}]} if self.path.endswith("/models") else {"total_slots": 2, "default_generation_settings": {"n_ctx": 16384}}).encode())
+
+            def do_POST(self):
+                asked = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if self.path.endswith("/tokenize"):
+                    return self.reply("application/json", json.dumps({"tokens": list(range(len(asked["content"].split())))}).encode())
+                said = [{"choices": [{"delta": {"content": "Read."}}]}, {"choices": [{"delta": {}, "finish_reason": "stop"}], "timings": {"prompt_n": 6000, "prompt_ms": 100000.0}}]
+                self.reply("text/event-stream", "".join(f"data: {json.dumps(piece)}\n\n" for piece in said).encode() + b"data: [DONE]\n\n")
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        model = M.reach(f"http://127.0.0.1:{server.server_port}/v1")
+        self.assertEqual((model.holds, model.desk(), model.parts("one two three four"), model.reads()), (16384, 16384 - M.ROOM, 4, M.READS))             # as its server says and counts, and a first guess of how fast it reads
+        model.say("Read this.")
+        self.assertEqual(round(model.reads(), 1), round((6000 + 10 * M.READS) / 110, 1))         # 6,000 word parts in 100 seconds, as its server timed it
+        far = M.Model("https://models.example/v1", "far")
+        self.assertEqual((far.holds, far.desk(), far.parts("abc" * 100), M.ROOM >= 3 * 1800 + 600), (M.HOLDS, M.HOLDS - M.ROOM, 101, True))           # a model that does not say is taken to hold little, and its word parts are reckoned from the letters
+
     def test_an_empty_reply_is_asked_for_once_more_and_what_it_held_likely_is_kept(self):
         """An empty reply had thrown away a whole piece of work."""
         import json
@@ -598,6 +646,109 @@ class Speaking(unittest.TestCase):
         model.local = False
         model.say("Elsewhere.")
         self.assertNotIn("id_slot", asked[-1])      # a server elsewhere is told nothing of slots
+
+    def test_a_long_read_waits_for_whoever_is_writing_and_nobody_is_sent_in_during_it(self):
+        """The model's server reads and writes with one machine. A reply of 150 word parts took 11 seconds by itself and 152 beside a text of 5,000 that was being read for another reply: not a word of it came
+        until the reading was over. An understanding once took 469 seconds because a report was being read beside it."""
+        import json
+        import threading
+        import time
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        names = ("writer", "gone", "long", "short", "medium", "second", "again", "far")
+        came, read, over = [], {n: threading.Event() for n in names}, {n: threading.Event() for n in names}      # the talks in the order in which they reached the server, and what ends each one's reading and its writing
+
+        class Server(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                name = body["messages"][-1]["content"].split(":")[0]
+                came.append(name)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                try:
+                    read[name].wait(20)
+                    self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {'content': name}}]})}\n\n".encode())
+                    self.wfile.flush()
+                    over[name].wait(20)
+                    self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {}, 'finish_reason': 'stop'}]})}\n\ndata: [DONE]\n\n".encode())
+                except OSError:
+                    pass
+
+            def log_message(self, *_):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.addCleanup(lambda: [e.set() for e in (*read.values(), *over.values())])
+        model, said, long = M.Model(f"http://127.0.0.1:{server.server_port}/v1"), {}, "word " * 2400          # 4,000 word parts: 80 seconds of reading at the first guess
+
+        def say(name, words="", stop=None, more=()):
+            def run():
+                try:
+                    said[name] = str(model.say([*more, {"role": "user", "content": f"{name}: {words}"}], stop=stop))
+                except M.Cut:
+                    said[name] = "cut"
+            thread = threading.Thread(target=run, daemon=True)
+            thread.start()
+            return thread
+
+        def reaches(name, within):
+            """Does this talk reach the server within so many seconds?"""
+            deadline = time.monotonic() + within
+            while name not in came and time.monotonic() < deadline:
+                time.sleep(0.01)
+            return name in came
+
+        def writes(name):
+            """Its reading is over, and its first word has come."""
+            read[name].set()
+            deadline = time.monotonic() + 5
+            while said.get(name) is None and len(model.writing) + len(said) < writes.seen + 1 and time.monotonic() < deadline:
+                time.sleep(0.01)
+            writes.seen += 1
+        writes.seen = 0
+        say("writer")
+        self.assertTrue(reaches("writer", 5))
+        writes("writer")
+        stop = threading.Event()
+        gone = say("gone", long, stop)
+        self.assertFalse(reaches("gone", 0.3))              # somebody is writing, and this would take the machine from them for longer than they need to finish
+        stop.set()
+        gone.join(5)
+        self.assertEqual((said.get("gone"), "gone" in came, any("gone" in seat["text"] for seat in model.seats)), ("cut", False, False))          # whoever is no longer needed leaves the line, and no slot is taken to hold what was never sent
+        say("long", long)
+        self.assertFalse(reaches("long", 0.3))
+        over["writer"].set()
+        self.assertTrue(reaches("long", 5))                 # the one on the table has finished, and the long one begins
+        say("short")
+        self.assertFalse(reaches("short", 0.3))             # nobody is sent in while the server reads: not a word would come until that is over
+        writes("long")
+        self.assertTrue(reaches("short", 5))
+        writes("short")
+        over["short"].set()
+        say("medium", "word " * 40)                         # about a second of reading at the first guess
+        self.assertFalse(reaches("medium", 0.3))            # it waits for the one that is writing,
+        self.assertTrue(reaches("medium", 5))               # but no longer than it takes itself: the long one is still writing
+        self.assertIsNone(said.get("long"))
+        writes("medium")
+        for name in ("medium", "long"):                     # the long one ends last, so the next talk goes to the other slot and the long one stays where it is held
+            over[name].set()
+            deadline = time.monotonic() + 5
+            while said.get(name) is None and time.monotonic() < deadline:
+                time.sleep(0.01)
+        say("second")
+        self.assertTrue(reaches("second", 5))
+        writes("second")
+        say("again", "and then?", more=[{"role": "user", "content": f"long: {long}"}, {"role": "assistant", "content": "long"}])
+        self.assertTrue(reaches("again", 5))                # what a slot holds already is not read again, so nobody is waited for on its account
+        self.assertIsNone(said.get("second"))
+        writes("again")
+        over["again"].set()
+        model.local = False
+        say("far", long)
+        self.assertTrue(reaches("far", 5))                  # a server elsewhere has machines of its own
+        self.assertIsNone(said.get("second"))
 
     def test_what_the_model_calls_comes_back_with_its_words(self):
         """The model's server hands on a call in pieces: its name first, then what it is given, bit by bit. The reply is over with its first call, as whatever follows was written before anybody saw what the call brings."""

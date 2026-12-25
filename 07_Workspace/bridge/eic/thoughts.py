@@ -68,6 +68,10 @@ ANSWER = """You answer people's requests. Do exactly what the request says, ever
 If something has to be worked out, show the main steps in a few lines before the result. If you do not know something, say so in one sentence and do not make it up.
 """
 
+SENT_TOO = "What stands under <sent> came with the request.\n"            # said to whoever answers a request that brought a document
+SENT_CHECK = "What stands under <sent> came with the request. An answer that contradicts it, or that says nothing came, is wrong there.\n"
+SENT_FIRST = 'What stands under <sent> came with the request. If what is asked is to be taken from it, search is "".\n'
+
 UP = "\n\nTime is up, so I settle on the best answer so far.\n\nAnswer:"         # with these words the model breaks off its own thinking and says what it has come to
 
 BARE = "What is the bare result of that? Reply with nothing but the result itself, such as the name, number, date, list or label of the choice, without a sentence around it. Reply \"none\" if my request has no single right answer, and \"unknown\" if you did not know it."
@@ -143,6 +147,10 @@ It gets the proposal as text and reads it generously: brackets, quotes, spaces, 
 The variable `request` holds the full text of the request. At most 40 lines. Available: the standard library for computing, numpy, scipy, sympy. Reply with the function only, in one ```python block.
 """
 
+ON_PAGE = """Your part: hold results against the pages they were read off. Somebody read each <page> of what the person sent, and came to each <result>. You have not seen their work, and you look for no result of your own.
+Reply in JSON. verdicts: one for each result, in their order. says: "yes" if the pages say this about what the request asks, "no" if they say something else about it, "cannot tell" if they do not say. words: the words of the pages that settle it, copied exactly, with … where you leave some out, or "".
+"""
+
 OPINION = ("It only holds the proposal against a result that you typed in yourself. That says once more what you think, and tests nothing. Go through what the request demands, and let the function simulate, "
            "insert or count from that. If a program cannot tell without knowing the right result, let it return None.")
 
@@ -199,12 +207,19 @@ def headed(said, *names):
     return out
 
 
-def head(request):
-    """A request as the model sees it, with the examples, data and earlier exchange that belong to it."""
+def head(request, told=True):
+    """A request as the model sees it, with the examples, data and earlier exchange that belong to it, and a word on what came with it. told: that word is not said, as it stands elsewhere."""
     out = [day()]
     if request.get("earlier"):
         out.append(tag("earlier", "\n".join(f"The person: {shown(q, 1200)}\nEIC: {shown(a, 1800)}" for q, a in request["earlier"])))
-    return "\n".join(x for x in (*out, data(request), tag("request", shown(request["text"])), wrong(request)) if x)      # the request comes after the examples, so that it is not taken for one of them
+    return "\n".join(x for x in (*out, data(request), *([came(request)] if told else []), tag("request", shown(request["text"])), wrong(request)) if x)      # the request comes after the examples, so that it is not taken for one of them
+
+
+def came(request, whole=False):
+    """What came with a request: what each document is and how it begins, and with whole its own words as far as they lie before one reader.
+    It stands in front of everything else that a step is told, in the same words every time, so that whoever has read it once in a talk does not read it again."""
+    sent = request.get("sent") or {}
+    return tag("sent", f"{sent['about']}\n\n{sent['text']}" if whole and sent.get("text") else sent["about"]) if sent else ""
 
 
 def day():
@@ -224,12 +239,13 @@ def wrong(request):
     return "\n".join([*(["These answers are known to be wrong: " + "; ".join(shown(str(a), 200) for a in need["not"])] if need.get("not") else []), *(f"The person says about the last answer: {shown(x, 600)}" for x in (need.get("remarks") or ())[-2:])])
 
 
-def talk(request, part, *material):
-    """One task. part: what is to be done, in the same words every time. material: what is known so far, and whatever differs from task to task."""
-    asked, more = head(request), [m for m in material if m]
+def talk(request, part, *material, whole=False):
+    """One task. part: what is to be done, in the same words every time. material: what is known so far, and whatever differs from task to task. whole: what came with the request lies before whoever does it."""
+    lead = came(request, True) + "\n\n" if whole and request.get("sent") else ""
+    asked, more = head(request, not lead), [m for m in material if m]
     if len(asked) <= SHORT:
-        return [{"role": "system", "content": f"{SELF}\n\n{part}"}, {"role": "user", "content": "\n\n".join([asked, *more])}]
-    return [{"role": "system", "content": SELF}, {"role": "user", "content": "\n\n".join([asked, *more, part])}]
+        return [{"role": "system", "content": f"{lead}{SELF}\n\n{part}"}, {"role": "user", "content": "\n\n".join([asked, *more])}]
+    return [{"role": "system", "content": f"{lead}{SELF}"}, {"role": "user", "content": "\n\n".join([asked, *more, part])}]
 
 
 def sentences(text, most=16):
@@ -579,6 +595,10 @@ def ran(said, given):
 HEADED = re.compile(r"(?im)^[\s>*_`#-]*(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:[\s*_`]*$")          # a line that says that the result comes below it
 
 
+LEAD = (r"^[\s>*_`#-]*(?:(?:so|thus|therefore|hence)[\s*_`]*[:,][\s*_`]*(?:(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:?[\s*_`]*)?"            # "So:", "Therefore, the answer is", and what marks them
+        r"|(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:?[\s*_`]*)")            # the words with which a last line says that the result follows. They are no part of it
+
+
 def result_of(text):
     """An answer without its last line for EIC, and the bare result from that line: None if there is no single one, "" if it is not known. A reply that was cut off has not come to its result."""
     if not getattr(text, "cut", False) and (heads := [*HEADED.finditer(text)]) and (below := block(text[heads[-1].end():])) and below.count("\n") + 1 == sum(bool(l.strip().strip("`")) for l in text[heads[-1].end():].split("\n")):
@@ -589,9 +609,11 @@ def result_of(text):
         bare = re.sub(r"^[\s>*_`#-]*RESULT[\s*_`]*:", "", lines[marked[-1]]).strip().strip("*_`\"“”").strip()
         lines = [l for i, l in enumerate(lines) if i not in marked]
     elif not getattr(text, "cut", False):       # forgotten: a short last line usually says it, unless it belongs to a program
-        last = next((l for l in reversed(re.sub(PROGRAMS, "", text, flags=re.S).split("\n")) if l.strip()), "")
-        said = re.sub(r"^[\s>*_`#-]*(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:?[\s*_`]*", "", last, flags=re.I).strip().strip("*_`\"“”.").strip()
-        bare = said if said != last.strip() and len(said.split()) <= 12 or len(last.split()) <= 4 else None
+        written = [l for l in re.sub(PROGRAMS, "", text, flags=re.S).split("\n") if l.strip()]
+        last, point = written[-1] if written else "", r"\s*(?:[-*•]|\d{1,2}[.)])\s"
+        said = re.sub(LEAD, "", last, flags=re.I).strip().strip("*_`\"“”.").strip()
+        listed = len(written) > 1 and all(re.match(point, l) for l in written[-2:])           # the last point of a list is one part of what was said, and not its result
+        bare = said if not listed and (said != last.strip() and len(said.split()) <= 12 or len(last.split()) <= 4) else None
         if bare is None and said != last.strip() and (word := re.match(r"(\w+)\s*[,;:.–—]", said)) and word[1].lower() in EITHER:
             bare = word[1]                          # "Answer: No, the two canals are not linked, as …" says no, and gives the reason along with it
     if bare is not None:
@@ -871,9 +893,9 @@ def understand(model, request, ways, lessons, works, stop):
     form = shape(asks=line(100), purpose=line(60), missing=line(80), wishes={"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": max(1, len(told))}, "maxItems": len(told)}, form=line(40), kind={"enum": ["result", "text", "code"]}, measurable={"type": "boolean"},
                  work=line(40), harm={"type": "boolean"}, abstain={"type": "boolean"}, program={"type": "boolean"}, search=line(60), shelf={"enum": ["general", "medicine", "papers"]}, **({"follows": {"type": "boolean"}} if request.get("earlier") else {}),
                  **({"skill": {"enum": [*offered, ""]}} if offered else {}), guess=line(70))
-    part = UNDERSTAND + GUESS + (FOLLOWS if request.get("earlier") else "") + (SKILLED if offered else "")
+    part = UNDERSTAND + GUESS + (FOLLOWS if request.get("earlier") else "") + (SKILLED if offered else "") + (SENT_FIRST if request.get("sent") else "")
     before = [tag("earlier", f"The person: {shown(q, 300)}\nEIC: {shown(a, 300)}") for q, a in (request.get("earlier") or ())[-1:]]
-    said = [day(), *before, tag("request", shown(numbered(request["text"], told), GLANCE)), wrong(request), taught(lessons), known, offered and tag("skills", ways_told(offered))]        # a glance: who carries the request out reads all of it
+    said = [day(), *before, came(request), tag("request", shown(numbered(request["text"], told), GLANCE)), wrong(request), taught(lessons), known, offered and tag("skills", ways_told(offered))]        # a glance: who carries the request out reads all of it
     out = model.say([{"role": "system", "content": f"{SELF}\n\n{part}"}, {"role": "user", "content": "\n\n".join(x for x in said if x)}], form, 400, 0.1, stop, odds=("guess", "harm"))
     odds = out.get("odds") or {}
     out["harm"] = out["harm"] and (odds.get("harm") is None or odds["harm"] >= GRAVE)
@@ -912,10 +934,11 @@ def asked_for(model, said, text, stop):
     return block(told) or result_of(f"RESULT: {told.split(chr(10))[0]}")[1]
 
 
-def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None, result=None):
+def compose(model, request, meaning, success, found, faults, lessons, stop, settled=None, seed=None, result=None, whole=True):
     """An answer for the person. The model gets the request in the person's own words, as it does best what it is asked plainly. Returns (text, bare result).
-    settled: what is to be said about the result. result: the result itself, which has to stand in the answer unchanged."""
-    said = [{"role": "system", "content": f"{ANSWER}{day()}"}]
+    settled: what is to be said about the result. result: the result itself, which has to stand in the answer unchanged.
+    whole: what the person sent lies before whoever writes. A value that was read off its page is reported from that page, and nobody reads the whole chart through again to say it."""
+    said = [{"role": "system", "content": f"{came(request, whole)}\n\n{ANSWER}{SENT_TOO}{day()}" if request.get("sent") else f"{ANSWER}{day()}"}]
     for q, a in request.get("earlier") or ():
         said += [{"role": "user", "content": shown(q, 1200)}, {"role": "assistant", "content": shown(a, 1800)}]
     known = [k for k in (data(request), findings(found) and f"What has been looked up or calculated. Where it differs from what you believe, it is right:\n{findings(found)}", taught(lessons)) if k]
@@ -1102,13 +1125,14 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
             "sources": [{k: passages[i][k] for k in ("title", "url", "date", "place")} for i in used], "searched": tried, "silent": silent, **({"open": True} if quotes and partly and told is partly[0] else {})}
 
 
-def read_through(model, request, meaning, material, stop, due=None, most=9000, pace=220.0):
+def read_through(model, request, meaning, material, stop, due=None, most=9000, pace=220.0, room=None):
     """Read what came with a request from end to end with the question in mind, and note what bears on it with the place where it stands.
 
     A thick file is not searched for one sentence. Whoever is asked about it reads it through once, takes notes with the page beside each, and writes from the notes.
     Looking for the passage that answers found nothing where the answer was spread over a document: its limits stood on five pages, and in no one sentence.
     The parts that say most about the question are read first, a stretch of neighbouring parts at a time, for as long as there is time. A note counts only if a program
-    finds the words that carry it in the part it was taken from. pace: letters a second that the model reads on this machine."""
+    finds the words that carry it in the part it was taken from. pace: letters a second that the model reads on this machine.
+    room: letters of notes that can be laid before whoever writes. Reading goes on until that many are taken, and no further: a report of 44 pages can yield more notes than one reader holds."""
     parts = [{"title": title, "url": where, "date": "", "text": "\n".join(said), "place": Q.SENT} for title, where, said in material]
     asks = f"{Q.asking(request['text'])} {meaning.get('asks') or ''}"
     first = [p["url"] for p in Q.within(material, Q.keys(asks, 40), asks, most=len(parts))]
@@ -1121,8 +1145,9 @@ def read_through(model, request, meaning, material, stop, due=None, most=9000, p
     rank = {url: n for n, url in enumerate(first)}
     stretches.sort(key=lambda stretch: min(rank.get(p["url"], len(parts)) for p in stretch))
     notes, read = [], 0
+    held = lambda: sum(len(says) + len(at[0][0]["url"]) + len(at[0][1][:240]) + 8 for says, at in notes)          # as they are shown: what it says, where it stands, and the words that carry it
     for stretch in stretches:
-        if due is not None and read and time() + sum(len(p["text"]) for p in stretch) / pace + 25 > due:
+        if due is not None and read and time() + sum(len(p["text"]) for p in stretch) / pace + 25 > due or room is not None and held() >= room:
             break                                   # what has been read by now has to do
         told = "\n".join(tag("source", f"{p['url']}\n{p['text']}", number=i) for i, p in enumerate(stretch, 1))
         said = model.say(talk(request, NOTE, told, f"To find out: {meaning.get('asks') or ''}"), shape(notes={"type": "array", "maxItems": 5, "items": shape(says={"type": "string", "maxLength": 300}, source={"type": "integer"})}), 500, 0.1, stop)
@@ -1133,6 +1158,8 @@ def read_through(model, request, meaning, material, stop, due=None, most=9000, p
                 notes.append((note["says"].strip(), [(stretch[i], words) for i, words in quotes[:1]]))
         if stop.is_set():
             raise M.Cut("no longer needed")
+    while room is not None and len(notes) > 1 and held() > room:
+        notes.pop()                                 # those taken last say least about the question
     notes.sort(key=lambda note: parts.index(note[1][0][0]))                # in the order of the document
     used = list({p["url"]: p for _, at in notes for p, _ in at}.values())
     return {"found": bool(notes), "finding": "\n".join(f"{says} ({at[0][0]['url']})" for says, at in notes), "bare": None, "quotes": [{"words": words[:240], "url": p["url"]} for _, at in notes for p, words in at],
@@ -1207,6 +1234,21 @@ def prove(model, request, results, stop):
     return {"program": source, "holds": [None] * len(results), "error": error}
 
 
+def on_the_page(model, request, results, pages, stop):
+    """Hold each proposed result against the pages it was read off. pages: [(where it stands, its words)]. Returns {"holds": [True, False or None for each result], "words": the sentence that settled each, "pages": where they stand}.
+
+    A value that is phoned through is read back against the printed report before anybody acts on it, by whoever takes the call and not by whoever read it out. A verdict counts only with the sentence
+of the page that settles it, and a program has to find those words there: a yes that has no place on the page is an opinion. Three figures had been read off page 40 of a manuscript after 67 seconds.
+    The second opinion of somebody who was told them put two percentages in brackets behind them, the fuller wording was taken for a rival result, and the right figures went out after 227 seconds as
+    "The ways I tried do not agree well enough for me to be sure of this"."""
+    said = talk(request, ON_PAGE, "\n".join(tag("page", f"[{where}]\n{text}") for where, text in pages), "\n".join(tag("result", result, number=i) for i, result in enumerate(results, 1)))
+    form = shape(verdicts={"type": "array", "minItems": len(results), "maxItems": len(results), "items": shape(says={"enum": ["yes", "no", "cannot tell"]}, words={"type": "string", "maxLength": 300})})
+    told = (model.say(said, form, 60 + 100 * len(results), 0.0, stop).get("verdicts") or [])[:len(results)]
+    told += [{}] * (len(results) - len(told))
+    there = lambda v: Q.copied(v.get("words") or "", "\n".join(text for _, text in pages))
+    return {"holds": [{"yes": True, "no": False}.get(v.get("says")) if there(v) else None for v in told], "words": [v.get("words") or "" for v in told], "pages": [where for where, _ in pages]}
+
+
 def run_tests(source, text, request):
     """What such a program objects to. [] if nothing, None if it broke."""
     out = P.run(COUNT + source, "faults", [(text,)], seconds=5, given={"request": request["text"]})
@@ -1233,7 +1275,7 @@ def gauge(model, request, success, tests, answer, stop):
 def check(model, request, meaning, success, found, answer, stop):
     """What somebody who did not write an answer finds wrong with it, point by point. Whoever finds a fault has to show where it is. Three times a reader had objected to a word that stood nowhere in the answer, and in the end EIC had put it there."""
     point, fault = shape(has={"type": "string", "maxLength": 120}, ok={"type": "boolean"}), shape(where={"type": "string", "maxLength": 160}, wrong={"type": "string", "maxLength": 200})
-    out = model.say(talk(request, CHECK, goal(meaning, success), findings(found), tag("answer", shown(answer, 8000))),
+    out = model.say(talk(request, CHECK + (SENT_CHECK if request.get("sent") else ""), goal(meaning, success), findings(found), tag("answer", shown(answer, 8000)), whole=True),
                     shape(points={"type": "array", "items": point, "minItems": len(success), "maxItems": len(success)}, faults={"type": "array", "items": fault, "maxItems": 4}, missing=TEXT, answered={"type": "boolean"}, declined={"type": "boolean"}), 900, 0.1, stop)
     failed = [f"{wish} The answer has here: {point['has']}" for wish, point in zip(success, out.pop("points")) if not point["ok"]]
     plain = lambda text: " ".join(re.sub(r"[^\w\s]", "", text).casefold().split())

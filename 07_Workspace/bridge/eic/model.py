@@ -8,7 +8,7 @@ import json
 import os
 import re
 from math import exp
-from threading import BoundedSemaphore, Event, Lock
+from threading import BoundedSemaphore, Condition, Event, Lock
 from time import monotonic, sleep, time
 from weakref import WeakKeyDictionary
 
@@ -17,6 +17,10 @@ import httpx
 OFF = "none"                        # EIC_MODEL_URL=none: work without a language model on purpose
 HERE = ("http://127.0.0.1:8820/v1", "http://127.0.0.1:8080/v1", "http://127.0.0.1:11434/v1", "http://127.0.0.1:1234/v1")     # where such servers usually listen
 AGAIN = 20.0                        # seconds before looking for a model again when none was found
+ROOM = 6000                         # word parts that stay free beside what a person sent: for the request, an answer of 1,800, the same answer once more with what is wrong with it, and a new one
+KEPT = 0.2                          # share of what can lie before whoever answers that is kept for notes on the pages that do not lie there
+HOLDS = 8192                        # word parts that a model is taken to hold at once where it does not say
+READS = 50.0                        # word parts a second that a model is taken to read until it has been seen reading
 SILENCE = 900.0                     # seconds without a word after which the model counts as gone. A small machine may read a long request for minutes before it says the first one
 
 
@@ -98,15 +102,16 @@ class Said(str):
 
 
 class Model:
-    def __init__(self, url, name="", key="", slots=2):
-        self.url, self.name, self.key, self.slots = url.rstrip("/"), name, key, max(1, slots)
+    def __init__(self, url, name="", key="", slots=2, holds=None):
+        self.url, self.name, self.key, self.slots, self.holds = url.rstrip("/"), name, key, max(1, slots), holds or HOLDS      # holds: the word parts that one talk with it may come to
         self.local = bool(re.match(r"https?://(127\.0\.0\.1|localhost|\[::1\])[:/]", self.url + "/"))
         self.room, self.lock = BoundedSemaphore(self.slots), Lock()
         self.speaking = set()                       # what each reply that is being written now can be stopped with
         self.begun = WeakKeyDictionary()            # and when its first word came
         self.seats = [{"text": "", "used": 0.0, "kept": False} for _ in range(self.slots)]         # what the server holds in each of its slots as far as it came from here, when that was written, and whether a reply waits there to go on
         self.sitting = set()                        # the slots in which a reply is being written now
-        self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
+        self.turn, self.taking, self.writing = Condition(self.lock), set(), set()           # the replies for which the server is reading now, and those of which words are coming
+        self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0, "taken in": 0, "taking in": 0.0}        # taken in: the word parts it really had to read, and for how long: what a slot still holds is not read again
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=SILENCE), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
     def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None, until=None, soon=None, begin="", due=None, hold=None, tools=None):
@@ -186,7 +191,29 @@ class Model:
             near = {i: len(os.path.commonprefix((self.seats[i]["text"], talk))) for i in free}
             pick = max([i for i in free if not self.seats[i]["kept"]] or free, key=lambda i: (near[i] if near[i] >= ALIKE * len(talk) else 0, -self.seats[i]["used"]))
             self.sitting.add(pick)
-            return pick
+            return pick, near[pick]
+
+    def enter(self, reply, stop, lasts):
+        """A talk goes to the model's server when its turn has come. lasts: the seconds the server will read before its first word.
+
+        The server reads and writes with one and the same machine. It takes a text in blocks of some two thousand word parts and gives every reply that is being written one word part per block. A reply of
+        150 word parts took 11 seconds by itself and 152 beside a text of 5,000 that was being read: not a word of it came until the reading was over. So an operation waits for the one on the table to end,
+        yet no longer than it takes itself: by then it is the shorter of the two. And nobody is wheeled in while the theatre is taken: whoever comes during a read would lie there and wait in any case."""
+        began = monotonic()
+        with self.turn:
+            while self.taking or self.writing and monotonic() - began < lasts:
+                if stop.is_set():
+                    raise Cut("no longer needed")
+                self.turn.wait(0.2)
+            self.taking.add(reply)
+
+    def leave(self, reply, over=True):
+        """The server has read for a reply and its words are coming, or it is over."""
+        with self.turn:
+            if over or reply in self.taking:
+                self.taking.discard(reply)
+                (self.writing.discard if over else self.writing.add)(reply)
+                self.turn.notify_all()
 
     def keep(self, seat, on):
         """A reply waits in its slot to go on, or no longer does."""
@@ -198,12 +225,15 @@ class Model:
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
-        began, parts, usage, why, last, called, second = monotonic(), [], {}, None, None, {}, False
-        talk = spoken(body["messages"])
-        seat = self.seat(talk) if self.local else None
+        began, parts, usage, why, last, called, second, timed, sent = monotonic(), [], {}, None, None, {}, False, {}, False
+        talk, mine = spoken(body["messages"]), object()
+        seat, held = self.seat(talk) if self.local else (None, 0)
         body = {**body, "id_slot": seat} if self.local else body
         self.speaking.add(stop)
         try:
+            if self.local:
+                self.enter(mine, stop, (len(talk) - held) // 3 / self.reads())          # what the slot holds already is not read again
+            sent = True
             with self.http.stream("POST", f"{self.url}/chat/completions", json=body) as reply:
                 if reply.status_code != 200:
                     raise Silent(f"The model's server answered {reply.status_code}: {reply.read()[:300].decode('utf-8', 'replace')}")
@@ -231,7 +261,7 @@ class Model:
                     piece = json.loads(line[5:])
                     if piece.get("error"):
                         raise Silent(str(piece["error"])[:300])
-                    usage = piece.get("usage") or usage
+                    usage, timed = piece.get("usage") or usage, piece.get("timings") or timed
                     for choice in piece.get("choices") or ():
                         why = choice.get("finish_reason") or why
                         parts.append((choice.get("delta") or {}).get("content") or "")
@@ -243,6 +273,7 @@ class Model:
                             first["name"], first["arguments"] = first["name"] + (given.get("name") or ""), first["arguments"] + (given.get("arguments") or "")
                         last = monotonic()
                         self.begun.setdefault(stop, last)
+                        self.leave(mine, False)
                         pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
                     if second:
                         why = "stop"
@@ -257,19 +288,40 @@ class Model:
             with self.lock:
                 if seat is not None:
                     self.sitting.discard(seat)
-                    self.seats[seat].update(text=talk + "".join(parts).lstrip(), used=monotonic())
+                    if sent:                        # what was never sent is not held there
+                        self.seats[seat].update(text=talk + "".join(parts).lstrip(), used=monotonic())
+            self.leave(mine)
             self.room.release()
             with self.lock:
                 self.spent["calls"] += 1
                 self.spent["read"] += usage.get("prompt_tokens") or 0
                 self.spent["written"] += usage.get("completion_tokens") or len(parts)       # whoever breaks off gets no account of it, and there is about one word part in each message
                 self.spent["seconds"] += monotonic() - began
+                self.spent["taken in"] += timed.get("prompt_n") or 0
+                self.spent["taking in"] += (timed.get("prompt_ms") or 0.0) / 1000
         text = Said("".join(parts).split(until)[0] if until and not callable(until) else "".join(parts))
         text.cut, text.aimless, text.held, text.parts = why in ("length", "aimless"), why == "aimless", why == "held", usage.get("completion_tokens") or len(parts)
         text.calls, text.seat = [{"name": call["name"], "arguments": read(call["arguments"])} for call in called.values()], seat
         if not text.strip() and not text.held and not text.calls:
             raise Empty("The model gave an empty reply.")
         return text
+
+    def parts(self, text):
+        """How many word parts a text is for this model. Its server counts them where it stands on this machine. Otherwise a third of the letters is taken, which is more than ordinary text comes to."""
+        if self.local:
+            try:
+                return len(self.http.post(re.sub(r"/v1/?$", "", self.url) + "/tokenize", json={"content": text}, timeout=30).json()["tokens"])
+            except (httpx.HTTPError, ValueError, KeyError, TypeError):
+                pass
+        return len(text) // 3 + 1
+
+    def desk(self):
+        """Word parts of what a person sent that can lie before whoever answers, with room left for the request, the answer and what is said about it."""
+        return max(0, self.holds - ROOM)
+
+    def reads(self):
+        """Word parts a second that it reads on this machine, as seen so far. The first guess counts as much as ten seconds of reading."""
+        return (self.spent["taken in"] + 10 * READS) / (self.spent["taking in"] + 10)
 
     def about(self):
         return {"name": self.name or "unnamed", "on this machine": self.local, **{k: round(v, 1) for k, v in self.spent.items()}}
@@ -284,13 +336,14 @@ def reach(url, name="", key=""):
             if listed.status_code != 200:
                 return None
             names = [m.get("id") for m in listed.json().get("data") or () if m.get("id")]
-            slots = 2
+            slots, holds = 2, None
             if here:
                 props = http.get(re.sub(r"/v1/?$", "", url) + "/props")
-                slots = props.json().get("total_slots", 2) if props.status_code == 200 else 2
+                told = props.json() if props.status_code == 200 else {}
+                slots, holds = told.get("total_slots", 2), (told.get("default_generation_settings") or {}).get("n_ctx")
     except (httpx.HTTPError, ValueError, AttributeError):
         return None
-    return Model(url, name or (names[0] if names else ""), key, min(4, slots)) if names or name else None
+    return Model(url, name or (names[0] if names else ""), key, min(4, slots), holds if isinstance(holds, int) and holds > 0 else None) if names or name else None
 
 
 _held, _lock = {"model": None, "looked": -AGAIN}, Lock()

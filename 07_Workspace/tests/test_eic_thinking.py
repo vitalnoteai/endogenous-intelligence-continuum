@@ -27,7 +27,7 @@ from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "confirm": T.CONFIRM, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "confirm": T.CONFIRM, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "mend": T.MEND, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE, "page": T.ON_PAGE,
          "act": H.ACT, "handover": H.HANDOVER, "verdict": H.VERDICT, "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
@@ -793,6 +793,21 @@ def holds(result):
         self.speak(program=["```python\nanswer = f'{3}, {5 + 2}'\n```", "```python\nanswer = 0 / 0\n```"], prove=[typed, worked])           # told so, it goes through what the request demands, and that is a test
         self.assertIn("tested", self.ask("Which two numbers have the sum 10 and the product 21 here?")["basis"]["ground"])
 
+    def test_a_result_that_its_own_test_refuted_is_not_handed_over_as_a_best_guess(self):
+        """Asked in which version something was added, the model said that it did not know. A program then found that it works in the version at hand and said "true", the test written from the request said that "true" does not hold,
+        and when the time was up the answer began: "Nothing that I tried confirms this. Take it as my best guess." What followed named no version."""
+        said, sought = "I do not know in which version it was added, and I would have to look that up.", "I could not find out in which version it was added."
+        version = "```python\ndef holds(result):\n    parts = str(result).strip().split('.')\n    return len(parts) == 2 and all(p.isdigit() for p in parts)\n```"          # a version is asked for, and nothing else holds
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the version in which it was added"}]), answer=lambda told: f"{sought if 'This could not be found out.' in told else said}\nRESULT: unknown",
+                   program=["```python\nanswer = (1 + 1 == 2)\n```", "```python\nanswer = 0 / 0\n```"], prove=version, opinion="RESULT: unknown")
+        view = self.ask("In which version was the frobnicate call added? Say so if you do not know it.", within=300)
+        self.assertEqual((view["basis"]["result"], view["basis"]["ground"], view["confidence"] <= 0.2, "best guess" in view["answer"]), (None, "nothing", True, False))
+        self.assertIn(view["answer"], (said, sought))               # its own words stand, or that it was looked for in vain
+        thinking, trail = self.mind.thinking, self.mind.thinking.trail(view["id"])
+        self.assertEqual({tuple(v) for f in trail if f["way"] == "prove" for v in f["body"]["verdicts"]}, {("true", False)})            # the test ran, and said no
+        weak, other = {"sure": 0.21, "result": "true", "lines": [{"ground": "program"}, {"ground": "tested"}]}, {"sure": 0.21, "result": "3.7", "lines": [{"ground": "program"}]}
+        self.assertEqual([bool(thinking.withheld(trail, best)) for best in (weak, other, {**weak, "sure": 0.6})], [True, False, False])         # only what the test refuted, and only while nothing else makes it likelier right than wrong
+
     def test_a_test_that_accepts_nothing_as_an_answer_is_not_believed(self):
         self.speak(understand=meant(steps=[{"how": "compute", "what": "it"}]), answer="4\nRESULT: 4", program="```python\nanswer = 2 + 3\n```", prove="```python\ndef holds(result):\n    return True\n```", opinion="RESULT: 5")
         view = self.ask("How many are there?")
@@ -1018,33 +1033,181 @@ class Gaps(Talk):
         guessed, known = [{"sure": 0.15, "result": "40 percent", "lines": [{"ground": "guesswork"}]}, {"sure": 0.85, "result": "40 percent", "lines": [{"ground": "source"}]}]
         trail = self.mind.thinking.trail(view["id"])
         self.assertEqual([bool(self.mind.thinking.withheld(trail, best)) for best in (None, guessed, known)], [True, True, False])            # a guess is not put in the place of its words, and a finding is
-        self.speak(read=lambda told: time.sleep(4) or nothing)
+        self.speak(read=lambda told: time.sleep(4) or nothing, understand=lambda told: time.sleep(1.5) or meant())         # its own answer is there before the request is understood, so the book is opened: on a busy machine the two had come back the other way round, and no book was open
         late = self.ask("Which share of the surface does a Pipelle sample at most? Say so if you do not know it.", wait=11, within=11)
         self.assertEqual(late["answer"], said)              # also when the time is up while a book is still open: that it does not know says more than that the time ran out
-        self.speak(read={"found": True, "finding": "A Pipelle samples 4 to 15 percent of the surface.", "source": 1, "answer": "4 to 15 percent", "search": ""})
+        self.speak(read={"found": True, "finding": "A Pipelle samples 4 to 15 percent of the surface.", "source": 1, "answer": "4 to 15 percent", "search": ""}, understand=meant())
         self.library(("Pipelle", "A Pipelle is a thin tube for taking a sample. A Pipelle samples 4 to 15 percent of the surface."))
         found = self.ask("Which share of the surface does a Pipelle sample, as far as is known? Say so if you do not know it.", within=300)
         self.assertIn("4 to 15 percent", found["answer"])            # what a source says is said, whatever the head did not know
         self.assertIn("source", found["basis"]["ground"])
 
-    def test_a_document_is_read_through_where_no_one_passage_answers(self):
-        """What a study says about its limits stood on three pages and in no one sentence. Looking for the passage found nothing, and then those who had never seen the study gave their opinion of it."""
-        tale = "It has been written about in many books, and people still tell of it in the evenings by the fire."
-        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nOnly twelve pumps were tried, which limits what the study can say.", f"Results\n{tale}\n{tale}",
+    def test_a_figure_that_was_read_off_its_page_is_written_up_without_the_whole_document(self):
+        """Asked for three figures from a manuscript of 45 pages, EIC read them on its page 9 after 53 seconds. Whoever then wrote the one line of the answer had 8,000 word parts of the manuscript laid before
+        them and read for 239 seconds. Before that the same question had taken 42 seconds in all."""
+        tale = "\n".join(["It has been written about in many books, and people still tell of it in the evenings by the fire."] * 6)
+        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nTwelve pumps were tried in all.", f"Results\n{tale}"]
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "pumps tried"}]), opinion="RESULT: unknown",
+                   read=lambda told: {"found": True, "finding": "Twelve pumps were tried in all.", "source": 1, "answer": "twelve", "search": ""} if "Twelve pumps were tried" in told else {"found": False, "finding": "", "source": 0, "answer": "", "search": ""},
+                   answer=lambda told: "Twelve pumps were tried.\nRESULT: twelve" if "twelve" in told else "I cannot see that.\nRESULT: unknown")
+        view = self.ask("How many pumps were tried in this study?", files=[("study.pdf", printed(*pages))], within=300)
+        told = next(said for part, said, _ in reversed(self.voice.heard) if part == "answer")
+        self.assertEqual((view["answer"], view["basis"]["ground"], view["basis"]["sources"]), ("Twelve pumps were tried.", "source", ["study.pdf, page 2 of study.pdf"]))
+        self.assertTrue("study.pdf: 3 pages." in told and "Twelve pumps were tried in all." in told and "[page 3 of study.pdf]" not in told and "Results" not in told)         # told what came and what was found in it, and not handed all of it
+        self.assertEqual([sort for sort in self.mind.hazard if sort.startswith("compose")], ["compose|"])             # which is the writing of three lines, and is counted as that
+
+    def test_whoever_looks_for_another_way_is_told_where_a_finding_stands(self):
+        """Three figures had been read on page 9 of the manuscript that came with the request. The step that says what is still missing was told "look up: what you sent -> 17 functions, …", replied that the figures
+        were guessed and that nobody had opened the manuscript, and had the library searched and a program written to open the file."""
+        view = self.ask("How many functions does the study name?")
+        r, thinking = self.mind._request(view["id"]), self.mind.thinking
+        trail = [{"way": "look up", "what": "what you sent", "status": "found", "answer": "It names 17.", "body": {"bare": "17 functions", "quotes": [{"words": "17 functions · 28 dependencies", "url": "page 9 of study.pdf, part 1"}]}},
+                 {"way": "look up", "what": "functions of the study", "status": "nothing", "answer": None, "body": {"bare": None, "quotes": []}}, {"way": "opinion", "what": "at length", "status": "found", "answer": "Perhaps 12.", "body": {"bare": "12"}}]
+        thinking.reconsidering(r, r["meaning"], r["need"], trail, self.voice).voice(Event())
+        told = next(told for part, told, _ in reversed(self.voice.heard) if part == "again")
+        self.assertIn("look up: what you sent -> 17 functions It stands in page 9 of study.pdf, part 1: “17 functions · 28 dependencies”", told)
+        self.assertIn("look up: functions of the study -> nothing\nopinion: at length -> 12", told)             # and what was not found, or only thought, is told as that
+
+    def test_what_was_read_off_a_page_is_read_back_against_it(self):
+        """Three figures had been read off page 40 of a manuscript after 67 seconds. The second opinion of somebody who was told them put two percentages in brackets behind them, the fuller wording was taken
+        for a rival result, and the right figures went out after 227 seconds as "The ways I tried do not agree well enough for me to be sure of this"."""
+        tale = "\n".join(["It has been written about in many books, and people still tell of it in the evenings by the fire."] * 6)
+        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nTwelve pumps were tried in all.", f"Results\n{tale}\nNone of them ran for longer than 40 days."]
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        reads = lambda told: {"found": True, "finding": "Twelve pumps were tried in all.", "source": 1, "answer": "twelve", "search": ""} if "Twelve pumps were tried" in told else nothing
+        writes = lambda told: "Twelve pumps were tried.\nRESULT: twelve" if "twelve" in told else "I cannot see that.\nRESULT: unknown"
+        self.mind.state.memo("set point", -0.9)                 # a memory whose experience is that it said 85 in 100 where 70 turned out right: one reading of a page is not enough for it
+        try:
+            for question, words, ground, least, most in (("How many pumps were tried in this study?", "Twelve pumps were tried in all.", "source + tested", 0.85, 1.0), ("How many pumps did this study try?", "Twelve pumps were surely tried.", "source", 0.6, 0.75)):
+                self.speak(understand=meant(steps=[{"how": "look up", "what": "pumps tried"}], guess="about ten of them", odds={"guess": 0.3}), read=reads, answer=writes, opinion="Twelve of them (a dozen).\nRESULT: twelve (a dozen)", page={"verdicts": [{"says": "yes", "words": words}]})
+                before = len(self.voice.heard)
+                with patch.object(self.mind, "lasting", lambda action, stage, guess: guess):           # as long as nobody has seen how long such a step takes
+                    view = self.ask(question, files=[("study.pdf", printed(*pages))], within=300)
+                asked, told = [part for part, _, _ in self.voice.heard[before:]], {part: said for part, said, _ in self.voice.heard[before:]}
+                self.assertEqual((view["answer"], view["basis"]["ground"], asked.count("page"), "opinion" in asked), ("Twelve pumps were tried.", ground, 1, False), asked)         # one step reads it back, and nobody who was only told it is asked what they think. A yes that stands nowhere on the page counts for nothing,
+                self.assertNotIn("about ten", json.dumps(view["basis"]))            # and nor does a guess from before anybody had read the pages
+                self.assertTrue(least < view["confidence"] < most, view["confidence"])
+                self.assertTrue("[page 2 of study.pdf]" in told["page"] and "Twelve pumps were tried in all." in told["page"] and '<result number="1">\ntwelve' in told["page"] and "[page 3 of study.pdf]" not in told["page"], told["page"][-400:])       # the page it was read off, and the result
+                self.assertEqual(view["basis"]["method"], "The pages you sent gave this result, and nothing else confirms it." if ground == "source" else "The pages you sent and a second reading of those pages by a step that had not seen the first came to the same result.")
+                forecast = json.loads(self.mind.state.db.execute("SELECT forecast FROM event WHERE action='read back' AND subject=?", (view["id"],)).fetchone()[0])["seconds"]
+                self.assertGreater(forecast, thinking.LENGTH["read back"] / self.mind.thinking.pace() + len(pages[1]) / 3 / M.READS - 0.1)           # its time counts the page that it has to read
+            self.speak(understand=meant(steps=[{"how": "reason", "what": "what limits the study"}]), read=nothing, page={"verdicts": [{"says": "yes", "words": "None of them ran for longer than 40 days."}]},
+                       answer=lambda told: "No pump ran beyond 40 days (page 3).\nRESULT: 40 days" if "longer than 40 days" in told else "Please send me the study.\nRESULT: unknown")
+            before = len(self.voice.heard)
+            view = self.ask("For how long did the pumps of this study run at most?", files=[("study.pdf", printed(*pages))], within=300)
+            told = {part: said for part, said, _ in self.voice.heard[before:]}
+            self.assertEqual((view["answer"], view["basis"]["ground"], view["confidence"] > 0.5), ("No pump ran beyond 40 days (page 3).", "document + tested", True), view["confidence"])           # an answer from the desk is held against the pages that it names
+            self.assertTrue("[page 3 of study.pdf]" in told["page"] and "[page 2 of study.pdf]" not in told["page"])
+        finally:
+            self.mind.state.memo("set point", 0.0)
+        r, page = self.mind._request(view["id"]), [("page 2 of study.pdf", "Methods\nTwelve pumps were tried in all, with the re-\nported settings."), ("page 3 of study.pdf", "Results\nNone of them ran for longer than 40 days.")]
+        for verdicts, holds in (([{"says": "yes", "words": "Twelve pumps were tried in all, with the reported settings. … None of them ran for longer than 40 days."}, {"says": "no", "words": "Twelve pumps were tried ... longer than 40 days."}], [True, False]),          # as it was copied, whatever the printer did to the line, and in pieces where the copy says so
+                                ([{"says": "yes", "words": "Twelve pumps were tried in all … and thirteen more were surely bought."}, {"says": "yes", "words": "in all … 40 days."}], [None, None]),            # every piece has to stand there, and a piece of two words stands anywhere
+                                ([{"says": "yes", "words": "Twelve pumps were tried in all."}, {"says": "no", "words": "Twelve pumps were tried in all."}], [True, False]), ([{"says": "cannot tell", "words": "Twelve pumps were tried in all."}], [None, None]),
+                                ([{"says": "no", "words": "Eleven pumps were tried in all."}, {"says": "yes", "words": ""}], [None, None]), ({}, [None, None])):
+            self.speak(page={"verdicts": verdicts} if verdicts else {})
+            self.assertEqual(T.on_the_page(self.voice, r, ["twelve", "eleven"], page, Event())["holds"], holds)             # a no needs its place on the page as a yes does, and whoever says nothing has said nothing
+
+    def test_a_page_that_an_answer_names_is_held_against_that_page(self):
+        """Asked for three limits of a manuscript with the page of each, the writer took all three rightly from one section and put "page 28" behind each. The section stood on page 27, under that page's marker,
+        and a second reader passed the answer."""
+        tale = "\n".join(["It has been written about in many books, and people still tell of it in the evenings by the fire."] * 6)
+        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nTwelve centrifugal pumps were mounted on a concrete bench and driven by diesel engines.", f"Results\n{tale}\nNone of the bearings lasted beyond forty days of continuous running."]
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        right = "The study has two limits.\n1. Twelve centrifugal pumps were mounted on one concrete bench (page 2).\n2. No bearing lasted beyond forty days of continuous running (page 3)."
+        for question, said, mends in (("What are the limits of this study of pumps? Name them and say on which page each stands.", right.replace("bench (page 2)", "bench (page 3)"), 1), ("Which limits does this study of pumps have? Give the page of each.", right, 0)):
+            self.speak(understand=meant(steps=[{"how": "reason", "what": "the limits of the study"}], kind="text"), read=nothing, answer=lambda told: said if "centrifugal" in told else "No study was sent to me.")
+            before = len(self.voice.heard)
+            view = self.ask(question, files=[("study.pdf", printed(*pages))], within=300)
+            asked, ways = [part for part, _, _ in self.voice.heard[before:]], [f["way"] for f in self.mind.thinking.trail(view["id"])]
+            self.assertEqual((view["answer"], ways.count("mend"), asked.count("check")), (right, mends, 1), ways)           # a program finds the wrong label and puts it right, and the one reader who checks reads the answer with the right page
+        own = [f"{said}\nPrinted for the works council.\n{n}" for n, said in enumerate(("Title\nalpha beta", "Twelve centrifugal pumps were mounted on a concrete bench and driven by diesel engines.",
+                                                                                         "The twelve centrifugal pumps mounted there had bearings that lasted forty days of continuous running.", "Costs were counted in guilders."), 1)]
+        parts, line = Q.pages("study.pdf", own), "Twelve centrifugal pumps were mounted and driven by diesel engines (page 3)."
+        for said, off in ((line, [(line, 3, 2)]),               # what it says stands on page 2, and the 3 that is printed at the foot of page 3 is no word of it
+                          ("Twelve centrifugal pumps were mounted on a bench (page 3).", []),            # page 3 holds more than half of it as well
+                          ("Diesel engines on a concrete bench, bearings that lasted forty days, and costs counted in guilders (page 1).", []),         # it sums up three pages, and no one page holds most of it
+                          ("Diesel engines (page 3).", []), ("Diesel engines were there on a bench (page 3).", []), ("Printed for the works council: diesel engines (page 3).", []),          # two or three words say too little, whatever small words and words of every page stand around them
+                          (line.replace("page 3", "pages 3 and 4"), []), (line.replace("page 3", "page 9"), [])):             # two pages are not one label, and page 9 is none
+            self.assertEqual(Q.mislabelled(said, parts), off, said)
+        self.assertEqual(Q.mislabelled(line, [*parts, *Q.pages("other.pdf", own)]), [])
+        self.assertEqual(Q.relabelled(f"First.\n{line}\nSee pages 3 and 4.", [(line, 3, 2)]), f"First.\n{line.replace('page 3', 'page 2')}\nSee pages 3 and 4.")
+
+    def test_nobody_is_asked_about_a_document_without_it(self):
+        """Asked for three limitations that a manuscript names, EIC looked through its best pages for one sentence that answers and found none. The request had been taken for one with a single right answer, and on that path
+        the model was then asked in its own way, without the manuscript. After 245 seconds the answer ended: "Please share the manuscript and I'll extract those details for you"."""
+        tale = "\n".join(["It has been written about in many books, and people still tell of it in the evenings by the fire."] * 6)
+        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nOnly twelve pumps were tried.", f"Results\n{tale}\nNone of them ran for longer than 40 days."]
+        blind, right = "Please send me the study, and I will look.\nRESULT: unknown", "It is limited to twelve pumps, 40 days."
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        writes = lambda told: f"{right}\nRESULT: twelve pumps, 40 days" if "Only twelve pumps were tried." in told and "longer than 40 days" in told else blind
+        for question, first in (("What limits this study of pumps?", {"guess": "too few pumps", "odds": {"too few pumps": 0.3}}), ("By what is this study of pumps limited?", {})):          # with a first thought of its own, and without one
+            self.speak(understand=meant(steps=[{"how": "reason", "what": "what limits the study"}], **first), read=nothing, answer=writes, opinion=blind)
+            before = len(self.voice.heard)
+            view = self.ask(question, files=[("study.pdf", printed(*pages))], within=300)
+            asked, told = [part for part, _, _ in self.voice.heard[before:]], {part: said for part, said, _ in self.voice.heard[before:]}
+            self.assertEqual((view["answer"], view["basis"]["ground"], view["basis"]["sources"]), (right, "document", ["study.pdf (what you sent)"]), question)
+            self.assertTrue("opinion" not in asked and asked.count("answer") == 1 and asked.index("read") < asked.index("answer"), asked)           # the pages are looked through first, then one head answers with them before it, once, and nobody is asked without them
+            self.assertTrue("[page 3 of study.pdf]\nResults" in told["answer"] and "could not be found out" not in told["answer"], told["answer"][-300:])          # and whoever writes is not told beforehand that nothing was found
+            self.assertEqual([f["body"]["ground"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "draft"], ["document"])
+        thinking, r = self.mind.thinking, {**self.mind._request(view["id"]), "status": "open"}
+        step = lambda i, way, status, answer, **body: {"id": str(i), "seq": i, "way": way, "what": Q.SENT if way == "look up" else None, "step": None, "status": status, "answer": answer, "body": body, "sure": None}
+        trail = [step(1, "guess", "found", None, bare="too few pumps", ground="vague thought"), step(2, "look up", "found", "The study tried pumps.", bare=None, open=True, quotes=[], sources=[], searched=[], ground="source"),
+                 step(3, "draft", "found", "I cannot tell from that.", bare=None, ground="inferred", settled=False, repeats=False, **{"from": ["2"]}), step(4, "opinion", "nothing", "I cannot tell.", bare=None, ground="thought", saw=True)]
+        ordered = list(thinking.settling(r, {**r["meaning"], "one": True}, r["need"], trail, [], set(), self.voice))
+        self.assertTrue(ordered and all(w.stage != "first" for w in ordered), [(w.action, w.stage) for w in ordered])            # nor where something was found in the pages that names no result, and a first thought is all there is beside it
+
+    def test_a_document_that_came_lies_before_whoever_answers(self):
+        """A study of 34 pages had come with a request. Looking through it for one sentence that answers found none, nobody further on was told that a study had come, and the answer began: "no document, paper, or dataset was supplied".
+        Earlier, what a study says about its limits stood on three pages and in no one sentence. Looking for the passage found nothing, and then those who had never seen the study gave their opinion of it."""
+        tale = "\n".join(["It has been written about in many books, and people still tell of it in the evenings by the fire."] * 6)         # a page holds far more than what is noted of it
+        pages = [f"A study of pumps\n{tale}", f"Methods\n{tale}\nOnly twelve pumps were tried, which limits what the study can say.", f"Results\n{tale}",
                  f"Discussion\n{tale}\nNo pump ran for longer than 40 days, so nothing is known about wear.", f"Outlook\n{tale}\nAll pumps came from one maker, a limit of this study."]
-        heard = []
+        heard, right = [], "Twelve pumps only (page 2), none ran beyond 40 days (page 4), one maker (page 5)."
 
         def notes(told):
-            heard.append(re.findall(r"page (\d) of study.pdf", told))
+            heard.append(re.findall(r"page (\d) of study.pdf", told.split("</sent>")[-1]))
             found = [(n, line) for n, text in enumerate(re.findall(r"<source number=\"\d+\">\n(.*?)\n</source>", told, re.S), 1) for line in text.split("\n") if "limit" in line or "nothing is known" in line]
             return {"notes": [{"says": line, "source": n} for n, line in found] + [{"says": "The pumps were painted green.", "source": 1}]}         # and one thing that stands nowhere
         self.speak(understand=meant(steps=[{"how": "reason", "what": "the limits of the study"}], kind="text"), read={"found": False, "finding": "", "source": 0, "answer": "", "search": ""}, note=notes,
-                   answer=lambda told: "Twelve pumps only (page 2), none ran beyond 40 days (page 4), one maker (page 5)." if "twelve pumps" in told and "one maker" in told else "I cannot see the study.", opinion="RESULT: I cannot see it")
+                   answer=lambda told: right if "twelve pumps" in told and "one maker" in told else "No study was sent to me.", opinion="RESULT: I cannot see it")
         view = self.ask("What are the limits of this study of pumps? Name them and say on which page each stands.", files=[("study.pdf", printed(*pages))], within=300)
-        step = self.trail(view, "look up")[-1]
-        self.assertEqual((step["status"], [q["url"] for q in step["quotes"]]), ("found", ["page 2 of study.pdf", "page 4 of study.pdf", "page 5 of study.pdf"]))             # each note with its page, and none that stands nowhere
-        self.assertEqual(view["answer"], "Twelve pumps only (page 2), none ran beyond 40 days (page 4), one maker (page 5).")
-        self.assertEqual(sorted(n for group in heard for n in group), ["1", "2", "3", "4", "5"])              # every page was read, and none twice
+        whole = view
+        self.assertEqual(view["answer"], right)                 # whoever answers has the study before them, page by page
+        self.assertEqual((view["basis"]["ground"], view["basis"]["sources"], "what you sent, as EIC read it" in view["basis"]["method"]), ("document", ["study.pdf (what you sent)"], True))             # and the person is told that it rests on that
+        told = {part: said for part, said, _ in self.voice.heard}
+        self.assertTrue("study.pdf: 5 pages." in told["understand"] and "It begins: A study of pumps" in told["understand"] and "one maker" not in told["understand"])            # whoever takes the request in is told what came and how it begins, and does not read all of it
+        self.assertTrue("[page 5 of study.pdf]\nOutlook" in told["answer"] and "one maker" in told["check"] and "says nothing came" in told["check"])           # whoever answers and whoever checks have it before them
+        self.assertEqual((heard, self.trail(view, "look up")[-1]["status"]), ([], "nothing"))              # and nobody takes notes of what lies on the desk
+        self.assertEqual(self.voice.sent["answer"][0]["content"].split("</sent>")[0], self.voice.sent["check"][0]["content"].split("</sent>")[0])          # it stands in front, in the same words for both, so that the model's server reads it once
+        self.assertTrue('search is ""' in told["understand"] and "came with the request" in told["answer"] and "study.pdf: 5 pages." in told["read"] and told["check"].count("It begins: A study of pumps") == 1)           # each is told once, and what it means for their part
+        before = len(self.voice.heard)
+        self.speak(understand=meant(), answer="Four.\nRESULT: 4")
+        self.ask("What is two and two?")
+        self.assertTrue(len(self.voice.heard) > before and not any("<sent>" in said or "came with the request" in said for _, said, _ in self.voice.heard[before:]))           # and whoever sent nothing is asked as before
+        short, wanting = "The pages before me do not name them all.", {"points": [], "faults": [], "missing": "the limits that stand on the other pages", "answered": False}
+        self.speak(understand=meant(steps=[{"how": "reason", "what": "the limits of the study"}], kind="text"), answer=lambda told: right if all(words in told for words in ("twelve pumps", "40 days", "one maker")) else short,
+                   check=lambda told: wanting if short in told else FINE)
+        self.voice.desk = lambda: 700               # a reader before whom not all of it fits
+        try:
+            before = len(self.voice.heard)
+            view = self.ask("What are the limits of this study of pumps? Name each and say on which page it stands.", files=[("study.pdf", printed(*pages))], within=300)
+            step, told, asked = self.trail(view, "look up")[-1], {part: said for part, said, _ in self.voice.heard}, [part for part, _, _ in self.voice.heard[before:]]
+            laid = re.findall(r"\[page (\d) of study.pdf\]", told["answer"])
+            self.assertEqual((view["answer"], step["status"], sorted([*laid, *(n for group in heard for n in group)])), (right, "found", ["1", "2", "3", "4", "5"]))            # the pages that say most lie before whoever answers. Where they leave it open the others are read for notes, and none is read twice
+            self.assertTrue(asked.index("answer") < asked.index("note") and asked.count("answer") == 2, asked)             # and nobody reads on before whoever has those pages before them has written
+            entry = self.mind.thinking.entry[view["id"]]
+            self.assertTrue(entry["parts"] <= 700 - entry["notes"] and entry["notes"] == 140, entry["parts"])            # what lies there leaves room for the notes on the rest
+            self.assertTrue(0 < len(laid) < 5 and f"Laid out as they stand: page{'s' if len(laid) > 1 else ''} " in told["understand"] and all(q["url"][5] not in laid for q in step["quotes"]))             # each note with its page, and none that stands nowhere
+            heard.clear()
+            self.speak(answer="Twelve pumps only (page 2).", check=FINE)
+            view = self.ask("Which limits does this study of pumps have? Name each with its page.", files=[("study.pdf", printed(*pages))], within=300)
+            self.assertEqual((view["answer"], heard, self.trail(view, "look up")[-1]["status"]), ("Twelve pumps only (page 2).", [], "nothing"))            # and where they leave nothing open, nobody reads on
+            thinking, r = self.mind.thinking, self.mind._request(view["id"])
+            self.assertEqual((thinking.beyond(r, []), thinking.beyond(r, [{"way": "look up", "what": Q.SENT, "body": {"read": [3, 3]}}]), thinking.beyond(self.mind._request(whole["id"]), [])), (True, False, False))         # there is more to read once, and none where all of it lies there
+            self.assertEqual(("The other pages are read where these leave open what is asked." in told["answer"], "compose|desk" in self.mind.hazard), (True, True))          # whoever writes knows that there is more, and how long writing with pages before one takes is counted by itself
+        finally:
+            del self.voice.desk
         material, stop = Q.pages("study.pdf", pages), Event()
         heard.clear()
         out = T.read_through(self.voice, {"text": "What are the limits of this study?", "need": {}, "meaning": {}}, {"asks": "the limits of the study"}, material, stop, most=150)
@@ -1052,11 +1215,46 @@ class Gaps(Talk):
         heard.clear()
         short = T.read_through(self.voice, {"text": "What are the limits of this study?", "need": {}, "meaning": {}}, {"asks": "the limits of the study"}, material, stop, most=150, due=time.time() + 1)
         self.assertEqual((len(heard), short["read"]), (1, [1, 5]))                 # and where time is short, what has been read by then has to do
+        heard.clear()
+        fits = sum(2 * len(line) + len("page 2 of study.pdf") + 8 for line in ("Only twelve pumps were tried, which limits what the study can say.", "All pumps came from one maker, a limit of this study."))
+        few = T.read_through(self.voice, {"text": "What are the limits of this study?", "need": {}, "meaning": {}}, {"asks": "the limits of the study"}, material, stop, most=150, room=fits)
+        self.assertEqual((len(heard), [q["url"] for q in few["quotes"]], few["read"]), (3, ["page 2 of study.pdf", "page 5 of study.pdf"], [3, 5]))           # nor are more notes taken than can be laid before whoever writes: reading ends there
+        fewer = T.read_through(self.voice, {"text": "What are the limits of this study?", "need": {}, "meaning": {}}, {"asks": "the limits of the study"}, material, stop, most=150, room=fits - 1)
+        self.assertEqual([q["url"] for q in fewer["quotes"]], ["page 2 of study.pdf"])            # and a note too many is left out, the last taken first
         self.speak(understand=meant(steps=[{"how": "reason", "what": "the colour of the pumps"}]), note={"notes": []}, answer="I cannot see the study.\nRESULT: unknown", program="```python\nanswer = 'green'\n```")
+        before = len(self.voice.heard)
         view = self.ask("Which colour do the pumps in this study have?", files=[("study.pdf", printed(*pages))], wait=4, within=300)
-        self.assertEqual({part for part, _, _ in self.voice.heard} & {"opinion", "program", "prove"}, set())                # nobody who had not seen the study was asked what it says, even where it says nothing
+        self.assertEqual({part for part, _, _ in self.voice.heard[before:]} & {"opinion", "program", "prove"}, set())                # nobody who had not seen the study was asked what it says, even where it says nothing
         self.assertEqual((T.handed_back([["What does this manuscript say about its limitations?", 3]], "What does this manuscript say about its limitations? Name three."), T.handed_back("Paris", "What is the capital of France, if you know it?")), (True, False))
         self.assertFalse(T.handed_back("The line is checked for a kink before anything else is done.", "The line is checked for a kink before anything else is done.\n\nWhich sentence of this text names the first thing that is done to it?"))
+
+    def test_their_records_are_read_by_one_reader_and_only_for_as_long_as_leaves_time_to_write(self):
+        """A report of 44 pages came with a request that allowed twenty minutes. Two readers went through it side by side, each at half the speed, until 55 seconds before the time was up.
+        What had been found in it was never written down, and the answer was: "I could not work this out in the time there was."."""
+        tale = "It has been written about in many books, and people still tell of it in the evenings by the fire."
+        pages = [f"A report on pumps\n{tale}", f"Costs\n{tale}\nThe pumps cost 40 crowns each in the first year.", f"Faults\n{tale}\nNine pumps failed in the second year."]
+        seen, nothing, all_of_it = {}, {"found": False, "finding": "", "bare": None, "quotes": [], "sources": [], "searched": [], "silent": [], "open": True, "read": [0, 0]}, [f"page {n} of report.pdf" for n in (1, 2, 3)]
+        short, wanting = "The page before me does not say all of it.", {"points": [], "faults": [], "missing": "what the other pages say about the cost", "answered": False}
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "what the pumps cost"}], kind="text"), read={"found": False, "finding": "", "source": 0, "answer": "", "search": ""}, answer=[short, "They cost 40 crowns each."],
+                   check=lambda told: wanting if short in told else FINE)             # the page on the desk leaves it open, so the others are read
+        self.voice.desk, self.voice.reads = (lambda: 80), (lambda: 50.0)            # a reader before whom one page lies, and who reads 50 word parts a second
+        self.addCleanup(lambda: [delattr(self.voice, name) for name in ("desk", "reads") if name in vars(self.voice)])
+        with patch.object(T, "read_through", lambda *given, due=None, room=None, **more: seen.update(due=due, room=room, read=[where for _, where, _ in given[3]]) or nothing):
+            view = self.ask("What do the pumps cost? Write a short account of it.", files=[("report.pdf", printed(*pages))], within=300)
+        thinking, r = self.mind.thinking, self.mind._request(view["id"])
+        entry = thinking.entry[view["id"]]
+        self.assertEqual((view["answer"], entry["on"], sorted([*entry["on"], *seen["read"]])), ("They cost 40 crowns each.", ["page 2 of report.pdf"], all_of_it))           # what lies before whoever answers is not read for notes as well
+        self.assertEqual((entry["notes"], seen["room"]), (16, 48))               # a fifth of the desk is kept for notes on the other pages, and no more notes are taken than fit there
+        self.assertGreater(thinking.writing({**r, "sent": {"parts": 5000}}, self.voice), 100 + 5)            # reading what lies on the desk, then writing, then one look by somebody else
+        sooner = thinking.due(r) - seen["due"]
+        self.assertTrue(entry["parts"] / 50.0 + 5 < sooner < entry["parts"] / 50.0 + 40, sooner)           # and the reading for notes has to be over that much sooner than the thinking
+        s = {"how": "look up", "what": "what the pumps cost", "turn": 0}
+        read = thinking.trail(view["id"])
+        plan = lambda mine, trail=read: list(thinking.planned(r, r["meaning"], {"steps": [s], "turn": 0}, [f for f in trail if f["step"] is None], mine, self.voice))
+        self.assertEqual((len(plan([SimpleNamespace(stage="own text")])), len(plan([], [])), len(plan([]))), (0, 0, 1))             # one reader of their records at a time, and nobody looks elsewhere for what may stand in them, meanwhile or before
+        with patch.object(T, "look_up", lambda *given, own=(), **more: seen.update(own=[where for _, where, _ in own]) or nothing):
+            plan([])[0].voice(Event())
+        self.assertEqual(sorted([*entry["on"], *seen["own"]]), all_of_it)            # and a later search goes through the pages that do not lie before whoever answers
 
     def test_the_test_that_the_plan_called_for_is_run_before_an_answer_goes_out(self):
         """A figure was to be named from its corner points. The plan said that a program should work it out. EIC's own answer came first, no second of waiting seemed worth a program, and the wrong answer went out after 29 of 300 seconds.
@@ -1911,6 +2109,23 @@ class Ordering(unittest.TestCase):
     def test_a_step_that_would_hardly_be_back_in_time_is_worth_less(self):
         self.assertLess(thinking.in_time(76, 89), 0.75)
         self.assertGreater(thinking.in_time(30, 90), 0.98)
+
+    def test_the_same_figures_put_another_way_are_one_result(self):
+        """A page of a manuscript read "17 functions · 28 initial directed dependencies · 19 lifecycle perspectives". Whoever read the passage reported the three figures with commas between them. Whoever then
+        thought it over wrote them with "So:" in front and dots between. EIC took the two for rivals, called the figures unconfirmed and went looking for a third opinion, and was still looking four minutes later."""
+        passage = "17 functions, 28 initial directed dependencies, 19 lifecycle perspectives."
+        thought = T.result_of("The manuscript gives three figures on page 9.\n\nSo: **17 functions · 28 initial directed dependencies · 19 lifecycle perspectives**")[1]
+        self.assertEqual((thought, T.alike(passage, thought)), ("17 functions · 28 initial directed dependencies · 19 lifecycle perspectives", True))
+        self.assertEqual([T.result_of(said)[1] for said in ("It comes to this.\nTherefore, the answer is 42.", "It is the second.\nThus: B", "It was in spring.\nSo, in 1950.", "It is below zero.\n-5", "I looked.\nSo far, nothing.")],
+                         ["42", "B", "in 1950", "-5", "So far, nothing"])              # what leads up to a result is no part of it, and a line that only begins like that is left as it is
+        self.assertEqual((T.alike("17 functions, 28 dependencies, 19 perspectives", "17 functions · 19 dependencies · 28 perspectives"), T.alike(passage, "17 functions, 28 initial directed dependencies, 19 lifecycle views")), (False, False))        # other figures, or other things counted, are another result
+
+    def test_the_last_point_of_a_list_is_not_taken_for_the_result(self):
+        """Asked for three figures from a manuscript, the model put them one below the other and forgot the line for its result. The third figure was taken for the result. That made the model's own right answer a
+        rival of the passage that held all three, nothing was settled, and the answer took ten minutes."""
+        listed = "According to the manuscript, the shared state has:\n\n- **17 functions**\n- **28 initial directed dependencies**\n- **19 lifecycle perspectives**"
+        self.assertEqual([T.result_of(x)[1] for x in (listed, listed.replace("- ", "1. "), f"{listed}\nRESULT: 17, 28, 19", "1. Add them.\n2. Halve the sum.\n12", "It names three kinds.\n\n- 19 perspectives")],
+                         [None, None, "17, 28, 19", "12", "- 19 perspectives"])           # a line for the result says it, and so does a short last line that is no point of a list
 
     def test_a_reply_that_was_cut_off_or_is_a_program_has_no_result_of_its_own(self):
         from bridge.eic.model import Said

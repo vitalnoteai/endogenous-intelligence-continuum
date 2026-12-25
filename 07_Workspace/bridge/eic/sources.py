@@ -719,6 +719,98 @@ def sent(text):
 DOCUMENTS = (".pdf", ".txt", ".md")             # files that are read for what they say. All others are data, which a program works on
 
 
+def came(name, texts, most=400):
+    """A document as it is entered at the door, before anybody reads it: its name, how many pages it has, which of them hold hardly anything that can be read, and how it begins.
+    Whoever comes with their records has them entered on the face sheet, so that nobody further on says that none came. A page is thin beside the full pages of its own document, and by no fixed measure."""
+    said = [" ".join(str(text or "").split()) for text in texts]
+    sizes = sorted(map(len, said))
+    full = sizes[int(0.9 * (len(sizes) - 1))] if sizes else 0
+    return {"name": name, "pages": len(said), "letters": sum(sizes), "thin": [n for n, page in enumerate(said, 1) if len(page) * 5 < full], "begins": " ".join(filter(None, said))[:most].strip()}
+
+
+def spans(numbers):
+    """Page numbers as people say them: 3, 7 to 9 and 12."""
+    runs = []
+    for n in sorted(set(numbers)):
+        if runs and n == runs[-1][1] + 1:
+            runs[-1][1] = n
+        else:
+            runs.append([n, n])
+    said = [x for a, b in runs for x in ([str(a)] if a == b else [str(a), str(b)] if b == a + 1 else [f"{a} to {b}"])]
+    return " and ".join([", ".join(said[:-1]), said[-1]] if len(said) > 1 else said)
+
+
+def standing(wheres):
+    """Where parts of documents stand, said shortly: pages 3, 7 to 9 and 12 of study.pdf."""
+    by = {}
+    for where in wheres:
+        if at := re.match(r"page (\d+) of (.+?)(?:, part \d+)?$", where):
+            by.setdefault(at[2], []).append(int(at[1]))
+    return "; ".join(f"page{'' if len(set(ns)) == 1 else 's'} {spans(ns)} of {name}" for name, ns in by.items())
+
+
+def copied(words, text, least=12):
+    """Were these words copied out of this text? Letter for letter, whatever became of the spaces, the hyphens and the ends of the lines: a printed page breaks "re-ported" where nobody who copies it does.
+    Where the copy leaves something out and says so ("…"), every piece of it has to stand there."""
+    bare = lambda said: re.sub(r"[^a-z0-9]", "", unaccented(said).lower())
+    pieces, held = [bare(p) for p in re.split(r"\.{3,}|…", words) if bare(p)], bare(text)
+    return bool(pieces) and all(len(p) >= least and p in held for p in pieces)
+
+
+def named(texts, parts):
+    """Where the parts of a document stand that some texts name by their page: "page 4", "pages 2 and 5" say that of every part of page 4, and of page 2."""
+    told = {n for text in texts for n in re.findall(r"\bpages? (\d+)", text)}
+    return {where for _, where, _ in parts if (at := re.match(r"page (\d+) of ", where)) and at[1] in told}
+
+
+MENTION = r"\bpages?\s+(\d+(?:(?:\s*,\s*|\s+and\s+|\s+to\s+|\s*[-–]\s*)\d+)*)"          # "page 4", "pages 2 and 5", "pages 7 to 9"
+
+
+def mislabelled(text, parts):
+    """Lines of an answer that name one page of the document that came while what they say stands on another: [(the line, the page it names, the page it stands on)].
+
+    A label is held against the wristband by a scan, where the blood is drawn, and not by the memory of whoever wrote it. Asked for three limits of a manuscript with the page of each, the writer took all three
+    rightly from one section and put "page 28" behind each. The section stood on page 27, under that page's marker, and the marker of page 28 came after it. A second reader passed the answer.
+    A word counts for less the more pages hold it. A line is judged only where it names one page, where most of what it says stands on one other page, and where the page it names holds less than half of that.
+    With two documents nobody can tell which one a page number means, and nothing is judged."""
+    pages = {}
+    for _, where, said in parts:
+        if at := re.match(r"page (\d+) of (.+?)(?:, part \d+)?$", where):
+            pages.setdefault(at[2], {}).setdefault(int(at[1]), set()).update(tokens(" ".join(said)))
+    if len(pages) != 1:
+        return []
+    (pages,), out = pages.values(), []
+    held = Counter(w for words in pages.values() for w in words)
+    for line in text.split("\n"):
+        named = {int(n) for mention in re.findall(MENTION, line) for n in re.findall(r"\d+", mention)}
+        if len(named) != 1 or not named <= set(pages):
+            continue
+        weight = {w: log(len(pages) / held[w]) for w in set(tokens(re.sub(MENTION, " ", line))) - SMALL if held.get(w, len(pages)) < len(pages)}         # the number of the page is no word of what the line says
+        score = {p: sum(weight[w] for w in weight if w in words) for p, words in pages.items()}
+        (n,), best = named, max(score, key=score.get)
+        if len(weight) >= 4 and score[best] >= 0.6 * sum(weight.values()) and score[n] < 0.5 * score[best]:
+            out.append((line, n, best))
+    return out
+
+
+def relabelled(text, off):
+    """An answer with the pages put right that mislabelled() found in it."""
+    for line, n, best in off:
+        text = text.replace(line, re.sub(rf"(\bpages?\s+){n}\b", rf"\g<1>{best}", line))
+    return text
+
+
+def entered(about):
+    """A document that came, in the words in which every step is told of it."""
+    n, thin = about["pages"], about["thin"]
+    said = f"{about['name']}: {n} page{'' if n == 1 else 's'}."
+    if not about["letters"]:
+        return f"{said} No text could be read from it."
+    if thin:
+        said += f" Page{'' if len(thin) == 1 else 's'} {spans(thin)} hold{'s' if len(thin) == 1 else ''} hardly any text. If figures or tables stand there, they could not be read."
+    return f"{said}\nIt begins: {about['begins']}"
+
+
 def pages(name, texts, run=1100):
     """A document that came with a request, as parts to read: [(its name, where the part stands, [what it says])]. A page is one part, and a page that goes on for long is read in runs of whole lines."""
     parts = []
