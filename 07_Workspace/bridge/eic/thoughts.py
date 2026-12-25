@@ -633,10 +633,15 @@ def norm(text):
 
 
 def offers(text):
-    """The choices a request offers in its own words, by label: {"b": "Aspirin."}, or by number if they have no labels. Empty if it offers none."""
-    found = re.findall(r"(?m)^\s*[(\[]?([A-Za-z]|\d{1,2})[)\].:]\s+(\S.*?)\s*$", text)
-    labels = {label.lower(): said for label, said in found}
-    if len(labels) >= 2 and min(labels) in ("a", "1"):
+    """The choices a request offers in its own words, by label: {"b": "Aspirin."}, or by number if they have no labels. Empty if it offers none.
+
+    In a handover the findings come first and the question after them, and what there is to choose from comes last: nobody takes the list of findings for the choices. So a list counts as the choices only where
+    the request ends with it, but for one closing line that asks nothing, such as how to give the answer. A list that the request goes on to ask about, or to set its task with, is what the task is given.
+    Two numbered statements, and the question after them whether a third follows: EIC took the statements for the two answers offered, so "No" was none of them. Five steps came to "No" and not one counted."""
+    found = list(re.finditer(r"(?m)^\s*[(\[]?([A-Za-z]|\d{1,2})[)\].:]\s+(\S.*?)\s*$", text))
+    labels = {m[1].lower(): m[2] for m in found}
+    after = [line for line in text[found[-1].end():].split("\n") if line.strip()] if found else []
+    if len(labels) >= 2 and min(labels) in ("a", "1") and len(after) <= 1 and "?" not in "".join(after):
         return labels
     listed = re.search(r"(?mi)^\s*(?:options|choices)\s*:\s*((?:\n\s*[-*•]\s+\S.*){2,})", text)
     return {str(i): said for i, said in enumerate(re.findall(r"(?m)^\s*[-*•]\s+(\S.*?)\s*$", listed[1]), 1)} if listed else {}

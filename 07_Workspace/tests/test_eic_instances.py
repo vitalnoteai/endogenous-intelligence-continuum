@@ -109,7 +109,7 @@ class Shown(base.Talk):
         self.speak(understand=base.meant(guess="early early", odds={"guess": 0.9}), answer="It is said twice.\nRESULT: early early", rule="I cannot tell.\n```python\ndef solve(request):\n    return ''\n```", examples=does(lambda case: f"{case} {case}"))
         view = self.ask(OPPOSITES, wait=30)
         self.assertLess(view["confidence"], 0.35)
-        self.assertIn("I", view["note"])
+        self.assertEqual((view["answer"].split("\n")[0], view["note"]), ("Nothing that I tried confirms this. Take it as my best guess.", None))         # likelier wrong than right, and the answer says so first
         self.assertEqual([s["status"] for s in self.trail(view, "examples")][0], "failed")
 
     def test_what_was_read_wrong_in_a_hurry_is_thought_through_aloud(self):

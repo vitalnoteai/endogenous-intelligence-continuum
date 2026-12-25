@@ -392,9 +392,19 @@ class Thinking:
 
     # ---- questions with one right answer
 
+    def choices(self, r, trail):
+        """The answers a request offers to choose from, by label. None at all if two steps or more came to a result and not one of the results is among them: then the list was never the choices.
+
+        When every reading falls outside the reference range, the range is looked at before the readings are thrown away. A list that a request ends with may be what there is to choose from, or what there is
+        to add up, and its words do not always tell which. What the ways come to does: whoever is asked to choose names a choice. Asked what was left of three machines after five numbered rules, EIC's program
+        came to the right counts twice, and both were thrown out because they were none of the five rules."""
+        options = T.choices(r["text"])
+        found = [f["body"]["bare"] for f in trail if f["status"] == "found" and (f["body"] or {}).get("bare")] if options else ()
+        return options if len(found) < 2 or any(T.offered(bare, options) for bare in found) else {}
+
     def lines(self, r, trail):
         """What speaks for which result: one line of evidence for every way that came to one by itself."""
-        meaning, need, options, out = r["meaning"] or {}, r["need"] or {}, T.choices(r["text"]), []
+        meaning, need, options, out = r["meaning"] or {}, r["need"] or {}, self.choices(r, trail), []
         shown = (need.get("shown") or {}).get("examples") or []
         wrong = [f["answer"] for f in trail if f["way"] == "examples" and f["status"] == "failed"]
         for f in trail:
@@ -441,7 +451,7 @@ class Thinking:
 
     def settling(self, r, meaning, need, trail, mine, doing, model):
         """Order one more test for as long as no result is certain enough, then say the result."""
-        rid, rivals, turn = r["id"], weigh(self.lines(r, trail), T.choices(r["text"])), need.get("turn", 0)
+        rid, rivals, turn = r["id"], weigh(self.lines(r, trail), self.choices(r, trail)), need.get("turn", 0)
         for c in rivals:
             c["sure"] = self.experience.steady(c["sure"])
         best, harm = rivals[0] if rivals else None, meaning.get("harm")
@@ -609,7 +619,7 @@ class Thinking:
             yield second, "guesswork" if self.recalled(trail) else "reasoned"         # a memory that does not hold something does not hold it the second time either
         lines = self.lines(r, trail)
         if lines and programs and tried["prove"] < 1 + turn and not unseen:
-            results = [c["result"] for c in weigh(lines, T.choices(r["text"]))][:4]
+            results = [c["result"] for c in weigh(lines, self.choices(r, trail))][:4]
             yield self.work("prove", r, lambda stop: T.prove(model, r, results, stop), lambda out: self.proved(rid, results, out), stage=work), "tested"
         if "thought" not in [f["body"].get("ground") for f in trail if f["body"]] and not first and (found or not unseen):
             yield self.work("think", r, lambda stop: T.opinion(model, r, found, self.lessons(r), True, stop), lambda out: self.thought(rid, out, "thought", bool(found)), stage=work, gone=("opinion", "at length", None)), "guesswork" if self.recalled(trail) else "thought"
@@ -638,7 +648,7 @@ class Thinking:
 
     def next_test(self, r, meaning, need, trail, mine, model):
         """The test that is expected to change the decision most for each second it takes. None if no test is worth the time."""
-        lines, options, best, most = self.lines(r, trail), T.choices(r["text"]), None, self.price(need, meaning.get("harm"))
+        lines, options, best, most = self.lines(r, trail), self.choices(r, trail), None, self.price(need, meaning.get("harm"))
         left, vain, first = self.left(r, need), self.vain(trail), any(w.stage == "first" for w in mine)
         held = self.computable(need, trail, options) or T.brings(r["text"])          # the request itself holds what is needed
         late = {w.action for w in mine if not w.over and self.overdue(w)}            # what does not come back is not ordered a second time beside itself
@@ -653,7 +663,7 @@ class Thinking:
 
     def saying(self, r, meaning, need, trail, doing, rivals, model):
         """Put the settled result into the words the person asked for, and hand it over."""
-        rid, options, best = r["id"], T.choices(r["text"]), rivals[0] if rivals else None
+        rid, options, best = r["id"], self.choices(r, trail), rivals[0] if rivals else None
         if doing & {"compose", "measure", "mend"} or need.get("measurable") and "tests" not in (r["success"] or {}):
             return
         tests = (r["success"] or {}).get("tests")
@@ -1067,14 +1077,14 @@ class Thinking:
             request, best = self.mind._request(rid), rivals[0] if rivals else None
             if request["status"] != "open":
                 return False
-            options = T.choices(request["text"])
+            options = self.choices(request, self.trail(rid))
             draft = next((f for f in reversed(self.trail(rid)) if best and f["way"] == "draft" and f["status"] == "found" and f["body"].get("bare") and T.alike(f["body"]["bare"], best["result"], options) and T.stated(best["result"], f["answer"], options)), None)
             if said := self.withheld(self.trail(rid), best):
                 draft, rivals = said, []            # it has said that it does not know. That says more than that the time ran out
             if draft is None:
                 hunch = best and all(line["ground"] in HUNCHES for line in best["lines"])          # nobody takes a hunch for a finding because it came without a word about that
                 text = f"I could not finish working this out in the time there was. My first thought, which nothing confirms:\n{best['result']}" if hunch else best["result"] if best else "I could not work this out in the time there was."
-                draft = self.state.get("finding", self.note(rid, "draft", None, answer=text, body={"bare": best["result"] if best else "", "ground": "knowledge", "from": [], "settled": True, "repeats": True}))
+                draft = self.state.get("finding", self.note(rid, "draft", None, answer=text, body={"bare": best["result"] if best else "", "ground": "knowledge", "from": [], "settled": True, "repeats": True, **({"unconfirmed": True} if hunch else {})}))
         return self.deliver(rid, draft, rivals, [])
 
     def thought(self, rid, out, ground, saw=False):
@@ -1214,25 +1224,48 @@ class Thinking:
                      "lines": [{"ground": line["ground"], "result": line["result"], "for": i == 0, **({"holds": holds(line)} if line["ground"] == "tested" else {}), **({"tool": t} if (t := next((f["body"].get("tool") for f in trail if f["id"] == line["id"]), None)) else {})} for i, c in enumerate(rivals) for line in c["lines"]],
                      "checked": checked, "lessons": need.get("lessons") or [], "searched": sorted({q for f in trail if f["way"] == "look up" for q in f["body"].get("searched", ())}), "doubts": left}
             notes = ["What I could not settle: " + " ".join(left)] if left else []
+            doubt = ("The ways I tried do not agree well enough for me to be sure of this." if len(rivals) > 1 else "Nothing that I tried confirms this. Take it as my best guess.") if best and best["sure"] < (SURE if len(rivals) > 1 else FAIR) else ""
+            marked = bool(doubt) and sure < FAIR and not draft["body"].get("unconfirmed")
+            # A preliminary result carries that word on the report itself, and not on a slip beside it: whoever passes the report on passes the word on with it. Asked who had been fined for walking off a court, EIC found nothing in its books
+            # and got three different replies out of its own memory. The first went out word for word as a statement, at a stated certainty of 8 in 100, with the doubt on a note that nobody who was sent the answer would have seen.
+            # Only below one chance in two by its own account, where an answer is likelier wrong than right. What it said itself when the time ran out, that nothing confirms its first thought, is not said twice.
             if meaning.get("harm") and "source" not in grounds:
                 notes.append("I found no source that confirms this. Where someone could come to harm, check it before you act on it.")
-            elif best and best["sure"] < (SURE if len(rivals) > 1 else FAIR):
-                notes.append("The ways I tried do not agree well enough for me to be sure of this." if len(rivals) > 1 else "Nothing that I tried confirms this. Take it as my best guess.")
+            elif doubt and not marked:
+                notes.append(doubt)
             if before := (request["basis"] or {}).get("before"):       # it had been in doubt, and the person has seen the earlier answer
                 same = best and T.alike(best["result"], before["basis"].get("result"), T.choices(request["text"])) or draft["answer"].strip() == before["answer"].strip()
                 notes.insert(0, f"I have worked this out again, because {before['why']}. " + ("It stays as it was." if same else f"This takes the place of what I had said before: {T.brief(before['answer'], 160)}"))
-            self.mind.answer(request, draft["answer"], basis, round(sure, 3), None, " ".join(notes) or None)
+            self.mind.answer(request, f"{doubt}\n\n{draft['answer']}" if marked else draft["answer"], basis, round(sure, 3), None, " ".join(notes) or None)
         return True
 
-    def refuted(self, rid, given, result, remark=None):
-        """The person says an answer was wrong. Whatever led to it no longer counts, and other ways are looked for."""
-        request, wrong = self.mind._request(rid), result or given
+    def refuted(self, rid, given, result, remark=None, was=None):
+        """The person says an answer was wrong. Whatever led to it no longer counts, and other ways are looked for.
+        was: the answer as it stood, with what it rested on. It is kept for as long as the request has no other answer, so that the person can take their word back."""
+        request, wrong, gone = self.mind._request(rid), result or given, []
         for f in self.trail(rid):
             if f["answer"] == given or f["body"].get("bare") and T.alike(f["body"]["bare"], wrong, T.choices(request["text"])):
+                gone.append((f["id"], f["status"]))
                 self.state.set("finding", f["id"], status="refuted")
         need = request["need"] or {}
+        if was:
+            self.state.amend("request", rid, "basis", **{"called wrong": {**was, "findings": gone, "need": {k: need.get(k) for k in ("again", "within", "not", "remarks")}, "change": request["change"]}})
         self.state.amend("request", rid, "need", again=True, within=None, **{"not": [*(need.get("not") or ()), wrong][-5:]}, **({"remarks": [*(need.get("remarks") or ()), remark][-5:]} if remark else {}))
         self.state.set("request", rid, change={"missing": "The answer was wrong. What led to it, and what is right, has to be found out."})
+
+    def unrefuted(self, request):
+        """A person speaks again about an answer that they had called wrong, before there was another: it was right after all, or this would have been right. Their word is about that answer,
+        so it lies before them again as it stood, with what they said of it. From there a corrected verdict replaces the first, as it does for any other answer.
+
+        A laboratory that has phoned a critical value from a mislabelled specimen phones again, and the first value is struck from the chart with the reason. A key said that a conclusion followed which did not.
+        EIC's right answer was called wrong and the request was open again. The word that it had been right after all was refused: there was no answer left that it could have been about."""
+        was = request["basis"]["called wrong"]
+        for fid, status in was["findings"]:
+            self.state.set("finding", fid, status=status)
+        self.state.amend("request", request["id"], "need", **was["need"])
+        self.state.set("request", request["id"], status="refuted", answer=was["answer"], confidence=was["sure"], basis=was["basis"], note=was["note"], outcome=was["outcome"], change=was["change"])
+        for w in list(self.mind.running.values()):
+            w.over |= w.subject == request["id"]
 
     def story(self, rid):
         """The steps taken so far, for whoever wants to follow them."""

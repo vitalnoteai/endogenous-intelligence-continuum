@@ -296,6 +296,20 @@ class Answering(Talk):
         self.assertEqual(view["answer"], "It is Monday.")
         self.assertNotIn("program", view["basis"]["ground"])
 
+    def test_a_list_that_the_question_is_asked_about_is_not_what_to_choose_from(self):
+        self.speak(understand=meant(steps=[{"how": "reason", "what": "whether it follows"}]), answer="It does not follow.\nRESULT: No", opinion="RESULT: No", program="```python\nanswer = 'N' + 'o'\n```")
+        view = self.ask("Consider these statements:\n1. All herons are birds\n2. Some birds are not waders\n\nDoes it follow that some herons are not waders?\n(Answer Yes or No)")
+        self.assertEqual((view["status"], view["answer"], view["basis"]["result"]), ("delivered", "No", "No"))          # two statements and a question after them: nobody chooses between the statements
+        self.assertGreater(view["confidence"], 0.5)
+        self.assertEqual(T.offers("Which drug thins the blood?\nA. Aspirin\nB. Heparin\nAnswer with the letter."), {"a": "Aspirin", "b": "Heparin"})          # choices, and one closing line on how to answer
+        self.assertEqual(T.offers("My findings:\n1. Fever\n2. Rash\nWhat could it be?"), {})
+
+    def test_a_list_that_no_result_is_among_was_never_the_choices(self):
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the bags used"}]), answer="They used 50 bags.\nRESULT: 50", opinion="RESULT: 50", program="```python\nanswer = 12 + 30 + 8\n```")
+        view = self.ask("How many bags did the three wards use together?\n1. 12 bags\n2. 30 bags\n3. 8 bags")
+        self.assertEqual((view["status"], view["answer"], view["basis"]["result"]), ("delivered", "They used 50 bags.", "50"))          # the request ends with its list, and still it is what to add up
+        self.assertIn("program", view["basis"]["ground"])
+
     def test_a_thought_that_comes_out_as_a_program_is_run(self):
         self.speak(answer=lambda told: "It is 42.\nRESULT: 42" if "settled" in told else "I do not know.\nRESULT: unknown", opinion="<function-call>\ndef solve():\n    return 6 * 7\nprint(solve())\n</function-call>")
         view = self.ask("What is six times seven?")
@@ -512,7 +526,23 @@ class Combining(Talk):
         self.assertEqual((view["status"], view["basis"]["result"]), ("delivered", "Romans"))
         self.assertLess(view["confidence"], 0.4)
         self.assertNotIn("reasoned", view["basis"]["ground"])
-        self.assertEqual(view["note"], "Nothing that I tried confirms this. Take it as my best guess.")
+        self.assertEqual((view["answer"], view["note"]), ("Nothing that I tried confirms this. Take it as my best guess.\n\nIt was the Romans.", None))         # the word "guess" stands on the answer itself, and no longer on a note beside it
+
+    def test_a_guess_is_called_a_guess_in_the_answer_itself(self):
+        """Asked who had been fined for walking off a court, EIC found nothing in its books and got three different replies out of its own memory. The first went out word for word as a statement, with the doubt on a note beside it.
+        A preliminary result carries that word on the report itself: whoever passes the report on passes the word on with it."""
+        self.library(("Tennis", "Tennis is played with a racket."))
+        nothing = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "player fined walking off court"}], guess="Raonic", odds={"guess": 0.2}), read=nothing, answer=held("It was Raonic.\n\nAnswer: Raonic", "Raonic", 0.2),
+                   opinion=[held("It was Lopez.\nRESULT: Lopez", "Lopez", 0.3), held("It was Raonic.\nRESULT: Raonic", "Raonic", 0.3)], again={"missing": "A report that names the player.", "kind": "knowledge", "steps": [{"how": "look up", "what": "player fined court"}]})
+        view = self.ask("Which player was fined for walking off the court?", within=300)
+        self.assertEqual((view["answer"], view["note"], view["confidence"] < 0.5), ("The ways I tried do not agree well enough for me to be sure of this.\n\nIt was Raonic.\n\nAnswer: Raonic", None, True))
+        self.assertEqual((view["basis"]["result"], {line["result"] for line in view["basis"]["lines"]}, "source" in view["basis"]["ground"]), ("Raonic", {"Lopez", "Raonic"}, False))         # as it was: no book held it, and its own replies differ
+        self.library(("Mint", "The mint of the colony stood in Perth."))
+        self.speak(understand=meant(steps=[{"how": "look up", "what": "mint of the colony"}], guess="Sydney", odds={"guess": 0.9}), answer=lambda told: "It stood in Perth.\n\nAnswer: Perth" if "settled: Perth" in told else held("It stood in Sydney.\n\nAnswer: Sydney", "Sydney", 0.9),
+                   read={"found": True, "finding": "The mint of the colony stood in Perth.", "source": 1, "answer": "Perth", "search": ""}, opinion=held("It stood in Sydney.\nRESULT: Sydney", "Sydney", 0.9))
+        half = self.ask("In which city did the mint of the colony stand?", within=300)
+        self.assertEqual((half["answer"], half["note"], half["confidence"] >= 0.5), ("It stood in Sydney.\n\nAnswer: Sydney", "The ways I tried do not agree well enough for me to be sure of this.", True))          # likelier right than wrong by its own account: the doubt stays on the note, and the answer as it was written
 
     def test_what_was_worked_out_is_not_looked_up_for_a_word_it_was_unsure_of(self):
         long = "First I add the two, which makes 41. " + "Then I look at it from the other side to be on the safe side. " * 6 + "\nRESULT: 41"
@@ -1045,6 +1075,26 @@ class Gaps(Talk):
 
 
 class Experience(Talk):
+    def test_a_verdict_that_opened_a_request_again_can_be_taken_back_too(self):
+        """A key said that a conclusion followed which did not. EIC's right answer was called wrong, with no word on what would be right, and the correction that it had been right after all was refused."""
+        self.speak(answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon")
+        held = lambda: {name: dict(self.mind.state.memo(name) or {}) for name in ("grounds", "patterns")} | {"set point": self.mind.state.memo("set point") or 0.0}
+        asked = self.ask("What is the capital of country 7?")
+        request, before = self.mind._request(asked["id"]), held()
+        self.mind.report(asked["id"], False)                # "That is wrong", and nothing about what would be right: the request is open again
+        again = self.mind._request(asked["id"])
+        self.assertEqual((again["status"], again["answer"], [f["status"] for f in self.mind.thinking.trail(asked["id"]) if f["way"] == "draft"][:1]), ("open", None, ["refuted"]))
+        view = self.mind.report(asked["id"], True)          # "I was wrong about that: your answer was right."
+        self.assertEqual((view["status"], view["answer"], view["confidence"]), ("confirmed", asked["answer"], asked["confidence"]))
+        after, lines = held(), request["basis"]["lines"]
+        self.assertTrue(lines)
+        for ground in {line["ground"] for line in lines}:   # each way has one outcome more, which is a right one: not a wrong one and a right one
+            right, n = before["grounds"].get(ground, (0, 0))
+            self.assertEqual(tuple(after["grounds"][ground]), (right + 1, n + 1), ground)
+        self.assertEqual(self.mind.state.find("insight", "request=? AND status!='withdrawn'", (asked["id"],)), [])           # and nothing is left to think over about a mistake that was none
+        now = self.mind._request(asked["id"])
+        self.assertEqual(((now["need"] or {}).get("not"), [f["status"] for f in self.mind.thinking.trail(asked["id"]) if f["status"] == "refuted"]), (None, []))
+
     def test_outcomes_move_what_each_way_is_trusted_with(self):
         self.speak(answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon")
         before = self.mind.thinking.learned("knowledge", "general")
@@ -1200,7 +1250,7 @@ class Correction(Talk):
             return said
         self.speak(understand=meant(guess="Perth", odds={"guess": 0.3}), answer=answer, opinion=lambda told, stop: stop.wait(30) and "")
         view = self.ask("Where was the first of these built?", wait=thinking.LATE + 6, within=thinking.LATE + 6)
-        self.assertEqual((view["status"], view["answer"], view["basis"]["result"]), ("delivered", f"It was not built in the south, and in the north there are only{T.UP} Nome", "Nome"))
+        self.assertEqual((view["status"], view["answer"], view["basis"]["result"]), ("delivered", f"Nothing that I tried confirms this. Take it as my best guess.\n\nIt was not built in the south, and in the north there are only{T.UP} Nome", "Nome"))          # half a thought is likelier wrong than right, and the answer says so first
         self.assertIn("not finished thinking about", view["basis"]["method"])
 
     def test_whoever_checks_hears_where_the_quoted_words_stand(self):
@@ -1750,8 +1800,8 @@ class Honesty(Talk):
     def test_ways_that_disagree_make_it_less_sure_and_it_says_so(self):
         self.speak(answer="Paris\nRESULT: Paris", opinion=["RESULT: Lyon", "RESULT: Marseille"])
         view = self.ask("What is the largest port?")
-        self.assertLess(view["confidence"], SURE)
-        self.assertIn("do not agree", view["note"])
+        self.assertLess(view["confidence"], 0.5)
+        self.assertEqual((view["answer"].split("\n")[0], view["note"]), ("The ways I tried do not agree well enough for me to be sure of this.", None))          # three ways and three results: it says so in the answer itself
 
     def test_it_says_when_nothing_confirms_what_could_hurt_someone(self):
         self.speak(understand=meant(harm=True), answer="0.5 mg\nRESULT: 0.5 mg", opinion="RESULT: 0.5 mg")

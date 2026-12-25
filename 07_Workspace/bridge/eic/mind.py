@@ -226,6 +226,9 @@ class Mind:
             if request["status"] == "open" and (request["basis"] or {}).get("before"):
                 self.thinking.experience.restore(request)
                 request = self._request(rid)
+            if request["answer"] is None and request["status"] in ("open", "stopped") and (request["basis"] or {}).get("called wrong") and (correct or answer is not None):
+                self.thinking.unrefuted(request)            # they speak again about the answer that they had called wrong, so it lies before them as it stood
+                request = self._request(rid)
             late = request["answer"] is None                # nobody answered in time, and now the person says what would have been right
             if late and (correct or answer is None or request["status"] not in ("open", "waiting", "stopped")):
                 raise ValueError("Report an outcome for a delivered answer, or tell the right answer.")
@@ -260,7 +263,7 @@ class Mind:
             if not correct and answer is None:              # the request is still without its answer
                 self.state.set("request", rid, status="open", deadline=time() + 20, answer=None, outcome=None, confidence=None, note=None,
                                basis={k: basis[k] for k in ("skills tried", "skill faults") if k in basis})
-                self.thinking.refuted(rid, given, basis.get("result"), remark)
+                self.thinking.refuted(rid, given, basis.get("result"), remark, was={"answer": given, "sure": request["confidence"], "basis": basis, "note": request["note"], "outcome": outcome})
         self.learn_trust()
         self.awaken()
         return self.view(rid)
