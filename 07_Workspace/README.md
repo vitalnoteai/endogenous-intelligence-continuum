@@ -8,7 +8,7 @@ All of it runs on your own computer, including the language model with which it 
 
 ## Start
 
-You need Python 3.13, about 12 GB of free memory, 10 GB of disk space, and [llama.cpp](https://github.com/ggml-org/llama.cpp), which runs the language model:
+You need Python 3.13, about 18 GB of free memory (the language model takes 11, and each search up to 3 more), 10 GB of disk space, and [llama.cpp](https://github.com/ggml-org/llama.cpp), which runs the language model:
 
 | System | How to install llama.cpp |
 | --- | --- |

@@ -4,7 +4,11 @@ This is the state of EIC on 26 December 2026, for whoever goes on with it. Build
 
 The current system is on the branch `claude/epic-albattani-755cdk`, in `07_Workspace`. `main` still holds the older system that this branch replaces.
 
-**Where it stands:** on 90 new questions EIC got 69 right, and the small language model inside it got 62 alone, a gap that chance can explain (p = 0.059). Its core, learning that changes what it does next, does not work. It is not superintelligent, and it is not for decisions about patients.
+```bash
+git clone --branch claude/epic-albattani-755cdk https://github.com/vitalnoteai/endogenous-intelligence-continuum
+```
+
+**Where it stands:** on 90 new questions EIC got 69 right, and the small language model inside it got 62 alone, a gap that chance can explain (p = 0.059). Its core is learning that makes the next piece of work better. That has been seen on one research task and on a few pairs of questions the builder made, and not on the practice questions. EIC is not superintelligent, and it is not for decisions about patients.
 
 ## Read in this order
 
@@ -26,37 +30,40 @@ Four rules hold throughout. No answers, reasoning sequences or strategies are wr
 | Place | What it is |
 | --- | --- |
 | [bridge/eic](../bridge/eic) | EIC itself, 48 files. `pathway.py` is the entry, `mind.py` the controller, `state.py` the shared memory, `thinking.py` how a request is worked on, `experience.py` learning, `worlds.py` unknown worlds, `place.py` work in a machine |
-| [tests](../tests) | The builder's own tests |
+| [tests](../tests) | The builder's own tests. [run_tests.py](run_tests.py) runs them |
 | [evaluation](../evaluation) | Drawing outside questions, asking them, scoring them, comparing with the model alone |
 | [unfinished](unfinished) | Two pieces of code that are written and not yet proven, as patches |
 | [records](records) | What EIC did with its 303 practice requests, without the words of any question, and a program that works the audit's figures out from it |
 | [machine_jobs](machine_jobs) | Four small jobs in a machine with tests, for the kinds of work EIC was never tried on |
+| [learning_trial](learning_trial) | The outside test chosen to prove that EIC learns, with its rules. It was never run |
 
 ## Start it
 
 [README.md](../README.md) has the steps. The measurements were made like this:
 
-- **Machine:** Linux, four processor cores, 13.4 GB of memory, no graphics card, Python 3.13.
+- **Machine:** Linux, four processor cores, 16.9 GB of memory of which 14.3 could be used, no graphics card, Python 3.13.
 - **Language model:** `MiniCPM5-15B-A2.5B-Q4_K_M.gguf`, 9.1 GB, from [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF).
 - **What runs it:** `llama-server` of llama.cpp 1.2.0, compiled on that machine. Older versions do not know this model. The command: `llama-server -m <model> --port 8820 -t 3 -c 32768 -np 2 --jinja --cache-ram 2500 -b 2048 --spec-type ngram-map-k --spec-ngram-map-k-size-n 12 --spec-ngram-map-k-size-m 24`
-- **EIC:** `EIC_MODEL_URL` pointed at that server, `EIC_WORKERS=2`, `EIC_SEED=none`, `OPENBLAS_NUM_THREADS=1`, and `EIC_LIBRARY` at a folder with four books, 42 GB, named in the README.
+- **EIC:** `EIC_MODEL_URL=http://127.0.0.1:8820/v1 EIC_SEED=none EIC_WORKERS=2 OPENBLAS_NUM_THREADS=1 EIC_LIBRARY=<folder> EIC_STATE_DIR=<folder> python -B -m bridge.server`. It listens on port 8714. `EIC_SEED=none` leaves out the experience that is built into EIC. The library is four books, 44 GB, named in the README. Copy the memory folder before you measure anything.
 - **A setting not to copy:** most runs had `EIC_STUDY_SECONDS=0`, which switches EIC's own study off. That is one of the faults.
 
-On a machine with less than about 16 GB the language model and EIC's searches can fill the memory together. That crash is not mended (fault 11).
+The language model takes about 11 GB, and each search may take up to 3 GB more. With two workers that is about 17 GB beside EIC itself. With less, they can fill the memory together, and the language model is killed. That is not mended (fault 11).
 
 ## Test it
 
 In `07_Workspace`, without a language model:
 
 ```bash
-EIC_MODEL_URL=none EIC_SEED=none OPENBLAS_NUM_THREADS=1 python -B -W ignore -m unittest discover -s tests -p "test_eic_*.py"
+python handoff/run_tests.py 3
 ```
 
-The builder's set was these files and `test_index.py`, `test_baseline.py` and `test_ordinary.py`: 681 tests, 0 failed, on the code of `9f572b6`. They show that parts do what the builder meant. They do not show that EIC does what the owner asked for.
+That is 836 tests, each in a process of its own, three at a time. On the code of `9f572b6` all of them passed, 681 in one run and the other 155 in another. The older test files in `tests` were not run on this code. The tests show that parts do what the builder meant. They do not show that EIC does what the owner asked for.
 
 ## Measure it
 
 [evaluation/README.md](../evaluation/README.md) has the commands for ordinary questions, and `python evaluation/index.py --help` has those for the Artificial Analysis index. For learning, `evaluation/ordinary.py course`, `ask --tell` and `learnt` ask the same course with every outcome told and with none. Always give `--url http://127.0.0.1:8714`, because the programs assume another port than the one EIC starts on.
+
+Seeds 1, 7, 8, 10 to 25, 31, 41, 51, 61, 62, 71, 72 and 81 were used for drawing. A new seed brings some of the old questions back, so compare what you draw with `question` in [records/requests.csv](records/requests.csv). Of the 300 public questions of AA-Omniscience, the 60 that `index.py draw --sample 60 --seed 1` gives are practice material. The other 240 were never asked. Keep them for the end, like the 48 research tasks that [research_tasks.json](../evaluation/research_tasks.json) lists as final.
 
 All questions asked with `ordinary.py` so far came from the half marked `development`. The half marked `final` was drawn once, 110 questions, and never opened or asked. Leave it so until the code is finished, and put no more questions or answers into this repository.
 
@@ -65,11 +72,12 @@ All questions asked with `ordinary.py` so far came from the half marked `develop
 | What | Why | How to get it |
 | --- | --- | --- |
 | The language model, 9.1 GB | too big | the first start fetches it |
-| The library, 42 GB | too big | the README names the files, and `evaluation/make_library.py` makes the fourth |
+| The library, 44 GB | too big | the README names the files, and `evaluation/make_library.py` makes the fourth |
 | The practice questions and their answers | published, they would spoil the tests they come from. About thirty single ones are quoted all the same, some with the right answer, in REPORT.md, `test_eic_sources.py`, `test_eic_thinking.py` and `test_ordinary.py`. They are used up and must not be counted as new | `evaluation/ordinary.py draw` and `evaluation/index.py draw` |
-| EIC's memory of its 303 requests | it holds those questions and answers | [records](records) has everything but the words. EIC starts with an empty memory |
-| Raw outputs of single probes | too many, and full of those questions | their results stand in REPORT.md and ENGINEERING.md |
+| EIC's memory of its 303 requests | it holds those questions and answers | the owner has it as a file, `EIC_memory_2026-12-26.zip`. [records](records) has everything but the words |
+| Raw outputs of single probes, and the rule written before each | too many, and full of those questions | their results stand in REPORT.md and ENGINEERING.md |
 | The two Terminal-Bench tests | never attached | [terminal-bench](https://github.com/harbor-framework/terminal-bench) and [terminal-bench-science](https://github.com/harbor-framework/terminal-bench-science) |
+| The 60 research tasks | big, and public | [ASI-Bench-seed31415](https://huggingface.co/datasets/Apexintelligence-AI/ASI-Bench-seed31415), revision `0fa1421` |
 | The two public GDP.pdf tasks | for evaluation only | [surgeai/GDP.pdf-v1.1](https://huggingface.co/datasets/surgeai/GDP.pdf-v1.1), revision `48e4890` |
 
 ## What only the owner can give

@@ -6,7 +6,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 read = lambda name: list(csv.DictReader(open(HERE / name, newline="")))
 requests, steps, findings, lessons, tools = map(read, ("requests.csv", "steps.csv", "findings.csv", "lessons.csv", "tools.csv"))
-NEVER = "apply rule, use tool, try tool, use skill, recheck, tune, compress, tell apart, rest".split(", ")
+NEVER = ("apply rule, use tool, try tool, use skill, recheck, tune, compress, tell apart, standing orders, explore world, "
+         "set a target, calibrate, compare, decide, join, take apart, write part, report").split(", ")
 
 seen, first = set(), []
 for r in requests:
