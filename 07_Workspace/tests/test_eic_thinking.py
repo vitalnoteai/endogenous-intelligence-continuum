@@ -27,7 +27,7 @@ from bridge.eic.state import unfinished
 from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE, "page": T.ON_PAGE, "unsure": T.UNSURE, "order": T.WANTS, "limits": T.LIMITS, "counted": T.COUNTED, "derive": T.DERIVE,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "prove": T.PROVE, "examples": T.EXAMPLES, "aloud": T.ALOUD, "note": T.NOTE, "page": T.ON_PAGE, "unsure": T.UNSURE, "order": T.WANTS, "lacking": T.LACKING, "limits": T.LIMITS, "counted": T.COUNTED, "derive": T.DERIVE,
          "act": H.ACT, "handover": H.HANDOVER, "verdict": H.VERDICT, "stitch": T.STITCH[:42], "rule": experience.RULE, "reflect": experience.REFLECT, "values": experience.VALUES[:62], "apart": experience.APART[:62], "explain": experience.EXPLAIN[:62]}
 SAME = {}               # parts that are one and the same person: {name in PARTS: whose reply it is}
 FINE = {"points": [], "faults": [], "missing": "", "answered": True}
@@ -1742,11 +1742,58 @@ class Correction(Talk):
         view = self.ask(long + " ")
         self.assertNotEqual((view["basis"] or {}).get("standing"), "told")
 
+    def test_what_a_person_says_was_left_out_is_added_and_the_answer_stays(self):
+        """A note that left a problem open gets an addendum, and nobody writes the note again. Told that its report on a quarter lacked the comparison of one unit with the house, EIC had marked
+        the whole report wrong and written it anew from the same pages, with the same gap."""
+        rates = ["Heading of the table below: Table 2. Spring quarter, all wards / Rates per 1,000 bed days", "Columns of the table below: [A] All Wards; [B] North Wing; [C] South Wing; [D] Kessel Unit",
+                 "Falls reported: [A] 3.10 [B] 2.40 [C] 4.75 [D] 3.90", "Pressure injuries: [A] 1.20 [B] 0.80 [C] 1.95 [D] 1.10", "Medication errors: [A] 2.05 [B] 1.60 [C] 2.90 [D] 2.20"]
+        staff = ["Heading of the table below: Table 4. Spring quarter, staffing / (in units)", "Columns of the table below: [A] All Wards; [B] North Wing; [C] South Wing; [D] Kessel Unit",
+                 "Beds in use: [A] 412 [B] 96 [C] 120 [D] 58", "Nurses on duty: [A] 388 [B] 90 [C] 101 [D] 52", "Porters on duty: [A] 40 [B] 9 [C] 12 [D] 6"]
+        report = "\n".join(["Ward report for the spring quarter", "The wards admitted more patients than in winter.", *staff, "Figures as reported by the wards.", *rates]).encode()
+        first = "In the spring quarter 412 beds were in use in all wards. The rates for the Kessel Unit are not in what lies before me."
+        missed, nothing = "The comparison of the Kessel Unit with all wards on falls and pressure injuries is missing.", {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        lines = ["Falls reported per 1,000 bed days: Kessel Unit 3.90 against 3.10 in all wards (Table 2), 0.80 higher.", "Pressure injuries: Kessel Unit 1.10 against 1.20 in all wards (Table 2).", "Readmissions: 7.77 in the Kessel Unit."]
+        asked = "Write a short report on the spring quarter for the matron from this ward report: how many beds were in use, and how the Kessel Unit compares with all wards on falls and pressure injuries."
+        for added, order, goes in (("\n".join(lines[:2]), {"names": ["Falls reported", "Pressure injuries"], "of": ["Kessel Unit", "All Wards"]}, "\n".join(lines[:2])),
+                                   ("\n".join(lines), {"names": ["Falls reported", "Pressure injuries"], "of": ["Kessel Unit", "All Wards"]}, "\n".join(lines[:2])),             # a figure that stands on no sheet is not charted: its line goes, the others stay
+                                   ("\n".join(lines[:2]), {"names": ["Readmissions within thirty days"], "of": ["Kessel Unit"]}, None)):            # nothing of that name stands in their document, so there is nothing to add, and other ways are looked for as before
+            self.project = uuid4().hex[:12]
+            del self.voice
+            self.speak(understand=meant(steps=[{"how": "reason", "what": "the quarter's figures"}], kind="text"), read=nothing, lacking=order, check=FINE,
+                       answer=lambda told: added if "The person says about it:" in told else "Written anew: 412 beds, and the Kessel Unit has more falls than the house." if missed in told else first)
+            view = self.ask(asked, files=[("wards.txt", report)], within=300)
+            self.assertEqual(view["answer"], first)
+            before = len(self.voice.heard)
+            self.mind.thinking.entry.pop(view["id"], None), self.mind.thinking.read.pop(view["id"], None)            # as after a restart: what the document says is read again
+            self.mind.report(view["id"], False, None, missed)
+            second = self.mind.follow(view["id"], 30)
+            heard = self.voice.heard[before:]
+            parts, ways = [part for part, _, _ in heard], [f["way"] for f in self.mind.thinking.trail(view["id"])]
+            if goes is None:
+                self.assertEqual((second["status"], second["answer"], parts.count("lacking"), parts.count("again"), ways.count("amend")), ("delivered", "Written anew: 412 beds, and the Kessel Unit has more falls than the house.", 1, 1, 1), ways)
+                self.assertEqual([f["status"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "amend"], ["nothing"])
+                continue
+            self.assertEqual((second["status"], second["answer"]), ("delivered", f"{first}\n\n{T.ADDED}\n\n{goes}"), ways)            # the answer as it stood, and under it what was missing
+            self.assertEqual((parts.count("lacking"), parts.count("again"), second["basis"]["ground"]), (1, 0, "document addendum"), parts)            # nobody looked for other ways, and what it rests on has its own name and so its own record
+            wrote = next(told for part, told, _ in heard if part == "answer")
+            self.assertTrue(all(x in wrote for x in (rates[0], rates[1], rates[2], rates[3], missed, first)) and "Medication errors" not in wrote and "[page 1 of wards.txt, part 1]" not in wrote, wrote)            # the rows that were ordered lie before the writer under their heading and columns: no row that nobody ordered, and no sheet that holds none
+            self.assertEqual([f["body"]["on"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "amend"], [["page 1 of wards.txt, part 2"]])
+            read = [told for part, told, _ in heard if part == "check"][-1]
+            self.assertTrue(rates[2] in read and missed in read and "known to be wrong" not in read and "Medication errors" not in read, read)            # whoever checks it has those rows and the person's words, and is not told that an answer beginning like this one is wrong
+            self.assertEqual({f["body"]["by"] for f in self.mind.thinking.trail(view["id"]) if f["way"] == "check" and f["status"] == "failed"}, {thinking.HELD} if added != goes else set())
+            self.assertNotIn("7.77", second["answer"])
+        for reply, kept in ((f"{lines[0]}\nPressure injuries: Kessel Unit 1.10 against", lines[0]), ("Falls reported: Kessel Unit 3.90. Pressure injuries: Kessel Unit 1.10 against", "Falls reported: Kessel Unit 3.90."), ("Pressure injuries: Kessel Unit 1.10 against", "")):
+            said = M.Said(reply)            # the writing ran into its length: what was begun last is left out, back to the end of a line or of a sentence
+            said.cut = True
+            self.speak(answer=said)
+            self.assertEqual(T.add(self.voice, {"text": asked}, first, missed, "wards.txt: 1 page.", Event()), kept)
+
     def test_a_remark_in_plain_words_reaches_the_next_try(self):
         self.speak(understand=meant(kind="text"), answer=lambda told: "Dear Anna, welcome.\nRESULT: none" if "You forgot her name" in told else "Welcome.\nRESULT: none")
         first = self.ask("Write a greeting for Anna.")
         self.mind.report(first["id"], False, None, "You forgot her name.")
         self.assertEqual(self.mind.follow(first["id"], 20)["answer"], "Dear Anna, welcome.")
+        self.assertEqual(self.voice.count("lacking"), 0)            # nothing is ordered from a document where nobody sent one
 
     def test_a_lesson_is_drawn_and_used_the_next_time(self):
         self.speak(answer=lambda told: "31.8 kg\nRESULT: 31.8 kg" if "Look at the unit" in told else "70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect={"why": "It took pounds for kilograms.", "lesson": "Look at the unit before calculating with a weight."})

@@ -37,6 +37,7 @@ GROUNDS = {                         # how often a result is right that rests on 
     "sure thought": 0.5, "likely thought": 0.5, "vague thought": 0.2,
     "knowledge": 0.78, "reasoned": 0.75, "unfinished": 0.4, "thought": 0.75, "inferred": 0.5, "program": 0.78, "source": 0.85, "skill": 0.85, "tool": 0.9, "tool in training": 0.75, "tried out": 0.9,
     "document": 0.5,                # what the one head read out of a document that the person sent and that lay before it. Nothing has been counted for it yet: a first guess, and outcomes move it
+    "document addendum": 0.5,       # an answer that a person called incomplete, with what they missed added from rows that a program drew from their document. One case so far: a first guess, and outcomes move it
     "seen working": 0.6, "not seen working": 0.1,           # work in a task's own machine, after the check before handing over. Nothing has been counted for these yet: they are first guesses, and outcomes move them
     "rule": 0.7, "rule written": 0.85,        # what is behind the examples in a request: found by EIC's own search, which says each time how sure it is, or written as a program that gets every one of them right
     "by example": 0.85, "untried": 0.5, "misread": 0.15,       # what the language model makes of such a request: together with examples whose results it was not told and got right, without having been tried on any, and where it got one of them wrong
@@ -48,7 +49,7 @@ PLAIN = 0.35                        # how much of its doubt stays when the searc
 KNOWN = ((0.75, "knowledge"), (0.5, "doubtful knowledge"), (0.0, "guesswork"))       # the model's own answer, by how firmly it held the words of the result where they first stand
 THOUGHTS = ((0.8, "sure thought"), (0.5, "likely thought"), (0.0, "vague thought"))       # a first thought, by how firmly the model held it
 HUNCHES = tuple(name for _, name in THOUGHTS)
-NAMED = {"by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "inferred": "what EIC concluded from reference works that do not say it in so many words", "document": "what you sent, as EIC read it", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
+NAMED = {"by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "inferred": "what EIC concluded from reference works that do not say it in so many words", "document": "what you sent, as EIC read it", "document addendum": "what you sent, read again for what you said was missing", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
          "skill": "one of EIC's skills", "tool": "a tool EIC made and tested earlier", "tool in training": "a tool EIC has made and is still trying out", "tried out": "running the code against tests", "tested": "a test of the result against what you asked for",
          "read back": "a second reading of those pages by a step that had not seen the first", "own pages": "the pages you sent", "worked out": "EIC's own working out from what your request itself states", "seen working": "a check by commands in the task's own machine", "not seen working": "work in the task's own machine that no check has shown to be done"}
 HEAD = {"by example", "untried", "misread", "knowledge", "doubtful knowledge", "guesswork", "reasoned", "unfinished", "thought", "inferred", "document", "sure thought", "likely thought", "vague thought"}     # ways that share one source, the language model's memory, and so its mistakes
@@ -73,11 +74,13 @@ PRICE = 0.0012                      # how much more an answer has to be worth fo
 SAME = 0.75                         # how likely a second answer of the same head repeats the first one where that is wrong: 8 times of 11, where the model had held its words firmly
 DOUBT = 0.05                        # the share of wrong answers that a person puts up with: 95 of 100 have to be right. All of the time that they allow is worth that much to them
 LENGTH = {                          # word parts that could be written in the time that a step mostly takes, as measured in 96 practice requests. What that means in seconds depends on the machine, and experience takes over after a few times
-    "understand": 270, "compose": 270, "opinion": 400, "prove": 550, "think": 1800, "check": 200, "build": 600, "compute": 550, "look up": 380, "apply skill": 400, "use tool": 60, "mend": 200, "reconsider": 130,
+    "understand": 270, "compose": 270, "opinion": 400, "prove": 550, "think": 1800, "check": 200, "build": 600, "compute": 550, "look up": 380, "apply skill": 400, "use tool": 60, "mend": 200, "reconsider": 130, "amend": 1200,
     "read back": 120, "read order": 60, "read limits": 80, "work out": 500, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "hypothesize": 900, "follow examples": 300}
 PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
 COUNTED = "counting it against the limits of the request"            # and the count has its own
 PAGED = "holding each page it names against that page"            # the name under which the page scan is known among the checks: every instrument has its own record of false alarms
+HELD = "holding each figure of an addendum against the rows that were drawn for it"            # the read-back of an addendum, which has its own record of false alarms as well
+DRAWN = 2000                        # word parts of ordered rows that lie before whoever writes an addendum. With that many, ordering and writing one took 176 seconds on four cores
 ELSE = "\x00another result"          # stands for a result that nobody has come to yet
 APART = {"explore world"}           # steps that need no language model and run in a process of their own
 THINKS = {"compose", "opinion", "think", "reconsider"}          # steps in which the language model only thinks about the answer. For another one of these, no first answer has to wait. For the reading of its own request it does
@@ -180,6 +183,11 @@ def rests(ground, held):
 def listed(things):
     things = list(things)
     return things[0] if len(things) == 1 else f"{', '.join(things[:-1])} and {things[-1]}"
+
+
+def laid(chosen):
+    """Pieces of a document as they lie before a reader: each under the place where it stands."""
+    return "\n\n".join(f"[{where}]\n" + "\n".join(said) for _, where, said in chosen)
 
 
 class Thinking:
@@ -362,8 +370,8 @@ class Thinking:
                 yield self.leafing(r, meaning, model)
             return
         if need.get("again"):
-            if "reconsider" not in doing:
-                yield self.reconsidering(r, meaning, need, trail, model)
+            if not doing & {"reconsider", "amend"}:         # where the answer as it stood can be added to, that is tried once. Otherwise, and where it came to nothing, other ways are looked for
+                yield self.amending(r, need, model) if self.amendable(r, need, trail) else self.reconsidering(r, meaning, need, trail, model)
             return
         if need.get("measurable") and "limits" not in (r["success"] or {}) and "read limits" not in doing:          # the request sets rules for the form: what it says of the answer's length is read off it as numbers
             yield self.work("read limits", r, lambda stop: T.limits(model, r, stop), lambda out: self.limited(rid, out), worth=1.5)
@@ -849,6 +857,13 @@ class Thinking:
             return {"faults": [f"Page {n} is named for what stands on page {best}: {T.brief(line, 120)}" for line, n, best in off], "missing": "", "answered": True, "by": PAGED, "relabelled": Q.relabelled(draft["answer"], off)}
         if broken := T.over((r["success"] or {}).get("limits"), draft["answer"]):           # a limit is a number, and a program compares numbers: the reader passed two texts in three that were too long
             return {"faults": broken, "missing": "", "answered": True, "by": COUNTED}
+        if (desk := draft["body"].get("desk")) and T.ADDED in draft["answer"]:
+            first, added = draft["answer"].split(T.ADDED, 1)
+            if loose := Q.unfounded(added, desk["text"], first):            # a value is read back against the sheet before it goes into the chart: a line whose figure stands on no sheet is not charted
+                kept = "\n".join(line for line in added.split("\n") if not Q.unfounded(line, desk["text"], first)).strip()
+                return {"faults": [f"{f} stands neither in the rows that were drawn nor in the first answer, and does not follow from two figures beside it." for f in loose], "missing": "", "answered": True, "by": HELD,
+                        **({"relabelled": f"{first}{T.ADDED}\n\n{kept}"} if kept else {})}
+            r = {**r, "sent": {"about": desk["about"], "text": desk["text"]}}            # whoever reads an addendum has the rows before them that it was written from, and not the pages of the first answer
         return T.check(model, r, meaning, success, [*found, ("counting", T.measured(draft["answer"], success))], draft["answer"], stop)
 
     # ---- the steps themselves
@@ -938,7 +953,6 @@ class Thinking:
         entry, parts = self.entry[r["id"]], self.read[r["id"]]
         if "about" not in entry:
             count, room = getattr(model, "parts", None) or (lambda text: len(text) // 3 + 1), getattr(model, "desk", None)
-            laid = lambda chosen: "\n\n".join(f"[{where}]\n" + "\n".join(said) for _, where, said in chosen)
             whole, most, on = laid(parts), room() if room else M.HOLDS - M.ROOM, list(range(len(parts)))
             size = count(whole) if whole else 0
             if size > most:
@@ -1053,6 +1067,49 @@ class Thinking:
         told = [f"{f['way']}: {f['what'] or ''} -> {T.brief(f['body'].get('bare') or f['answer'] or f['body'].get('error') or 'nothing', 200)}{stands(f)}" for f in trail if f["way"] not in ("check", "measure", "mend", "understanding", "gap")][-7:]
         told += [f"fault found: {x}" for f in trail if f["way"] in ("check", "measure") for x in f["body"]["faults"]][-4:] + [f"The person says that this is wrong: {T.brief(str(x), 200)}" for x in need.get("not") or ()]
         return self.work("reconsider", r, lambda stop: T.reconsider(model, r, meaning, (r["success"] or {}).get("criteria") or [], told, self.ways(r), stop), lambda out: self.replanned(r["id"], out, need.get("turn", 0) + 1))
+
+    def amendable(self, r, need, trail):
+        """Is there an answer that something can be added to? The person sent a document and said what the answer lacked, the answer is kept as it stood, and nobody has tried an addendum since they spoke."""
+        said, was = (need.get("remarks") or [None])[-1], ((r["basis"] or {}).get("called wrong") or {}).get("answer")
+        return bool(said and was and self.documents(r)) and not any(f["way"] == "amend" and f["what"] == said for f in trail)
+
+    def amending(self, r, need, model):
+        """An addendum to an answer that a person says left something out. One call names what has to be looked up, a program draws those rows from the tables of their document,
+        and one writer adds what was missing. The answer as it stood stays.
+
+        A note covers the whole patient, and a problem that it left open is not answered by writing the note again. It gets a consult: a named question, the tests ordered by name,
+        the result sheets that hold them, and an addendum under the note. Told what its briefing of a report had left out, EIC marked the whole briefing wrong, wrote it anew
+        from the same pages in 396 seconds and left the same two gaps: 16 of 26 points before and after, by a reader who did not know whose text it was.
+        The addendum took 176 seconds and came to 19, with nothing lost. It did not supply everything: its second half broke off, and one figure was read off the neighbouring column."""
+        rid, said, was = r["id"], need["remarks"][-1], r["basis"]["called wrong"]["answer"]
+        came, count = "\n".join(Q.entered(c) for c in self.entry[rid]["came"]), getattr(model, "parts", None) or (lambda text: len(text) // 3 + 1)
+
+        def voice(stop):
+            names, groups = T.lacking(model, r, said, stop)
+            on, asked = [], f"{Q.sent(r['text'])[1]} {said}"
+            for name in self.documents(r):
+                on += Q.drawn(name, self.projects.pages(rid, name), names, groups, asked, DRAWN - sum(count(laid([m])) for m in on), count)
+            out = {"names": names, "of": groups, "on": [m[1] for m in on]}
+            if not on or stop.is_set():
+                return out
+            about = f"{came}\nLaid out for what the person says was missing: {Q.standing([m[1] for m in on])}."
+            return {**out, "about": about, "text": laid(on), "added": T.add(model, r, was, said, f"{about}\n\n{laid(on)}", stop)}
+        return self.work("amend", r, voice, lambda out: self.amended(rid, said, was, out))
+
+    def amended(self, rid, said, was, out):
+        """What was added stands under the answer as it was. From here on it is a draft like any other: a program reads its figures back, somebody who did not write it reads it, and it is handed over or it is not.
+        The answer as it stood is no longer among those known to be wrong, since the draft begins with it. What the person said stays, and whoever checks the draft holds it against that."""
+        with self.state.together():
+            if not self.going(rid):
+                return False
+            added = (out.get("added") or "").strip()
+            self.note(rid, "amend", said, status="found" if added else "nothing", body={k: out.get(k) for k in ("names", "of", "on")})
+            if added:
+                request = self.mind._request(rid)
+                need, gone = request["need"] or {}, ((request["basis"] or {}).get("called wrong") or {}).get("basis") or {}
+                self.note(rid, "draft", None, answer=f"{was}\n\n{T.ADDED}\n\n{added}", body={"bare": None, "ground": "document addendum", "from": [], "settled": False, "repeats": True, "desk": {"about": out["about"], "text": out["text"]}})
+                self.state.amend("request", rid, "need", again=False, **{"not": [x for x in need.get("not") or () if x != (gone.get("result") or was)]})
+        return bool(added)
 
     @staticmethod
     def skilled(model, r, name, what, stop):

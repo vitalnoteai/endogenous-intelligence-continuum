@@ -814,20 +814,189 @@ def entered(about):
     return f"{said}\nIt begins: {about['begins']}"
 
 
-def pages(name, texts, run=1100):
-    """A document that came with a request, as parts to read: [(its name, where the part stands, [what it says])]. A page is one part, and a page that goes on for long is read in runs of whole lines.
-    A run that begins within a table whose numbers stand under the letters of their columns begins with the names of those columns once more: a sheet that is cut in two gets its head copied onto the lower half."""
-    parts = []
+LINE, FIGURES = 120, 3              # the letters up to which a line can be a heading and no running text, and the numbers from which on a line is a row of figures and no heading
+NEEDED = 14                         # rows of one table that are laid first for whoever writes. A table that has no more than that is read as it stands
+
+
+def says(line):
+    """Whether a line can say what a page or a table is about: a short line of three words or more that is no line of a table and no row of figures."""
+    words = line.split()
+    return len(line) <= LINE and not B.ROW.search(line) and not line.startswith((B.HEAD, B.OVER)) and sum(1 for w in words if len(w) > 2) > 2 and sum(1 for w in words if B.CELL.match(w)) < FIGURES
+
+
+def sheets(lines):
+    """Where the tables stand on a page whose numbers were laid under the letters of their columns: [(the first line of one, the line of its columns, its last row, what says which table it is)], the first three as numbers of lines.
+    Which table it is says its heading, as whoever laid it out found it over its columns. A table whose heading does not say that in a line of three words is also named by how its page is headed:
+    a sheet of results that begins halfway down a page belongs to the patient whose name heads the page. Two tables of income, one for all banks and one for a group of them, had the same two words above them and the same columns."""
+    heads, out = [i for i, line in enumerate(lines) if line.startswith(B.HEAD)], []
+    for h, after in zip(heads, [*heads[1:], len(lines)]):
+        if (last := max((i for i in range(h + 1, after) if B.ROW.search(lines[i])), default=None)) is None:
+            continue
+        top = h - 1 if h and lines[h - 1].startswith(B.OVER) else h
+        above = lines[top][len(B.OVER):].split(" / ") if top < h else []
+        page = None if any(map(says, above)) else next(filter(says, lines[:top]), None)
+        out.append((top, h, last, [*([page] if page else []), *above]))
+    return out
+
+
+def tables(name, texts):
+    """The tables of a document whose numbers were laid under the letters of their columns, in its order: for each the page, which of the page's tables it is, what says which table it is,
+    the names of its columns, and what stands in it line by line: (the name of a row, its number), or (a heading within the table, None)."""
+    out = []
     for n, text in enumerate(texts, 1):
-        runs, now, head = [], [], None
-        for line in filter(None, (line.strip() for line in str(text).split("\n"))):
-            head = line if line.startswith(B.HEAD) else head
-            if now and sum(map(len, now)) + len(now) + len(line) > run:
-                runs, now = [*runs, now], [head] if head and head != line and B.ROW.search(line) else []
-            now.append(line)
+        lines = [line for line in (line.strip() for line in str(text).split("\n")) if line]
+        for k, (_, h, last, above) in enumerate(sheets(lines), 1):
+            body = []
+            for line in lines[h + 1:last + 1]:
+                at = B.ROW.search(line)
+                body.append((line[:at.start()], sum(1 for _, row in body if row) + 1) if at else (line, None))
+            out.append({"name": name, "page": n, "table": k, "above": above, "columns": [c.split("] ", 1)[-1] for c in lines[h][len(B.HEAD):].split("; ")], "body": body})
+    return out
+
+
+def apart(body, rows):
+    """The lines of a table in two: the rows that are needed, with each heading within the table once before the first of its rows, and all the other lines as they stood. Without a row among the others, nothing is left over."""
+    kept, rest, under, said, n = [], [], None, False, 0
+    for line in body:
+        if not B.ROW.search(line):
+            under, said = line, False
+            rest.append(line)
+        elif (n := n + 1) in rows:
+            kept, said = [*kept, *([under] if under and not said else []), line], True
+        else:
+            rest.append(line)
+    return kept, rest if any(B.ROW.search(line) for line in rest) else []
+
+
+def cut(name, texts, run=1100, first=None):
+    """A document that came with a request, as parts to read, and where each of its laid-out tables begins: ([(its name, where the part stands, [what it says])], {(page, which table of it): where}).
+    A page is one part, and a page that goes on for long is read in runs of whole lines. A run that begins within a table begins with the heading of that table and with the names of its columns once more:
+    a sheet that is cut in two gets its head copied onto the lower half, and every page of a result sheet names the patient and the panel. A piece that said only "[A] 0.12" under the names of eight regions
+    did not say whether that was the quarter or the half year, and both tables stood on the one page.
+
+    first: {(page, which table of it): the numbers of the rows that somebody needs}. Those rows then stand first in their table, as a part of their own under its heading and its columns,
+    and the rest of the table follows. A nurse who is asked how the kidneys are doing does not copy out the whole sheet of results: creatinine and urea go on the handover note, under the patient's name and the day."""
+    parts, begins = [], {}
+    for n, text in enumerate(texts, 1):
+        lines = [line for line in (line.strip() for line in str(text).split("\n")) if line]
+        found = sheets(lines)
+        tops, runs, now, head, at, i = {top: k for k, (top, _, _, _) in enumerate(found, 1)}, [], [], [], {}, 0
+
+        def add(block, lead=()):
+            nonlocal runs, now
+            if now and sum(map(len, now)) + len(now) + sum(map(len, block)) + len(block) - 1 > run:
+                runs, now = [*runs, now], list(lead)
+            now.extend(block)
+        while i < len(lines):
+            if k := tops.get(i, 0):
+                _, h, last, above = found[k - 1]
+                head = [*([B.OVER + " / ".join(above)] if above else []), lines[h]]
+                kept, rest = apart(lines[h + 1:last + 1], set((first or {}).get((n, k)) or ()))
+                if kept:
+                    if sum(map(len, now)) + len(now) > run // 10:               # what stands before it on the page stays a part of its own, unless it is a line or two
+                        runs, now = [*runs, now], []
+                    runs.append([*now, *head, *kept])
+                    at[k], now, i = len(runs), list(head) if rest else [], last + 1
+                    for line in rest:
+                        add([line], head)
+                else:
+                    add(head)                       # its heading and its columns are never parted
+                    i = h + 1
+                continue
+            inside = next((j for j, (_, h, last, _) in enumerate(found, 1) if h < i <= last), 0)
+            add([lines[i]], head if inside else ())
+            if inside:
+                at.setdefault(inside, len(runs) + 1)
+            i += 1
         runs += [now] if now else []
-        parts += [(name, f"page {n} of {name}" + (f", part {k}" if len(runs) > 1 else ""), ["\n".join(lines)]) for k, lines in enumerate(runs, 1)]
-    return parts
+        where = lambda k: f"page {n} of {name}" + (f", part {k}" if len(runs) > 1 else "")
+        parts += [(name, where(k), ["\n".join(said)]) for k, said in enumerate(runs, 1)]
+        begins.update({(n, k): where(at_) for k, at_ in at.items()})
+    return parts, begins
+
+
+def pages(name, texts, run=1100, first=None):
+    """A document that came with a request, as parts to read: [(its name, where the part stands, [what it says])]. How it is cut says cut()."""
+    return cut(name, texts, run, first)[0]
+
+
+def one(word):
+    """A word without its plural ending: wards is ward, ratios is ratio, and categories is category."""
+    if len(word) > 3 and word.endswith("ies") and word[-4] not in "ae":
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        return word[:-1]
+    return word
+
+
+def said(text):
+    """The words of a text, each without its plural ending."""
+    return {one(w) for w in tokens(text)}
+
+
+def goes_by(name, most=12):
+    """The words that a row, a column or a heading goes by: without small words, plural endings and bare numbers."""
+    return {one(w) for w in tokens(keys(name, most)) if not w.isdigit()}
+
+
+def ordered(found, names):
+    """The rows of a document's tables that go by one of the names somebody ordered: {(page, which table of it): the numbers of its rows}.
+    A row is meant if every word of its name stands in one of the names, or two of them do.
+
+    A test is ordered by its name, and the laboratory finds it on whatever sheet it is printed. Asked how one ward compares with the house, a writer had the sheet of bed counts before it
+    and wrote that the rates were not there. They stood on two other sheets, under row names that the request never used."""
+    wanted, rows = [said(n) for n in names], {}
+    for t in found:
+        hit = [n for name, n in t["body"] if n is not None and (words := goes_by(name)) and any(words <= w or len(words & w) >= 2 for w in wanted)]
+        if hit:
+            rows[(t["page"], t["table"])] = hit
+    return rows
+
+
+def drawn(name, texts, names, groups, asked, room, count):
+    """The rows of a document that go by the names somebody ordered, each table's under its heading and its columns, as many tables as have room: [(the document's name, where the piece stands, [what it says])].
+    names: the figures that were ordered. groups: whom they are to be shown for. asked: the request, and what the person said about its answer. room: how much may lie there, as count() counts it.
+    Tables with a column for somebody whom the request, the remark or the order names come first, then those whose headings share most words with these, then as they stand in the document.
+
+    A note covers the whole patient. A problem that it left open gets a consult: a named question, the tests for it ordered by name, and the few sheets that hold them, not the chart from its first page.
+    Told what its briefing had left out, EIC wrote the whole briefing anew from the same pages in 396 seconds and left the same gaps."""
+    found = tables(name, texts)
+    rows = ordered(found, names)
+    if not rows:
+        return []
+    parts, begins = cut(name, texts, first=rows)
+    at, by, told = {m[1]: m for m in parts}, {(t["page"], t["table"]): t for t in found}, said(" ".join([asked, *groups]))
+    named = lambda t: any(goes_by(c) and goes_by(c) <= told for c in t["columns"])
+    on, size = [], 0
+    for where in sorted(rows, key=lambda w: (not named(by[w]), -len(goes_by(" ".join(by[w]["above"]), 60) & told), w)):
+        if (m := at.get(begins.get(where))) and size + (more := count(f"[{m[1]}]\n" + "\n".join(m[2]))) <= room:
+            on, size = [*on, m], size + more
+    return on
+
+
+NUMBER = r"\d[\d,]*\.\d+|\d{1,3}(?:,\d{3})+"            # a figure that nobody writes by chance: one with a decimal point, or with commas between its thousands
+
+
+def unfounded(text, lying, before=""):
+    """The figures of a written piece that stand neither in what lay before its writer nor in what was written before, and that are not worked out from two figures of their own line:
+    a difference, a sum, a quotient, a share, or by how many in a hundred one differs from the other. A figure stands as well where it is written with more or fewer noughts behind its point,
+    and where a larger unit was taken for it: 6,409 of the millions are 6.4 of the billions.
+
+    A value is read back against the sheet it is said to come from before it goes into the chart. This catches the value that stands on no sheet at all. It does not catch one that was read
+    off the next column: a writer set a group's rate against the rate of the whole house and took the second from the neighbouring column of the group's own sheet."""
+    value = lambda f: float(f.replace(",", ""))
+    known = {value(f) for f in re.findall(NUMBER, lying)} | {value(f) for f in re.findall(NUMBER, before)}
+    out = []
+    for line in text.split("\n"):
+        figures = list(dict.fromkeys(re.findall(NUMBER, line)))
+        for f in figures:
+            digits, others = len(f.split(".")[1]) if "." in f else 0, [value(g) for g in figures if g != f]
+            made = [x for a in others for b in others if a is not b for x in (a - b, a + b, *((a / b, 100 * a / b, 100 * (a - b) / b, 100 * (b - a) / b) if b else ()))]
+            restated = any(abs(value(f) - k / unit) <= 0.50001 * 10 ** -digits for k in known for unit in (1000, 1000000))
+            worked = any(abs(value(f) - x) <= 1.0001 * 10 ** -digits for x in made)          # "about 8.9 percent" of a share that comes to 8.95 is worked out, and so is one that was rounded the other way
+            if value(f) not in known and not restated and not worked:
+                out.append(f)
+    return list(dict.fromkeys(out))
 
 
 def within(material, query, wanted="", most=3, been=()):

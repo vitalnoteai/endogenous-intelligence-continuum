@@ -10,6 +10,7 @@ fall into the columns, or running text beside the table leave the page as it was
 import re
 
 CELL = re.compile(r"^[(\-–−+$€£]*\d[\d,]*(?:\.\d+)?%?\)?$|^N/?[MA]$|^n/?a$|^[-–—]$", re.I)      # a number as tables write it, or the mark that there is none
+OVER = "Heading of the table below: "   # how the line begins that says which table it is: what stands above its columns, as far as it belongs to the table
 HEAD = "Columns of the table below: "   # how the line begins that names the columns of a table that is laid out
 ROW = re.compile(r": \[[A-Z]\] \S")     # a row of such a table: its name, and each number behind the letter of its column
 KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -108,7 +109,7 @@ def column_of(word, cols):
     return over[0] if len(over) == 1 else None
 
 
-def heads(page, start, floor, cols):
+def heads(page, start, floor, cols, quiet=1):
     """The name of each column from the lines above a table, what those lines say besides, and the first line that belongs to the table: ([name], [line of text], line). What stands over the numbers of one
     column is part of its name. A heading over the numbers of several columns names none of them. What stands to the left of all columns heads the names of the rows, and a line that runs from there on over the
     columns is the title, above which nothing belongs to the table; neither does anything above a wide white. A heading that is wider than its column stands apart from the one before it is no name of one
@@ -132,10 +133,12 @@ def heads(page, start, floor, cols):
             else:
                 took = took or len(over) > 1
                 left.append(text)
-        if title:
+        if title:                                   # the title is the first line of its table
+            rest.insert(0, plain(page[k]))
+            top = k
             break
         idle = 0 if took else idle + 1
-        if idle > 1:
+        if idle > quiet:                            # quiet: how many lines in a row that name no column still belong to the table
             break
         top = k
         if left:
@@ -175,7 +178,9 @@ def laid(words):
             continue
         names, rest, top = heads(page, start, above, cols)
         if not any(names) and last is not None:              # a table below another one that goes by the same columns
-            names, rest, top = [next((n for c, n in zip(*last) if abs(c[1] - col[1]) <= 6.0), "") for col in cols], [], start
+            names = [next((n for c, n in zip(*last) if abs(c[1] - col[1]) <= 6.0), "") for col in cols]
+            again = heads(page, start, above, cols, start - above)         # it has no names of its own to climb by: what stands between the two tables, up to a wide white or a line across the columns, is its heading.
+            rest, top = (rest, top) if any(again[0]) else again[1:]        # "Earlier years" is all that tells it from the table above. Where a line between them names one column, nobody guesses
         named = [i for i, n in enumerate(names) if n]
         if not WIDE <= len(named) <= len(KEYS) or named != list(range(named[0], len(cols))) or len({names[i] for i in named}) < len(named) or any(len(names[i]) > LONG or not re.search(r"[^\W\d_]", names[i]) for i in named):
             continue                                         # a column without a name in the middle or at the end, two of one name, or a name that is none: nobody guesses what they hold
@@ -210,6 +215,6 @@ def laid(words):
         if fell < WHOLE * len(rows):              # too few of its rows fall into these columns: it is no table of this kind, and its lines stay as they were
             out = before
             continue
-        out = [*before, *(plain(line) for line in page[at:top]), *rest, HEAD + "; ".join(f"[{key[i]}] {names[i]}" for i in named), *out]
+        out = [*before, *(plain(line) for line in page[at:top]), *([OVER + " / ".join(rest)] if rest else []), HEAD + "; ".join(f"[{key[i]}] {names[i]}" for i in named), *out]
         last, at, done = (cols, names), end, True
     return "\n".join([*out, *(plain(line) for line in page[at:])]) if done else None

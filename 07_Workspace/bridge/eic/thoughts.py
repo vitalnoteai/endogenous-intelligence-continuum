@@ -166,6 +166,16 @@ kind: "knowledge" (a fact), "representation" (the question has to be seen differ
 steps: the ways, the best first. how is one of:
 """
 
+LACKING = """Your part: say what has to be looked up. Nothing is answered here.
+A person says what an answer left out. Under <said> stands what they say, under <request> what they had asked for.
+Name what would have to be found in their document to supply it: each figure by the full name it goes by in a document of this kind, without abbreviations. Name also whom or what the figures are to be shown for.
+Reply in JSON. names: the names of the figures, the most telling first, at most eight. of: the groups or places they are to be shown for, at most four.
+"""
+
+ADD = ("Write only what the person says was missing, complete, with the figures that stand under <sent> now and the table each is from. Your first answer stays as it is: do not write it again.\n"
+       "Where two sides are to be compared, put the figure of each next to the other's and say what the comparison shows.")
+ADDED = "**Added after your remark**"           # stands between an answer as it was and what was added to it
+
 FILL = """Your part: fill in the inputs of a tool from the request. Reply with one JSON object that holds only the inputs, and nothing you would have to invent. If the tool does something else than what the request asks for, or the request does not hold what it needs, reply with {}.
 """
 
@@ -1312,6 +1322,28 @@ def check(model, request, meaning, success, found, answer, stop):
     failed = [f"{wish} The answer has here: {point['has']}" for wish, point in zip(success, out.pop("points")) if not point["ok"]]
     plain = lambda text: " ".join(re.sub(r"[^\w\s]", "", text).casefold().split())
     return {**out, "faults": [*failed, *(f"{f['wrong']} It says: {f['where']}" for f in out["faults"] if plain(f["where"]) and plain(f["where"]) in plain(answer))]}
+
+
+def lacking(model, request, remark, stop):
+    """What has to be looked up in a person's document to supply what they say an answer left out: (the figures, by the names they go by; whom they are to be shown for).
+
+    A consult is asked one named question, and the tests for it are ordered by name. Whoever writes "the rates were not on the sheet before me" has ordered nothing.
+    One such call took 11 seconds and named eight figures. Asked instead for every part of a request by itself, the same model named subjects and no figure for the one part that needed a table."""
+    said = model.say([{"role": "system", "content": f"{SELF}\n\n{LACKING}"}, {"role": "user", "content": f"{tag('request', shown(request['text'], 3000))}\n{tag('said', shown(remark, 1000))}"}],
+                     shape(names={"type": "array", "items": {"type": "string"}, "maxItems": 8}, of={"type": "array", "items": {"type": "string"}, "maxItems": 4}), 200, 0.0, stop) or {}
+    return [str(n) for n in said.get("names") or ()], [str(g) for g in said.get("of") or ()]
+
+
+def add(model, request, answer, remark, about, stop):
+    """What an answer left out, written by one who has before them the request, the answer as it stood, what the person says of it, and under <sent> the rows that were drawn for it. about: those, as they are told.
+    A last line that was cut off is left out: half a sentence about a figure says nothing that can be relied on."""
+    told = [{"role": "system", "content": f"{tag('sent', about)}\n\n{ANSWER}{SENT_TOO}{day()}"},
+            {"role": "user", "content": "\n\n".join([shown(request["text"]), "This is what you answered:\n" + shown(answer, 8000), "The person says about it:\n" + shown(remark, 1000), ADD])}]
+    reply = model.say(told, None, 700, 0.3, stop, 300, seed=0)
+    text = str(reply or "").strip()
+    if getattr(reply, "cut", False):            # it ran into its length: what it had begun last goes, back to the end of a line, or of a sentence where it is all one line
+        text = (text.rsplit("\n", 1)[0] if "\n" in text else text[:text.rfind(". ") + 1]).rstrip()
+    return text
 
 
 def reconsider(model, request, meaning, success, tried, ways, stop):
