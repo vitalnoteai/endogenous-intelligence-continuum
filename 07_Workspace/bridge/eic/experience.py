@@ -797,7 +797,37 @@ class Experience:
             helped = leads([lesson])
             if not helped or not leads([]):         # a treatment has helped only where the same patient did not get better without it: asked once more with nothing in hand, the model may come out right by itself.
                 out.update(mended=helped, way=("knowledge", "doubtful knowledge", "guesswork", "unfinished"))           # That second asking is only needed where the first came out right
+        if right and "ways" not in n["body"] and (request["meaning"] or {}).get("one"):          # tried once and counted once, however often the mistake is thought over
+            out["ways"] = self.other_ways(model, request, right, options, stop)
         return out
+
+    def other_ways(self, model, request, right, options, stop):
+        """{way: did it come to the right answer} for the ways that were not gone for a request, each gone now as if the answer were not known.
+
+        A review after a death does not end with "be more careful". It asks which test would have shown it, and that test is then done for the next patient who comes in the same way. EIC's lessons were
+        reminders in words, handed to whoever understands and writes, and of 31 not one had been shown to change an answer. In practice requests on which its head gave the same wrong answer twice, a program
+        that it wrote afterwards was right every time. So the way is what is kept: it is tried on the very request that went wrong, with nothing in hand that has been said about its answer since."""
+        need, meaning = request["need"] or {}, request["meaning"] or {}
+        gone, tried = {f["way"] for f in self.thinking.trail(request["id"])}, {}
+        first = {**request, "need": {k: v for k, v in need.items() if k not in ("not", "remarks")}}          # as it first came
+        if "compute" not in gone:
+            again = T.write_program(model, first, meaning, meaning.get("asks") or "what the request asks for", 0, [], stop)
+            if again.get("ok") and again.get("value") is not None:
+                tried["program"] = bool(T.alike(T.brief(again["value"]), right, options))
+        if "work out" not in gone:
+            again = T.derive(model, first, stop)
+            if again["bare"]:
+                tried["worked out"] = bool(T.alike(again["bare"], right, options))
+        return tried
+
+    def afterwards(self, request, ways):
+        """What a way came to when it was gone afterwards counts for it or against it like any other outcome: for all work, and for work of this name."""
+        grounds, records, work = self.state.memo("grounds") or {}, self.state.memo("records") or {}, (request["meaning"] or {}).get("work") or ""
+        for way, good in ways.items():
+            for name, held in ((None, grounds), (work, records.setdefault(work, {}))):
+                held[way] = self.counted(way, name, held.get(way, (0, 0)), bool(good))
+        self.state.memo("grounds", grounds)
+        self.state.memo("records", records)
 
     def made_good(self, request, way):
         """The cause of a mistake has been found, and the same way has now led to the right answer. So for this kind of work it speaks for that way and no longer against it."""
@@ -856,6 +886,9 @@ class Experience:
             if out.get("tool"):
                 self.discovered(n, out["tool"], found, shown["formula"])
                 self.settles(n, shown["formula"])
+        if "ways" in out:
+            body["ways"] = out["ways"]
+            self.afterwards(self.state.get("request", n["request"]), out["ways"])
         if mended and out.get("way"):
             self.made_good(self.state.get("request", n["request"]), out["way"])
         self.state.set("insight", n["id"], text=out["lesson"] or None, status="qualified" if mended else "unproved" if mended is None else "to think over" if again else "set aside", body=body)
@@ -915,13 +948,45 @@ class Experience:
                 out.append(f"This program solved a similar request ({T.shown((r['meaning'] or {}).get('asks') or r['text'], 300)}):\n```python\n{f['body']['program']}\n```")
         return out
 
-    def lessons(self, request, most=3):
-        """[(id, lesson)] that fit a request: those from requests of its kind first, then by the words they share. A lesson that has mended an answer comes before one that has not."""
-        held = self.state.find("insight", "status IN ('qualified','unproved') AND text IS NOT NULL", order="seq DESC", limit=400)
+    def fits(self, request, held):
+        """[(likeness, same name of work, same kind, insight)]: the insights that fit a request, by its kind of work and by the words they share."""
         work, out = (request["meaning"] or {}).get("work"), []
         for score, n in self.near(request["text"], held, lambda n: n["words"] or (), 0.0):
             alike, kin = bool(work and work == n["work"]), bool(request["kind"] and request["kind"] == n["body"].get("kind"))
             if score >= 0.12 or score >= 0.03 and alike or kin:
-                out.append((score + kin + 0.25 * alike + 0.1 * (n["status"] == "qualified") + 0.05 * (n["right"] - n["wrong"]), n["seq"], n["id"], n["text"]))
+                out.append((score, alike, kin, n))
+        return out
+
+    def lessons(self, request, most=3):
+        """[(id, lesson)] that fit a request: those from requests of its kind first, then by the words they share. A lesson that has mended an answer comes before one that has not."""
+        held = self.state.find("insight", "status IN ('qualified','unproved') AND text IS NOT NULL", order="seq DESC", limit=400)
+        out = [(score + kin + 0.25 * alike + 0.1 * (n["status"] == "qualified") + 0.05 * (n["right"] - n["wrong"]), n["seq"], n["id"], n["text"]) for score, alike, kin, n in self.fits(request, held)]
         return [(i, text) for _, _, i, text in sorted(out, reverse=True)[:most]]
+
+    def shown_up(self):
+        """The told mistakes for which a way that had not been gone came to the right answer afterwards. What a lesson says in words may have helped nobody: the way stands whether or
+        not the lesson passed its own test, until outcomes speak against it and the insight is withdrawn."""
+        return [n for n in self.state.find("insight", "status!='withdrawn'", order="seq DESC", limit=400) if any((n["body"].get("ways") or {}).values())]
+
+    def opened(self, request):
+        """[(id of the insight, way)]: the ways that came to the right answer afterwards for an earlier request like this one, which the way gone at the time had got wrong. They are found as lessons are."""
+        return [(n["id"], way) for _, _, _, n in self.fits(request, self.shown_up()) for way, good in n["body"]["ways"].items() if good]
+
+    def named(self, request):
+        """The name under which work like this request has been filed, or None if nothing so far reads like it.
+
+        A problem list has one name for one problem, and whoever takes a patient in looks whether the complaint is on it already before writing a new one down. EIC keeps its record of how often each way was
+        right under a name that its language model makes up for the kind of work. Of 60 requests that read like an earlier one, 17 had been given another name than that one, and requests in the very same
+        words stood under five names. What a told mistake had taught about work of one name was then not found by the next request of the kind: in eleven pairs of practice requests a told mistake carried
+        to the second in nine of nine where both had the same name, and in neither of the two where the names differed. So the name is that of the earlier request which reads most like this one.
+
+        Where none reads alike enough, a request that fits a told mistake by the measure that hands lessons on is filed where that mistake is: the patient who comes in like the one whose diagnosis was
+        missed is seen as that kind of case, and whoever saw the first one trusts their first impression less. The test that would have shown it is not enough by itself. By EIC's own weighing, with the
+        records it had, one program that contradicts its head leaves the head's answer standing at 84 in 100 where the work has no record, and at 47 where the record of the mistake counts."""
+        past = [r for r in self.state.find("request", "meaning LIKE '%\"work\"%'", order="seq DESC", limit=200) if r["id"] != request["id"] and (r["meaning"] or {}).get("work")]
+        near = self.near(request["text"], past, lambda r: words(r["text"]), NEAR)[:1]
+        if near:
+            return near[0][1]["meaning"]["work"]
+        told = max(self.fits(request, self.shown_up()), key=lambda fit: fit[0], default=None)
+        return told[3]["work"] if told else None
 

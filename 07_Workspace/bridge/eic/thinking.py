@@ -272,6 +272,14 @@ class Thinking:
             self.state.amend("request", r["id"], "need", lessons=sorted({*((self.mind._request(r["id"])["need"] or {}).get("lessons") or ()), *(i for i, _ in found if i)}))
         return [text for _, text in found]
 
+    def opened(self, r):
+        """The ways that experience has opened for requests like this one. Which insight opened them is noted, so that the outcome counts for it or against it, as it does for a lesson.
+        What came with examples is tried on them, and what came with pages is read there: no other way is ordered for either."""
+        found = [] if (r["need"] or {}).get("shown") or self.documents(r) else self.experience.opened(r)
+        if found:
+            self.state.amend("request", r["id"], "need", lessons=sorted({*((self.mind._request(r["id"])["need"] or {}).get("lessons") or ()), *(i for i, _ in found)}))
+        return {way for _, way in found}
+
     # ---- what could be done next
 
     def proposals(self):
@@ -606,7 +614,19 @@ class Thinking:
             source = w.action == "look up" and not brought and "look up" not in gone and Q.places()
             if (program or source) and w.seconds <= self.left(r, need):
                 return w
+        for w in self.on_order(r, meaning, need, gone, model):
+            if w.seconds <= self.left(r, need):
+                return w
         return None
+
+    def on_order(self, r, meaning, need, gone, model):
+        """The tests that experience has ordered for requests like this one and that nobody has gone yet. A test that would have shown what was missed is done for the next patient who comes in the same way,
+        whatever the plan for them says: where EIC's head had given the same wrong answer twice and its plan named a look-up, no program was on offer, and the answer went out on the head's word."""
+        opened, rid = need.get("opened") or (), r["id"]
+        if "program" in opened and "compute" not in gone:
+            yield self.computing(r, meaning, None, {"how": "compute", "what": meaning.get("asks") or "what the request asks for", "other": 0}, model)
+        if "worked out" in opened and "work out" not in gone:
+            yield self.work("work out", r, lambda stop: T.derive(model, r, stop), lambda out: self.derived(rid, out), stage=meaning.get("work", ""))
 
     @staticmethod
     def vain(trail):
@@ -697,7 +717,7 @@ class Thinking:
             return                                  # nobody has an idea, and a fact that is not known cannot be thought up. That holds whatever is planned later, where it has said itself that it does not know, and that the answer rests on what a reference work would hold
         programs = self.programs(need)
         aloud = any(f["way"] == "compute" and f["body"].get("aloud") for f in trail)           # it has to be thought through, which somebody does already
-        if (programs or not need.get("shown") and self.learned("program", work) > GROUNDS["program"]) and tried["compute"] < 2 * (turn + 1) and not aloud and not unseen:
+        if (programs or "program" in (need.get("opened") or ()) or not need.get("shown") and self.learned("program", work) > GROUNDS["program"]) and tried["compute"] < 2 * (turn + 1) and not aloud and not unseen:
             yield self.computing(r, meaning, None, {**(programs[-1] if programs else {"how": "compute", "what": "what the request asks for"}), "other": tried["compute"]}, model), "program"
         if tried["opinion"] < 1 + turn and not first and not unseen:           # asking the same mind twice at once only makes both answers take twice as long
             second = self.work("opinion", r, lambda stop: T.opinion(model, r, [], self.lessons(r), False, stop, seed=1 + turn, due=self.due(r)), lambda out: self.thought(rid, out, "unfinished" if out["cut"] else rests("reasoned", out.get("held"))), stage=work)
@@ -1155,13 +1175,14 @@ class Thinking:
             if reread:                              # the answer was there before the reading, and whoever wrote it knows what kind of thing they wrote
                 out = {**out, "kind": "text"}
             criteria = [c for c in out["success"] if c.strip() and (out["kind"] != "single" or Q.ASKS.search(c.strip()))] or ([out["asks"]] if out["kind"] == "single" and out["asks"].strip() else ["It answers what was asked, and it is right."])          # what a question tells is not what its answer has to fulfil
-            self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=out["work"].strip().lower(), harm=out["harm"], abstain=out["abstain"], one=out["kind"] == "single", follows=out["follows"])
+            self.state.amend("request", rid, "meaning", asks=out["asks"], purpose=out["purpose"], work=self.experience.named(self.mind._request(rid)) or out["work"].strip().lower(), harm=out["harm"], abstain=out["abstain"], one=out["kind"] == "single", follows=out["follows"])
             self.state.amend("request", rid, "need", result=out["form"], format=None, steps=self.plan([*([{"how": "build", "what": out["asks"]}] if out["kind"] == "code" and not any(s["how"] == "build" for s in out["steps"]) else []),
                                                                                                *([{"how": "compute", "what": out["asks"]}] if out["kind"] == "single" and not any(s["how"] in ("compute", "reason") for s in out["steps"]) and T.quantity(self.mind._request(rid)["text"]) else []),         # a quantity that follows from given quantities is calculated, whatever the plan says, and before anything is looked up
                                                                                                *out["steps"]], 0, out, []), turn=0, measurable=out["measurable"] and out["kind"] == "text")
             self.state.set("request", rid, truth={"facts": out["given"], "still unknown": out["missing"]}, change={"missing": " ".join(out["missing"] or ["Nothing has to be found out first."])},
                            success={"criteria": criteria, "judged by": ["ways that do not rest on each other coming to the same result" if out["kind"] == "single" else "a check of the finished answer against each of these points",
                                                                         *(["a count of its words, sentences and lines by a program"] if out["measurable"] and out["kind"] == "text" else []), "your report of what was right"]})
+            self.state.amend("request", rid, "need", opened=sorted(self.opened(self.mind._request(rid))))
             self.note(rid, "understanding", out["asks"], body={"steps": out["steps"]})
             if reread:
                 self.true(rid, MANY, "its own answer")

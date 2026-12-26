@@ -2033,6 +2033,143 @@ class Correction(Talk):
         for a, b, same in (("132.4 mEq/L", "132.42", True), ("1.32", "1.31852", True), ("7", "7.4", False), ("0.2", "0.25", False), ("12", "13", False), ("493.7", "493.74963", True), ("1984", "1985", False)):
             self.assertEqual(T.alike(a, b), same, (a, b))
 
+    LOOKED_UP = [{"how": "look up", "what": "pounds in a kilogram"}]
+    UNIT = {"why": "It took pounds for kilograms.", "lesson": "Look at the unit before calculating with a weight."}
+    POUNDS = "How heavy is a patient of {} pounds in kilograms?"
+    STEPS = "One kilogram is 2.2046 pounds, so the pounds are divided by 2.2046."
+
+    def pounds(self, trusted=False, **says):
+        """EIC's head takes pounds for kilograms, twice, and its plan names a look-up. Its programs have been right five times in nine so far, so on their record none is written unasked.
+        trusted: its head has a good name in this work, so that its two voices agreeing is enough to answer, also after one mistake."""
+        self.mind.state.memo("grounds", {"program": [5, 9], **({"knowledge": [19, 19], "reasoned": [19, 19]} if trusted else {})})
+        self.mind.state.memo("records", {"general": {"knowledge": [9, 9], "reasoned": [9, 9]}} if trusted else {})
+        self.speak(**{"understand": meant(steps=self.LOOKED_UP), "answer": lambda told: "90 kg\nRESULT: 90 kg" if "90 pounds" in told else "70 kg\nRESULT: 70 kg", "opinion": lambda told: "RESULT: 90 kg" if "90 pounds" in told else "RESULT: 70 kg",
+                      "program": lambda told: "```python\nanswer = round(90 / 2.2046, 1)\n```" if "90 pounds" in told else "```python\nanswer = round(70 / 2.2046, 1)\n```", "reflect": self.UNIT, **says})
+        return self.ask(self.POUNDS.format(70))
+
+    def told(self, first):
+        """The person says what would have been right, and EIC has thought it over to the end."""
+        self.mind.report(first["id"], False, "31.8 kg")
+        self.settle(lambda: self.mind.state.count("insight", "status='set aside'"))                # the lesson in words is tried twice and helps nobody
+        return self.mind.state.find("insight")[0]
+
+    def test_the_test_that_would_have_shown_it_is_done_for_the_next_request_of_the_kind(self):
+        """A review after a death asks which test would have shown it, and that test is then done for the next patient who comes in the same way. EIC's head gives the same wrong answer twice and its plan names
+        a look-up, so no program is written. Told the right answer, it writes the program it had not written and sees it come to that answer. For the next request that reads like this one a program is
+        written before anything goes out, and a second one is held against it, whatever the plan and the record of programs say."""
+        first = self.pounds()
+        self.assertEqual((first["basis"]["result"], self.voice.count("program")), ("70 kg", 0))         # the head's word, twice, and no program: the plan named none
+        note = self.told(first)
+        self.assertEqual((note["body"]["ways"], self.mistaken()["program"], self.mind.state.memo("grounds")["program"], self.voice.count("program")), ({"program": True}, (1, 1), [6, 10], 1))          # the way is tried once and counted once
+        second = self.ask(self.POUNDS.format(90))
+        request = self.mind.state.get("request", second["id"])
+        self.assertEqual((request["need"]["opened"], note["id"] in request["need"]["lessons"]), (["program"], True))           # and the outcome will count for this insight or against it
+        self.assertEqual((second["basis"]["result"], len(self.trail(second, "compute"))), ("40.8", 2))
+        self.mind.state.set("insight", note["id"], status="withdrawn")            # outcomes have spoken against it since
+        third = self.ask(self.POUNDS.format(110))
+        self.assertEqual(self.mind.state.get("request", third["id"])["need"]["opened"], [])
+
+    def test_a_way_that_came_out_wrong_afterwards_is_not_ordered(self):
+        first = self.pounds(program="```python\nanswer = round(70 * 2.2046, 1)\n```", answer=lambda told: "40.8 kg\nRESULT: 40.8 kg" if "90 pounds" in told else "70 kg\nRESULT: 70 kg",
+                            opinion=lambda told: "RESULT: 40.8 kg" if "90 pounds" in told else "RESULT: 70 kg", derive=lambda told: {"steps": self.STEPS, "reached": True, "result": "40.8 kg" if "90 pounds" in told else "31.8 kg"})
+        self.assertEqual((self.told(first)["body"]["ways"], self.mistaken()["program"], self.mistaken()["worked out"]), ({"program": False, "worked out": True}, (0, 1), (1, 1)))
+        second = self.ask(self.POUNDS.format(90))
+        self.assertEqual(self.mind.state.get("request", second["id"])["need"]["opened"], ["worked out"])
+        self.assertEqual((bool(self.trail(second, "work out")), self.trail(second, "compute")), (True, []))            # worked out step by step before anything goes out, and no program
+        derived = self.voice.count("derive")
+        self.mind.report(second["id"], False, "45 kg")
+        self.settle(lambda: self.mind.state.count("insight", "status='set aside'") == 2)
+        self.assertEqual((self.mind.state.find("insight", order="seq")[-1]["body"]["ways"], self.voice.count("derive")), ({"program": False}, derived))          # what was gone for this request is not gone for it once more
+
+    def test_the_test_that_experience_has_ordered_is_done_where_the_head_is_trusted_too(self):
+        """Work in which EIC's head has a good name: its two voices agree, and that would be enough to answer. For a request like the one that went wrong, the test is back first."""
+        note = self.told(self.pounds(trusted=True))
+        self.assertGreaterEqual(weigh([("90 kg", ground, self.mind.thinking.learned(ground, "general"), None) for ground in ("knowledge", "reasoned")])[0]["sure"], SURE)
+        second = self.ask(self.POUNDS.format(90))
+        self.assertEqual(len(self.trail(second, "compute")), 1)              # written once. It contradicts the head, whose word is still the likelier here, and it is not written again for that
+        with patch.object(thinking.Thinking, "left", staticmethod(lambda r, need: 0.0)):                # the person is about to stop waiting: no test is owed that would not be back in time
+            hurried = self.ask(self.POUNDS.format(130))
+        self.assertEqual((self.mind.state.get("request", hurried["id"])["need"]["opened"], self.trail(hurried, "compute")), (["program"], []))
+        self.mind.state.set("insight", note["id"], status="withdrawn")
+        third = self.ask(self.POUNDS.format(110))
+        self.assertEqual(self.trail(third, "compute"), [])            # and without that experience the head's word goes out as it is
+
+    def test_no_other_way_is_tried_where_nobody_said_what_would_have_been_right(self):
+        first = self.pounds()
+        self.mind.report(first["id"], False, None, "That cannot be right.")
+        self.settle(lambda: self.mind.state.count("insight", "text IS NOT NULL"))
+        self.settle(lambda: not self.mind.state.count("insight", "status='to think over'"))
+        self.assertNotIn("ways", self.mind.state.find("insight")[0]["body"])
+
+    def test_no_other_way_is_tried_for_a_text_which_has_no_one_right_answer_to_come_to(self):
+        first = self.pounds(understand=meant(steps=self.LOOKED_UP, kind="text"))
+        self.mind.report(first["id"], False, "About 31.8 kg, as 2.2046 pounds make a kilogram.")
+        self.settle(lambda: self.mind.state.count("insight", "text IS NOT NULL"))
+        self.settle(lambda: not self.mind.state.count("insight", "status='to think over'"))
+        self.assertEqual((self.voice.count("program"), "ways" in self.mind.state.find("insight")[0]["body"]), (0, False))
+
+    def test_a_test_that_experience_has_ordered_is_done_once(self):
+        first = self.pounds(trusted=True, program="```python\nanswer = round(70 * 2.2046, 1)\n```", derive=lambda told: {"steps": self.STEPS, "reached": True, "result": "40.8 kg" if "90 pounds" in told else "31.8 kg"})
+        self.told(first)
+        second = self.ask(self.POUNDS.format(90))
+        self.assertEqual((second["basis"]["result"], len(self.trail(second, "work out"))), ("90 kg", 1))                # it contradicts the head, whose word is still the likelier here: it is not worked out once more for that
+
+    def test_a_program_that_only_states_an_answer_says_nothing_about_programs(self):
+        note = self.told(self.pounds(program="```python\nanswer = 31.8\n```"))
+        self.assertEqual((note["body"]["ways"], "program" in self.mistaken(), self.mind.state.memo("grounds")["program"]), ({}, False, [5, 9]))
+
+    def test_a_way_that_was_gone_already_is_not_gone_again_afterwards(self):
+        first = self.pounds(understand=meant(steps=[{"how": "compute", "what": "the weight in kilograms"}]), program="```python\nanswer = round(70 * 1.0, 1)\n```", derive={"steps": self.STEPS, "reached": True, "result": "31.8 kg"})
+        written = self.voice.count("program")
+        self.assertTrue(written and self.trail(first, "compute"))
+        self.assertEqual((self.told(first)["body"]["ways"], self.voice.count("program"), self.voice.count("derive")), ({"worked out": True}, written, 1))
+
+    def test_a_way_is_tried_afterwards_as_if_nothing_had_been_said_about_the_answer(self):
+        first = self.pounds(derive={"steps": self.STEPS, "reached": True, "result": "31.8 kg"})
+        self.mind.state.amend("request", first["id"], "need", remarks=["That is far too heavy."], **{"not": ["70 kg"]})
+        self.assertEqual(self.mind.thinking.experience.other_ways(self.voice, self.mind._request(first["id"]), "31.8 kg", {}, Event()), {"program": True, "worked out": True})
+        for part in ("program", "derive"):
+            heard = next(told for name, told, _ in self.voice.heard if name == part)
+            self.assertFalse("known to be wrong" in heard or "far too heavy" in heard, part)
+
+    def test_no_way_is_ordered_for_what_came_with_examples_or_with_pages(self):
+        self.told(self.pounds())
+        like = self.POUNDS.format(90)
+        for text, more in ((like + "\n22 pounds -> 10 kg\n44 pounds -> 20 kg\n90 pounds -> ?", {}), (like, {"files": [("chart.txt", b"The patient weighs 90 pounds on the ward scale.")]}), (like, {})):
+            with self.subTest(text=text[-12:], more=sorted(more)):
+                view = self.ask(text, wait=0.2, **more)
+                if text != like:
+                    self.settle(lambda: (self.mind.state.get("request", view["id"])["need"] or {}).get("shown"))
+                self.assertEqual(self.mind.thinking.opened(self.mind.state.get("request", view["id"])), {"program"} if text == like and not more else set())
+                try:
+                    self.mind.stop(view["id"])
+                except ValueError:
+                    pass                            # answered already
+
+    def test_like_work_is_filed_under_one_name(self):
+        """A problem list has one name for one problem. Whoever takes a request in may call the same work by another name each time, and what was learned under one name is then not found under the other."""
+        self.speak(understand=[meant(work="Weight conversion"), meant(work="unit arithmetic"), meant(work="geography")], answer="RESULT: 31.8 kg", opinion="RESULT: 31.8 kg")
+        asked = [self.ask(text) for text in (self.POUNDS.format(70), self.POUNDS.format(90), "Which river runs through the old town of Ely?")]
+        self.assertEqual([self.mind.state.get("request", view["id"])["meaning"]["work"] for view in asked], ["weight conversion", "weight conversion", "geography"])
+
+    def test_what_reads_like_a_told_mistake_is_filed_where_that_mistake_is(self):
+        """The patient who comes in like the one whose diagnosis was missed is seen as that kind of case: the head that was wrong there is trusted less here, and what the test finds decides."""
+        with patch.object(experience, "NEAR", 1.5):                # no two requests read alike enough to share a name for that reason alone
+            first = self.pounds(understand=[meant(steps=self.LOOKED_UP, work="weight conversion"), meant(steps=self.LOOKED_UP, work="unit arithmetic")])
+            note = self.told(first)
+            second = self.ask(self.POUNDS.format(90))
+            self.assertEqual((self.mind.state.get("request", second["id"])["meaning"]["work"], second["basis"]["result"]), ("weight conversion", "40.8"))
+            self.mind.state.set("insight", note["id"], status="withdrawn")
+            third = self.ask(self.POUNDS.format(110))
+            self.assertEqual(self.mind.state.get("request", third["id"])["meaning"]["work"], "unit arithmetic")
+
+    def test_a_told_mistake_that_no_other_way_would_have_shown_names_no_work(self):
+        with patch.object(experience, "NEAR", 1.5):
+            first = self.pounds(understand=[meant(steps=self.LOOKED_UP, work="weight conversion"), meant(steps=self.LOOKED_UP, work="unit arithmetic")], program="```python\nanswer = round(70 * 2.2046, 1)\n```")
+            self.assertEqual(self.told(first)["body"]["ways"], {"program": False})
+            second = self.ask(self.POUNDS.format(90))
+            self.assertEqual((self.mind.state.get("request", second["id"])["meaning"]["work"], self.mind.state.get("request", second["id"])["need"]["opened"]), ("unit arithmetic", []))
+
 
 class Making(Talk):
     """A program that solved a request, and the tool that is made of it."""
