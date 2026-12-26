@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient
 from bridge import registry
 from bridge.eic import mechanisms, pathway, understand as U
 from bridge.eic.language import substitute
+from bridge.eic import mind as M
 from bridge.eic.mind import Brief, Mind
 from bridge.eic.state import State
 from bridge.eic.values import unpack
@@ -60,6 +61,37 @@ class Session(unittest.TestCase):
 
     def shown(self, rule, count=16, **limits):
         return list(dict(dose(self.rng, rule, **limits) for _ in range(count)).items())
+
+
+class Upkeep(Session):
+    """What finished work took from the machine goes back to it."""
+
+    def test_the_room_is_turned_over_now_and_then_and_not_at_every_pass(self):
+        with patch.object(M, "turn_over") as turned:
+            self.mind.start()
+            end = time.monotonic() + 10
+            while not turned.call_count and time.monotonic() < end:
+                time.sleep(0.05)
+            time.sleep(1.5)                                     # several more passes of the loop
+            self.assertEqual(turned.call_count, 1)              # at the first pass, and not again before its time has come
+            with patch.object(M, "TURNOVER", 0.2):
+                end = time.monotonic() + 10
+                while turned.call_count < 3 and time.monotonic() < end:
+                    time.sleep(0.05)
+            self.assertGreaterEqual(turned.call_count, 3)       # and again whenever it has
+
+    def test_what_was_given_up_goes_back_to_the_machine(self):
+        def held():
+            with open("/proc/self/status") as status:
+                return next(int(line.split()[1]) for line in status if line.startswith("RssAnon")) // 1024
+        if not os.path.exists("/proc/self/status") or not hasattr(M.ctypes.CDLL(None), "malloc_trim"):
+            self.skipTest("this machine's library keeps nothing back in this way")
+        pieces = [bytes(40_000) for _ in range(4000)]           # 160 MB in pieces small enough for the library to keep them in its own store
+        last = pieces.pop()                                     # one stays in use at the far end, so nothing goes back by itself
+        del pieces
+        before = held()
+        self.assertTrue(M.turn_over())
+        self.assertLess(held(), before - 100, last[:0])         # in megabytes
 
 
 class Faults(Session):

@@ -311,8 +311,9 @@ class Thinking:
                 if (r["meaning"] or {}).get("follows"):
                     r["earlier"] = self.earlier(r)
                 yield from self.moves(r, model)
-        yield from self.experience.proposals(model)
-        if served := [r for r in waiting if self.covers(r)]:
+        served = [r for r in waiting if self.covers(r)]
+        yield from self.experience.proposals(model, bool(served))
+        if served:
             self.experience.give_way(served, getattr(model, "slots", 1))
         else:
             yield from self.experience.studying(model)

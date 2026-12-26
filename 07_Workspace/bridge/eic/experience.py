@@ -374,7 +374,14 @@ class Experience:
         past = self.state.find("request", "kind=? AND status IN ('confirmed','refuted')", (kid,), "seq DESC", 2)
         return len(past) == 2 and all(p["status"] == "confirmed" for p in past) or any(t["status"] == "qualified" for t in (self.fitting(past[0]) if past else ()))
 
-    def proposals(self, model):
+    def proposals(self, model, served=False):
+        """Rules to write for what somebody waits for and, in time for study, for what EIC wants to do better. served: somebody waits for something else just now.
+
+        No elective list is begun while the trauma call is running, and whoever books the theatre reads the same board as whoever clears it. Here the two did not.
+        A kind of request that was marked as worth a better method was offered for a rule whenever there was time for study, give_way called that off because somebody
+        was waiting, and at the next pass it was offered again. Begun and called off three times a second, it kept the language model from the person: in each of the
+        first five requests of a practice round the look-up they had ordered began more than 80 seconds after the first answer was written, at the second the time
+        for study ran out."""
         asked = [k for k in self.mind.unsolved() if not self.mind.set_by_itself(k)]          # what is behind the examples in a request is weighed among the other tests for that request
         quiet = self.mind.restless() and not asked and not self.mind.yielding()
         for kid in self.mind.each([*asked, *([k for k in self.recurring() if self.rule(k) is None and self.mind.ability(k) is None] if quiet else [])], str):
@@ -388,7 +395,7 @@ class Experience:
                         yield self.thinking.work("apply rule", r, lambda stop, r=r, rule=rule: P.run(rule["source"], "solve", [(r["text"],)], seconds=15), lambda out, r=r, rule=rule: self.applied(r["id"], rule, out), 0.3, worth=3.0)
                 continue
             held = self.tried(kid)
-            if held["n"] < TRIES and not self.mind.busy("hypothesize", kid) and (left or self.mind.restless()) and not self.mastered(kid):
+            if held["n"] < TRIES and not self.mind.busy("hypothesize", kid) and (left or self.mind.restless() and not served) and not self.mastered(kid):
                 train, aside = [(e["question"], e["answer"]) for e in rows if not e["withheld"]], [(e["question"], e["answer"]) for e in rows if e["withheld"]]
                 if len(train) >= 2:
                     yield self.thinking.work("hypothesize", {"id": kid}, lambda stop, t=train, a=aside, h=held: write_rule(model, t, a, h["ideas"], stop, h["n"]), lambda out, kid=kid, h=held: self.hypothesized(kid, h, out),

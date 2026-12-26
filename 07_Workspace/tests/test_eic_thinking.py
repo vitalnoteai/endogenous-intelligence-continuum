@@ -2277,6 +2277,36 @@ class Tools(Making):
         self.mind.report(self.ask("What is 9 times 11?")["id"], False, "98")
         self.settle(lambda: self.voice.count("rule"))
 
+    def test_no_rule_is_looked_for_while_somebody_waits_for_something_else(self):
+        """What is only of use later is not begun while somebody waits, and it goes on when they have their answer.
+
+        A kind of request that EIC had marked as worth a better method was offered for a rule at every pass, and called off at every pass because somebody was waiting."""
+        shown = [(f"{a} and {b} make", str(a * b + a)) for a, b in ((2, 3), (4, 5), (6, 7), (8, 9))]
+        kid = self.mind.state.add("kind", title="shown before", words=["make"], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, shown, "worked example", withheld=False)
+        self.mind.flag(kid, "improve")                  # what EIC notes where a method of its own has failed: there is something to find out here
+        begun, during = [], []
+
+        def rule(told, stop):                           # whoever writes the rule goes on writing until they are called off
+            begun.append(time.monotonic())
+            if stop.wait(30):
+                raise M.Cut("no longer needed")
+            return "```python\ndef follow(text):\n    return None\n```"
+
+        def answer(told):
+            if "river" not in told:
+                return "12\nRESULT: 12"
+            before = len(begun)
+            time.sleep(1.5)                             # somebody waits all this time
+            during.append(len(begun) - before)
+            return "The Seine.\nRESULT: the Seine"
+        self.speak(understand=lambda told: meant(asks="the river of a city" if "river" in told.split("Your part")[-1] else "a product"), answer=answer, opinion="RESULT: unknown", rule=rule)
+        self.ask("What is 3 times 4?")
+        self.settle(lambda: begun)                      # nobody waits, so there is time for study
+        self.ask("Which river runs through the city of Paris?")
+        self.assertEqual(during, [0])
+        self.settle(lambda: begun[-1] > time.monotonic() - 1)
+
     def test_an_answer_that_was_accepted_is_no_proof_against_a_more_exact_one(self):
         """Somebody called 10000 right for 100 times 101. A tool that says 10100 is not given up for that."""
         self.speak(understand=meant(), answer="10000\nRESULT: 10000", opinion="RESULT: 10000")

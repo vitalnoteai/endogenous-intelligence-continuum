@@ -6,6 +6,7 @@ for what is missing, practise, retrain judgement, share a part, recheck somethin
 proposal is weighed by its learned chance of success, its cost and its effect on the field, must
 pass the gates, and is then compared with what actually happened. The comparison is remembered.
 """
+import ctypes
 import json
 import random
 import re
@@ -48,10 +49,25 @@ GRACE = 4.0                         # seconds a waiting person gives the search 
 PRACTICE = 8000                     # lessons from practice worth having. Judgement gains nothing measurable from more, so EIC then rests until it has new parts
 AWAITED = 0.3                       # seconds that work someone waits for may stand in line before a search pauses for it
 AHEAD = 30.0                        # seconds of work by which such answers may run ahead of what others are looking for
+TURNOVER = 30.0                     # seconds after which what finished work took from the machine is handed back to it
 SERVING = ("qualified", "provisional", "fallible")      # standings in which a method may answer, best first
 SETTLED = (                         # an earlier request p that asked for one right answer, stood by itself, and whose right answer is known
     """(p.status='confirmed' OR p.status='refuted' AND p.outcome LIKE '%"answer":"%') AND (p.need IS NULL OR p.need NOT LIKE '%"files"%' AND (p.need LIKE '%"data":null%' OR p.need NOT LIKE '%"data"%'))"""
     f""" AND (p.meaning IS NULL OR p.meaning NOT LIKE '%"asks"%' OR p.meaning LIKE '%"one":true%' AND (length(p.text)>{STORY} OR p.meaning NOT LIKE '%"follows":true%'))""")
+
+
+def turn_over():
+    """Hand back to the machine what finished work took from it and no longer uses. True if anything went back.
+
+    A ward that never turns a room over after a patient runs out of beds with few patients in it. What EIC reads in its books and searches for a request
+    is given up when the work is done, and the library underneath keeps what was given up for the thread that had taken it, until it is asked.
+    Nobody asked. After an hour and thirty requests EIC's own process held 2.1 GB where it starts with 0.1, and beside its language model that was more than
+    the machine had. Asked every half minute, it held 248 MB after four requests where it had held 422.
+    """
+    try:
+        return bool(ctypes.CDLL(None).malloc_trim(0))
+    except (OSError, AttributeError):       # a machine whose library has no such call keeps nothing back in this way
+        return False
 
 
 def sort(action, stage):
@@ -131,6 +147,7 @@ class Mind:
         self.wake, self.heard = Condition(), 0      # heard: how often there was news. Never touch the state while holding wake: whoever brings news may hold the state
         self.briefs, self.scopes, self.told, self.rng, self.idle, self.met = {}, {}, OrderedDict(), random.Random(seed), idle, {}
         self.stopping, self.thread, self.active_at, self.cycles = Event(), None, monotonic(), 0
+        self.turned = -inf                          # when the room was last turned over
         self.fresh = {"lessons": 0, "solved": 0, "programs": 0, "failed": 0.0}
         self.practice = min(PRACTICE, self.state.count("lesson", "kind IS NULL"))      # lessons from practice with the shared parts there are now
         self.lib, self.measured, self.last_gates, self.closed, self.proofs = None, (0.0, {}), None, False, None
@@ -383,6 +400,9 @@ class Mind:
                 began = self.cycle() if self.leading() else 0
             except Exception as error:      # the loop must outlive any one fault, and the fault must be visible
                 began = self.failed(error)
+            if monotonic() - self.turned >= TURNOVER:       # between cases and during them, but not at every pass
+                self.turned = monotonic()
+                turn_over()
             with self.wake:
                 news, self.heard = self.heard != heard, self.heard + 1
                 self.wake.notify_all()
