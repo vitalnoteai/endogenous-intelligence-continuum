@@ -229,7 +229,7 @@ class Hands:
         elif again:                                 # the machine still stands, so the work goes on from what the person said
             yield think.work("reconsider", r, None, lambda _: self.reopened(rid), 0.05, worth=3.0, chance=0.99)
         elif "asks" not in meaning:                 # what is meant, what is needed and how success will be told are written down first, like for every request
-            yield think.work("understand", r, lambda stop, r=dict(r): T.understand(model, r, think.ways(r), [*think.lessons(r), *think.experience.records()], think.works(), stop), lambda out: think.understood(rid, out), worth=4.0)
+            yield think.taking_in(r, model)
         elif survey is None:
             yield think.work("survey", r, lambda stop: {"machine": identity(name), **run(name, SURVEY, 30.0, stop)}, lambda out: self.noted(rid, "survey", None, out), 5.0, worth=3.0)
         else:

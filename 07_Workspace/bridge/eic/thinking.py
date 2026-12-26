@@ -239,6 +239,12 @@ class Thinking:
         right, n = (self.state.memo("records") or {}).get(work, {}).get(ground, (0, 0))
         return min(0.98, max(0.05, (HOLD * rate + right) / (HOLD + n)))
 
+    def taking_in(self, r, model):
+        """What is meant, needed and missing is written down first, for every request alike. Whoever takes a request in is handed the lessons that fit it and the names of work so far, like the chart at
+        the bedside holds this patient's findings. The record of how often each kind of evidence was right is the controller's to reckon with, as numbers."""
+        rid = r["id"]
+        return self.work("understand", r, lambda stop, r=dict(r): T.understand(model, r, self.ways(r), self.lessons(r), self.works(), stop), lambda out: self.understood(rid, out), worth=4.0)
+
     def ways(self, r):
         """The ways open for a request: the general ones, and the skills and tools whose description comes near it."""
         ways = {k: v for k, v in WAYS.items() if not k.startswith("look up") or self.places(k)}
@@ -358,7 +364,7 @@ class Thinking:
         if "asks" not in meaning:
             if "understand" not in doing:
                 r["earlier"] = self.earlier(r)
-                yield self.work("understand", r, lambda stop, r=dict(r): T.understand(model, r, self.ways(r), [*self.lessons(r), *self.experience.records()], self.works(), stop), lambda out: self.understood(rid, out), worth=4.0)
+                yield self.taking_in(r, model)
             if self.documents(r):                   # nobody gives an opinion on a chart that they have not opened: what came with the request is read first, and the model is not asked blind
                 if "look up" not in doing and self.unopened(r, trail):
                     yield self.reading(r, meaning, model)

@@ -1566,13 +1566,21 @@ class Experience(Talk):
         self.speak(answer=lambda told: "green\nRESULT: green" if "Right answer: green" in told else "blue\nRESULT: blue", opinion=lambda told: "RESULT: green" if "Right answer: green" in told else "RESULT: blue")
         self.assertEqual(self.ask("Tell me which colour the Hartmann warehouse door in Bremen has.")["answer"], "green")
 
-    def test_what_was_tried_out_and_worked_is_said_to_the_planner(self):
+    def test_what_was_tried_out_and_worked_is_reckoned_with_and_not_read_out_at_every_request(self):
+        """The ward's yearly figures hang in the office, and the chart at the bedside holds this patient's findings. Whoever took a request in was handed a table of EIC's own record each time: how often each
+        kind of evidence had been right, over all work and for the last twelve kinds of it. On the builder's machine that was 521 word parts and nine seconds at every request. The instruction never spoke of
+        the table, and on twenty practice requests the steps that were ordered came out the same without it in nineteen. The controller reckons with the same record, as numbers."""
         self.speak(answer="yes\nRESULT: yes", opinion="RESULT: yes")
+        before = self.mind.thinking.learned("knowledge", "general")
         for thing in ("Is iron a metal?", "Do whales breathe air?", "Was Rome once a republic?"):
             self.mind.report(self.ask(thing)["id"], True)
+        self.assertGreater(self.mind.thinking.learned("knowledge", "general"), before)
         self.voice.heard.clear()
         self.ask("Can penguins swim under ice?")
-        self.assertIn("right 3 of 3 times", next(told for part, told, _ in self.voice.heard if part == "understand"))
+        taken = [told for part, told, _ in self.voice.heard if part == "understand"]
+        self.assertEqual(len(taken), 1)
+        self.assertNotIn("<experience>", taken[0])
+        self.assertNotIn("right 3 of 3 times", taken[0])
 
     def test_what_went_right_again_and_again_needs_no_new_work_up(self):
         self.speak(answer=lambda told: f"{int(re.findall(r'(\d+) boxes', told)[-1]) * 12} eggs\nRESULT: {int(re.findall(r'(\d+) boxes', told)[-1]) * 12}")
@@ -2441,6 +2449,16 @@ class Ordering(unittest.TestCase):
         listed = "According to the manuscript, the shared state has:\n\n- **17 functions**\n- **28 initial directed dependencies**\n- **19 lifecycle perspectives**"
         self.assertEqual([T.result_of(x)[1] for x in (listed, listed.replace("- ", "1. "), f"{listed}\nRESULT: 17, 28, 19", "1. Add them.\n2. Halve the sum.\n12", "It names three kinds.\n\n- 19 perspectives")],
                          [None, None, "17, 28, 19", "12", "- 19 perspectives"])           # a line for the result says it, and so does a short last line that is no point of a list
+
+    def test_what_only_typesets_a_result_is_no_part_of_it(self):
+        """A reading is the number, whatever frame the monitor draws around it. The model often ends a count or a sum with its result in a box inside a formula, and closes the formula on a line of its own.
+        EIC took that closing bracket for the result. Asked twice, it held two brackets against each other, found that its two answers agreed and was 95% sure of it. Where one of the two answers ended in
+        plain words it found that they differed, and went on testing what was settled."""
+        boxed = lambda n: f"Three quarters of 28 beds are taken, which leaves some free.\n\n\\[\n\\boxed{{{n}}}\n\\]"
+        self.assertEqual([T.result_of(x)[1] for x in (boxed(7), "The beds that are left:\n\\[ \\boxed{7} \\]", "It is the ward that opened last.\n\\[\n\\boxed{\\text{Ward C}}\n\\]", "Seven are free.\nRESULT: \\(7\\)",
+                                                      "It adds up.\n$$\n\\boxed{7\\text{ beds}}\n$$")], ["7", "7", "Ward C", "7", "7 beds"])
+        self.assertNotEqual(T.result_of(boxed(7))[1], T.result_of(boxed(9))[1])          # two answers that end in the same bracket have not said the same
+        self.assertEqual(T.result_of("The share is this.\nRESULT: \\frac{3}{4}")[1], "\\frac{3}{4}")          # what a formula says stays as it is
 
     def test_a_reply_that_was_cut_off_or_is_a_program_has_no_result_of_its_own(self):
         from bridge.eic.model import Said

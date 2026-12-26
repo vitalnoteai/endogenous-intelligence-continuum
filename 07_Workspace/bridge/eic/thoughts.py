@@ -606,6 +606,16 @@ LEAD = (r"^[\s>*_`#-]*(?:(?:so|thus|therefore|hence)[\s*_`]*[:,][\s*_`]*(?:(?:fi
         r"|(?:final |the |my )*(?:answer|result)(?: is)?[\s*_`]*:?[\s*_`]*)")            # the words with which a last line says that the result follows. They are no part of it
 
 
+SET = re.compile(r"\\(?:boxed|text|textbf|mathrm|mathbf)\s*\{([^{}]*)\}")           # the box or the upright letters that a formula puts around what stands in it
+
+
+def unset(line):
+    """A line without what only typesets it: the brackets that open and close a formula, and the box around its result. A reading is the number, whatever frame the monitor draws around it."""
+    while (bare := SET.sub(r"\1", line)) != line:
+        line = bare
+    return re.sub(r"\\[\[\]()]|\$\$", " ", line).strip()
+
+
 def result_of(text):
     """An answer without its last line for EIC, and the bare result from that line: None if there is no single one, "" if it is not known. A reply that was cut off has not come to its result."""
     if not getattr(text, "cut", False) and (heads := [*HEADED.finditer(text)]) and (below := block(text[heads[-1].end():])) and below.count("\n") + 1 == sum(bool(l.strip().strip("`")) for l in text[heads[-1].end():].split("\n")):
@@ -613,10 +623,10 @@ def result_of(text):
     lines, bare = text.rstrip().split("\n"), None
     marked = [i for i, l in enumerate(lines) if re.match(r"[\s>*_`#-]*RESULT[\s*_`]*:", l)]
     if marked:
-        bare = re.sub(r"^[\s>*_`#-]*RESULT[\s*_`]*:", "", lines[marked[-1]]).strip().strip("*_`\"“”").strip()
+        bare = unset(re.sub(r"^[\s>*_`#-]*RESULT[\s*_`]*:", "", lines[marked[-1]])).strip("*_`\"“”").strip()
         lines = [l for i, l in enumerate(lines) if i not in marked]
     elif not getattr(text, "cut", False):       # forgotten: a short last line usually says it, unless it belongs to a program
-        written = [l for l in re.sub(PROGRAMS, "", text, flags=re.S).split("\n") if l.strip()]
+        written = [l for l in map(unset, re.sub(PROGRAMS, "", text, flags=re.S).split("\n")) if l]           # a formula often closes on a line of its own, and the result stands in the line above
         last, point = written[-1] if written else "", r"\s*(?:[-*•]|\d{1,2}[.)])\s"
         said = re.sub(LEAD, "", last, flags=re.I).strip().strip("*_`\"“”.").strip()
         listed = len(written) > 1 and all(re.match(point, l) for l in written[-2:])           # the last point of a list is one part of what was said, and not its result

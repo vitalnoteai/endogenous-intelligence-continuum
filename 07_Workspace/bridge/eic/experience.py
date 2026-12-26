@@ -925,10 +925,3 @@ class Experience:
                 out.append((score + kin + 0.25 * alike + 0.1 * (n["status"] == "qualified") + 0.05 * (n["right"] - n["wrong"]), n["seq"], n["id"], n["text"]))
         return [(i, text) for _, _, i, text in sorted(out, reverse=True)[:most]]
 
-    def records(self):
-        """What experience says about ways of going about things, in words the planner reads."""
-        held, grounds, out = self.state.memo("records") or {}, self.state.memo("grounds") or {}, []
-        from .thinking import NAMED
-        out += [f"Results that rested on {NAMED.get(g, g)} were right {right} of {n} times." for g, (right, n) in grounds.items() if n >= 3]
-        out += [f"For {work}: {', '.join(f'{NAMED.get(g, g)} was right {r} of {n} times' for g, (r, n) in ways.items())}." for work, ways in list(held.items())[-12:] if work and sum(n for _, n in ways.values()) >= 2]
-        return out
