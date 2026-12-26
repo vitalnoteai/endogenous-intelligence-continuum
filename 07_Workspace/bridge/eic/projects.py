@@ -25,11 +25,12 @@ from time import time
 
 from pyflakes import checker, messages
 
-from . import cases as C, courses as K, formulas as F, paths as W, plans as L, program as P, sources as Q, target as G, thoughts as T, units as U
+from . import cases as C, courses as K, formulas as F, paths as W, plans as L, program as P, sources as Q, tables as B, target as G, thoughts as T, units as U
 from .model import Cut, Silent
 
 FILE = r"(?<![\w/.])(?:\./)?((?:[\w-]+/)*[\w-]+\.(?:csv|tsv|json|npy|npz|png|svg|pdf|md|txt|html|xlsx|parquet))(?![\w/])"
 KEPT = 7000                         # letters of what is known about the files that every step gets to see
+PAGES = "\nimport pdfplumber\nanswer = []\nwith pdfplumber.open(path) as pdf:\n    for page in pdf.pages:\n        text = page.extract_text() or ''\n        try:\n            {}\n        except Exception:\n            pass\n        answer.append(text)\n"      # the program that reads a document page by page, and what it does with each page besides
 RUN, ROOM = 400, 3_000_000_000      # seconds that one run may take, and bytes of memory
 USUAL = ("numpy", "pandas", "scipy", "matplotlib", "sympy", "sklearn", "networkx")          # libraries that programs may use, as far as they are there
 PLOT, PAUSE, DOUBT, NEXT, CARE = 900, 400, 900, 900, 2000       # word parts it may think before it takes the work apart, before the second person writes a function, where two people disagree, before every step that changes a program, and before it judges the work of another
@@ -1985,6 +1986,15 @@ def brought(versions):
     return [(kind, x) for v in versions for kind, x, _ in v["body"].get("course") or () if kind]
 
 
+def paged(folder, name):
+    """The pages of a PDF file that lies in a request's folder, as text. One program reads them in the sealed room and lays out their wide tables. Whatever goes wrong with the tables of a document,
+    its pages are still read: then the program runs once more without them."""
+    given, fine = {"path": f"data/{name}"}, lambda out: bool(out.get("ok")) and isinstance(out.get("value"), list)
+    out = P.run(Path(B.__file__).read_text("utf-8") + PAGES.format("text = laid([{k: w[k] for k in ('text', 'x0', 'x1', 'top', 'bottom')} for w in page.extract_words()]) or text"), seconds=120, folder=folder, given=given)
+    out = out if fine(out) else P.run(PAGES.format("pass"), seconds=120, folder=folder, given=given)
+    return [str(page) for page in out["value"]] if fine(out) else []
+
+
 class Projects:
     """The steps of a piece of work, proposed one by one from what the shared state holds. The best version so far always lies ready in the folder."""
 
@@ -1998,12 +2008,12 @@ class Projects:
         return self.state.root / "work" / rid
 
     def pages(self, rid, name):
-        """What a document that came with a request says, page by page. A program reads it in the sealed room, since nobody knows what whoever made the file put into it."""
+        """What a document that came with a request says, page by page. A program reads it in the sealed room, since nobody knows what whoever made the file put into it.
+        Where a page holds a wide table, the same program puts every number of it under the name of its column (tables.py), from where the words stand on the page."""
         path = self.folder(rid) / "data" / name
         if not name.lower().endswith(".pdf"):
             return [path.read_text("utf-8", "replace")] if path.is_file() else []
-        out = P.run("import pdfplumber\nanswer = []\nwith pdfplumber.open(path) as pdf:\n    for page in pdf.pages:\n        answer.append(page.extract_text() or '')\n", seconds=120, folder=self.folder(rid), given={"path": f"data/{name}"})
-        return [str(page) for page in out["value"]] if out.get("ok") and isinstance(out.get("value"), list) else []
+        return paged(self.folder(rid), name)
 
     def lay_out(self, rid, files):
         for name, body in files:

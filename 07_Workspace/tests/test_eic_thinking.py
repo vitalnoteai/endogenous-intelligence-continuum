@@ -390,6 +390,32 @@ class Answering(Talk):
         self.assertEqual(view["answer"], "About 2 million")
         self.assertEqual(sum(f["way"] == "draft" and f["status"] == "found" and "Of which" in (f["answer"] or "") for f in self.mind.thinking.trail(view["id"])), 0)
 
+    def test_a_request_that_brings_papers_of_its_own_does_not_go_on_from_one_about_others(self):
+        """A report came with a request that spoke of "this report". The request before it had been about another document, and EIC took the new one for its continuation,
+        as its own summary of it shared one common word with the earlier answer. Whoever wrote was shown that exchange, and the account ended with a sentence about the other document.
+        A new chart is a new patient."""
+        tale = "It has been written about in many books, and people still tell of it in the evenings."
+        ward, store = printed(f"Ward report\n{tale}\nNine beds were free on the ward in March."), printed(f"Store report\n{tale}\nForty pumps were in the store in March.")
+        nothing, earlier = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}, lambda view: self.mind.thinking.earlier(self.mind._request(view["id"]))
+        beds, pumps, april = "How many beds were free according to this report? Write one sentence.", "How many pumps were in the store according to this report? Write one sentence.", "And what does it say about April? Write one sentence."
+        self.speak(understand=meant(kind="text"), read=nothing, answer="Nine beds were free in March.", check=FINE)
+        self.ask(beds, files=[("ward.pdf", ward)], within=300)
+        self.speak(understand=meant(kind="text", follows=True, asks="Report the figures on beds and pumps"), read=nothing, answer=lambda told: "Forty pumps, and nine beds were free." if "Nine beds" in told else "Forty pumps were in the store.", check=FINE)
+        self.voice.heard.clear()
+        other = self.ask(pumps, files=[("store.pdf", store)], within=300)
+        self.assertEqual((other["answer"], other["meaning"]["follows"], earlier(other)), ("Forty pumps were in the store.", False, []))
+        self.assertFalse([part for part, told, _ in self.voice.heard if "Nine beds" in told or "<earlier>" in told])           # nobody was shown the exchange about the other report
+        self.speak(understand=meant(kind="text"), read=nothing, answer="It says nothing about April.", check=FINE)
+        same = self.ask(april, files=[("store.pdf", store)], within=300)
+        self.assertEqual(earlier(same), [(pumps, "Forty pumps were in the store.")])            # the same papers: that may well go on from the request before, and only from that one
+        again = self.ask(april.replace(" ", "  ") + "\n", files=[("store.pdf", store)], within=300)
+        self.assertEqual(earlier(again), [])              # the same words once more, however they are spaced: a measurement that is repeated is taken again, and not read off the last one
+        may = "And what about May, in one sentence?"
+        self.ask(may, within=300)
+        bare = self.ask("And June, in one sentence?", within=300)
+        self.assertEqual([" ".join(q.split()) for q, _ in earlier(bare)], [april, may])           # a request that brings nothing may mean whatever was said before it, and is told that in the order in which it was said
+        self.assertEqual(self.mind.thinking.papers(self.mind._request(same["id"])), ["store.pdf"])
+
     def test_a_new_question_is_not_taken_for_a_continuation(self):
         """The model calls nearly everything one. Whoever believes it drops a good answer, and reads the next patient's request in the light of the last one's."""
         self.speak(answer="Paris\nRESULT: Paris", opinion="Paris\nRESULT: Paris")
@@ -1251,6 +1277,8 @@ class Gaps(Talk):
             self.assertEqual(Q.mislabelled(said, parts), off, said)
         self.assertEqual(Q.mislabelled(line, [*parts, *Q.pages("other.pdf", own)]), [])
         self.assertEqual(Q.relabelled(f"First.\n{line}\nSee pages 3 and 4.", [(line, 3, 2)]), f"First.\n{line.replace('page 3', 'page 2')}\nSee pages 3 and 4.")
+        begun = line.replace(" (page 3).", ". Page 3, second section.")             # a label reads the same at the head of a sentence: one of three wrong pages went out because it began with a capital
+        self.assertEqual((Q.mislabelled(begun, parts), Q.relabelled(begun, [(begun, 3, 2)])), ([(begun, 3, 2)], begun.replace("Page 3", "Page 2")))
 
     def test_nobody_is_asked_about_a_document_without_it(self):
         """Asked for three limitations that a manuscript names, EIC looked through its best pages for one sentence that answers and found none. The request had been taken for one with a single right answer, and on that path
@@ -1362,6 +1390,36 @@ class Gaps(Talk):
         self.ask("I am preparing a briefing for the board from this report. Give me the income and how it changed in the quarter, the margin on lending, and whether anything in here says how the Harbour region is doing." + " Read it through first.", files=[("report.pdf", printed(*texts))], within=300)
         shown = next(told for part, told, _ in self.voice.heard if part == "read").split("</request>")[-1]
         self.assertEqual([n for n, text in enumerate(texts, 1) if text in shown], [2, 3, 5])
+
+    def test_what_a_person_sent_is_looked_for_in_what_they_sent_and_nowhere_else(self):
+        """For 12 of 33 requests that came with a document EIC went on to its books and to an encyclopedia elsewhere, with search words taken from that document: 20 look-ups, 1598 seconds.
+        19 brought nothing, and one brought a sentence about another year, which went into the draft as a finding. A value that stands in the chart is not looked up in a textbook,
+        and nobody reads a patient's notes out in the library."""
+        tale = "It has been written about in many books, and people still tell of it in the evenings by the fire."
+        pages = [f"A report on pumps\n{tale}", f"Costs\n{tale}\nThe pumps cost 40 crowns each in the first year.", f"Faults\n{tale}\nNine pumps failed in the second year."]
+        self.library(("Pumps", "A pump of this kind costs 90 crowns in most countries."))
+        nothing, found, opened, look = {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}, {"found": True, "finding": "The pumps cost 40 crowns each in the first year.", "source": 1, "answer": "", "search": ""}, [], Q.look
+        plan = meant(steps=[{"how": "look up", "what": "what pumps cost"}], kind="text")
+        ways = lambda view: [(f["what"], f["status"]) for f in self.mind.thinking.trail(view["id"]) if f["way"] == "look up"]
+        with patch.object(Q, "look", lambda place, *given, **more: opened.append(place) or look(place, *given, **more)):
+            self.speak(understand=plan, read=nothing, answer="They cost 40 crowns each.", check=FINE)
+            whole = self.ask("What do the pumps cost? Write a short account of it.", files=[("report.pdf", printed(*pages))], within=300)
+            self.assertEqual((ways(whole), opened, whole["answer"]), ([(Q.SENT, "nothing")], [], "They cost 40 crowns each."))          # all of it lay before whoever wrote: nothing was left to look in, and no book was opened
+            self.voice.desk, self.voice.reads = (lambda: 80), (lambda: 50.0)            # a reader before whom one page lies
+            self.addCleanup(lambda: [delattr(self.voice, name) for name in ("desk", "reads") if name in vars(self.voice)])
+            part = self.ask("What do these pumps cost? Write a short account of it.", files=[("report.pdf", printed(*pages))], within=300)
+            self.assertEqual((ways(part), opened), ([(Q.SENT, "nothing"), ("what pumps cost", "nothing")], []))          # the pages that did not lie there were read for what the plan named, and no book was opened
+            self.speak(understand=plan, read=found, answer="They cost 40 crowns each.", check=FINE)
+            told = self.ask("What does one of the pumps cost? Write a short account of it.", files=[("report.pdf", printed(*pages))], within=300)
+            self.assertEqual((ways(told), opened), ([(Q.SENT, "found")], []))            # their records have answered: a search that was planned before anybody had opened them is not gone
+            r, later = self.mind._request(told["id"]), {"turn": 1, "steps": [{"how": "look up", "what": "which pumps failed", "turn": 1}]}
+            again = list(self.mind.thinking.planned(r, r["meaning"], {**r["need"], **later}, self.mind.thinking.trail(told["id"]), [], self.voice))
+            self.assertEqual([(w.action, w.gone[1]) for w in again], [("look up", "which pumps failed")])           # one that was planned after a draft was found wanting is gone, in the pages that did not lie there
+            for name in ("desk", "reads"):
+                delattr(self.voice, name)
+            self.speak(understand=plan, read=nothing, answer="I do not know what they cost.", check=FINE)
+            self.ask("What do pumps cost? Write a short account of it.", within=300)
+            self.assertIn("library", opened)              # a request that brings nothing is looked up in the books as before
 
     def test_their_records_are_read_by_one_reader_and_only_for_as_long_as_leaves_time_to_write(self):
         """A report of 44 pages came with a request that allowed twenty minutes. Two readers went through it side by side, each at half the speed, until 55 seconds before the time was up.

@@ -24,6 +24,8 @@ from threading import Lock
 
 import httpx
 
+from . import tables as B
+
 AGENT = {"User-Agent": "EIC-Workspace/1.0 (reference look-up)", "Accept-Encoding": "gzip"}
 WORD = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|[^\W_]+(?:[.'’-][^\W_]+)*")
 PLACES = {
@@ -121,7 +123,7 @@ PIECE = 300                 # letters after which a row of a table or a list, wh
 def pieces(paragraph):
     """A paragraph in the parts that can stand for themselves, without its heading."""
     out = []
-    for part in re.split(END, HEADING.sub("", paragraph, 1)):
+    for part in re.split(END, paragraph[len(head[0]):] if (head := HEADING.match(paragraph)) else paragraph):          # only where it stands first: the letter of a column in a table is no heading
         while len(part) > 1.5 * PIECE:
             cut = next(c for mark in ("; ", ", ", " ", "") if (c := part.rfind(mark, PIECE // 3, PIECE) + len(mark)) >= PIECE // 3)
             out.append(part[:cut].strip())
@@ -764,7 +766,7 @@ def named(texts, parts):
     return {where for _, where, _ in parts if (at := re.match(r"page (\d+) of ", where)) and at[1] in told}
 
 
-MENTION = r"\bpages?\s+(\d+(?:(?:\s*,\s*|\s+and\s+|\s+to\s+|\s*[-–]\s*)\d+)*)"          # "page 4", "pages 2 and 5", "pages 7 to 9"
+MENTION = r"(?i)\bpages?\s+(\d+(?:(?:\s*,\s*|\s+and\s+|\s+to\s+|\s*[-–]\s*)\d+)*)"      # "page 4", "pages 2 and 5", "pages 7 to 9", and "Page 4" where a sentence begins with it
 
 
 def mislabelled(text, parts):
@@ -797,7 +799,7 @@ def mislabelled(text, parts):
 def relabelled(text, off):
     """An answer with the pages put right that mislabelled() found in it."""
     for line, n, best in off:
-        text = text.replace(line, re.sub(rf"(\bpages?\s+){n}\b", rf"\g<1>{best}", line))
+        text = text.replace(line, re.sub(rf"(?i)(\bpages?\s+){n}\b", rf"\g<1>{best}", line))
     return text
 
 
@@ -813,13 +815,15 @@ def entered(about):
 
 
 def pages(name, texts, run=1100):
-    """A document that came with a request, as parts to read: [(its name, where the part stands, [what it says])]. A page is one part, and a page that goes on for long is read in runs of whole lines."""
+    """A document that came with a request, as parts to read: [(its name, where the part stands, [what it says])]. A page is one part, and a page that goes on for long is read in runs of whole lines.
+    A run that begins within a table whose numbers stand under the letters of their columns begins with the names of those columns once more: a sheet that is cut in two gets its head copied onto the lower half."""
     parts = []
     for n, text in enumerate(texts, 1):
-        runs, now = [], []
+        runs, now, head = [], [], None
         for line in filter(None, (line.strip() for line in str(text).split("\n"))):
+            head = line if line.startswith(B.HEAD) else head
             if now and sum(map(len, now)) + len(now) + len(line) > run:
-                runs, now = [*runs, now], []
+                runs, now = [*runs, now], [head] if head and head != line and B.ROW.search(line) else []
             now.append(line)
         runs += [now] if now else []
         parts += [(name, f"page {n} of {name}" + (f", part {k}" if len(runs) > 1 else ""), ["\n".join(lines)]) for k, lines in enumerate(runs, 1)]

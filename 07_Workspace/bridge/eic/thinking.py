@@ -14,7 +14,7 @@ Every step is a piece of work that the controller weighs, starts and learns from
 the shared state. So the trail survives a restart, other mechanisms can use it, and the person can follow it.
 """
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, takewhile
 from math import erf, log, prod
 from pathlib import Path
 from time import monotonic, time
@@ -296,9 +296,21 @@ class Thinking:
             yield from self.experience.studying(model)
 
     def earlier(self, r, most=2):
-        """The exchange before a request, for requests that go on from there."""
+        """The exchange before a request, for requests that go on from there. A request that brings papers of its own goes on only from an exchange about the same papers,
+        and a request in the very words of the one before it does not go on from that one.
+
+        A new chart is a new patient, and a measurement that is repeated is taken again and not read off the last one. A request came with a report and spoke of "this report".
+        The request before it had been about another document. EIC took the new one for its continuation, as its own summary of it shared one common word with the earlier answer,
+        whoever wrote was shown that exchange, and the account ended with a sentence about the other document. 5 of 33 requests that came with a document had been read like that."""
+        own, said = self.papers(r), " ".join(r["text"].split())
         before = self.state.find("request", f"seq<? AND answer IS NOT NULL AND {self.state.ASKED}", (r["seq"],), "seq DESC", most)
-        return [(b["text"], b["answer"]) for b in reversed(before)]
+        goes = takewhile(lambda b: (not own or self.papers(b) == own) and " ".join(b["text"].split()) != said, before)
+        return [(b["text"], b["answer"]) for b in reversed(list(goes))]
+
+    @staticmethod
+    def papers(r):
+        """The names of what came with a request."""
+        return sorted((r["need"] or {}).get("files") or ())
 
     @staticmethod
     def late(r):
@@ -859,10 +871,26 @@ class Thinking:
     def planned(self, r, meaning, need, trail, mine, model):
         """The planned ways of finding something out that have not been gone yet."""
         done, stages = {f["step"] for f in trail if f["step"] is not None}, [w.stage for w in mine]
-        opened = "own text" in stages or bool(self.documents(r)) and self.unopened(r, trail)          # somebody is reading what the person sent, or nobody has yet: one reader of their records at a time, and nobody looks elsewhere before for what may stand in them
+        opened = "own text" in stages or bool(self.documents(r)) and (self.unopened(r, trail) or not self.aside(r) or not need.get("turn", 0) and self.spoken(trail))
+        # Somebody is reading what the person sent, or nobody has yet: one reader of their records at a time. Where all of them lie before whoever answers, there is nowhere left to look.
+        # And a search that was planned before anybody had opened them is not gone once they have answered: it was thought up without them, and mostly names the document itself
         for i, s in enumerate(need.get("steps") or []):
             if s["turn"] == need.get("turn", 0) and s["how"] not in ("know", "reason", "build", *(["compute"] if need.get("shown") else [])) and i not in done and not any(stage.endswith((f"#{i}", f"#{s['how'].split(' ', 1)[-1]}")) for stage in stages) and not (opened and s["how"].startswith("look up")):
                 yield self.step(r, meaning, i, s, model)
+
+    @staticmethod
+    def spoken(trail):
+        """Has a reading of what the person sent found something that answers?"""
+        return any(f["way"] == "look up" and f["status"] == "found" for f in trail)
+
+    def aside(self, r):
+        """The parts of what a person sent that do not lie before whoever answers. What is asked about their records is looked for there, and nowhere else.
+
+        A value that stands in the chart is not looked up in a textbook, and nobody reads a patient's notes out in the library. For 12 of 33 requests that came with a document EIC went on
+        to its books and to an encyclopedia elsewhere, with search words taken from that document: 20 look-ups of 51 to 201 seconds, 1598 seconds in all. 19 brought nothing,
+        and one brought a sentence about another year, which went into the draft as a finding."""
+        on = set((self.entry.get(r["id"]) or {}).get("on") or ())
+        return [m for m in self.brought(r)[0] if m[1] not in on]
 
     @staticmethod
     def recalled(trail, most=60):
@@ -968,10 +996,9 @@ class Thinking:
         if how == "compute":
             return self.computing(r, meaning, i, s, model)
         if how.startswith("look up"):
-            material, rest = self.brought(r) if self.documents(r) else ((), r["text"])          # what is asked about a document is looked for in the document first
-            on = set((self.entry.get(rid) or {}).get("on") or ())
-            material = [m for m in material if m[1] not in on]          # but not in the pages that lie before whoever answers
-            return self.work("look up", r, lambda stop: T.look_up(model, {**r, "text": rest}, meaning, what, [*([Q.SENT] if material else []), *self.places(how)], stop, own=material), lambda out: self.looked(rid, i, s, out), stage=stage, worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", what, i))
+            sent = bool(self.documents(r))
+            material, rest = (self.aside(r), self.brought(r)[1]) if sent else ((), r["text"])          # what is asked about a document is looked for in the document, in the pages that do not lie before whoever answers
+            return self.work("look up", r, lambda stop: T.look_up(model, {**r, "text": rest}, meaning, what, [Q.SENT] if sent else self.places(how), stop, own=material), lambda out: self.looked(rid, i, s, out), stage=stage, worth=2.0 * self.learned("source", meaning.get("work")), gone=("look up", what, i))
         name = how.split(" ", 1)[1]
         if how.startswith("tool "):
             return self.using(r, meaning, i, s, self.experience.tool(name), model)

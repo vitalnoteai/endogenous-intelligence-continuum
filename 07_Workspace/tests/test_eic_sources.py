@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import httpx
 
-from bridge.eic import model as M, sources as Q, thoughts as T
+from bridge.eic import model as M, projects as J, sources as Q, tables as B, thoughts as T
 from bridge.eic.thinking import WAYS, Thinking
 
 try:
@@ -263,6 +263,224 @@ class Spread(unittest.TestCase):
         long = Q.facets(" ".join(f"Sentence number {n} names thing {n}." for n in range(1, 21)))
         self.assertEqual([part.split()[2] for part in long], [str(n) for n in (1, 2, 3, 4, *range(9, 21))])            # of a long request the beginning and the end, where people say what they want
         self.assertEqual(Q.facets("The backlog fell from 14,415 to 10,684.5 units; say why, and what it cost."), ["The backlog fell from 14,415 to 10,684.5 units, say why, and what it cost."])         # a part with one word to search for goes with the one before it, and the comma in a number parts nothing
+
+
+EDGES = (200.0, 250.0, 300.0, 350.0, 400.0)         # where the numbers of five columns end
+WARDS = ("All Wards", "North Wing", "South Wing", "Day Clinic", "Kessel Unit", "East Wing", "West Wing", "Old House", "New House", "Burn Unit", "Child Ward", "Night Clinic")
+
+
+def words(top, *pieces):
+    """The words of one line of a page where they stand: a piece is (where it begins, its text) or (its text, where it ends). A letter is five points wide and seven high."""
+    out = []
+    for a, b in pieces:
+        text, x = (a, b - sum(5.0 * len(w) + 1.5 for w in a.split()) + 1.5) if isinstance(a, str) else (b, a)
+        for w in text.split():
+            out.append({"text": w, "x0": x, "x1": x + 5.0 * len(w), "top": top, "bottom": top + 7.0})
+            x += 5.0 * len(w) + 1.5
+    return out
+
+
+def row(top, name, *numbers, edges=EDGES):
+    """A row of a table: its name at the margin, and each number where its column ends. None is a cell with nothing in it."""
+    return words(top, *([(36.0, name)] if name else []), *((str(n), edge) for n, edge in zip(numbers, edges) if n is not None))
+
+
+def sheet(n):
+    """A table of n columns as the words of a page: heads on two lines, and three rows."""
+    edges = [200.0 + 50 * k for k in range(n)]
+    heads = [w for part in (0, 1) for w in words(112.0 + 8 * part, *((name.split()[part], edge) for name, edge in zip(WARDS, edges)))]
+    return [*heads, *(w for r, name in enumerate(("Beds in use", "Staff on duty", "Falls reported")) for w in row(130.0 + 9 * r, name, *(100 + 7 * r + k for k in range(n)), edges=edges))]
+
+
+HEADS = [*words(112.0, ("All", 200.0), ("North", 250.0), ("South", 300.0), ("Day", 350.0), ("Kessel", 400.0)), *words(120.0, (36.0, "(in units)"), ("Wards", 200.0), ("Wing", 250.0), ("Wing", 300.0), ("Clinic", 350.0), ("Unit", 400.0))]
+ROWS = [*row(130.0, "Beds in use", 412, 96, 104, 150, 62), *row(139.0, "Staff on duty", 388, 90, None, 148, 60), *row(148.0, "Falls reported", 12, 3, 4, 1, 4)]
+NAMED = "Columns of the table below: [A] All Wards; [B] North Wing; [C] South Wing; [D] Day Clinic; [E] Kessel Unit"
+LAID = ["Beds in use: [A] 412 [B] 96 [C] 104 [D] 150 [E] 62", "Staff on duty: [A] 388 [B] 90 [D] 148 [E] 60", "Falls reported: [A] 12 [B] 3 [C] 4 [D] 1 [E] 4"]
+NARROW = patch.object(B, "WIDE", 4)                 # from which width on a table is laid out is a measured setting. These cases are about how it is done
+
+
+def printed_at(*pages):
+    """Pages as the bytes of a PDF file, with each piece of text where it is put: a page is [(from the left, from the top, text)]."""
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [%s] /Count %d >>" % (b" ".join(b"%d 0 R" % (4 + 2 * n) for n in range(len(pages))), len(pages)), b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    for n, page in enumerate(pages):
+        stream = b"".join(b"BT /F1 8 Tf 1 0 0 1 %.2f %.2f Tm (%s) Tj ET\n" % (x, 842 - top, text.replace("(", "\\(").replace(")", "\\)").encode("latin-1")) for x, top, text in page)
+        objects += [b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>" % (5 + 2 * n), b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream"]
+    out, at = b"%PDF-1.4\n", []
+    for n, body in enumerate(objects, 1):
+        at.append(len(out))
+        out += b"%d 0 obj\n" % n + body + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1) + b"".join(b"%010d 00000 n \n" % a for a in at)
+    return out + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, xref)
+
+
+class Columns(unittest.TestCase):
+    """A lab sheet is read across from the name of the test and down from the head of the column. The text of a page keeps the rows of a table and loses its columns."""
+
+    @NARROW
+    def test_every_number_of_a_wide_table_stands_under_the_name_of_its_column(self):
+        """A report's table had six groups side by side, their heads broken over two lines. In the text of the page the last head read as two words on two lines, no number carried a name,
+        and asked to set one group against all, EIC took the figures of another table."""
+        page = [*words(90.0, ("Annual", 250.0), ("review", 350.0)),                                 # what stands above the title is no head, although it stands over two columns
+                *words(100.0, (36.0, "Table 4. Beds and staff by ward in the second quarter")), *HEADS, *ROWS,
+                *words(157.0, (36.0, "Infections acquired on the")), *row(160.2, "", 9, 2, 3, 1, 3), *words(163.4, (36.0, "ward")),          # a name in two lines, with its numbers between them
+                *words(173.0, (36.0, "Outcomes")), *row(182.0, "Discharged home", 301, 70, 81, 120), *words(183.0, ("30", 400.0)),          # a number that is set a little lower stands in its line
+                *row(191.0, "Change on the year (%)", "-3.1", "(0.4)", "N/M", "n/a", "12.5%"), *row(200.0, "Cost of a bed day", "$1,234", "–", "1,180.50", "+7", "€95"),
+                *words(218.0, (36.0, "Figures as reported by the wards."))]
+        self.assertEqual(B.laid(page).split("\n"), ["Annual review", "Table 4. Beds and staff by ward in the second quarter", "(in units)", NAMED, *LAID,
+                                                    "Infections acquired on the ward: [A] 9 [B] 2 [C] 3 [D] 1 [E] 3", "Outcomes", "Discharged home: [A] 301 [B] 70 [C] 81 [D] 120 [E] 30",
+                                                    "Change on the year (%): [A] -3.1 [B] (0.4) [C] N/M [D] n/a [E] 12.5%", "Cost of a bed day: [A] $1,234 [B] – [C] 1,180.50 [D] +7 [E] €95", "Figures as reported by the wards."])
+        self.assertEqual(B.laid([*words(60.0, ("Ward", 200.0), ("report", 250.0), ("for", 300.0), ("the", 350.0), ("spring", 400.0)), *HEADS, *ROWS]).split("\n"),
+                         ["Ward report for the spring", "(in units)", NAMED, *LAID])                 # nor is what stands above a wide white, where no title tells
+        quiet = [*words(80.0, ("Ward", 250.0), ("report", 350.0)), *words(92.0, (36.0, "Second quarter")), *words(102.0, (36.0, "As reported")), *HEADS, *ROWS]
+        self.assertEqual(B.laid(quiet).split("\n"), ["Ward report", "Second quarter", "As reported", "(in units)", NAMED, *LAID])           # or above two lines that name no column
+        self.assertTrue(B.ROW.search(LAID[1]) and NAMED.startswith(B.HEAD) and not B.ROW.search("Outcomes") and not B.ROW.search("It reads: [see page 4] and no more."))
+
+    @NARROW
+    def test_a_heading_names_the_one_column_whose_numbers_it_stands_over(self):
+        across = B.laid([*words(104.0, (242.0, "By wing of the house")), *HEADS, *ROWS]).split("\n")
+        self.assertEqual(across, ["By wing of the house", "(in units)", NAMED, *LAID])              # it reaches from the second column to the third
+        wide = B.laid([*words(104.0, (305.0, "Outpatient care")), *HEADS, *ROWS]).split("\n")
+        self.assertEqual(wide, ["Outpatient care", "(in units)", NAMED, *LAID])                     # over the numbers of one column only, and wider than that column stands apart from the one before it
+        close = (200.0, 228.5, 300.0, 350.0, 400.0)                                                  # two columns so close that their heads nearly touch: half the height of a letter apart
+        heads = [w for part in (0, 1) for w in words(112.0 + 8 * part, *((name.split()[part], edge) for name, edge in zip(WARDS, close)))]
+        self.assertEqual(B.laid([*heads, *row(130.0, "Beds in use", 412, 96, 104, 150, 62, edges=close), *row(139.0, "Staff on duty", 388, 90, None, 148, 60, edges=close), *row(148.0, "Falls reported", 12, 3, 4, 1, 4, edges=close)]).split("\n"), [NAMED, *LAID])
+        few = lambda end: [*words(112.0, ("All", 200.0), ("North", 250.0), ("South", 300.0), ("Day", 350.0)), *words(120.0, ("Wards", 200.0), ("Wing", 250.0), ("Wing", 300.0), ("Clinic", 350.0), ("Unit", end)),
+                           *row(130.0, "Beds in use", 412, 96, 104, 150, 6), *row(139.0, "Staff on duty", 388, 90, 99, 148, 5), *row(148.0, "Falls reported", 12, 3, 4, 1, 4)]
+        self.assertEqual(B.laid(few(394.0)).split("\n")[0], "Columns of the table below: [A] All Wards; [B] North Wing; [C] South Wing; [D] Day Clinic; [E] Unit")           # beside narrow numbers, in the white that is theirs
+        self.assertIsNone(B.laid(few(381.0)))                                                       # in the white between two columns it is nobody's
+        astride = B.laid([*words(112.0, ("All", 200.0), ("North", 250.0), ("South", 300.0), ("Day", 350.0), ("Kessel", 400.0)), *few(381.0)[4:]]).split("\n")
+        self.assertEqual(astride[:2], ["Unit", "Columns of the table below: [A] All Wards; [B] North Wing; [C] South Wing; [D] Day Clinic; [E] Kessel"])                     # and joins neither name
+
+    @NARROW
+    def test_a_table_below_another_goes_by_the_same_columns(self):
+        years = (165.0, *EDGES)
+        below = [*HEADS, *ROWS, *words(170.0, (36.0, "Earlier years")), *words(178.0, (36.0, "(as they were)")),
+                 *row(188.0, "Beds in use", 2030, 400, 90, 100, 151, 59, edges=years), *row(197.0, "", 2029, 395, 91, 99, 149, 56, edges=years), *row(206.0, "Falls reported", 2030, 14, 5, 4, 2, 3, edges=years)]
+        self.assertEqual(B.laid(below).split("\n"), ["(in units)", NAMED, *LAID, "Earlier years", "(as they were)", NAMED, "Beds in use 2030: [A] 400 [B] 90 [C] 100 [D] 151 [E] 59",
+                                                     "Beds in use 2029: [A] 395 [B] 91 [C] 99 [D] 149 [E] 56", "Falls reported 2030: [A] 14 [B] 5 [C] 4 [D] 2 [E] 3"])           # the year has no head: it goes with the name, and a row without a name goes on under the one above
+
+    @NARROW
+    def test_a_number_that_reaches_into_two_columns_stands_in_none(self):
+        """Numbers that were printed without a white between them come off the page as one word. Under the head of one column it would read as that column's figure."""
+        reach = [*HEADS, *ROWS, *row(157.0, "Discharged home", 301, 70, 81, 120, 30), *row(166.0, "Billed in all", 412, None, "1,234,567,890,123", 150, 62)]
+        self.assertEqual(B.laid(reach).split("\n"), ["(in units)", NAMED, *LAID, "Discharged home: [A] 301 [B] 70 [C] 81 [D] 120 [E] 30", "Billed in all 412 1,234,567,890,123 150 62"])        # and the columns are where they were
+        beds = [(f"Ward {n + 1} beds in use", 400 + n, 90 + n, 100 + n, 150 + n, 60 + n) for n in range(13)]
+        long = [*HEADS, *(w for n, bed in enumerate(beds) for w in row(130.0 + 9 * n, *bed)), *row(247.0, "Billed last year", 412, None, "1,234,567,890,123", 150, 62), *row(256.0, "Billed this year", 433, None, "1,301,220,400,718", 161, 70),
+                *row(265.0, "Moved in and out", 412, None, 104, 150, 62), *words(265.0, ("3", 243.0), ("4", 250.0))]
+        self.assertEqual(B.laid(long).split("\n"), ["(in units)", NAMED, *(f"{name}: [A] {a} [B] {b} [C] {c} [D] {d} [E] {e}" for name, a, b, c, d, e in beds),
+                                                    "Billed last year 412 1,234,567,890,123 150 62", "Billed this year 433 1,301,220,400,718 161 70",            # two such rows in a long table make no column either
+                                                    "Moved in and out 412 3 4 104 150 62"])                                                                      # nor does anybody choose between two numbers in one column
+
+    @NARROW
+    def test_a_table_beside_running_text_is_left_alone(self):
+        """On a page set in two columns a table stood in the right one. Its rows had no names, each line of the text to its left was taken for one, and words of the text above it for the heads of its columns."""
+        edges = (240.0, 290.0, 340.0, 390.0, 440.0)
+        left = ("the wards said that", "they had counted", "every bed twice", "and found them", "in good order,", "as the matron", "had asked them", "to do. The count", "was then written", "into her book")
+        right = {0: words(96.0, (190.0, "and the matron wrote it")), 1: words(104.0, (190.0, "down in her own book")), 2: words(112.0, *((name.split()[0], edge) for name, edge in zip(WARDS, edges))),
+                 3: words(120.0, *((name.split()[1], edge) for name, edge in zip(WARDS, edges))), 4: row(130.0, "", 412, 96, 104, 150, 62, edges=edges), 5: row(139.0, "", 388, 90, 99, 148, 60, edges=edges),
+                 6: row(148.0, "", 12, 3, 4, 1, 4, edges=edges), 7: words(157.0, (190.0, "as she had expected")), 8: words(166.0, (190.0, "and nobody doubted")), 9: words(175.0, (190.0, "the figures after that"))}
+        self.assertIsNone(B.laid([w for n, text in enumerate(left) for w in (*words(right[n][0]["top"], (36.0, text)), *right[n])]))
+        two = lambda top: words(top, (36.0, "the wards said"), (150.0, "and the matron wrote"))                 # a line that is set in two columns, with a white between them
+        self.assertEqual(B.laid([*HEADS, *ROWS, *two(157.0), *two(166.0)]).split("\n"), ["(in units)", NAMED, *LAID, *["the wards said and the matron wrote"] * 2])              # two such lines are not yet a page in columns
+        across = lambda top: words(top, (36.0, "Figures as reported by the wards in the second quarter."))
+        self.assertEqual(B.laid([*HEADS, *ROWS, *two(157.0), *across(166.0), *two(175.0), *across(184.0), *two(193.0), *across(202.0)]).split("\n")[:5], ["(in units)", NAMED, *LAID])         # nor is a white that half the lines write across
+        apart = lambda top: [w for x, text in ((36.0, "Figures"), (77.0, "as"), (93.0, "reported"), (139.0, "by"), (155.0, "the"), (176.0, "wards.")) for w in words(top, (x, text))]
+        self.assertEqual(B.laid([*HEADS, *ROWS, *apart(157.0), *apart(166.0), *apart(175.0)]).split("\n")[:5], ["(in units)", NAMED, *LAID])              # or the spaces between words that are set wide
+        far = [*two(20.0), *two(28.0), *two(36.0), *(w for n, name in enumerate(WARDS[:7]) for w in words(44.0 + 8 * n, (36.0, name.split()[0]))), *HEADS, *ROWS]
+        self.assertEqual(B.laid(far).split("\n")[-5:], ["(in units)", NAMED, *LAID])                 # and how the page is set far above a table says nothing about the table
+
+    @NARROW
+    def test_what_is_not_certain_stays_as_it_was(self):
+        """A wrong head is worse than none: it is read with the same trust as a right one."""
+        heads = lambda *names: [w for k, name in enumerate(names) for n, part in enumerate(name.split("/")) if part for w in words(112.0 + 8 * n, (part, EDGES[k]))]
+        for names in (("All/Wards", "North/Wing", "South/Wing", "Day/Clinic", ""), ("All/Wards", "North/Wing", "", "Day/Clinic", "Kessel/Unit"),          # a column that nothing names, at the end or in the middle
+                      ("All/Wards", "North/Wing", "North/Wing", "Day/Clinic", "Kessel/Unit"),                                                              # two columns of one name
+                      ("All/Wards", "North/Wing", "South/Wing", "Day/Clinic", "]27/!")):                                                                   # a name without a letter in it
+            self.assertIsNone(B.laid([*heads(*names), *ROWS]), names)
+        far = (200.0, 300.0, 400.0, 500.0, 600.0)                                                   # running text that is set in a column above a table stands over the numbers of one column, line after line
+        prose = lambda lines: [*words(120.0, ("Wards", 200.0), ("Wing", 300.0), ("House", 400.0), ("Clinic", 500.0)), *(w for n in range(lines) for w in words(120.0 - 8 * n, ("kept by the matron", 600.0))),
+                               *row(130.0, "Beds in use", 412, 96, 104, 150, 62, edges=far), *row(139.0, "Staff on duty", 388, 90, 99, 148, 60, edges=far), *row(148.0, "Falls reported", 12, 3, 4, 1, 4, edges=far)]
+        self.assertTrue(B.laid(prose(3)).split("\n")[0].endswith("[D] Clinic; [E] kept by the matron kept by the matron kept by the matron"))
+        self.assertIsNone(B.laid(prose(4)))                                                         # a name that goes on for more than a line is no name
+        self.assertIsNotNone(B.laid([*heads("All/Wards", "North/Wing", "South/Wing", "Day/Clinic", "Q4"), *ROWS]))
+        many = [200.0 + 30 * k for k in range(27)]
+        bays = lambda n: [*words(120.0, *((f"Bay{k}", edge) for k, edge in zip(range(n), many))), *(w for r in range(3) for w in row(130.0 + 9 * r, "Beds in use", *range(10 + r, 10 + r + n), edges=many))]
+        self.assertTrue(B.laid(bays(26)).split("\n")[0].endswith("; [Z] Bay25"))
+        self.assertIsNone(B.laid(bays(27)))                                                         # more columns than there are letters to call them by
+        astray = [*HEADS, *ROWS, *row(157.0, "Seen at night", 40, 9, 11, 13, 7, edges=(215.0, 265.0, 315.0, 365.0, 415.0)), *row(166.0, "Seen by day", 41, 9, 12, 13, 7, edges=(228.0, 278.0, 328.0, 378.0, 428.0))]
+        self.assertIsNone(B.laid(astray))                                                           # two rows of five print where no column stands, and make none of their own
+        self.assertEqual(B.laid([*HEADS, *ROWS, *row(157.0, "Discharged home", 301, 70, 81, 120, 30), *row(166.0, "Seen at night", 40, 9, 11, 13, 7, edges=(225.0, 275.0, 325.0, 375.0, 425.0))]).split("\n")[-2:],
+                         ["Discharged home: [A] 301 [B] 70 [C] 81 [D] 120 [E] 30", "Seen at night 40 9 11 13 7"])             # one row of five that does: it stays as it was, and the others are laid out
+        self.assertIsNone(B.laid([*HEADS, *row(130.0, "", 412, 96, 104, 150, 62), *row(139.0, "", 388, 90, 99, 148, 60), *row(148.0, "", 12, 3, 4, 1, 4)]))         # numbers that nothing names, as beside the axis of a chart
+        self.assertIsNone(B.laid([*HEADS, *row(130.0, "Beds in use", 412, 96, 104, 150, 62), *row(139.0, "Staff on duty", 388, 90, 99, 148, 60)]))                  # two rows are no table
+        loose = [*words(100.0, (36.0, "The first ward counted 12 34")), *words(109.0, (36.0, "The second ward, which is larger, counted 56 78")), *words(118.0, (36.0, "In the third ward the count for the whole of the year was 90 11"))]
+        self.assertIsNone(B.laid(loose))                                                            # lines that end in numbers which stand in no column
+        self.assertIsNone(B.laid(words(100.0, (36.0, "The wards reported 412 beds in use and 388 staff on duty."))))
+        self.assertIsNone(B.laid([]))
+        self.assertIsNone(B.laid([*HEADS, *ROWS, {"text": "x", "x0": 1e9, "x1": 1e9 + 5, "top": 300.0, "bottom": 307.0}]))                                # a word that stands where no page reaches
+        with patch.object(B, "MOST", len(HEADS) + len(ROWS) - 1):
+            self.assertIsNone(B.laid([*HEADS, *ROWS]))
+
+    def test_a_table_is_laid_out_from_the_width_on_at_which_that_was_measured_to_help(self):
+        """A row of three numbers is read by counting, and laying it out only makes the page longer."""
+        self.assertTrue(4 <= B.WIDE <= len(WARDS))
+        self.assertIsNone(B.laid(sheet(B.WIDE - 1)))
+        self.assertEqual(B.laid(sheet(B.WIDE)).split("\n")[0], B.HEAD + "; ".join(f"[{key}] {name}" for key, name in zip(B.KEYS, WARDS[:B.WIDE])))
+
+    def test_a_wide_table_below_a_narrow_one_goes_by_its_own_heads(self):
+        """Right under the last row of a narrow table stood the heads of a wide one. The narrow one was left as it was, and so the heads of the wide one were looked for from the top of the page:
+        what stood over its columns then were the rows of the table above, figures and all, and it was not laid out either."""
+        n = B.WIDE
+        lower = [{**w, "top": w["top"] + 45.0, "bottom": w["bottom"] + 45.0} for w in sheet(n)]
+        kept = [" ".join(name.split()[part] for name in WARDS[:n - 1]) for part in (0, 1)] + [f"{name} " + " ".join(str(100 + 7 * r + k) for k in range(n - 1)) for r, name in enumerate(("Beds in use", "Staff on duty", "Falls reported"))]
+        named = "Columns of the table below: " + "; ".join(f"[{B.KEYS[k]}] {WARDS[k]}" for k in range(n))
+        rows = [f"{name}: " + " ".join(f"[{B.KEYS[k]}] {100 + 7 * r + k}" for k in range(n)) for r, name in enumerate(("Beds in use", "Staff on duty", "Falls reported"))]
+        self.assertEqual(B.laid([*sheet(n - 1), *lower]).splitlines(), [*kept, named, *rows])
+
+    def test_a_part_that_begins_within_a_table_begins_with_its_columns(self):
+        """A sheet that is cut in two gets its head copied onto the lower half."""
+        rows = [f"Ward {n} beds in use: [A] {400 + n} [B] {90 + n} [C] {100 + n} [D] {150 + n} [E] {60 + n}" for n in range(40)]
+        parts = Q.pages("report.pdf", ["\n".join(["Table 4. Beds by ward", NAMED, *rows, "Figures as reported by the wards."]), "\n".join(["No table here."] * 120)])
+        table = [held[0].split("\n") for _, where, held in parts if where.startswith("page 1 ")]
+        self.assertTrue(len(table) > 2 and table[0][:2] == ["Table 4. Beds by ward", NAMED] and all(part[0] == NAMED and B.ROW.search(part[1]) for part in table[1:]))
+        self.assertEqual([line for part in table for line in part if line != NAMED], ["Table 4. Beds by ward", *rows, "Figures as reported by the wards."])            # every row once, in its order
+        self.assertTrue(all(len(held[0]) <= 1100 for _, _, held in parts) and not any(NAMED in held[0] for _, where, held in parts if where.startswith("page 2 ")))
+        say = ("The wards say more about this in their own reports, which the matron keeps. " * 2)[:99]
+        after = Q.pages("report.pdf", ["\n".join([NAMED, *rows[:3], *[say] * 30])])
+        self.assertEqual(sum(held[0].count(NAMED) for _, _, held in after), 1)                      # what follows a table is no part of it
+        begun = Q.pages("report.pdf", ["\n".join([*[say] * 10, NAMED, *rows[:3]])])
+        self.assertEqual([held[0] for _, _, held in begun], ["\n".join([say] * 10), "\n".join([NAMED, *rows[:3]])])                 # and a table that begins a part is headed once
+
+    def test_the_pages_of_a_document_come_with_their_tables_laid_out(self):
+        """The program that opens a file somebody sent is the one that lays its tables out: in the sealed room, from where the words stand."""
+        edges = [150.0 + 38 * k for k in range(len(WARDS))]
+        put = lambda top, name, numbers: [(36.0, top, name), *((edge - 4.448 * len(str(n)), top, str(n)) for n, edge in zip(numbers, edges))]
+        head = lambda top, part: [(edge - 13.4, top, name.split()[part]) for name, edge in zip(WARDS, edges)]
+        told = {"Beds in use": [400 + 7 * k for k in range(len(WARDS))], "Staff on duty": [90 + k for k in range(len(WARDS))], "Falls reported": [k % 5 + 1 for k in range(len(WARDS))]}
+        page = [(36.0, 80.0, "Table 4. Beds and staff by ward in the second quarter"), *head(100.0, 0), *head(110.0, 1), *(piece for n, name in enumerate(told) for piece in put(122.0 + 10 * n, name, told[name])), (36.0, 160.0, "Figures as reported by the wards.")]
+        letter = "The wards reported 412 beds in use.\nNothing else was sent."
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "data").mkdir()
+            (Path(folder) / "data" / "report.pdf").write_bytes(printed_at(page, [(36.0, 80.0 + 12 * n, line) for n, line in enumerate(letter.split("\n"))]))
+            self.assertEqual(J.paged(folder, "report.pdf"), ["\n".join(["Table 4. Beds and staff by ward in the second quarter", B.HEAD + "; ".join(f"[{key}] {name}" for key, name in zip(B.KEYS, WARDS)),
+                                                                        *(f"{name}: " + " ".join(f"[{key}] {n}" for key, n in zip(B.KEYS, told[name])) for name in told), "Figures as reported by the wards."]), letter])         # a page without a table reads as it did
+            other = Path(folder) / "tables.py"
+            other.write_text("def laid(words):\n    if len(words) < 20:\n        raise ValueError('a page that it cannot read')\n    return 'A table.'\n")
+            with patch.object(J.B, "__file__", str(other)):
+                self.assertEqual(J.paged(folder, "report.pdf"), ["A table.", letter])              # a page whose tables cannot be read is read as it is, and the other pages keep theirs
+            other.write_text("def laid(words):\n    return 'A table.'\n\n\ndef (\n")
+            with patch.object(J.B, "__file__", str(other)):
+                self.assertEqual(J.paged(folder, "report.pdf")[0].split("\n")[-2:], ["Falls reported " + " ".join(map(str, told["Falls reported"])), "Figures as reported by the wards."])         # whatever goes wrong with the tables, the pages are read
+            self.assertEqual(J.paged(folder, "none.pdf"), [])
+
+    def test_the_letter_of_a_column_is_no_heading_of_a_paragraph(self):
+        """What a paragraph of a reference work stands under is noted before it in brackets, and is taken off before its sentences are weighed. The first column of a laid-out table lost its letter that way:
+        whoever read the page was shown "[A] 280" under columns that began with [B]."""
+        page = "\n".join(["Annual review", NAMED, *LAID])
+        shown = Q.within([("report.pdf", "page 1 of report.pdf", [page])], "beds in use", "How many beds were in use?")[0]["text"]
+        self.assertEqual((shown.count("[A] All Wards; [B] North Wing"), shown.count("[A] 412 [B] 96")), (1, 1))
+        self.assertEqual(Q.pieces("[Wards] The house has six wards. [A] is the oldest of them."), ["The house has six wards.", "[A] is the oldest of them."])              # and a heading is taken off as before
 
 
 class Library(unittest.TestCase):
