@@ -104,6 +104,29 @@ class Reach(unittest.TestCase):
     AUTHOR = [("Kurt Vonnegut", "A crater on Mercury has been named in honour of Vonnegut.")]
     FOUND = {"found": True, "finding": "The crater Vonnegut was referred to as e5.", "source": 2, "answer": "e5"}
 
+    def test_what_a_request_says_about_the_form_of_its_answer_is_not_looked_up_in_a_book(self):
+        """A book is searched for what is asked. What came along with the request to be read is searched with everything the request says, as it was."""
+        text, heard = "How many beds has the ward on the fourth floor?\n\nClose with the bare number on a line of its own.", {}
+
+        def look(place, query, wanted="", most=3):
+            heard[place] = wanted
+            return []
+
+        def within(material, query, wanted="", most=3, been=()):
+            heard[Q.SENT] = wanted
+            return []
+
+        class Voice:
+            def say(self, *a, **k):
+                return {"found": False, "finding": "", "source": 0, "answer": "", "search": ""}
+        with patch.object(Q, "look", look), patch.object(Q, "within", within):
+            for places, own in ((["library"], ()), ([Q.SENT], [("plan.txt", 1, "The fourth floor has one ward.")])):
+                T.look_up(Voice(), {"text": text, "need": {}, "meaning": {}}, {"asks": "the number of beds"}, "ward beds fourth floor", places, __import__("threading").Event(), own=own)
+        self.assertIn("beds has the ward", heard["library"])
+        self.assertIn("the number of beds", heard["library"])
+        self.assertNotIn("bare number", heard["library"])
+        self.assertIn("bare number", heard[Q.SENT])
+
     def test_the_files_of_a_request_are_not_looked_for_in_a_library(self):
         """They are at hand and a program reads them. A word with a dot in it stays a word where no files came along."""
         text, next_ = "Work out the shift for each pair in data/pairs/00/source.npy. How do Node.js streams work?", [{"search": "data/pairs/00/source.npy Node.js shift"}, {"search": "data/pairs/00/source.npy"}, {"search": "further words"}]

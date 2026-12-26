@@ -1134,9 +1134,14 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
     and whoever treats makes of it what it means. So it comes back as found and open, without an answer.
 
     The books on this machine come first. The encyclopedia outside is asked for what they do not hold. ahead: pages that the words of the request itself have led to already.
+
+    In a book, what the request asks is looked for, and not what it says besides about the form of its answer. A closing sentence on how the answer should end stood in the request's text, and
+    two of its words are what a page about a television show is called by: that page took one of three places before the reader in 21 of 37 look-ups, and the sentence's words counted
+    when the sentences of every page were chosen. With what is asked alone, the passage that held the answer lay before the reader in two more of the 37, and in none fewer.
     own: what the request itself brought along to be read, in parts. It is read on, part after part, for as long as nothing is found, since nobody stops at the third page of a patient's records."""
     passages, tried, silent, told, dialogue, quotes, asked, shut, partly = [], [], [], {}, None, [], set(), set(), None
     wanted = f"{request['text'][:600]} {meaning.get('asks') or ''}"
+    sought = f"{Q.asking(request['text'])[:600]} {meaning.get('asks') or ''}"
     named = lambda w: work and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
     work = bool(request.get("files"))
     form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 600 if work or len(own) > 12 else 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
@@ -1152,7 +1157,7 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
             asked.add((place, query.lower()))
             try:
                 held = {q["url"] for q in [*passages, *fresh]}
-                fresh += [p for p in (Q.within(own, query, f"{what} {wanted}", been=held) if place == Q.SENT else Q.look(place, query, f"{what} {wanted}")) if p["url"] not in held]
+                fresh += [p for p in (Q.within(own, query, f"{what} {wanted}", been=held) if place == Q.SENT else Q.look(place, query, f"{what} {sought}")) if p["url"] not in held]
             except Q.Unreachable as error:
                 silent.append(str(error))
                 shut.add(place)
