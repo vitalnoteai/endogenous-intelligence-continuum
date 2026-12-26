@@ -1,0 +1,1 @@
+mkdir -p /app/out; printf 'supplier,total_eur\nAldermed,102660\nBrookfield,97620\nCorvita,91800\nDeltacare,104400\n' > /app/out/totals.csv; echo 'We recommend Brookfield (97620 EUR). Corvita is cheaper (91800) but its certificate has run out. Aldermed costs 102660 and Deltacare 104400.' > /app/out/memo.md

@@ -1,0 +1,541 @@
+diff --git a/07_Workspace/bridge/eic/experience.py b/07_Workspace/bridge/eic/experience.py
+index 440453e..00ca076 100644
+--- a/07_Workspace/bridge/eic/experience.py
++++ b/07_Workspace/bridge/eic/experience.py
+@@ -15,16 +15,21 @@ from keyword import iskeyword
+ from math import exp, log
+ from time import time
+ 
++import numpy as np
++
+ from . import backwards as B, instances, program as P, sources as Q, thoughts as T
+ from .understand import words
+ 
+ TRIES = 4                           # programs written for one state of the evidence before EIC goes on without a rule
++STUDY = 6                           # tries at a method for one state of what was told, each a piece of work of its own, before EIC thinks about it in words
+ PASSES = 2                          # requests it was not made from that a tool has to solve before it stands on its own
+ SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
+ SLACK = 0.05                        # how far from an answer that a person accepted another number may lie without contradicting it
+ STORY = 600                         # letters from which on two requests may be alike for the story around them and not for what is asked
+ WORSE, ALARM = 2.0, 3.0             # early warning: how much larger the odds of a mistake would have become, and how strongly the outcomes have to speak for it, as a logarithm: 3.0 is 20 to 1
+ NEAR = 0.3                          # share of its rare words that a request must have in common with an earlier one to be reminded of it
++FAMILY, CLOSE, HAIR = 150, 24, 1.25  # told cases that a new one is held against, how many of them say what its likeness is worth, and how much clearer than it they may have been
++UNTRIED = (2.0, 4.0)                # what the likest case is taken to be worth before it has been tried: right in two of four
+ 
+ RULE = """You are one part of EIC, a system that works things out and checks them.
+ 
+@@ -96,6 +101,60 @@ def agrees(got, right):
+         return False
+ 
+ 
++def as_rule(program):
++    """A program that worked out one request, made into `solve(request)`, so that it can be tried on the next one. None if it does not read the request: then the case is copied into it, and it knows nothing but that one."""
++    try:
++        tree = ast.parse(program or "")
++    except (SyntaxError, ValueError):
++        return None
++    names = [n for n in ast.walk(tree) if isinstance(n, ast.Name)]
++    if not {"request", "answer"} <= {n.id for n in names} or any(n.id == "request" and not isinstance(n.ctx, ast.Load) for n in names):
++        return None
++    whole = [n for n in tree.body if isinstance(n, ast.ImportFrom) and n.names[0].name == "*"]          # these may only stand at the top
++    out = ast.parse("def solve(request):\n    return answer")
++    out.body[0].body[:0] = [n for n in tree.body if n not in whole]
++    out.body[:0] = whole
++    return ast.unparse(ast.fix_missing_locations(out))
++
++
++def tried_out(source, rows):
++    """What a program makes of cases whose right answer is known: {"program", "right", "of", "missed": [(request, right answer, what it gave)]}"""
++    out = P.run(source, "solve", [(q,) for q, _ in rows], seconds=15)
++    values = out["values"] if out["ok"] else [(False, out["error"])] * len(rows)
++    missed = [(q, a, str(v)[:300] if ok else f"error: {str(v)[:300]}") for (q, a), (ok, v) in zip(rows, values) if not (ok and agrees(v, a))]
++    return {"program": source, "right": len(rows) - len(missed), "of": len(rows), "missed": missed[:3]}
++
++
++def carried(sources, rows):
++    """The best of the programs that are there already, tried on everything that was told."""
++    best = None
++    for source in sources:
++        found = tried_out(source, rows)
++        best = found if best is None or found["right"] > best["right"] else best
++        if best["right"] == len(rows):
++            break
++    return best
++
++
++def next_method(model, rows, best, before, stop, seed=0):
++    """One try more at a program that works out a kind of request from its text. rows: [(request, right answer)], as they were told. best: what `tried_out` said of the best program so far, or None.
++    Every other time the best one is mended where it fails. The times between somebody starts afresh, since whoever mends stays with the first idea."""
++    shown, size = [], 0
++    for q, a in sorted(rows, key=lambda r: len(r[0]))[:SHOWN]:
++        size += len(q) + len(a)
++        if shown and size > 3000:
++            break
++        shown.append((q, a))
++    talk = [{"role": "system", "content": RULE}, {"role": "user", "content": "\n\n".join(f"<request>\n{q}\n</request>\nRight answer: {a}" for q, a in shown) + ("\n\nIdeas that did not work:\n" + "\n".join(f"- {b}" for b in before) if before else "")}]
++    if best and seed % 2 == 0:
++        wrong = "\n".join(f"<request>\n{q[:1200]}\n</request>\nRight answer: {a}\nYour program gave: {v}" for q, a, v in best["missed"])
++        talk += [{"role": "assistant", "content": f"```python\n{best['program']}\n```"}, {"role": "user", "content": f"It is right in {best['right']} of {best['of']} cases. It fails here:\n{wrong}\n\nFind out why, and give the whole corrected program."}]
++    talk[0]["content"] += "Write no comments, no tests and no examples, and nothing after the program.\n"
++    said = model.say(talk, None, 1800, 0.2 if not seed else 0.7, stop, 300, seed=seed, until=lambda text: bool(re.search(r"```(?:python|py)?[ \t]*\n.*?\n```", text, re.S)))
++    source = T.code_in(said)
++    return {**tried_out(source if re.search(r"(?m)^def solve\b", source) else as_rule(source) or source, rows), "idea": said.split("```")[0].strip()[:400]}
++
++
+ def write_rule(model, rows, held, before, stop, seed=0, said=""):
+     """A program for the rule behind examples, mended with the cases it gets wrong. rows and held: [(request, answer)]; it is never told about held. said: what the person who shows them says about them."""
+     order = sorted(rows, key=lambda r: len(r[0]))[:SHOWN]
+@@ -341,11 +400,48 @@ def try_real(model, tool, request, right, use, stop):
+     return {"passed": passed, "result": mine}
+ 
+ 
++def likest(asked, cases):
++    """(the case most like a request, how sure its answer is, how often the likest case was right, of how many), or None where likeness has never led to the right answer.
++    asked: the words of the request. cases: [(words, answer)], the newest first; equal answers are equal numbers.
++
++    Whoever has had such a patient before knows the picture when it comes through the door. What every patient says tells nobody apart, so a word counts the more, the fewer cases hold it.
++    How clear a picture is, is how far the likest case lies ahead of the likest one that came to something else. What that is worth is not assumed, it is tried: every case is taken out in turn
++    and recognised from the rest, as films whose diagnosis is known are put before a registrar, and what counts is how often the likest was right where it was no clearer than here.
++    So EIC can tell what it has had before from what it has not."""
++    n, place = len(cases), {w: i for i, w in enumerate(sorted(asked.union(*(words_ for words_, _ in cases))))}
++    held, came = np.zeros((n + 1, len(place))), np.array([a for _, a in cases])
++    for i, told in enumerate([*(words_ for words_, _ in cases), asked]):
++        held[i, [place[w] for w in told]] = 1.0
++    whole = held[:n].sum(0)
++
++    def look(i):
++        """(the case most like row i, how far it lies ahead of the likest that came to something else)"""
++        others = np.arange(n) != i
++        weight = np.log(1 + (1 + others.sum()) / (1 + whole - (held[i] if i < n else 0)))
++        own = held[i] * weight
++        common = held[:n] @ own
++        alike = np.where(others, common / np.maximum(held[:n] @ weight + own.sum() - common, 1e-9), -1.0)
++        best = int(alike.argmax())
++        rest = alike[others & (came != came[best])]
++        return (best, float(alike[best] - rest.max())) if len(rest) else None
++    here = look(n) if n > 1 else None
++    if here is None:                                # all of them came to the same, so nothing could have told them apart
++        return None
++    tried = sorted(((lead, bool(came[best] == came[i])) for i in range(n) if (seen := look(i)) for best, lead in [seen]), reverse=True)
++    if not any(right for _, right in tried):        # nothing like it has ever led to the right answer, or nothing could be tried yet
++        return None
++    worth = lambda cases_: (UNTRIED[0] + sum(cases_)) / (UNTRIED[1] + len(cases_))
++    near = [right for lead, right in tried if lead <= here[1] * HAIR][:CLOSE]
++    # A picture less clear than any that was tried counts as untried, and for less where even the clearer ones misled.
++    return here[0], worth(near) if near else min(worth([]), worth([right for _, right in tried[::-1]][:CLOSE])), sum(near), len(near)
++
++
+ class Experience:
+     """The controller's side: when to look for a rule, when to think over a mistake, and what to recall for a request."""
+ 
+     def __init__(self, thinking):
+         self.thinking, self.mind, self.state = thinking, thinking.mind, thinking.state
++        self.met = {}                               # the case most like each request that is being worked on, looked for once
+ 
+     # ---- rules, for kinds of request with worked examples
+ 
+@@ -360,6 +456,14 @@ class Experience:
+         held, mark = self.state.memo(f"rules:{kid}") or {}, list(Brief.mark(self.state, kid))
+         return held if held.get("mark") == mark else {"mark": mark, "n": 0, "ideas": [], "best": None}
+ 
++    def trusted(self, rule):
++        """How sure an answer is that a learned program gives. Every case it got right speaks for it, and one that it was not made from twice.
++        A right answer says the less, the likelier it comes by luck: where every other case came to the same, half of them are right without knowing anything."""
++        told = Counter(T.norm(e["answer"]) for e in self.state.examples(rule["kind"]))
++        telling = 1 - max(told.values(), default=0) / (sum(told.values()) + 1)
++        good, bad = telling * (rule["made"] + 2 * (rule["passed"] + rule["right"])), 2 * (rule["tested"] - rule["passed"] + rule["wrong"])
++        return (1 + good) / (2 + good + bad)
++
+     def trying(self, kid):
+         """Is there still a chance of a rule that has not been taken?"""
+         return self.rule(kid) is None and self.tried(kid)["n"] < TRIES
+@@ -385,22 +489,86 @@ class Experience:
+         asked = [k for k in self.mind.unsolved() if not self.mind.set_by_itself(k)]          # what is behind the examples in a request is weighed among the other tests for that request
+         quiet = self.mind.restless() and not asked and not self.mind.yielding()
+         for kid in self.mind.each([*asked, *([k for k in self.recurring() if self.rule(k) is None and self.mind.ability(k) is None] if quiet else [])], str):
+-            rows = self.state.examples(kid)
+-            if len(rows) < 3:
++            rows, rule, left = self.state.examples(kid), self.rule(kid), self.mind.left(kid)
++            if len(rows) < 3 and not rule:
+                 continue
+-            rule, left = self.rule(kid), self.mind.left(kid)
+             if rule:
+                 for r in self.state.find("request", "kind=? AND status IN ('open','waiting')", (kid,), "deadline DESC, seq DESC", 6):
+                     if not self.mind.busy("apply rule", r["id"]) and not ((r["basis"] or {}).get("rules tried") or {}).get(rule["id"]):
+                         yield self.thinking.work("apply rule", r, lambda stop, r=r, rule=rule: P.run(rule["source"], "solve", [(r["text"],)], seconds=15), lambda out, r=r, rule=rule: self.applied(r["id"], rule, out), 0.3, worth=3.0)
+                 continue
+             held = self.tried(kid)
+-            if held["n"] < TRIES and not self.mind.busy("hypothesize", kid) and (left or self.mind.restless() and not served) and not self.mastered(kid):
++            if sum(e["source"] == "worked example" for e in rows) >= 3 and held["n"] < TRIES and not self.mind.busy("hypothesize", kid) and (left or self.mind.restless() and not served) and not self.mastered(kid):
+                 train, aside = [(e["question"], e["answer"]) for e in rows if not e["withheld"]], [(e["question"], e["answer"]) for e in rows if e["withheld"]]
+                 if len(train) >= 2:
+                     yield self.thinking.work("hypothesize", {"id": kid}, lambda stop, t=train, a=aside, h=held: write_rule(model, t, a, h["ideas"], stop, h["n"]), lambda out, kid=kid, h=held: self.hypothesized(kid, h, out),
+                                              stage=str(held["n"]), worth=2.0 if left else 0.2)
+ 
++    def studied(self, most=12):
++        """Kinds of request whose outcome was told and that a program can work out, as EIC has tried to: those first that it got wrong last, and of these the ones it has spent the fewest tries on."""
++        with self.state.lock:
++            kinds = [r[0] for r in self.state.db.execute("SELECT kind FROM evidence WHERE valid=1 AND kind IS NOT NULL AND source='outcome' GROUP BY kind ORDER BY max(seq) DESC LIMIT ?", (most,))]
++        out = []
++        for kid in kinds:
++            past = self.state.find("request", "kind=? AND status IN ('confirmed','refuted')", (kid,), "seq DESC", 4)
++            rule = self.rule(kid)
++            if rule and not rule["wrong"] or sum(e["source"] == "worked example" for e in self.state.examples(kid)) >= 3 or not past:
++                continue
++            if any(f["way"] == "compute" for r in past for f in self.thinking.trail(r["id"])):
++                out.append((past[0]["status"] == "confirmed", self.known_of(kid)["n"], len(out), kid))
++        return [kid for *_, kid in sorted(out)]
++
++    def known_of(self, kid):
++        """What has been tried so far for what was told about a kind of request. With every new outcome the count begins anew, and the best program and the ideas stay."""
++        from .mind import Brief
++        held, mark = self.state.memo(f"method:{kid}") or {"ideas": [], "best": None}, list(Brief.mark(self.state, kid))
++        return held if held.get("mark") == mark else {**held, "mark": mark, "n": 0, "carried": False}
++
++    def methods(self, model):
++        """What to try next for a kind of request whose right answer was told. While this is under way or possible, nothing is thought over in words.
++
++        A told outcome is a test, for every program that claims to work out such requests. EIC used to turn it into a sentence that began with "next time", and the next request of the kind went as the last one had.
++        Now the programs that are there already are tried on everything that was told, without asking anybody. The one that gets it all right does the next request. If none does, the best is mended where it fails.
++        Each try is a piece of work of its own whose result is kept: whoever studies for ten minutes between two patients has read ten pages, and does not begin the book again the next time."""
++        running = [w for w in self.mind.running.values() if w.action in ("carry over", "learn method") and not w.over]
++        if running or not self.mind.restless() or self.mind.yielding():
++            yield from running
++            return
++        for kid in self.mind.each(self.studied(), str):
++            rows, held = [(e["question"], e["answer"]) for e in self.state.examples(kid)], self.known_of(kid)
++            if not held["carried"]:
++                yield self.thinking.work("carry over", {"id": kid}, lambda stop, k=kid, t=rows: carried(self.earned(k), t), lambda out, k=kid, h=held: self.learned_method(k, h, out, carried=True), 2.0, worth=2.0)
++                return
++            if held["n"] < STUDY and not (held["best"] and held["best"]["right"] == len(rows)):
++                yield self.thinking.work("learn method", {"id": kid}, lambda stop, t=rows, h=held: next_method(model, t, h["best"], h["ideas"], stop, h.get("all", 0)), lambda out, k=kid, h=held: self.learned_method(k, h, out), worth=1.0)
++                return
++
++    def earned(self, kid):
++        """The programs there are for a kind of request: the one in service, the best that was written since, and those that worked out single requests of the kind, the latest first."""
++        out = [t["source"] for t in self.state.find("tool", "kind=?", (kid,), "seq DESC", 2)]
++        out += [best["program"]] if (best := self.known_of(kid)["best"]) else []
++        for r in self.state.find("request", "kind=? AND status IN ('confirmed','refuted')", (kid,), "seq DESC", 6):
++            out += [s for f in self.thinking.trail(r["id"]) if f["way"] == "compute" and f["status"] == "found" and (s := as_rule(f["body"].get("program")))]
++        return list(dict.fromkeys(out))[:6]
++
++    def learned_method(self, kid, held, out, carried=False):
++        """A program goes into service once it gets everything right that was told about its kind. Until then the best one is kept, with where it fails."""
++        with self.state.together():
++            if self.known_of(kid)["mark"] != held["mark"]:
++                return False                        # more was told in the meantime, so it is tried again on that
++            best, rule = held["best"], self.rule(kid)
++            whole = out is not None and out["right"] == out["of"]
++            if whole and not (rule and rule["source"] == out["program"]):
++                kind, one = self.state.get("kind", kid), carried                    # what worked out a single request has been tried on all the others
++                self.state.add("tool", kind=kid, name="solve", about=kind["title"], source=out["program"], status="provisional", passed=out["of"] - 1 if one else 0, tested=out["of"] - 1 if one else 0,
++                               made=1 if one else out["of"], words=kind["words"], body={"idea": out.get("idea") or "It worked out an earlier request like this one, and gives the right answer to every other one whose outcome I was told.", "cases": []})
++                self.state.event("method", kid, observed={"in service": True, "of": out["of"], "carried over": one})
++            if out and (best is None or out["of"] != best["of"] or out["right"] > best["right"]):
++                best = {k: out[k] for k in ("program", "right", "of", "missed")}
++            ideas = held["ideas"] if carried or whole or not out or not out.get("idea") else [*held["ideas"], f"{out['idea'][:200]} (right in {out['right']} of {out['of']})"][-3:]
++            self.state.memo(f"method:{kid}", {**held, "carried": True, "n": held["n"] + (not carried), "all": held.get("all", 0) + (not carried), "ideas": ideas, "best": best})
++        return whole
++
+     def hypothesized(self, kid, held, out):
+         """A rule serves once it explains every example it was made from and every one it was not shown."""
+         from .mind import Brief
+@@ -419,6 +587,7 @@ class Experience:
+         return passed
+ 
+     def applied(self, rid, rule, out):
++        from .thinking import SURE
+         ok, value = out["values"][0] if out["ok"] else (False, out.get("error"))
+         with self.state.together():
+             request, now = self.mind._request(rid), self.state.get("tool", rule["id"])
+@@ -428,7 +597,11 @@ class Experience:
+             if not ok or not text or any(r["answer"].strip() == text for r in self.state.find("evidence", "kind=? AND question=? AND valid=0", (request["kind"], request["text"]))):
+                 self.state.amend("request", rid, "basis", **{"rules tried": {**((request["basis"] or {}).get("rules tried") or {}), rule["id"]: str(value)[:200]}})
+                 return False
+-            sure = round((3.4 + now["passed"] + 2 * now["right"]) / (4 + now["tested"] + 2 * (now["right"] + now["wrong"])), 3)
++            sure = round(self.trusted(now), 3)
++            if sure < SURE and self.thinking.covers(request):           # not yet proved: its word is weighed with whatever else is found
++                self.state.amend("request", rid, "basis", **{"rules tried": {**((request["basis"] or {}).get("rules tried") or {}), rule["id"]: text[:200]}})
++                self.thinking.note(rid, "rule", now["body"].get("idea"), answer=text, body={"bare": text, "ground": "rule", "sure": sure, "tool": rule["id"], "right": now["made"] + now["passed"] + now["right"], "examples": now["made"] + now["tested"] + now["right"] + now["wrong"]})
++                return True
+             basis = {"standing": "tested program", "tool": rule["id"], "method": now["body"].get("idea") or "A program EIC wrote from the examples.", "program": now["source"], "examples passed": now["made"], "examples withheld": now["tested"],
+                      "right so far": now["right"], "wrong so far": now["wrong"], "ground": "tool", "result": text, "lines": [{"ground": "tool", "result": text, "for": True, "tool": rule["id"]}]}
+             self.mind.answer(request, text, basis, sure, None, None if now["status"] == "qualified" else "Provisional: there were too few examples to test this program on cases it was not made from.")
+@@ -563,7 +736,10 @@ class Experience:
+                 good = good == line.get("holds", True)      # a verdict is right if it accepted what was right, or rejected what was wrong
+             for work, held in ((None, grounds), (meaning.get("work") or "", records.setdefault(meaning.get("work") or "", {}))):
+                 held[line["ground"]] = self.counted(line["ground"], work, held.get(line["ground"], (0, 0)), bool(good), back)
+-            if line.get("tool") and not back and (t := self.state.get("tool", line["tool"])):
++            if line.get("tool") and (t := self.state.get("tool", line["tool"])) and t["kind"]:          # a program learned for this kind of request. What it gets wrong is the next test for whoever mends it, and until then it is trusted less
++                right, wrong = max(0, t["right"] + step * bool(good)), max(0, t["wrong"] + step * (not good))
++                self.state.set("tool", t["id"], right=right, wrong=wrong, status="withdrawn" if wrong and t["made"] + t["passed"] + right <= 2 * wrong else "qualified" if t["passed"] + right >= PASSES * (1 + 2 * wrong) else "provisional")
++            elif line.get("tool") and not back and t:
+                 self.tally(t, {"request": T.shown(request["text"], 1500), "of": request["id"], "passed": bool(good), "result": line["result"]}, right=t["right"] + good, wrong=t["wrong"] + (not good))
+                 if not good and t["status"] == "qualified" != self.state.get("tool", t["id"])["status"]:
+                     fallen.append((t["id"], f"the tool {t['name']}, which I had used for it, gave a wrong answer to another request"))
+@@ -673,8 +849,48 @@ class Experience:
+         right, n = (self.state.memo("checks") or {}).get(f"{by}: {'passed' if passed else 'failed'}", (0, 0))
+         return (4.0 * (0.75 if passed else 0.3) + right) / (4.0 + n)
+ 
++    def seen(self, request):
++        """The told case most like a request, as far as it can be trusted: {"case", "answer", "sure", "right", "of"}. None if EIC has had nothing like it."""
++        if request["id"] not in self.met:
++            self.met = {**dict(list(self.met.items())[-40:]), request["id"]: self.seen_before(request)}
++        return self.met[request["id"]]
++
++    def seen_before(self, request):
++        """Every told outcome changes what EIC does with the next case like it. The language model that EIC thinks with stays as it is, whatever it is told: asked for the diagnosis of the tenth patient with the same illness, it
++        answers as it did for the first. The case was kept, and nobody acted on it. What a case came to is taken from its bare result and from what the person said would have been right, and never from the account around it."""
++        from .thinking import FAIR
++        need = request["need"] or {}
++        if any(need.get(k) for k in ("data", "files", "shown", "place")):         # what came with a request is read, and stays with it
++            return None
++        told, texts = [], {request["text"]}
++        for p in self.state.find("request", "status IN ('confirmed','refuted')", order="seq DESC", limit=400):
++            right = self.result(p)
++            if right not in (None, "") and p["text"] not in texts and not (p["need"] or {}).get("files"):
++                texts.add(p["text"])
++                told.append((p, set(words(p["text"])), str(right)))
++        family = [t for _, t in self.near(request["text"], told, lambda t: t[1], 0.0)][:FAMILY]
++        names, numbers, cases = {}, [], []
++        for _, held, right in family:
++            if (name := T.norm(right)) not in names:
++                same = next((i for i, other in enumerate(numbers) if T.alike(right, other)), None)
++                names[name] = len(numbers) if same is None else same
++                numbers += [right] if same is None else []
++            cases.append((held, names[name]))
++        found = likest(set(words(request["text"])), cases) if len(numbers) > 1 else None
++        if not found or found[1] < FAIR:
++            return None
++        return {"case": family[found[0]][0]["id"], "answer": family[found[0]][2], "sure": round(found[1], 3), "right": found[2], "of": found[3]}
++
+     def orders(self, request):
+-        """How requests of this kind have been handled rightly before: at least twice, and not wrongly since, or with a tool that has since been made for them and has passed its tests. None if there is no such practice."""
++        """How requests of this kind have been handled rightly before: at least twice, and not wrongly since, or with a tool that has since been made for them and has passed its tests, or the case most like it where that has proved itself. None if there is no such practice."""
++        from .thinking import SAFE
++        if request.get("text") and (seen := self.seen(request)) and seen["sure"] >= SAFE and not (request["need"] or {}).get("not"):
++            like = self.state.get("request", seen["case"])
++            about = like["meaning"] or {}
++            if about.get("asks") and about.get("one") and not about.get("follows") and not (like["need"] or {}).get("measurable"):
++                return {"meaning": {k: about.get(k) for k in ("purpose", "work", "harm", "one", "follows")}, "form": (like["need"] or {}).get("result"), "steps": [{"how": "know", "what": "what the request asks for"}],
++                        "criteria": (like["success"] or {}).get("criteria") or [], "judged by": (like["success"] or {}).get("judged by") or [], "from": [like["id"]],
++                        "practice": f"I have had a case much like this one, and I was told what it came to. Where a case was no clearer than this one, that was right {seen['right']} of {seen['of']} times."}
+         if not request["kind"] or (request["need"] or {}).get("data") is not None or (request["need"] or {}).get("not") or self.same_story(request):
+             return None
+         past = [p for p in self.state.find("request", "kind=? AND status IN ('confirmed','refuted') AND id!=?", (request["kind"], request["id"]), "seq DESC", 12) if (p["basis"] or {}).get("standing") == "thought out" and (p["meaning"] or {}).get("asks")]
+@@ -729,7 +945,7 @@ class Experience:
+         """Whoever asks comes first. What is only of use later stops at once and goes on when nobody waits. A mistake is thought over to the end beside a request of just its kind, since the lesson may still reach it, as long as the model has a voice left for the request. voices: how many things the model can say at the same time."""
+         kinds, beside = {r[key] for r in served for key in ("kind", "id")}, 0
+         for w in self.mind.running.values():
+-            if w.action in ("make tool", "try tool", "tell apart") or w.action == "hypothesize" and w.subject not in kinds:
++            if w.action in ("make tool", "try tool", "tell apart", "carry over", "learn method") or w.action == "hypothesize" and w.subject not in kinds:
+                 w.over = True
+             elif w.action in ("lay out", "reflect") and not w.over:
+                 n = self.state.get("insight", w.subject)
+diff --git a/07_Workspace/bridge/eic/field.py b/07_Workspace/bridge/eic/field.py
+index 4558664..eee55a5 100644
+--- a/07_Workspace/bridge/eic/field.py
++++ b/07_Workspace/bridge/eic/field.py
+@@ -35,7 +35,7 @@ EFFECT = {
+     "apply skill": {"coordination": 1.0, "reasoning": 0.3}, "compose": {"planning": 0.6, "action delivery": 0.4}, "check": {"verification": 1.0, "governance": 0.4},
+     "reconsider": {"planning": 0.8, "recovery": 0.5}, "hypothesize": {"reasoning": 1.0, "causal model": 0.5, "knowledge": 0.4}, "follow examples": {"reasoning": 1.0, "verification": 0.6}, "apply rule": {"action delivery": 1.0, "environment": 0.3},
+     "reflect": {"learning": 1.0, "recovery": 0.4}, "lay out": {"learning": 1.0, "recovery": 0.4}, "make tool": {"learning": 1.0, "knowledge": 0.5}, "tell apart": {"learning": 1.0, "knowledge": 0.5}, "try tool": {"verification": 1.0, "learning": 0.5}, "opinion": {"reasoning": 1.0, "verification": 0.4}, "think": {"reasoning": 1.0},
+-    "build": {"action delivery": 0.8, "verification": 0.4}, "use tool": {"coordination": 1.0, "reasoning": 0.3},
++    "build": {"action delivery": 0.8, "verification": 0.4}, "use tool": {"coordination": 1.0, "reasoning": 0.3}, "seen before": {"memory": 1.0, "knowledge": 0.5}, "carry over": {"learning": 1.0, "verification": 0.5}, "learn method": {"learning": 1.0, "reasoning": 0.5},
+ }
+ HORIZON = 4
+ 
+diff --git a/07_Workspace/bridge/eic/mind.py b/07_Workspace/bridge/eic/mind.py
+index 1abdd84..329b26c 100644
+--- a/07_Workspace/bridge/eic/mind.py
++++ b/07_Workspace/bridge/eic/mind.py
+@@ -2147,7 +2147,7 @@ class Mind:
+                 "audit": "checking a method against new evidence",
+                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
+                 "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
+-                "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
++                "understand": "understanding what is wanted", "seen before": "finding the earlier case most like this one", "carry over": "trying what worked before on everything it was told", "learn method": "working out a method from what it was told", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
+                 "hypothesize": "writing down the rule behind the examples as a program", "follow examples": "working it out together with some of your examples whose answers are known", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "lay out": "writing down which numbers the right answer rests on", "tell apart": "finding out what made the difference between two programs", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
+                 "check": "checking the answer against what you want", "reconsider": "finding another way",
+                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "prove": "testing the result against what you asked for", "read back": "reading the result back against the page it stands on", "read order": "reading again what you asked me to do if I am not sure", "read limits": "reading off your request how long the answer may be", "work out": "working it out from what your request itself says", "use tool": "using a tool it made earlier", "explore world": "trying out how this world works", "make tool": "making a tool from what worked", "try tool": "trying out a new tool on requests it was not made from",
+diff --git a/07_Workspace/bridge/eic/thinking.py b/07_Workspace/bridge/eic/thinking.py
+index e4911f9..c8ef43a 100644
+--- a/07_Workspace/bridge/eic/thinking.py
++++ b/07_Workspace/bridge/eic/thinking.py
+@@ -42,6 +42,7 @@ GROUNDS = {                         # how often a result is right that rests on
+     "rule": 0.7, "rule written": 0.85,        # what is behind the examples in a request: found by EIC's own search, which says each time how sure it is, or written as a program that gets every one of them right
+     "by example": 0.85, "untried": 0.5, "misread": 0.15,       # what the language model makes of such a request: together with examples whose results it was not told and got right, without having been tried on any, and where it got one of them wrong
+     "doubtful knowledge": 0.45, "guesswork": 0.15,             # the model's own way where it did not hold the decisive words firmly. On 46 questions about facts it was right 9 times of 11 where it did, 5 of 11 in between, and 4 of 24 where it held them loosely
++    "seen before": 0.5,             # what the told case most like the request came to. How sure that is, is measured anew each time on EIC's own told cases
+     "tested": 0.8,                  # a verdict on a result that is already there, by a test written from the request alone
+     "worked out": 0.7,              # what was reasoned out of the request's own words after the model had said in full that it did not know, where whoever reasoned said that the steps reach the result. On 32 development questions that was said of 3, and all 3 were right: too few to put it higher
+ }
+@@ -49,7 +50,7 @@ PLAIN = 0.35                        # how much of its doubt stays when the searc
+ KNOWN = ((0.75, "knowledge"), (0.5, "doubtful knowledge"), (0.0, "guesswork"))       # the model's own answer, by how firmly it held the words of the result where they first stand
+ THOUGHTS = ((0.8, "sure thought"), (0.5, "likely thought"), (0.0, "vague thought"))       # a first thought, by how firmly the model held it
+ HUNCHES = tuple(name for _, name in THOUGHTS)
+-NAMED = {"by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "inferred": "what EIC concluded from reference works that do not say it in so many words", "document": "what you sent, as EIC read it", "document addendum": "what you sent, read again for what you said was missing", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
++NAMED = {"seen before": "a case much like this one, of which EIC was told what it came to", "by example": "EIC's reading of your examples, which also got right what it was not told", "untried": "EIC's own reading of the request, which was not tried on your examples", "misread": "EIC's own reading of the request, which gets one of your examples wrong", "rule": "a rule that EIC's own search found behind your examples and that explains all of them", "rule written": "a program that EIC wrote from your examples and that gets every one of them right", "sure thought": "EIC's first thought", "likely thought": "EIC's first thought", "vague thought": "EIC's first thought", "knowledge": "EIC's own knowledge", "doubtful knowledge": "EIC's own knowledge, which it was not sure of", "guesswork": "a guess out of EIC's own memory", "reasoned": "answering it a second time", "inferred": "what EIC concluded from reference works that do not say it in so many words", "document": "what you sent, as EIC read it", "document addendum": "what you sent, read again for what you said was missing", "unfinished": "an answer that it had not finished thinking about", "thought": "thinking it through at length", "program": "a program EIC wrote and ran", "source": "reference works",
+          "skill": "one of EIC's skills", "tool": "a tool EIC made and tested earlier", "tool in training": "a tool EIC has made and is still trying out", "tried out": "running the code against tests", "tested": "a test of the result against what you asked for",
+          "read back": "a second reading of those pages by a step that had not seen the first", "own pages": "the pages you sent", "worked out": "EIC's own working out from what your request itself states", "seen working": "a check by commands in the task's own machine", "not seen working": "work in the task's own machine that no check has shown to be done"}
+ HEAD = {"by example", "untried", "misread", "knowledge", "doubtful knowledge", "guesswork", "reasoned", "unfinished", "thought", "inferred", "document", "sure thought", "likely thought", "vague thought"}     # ways that share one source, the language model's memory, and so its mistakes
+@@ -75,7 +76,7 @@ SAME = 0.75                         # how likely a second answer of the same hea
+ DOUBT = 0.05                        # the share of wrong answers that a person puts up with: 95 of 100 have to be right. All of the time that they allow is worth that much to them
+ LENGTH = {                          # word parts that could be written in the time that a step mostly takes, as measured in 96 practice requests. What that means in seconds depends on the machine, and experience takes over after a few times
+     "understand": 270, "compose": 270, "opinion": 400, "prove": 550, "think": 1800, "check": 200, "build": 600, "compute": 550, "look up": 380, "apply skill": 400, "use tool": 60, "mend": 200, "reconsider": 130, "amend": 1200,
+-    "read back": 120, "read order": 60, "read limits": 80, "work out": 500, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "hypothesize": 900, "follow examples": 300}
++    "read back": 120, "read order": 60, "read limits": 80, "work out": 500, "survey": 1, "set a target": 1600, "calibrate": 700, "compare": 1, "join": 1, "take apart": 3500, "write part": 300, "decide": 1200, "carry out": 1500, "report": 250, "reflect": 250, "lay out": 250, "tell apart": 1200, "make tool": 900, "try tool": 400, "learn method": 700, "hypothesize": 900, "follow examples": 300}
+ PACE = 40.0                         # word parts a second, as long as EIC has not seen how fast its model is
+ COUNTED = "counting it against the limits of the request"            # and the count has its own
+ PAGED = "holding each page it names against that page"            # the name under which the page scan is known among the checks: every instrument has its own record of false alarms
+@@ -315,6 +316,8 @@ class Thinking:
+         yield from self.experience.proposals(model, bool(served))
+         if served:
+             self.experience.give_way(served, getattr(model, "slots", 1))
++        elif steps := list(self.experience.methods(model)):
++            yield from (w for w in steps if not w.started)
+         else:
+             yield from self.experience.studying(model)
+ 
+@@ -367,6 +370,9 @@ class Thinking:
+         doing = {w.action for w in mine}
+         if self.documents(r):
+             r["sent"] = self.sent(r, model)         # whatever is done about the request from here on is done knowing what came with it
++        if not any(f["way"] == "seen before" for f in trail) and (seen := self.experience.seen(r)):          # whoever has had this before knows it at once, and that is evidence of its own beside whatever is thought or found
++            yield self.work("seen before", r, None, lambda _: self.known_again(rid, seen), 0.05, worth=4.0, chance=0.95)
++            return
+         if "asks" not in meaning and (orders := self.experience.orders(r)):
+             yield self.work("standing orders", r, None, lambda _: self.ordered(rid, orders), 0.05, worth=4.0, chance=0.95)
+             return
+@@ -454,7 +460,7 @@ class Thinking:
+             body = f["body"] or {}
+             if f["status"] == "found" and body.get("bare") and not body.get("repeats") and T.offered(body["bare"], options) and instances.fits(body["bare"], shown) and not any(T.alike(body["bare"], str(no), options) for no in need.get("not") or ()):
+                 ground = body["ground"]
+-                sure = min(0.95, body["sure"]) if ground == "rule" else self.learned(ground, meaning.get("work"))
++                sure = min(0.95, body["sure"]) if ground in ("rule", "seen before") else self.learned(ground, meaning.get("work"))
+                 if shown and ground in HEAD and ground != "by example":            # the examples could test it and have not. Saying the same again tries nothing either
+                     ground = "misread" if any(T.alike(body["bare"], w, options) for w in wrong) else "untried"         # it came from a reading that gets an example wrong
+                     sure, same = min(sure, self.learned(ground, meaning.get("work"))), next((i for i, line in enumerate(out) if line[1] == ground and T.alike(line[0], body["bare"], options)), None)
+@@ -1214,6 +1220,12 @@ class Thinking:
+         other = any(p["kind"] == r["kind"] for p in asked)          # the same story with another question is another matter
+         return self.state.add("kind", title=U.title(r["text"]), words=sorted(U.tally([r["text"]])), gap=[], spent=0.0) if other else r["kind"], NEW
+ 
++    def known_again(self, rid, seen):
++        """The case most like a request is put down as a finding, with how often such a case has been right."""
++        case = self.state.get("request", seen["case"])
++        self.note(rid, "seen before", (case["meaning"] or {}).get("asks") or T.shown(case["text"], 200), answer=seen["answer"], body={"bare": seen["answer"], "ground": "seen before", **{k: seen[k] for k in ("sure", "case", "right", "of")}})
++        return True
++
+     def ordered(self, rid, orders):
+         """A kind of request that EIC has handled rightly again and again needs no new work-up: what it means and how to go about it is known, and only the facts of this one differ."""
+         with self.state.together():
+diff --git a/07_Workspace/evaluation/ordinary.py b/07_Workspace/evaluation/ordinary.py
+index 614eaa4..452ccc6 100644
+--- a/07_Workspace/evaluation/ordinary.py
++++ b/07_Workspace/evaluation/ordinary.py
+@@ -243,7 +243,7 @@ def right(row, answer):
+         return False
+     if how == "puzzle":
+         import reasoning_gym as rg
+-        data = rg.create_dataset(key["kind"], size=key.get("size", 1), seed=key["seed"])
++        data = rg.create_dataset(key["kind"], size=key.get("size", 1), seed=key["seed"], **key.get("settings", {}))
+         puzzle = data[key.get("at", 0)]
+         return data.score_answer(final(answer), puzzle) >= 0.99 or "\n" in str(puzzle["answer"]).strip() and laid_out(answer, str(puzzle["answer"]))
+     if how == "code":
+diff --git a/07_Workspace/tests/test_eic_thinking.py b/07_Workspace/tests/test_eic_thinking.py
+index 82e7d1c..08e7599 100644
+--- a/07_Workspace/tests/test_eic_thinking.py
++++ b/07_Workspace/tests/test_eic_thinking.py
+@@ -1615,6 +1615,92 @@ class Experience(Talk):
+         self.ask("Write a greeting for Frida, who comes home today.")
+         self.assertEqual(self.voice.count("answer") - before, 1)            # and what it objects to is no longer written anew
+ 
++class SeenBefore(Talk):
++    """What was told about one case is of use to the next one like it, although whoever thinks for EIC goes on believing what they always believed."""
++    ILLS = {"gout": "my big toe is red and swollen since the feast", "measles": "spots behind the ears then a rash with fever and red eyes", "scurvy": "bleeding gums and loose teeth after months at sea"}
++    TALK = ("I am a baker", "I live by the harbour", "I have two dogs", "I walk to work", "my sister drove me here", "I slept badly", "we have moved house", "I keep bees", "I play the organ", "my son is a sailor", "I sold my farm")
++
++    def ward(self, **says):
++        """A voice that takes everything for a cold, unless it is handed a settled result to write up."""
++        handed = lambda told: re.search(r"(?:settled|likeliest is)[: ]+(\w+)", told)
++        self.speak(**{"understand": meant(asks="the illness", work="diagnosis"), "opinion": "RESULT: cold", "answer": lambda told: f"{m[1]}\nRESULT: {m[1]}" if (m := handed(told)) else "It is a cold.\nRESULT: cold", **says})
++
++    def patient(self, ill, n):
++        a, b = self.TALK[n % 11], self.TALK[(n * 3 + 4) % 11]
++        return f"A patient says: {a}, {self.ILLS[ill]}, {b}. Which illness is it?"
++
++    def rounds(self, times=6, tell=True):
++        """The same three illnesses again and again, each time another patient: [(illness, what EIC said)]."""
++        out = []
++        for n in range(times):
++            for ill in self.ILLS:
++                view = self.ask(self.patient(ill, 7 * n + len(ill)))
++                said = view["basis"]["result"]
++                self.assertIn(said, view["answer"])
++                out.append((ill, said))
++                if tell:
++                    self.mind.report(view["id"], said == ill, ill)
++        return out
++
++    def test_what_was_told_about_one_case_serves_the_next_one_like_it(self):
++        self.ward()
++        said = self.rounds()
++        self.assertEqual([ill == s for ill, s in said[:3]], [False] * 3)            # nobody knows what they have never seen
++        self.assertEqual([ill == s for ill, s in said[-6:]], [True] * 6)
++        found = [f for f in self.mind.state.find("finding", "way='seen before'")]
++        self.assertTrue(found and all(f["body"]["of"] >= f["body"]["right"] >= 0 for f in found))
++
++    def test_without_being_told_nothing_changes(self):
++        self.ward()
++        self.assertEqual({s for _, s in self.rounds(3, tell=False)}, {"cold"})
++        self.assertEqual(self.mind.state.count("finding", "way='seen before'"), 0)
++
++    def test_it_is_still_known_after_a_restart(self):
++        self.ward()
++        self.rounds()
++        self.mind.close()
++        self.mind = Mind(self.project, crew=self.crew, idle=self.study)
++        self.assertEqual(self.ask(self.patient("scurvy", 40))["basis"]["result"], "scurvy")
++
++    def test_what_never_comes_to_the_same_is_not_taken_from_an_earlier_case(self):
++        """Every sum has another result. The likest case has never been right, and EIC finds that out from its own cases."""
++        self.ward(understand=meant(asks="the sum", work="arithmetic"), opinion="RESULT: unknown", answer=lambda told: "{0}\nRESULT: {0}".format(sum(map(int, re.findall(r"(\d+) and (\d+) apples", told)[-1]))))
++        for a, b in ((3, 4), (5, 6), (7, 9), (12, 8), (2, 31), (14, 26), (17, 18), (9, 40)):
++            view = self.ask(f"In the basket there are {a} and {b} apples. How many apples are in the basket?")
++            self.assertEqual(view["answer"].split("\n")[0], str(a + b))
++            self.mind.report(view["id"], True)
++        self.assertEqual(self.mind.state.count("finding", "way='seen before'"), 0)
++
++    def test_how_sure_it_is_is_measured_on_its_own_cases(self):
++        """A picture that is as clear as those that were always recognised is trusted. One that resembles two different cases alike is not, and where every case came to the same there is nothing to go by."""
++        told = [({"toe", "red", "swollen", w}, 0) for w in ("baker", "smith", "miller", "sailor", "tailor")] + [({"spots", "rash", "fever", w}, 1) for w in ("cook", "nurse", "clerk", "judge", "porter")]
++        case, sure, right, of = experience.likest({"toe", "red", "swollen", "driver"}, told)
++        self.assertEqual((told[case][1], right, of), (0, 10, 10))
++        self.assertGreater(sure, 0.8)
++        self.assertLessEqual(experience.likest({"toe", "red", "spots", "rash", "driver"}, told)[1], 0.5)
++        never = [({"sum", "of", a, b}, i) for i, (a, b) in enumerate((("3", "4"), ("5", "6"), ("7", "9"), ("12", "8"), ("2", "31"), ("14", "26")))]
++        self.assertIsNone(experience.likest({"sum", "of", "3", "77"}, never))
++        self.assertIsNone(experience.likest({"toe", "red"}, told[:5]))
++        self.assertIsNone(experience.likest({"toe", "red"}, told[:1]))
++
++    def test_what_has_proved_itself_needs_no_new_work_up(self):
++        """Where such a case has been right again and again, nobody asks what is meant and nobody thinks it through from the beginning."""
++        self.ward()
++        self.rounds(9)
++        before = self.voice.count("understand")
++        view = self.ask(f"A patient says: I paint houses, {self.ILLS['gout']}, my father was a clockmaker. Which illness is it?")
++        self.assertEqual(view["basis"]["result"], "gout")
++        self.assertEqual(self.voice.count("understand"), before)
++        self.assertTrue(self.mind.state.find("finding", "request=? AND what='as with earlier requests of this kind'", (view["id"],)))
++
++    def test_a_long_account_is_no_hindrance(self):
++        self.ward()
++        self.TALK = tuple(f"{t} and {'then we talked about the weather for a long while ' * 18}" for t in self.TALK)
++        said = self.rounds()
++        self.assertGreater(len(self.patient("gout", 1)), 1500)
++        self.assertEqual([ill == s for ill, s in said[-3:]], [True] * 3)
++
++
+ class Correction(Talk):
+     def test_an_answer_called_wrong_is_not_given_again(self):
+         self.speak(answer=lambda told: "Canberra\nRESULT: Canberra" if "known to be wrong: Sydney" in told else "Sydney\nRESULT: Sydney", opinion=lambda told: "RESULT: Canberra" if "known to be wrong: Sydney" in told else "RESULT: Sydney",

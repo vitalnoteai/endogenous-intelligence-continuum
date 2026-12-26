@@ -26,6 +26,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
 | [External replication kit](08_External_Replication/README.md) | Registered replication protocol with frozen inputs, pass criteria and scoring tools for outside groups |
 | [Phase I checkpoint for all 30 systems](06_Competitive_Validation/phase_i/README.md) | Native causal experiments, verified resource accounts, matched component tests and the remaining whole-system qualification evidence |
+| [Handoff](07_Workspace/handoff/START_HERE.md) | Where EIC stands on 26 December 2026, what is broken, and how to go on with it |
 | [EIC workspace](07_Workspace/README.md) | The running system: one conversation, one shared state, one controller, and every skill it can call on |
 | [Local learning runtime](07_Workspace/LEARNING.md) | Autonomous simulator practice, numeric program construction, held-out checks, reuse, constrained planning and withdrawal |
 | [Cross-domain reasoning](07_Workspace/REASONING.md) | Learn procedures from recorded evidence across 30 domains, test them on withheld source groups and teach new relational tasks |

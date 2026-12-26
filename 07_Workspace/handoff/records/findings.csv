@@ -1,0 +1,1323 @@
+request,way,status,found
+1,understanding,found,2026-12-25T04:41:55
+1,guess,found,2026-12-25T04:41:55
+1,draft,found,2026-12-25T04:42:01
+1,look up,nothing,2026-12-25T04:42:47
+1,opinion,found,2026-12-25T04:43:21
+1,check,passed,2026-12-25T04:43:21
+2,understanding,found,2026-12-25T04:43:56
+2,draft,found,2026-12-25T04:44:35
+2,check,passed,2026-12-25T04:44:35
+3,draft,found,2026-12-25T04:44:50
+3,look up,nothing,2026-12-25T04:45:15
+3,understanding,found,2026-12-25T04:45:15
+3,guess,found,2026-12-25T04:45:15
+3,look up,nothing,2026-12-25T04:45:33
+3,opinion,found,2026-12-25T04:45:35
+3,check,failed,2026-12-25T04:45:35
+4,understanding,found,2026-12-25T04:47:28
+4,guess,found,2026-12-25T04:47:28
+4,compute,failed,2026-12-25T04:48:31
+4,prove,found,2026-12-25T04:49:16
+4,draft,found,2026-12-25T04:49:28
+4,draft,found,2026-12-25T04:49:40
+4,check,passed,2026-12-25T04:49:40
+5,draft,found,2026-12-25T04:50:15
+5,understanding,found,2026-12-25T04:50:22
+5,guess,found,2026-12-25T04:50:22
+5,opinion,found,2026-12-25T04:50:25
+5,look up,found,2026-12-25T04:50:33
+5,draft,found,2026-12-25T04:50:43
+5,opinion,found,2026-12-25T04:51:05
+5,gap,found,2026-12-25T04:51:19
+5,look up,nothing,2026-12-25T04:51:57
+5,gap,found,2026-12-25T04:52:03
+5,look up,nothing,2026-12-25T04:52:39
+5,opinion,found,2026-12-25T04:52:42
+5,gap,found,2026-12-25T04:52:51
+5,look up,found,2026-12-25T04:53:22
+5,opinion,found,2026-12-25T04:53:26
+5,draft,found,2026-12-25T04:53:35
+5,check,failed,2026-12-25T04:53:35
+6,understanding,found,2026-12-25T04:54:12
+6,guess,refuted,2026-12-25T04:54:12
+6,compute,failed,2026-12-25T04:55:59
+6,compute,failed,2026-12-25T04:57:43
+6,draft,refuted,2026-12-25T04:58:30
+6,check,failed,2026-12-25T04:58:30
+6,gap,found,2026-12-25T04:58:46
+7,understanding,found,2026-12-25T05:01:34
+7,guess,found,2026-12-25T05:01:34
+7,look up,found,2026-12-25T05:01:58
+7,draft,found,2026-12-25T05:02:01
+7,draft,found,2026-12-25T05:02:45
+7,check,passed,2026-12-25T05:02:45
+8,draft,found,2026-12-25T05:05:11
+8,understanding,found,2026-12-25T05:05:13
+8,guess,found,2026-12-25T05:05:13
+8,opinion,found,2026-12-25T05:05:26
+8,check,passed,2026-12-25T05:05:26
+9,draft,found,2026-12-25T05:07:47
+9,understanding,found,2026-12-25T05:07:56
+9,guess,found,2026-12-25T05:07:56
+9,opinion,found,2026-12-25T05:07:59
+9,look up,found,2026-12-25T05:08:33
+9,check,passed,2026-12-25T05:08:33
+15,understanding,found,2026-12-25T05:36:11
+15,guess,found,2026-12-25T05:36:11
+15,compute,refuted,2026-12-25T05:37:55
+15,prove,found,2026-12-25T05:38:50
+15,draft,refuted,2026-12-25T05:40:21
+15,check,failed,2026-12-25T05:40:21
+15,gap,found,2026-12-25T05:41:02
+15,opinion,nothing,2026-12-25T05:46:21
+19,understanding,found,2026-12-25T05:48:52
+19,draft,found,2026-12-25T05:50:32
+19,check,passed,2026-12-25T05:51:46
+20,draft,found,2026-12-25T05:54:25
+20,understanding,found,2026-12-25T05:54:36
+20,guess,found,2026-12-25T05:54:36
+20,opinion,found,2026-12-25T05:54:45
+20,look up,found,2026-12-25T05:55:39
+20,check,passed,2026-12-25T05:55:39
+21,understanding,found,2026-12-25T05:58:15
+21,draft,found,2026-12-25T06:00:22
+21,check,passed,2026-12-25T06:00:22
+22,draft,found,2026-12-25T06:02:45
+22,look up,found,2026-12-25T06:03:20
+22,understanding,found,2026-12-25T06:03:24
+22,guess,found,2026-12-25T06:03:24
+22,look up,found,2026-12-25T06:03:34
+22,draft,found,2026-12-25T06:03:49
+22,check,passed,2026-12-25T06:03:49
+23,understanding,found,2026-12-25T06:06:36
+23,guess,found,2026-12-25T06:06:36
+23,draft,found,2026-12-25T06:06:36
+23,opinion,found,2026-12-25T06:06:43
+23,look up,found,2026-12-25T06:07:22
+23,check,passed,2026-12-25T06:07:22
+6,opinion,found,2026-12-25T06:08:42
+24,understanding,found,2026-12-25T06:10:10
+24,guess,found,2026-12-25T06:10:10
+24,draft,found,2026-12-25T06:10:26
+24,opinion,found,2026-12-25T06:10:46
+24,check,passed,2026-12-25T06:10:46
+25,understanding,found,2026-12-25T06:13:40
+25,guess,refuted,2026-12-25T06:13:40
+25,skill,failed,2026-12-25T06:17:03
+25,draft,refuted,2026-12-25T06:17:39
+25,check,failed,2026-12-25T06:17:39
+25,gap,found,2026-12-25T06:18:18
+26,draft,found,2026-12-25T06:20:58
+26,understanding,found,2026-12-25T06:21:12
+26,guess,found,2026-12-25T06:21:12
+26,opinion,found,2026-12-25T06:21:13
+26,look up,found,2026-12-25T06:21:39
+26,check,passed,2026-12-25T06:21:39
+27,draft,found,2026-12-25T06:24:14
+27,understanding,found,2026-12-25T06:24:18
+27,guess,found,2026-12-25T06:24:18
+27,opinion,found,2026-12-25T06:24:24
+27,check,passed,2026-12-25T06:24:24
+28,understanding,found,2026-12-25T06:26:13
+28,survey,found,2026-12-25T06:26:13
+28,act,found,2026-12-25T06:28:10
+28,act,found,2026-12-25T06:29:38
+28,act,found,2026-12-25T06:31:45
+28,act,found,2026-12-25T06:32:52
+28,act,found,2026-12-25T06:35:28
+28,act,found,2026-12-25T06:36:24
+28,act,found,2026-12-25T06:38:07
+28,act,found,2026-12-25T06:38:11
+28,act,found,2026-12-25T06:38:16
+28,act,found,2026-12-25T06:38:20
+28,act,found,2026-12-25T06:38:25
+28,act,found,2026-12-25T06:38:29
+28,act,found,2026-12-25T06:38:34
+28,act,found,2026-12-25T06:38:39
+28,act,found,2026-12-25T06:38:45
+28,act,found,2026-12-25T06:38:51
+28,act,found,2026-12-25T06:38:56
+28,act,found,2026-12-25T06:39:03
+28,act,found,2026-12-25T06:39:10
+28,act,found,2026-12-25T06:39:17
+28,act,found,2026-12-25T06:39:23
+28,act,found,2026-12-25T06:39:30
+28,act,found,2026-12-25T06:39:39
+28,act,found,2026-12-25T06:39:45
+28,act,found,2026-12-25T06:39:56
+28,act,found,2026-12-25T06:40:04
+29,understanding,found,2026-12-25T06:40:40
+29,survey,found,2026-12-25T06:40:40
+29,act,found,2026-12-25T06:40:53
+29,act,found,2026-12-25T06:41:07
+29,act,found,2026-12-25T06:41:13
+29,act,found,2026-12-25T06:41:17
+29,act,found,2026-12-25T06:41:21
+29,act,found,2026-12-25T06:41:24
+29,act,found,2026-12-25T06:41:29
+29,act,found,2026-12-25T06:41:35
+29,act,found,2026-12-25T06:41:39
+29,act,found,2026-12-25T06:41:44
+15,draft,found,2026-12-25T06:51:20
+15,check,failed,2026-12-25T06:51:20
+35,understanding,found,2026-12-25T06:52:32
+35,guess,found,2026-12-25T06:52:32
+36,understanding,found,2026-12-25T06:53:40
+36,draft,found,2026-12-25T06:53:49
+36,look up,nothing,2026-12-25T06:53:49
+35,draft,found,2026-12-25T06:56:44
+35,check,failed,2026-12-25T06:56:44
+36,gap,found,2026-12-25T06:57:20
+36,gap,found,2026-12-25T06:57:33
+36,gap,found,2026-12-25T06:57:44
+37,draft,found,2026-12-25T06:58:15
+37,understanding,found,2026-12-25T06:58:16
+37,check,failed,2026-12-25T06:58:26
+37,draft,found,2026-12-25T06:58:54
+37,check,failed,2026-12-25T06:59:00
+37,gap,found,2026-12-25T06:59:14
+37,draft,found,2026-12-25T06:59:18
+37,check,failed,2026-12-25T06:59:21
+37,gap,found,2026-12-25T06:59:30
+37,draft,found,2026-12-25T06:59:43
+37,check,passed,2026-12-25T06:59:49
+38,draft,found,2026-12-25T07:00:26
+38,understanding,found,2026-12-25T07:00:27
+38,guess,found,2026-12-25T07:00:27
+38,look up,nothing,2026-12-25T07:00:27
+38,gap,found,2026-12-25T07:00:39
+38,gap,found,2026-12-25T07:00:45
+38,gap,found,2026-12-25T07:00:52
+39,draft,found,2026-12-25T07:01:31
+39,understanding,found,2026-12-25T07:01:34
+39,look up,nothing,2026-12-25T07:01:34
+39,gap,found,2026-12-25T07:01:44
+39,gap,found,2026-12-25T07:01:50
+39,gap,found,2026-12-25T07:02:01
+39,compute,failed,2026-12-25T07:02:34
+45,understanding,found,2026-12-25T07:06:22
+45,draft,refuted,2026-12-25T07:06:34
+45,check,failed,2026-12-25T07:10:29
+55,understanding,found,2026-12-25T07:13:16
+55,guess,refuted,2026-12-25T07:13:16
+55,skill,failed,2026-12-25T07:15:45
+55,draft,refuted,2026-12-25T07:16:52
+55,check,failed,2026-12-25T07:16:52
+55,gap,found,2026-12-25T07:17:06
+58,draft,found,2026-12-25T07:18:28
+58,understanding,found,2026-12-25T07:18:33
+58,guess,found,2026-12-25T07:18:33
+58,opinion,found,2026-12-25T07:18:45
+58,look up,found,2026-12-25T07:19:14
+58,check,passed,2026-12-25T07:19:14
+59,draft,found,2026-12-25T07:19:46
+59,understanding,found,2026-12-25T07:19:50
+59,guess,refuted,2026-12-25T07:19:50
+59,look up,nothing,2026-12-25T07:20:51
+59,skill,found,2026-12-25T07:21:02
+59,draft,found,2026-12-25T07:21:18
+59,gap,found,2026-12-25T07:21:33
+59,opinion,nothing,2026-12-25T07:21:44
+59,opinion,nothing,2026-12-25T07:21:53
+59,look up,nothing,2026-12-25T07:22:28
+59,gap,found,2026-12-25T07:22:38
+59,opinion,nothing,2026-12-25T07:22:49
+59,look up,nothing,2026-12-25T07:23:40
+59,draft,refuted,2026-12-25T07:23:53
+59,check,failed,2026-12-25T07:23:53
+59,gap,found,2026-12-25T07:24:06
+60,understanding,found,2026-12-25T07:25:14
+60,guess,found,2026-12-25T07:25:14
+60,look up,nothing,2026-12-25T07:27:42
+60,draft,found,2026-12-25T07:29:22
+60,check,failed,2026-12-25T07:29:22
+61,understanding,found,2026-12-25T07:31:18
+61,draft,found,2026-12-25T07:32:42
+61,check,passed,2026-12-25T07:32:42
+62,draft,found,2026-12-25T07:33:21
+62,look up,found,2026-12-25T07:33:56
+62,understanding,found,2026-12-25T07:33:58
+62,guess,found,2026-12-25T07:33:58
+62,look up,found,2026-12-25T07:34:26
+62,draft,found,2026-12-25T07:34:44
+62,check,passed,2026-12-25T07:34:44
+63,understanding,found,2026-12-25T07:36:37
+63,guess,found,2026-12-25T07:36:37
+63,draft,found,2026-12-25T07:37:26
+63,opinion,found,2026-12-25T07:37:57
+63,draft,found,2026-12-25T07:38:07
+63,check,passed,2026-12-25T07:38:07
+64,understanding,found,2026-12-25T07:39:03
+64,guess,found,2026-12-25T07:39:03
+64,draft,found,2026-12-25T07:39:30
+64,opinion,found,2026-12-25T07:40:47
+64,compute,found,2026-12-25T07:40:56
+64,prove,found,2026-12-25T07:41:56
+64,draft,found,2026-12-25T07:42:06
+64,check,passed,2026-12-25T07:42:06
+65,understanding,found,2026-12-25T07:42:54
+65,guess,found,2026-12-25T07:42:54
+65,draft,found,2026-12-25T07:42:55
+65,opinion,found,2026-12-25T07:43:06
+65,prove,nothing,2026-12-25T07:45:58
+65,check,failed,2026-12-25T07:45:58
+66,draft,found,2026-12-25T07:47:00
+66,understanding,found,2026-12-25T07:47:11
+66,guess,found,2026-12-25T07:47:11
+66,opinion,found,2026-12-25T07:47:12
+66,look up,found,2026-12-25T07:47:26
+66,check,passed,2026-12-25T07:47:26
+67,understanding,found,2026-12-25T07:48:02
+67,draft,found,2026-12-25T07:48:12
+67,opinion,found,2026-12-25T07:48:29
+67,check,passed,2026-12-25T07:48:29
+68,draft,found,2026-12-25T07:49:05
+68,understanding,found,2026-12-25T07:49:08
+68,guess,found,2026-12-25T07:49:08
+68,opinion,nothing,2026-12-25T07:49:10
+68,look up,found,2026-12-25T07:49:30
+68,check,failed,2026-12-25T07:49:30
+69,understanding,found,2026-12-25T07:50:32
+69,look up,found,2026-12-25T07:51:05
+69,draft,refuted,2026-12-25T07:51:53
+69,check,failed,2026-12-25T07:52:08
+69,mend,found,2026-12-25T07:52:23
+69,draft,found,2026-12-25T07:52:23
+69,check,failed,2026-12-25T07:53:10
+69,gap,found,2026-12-25T07:53:28
+69,look up,found,2026-12-25T07:54:00
+45,gap,found,2026-12-25T07:55:47
+69,gap,found,2026-12-25T07:55:53
+69,look up,found,2026-12-25T08:04:35
+75,understanding,found,2026-12-25T08:05:20
+75,guess,found,2026-12-25T08:05:20
+75,compute,found,2026-12-25T08:06:20
+75,prove,found,2026-12-25T08:06:52
+75,draft,found,2026-12-25T08:09:30
+75,check,passed,2026-12-25T08:09:30
+85,understanding,found,2026-12-25T08:11:34
+85,guess,refuted,2026-12-25T08:11:34
+85,compute,failed,2026-12-25T08:13:10
+85,draft,refuted,2026-12-25T08:14:55
+85,check,failed,2026-12-25T08:14:55
+89,draft,found,2026-12-25T08:16:10
+89,understanding,found,2026-12-25T08:16:12
+89,skill,found,2026-12-25T08:16:52
+89,look up,nothing,2026-12-25T08:16:52
+89,draft,found,2026-12-25T08:17:17
+89,check,passed,2026-12-25T08:17:24
+85,gap,found,2026-12-25T08:17:45
+99,understanding,found,2026-12-25T08:18:34
+99,look up,found,2026-12-25T08:19:34
+99,draft,found,2026-12-25T08:20:11
+99,check,passed,2026-12-25T08:21:11
+115,understanding,found,2026-12-25T08:33:45
+115,guess,found,2026-12-25T08:33:45
+115,compute,found,2026-12-25T08:34:58
+115,prove,found,2026-12-25T08:35:51
+115,draft,found,2026-12-25T08:37:03
+115,check,passed,2026-12-25T08:37:03
+130,understanding,found,2026-12-25T09:30:57
+130,draft,found,2026-12-25T09:31:01
+130,look up,nothing,2026-12-25T09:31:47
+130,opinion,found,2026-12-25T09:31:57
+130,gap,found,2026-12-25T09:32:06
+130,look up,nothing,2026-12-25T09:32:39
+130,opinion,found,2026-12-25T09:32:45
+130,gap,found,2026-12-25T09:32:52
+130,look up,nothing,2026-12-25T09:33:26
+130,opinion,found,2026-12-25T09:33:45
+130,gap,found,2026-12-25T09:33:51
+130,check,failed,2026-12-25T09:33:51
+131,understanding,found,2026-12-25T09:34:57
+131,guess,found,2026-12-25T09:34:57
+131,look up,found,2026-12-25T09:36:09
+131,draft,found,2026-12-25T09:39:14
+131,draft,found,2026-12-25T09:39:19
+131,check,failed,2026-12-25T09:39:19
+132,understanding,found,2026-12-25T09:40:07
+132,draft,found,2026-12-25T09:40:11
+132,look up,found,2026-12-25T09:40:44
+132,look up,found,2026-12-25T09:41:09
+132,draft,found,2026-12-25T09:41:24
+132,check,passed,2026-12-25T09:41:24
+133,understanding,found,2026-12-25T09:42:10
+133,skill,found,2026-12-25T09:42:15
+133,draft,found,2026-12-25T09:42:20
+133,look up,nothing,2026-12-25T09:43:16
+133,check,passed,2026-12-25T09:43:47
+134,understanding,found,2026-12-25T09:44:17
+134,guess,found,2026-12-25T09:44:17
+134,draft,found,2026-12-25T09:44:54
+134,look up,found,2026-12-25T09:45:25
+134,draft,found,2026-12-25T09:45:37
+134,check,passed,2026-12-25T09:45:37
+135,understanding,found,2026-12-25T09:46:10
+135,guess,found,2026-12-25T09:46:10
+135,draft,found,2026-12-25T09:46:13
+135,look up,found,2026-12-25T09:46:44
+135,draft,found,2026-12-25T09:46:52
+135,check,passed,2026-12-25T09:46:52
+136,understanding,found,2026-12-25T09:47:39
+136,guess,found,2026-12-25T09:47:39
+136,draft,found,2026-12-25T09:47:45
+136,look up,found,2026-12-25T09:47:59
+136,check,passed,2026-12-25T09:47:59
+137,understanding,found,2026-12-25T09:48:52
+137,guess,found,2026-12-25T09:48:52
+137,draft,found,2026-12-25T09:48:57
+137,look up,found,2026-12-25T09:49:09
+137,opinion,found,2026-12-25T09:49:36
+137,check,passed,2026-12-25T09:49:36
+138,understanding,found,2026-12-25T09:50:30
+138,guess,found,2026-12-25T09:50:30
+138,draft,found,2026-12-25T09:50:33
+138,look up,found,2026-12-25T09:50:43
+138,check,passed,2026-12-25T09:50:43
+139,understanding,found,2026-12-25T09:52:33
+139,guess,found,2026-12-25T09:52:33
+139,draft,found,2026-12-25T09:52:52
+139,opinion,found,2026-12-25T09:53:09
+139,check,passed,2026-12-25T09:53:09
+140,understanding,found,2026-12-25T09:53:51
+140,guess,found,2026-12-25T09:53:51
+140,compute,found,2026-12-25T09:54:22
+140,prove,found,2026-12-25T09:54:56
+140,draft,found,2026-12-25T09:55:14
+140,check,passed,2026-12-25T09:55:14
+141,understanding,found,2026-12-25T09:55:54
+141,guess,found,2026-12-25T09:55:54
+141,compute,failed,2026-12-25T09:56:45
+141,prove,found,2026-12-25T09:58:12
+141,draft,found,2026-12-25T09:58:26
+141,check,passed,2026-12-25T09:58:26
+142,understanding,found,2026-12-25T09:59:08
+142,guess,found,2026-12-25T09:59:08
+142,draft,found,2026-12-25T09:59:16
+142,opinion,found,2026-12-25T09:59:29
+142,check,passed,2026-12-25T09:59:29
+143,understanding,found,2026-12-25T10:00:17
+143,guess,found,2026-12-25T10:00:17
+143,compute,found,2026-12-25T10:00:35
+143,prove,found,2026-12-25T10:00:59
+143,draft,found,2026-12-25T10:01:07
+143,check,passed,2026-12-25T10:01:07
+144,understanding,found,2026-12-25T10:01:48
+144,guess,found,2026-12-25T10:01:48
+144,draft,found,2026-12-25T10:02:00
+144,opinion,found,2026-12-25T10:02:08
+144,check,passed,2026-12-25T10:02:08
+145,understanding,found,2026-12-25T10:02:50
+145,guess,found,2026-12-25T10:02:50
+145,draft,found,2026-12-25T10:02:59
+145,opinion,found,2026-12-25T10:03:15
+145,compute,found,2026-12-25T10:05:06
+145,compute,found,2026-12-25T10:06:17
+145,gap,found,2026-12-25T10:06:29
+145,gap,found,2026-12-25T10:06:38
+145,gap,found,2026-12-25T10:06:44
+145,draft,refuted,2026-12-25T10:06:59
+145,gap,found,2026-12-25T10:07:10
+145,opinion,found,2026-12-25T10:07:13
+145,opinion,found,2026-12-25T10:07:13
+145,opinion,found,2026-12-25T10:07:14
+145,opinion,found,2026-12-25T10:07:15
+146,understanding,found,2026-12-25T10:08:46
+146,guess,found,2026-12-25T10:08:46
+146,compute,found,2026-12-25T10:10:00
+146,compute,found,2026-12-25T10:10:45
+146,draft,found,2026-12-25T10:11:19
+146,check,passed,2026-12-25T10:11:19
+147,understanding,found,2026-12-25T10:12:43
+147,guess,found,2026-12-25T10:12:43
+147,compute,found,2026-12-25T10:13:54
+147,compute,found,2026-12-25T10:14:37
+147,draft,found,2026-12-25T10:16:07
+147,draft,refuted,2026-12-25T10:16:14
+148,understanding,found,2026-12-25T10:17:37
+148,guess,found,2026-12-25T10:17:37
+148,compute,found,2026-12-25T10:18:25
+148,compute,found,2026-12-25T10:18:40
+148,prove,found,2026-12-25T10:19:29
+148,draft,found,2026-12-25T10:19:41
+148,check,passed,2026-12-25T10:19:41
+149,understanding,found,2026-12-25T10:20:17
+149,guess,found,2026-12-25T10:20:17
+149,look up,found,2026-12-25T10:21:43
+149,compute,failed,2026-12-25T10:22:22
+149,draft,found,2026-12-25T10:24:27
+149,check,passed,2026-12-25T10:24:36
+150,understanding,found,2026-12-25T10:26:57
+150,guess,found,2026-12-25T10:26:57
+150,draft,found,2026-12-25T10:27:12
+150,opinion,found,2026-12-25T10:27:22
+150,compute,failed,2026-12-25T10:28:03
+150,prove,found,2026-12-25T10:28:23
+150,gap,found,2026-12-25T10:28:35
+150,prove,found,2026-12-25T10:28:55
+150,look up,found,2026-12-25T10:29:36
+150,draft,found,2026-12-25T10:29:47
+150,check,passed,2026-12-25T10:29:47
+151,understanding,found,2026-12-25T10:30:27
+151,guess,found,2026-12-25T10:30:27
+151,draft,found,2026-12-25T10:30:48
+151,opinion,found,2026-12-25T10:31:03
+151,compute,found,2026-12-25T10:31:15
+151,compute,found,2026-12-25T10:31:42
+151,check,passed,2026-12-25T10:31:42
+152,understanding,found,2026-12-25T10:32:31
+152,guess,found,2026-12-25T10:32:31
+152,draft,found,2026-12-25T10:35:35
+152,draft,found,2026-12-25T10:35:51
+152,check,failed,2026-12-25T10:35:51
+153,understanding,found,2026-12-25T10:36:32
+153,guess,found,2026-12-25T10:36:32
+153,draft,found,2026-12-25T10:36:39
+153,opinion,found,2026-12-25T10:36:53
+153,check,passed,2026-12-25T10:36:53
+154,understanding,found,2026-12-25T10:37:39
+154,draft,found,2026-12-25T10:37:53
+154,draft,found,2026-12-25T10:39:09
+154,check,passed,2026-12-25T10:39:09
+155,understanding,found,2026-12-25T10:39:54
+155,draft,found,2026-12-25T10:41:52
+155,check,passed,2026-12-25T10:41:52
+156,understanding,found,2026-12-25T10:42:30
+156,draft,found,2026-12-25T10:42:46
+156,draft,found,2026-12-25T10:43:10
+156,check,passed,2026-12-25T10:43:10
+157,understanding,found,2026-12-25T10:43:48
+157,draft,found,2026-12-25T10:45:02
+157,check,passed,2026-12-25T10:45:55
+158,understanding,found,2026-12-25T10:46:30
+158,draft,found,2026-12-25T10:46:56
+158,check,passed,2026-12-25T10:47:11
+159,understanding,found,2026-12-25T10:47:47
+159,look up,nothing,2026-12-25T10:48:49
+159,draft,found,2026-12-25T10:48:51
+159,check,passed,2026-12-25T10:49:03
+160,understanding,found,2026-12-25T11:54:00
+160,guess,found,2026-12-25T11:54:00
+160,draft,found,2026-12-25T11:54:04
+160,look up,nothing,2026-12-25T11:54:04
+161,understanding,found,2026-12-25T11:54:38
+161,look up,nothing,2026-12-25T11:54:38
+161,draft,found,2026-12-25T11:54:47
+161,check,failed,2026-12-25T11:54:58
+161,draft,found,2026-12-25T11:55:14
+161,check,passed,2026-12-25T11:55:20
+162,understanding,found,2026-12-25T11:55:57
+162,draft,found,2026-12-25T11:56:06
+162,look up,nothing,2026-12-25T11:56:06
+163,understanding,found,2026-12-25T11:56:56
+163,look up,nothing,2026-12-25T11:56:56
+163,draft,found,2026-12-25T11:57:05
+163,check,passed,2026-12-25T11:57:16
+164,understanding,found,2026-12-25T11:58:02
+164,guess,found,2026-12-25T11:58:02
+164,draft,found,2026-12-25T11:58:09
+164,look up,nothing,2026-12-25T11:58:09
+165,understanding,found,2026-12-25T11:58:52
+165,guess,found,2026-12-25T11:58:52
+165,draft,found,2026-12-25T11:58:59
+165,look up,nothing,2026-12-25T11:58:59
+166,understanding,found,2026-12-25T11:59:47
+166,guess,found,2026-12-25T11:59:47
+166,draft,found,2026-12-25T12:00:18
+166,look up,nothing,2026-12-25T12:00:18
+167,understanding,found,2026-12-25T12:00:58
+167,guess,found,2026-12-25T12:00:58
+167,draft,found,2026-12-25T12:01:10
+167,look up,nothing,2026-12-25T12:01:10
+168,understanding,found,2026-12-25T12:01:57
+168,guess,found,2026-12-25T12:01:57
+168,draft,found,2026-12-25T12:02:06
+168,look up,nothing,2026-12-25T12:02:06
+169,understanding,found,2026-12-25T12:02:51
+169,draft,found,2026-12-25T12:02:58
+169,look up,nothing,2026-12-25T12:02:58
+170,understanding,found,2026-12-25T12:03:41
+170,draft,found,2026-12-25T12:03:53
+170,look up,nothing,2026-12-25T12:03:53
+171,understanding,found,2026-12-25T12:04:36
+171,guess,found,2026-12-25T12:04:36
+171,draft,found,2026-12-25T12:04:43
+171,look up,nothing,2026-12-25T12:04:43
+171,skill,failed,2026-12-25T12:05:05
+171,gap,found,2026-12-25T12:05:20
+171,compute,failed,2026-12-25T12:05:45
+171,gap,found,2026-12-25T12:05:53
+171,gap,found,2026-12-25T12:06:00
+171,draft,found,2026-12-25T12:06:07
+172,understanding,found,2026-12-25T12:06:38
+172,guess,found,2026-12-25T12:06:38
+172,draft,found,2026-12-25T12:06:44
+172,look up,nothing,2026-12-25T12:06:44
+173,understanding,found,2026-12-25T12:07:16
+173,guess,found,2026-12-25T12:07:16
+173,draft,found,2026-12-25T12:07:23
+173,compute,found,2026-12-25T12:07:44
+173,compute,found,2026-12-25T12:08:18
+173,prove,found,2026-12-25T12:08:47
+173,draft,found,2026-12-25T12:08:55
+173,check,passed,2026-12-25T12:08:55
+174,understanding,found,2026-12-25T12:09:27
+174,guess,found,2026-12-25T12:09:27
+174,draft,found,2026-12-25T12:09:32
+174,look up,nothing,2026-12-25T12:09:32
+175,understanding,found,2026-12-25T12:10:06
+175,guess,found,2026-12-25T12:10:06
+175,draft,found,2026-12-25T12:10:13
+175,look up,nothing,2026-12-25T12:10:13
+176,understanding,found,2026-12-25T12:10:45
+176,guess,found,2026-12-25T12:10:45
+176,draft,found,2026-12-25T12:10:54
+176,look up,nothing,2026-12-25T12:10:54
+177,understanding,found,2026-12-25T12:11:29
+177,guess,found,2026-12-25T12:11:29
+177,draft,found,2026-12-25T12:11:38
+177,look up,nothing,2026-12-25T12:11:38
+178,understanding,found,2026-12-25T12:12:10
+178,guess,found,2026-12-25T12:12:10
+178,draft,found,2026-12-25T12:12:15
+178,look up,nothing,2026-12-25T12:12:15
+179,understanding,found,2026-12-25T12:12:49
+179,guess,found,2026-12-25T12:12:49
+179,draft,found,2026-12-25T12:12:58
+179,look up,nothing,2026-12-25T12:12:58
+180,understanding,found,2026-12-25T12:13:29
+180,draft,found,2026-12-25T12:13:34
+180,look up,nothing,2026-12-25T12:13:34
+181,understanding,found,2026-12-25T12:14:09
+181,guess,found,2026-12-25T12:14:09
+181,draft,found,2026-12-25T12:14:17
+181,look up,nothing,2026-12-25T12:14:17
+182,understanding,found,2026-12-25T12:14:53
+182,draft,found,2026-12-25T12:14:58
+182,look up,nothing,2026-12-25T12:14:58
+183,understanding,found,2026-12-25T12:15:32
+183,guess,found,2026-12-25T12:15:32
+183,draft,found,2026-12-25T12:15:38
+183,look up,nothing,2026-12-25T12:15:38
+184,understanding,found,2026-12-25T12:16:10
+184,draft,found,2026-12-25T12:16:20
+184,check,passed,2026-12-25T12:16:28
+185,understanding,found,2026-12-25T12:16:58
+185,guess,found,2026-12-25T12:16:58
+185,draft,found,2026-12-25T12:17:08
+185,look up,nothing,2026-12-25T12:17:08
+186,understanding,found,2026-12-25T12:17:42
+186,guess,found,2026-12-25T12:17:42
+186,draft,found,2026-12-25T12:17:49
+186,look up,nothing,2026-12-25T12:17:49
+187,understanding,found,2026-12-25T12:18:26
+187,guess,found,2026-12-25T12:18:26
+187,draft,found,2026-12-25T12:18:47
+187,opinion,found,2026-12-25T12:18:57
+187,compute,failed,2026-12-25T12:19:42
+187,prove,nothing,2026-12-25T12:21:26
+187,gap,found,2026-12-25T12:21:49
+187,gap,found,2026-12-25T12:21:59
+187,gap,found,2026-12-25T12:22:14
+187,draft,found,2026-12-25T12:22:23
+187,check,failed,2026-12-25T12:22:23
+188,understanding,found,2026-12-25T12:22:56
+188,guess,found,2026-12-25T12:22:56
+188,draft,found,2026-12-25T12:23:01
+188,look up,nothing,2026-12-25T12:23:01
+189,understanding,found,2026-12-25T12:23:36
+189,guess,found,2026-12-25T12:23:36
+189,draft,found,2026-12-25T12:23:42
+189,look up,nothing,2026-12-25T12:23:42
+190,understanding,found,2026-12-25T12:24:17
+190,draft,found,2026-12-25T12:24:23
+190,look up,nothing,2026-12-25T12:24:23
+191,understanding,found,2026-12-25T12:24:58
+191,guess,found,2026-12-25T12:24:58
+191,draft,found,2026-12-25T12:25:04
+191,look up,nothing,2026-12-25T12:25:04
+192,look up,nothing,2026-12-25T12:34:07
+192,understanding,found,2026-12-25T12:34:08
+192,look up,nothing,2026-12-25T12:35:20
+192,draft,found,2026-12-25T12:36:42
+192,check,failed,2026-12-25T12:38:28
+192,draft,found,2026-12-25T12:39:42
+192,check,failed,2026-12-25T12:40:30
+192,gap,found,2026-12-25T12:40:50
+192,look up,nothing,2026-12-25T12:42:47
+192,look up,nothing,2026-12-25T12:42:50
+192,draft,found,2026-12-25T12:44:11
+192,check,failed,2026-12-25T12:44:58
+193,understanding,found,2026-12-25T12:47:12
+193,look up,found,2026-12-25T13:04:08
+193,draft,found,2026-12-25T13:05:03
+194,understanding,found,2026-12-25T13:05:50
+194,guess,found,2026-12-25T13:05:50
+194,survey,found,2026-12-25T13:05:51
+194,act,found,2026-12-25T13:06:07
+194,act,found,2026-12-25T13:06:16
+194,act,found,2026-12-25T13:06:57
+194,act,found,2026-12-25T13:07:22
+194,act,found,2026-12-25T13:07:47
+194,act,found,2026-12-25T13:08:05
+194,act,found,2026-12-25T13:08:15
+194,act,found,2026-12-25T13:08:31
+194,act,found,2026-12-25T13:08:45
+194,act,found,2026-12-25T13:09:15
+194,handover,passed,2026-12-25T13:10:02
+195,understanding,found,2026-12-25T13:10:32
+195,survey,found,2026-12-25T13:10:32
+195,act,found,2026-12-25T13:10:50
+195,act,found,2026-12-25T13:11:13
+195,act,found,2026-12-25T13:11:19
+195,act,found,2026-12-25T13:11:24
+195,handover,passed,2026-12-25T13:11:59
+196,understanding,found,2026-12-25T13:12:28
+196,survey,found,2026-12-25T13:12:28
+196,act,found,2026-12-25T13:12:35
+196,act,found,2026-12-25T13:12:43
+196,act,found,2026-12-25T13:13:04
+196,act,found,2026-12-25T13:13:15
+196,act,found,2026-12-25T13:13:25
+196,act,found,2026-12-25T13:13:42
+196,act,found,2026-12-25T13:13:51
+196,act,found,2026-12-25T13:14:19
+196,act,found,2026-12-25T13:14:44
+196,act,found,2026-12-25T13:14:52
+196,act,found,2026-12-25T13:15:27
+196,handover,failed,2026-12-25T13:16:23
+196,act,found,2026-12-25T13:16:40
+196,act,found,2026-12-25T13:16:48
+196,act,found,2026-12-25T13:17:16
+196,act,found,2026-12-25T13:17:30
+196,act,found,2026-12-25T13:17:48
+196,act,found,2026-12-25T13:18:30
+196,handover,passed,2026-12-25T13:19:05
+197,look up,found,2026-12-25T14:25:39
+197,understanding,found,2026-12-25T14:25:44
+197,opinion,found,2026-12-25T14:26:04
+197,gap,found,2026-12-25T14:26:28
+197,look up,nothing,2026-12-25T14:27:35
+197,gap,found,2026-12-25T14:27:49
+197,gap,found,2026-12-25T14:28:01
+197,compute,failed,2026-12-25T14:30:34
+197,draft,found,2026-12-25T14:34:33
+197,check,failed,2026-12-25T14:34:33
+199,understanding,found,2026-12-25T15:09:39
+199,guess,found,2026-12-25T15:09:39
+199,look up,found,2026-12-25T15:09:42
+199,opinion,found,2026-12-25T15:10:06
+199,gap,found,2026-12-25T15:10:24
+199,look up,nothing,2026-12-25T15:11:26
+199,gap,found,2026-12-25T15:11:46
+200,understanding,found,2026-12-25T15:17:40
+200,guess,found,2026-12-25T15:17:40
+200,look up,found,2026-12-25T15:17:47
+200,opinion,found,2026-12-25T15:18:06
+200,draft,found,2026-12-25T15:18:26
+200,check,passed,2026-12-25T15:18:26
+201,understanding,found,2026-12-25T15:19:25
+201,guess,found,2026-12-25T15:19:25
+201,look up,nothing,2026-12-25T15:19:42
+201,look up,nothing,2026-12-25T15:20:46
+201,draft,found,2026-12-25T15:21:13
+201,gap,found,2026-12-25T15:21:30
+201,gap,found,2026-12-25T15:21:35
+201,gap,found,2026-12-25T15:21:40
+201,look up,nothing,2026-12-25T15:22:31
+201,check,failed,2026-12-25T15:22:31
+202,understanding,found,2026-12-25T15:23:05
+202,look up,found,2026-12-25T15:23:41
+202,opinion,found,2026-12-25T15:24:17
+202,gap,found,2026-12-25T15:24:31
+202,look up,nothing,2026-12-25T15:25:38
+202,gap,found,2026-12-25T15:25:49
+202,gap,found,2026-12-25T15:25:59
+202,draft,found,2026-12-25T15:26:18
+202,check,failed,2026-12-25T15:26:18
+203,understanding,found,2026-12-25T15:26:53
+203,look up,nothing,2026-12-25T15:28:56
+203,draft,found,2026-12-25T15:33:30
+203,check,failed,2026-12-25T15:33:51
+203,mend,found,2026-12-25T15:34:06
+203,draft,found,2026-12-25T15:34:06
+203,check,passed,2026-12-25T15:34:45
+204,understanding,found,2026-12-25T15:35:41
+204,look up,found,2026-12-25T15:35:45
+204,opinion,nothing,2026-12-25T15:36:21
+204,skill,failed,2026-12-25T15:36:33
+204,draft,found,2026-12-25T15:36:53
+204,check,failed,2026-12-25T15:36:53
+205,understanding,found,2026-12-25T15:37:41
+205,look up,found,2026-12-25T15:37:51
+205,draft,found,2026-12-25T15:40:31
+205,check,passed,2026-12-25T15:41:36
+206,understanding,found,2026-12-25T15:42:39
+206,guess,found,2026-12-25T15:42:39
+206,look up,nothing,2026-12-25T15:42:57
+206,look up,nothing,2026-12-25T15:43:48
+206,draft,found,2026-12-25T15:48:26
+206,check,passed,2026-12-25T15:49:04
+207,understanding,found,2026-12-25T15:50:18
+207,guess,found,2026-12-25T15:50:18
+207,look up,found,2026-12-25T15:50:30
+207,prove,nothing,2026-12-25T15:50:53
+207,draft,found,2026-12-25T15:51:05
+207,check,failed,2026-12-25T15:51:05
+208,understanding,found,2026-12-25T15:57:44
+208,look up,found,2026-12-25T15:57:45
+208,prove,found,2026-12-25T15:58:06
+208,draft,found,2026-12-25T15:58:19
+208,check,passed,2026-12-25T15:58:19
+209,understanding,found,2026-12-25T16:01:58
+209,look up,found,2026-12-25T16:02:21
+209,prove,found,2026-12-25T16:02:30
+209,draft,found,2026-12-25T16:02:46
+209,check,passed,2026-12-25T16:02:46
+210,understanding,found,2026-12-25T16:03:22
+210,look up,nothing,2026-12-25T16:04:02
+210,draft,found,2026-12-25T16:05:02
+210,check,failed,2026-12-25T16:05:18
+210,mend,nothing,2026-12-25T16:05:28
+210,draft,found,2026-12-25T16:06:07
+210,check,failed,2026-12-25T16:06:15
+210,gap,found,2026-12-25T16:06:28
+210,mend,nothing,2026-12-25T16:06:34
+210,draft,found,2026-12-25T16:07:10
+210,check,failed,2026-12-25T16:07:17
+210,gap,found,2026-12-25T16:07:30
+210,look up,nothing,2026-12-25T16:08:31
+210,mend,nothing,2026-12-25T16:08:35
+210,draft,found,2026-12-25T16:08:59
+210,check,passed,2026-12-25T16:09:49
+211,understanding,found,2026-12-25T16:10:28
+211,look up,found,2026-12-25T16:10:40
+211,prove,found,2026-12-25T16:10:54
+211,draft,found,2026-12-25T16:11:05
+211,check,passed,2026-12-25T16:11:05
+212,understanding,found,2026-12-25T16:11:43
+212,look up,nothing,2026-12-25T16:12:46
+212,draft,found,2026-12-25T16:13:34
+212,check,passed,2026-12-25T16:14:14
+213,understanding,found,2026-12-25T16:15:08
+213,look up,found,2026-12-25T16:15:15
+213,prove,found,2026-12-25T16:15:30
+213,draft,found,2026-12-25T16:15:48
+213,check,passed,2026-12-25T16:15:48
+214,understanding,found,2026-12-25T16:16:44
+214,look up,found,2026-12-25T16:16:55
+214,draft,found,2026-12-25T16:18:26
+214,check,failed,2026-12-25T16:18:51
+214,mend,found,2026-12-25T16:19:07
+214,draft,found,2026-12-25T16:19:07
+214,check,passed,2026-12-25T16:19:59
+215,understanding,found,2026-12-25T16:21:42
+215,look up,nothing,2026-12-25T16:21:57
+215,draft,found,2026-12-25T16:22:41
+215,check,failed,2026-12-25T16:22:41
+215,mend,found,2026-12-25T16:22:41
+215,draft,found,2026-12-25T16:22:41
+215,check,passed,2026-12-25T16:23:03
+216,understanding,found,2026-12-25T17:10:22
+216,look up,nothing,2026-12-25T17:10:44
+216,look up,nothing,2026-12-25T17:11:51
+216,draft,found,2026-12-25T17:16:43
+216,gap,found,2026-12-25T17:17:08
+216,look up,nothing,2026-12-25T17:17:59
+216,look up,nothing,2026-12-25T17:18:57
+216,draft,found,2026-12-25T17:20:55
+217,understanding,found,2026-12-25T17:22:16
+217,look up,found,2026-12-25T17:23:46
+217,look up,nothing,2026-12-25T17:25:22
+217,draft,found,2026-12-25T17:31:35
+217,check,passed,2026-12-25T17:34:03
+218,understanding,found,2026-12-25T18:58:16
+218,look up,nothing,2026-12-25T18:59:40
+218,draft,found,2026-12-25T19:10:57
+219,understanding,found,2026-12-25T19:13:58
+219,look up,nothing,2026-12-25T19:14:27
+219,look up,nothing,2026-12-25T19:16:14
+219,draft,found,2026-12-25T19:20:42
+219,gap,found,2026-12-25T19:21:06
+219,look up,nothing,2026-12-25T19:22:09
+219,gap,found,2026-12-25T19:22:19
+219,look up,nothing,2026-12-25T19:24:29
+219,gap,found,2026-12-25T19:24:38
+219,look up,nothing,2026-12-25T19:27:59
+219,draft,found,2026-12-25T19:29:44
+220,understanding,found,2026-12-25T19:30:29
+220,look up,found,2026-12-25T19:31:58
+220,look up,nothing,2026-12-25T19:34:12
+220,draft,found,2026-12-25T19:40:21
+220,check,passed,2026-12-25T19:41:43
+221,understanding,found,2026-12-25T21:44:13
+221,look up,found,2026-12-25T21:44:18
+221,prove,found,2026-12-25T21:44:31
+221,draft,found,2026-12-25T21:44:47
+221,check,passed,2026-12-25T21:44:47
+222,understanding,found,2026-12-25T21:45:19
+222,look up,nothing,2026-12-25T21:46:10
+222,draft,found,2026-12-25T21:50:37
+222,check,failed,2026-12-25T21:50:37
+222,mend,found,2026-12-25T21:50:37
+222,draft,found,2026-12-25T21:50:37
+222,check,passed,2026-12-25T21:51:14
+223,understanding,found,2026-12-25T21:51:46
+223,look up,found,2026-12-25T21:52:18
+223,prove,found,2026-12-25T21:52:31
+223,draft,found,2026-12-25T21:52:53
+223,check,passed,2026-12-25T21:52:53
+224,understanding,found,2026-12-25T21:53:28
+224,look up,nothing,2026-12-25T21:55:07
+224,draft,found,2026-12-25T21:59:45
+224,check,passed,2026-12-25T22:00:24
+225,understanding,found,2026-12-25T22:00:57
+225,look up,found,2026-12-25T22:01:20
+225,prove,found,2026-12-25T22:01:31
+225,draft,found,2026-12-25T22:01:48
+225,check,passed,2026-12-25T22:01:48
+226,understanding,found,2026-12-25T22:02:19
+226,look up,found,2026-12-25T22:02:44
+226,draft,found,2026-12-25T22:04:01
+226,check,passed,2026-12-25T22:04:29
+147,gap,found,2026-12-25T22:29:40
+227,understanding,found,2026-12-25T22:30:48
+227,look up,found,2026-12-25T22:31:00
+227,look up,found,2026-12-25T22:32:16
+227,draft,found,2026-12-25T22:38:14
+227,check,failed,2026-12-25T22:40:57
+227,look up,found,2026-12-25T22:43:33
+227,draft,found,2026-12-25T22:47:02
+227,check,failed,2026-12-25T22:49:13
+228,understanding,found,2026-12-25T23:25:00
+228,look up,nothing,2026-12-25T23:26:35
+228,look up,nothing,2026-12-25T23:27:40
+228,draft,found,2026-12-25T23:32:10
+228,gap,found,2026-12-25T23:32:49
+228,look up,nothing,2026-12-25T23:33:39
+228,look up,nothing,2026-12-25T23:34:40
+228,draft,found,2026-12-25T23:36:05
+229,understanding,found,2026-12-25T23:36:49
+229,look up,found,2026-12-25T23:38:02
+229,draft,refuted,2026-12-25T23:45:34
+229,check,passed,2026-12-25T23:47:28
+229,gap,found,2026-12-26T00:07:43
+229,look up,found,2026-12-26T00:08:24
+229,draft,refuted,2026-12-26T00:11:42
+229,check,passed,2026-12-26T00:13:37
+230,understanding,found,2026-12-26T00:27:04
+230,look up,found,2026-12-26T00:27:28
+230,prove,found,2026-12-26T00:27:40
+230,draft,found,2026-12-26T00:27:55
+230,check,passed,2026-12-26T00:27:55
+231,understanding,found,2026-12-26T00:28:42
+231,look up,nothing,2026-12-26T00:28:59
+231,draft,found,2026-12-26T00:33:40
+231,check,failed,2026-12-26T00:33:40
+231,mend,found,2026-12-26T00:33:40
+231,draft,refuted,2026-12-26T00:33:40
+231,check,passed,2026-12-26T00:34:22
+232,understanding,found,2026-12-26T00:34:52
+232,look up,found,2026-12-26T00:35:22
+232,prove,found,2026-12-26T00:35:34
+232,draft,found,2026-12-26T00:35:54
+232,check,passed,2026-12-26T00:35:54
+233,understanding,found,2026-12-26T00:36:23
+233,look up,nothing,2026-12-26T00:37:33
+233,look up,found,2026-12-26T00:38:49
+233,draft,found,2026-12-26T00:43:26
+233,check,passed,2026-12-26T00:44:14
+234,understanding,found,2026-12-26T00:44:42
+234,look up,found,2026-12-26T00:45:06
+234,prove,found,2026-12-26T00:45:17
+234,skill,found,2026-12-26T00:45:25
+234,draft,found,2026-12-26T00:46:56
+234,draft,found,2026-12-26T00:47:30
+234,check,failed,2026-12-26T00:47:30
+235,understanding,found,2026-12-26T00:48:18
+235,look up,found,2026-12-26T00:48:28
+235,draft,found,2026-12-26T00:48:43
+235,check,passed,2026-12-26T00:49:14
+236,understanding,found,2026-12-26T01:11:15
+236,look up,nothing,2026-12-26T01:11:32
+236,draft,found,2026-12-26T01:12:31
+236,check,failed,2026-12-26T01:12:31
+236,mend,found,2026-12-26T01:12:31
+236,draft,found,2026-12-26T01:12:31
+236,check,passed,2026-12-26T01:13:15
+237,understanding,found,2026-12-26T01:15:21
+237,look up,found,2026-12-26T01:16:04
+237,opinion,nothing,2026-12-26T01:22:14
+237,draft,found,2026-12-26T01:26:27
+237,gap,found,2026-12-26T01:27:05
+237,look up,nothing,2026-12-26T01:28:11
+237,look up,nothing,2026-12-26T01:28:47
+237,gap,found,2026-12-26T01:29:10
+237,look up,nothing,2026-12-26T01:29:52
+237,look up,found,2026-12-26T01:30:28
+237,draft,found,2026-12-26T01:33:51
+237,gap,found,2026-12-26T01:34:19
+229,amend,found,2026-12-26T01:41:15
+229,draft,found,2026-12-26T01:41:15
+229,check,failed,2026-12-26T01:43:18
+229,look up,found,2026-12-26T01:52:02
+231,gap,found,2026-12-26T02:25:32
+231,look up,nothing,2026-12-26T02:26:11
+231,draft,found,2026-12-26T02:30:56
+231,check,failed,2026-12-26T02:30:56
+231,mend,found,2026-12-26T02:30:56
+231,draft,found,2026-12-26T02:30:56
+231,check,passed,2026-12-26T02:31:39
+238,understanding,found,2026-12-26T04:48:53
+238,guess,found,2026-12-26T04:48:53
+238,draft,found,2026-12-26T04:49:06
+238,look up,found,2026-12-26T04:49:52
+238,opinion,found,2026-12-26T04:49:57
+238,skill,failed,2026-12-26T04:50:08
+238,draft,found,2026-12-26T04:50:20
+238,check,failed,2026-12-26T04:50:20
+239,understanding,found,2026-12-26T04:51:30
+239,guess,found,2026-12-26T04:51:30
+239,draft,found,2026-12-26T04:51:37
+239,look up,nothing,2026-12-26T04:52:35
+239,look up,nothing,2026-12-26T04:53:02
+239,gap,found,2026-12-26T04:53:16
+239,look up,nothing,2026-12-26T04:54:08
+239,gap,found,2026-12-26T04:54:12
+239,look up,nothing,2026-12-26T04:54:35
+239,gap,found,2026-12-26T04:54:40
+239,look up,nothing,2026-12-26T04:55:15
+239,check,failed,2026-12-26T04:55:50
+240,understanding,found,2026-12-26T04:56:44
+240,guess,found,2026-12-26T04:56:44
+240,look up,nothing,2026-12-26T04:58:44
+240,draft,found,2026-12-26T05:00:58
+240,gap,found,2026-12-26T05:01:04
+240,check,failed,2026-12-26T05:01:08
+241,understanding,found,2026-12-26T05:02:21
+241,draft,found,2026-12-26T05:02:25
+241,look up,nothing,2026-12-26T05:03:12
+241,look up,nothing,2026-12-26T05:04:01
+241,opinion,found,2026-12-26T05:04:09
+241,gap,found,2026-12-26T05:04:16
+241,look up,nothing,2026-12-26T05:04:36
+241,opinion,found,2026-12-26T05:04:41
+241,gap,found,2026-12-26T05:04:48
+241,opinion,nothing,2026-12-26T05:04:51
+241,gap,found,2026-12-26T05:04:57
+241,draft,found,2026-12-26T05:05:09
+241,check,failed,2026-12-26T05:05:09
+242,understanding,found,2026-12-26T05:06:16
+242,guess,found,2026-12-26T05:06:16
+242,draft,found,2026-12-26T05:06:24
+242,look up,found,2026-12-26T05:07:01
+242,look up,found,2026-12-26T05:07:20
+242,draft,found,2026-12-26T05:07:30
+242,check,passed,2026-12-26T05:07:30
+243,understanding,found,2026-12-26T05:08:01
+243,draft,found,2026-12-26T05:08:05
+243,look up,found,2026-12-26T05:08:41
+243,look up,found,2026-12-26T05:08:55
+243,draft,found,2026-12-26T05:09:07
+243,check,passed,2026-12-26T05:09:07
+244,understanding,found,2026-12-26T05:09:36
+244,guess,found,2026-12-26T05:09:36
+244,draft,found,2026-12-26T05:09:46
+244,opinion,found,2026-12-26T05:10:01
+244,check,passed,2026-12-26T05:10:01
+245,understanding,found,2026-12-26T05:10:33
+245,guess,found,2026-12-26T05:10:33
+245,draft,found,2026-12-26T05:10:47
+245,opinion,found,2026-12-26T05:10:57
+245,check,passed,2026-12-26T05:10:57
+246,understanding,found,2026-12-26T05:11:33
+246,guess,found,2026-12-26T05:11:33
+246,draft,found,2026-12-26T05:11:48
+246,opinion,found,2026-12-26T05:12:56
+246,check,passed,2026-12-26T05:12:56
+247,understanding,found,2026-12-26T05:13:35
+247,guess,found,2026-12-26T05:13:35
+247,draft,found,2026-12-26T05:13:45
+247,opinion,found,2026-12-26T05:13:45
+247,look up,nothing,2026-12-26T05:14:34
+247,check,passed,2026-12-26T05:14:34
+248,understanding,found,2026-12-26T05:15:08
+248,guess,found,2026-12-26T05:15:08
+248,draft,found,2026-12-26T05:15:18
+248,opinion,found,2026-12-26T05:15:18
+248,look up,found,2026-12-26T05:15:49
+248,check,passed,2026-12-26T05:15:49
+249,understanding,found,2026-12-26T05:16:32
+249,guess,found,2026-12-26T05:16:32
+249,compute,failed,2026-12-26T05:17:43
+249,draft,found,2026-12-26T05:18:17
+249,opinion,found,2026-12-26T05:18:58
+249,draft,found,2026-12-26T05:19:13
+249,check,passed,2026-12-26T05:19:13
+250,understanding,found,2026-12-26T05:19:53
+250,guess,found,2026-12-26T05:19:53
+250,draft,found,2026-12-26T05:20:20
+250,opinion,found,2026-12-26T05:21:10
+250,check,passed,2026-12-26T05:21:10
+251,understanding,found,2026-12-26T05:21:51
+251,guess,found,2026-12-26T05:21:51
+251,draft,found,2026-12-26T05:22:21
+251,opinion,found,2026-12-26T05:23:08
+251,check,passed,2026-12-26T05:23:08
+252,understanding,found,2026-12-26T05:23:49
+252,guess,found,2026-12-26T05:23:49
+252,draft,found,2026-12-26T05:24:11
+252,opinion,found,2026-12-26T05:24:42
+252,look up,found,2026-12-26T05:25:32
+252,check,failed,2026-12-26T05:25:32
+253,understanding,found,2026-12-26T05:26:05
+253,draft,found,2026-12-26T05:26:22
+253,check,passed,2026-12-26T05:26:36
+254,understanding,found,2026-12-26T05:27:06
+254,guess,found,2026-12-26T05:27:06
+254,draft,found,2026-12-26T05:27:11
+254,skill,found,2026-12-26T05:27:18
+254,draft,found,2026-12-26T05:27:41
+254,look up,nothing,2026-12-26T05:28:25
+254,look up,refuted,2026-12-26T05:28:41
+254,draft,refuted,2026-12-26T05:28:51
+254,check,failed,2026-12-26T05:28:51
+254,gap,found,2026-12-26T05:28:59
+254,check,failed,2026-12-26T05:28:59
+255,understanding,found,2026-12-26T05:29:53
+255,draft,found,2026-12-26T05:30:09
+255,look up,found,2026-12-26T05:30:46
+255,draft,found,2026-12-26T05:30:55
+255,check,passed,2026-12-26T05:31:06
+256,understanding,found,2026-12-26T05:31:37
+256,guess,found,2026-12-26T05:31:37
+256,draft,found,2026-12-26T05:31:53
+256,opinion,found,2026-12-26T05:32:05
+256,check,passed,2026-12-26T05:32:05
+257,understanding,found,2026-12-26T05:32:38
+257,guess,found,2026-12-26T05:32:38
+257,draft,found,2026-12-26T05:32:41
+257,opinion,found,2026-12-26T05:32:43
+257,check,passed,2026-12-26T05:32:43
+258,understanding,found,2026-12-26T05:33:26
+258,guess,found,2026-12-26T05:33:26
+258,draft,found,2026-12-26T05:33:51
+258,opinion,found,2026-12-26T05:34:07
+258,check,passed,2026-12-26T05:34:07
+259,understanding,found,2026-12-26T05:34:56
+259,guess,found,2026-12-26T05:34:56
+259,draft,found,2026-12-26T05:35:07
+259,opinion,found,2026-12-26T05:35:09
+259,look up,found,2026-12-26T05:35:24
+259,check,passed,2026-12-26T05:35:24
+260,understanding,found,2026-12-26T05:36:11
+260,guess,found,2026-12-26T05:36:11
+260,draft,found,2026-12-26T05:36:21
+260,look up,nothing,2026-12-26T05:37:29
+260,look up,nothing,2026-12-26T05:37:52
+260,opinion,found,2026-12-26T05:37:58
+260,check,passed,2026-12-26T05:37:58
+261,understanding,found,2026-12-26T05:38:50
+261,guess,found,2026-12-26T05:38:50
+261,draft,found,2026-12-26T05:39:08
+261,opinion,found,2026-12-26T05:39:10
+261,look up,found,2026-12-26T05:39:45
+261,check,passed,2026-12-26T05:39:45
+262,understanding,found,2026-12-26T05:40:36
+262,skill,found,2026-12-26T05:41:02
+262,draft,refuted,2026-12-26T05:44:30
+263,understanding,found,2026-12-26T05:45:55
+263,draft,found,2026-12-26T05:47:01
+263,check,passed,2026-12-26T05:47:01
+264,understanding,found,2026-12-26T05:47:40
+264,draft,found,2026-12-26T05:48:26
+264,check,passed,2026-12-26T05:48:26
+265,understanding,found,2026-12-26T05:49:05
+265,guess,found,2026-12-26T05:49:05
+265,compute,failed,2026-12-26T05:49:48
+265,draft,found,2026-12-26T05:52:53
+265,draft,found,2026-12-26T05:53:03
+265,check,failed,2026-12-26T05:53:03
+266,rule,nothing,2026-12-26T05:53:22
+266,understanding,found,2026-12-26T05:54:15
+266,guess,found,2026-12-26T05:54:15
+266,examples,failed,2026-12-26T05:55:36
+266,draft,refuted,2026-12-26T05:57:56
+266,check,failed,2026-12-26T05:57:59
+268,understanding,found,2026-12-26T05:59:59
+268,guess,found,2026-12-26T05:59:59
+268,compute,refuted,2026-12-26T06:01:12
+268,prove,nothing,2026-12-26T06:02:44
+268,compute,found,2026-12-26T06:03:27
+268,draft,found,2026-12-26T06:04:00
+268,draft,refuted,2026-12-26T06:04:08
+268,check,failed,2026-12-26T06:04:08
+268,gap,found,2026-12-26T06:04:27
+269,understanding,found,2026-12-26T09:34:27
+269,guess,found,2026-12-26T09:34:27
+269,draft,found,2026-12-26T09:34:32
+269,skill,found,2026-12-26T09:34:38
+269,draft,found,2026-12-26T09:35:02
+269,look up,found,2026-12-26T09:35:34
+269,check,passed,2026-12-26T09:35:34
+270,understanding,found,2026-12-26T09:35:52
+270,guess,found,2026-12-26T09:35:52
+270,look up,found,2026-12-26T09:37:06
+270,draft,found,2026-12-26T09:40:21
+270,draft,found,2026-12-26T09:40:29
+270,check,failed,2026-12-26T09:40:29
+271,understanding,found,2026-12-26T09:40:51
+271,guess,found,2026-12-26T09:40:51
+271,draft,found,2026-12-26T09:41:00
+271,skill,failed,2026-12-26T09:41:08
+271,look up,found,2026-12-26T09:41:44
+271,draft,found,2026-12-26T09:41:55
+271,check,failed,2026-12-26T09:41:55
+272,understanding,found,2026-12-26T09:42:19
+272,draft,found,2026-12-26T09:42:27
+272,look up,nothing,2026-12-26T09:43:13
+272,work out,nothing,2026-12-26T09:43:25
+272,gap,found,2026-12-26T09:43:34
+272,draft,found,2026-12-26T09:43:42
+273,understanding,found,2026-12-26T09:45:06
+273,guess,found,2026-12-26T09:45:06
+273,draft,found,2026-12-26T09:45:12
+273,skill,found,2026-12-26T09:45:18
+273,draft,found,2026-12-26T09:45:27
+273,look up,nothing,2026-12-26T09:46:10
+273,opinion,found,2026-12-26T09:46:16
+273,gap,found,2026-12-26T09:46:25
+273,opinion,nothing,2026-12-26T09:46:30
+273,gap,found,2026-12-26T09:46:36
+273,look up,nothing,2026-12-26T09:46:46
+273,gap,found,2026-12-26T09:46:53
+273,check,failed,2026-12-26T09:46:53
+274,understanding,found,2026-12-26T09:49:10
+274,guess,found,2026-12-26T09:49:10
+274,look up,nothing,2026-12-26T09:50:47
+274,draft,found,2026-12-26T09:53:41
+273,found out,found,2026-12-26T09:55:05
+275,understanding,found,2026-12-26T09:56:03
+275,guess,found,2026-12-26T09:56:03
+275,draft,found,2026-12-26T09:56:17
+275,opinion,found,2026-12-26T09:56:25
+275,check,passed,2026-12-26T09:56:25
+276,understanding,found,2026-12-26T09:57:38
+276,guess,found,2026-12-26T09:57:38
+276,draft,found,2026-12-26T09:58:00
+276,opinion,found,2026-12-26T09:58:16
+276,check,passed,2026-12-26T09:58:16
+277,understanding,found,2026-12-26T09:58:40
+277,guess,found,2026-12-26T09:58:40
+277,draft,found,2026-12-26T09:58:49
+277,opinion,found,2026-12-26T09:58:54
+277,compute,found,2026-12-26T09:59:02
+277,compute,found,2026-12-26T09:59:08
+277,draft,found,2026-12-26T09:59:17
+277,check,passed,2026-12-26T09:59:17
+278,understanding,found,2026-12-26T10:02:06
+278,guess,found,2026-12-26T10:02:06
+278,compute,failed,2026-12-26T10:03:25
+278,draft,found,2026-12-26T10:06:09
+278,check,failed,2026-12-26T10:06:09
+279,understanding,found,2026-12-26T10:08:30
+279,guess,found,2026-12-26T10:08:30
+279,draft,found,2026-12-26T10:08:45
+279,check,passed,2026-12-26T10:08:45
+280,understanding,found,2026-12-26T10:09:53
+280,guess,found,2026-12-26T10:09:53
+280,draft,found,2026-12-26T10:10:10
+280,opinion,found,2026-12-26T10:10:11
+280,look up,found,2026-12-26T10:10:50
+280,check,passed,2026-12-26T10:10:50
+281,understanding,found,2026-12-26T10:12:31
+281,guess,found,2026-12-26T10:12:31
+281,draft,found,2026-12-26T10:12:40
+281,opinion,found,2026-12-26T10:12:48
+281,look up,found,2026-12-26T10:13:29
+281,check,passed,2026-12-26T10:13:29
+282,understanding,found,2026-12-26T10:13:51
+282,guess,found,2026-12-26T10:13:51
+282,draft,found,2026-12-26T10:14:09
+282,opinion,found,2026-12-26T10:14:19
+282,check,passed,2026-12-26T10:14:19
+283,understanding,found,2026-12-26T10:14:50
+283,guess,found,2026-12-26T10:14:50
+283,draft,found,2026-12-26T10:15:14
+283,opinion,found,2026-12-26T10:15:50
+283,look up,found,2026-12-26T10:16:29
+283,check,passed,2026-12-26T10:16:29
+284,understanding,found,2026-12-26T10:16:50
+284,draft,found,2026-12-26T10:17:11
+284,check,passed,2026-12-26T10:17:27
+285,understanding,found,2026-12-26T10:17:46
+285,draft,found,2026-12-26T10:17:54
+285,check,passed,2026-12-26T10:18:07
+286,understanding,found,2026-12-26T10:18:26
+286,draft,found,2026-12-26T10:18:33
+286,check,passed,2026-12-26T10:18:41
+287,understanding,found,2026-12-26T10:19:00
+287,guess,found,2026-12-26T10:19:00
+287,draft,found,2026-12-26T10:19:05
+287,look up,nothing,2026-12-26T10:19:40
+287,compute,found,2026-12-26T10:19:47
+287,compute,found,2026-12-26T10:19:53
+287,prove,nothing,2026-12-26T10:20:13
+287,draft,found,2026-12-26T10:20:18
+287,check,failed,2026-12-26T10:20:18
+288,understanding,found,2026-12-26T10:20:35
+288,guess,found,2026-12-26T10:20:35
+288,draft,found,2026-12-26T10:20:41
+288,check,passed,2026-12-26T10:20:41
+289,understanding,found,2026-12-26T10:21:01
+289,guess,found,2026-12-26T10:21:01
+289,draft,found,2026-12-26T10:21:18
+289,opinion,found,2026-12-26T10:21:35
+289,check,passed,2026-12-26T10:21:35
+290,understanding,found,2026-12-26T10:22:06
+290,guess,found,2026-12-26T10:22:06
+290,draft,found,2026-12-26T10:22:07
+290,opinion,found,2026-12-26T10:22:08
+290,look up,found,2026-12-26T10:22:23
+290,check,passed,2026-12-26T10:22:23
+291,understanding,found,2026-12-26T10:25:00
+291,guess,found,2026-12-26T10:25:00
+291,draft,found,2026-12-26T10:25:10
+291,look up,found,2026-12-26T10:25:24
+291,opinion,found,2026-12-26T10:25:26
+291,look up,found,2026-12-26T10:26:19
+291,draft,found,2026-12-26T10:26:44
+291,check,passed,2026-12-26T10:26:44
+292,understanding,found,2026-12-26T10:28:53
+292,guess,found,2026-12-26T10:28:53
+292,draft,found,2026-12-26T10:29:03
+292,opinion,found,2026-12-26T10:29:06
+292,look up,found,2026-12-26T10:29:16
+292,check,passed,2026-12-26T10:29:16
+293,understanding,found,2026-12-26T10:29:41
+293,draft,found,2026-12-26T10:30:04
+293,draft,found,2026-12-26T10:30:04
+293,check,passed,2026-12-26T10:30:04
+294,understanding,found,2026-12-26T10:30:37
+294,skill,found,2026-12-26T10:30:46
+294,draft,found,2026-12-26T10:31:30
+294,check,passed,2026-12-26T10:31:30
+295,understanding,found,2026-12-26T10:31:58
+295,draft,refuted,2026-12-26T10:36:14
+295,gap,found,2026-12-26T10:36:43
+296,rule,found,2026-12-26T10:37:47
+300,rule,found,2026-12-26T10:46:49
+300,understanding,found,2026-12-26T10:48:25
+300,draft,found,2026-12-26T10:49:30
+300,draft,found,2026-12-26T10:49:43
+300,check,passed,2026-12-26T10:49:43
+302,understanding,found,2026-12-26T10:50:33
+302,guess,refuted,2026-12-26T10:50:33
+302,compute,failed,2026-12-26T10:52:38
+302,draft,refuted,2026-12-26T10:54:39
+302,check,failed,2026-12-26T10:54:39
+303,understanding,found,2026-12-26T10:56:12
+303,guess,found,2026-12-26T10:56:12
+303,draft,found,2026-12-26T10:56:37
+303,check,passed,2026-12-26T10:56:37

@@ -1,0 +1,235 @@
+diff --git a/07_Workspace/bridge/eic/sources.py b/07_Workspace/bridge/eic/sources.py
+index 45cb5e0..92e4fed 100644
+--- a/07_Workspace/bridge/eic/sources.py
++++ b/07_Workspace/bridge/eic/sources.py
+@@ -20,7 +20,7 @@ from itertools import zip_longest
+ from math import log
+ from pathlib import Path
+ from time import monotonic, sleep
+-from threading import Lock
++from threading import Lock, local
+ 
+ import httpx
+ 
+@@ -36,35 +36,76 @@ PLACES = {
+ }
+ _last, _closed, _lock = {}, {}, Lock()
+ PACE = {"export.arxiv.org": 3.0}     # seconds between two questions, where a place asks for more than the usual third of one
+-REST = 600.0                        # seconds in which a place that has had enough of our questions is left alone, unless it names a longer time
++REST = 600.0                        # seconds in which a place that has had enough of our questions is left alone, where it names no time of its own
++PATIENT = 60.0                      # seconds that one look-up waits in all for places that say when they may be asked again
++_asker = local()                    # whoever asks from this thread, if they said how long they will wait
+ 
+ 
+ class Unreachable(RuntimeError):
+     """A source did not answer."""
+ 
+ 
++class Patience:
++    """How long whoever asks will wait in all for places that say when they may be asked again, and what calls them off.
++
++    A specialist's office that answers "the doctor is with a patient, ring again in a minute" has not refused the consult. A ward that strikes the specialist off
++    its list for the rest of the shift loses it. The one that rings again when the minute is over gets it, as long as the patient still needs it.
++    The encyclopedia outside answered "too many requests" each of the 8 times it was asked in three rounds of practice, and named a wait of 1 to 42 seconds.
++    It was left alone for ten minutes each time, and no page of it reached a reader. Waited for as it asks, it brought pages in 10 of 11 look-ups,
++    and in 3 of them the passage that the books on this machine do not hold.
++    """
++
++    def __init__(self, seconds, stop=None):
++        self.left, self.stop = seconds, stop
++
++    def __enter__(self):
++        _asker.calm = self
++        return self
++
++    def __exit__(self, *error):
++        _asker.calm = None
++
++    def spend(self, seconds):
++        """Wait so long, if that much is left. False if it is not, or if nobody needs the answer any more."""
++        if seconds > self.left:
++            return False
++        self.left -= seconds
++        if self.stop is None:
++            sleep(seconds)
++            return True
++        return not self.stop.wait(seconds)
++
++
+ def get(url, **params):
+-    """One polite request at a time to each place."""
+-    host = url.split("/")[2]
+-    with _lock:
+-        if _closed.get(host, 0.0) > monotonic():
+-            raise Unreachable(f"{host} wants to be left alone for a while")
+-        ready = max(monotonic(), _last.get(host, -9.0) + PACE.get(host, 0.35))
+-        _last[host] = ready
+-    sleep(max(0.0, ready - monotonic()))
+-    try:
+-        reply = httpx.get(url, params=params, headers=AGENT, timeout=12, follow_redirects=True)
+-        reply.raise_for_status()
+-    except httpx.HTTPStatusError as error:
+-        if error.response.status_code in (429, 503):
+-            wait = error.response.headers.get("retry-after", "")
+-            _closed[host] = monotonic() + max(REST, float(wait) if wait.isdigit() else 0.0)
+-        raise Unreachable(f"{host} answered {error.response.status_code}") from None
+-    except httpx.HTTPError:
+-        raise Unreachable(f"{host} could not be reached") from None
+-    if len(reply.content) > 6_000_000:
+-        raise Unreachable(f"{host} returned too much")
+-    return reply
++    """One polite request at a time to each place. A place that has had enough is left alone for the time it names, and whoever can wait that long asks it again then."""
++    host, calm = url.split("/")[2], getattr(_asker, "calm", None)
++    while True:
++        with _lock:
++            shut = _closed.get(host, 0.0) - monotonic()
++            if shut <= 0:
++                ready = max(monotonic(), _last.get(host, -9.0) + PACE.get(host, 0.35))
++                _last[host] = ready
++        if shut > 0:
++            if calm is None or not calm.spend(shut):
++                raise Unreachable(f"{host} wants to be left alone for a while")
++            continue
++        sleep(max(0.0, ready - monotonic()))
++        try:
++            reply = httpx.get(url, params=params, headers=AGENT, timeout=12, follow_redirects=True)
++            reply.raise_for_status()
++        except httpx.HTTPStatusError as error:
++            if error.response.status_code in (429, 503):
++                wait = error.response.headers.get("retry-after", "")
++                with _lock:
++                    _closed[host] = monotonic() + (float(wait) + 1.0 if wait.isdigit() else REST)
++                if calm is not None and _closed[host] - monotonic() <= calm.left:
++                    continue
++            raise Unreachable(f"{host} answered {error.response.status_code}") from None
++        except httpx.HTTPError:
++            raise Unreachable(f"{host} could not be reached") from None
++        if len(reply.content) > 6_000_000:
++            raise Unreachable(f"{host} returned too much")
++        return reply
+ 
+ 
+ def discreet(query):
+diff --git a/07_Workspace/bridge/eic/thoughts.py b/07_Workspace/bridge/eic/thoughts.py
+index d803d25..55d70ae 100644
+--- a/07_Workspace/bridge/eic/thoughts.py
++++ b/07_Workspace/bridge/eic/thoughts.py
+@@ -1134,6 +1134,7 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
+     and whoever treats makes of it what it means. So it comes back as found and open, without an answer.
+ 
+     The books on this machine come first. The encyclopedia outside is asked for what they do not hold. ahead: pages that the words of the request itself have led to already.
++    A place outside that says when it may be asked again is waited for and asked again (sources.Patience), for a minute in all, and no longer than the request is wanted.
+ 
+     In a book, what the request asks is looked for, and not what it says besides about the form of its answer. A closing sentence on how the answer should end stood in the request's text, and
+     two of its words are what a page about a television show is called by: that page took one of three places before the reader in 21 of 37 look-ups, and the sentence's words counted
+@@ -1144,6 +1145,7 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
+     sought = f"{Q.asking(request['text'])[:600]} {meaning.get('asks') or ''}"
+     named = lambda w: work and re.search(r"\w[/.]\w", w) and w.strip(",;:()'\"`") in request["text"]          # what is in the files that came with the request is read by a program, and stands in no library
+     work = bool(request.get("files"))
++    calm = Q.Patience(Q.PATIENT, stop)
+     form = shape(found={"type": "boolean"}, finding={"type": "string", "maxLength": 600 if work or len(own) > 12 else 400}, source={"type": "integer"}, answer={"type": "string", "maxLength": 120}, search={"type": "string", "maxLength": 80})
+     for turn in range(rounds):
+         query = Q.keys(Q.discreet(" ".join(w for w in what.split() if not named(w))))
+@@ -1157,7 +1159,8 @@ def look_up(model, request, meaning, what, places, stop, ahead=(), rounds=5, own
+             asked.add((place, query.lower()))
+             try:
+                 held = {q["url"] for q in [*passages, *fresh]}
+-                fresh += [p for p in (Q.within(own, query, f"{what} {wanted}", been=held) if place == Q.SENT else Q.look(place, query, f"{what} {sought}")) if p["url"] not in held]
++                with calm:
++                    fresh += [p for p in (Q.within(own, query, f"{what} {wanted}", been=held) if place == Q.SENT else Q.look(place, query, f"{what} {sought}")) if p["url"] not in held]
+             except Q.Unreachable as error:
+                 silent.append(str(error))
+                 shut.add(place)
+diff --git a/07_Workspace/tests/test_eic_sources.py b/07_Workspace/tests/test_eic_sources.py
+index 2e3cef6..60ae347 100644
+--- a/07_Workspace/tests/test_eic_sources.py
++++ b/07_Workspace/tests/test_eic_sources.py
+@@ -183,6 +183,88 @@ class Reach(unittest.TestCase):
+                     Q.get("https://busy.example/api")
+         self.assertEqual(len(calls), 1)
+ 
++    def busy(self, statuses, named="5"):
++        """A place that answers with these statuses in turn and names a wait with every refusal, and time that passes only where somebody waits."""
++        now, calls, replies = [1000.0], [], iter(statuses)
++
++        def get(url, **k):
++            calls.append(now[0])
++            status = next(replies)
++            return httpx.Response(status, headers={"retry-after": named} if status == 429 and named else {}, request=httpx.Request("GET", url))
++        self.enterContext(patch.object(Q.httpx, "get", get))
++        self.enterContext(patch.multiple(Q, monotonic=lambda: now[0], sleep=lambda seconds: now.__setitem__(0, now[0] + seconds)))
++        self.enterContext(patch.dict(Q._closed, clear=True))
++        self.enterContext(patch.dict(Q._last, clear=True))
++        return now, calls
++
++    def test_a_place_that_names_its_time_is_left_alone_for_that_long_and_no_longer(self):
++        now, calls = self.busy((429, 200))
++        with self.assertRaises(Q.Unreachable):
++            Q.get("https://busy.example/api")
++        with self.assertRaises(Q.Unreachable):                  # who did not say how long they can wait is not kept waiting
++            Q.get("https://busy.example/api")
++        self.assertEqual((len(calls), now[0]), (1, 1000.0))
++        now[0] += 6.5                                           # the five seconds it named, and one more
++        self.assertEqual(Q.get("https://busy.example/api").status_code, 200)
++
++    def test_whoever_can_wait_asks_again_when_the_time_has_come(self):
++        now, calls = self.busy((429, 429, 200, 429, 429, 429, 429))
++        with Q.Patience(60.0) as calm:
++            self.assertEqual(Q.get("https://busy.example/api").status_code, 200)
++            self.assertEqual(calls, [1000.0, 1006.0, 1012.0])   # each time after the five seconds it named, and one more
++            self.assertAlmostEqual(calm.left, 48.0)
++        with self.assertRaises(Q.Unreachable):                  # and outside of it, nobody waits
++            Q.get("https://busy.example/api")
++        self.assertEqual(len(calls), 4)
++        with Q.Patience(15.0) as calm, self.assertRaises(Q.Unreachable):       # what is waited is waited once for everything that is asked: here it lasts for two more times
++            Q.get("https://busy.example/api")
++        self.assertEqual(len(calls), 6)
++        self.assertAlmostEqual(calm.left, 3.0)
++
++    def test_a_place_that_names_no_time_is_not_waited_for(self):
++        now, calls = self.busy((429, 200), named="")
++        with Q.Patience(60.0) as calm, self.assertRaises(Q.Unreachable) as told:
++            Q.get("https://busy.example/api")
++        self.assertIn("answered 429", str(told.exception))
++        self.assertEqual((len(calls), calm.left, now[0]), (1, 60.0, 1000.0))
++
++    def test_nobody_waits_for_what_is_no_longer_needed(self):
++        import threading
++        import time
++        now, calls = self.busy((429, 200))
++        stop = threading.Event()
++        stop.set()
++        began = time.monotonic()
++        with Q.Patience(60.0, stop), self.assertRaises(Q.Unreachable):
++            Q.get("https://busy.example/api")
++        self.assertEqual(len(calls), 1)
++        self.assertLess(time.monotonic() - began, 2.0)
++        waited = []
++        with patch.object(stop, "wait", lambda seconds: waited.append(seconds) or now.__setitem__(0, now[0] + seconds)), Q.Patience(60.0, stop):
++            now[0] += 0.5                                       # whoever is still wanted waits where a stop would be heard, and for what is left of the named time
++            self.assertEqual(Q.get("https://busy.example/api").status_code, 200)
++        self.assertEqual(waited, [5.5])
++
++    def test_a_look_up_waits_for_a_place_outside_and_only_as_long_as_it_is_wanted(self):
++        seen = []
++
++        def look(place, query, wanted="", most=3):
++            seen.append((place, getattr(Q._asker, "calm", None)))
++            return [{"title": "Old Mill (bridge)", "url": f"https://example.org/{place}", "date": "2026", "text": "A bridge.", "place": place, "searched": query}]
++
++        class Voice:
++            def say(self, *a, **k):
++                return {"found": False, "finding": "", "source": 0, "answer": "", "search": "bridge river"}
++        stop = __import__("threading").Event()
++        with patch.object(Q, "look", look):
++            T.look_up(Voice(), {"text": "What was the bridge called before?", "need": {}, "meaning": {}}, {"asks": "the earlier name"}, "Old Mill bridge", ["library", "encyclopedia"], stop, rounds=2)
++        outside = [calm for place, calm in seen if place == "encyclopedia"]
++        self.assertTrue(outside)
++        self.assertTrue(all(isinstance(calm, Q.Patience) and calm.stop is stop for calm in outside))
++        self.assertEqual(len({id(calm) for _, calm in seen}), 1)                # one patience for all that one look-up asks
++        self.assertEqual(outside[0].left, Q.PATIENT)
++        self.assertIsNone(getattr(Q._asker, "calm", None))                      # and whoever asks next from this thread has not said that they will wait
++
+ 
+ class Evidence(unittest.TestCase):
+     PAGES = [{"title": "Liao dynasty", "text": "The Liao dynasty was an imperial dynasty of China.\nIt existed between 916 and 1125 and was founded by Abaoji."}, {"title": "Song dynasty", "text": "The Song dynasty ruled from 960 to 1279."}]

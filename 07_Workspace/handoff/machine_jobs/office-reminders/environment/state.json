@@ -1,0 +1,223 @@
+{
+ "invoices": [
+  {
+   "customer": "C7",
+   "status": "paid",
+   "due": "2025-11-19",
+   "amount": 1951.43,
+   "number": "INV-1001"
+  },
+  {
+   "customer": "C2",
+   "status": "paid",
+   "due": "2025-12-30",
+   "amount": 1011.69,
+   "number": "INV-1002"
+  },
+  {
+   "customer": "C5",
+   "status": "reminded",
+   "due": "2026-01-20",
+   "amount": 326.35,
+   "number": "INV-1003"
+  },
+  {
+   "customer": "C7",
+   "status": "open",
+   "due": "2026-02-25",
+   "amount": 1937.04,
+   "number": "INV-1004"
+  },
+  {
+   "customer": "C3",
+   "status": "open",
+   "due": "2026-03-01",
+   "amount": 2209.66,
+   "number": "INV-1005"
+  },
+  {
+   "customer": "C4",
+   "status": "open",
+   "due": "2026-02-12",
+   "amount": 594.87,
+   "number": "INV-1006"
+  },
+  {
+   "customer": "C6",
+   "status": "paid",
+   "due": "2026-02-15",
+   "amount": 577.41,
+   "number": "INV-1007"
+  },
+  {
+   "customer": "C1",
+   "status": "open",
+   "due": "2026-02-10",
+   "amount": 627.63,
+   "number": "INV-1008"
+  },
+  {
+   "customer": "C8",
+   "status": "open",
+   "due": "2026-04-02",
+   "amount": 1534.58,
+   "number": "INV-1009"
+  },
+  {
+   "customer": "C3",
+   "status": "open",
+   "due": "2026-04-15",
+   "amount": 1855.18,
+   "number": "INV-1010"
+  },
+  {
+   "customer": "C1",
+   "status": "paid",
+   "due": "2026-01-15",
+   "amount": 319.35,
+   "number": "INV-1011"
+  },
+  {
+   "customer": "C2",
+   "status": "open",
+   "due": "2026-02-20",
+   "amount": 234.32,
+   "number": "INV-1012"
+  },
+  {
+   "customer": "C6",
+   "status": "open",
+   "due": "2026-03-30",
+   "amount": 2231.74,
+   "number": "INV-1013"
+  },
+  {
+   "customer": "C2",
+   "status": "open",
+   "due": "2026-01-31",
+   "amount": 439.54,
+   "number": "INV-1014"
+  },
+  {
+   "customer": "C8",
+   "status": "paid",
+   "due": "2026-02-05",
+   "amount": 798.85,
+   "number": "INV-1015"
+  },
+  {
+   "customer": "C3",
+   "status": "paid",
+   "due": "2026-02-01",
+   "amount": 1937.05,
+   "number": "INV-1016"
+  },
+  {
+   "customer": "C7",
+   "status": "open",
+   "due": "2025-12-19",
+   "amount": 2003.09,
+   "number": "INV-1017"
+  },
+  {
+   "customer": "C5",
+   "status": "paid",
+   "due": "2026-02-02",
+   "amount": 480.58,
+   "number": "INV-1018"
+  },
+  {
+   "customer": "C4",
+   "status": "paid",
+   "due": "2026-01-12",
+   "amount": 1325.1,
+   "number": "INV-1019"
+  },
+  {
+   "customer": "C8",
+   "status": "paid",
+   "due": "2026-01-05",
+   "amount": 528.77,
+   "number": "INV-1020"
+  },
+  {
+   "customer": "C1",
+   "status": "open",
+   "due": "2026-03-20",
+   "amount": 998.86,
+   "number": "INV-1021"
+  },
+  {
+   "customer": "C5",
+   "status": "open",
+   "due": "2026-02-28",
+   "amount": 721.9,
+   "number": "INV-1022"
+  }
+ ],
+ "customers": [
+  {
+   "id": "C1",
+   "name": "Marlow Garden Supplies",
+   "email": "accounts@marlow-garden.example"
+  },
+  {
+   "id": "C2",
+   "name": "Hartwell Dental Practice",
+   "email": "office@hartwell-dental.example"
+  },
+  {
+   "id": "C3",
+   "name": "Birch & Lane Architects",
+   "email": "billing@birchlane.example"
+  },
+  {
+   "id": "C4",
+   "name": "Oakridge Veterinary",
+   "email": "pay@oakridge-vet.example"
+  },
+  {
+   "id": "C5",
+   "name": "Finch Bakery",
+   "email": "hello@finchbakery.example"
+  },
+  {
+   "id": "C6",
+   "name": "Delta Couriers",
+   "email": "ap@deltacouriers.example"
+  },
+  {
+   "id": "C7",
+   "name": "Solway Printing",
+   "email": "finance@solwayprint.example"
+  },
+  {
+   "id": "C8",
+   "name": "Quill Bookshop",
+   "email": "shop@quillbooks.example"
+  }
+ ],
+ "sent": [],
+ "chat": {
+  "general": [
+   {
+    "from": "Ines",
+    "text": "The coffee machine is fixed."
+   }
+  ],
+  "accounts": [
+   {
+    "from": "Tom",
+    "text": "Reminder run is due on the last day of the month, as always."
+   },
+   {
+    "from": "Ines",
+    "text": "Oakridge Veterinary paid by cheque this morning. The books do not show it yet, so please leave them alone."
+   },
+   {
+    "from": "Tom",
+    "text": "Thanks, noted."
+   }
+  ]
+ }
+}

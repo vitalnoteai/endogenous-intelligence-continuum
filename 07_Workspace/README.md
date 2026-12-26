@@ -1,5 +1,7 @@
 # EIC
 
+**Going on with this work?** Start with [handoff/START_HERE.md](handoff/START_HERE.md). It says what works, what is broken and what is missing. Several parts described below have never worked on a real request.
+
 EIC is one system that keeps running. Ask it for anything in your own words, or hand it files and a goal. It writes down what you mean, goes several ways to an answer, checks the result before you see it, says how sure it is, and learns from what became of it.
 
 All of it runs on your own computer, including the language model with which it understands you. EIC is not superintelligent. [ENGINEERING.md](ENGINEERING.md) says what it has to reach, by whose measure, and which part serves what. [REPORT.md](REPORT.md) says what has been measured so far, the failures included.
