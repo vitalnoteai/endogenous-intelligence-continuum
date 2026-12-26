@@ -1805,6 +1805,59 @@ class Correction(Talk):
         self.ask("How heavy is a patient of 90 pounds in kilograms?")
         self.assertTrue(any("Look at the unit before calculating with a weight." in told for _, told, _ in self.voice.heard))
 
+    def mistaken(self):
+        """How often each way that answered the first request has been right, as the record for its kind of work has it."""
+        return {ground: tuple(count) for ground, count in (self.mind.state.memo("records") or {}).get("general", {}).items()}
+
+    def test_a_lesson_does_not_carry_the_answer_of_its_own_request(self):
+        """Nobody copies the last patient's diagnosis into the protocol. Ten of ten lessons that had passed their test held the answer of their own request or what it said, and the test was to answer
+        that request again with the lesson in hand."""
+        self.speak(answer=lambda told: "31.8 kg\nRESULT: 31.8 kg" if "31.8" in told else "70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg",
+                   reflect={"why": "It took pounds for kilograms.", "lesson": "Look at the unit before calculating with a weight. The right answer is 31.8 kg."})
+        self.mind.report(self.ask("How heavy is a patient of 70 pounds in kilograms?")["id"], False, "31.8 kg")
+        before, asked, began = self.mistaken(), self.voice.count("answer"), time.time()
+        self.settle(lambda: self.mind.state.count("insight", "status='set aside'"))
+        note = self.mind.state.find("insight")[0]
+        self.assertEqual((note["text"], note["status"]), ("Look at the unit before calculating with a weight.", "set aside"))          # without the answer in it, it led nowhere, and that is how it stands
+        self.assertEqual((self.mistaken(), all(right == 0 for right, _ in before.values())), (before, True))            # and the mistake stays in the record of the way that made it
+        self.assertEqual(self.voice.count("answer"), asked + 2)                # thought over twice, and asked once each time: what came out wrong with the lesson is not asked again without it
+        self.assertTrue(began < self.voice.due["answer"] < time.time() + thinking.LENGTH["compose"] / thinking.PACE)           # and each asking has the time that such an answer takes on this machine
+
+    def test_a_lesson_has_helped_only_where_the_answer_stayed_wrong_without_it(self):
+        """A treatment has helped only where the same patient did not get better without it. Asked once more with nothing in hand, the model may come out right by itself."""
+        told = []
+        self.speak(answer=lambda said: "31.8 kg\nRESULT: 31.8 kg" if told else "70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect={"why": "It took pounds for kilograms.", "lesson": "Look at the unit before calculating with a weight."})
+        first = self.ask("How heavy is a patient of 70 pounds in kilograms?", within=40)
+        told.append(True)                   # from here on it comes out right, lesson or no lesson
+        self.voice.spent = {"written": 0, "seconds": 190.0}             # a machine on which such an answer takes more than two minutes
+        self.mind.report(first["id"], False, "31.8 kg")
+        before = self.mistaken()
+        self.settle(lambda: self.mind.state.count("insight", "text IS NOT NULL"))
+        note = self.mind.state.find("insight")[0]
+        self.assertLess(self.voice.due["answer"], time.time() + 40)           # nobody is asked again for longer than the person waited
+        self.assertEqual((note["text"], note["status"], note["body"]["mended"]), ("Look at the unit before calculating with a weight.", "unproved", None))
+        self.assertEqual((self.mistaken(), all(right == 0 for right, _ in before.values())), (before, True))
+
+    def test_a_lesson_that_was_nothing_but_the_answer_is_none(self):
+        self.speak(answer="70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect={"why": "It took pounds for kilograms.", "lesson": "The right answer is 31.8 kg."})
+        self.mind.report(self.ask("How heavy is a patient of 70 pounds in kilograms?")["id"], False, "31.8 kg")
+        asked = self.voice.count("answer")
+        self.settle(lambda: self.mind.state.count("insight", "status='unproved'"))
+        note = self.mind.state.find("insight")[0]
+        self.assertEqual((note["text"], note["body"]["why"], self.voice.count("answer")), (None, "It took pounds for kilograms.", asked))          # there is nothing to try out, so nothing is asked again
+        self.assertEqual(self.mind.thinking.experience.lessons(self.mind.state.find("request")[0]), [])
+
+    def test_what_gives_an_answer_away_is_cut_from_a_lesson(self):
+        cut, choices = experience.unsaid, {"a": "ligament of the ovary", "b": "suspensory ligament", "d": "round ligament"}
+        self.assertEqual(cut("Look up who wrote a book. The correct answer is Ada Lovelace.", "Ada Lovelace"), "Look up who wrote a book.")
+        self.assertEqual(cut("Count the legs of each animal first. That gives 38.", "38"), "Count the legs of each animal first.")
+        self.assertEqual(cut("Weigh each statement against the rule. So the correct ruling is B, not D.", "B", choices), "Weigh each statement against the rule.")           # the letter of a choice, named as the one to take
+        self.assertEqual(cut("A vessel is traced to where it enters. Then choose (A).", "a", choices), "A vessel is traced to where it enters.")          # and not the word that a sentence begins with
+        self.assertEqual(cut("Trace each vessel. It runs in the suspensory ligament.", "B", choices), "Trace each vessel.")            # what the letter stands for
+        self.assertEqual(cut("Trace each vessel. Take B.", "Suspensory ligament", choices), "Trace each vessel.")               # whichever of the two was told
+        self.assertEqual(cut("Trace each vessel to where it enters.", "B", choices), "Trace each vessel to where it enters.")
+        self.assertEqual(cut("Look at the map.", None), "Look at the map.")
+
 
     def test_whoever_asks_comes_first_and_the_mistake_is_thought_over_afterwards(self):
         """A lesson is worth nothing to somebody who waits for something else meanwhile. So thinking over a mistake stops when they come in, and goes on once they have their answer."""

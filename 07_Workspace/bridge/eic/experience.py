@@ -13,6 +13,7 @@ from collections import Counter
 from difflib import SequenceMatcher, unified_diff
 from keyword import iskeyword
 from math import exp, log
+from time import time
 
 from . import backwards as B, instances, program as P, sources as Q, thoughts as T
 from .understand import words
@@ -245,6 +246,26 @@ def spanned(cases):
     """Between which values the cases lay from which something was learned. What was found on men alone may not hold for women."""
     known = {n: [v[n] for v in cases if n in v] for n in cases[-1]}
     return ", ".join(f"{n} {min(x):g} to {max(x):g}" if min(x) < max(x) else f"{n} always {x[0]:g}" for n, x in known.items())
+
+
+def unsaid(lesson, right, options=None):
+    """A lesson without the sentences that give away the answer of the request it was learned from: the right answer in its own words, what it says where there were answers to choose from,
+    or its letter named as the one to take. What is left may be nothing.
+
+    A debrief changes how the next patient is worked up. Nobody copies the last patient's diagnosis into the protocol. Whoever writes the lesson is told that it must not give the answer away,
+    and of ten lessons that had passed their test, all ten held the answer of their own request or what it said, eight of them word for word: "The correct answer is …", "so choose D".
+    The test was to answer that very request again with the lesson in hand, so each of them passed, and passing took the mistake out of the record of the way that had made it."""
+    if not lesson or not right:
+        return lesson
+    options, name, plain = options or {}, str(right).strip().casefold(), lambda text: " ".join(re.findall(r"\w+", str(text).casefold()))
+    label = name if name in options else next((mark for mark, said in options.items() if said == T.norm(right)), None)          # the letter of a choice, whether the letter was told or what it stands for
+    forms = ({plain(right)} if name != label else set()) | ({plain(options[label])} if label else set())
+    letter = re.compile(rf"(?<=\S\s)[(\[“\"']?{re.escape(label.upper())}[)\]”\"']?(?![\w’'-])") if label and label.isalpha() else None          # as a word of its own in capitals, and not the one a sentence begins with
+
+    def gives(sentence):
+        said = f" {plain(sentence)} "
+        return any(f" {form} " in said for form in forms if form) or bool(letter and letter.search(sentence))
+    return " ".join(s for s in re.split(r"(?<=[.!?])\s+", lesson.strip()) if not gives(s))
 
 
 def reflect(model, request, answer, right, how, stop, remark=None):
@@ -761,13 +782,21 @@ class Experience:
         remark = "\n".join(x for x in (n["body"].get("remark"), f"A program has shown that this gives the right answer: {shown['idea']}\n```python\n{shown['program']}\n```" if shown else None, *slip,
                                        f"This lesson was tried and did not help, so the cause lies elsewhere: {before}" if before else None) if x)
         out = {**reflect(model, request, n["body"]["wrong"], right, how, stop, remark), **({"shown": shown} if shown else {})}
+        out["lesson"] = lesson = unsaid(out["lesson"], right, options)          # how to go about it next time. The answer of this one request is known already, and it is no lesson for the next
         if right and shown:                         # what took a program to find is tried with a program
             meaning = request["meaning"] or {}
-            again = T.write_program(model, request, meaning, meaning.get("asks") or "what the request asks for", 0, [out["lesson"]], stop)
+            again = T.write_program(model, request, meaning, meaning.get("asks") or "what the request asks for", 0, [lesson] if lesson else [], stop)
             out.update(mended=bool(again.get("ok") and T.alike(T.brief(again["value"]), right, options)), way=("program",))
-        elif right:
-            text, bare, *_ = T.by_itself(model, request, [out["lesson"]], stop)          # the same way as the next request of the kind will be answered
-            out.update(mended=bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text))), way=("knowledge", "doubtful knowledge", "guesswork", "unfinished"))
+        elif right and lesson:
+            usual = self.thinking.work("compose", request, True, None, stage="first").seconds          # how long the model's own answer takes on this machine, as the controller reckons with it
+            within = min(usual, (request["need"] or {}).get("within") or usual)
+
+            def leads(lessons):                     # the same way as the next request of the kind will be answered, in the time that such an answer takes and never more than the person gave: what comes later than anybody waits
+                text, bare, *_ = T.by_itself(model, request, lessons, stop, due=time() + within)           # has not helped. On the real model two askings without a limit ran for nine minutes on a name that the model did not know
+                return bool(bare and T.alike(bare, right, options) or not bare and " ".join(words(right)) in " ".join(words(text)))
+            helped = leads([lesson])
+            if not helped or not leads([]):         # a treatment has helped only where the same patient did not get better without it: asked once more with nothing in hand, the model may come out right by itself.
+                out.update(mended=helped, way=("knowledge", "doubtful knowledge", "guesswork", "unfinished"))           # That second asking is only needed where the first came out right
         return out
 
     def made_good(self, request, way):
@@ -829,7 +858,7 @@ class Experience:
                 self.settles(n, shown["formula"])
         if mended and out.get("way"):
             self.made_good(self.state.get("request", n["request"]), out["way"])
-        self.state.set("insight", n["id"], text=out["lesson"], status="qualified" if mended else "unproved" if mended is None else "to think over" if again else "set aside", body=body)
+        self.state.set("insight", n["id"], text=out["lesson"] or None, status="qualified" if mended else "unproved" if mended is None else "to think over" if again else "set aside", body=body)
         return bool(mended)
 
     def discovered(self, n, tool, found, formula):
